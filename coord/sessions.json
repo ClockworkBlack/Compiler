@@ -1,0 +1,14 @@
+{
+ "sessions": {
+  "driver": {
+   "does": "reads the owner's runs; Turnip, VKD3D-Proton and the GameNative F7 app; the chain inbox's MR lines",
+   "branch": "claude/awesome-bohr-i69w8v",
+   "session": "session_01SzSEKvh8W5GkHmuwuRf87h"
+  },
+  "runner": {
+   "does": "the Vodka Legacy runner (kit/xbox-series/runner) and its builds; the chain inbox's WL lines",
+   "branch": "claude/modest-hypatia-le15pw",
+   "session": "session_01SzSEKx2mjBwLSBcqpb3kbM"
+  }
+ }
+}

@@ -1,0 +1,404 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 07:20:36 +0000
+Subject: [PATCH 28/32] list, draw, pipeline: indirect executions dropped named
+ by program and reason (F7)
+
+The frame line counts indirect executions dropped per frame (7 to 9 in the
+world on the phone) but names none of them: the line said once per
+signature names only the signature, and the reason of each refusal is a
+debug line with a pipeline pointer.
+
+Now the first drop of each program and reason is a warning that names the
+program by its hash ("compute 6d7fe7745ab9c6d8") and why it was refused:
+no host pipeline (refused or not translated, or still being made), a
+skipped program, the console's structure builder, a record or signature
+the host does not take, or the bind's own reason (walks of the console's
+structures that nothing builds, structures from the view heap the host
+has not made, LARP_F7_DROP_WALKS, LARP_F7_DROP_PROGRAMS or
+LARP_F7_DISPATCH_EVERY, tables' lists, title memory by address). With
+the frame line, one more line gives each program and reason per frame,
+only when something was dropped.
+
+No variable; nothing changes what is drawn or dispatched. The cost is on
+the refusal paths, plus one thread-local store per indirect execution.
+---
+ crates/larp-gpu/src/draw.rs          | 70 +++++++++++++++++++-
+ crates/larp-gpu/src/host.rs          |  1 +
+ crates/larp-gpu/src/list.rs          | 99 ++++++++++++++++++++++++++++
+ crates/larp-gpu/src/pipeline.rs      | 18 +++++
+ crates/larp-gpu/src/pipeline/make.rs |  6 ++
+ 5 files changed, 191 insertions(+), 3 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index bf82080..6919a0b 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4459,6 +4459,7 @@ impl State {
+                 if crate::f7who::on() {
+                     crate::f7who::bind_dropped("its walks of structures the host does not trace (LARP_F7_DROP_WALKS)");
+                 }
++                f7_bind_refused("LARP_F7_DROP_WALKS");
+                 return false;
+             }
+             // F7 (f7.7 programs): a compute program a variable of `crate::f7programs` names
+@@ -4479,6 +4480,7 @@ impl State {
+                     if crate::f7who::on() {
+                         crate::f7who::bind_dropped("LARP_F7_DROP_PROGRAMS, or a frame LARP_F7_DISPATCH_EVERY leaves out");
+                     }
++                    f7_bind_refused("LARP_F7_DROP_PROGRAMS or LARP_F7_DISPATCH_EVERY");
+                     return false;
+                 }
+             }
+@@ -4488,6 +4490,7 @@ impl State {
+                 if crate::f7who::on() {
+                     crate::f7who::bind_dropped("the structures it picks from the view heap are not ready");
+                 }
++                f7_bind_refused("structures it picks from the view heap, which the host has not made");
+                 return false;
+             }
+             // A program that reads title memory by address and traces no host structure walks
+@@ -4499,6 +4502,7 @@ impl State {
+                         "it walks the console's structures, which nothing builds (walks_unbuilt; LARP_DROP_UNBUILT_RT=0 runs it)",
+                     );
+                 }
++                f7_bind_refused("its walks of the console's structures, which nothing builds (LARP_DROP_UNBUILT_RT=0 runs it)");
+                 return false;
+             }
+             STORES.set(t.stores);
+@@ -4530,6 +4534,7 @@ impl State {
+                     "draw: dropped, its tables' lists could not be made (a table nothing described, no scratch memory or \
+                      no free slot)"
+                 );
++                f7_bind_refused("its tables' lists could not be made");
+                 return false;
+             }
+             // What the shader stores through root views and raw addresses is
+@@ -4544,6 +4549,7 @@ impl State {
+                 let Some(ready) = self.memory_ready(list, compute_title, writes) else {
+                     self.scratch.made = made;
+                     once!("draw: dropped, its shader reads title memory by address and no view heap holds its views");
++                    f7_bind_refused("it reads title memory by address and no view heap holds its views");
+                     return false;
+                 };
+                 Some(ready)
+@@ -9683,6 +9689,9 @@ impl State {
+         }
+         // F7 (f7.9 who writes): as in `dispatch`, for an indirect dispatch (kind 2).
+         let mut who = if kind == 2 && crate::f7who::on() { self.f7_who(true) } else { None };
++        // F7 (colour flashes): every path below that refuses it says why ([`f7_refused`]), for
++        // `crate::list`'s named drops; a bind's reason is its own.
++        F7_BIND_REFUSED.set("");
+         // Skip before the argument clamp can mutate the indirect buffer.
+         if crate::pipeline::is_skipped(self.pipeline as This) {
+             if let Some(w) = &mut who {
+@@ -9690,12 +9699,14 @@ impl State {
+             }
+             #[cfg(feature = "diagnostics")]
+             crate::pipeline::note_drop(self.pipeline as This);
++            f7_refused("a program LARP_SKIP_PIPELINES skips");
+             return false;
+         }
+         if crate::pipeline::is_builder(self.pipeline as This) {
+             if let Some(w) = &mut who {
+                 w.dropped("a stage of the console's ray-tracing structure builder, which never runs");
+             }
++            f7_refused("a stage of the console's structure builder, which never runs");
+             return false;
+         }
+         const DRAW: u32 = 0;
+@@ -9707,17 +9718,27 @@ impl State {
+             return true;
+         }
+         #[cfg(feature = "diagnostics")]
+-        let why = |what: &str| crate::pipeline::note_why(format!("indirect kind {kind}: {what}"));
++        let why = |what: &str| {
++            f7_refused(what);
++            crate::pipeline::note_why(format!("indirect kind {kind}: {what}"));
++        };
+         #[cfg(not(feature = "diagnostics"))]
+         let pipeline_id = self.pipeline;
+         #[cfg(not(feature = "diagnostics"))]
+-        let why = |what: &str| tracing::debug!(kind, stride, max, list = list.id(), pipeline = pipeline_id, reason = what, "indirect execution refused");
++        let why = |what: &str| {
++            f7_refused(what);
++            tracing::debug!(kind, stride, max, list = list.id(), pipeline = pipeline_id, reason = what, "indirect execution refused");
++        };
+         let Some(p) = crate::pipeline::host_pipeline(self.pipeline as This) else {
+             if let Some(w) = &mut who {
+                 w.dropped(crate::pipeline::f7_compute(self.pipeline as This).and_then(|c| c.1).unwrap_or("no host pipeline"));
+             }
+             #[cfg(feature = "diagnostics")]
+             crate::pipeline::note_drop(self.pipeline as This);
++            f7_refused(match crate::pipeline::f7_host_made(self.pipeline as This) {
++                None => "no host pipeline: still being made",
++                Some(_) => "no host pipeline: the host refused it, or a shader of it does not translate",
++            });
+             return false;
+         };
+         // Indirect rectangles (the title's tiled lighting, 256
+@@ -9762,7 +9783,10 @@ impl State {
+             DISPATCH => 12,
+             MESH if p.mesh_emu.is_some() => 4,
+             MESH => 12,
+-            _ => return false,
++            _ => {
++                f7_refused("a kind of record not handled");
++                return false;
++            }
+         };
+         if stride < record_bytes || stride % 4 != 0 || arguments % 4 != 0
+             || count.is_some_and(|at| at % 4 != 0)
+@@ -9783,6 +9807,7 @@ impl State {
+             max.max(1)
+         };
+         if records == 0 {
++            f7_refused("no records");
+             return false;
+         }
+         let len = if kind == MESH && p.mesh_emu.is_some() {
+@@ -9986,6 +10011,11 @@ impl State {
+         };
+         if !ran {
+             why("prepare failed");
++            // F7: the bind's own reason, where it gave one.
++            let bind = F7_BIND_REFUSED.replace("");
++            if !bind.is_empty() {
++                f7_refused(bind);
++            }
+             return false;
+         }
+         if let Some(w) = &mut who {
+@@ -10117,6 +10147,40 @@ impl State {
+     }
+ }
+ 
++// ---- F7 (colour flashes): why an indirect execution was refused ----
++
++thread_local! {
++    /// Why the last indirect execution this thread recorded was refused ([`State::execute_indirect`]);
++    /// empty when it ran. Written only on the paths that refuse one.
++    static F7_REFUSED: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
++    /// Why the last bind on this thread was refused, where the bind names it ([`State::bind`]).
++    static F7_BIND_REFUSED: std::cell::Cell<&'static str> = const { std::cell::Cell::new("") };
++}
++
++fn f7_refused(why: &str) {
++    F7_REFUSED.with_borrow_mut(|s| {
++        s.clear();
++        s.push_str(why);
++    });
++}
++
++fn f7_bind_refused(why: &'static str) {
++    F7_BIND_REFUSED.set(why);
++}
++
++/// F7. Why the indirect execution [`State::execute_indirect`] just refused on this thread was
++/// refused, for `crate::list`'s named drops (taken: the next asks again).
++pub(crate) fn f7_take_refused() -> String {
++    F7_REFUSED.with_borrow_mut(std::mem::take)
++}
++
++impl State {
++    /// F7. The title pipeline set for the next draw or dispatch, as `crate::pipeline` names one.
++    pub(crate) fn f7_pipeline(&self) -> usize {
++        self.pipeline
++    }
++}
++
+ /// The thread groups that hold `threads` threads in each dimension of a
+ /// compute pipeline's program: each count divided by the console program's
+ /// group size, rounded up. The host starts every lane of the last group.
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index b6c75ba..072902f 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -16370,6 +16370,7 @@ impl Meter {
+                  {dropped:.0} without a host pipeline ({making} being made), {indirect:.0} indirect executions",
+                 making = crate::pipeline::making(),
+             );
++            crate::list::f7_report_indirect_drops(frames); // F7 (colour flashes)
+             crate::cardzones::report();
+             if let Some(report) = ON_EVERY_REPORT.get() {
+                 report();
+diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
+index 598fff6..1839fe0 100644
+--- a/crates/larp-gpu/src/list.rs
++++ b/crates/larp-gpu/src/list.rs
+@@ -2627,6 +2627,8 @@ extern "system" fn execute_indirect(
+     let counter = crate::resource::buffer_bytes(count).and_then(|(p, len)| indirect_address(p as u64, len, count_offset));
+     let mut ran = false;
+     let mut recording = None;
++    // F7 (colour flashes): the title pipeline and the reason of a refused one.
++    let mut f7_drop: Option<(usize, String)> = None;
+     if let ([[kind, ..]], Some((address, available))) = (args, address)
+         && (count.is_null() || counter.is_some())
+     {
+@@ -2639,6 +2641,7 @@ extern "system" fn execute_indirect(
+             if !ran {
+                 recording = Some((list.id(), s.indirect_binding()));
+                 list.trace_close(|| format!("indirect rejected kind={kind} stride={stride} max={max} available={available} binding={:?}", s.indirect_binding()));
++                f7_drop = Some((s.f7_pipeline(), crate::draw::f7_take_refused()));
+             }
+             if kind != DISPATCH {
+                 s.queried(list, ran);
+@@ -2657,6 +2660,7 @@ extern "system" fn execute_indirect(
+     }
+     crate::benchmark::dropped_draw();
+     INDIRECT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    f7_named_drop(f7_drop);
+     thread_local! {
+         static RECENT: [std::cell::Cell<Option<usize>>; 16] = const { [const { std::cell::Cell::new(None) }; 16] };
+     }
+@@ -2703,6 +2707,101 @@ fn indirect_address_rejects_invalid_ranges() {
+     assert_eq!(indirect_address(0x1001, 16, 0), None);
+ }
+ 
++// ---- F7 (colour flashes): indirect executions dropped, named ----
++
++/// F7. Indirect executions dropped since the last report, by what they ran and why: (programs,
++/// reason, count). Written only when one is dropped (a few a frame in the world on the phone).
++static F7_DROPS: std::sync::Mutex<Vec<(String, String, u64)>> = std::sync::Mutex::new(Vec::new());
++
++/// F7. Counts a dropped indirect execution by its programs and reason, and says the first of
++/// each once. `None`: the closure that records it did not run (its signature or argument
++/// buffer was not taken; that has its own line, said once per signature).
++fn f7_named_drop(dropped: Option<(usize, String)>) {
++    let (programs, why) = match dropped {
++        Some((pipeline, why)) => (
++            crate::pipeline::f7_programs_of(pipeline as This),
++            if why.is_empty() { "a reason not named (an emulated mesh path)".to_owned() } else { why },
++        ),
++        None => ("no program looked at".to_owned(), "its signature or argument buffer was not taken".to_owned()),
++    };
++    let mut drops = F7_DROPS.lock().unwrap_or_else(|e| e.into_inner());
++    if let Some(entry) = drops.iter_mut().find(|e| e.0 == programs && e.1 == why) {
++        entry.2 += 1;
++        return;
++    }
++    static SAID: std::sync::Mutex<Vec<(String, String)>> = std::sync::Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if said.len() < 256 && !said.iter().any(|e| e.0 == programs && e.1 == why) {
++        said.push((programs.clone(), why.clone()));
++        tracing::warn!(
++            programs = %programs,
++            why = %why,
++            "indirect execution: dropped (F7; said once per program and reason, counted per frame in the report)"
++        );
++    }
++    drop(said);
++    if drops.len() < 256 {
++        drops.push((programs, why, 1));
++    }
++}
++
++/// F7. The report's line of [`F7_DROPS`]: each program and reason with its drops per frame,
++/// the most first. Empty if nothing was dropped.
++fn f7_drops_text(drops: &[(String, String, u64)], frames: f64) -> String {
++    let mut sorted: Vec<&(String, String, u64)> = drops.iter().filter(|d| d.2 > 0).collect();
++    sorted.sort_by(|a, b| b.2.cmp(&a.2).then_with(|| a.0.cmp(&b.0)).then_with(|| a.1.cmp(&b.1)));
++    let frames = if frames > 0.0 { frames } else { 1.0 };
++    sorted
++        .iter()
++        .map(|(programs, why, n)| format!("{programs} {:.1} ({why})", *n as f64 / frames))
++        .collect::<Vec<_>>()
++        .join("; ")
++}
++
++/// F7. Says, with the frame line, the indirect executions dropped since the last report by
++/// program and reason, per frame, and starts the count again. Nothing when none was.
++pub(crate) fn f7_report_indirect_drops(frames: f64) {
++    let drops = std::mem::take(&mut *F7_DROPS.lock().unwrap_or_else(|e| e.into_inner()));
++    let text = f7_drops_text(&drops, frames);
++    if !text.is_empty() {
++        tracing::info!("indirect executions dropped per frame, by program and why (F7): {text}");
++    }
++}
++
++#[cfg(test)]
++mod f77_indirect_drops_tests {
++    use super::f7_drops_text;
++
++    fn entry(programs: &str, why: &str, n: u64) -> (String, String, u64) {
++        (programs.to_owned(), why.to_owned(), n)
++    }
++
++    #[test]
++    fn f77_drops_text_is_empty_without_drops() {
++        assert_eq!(f7_drops_text(&[], 10.0), "");
++        assert_eq!(f7_drops_text(&[entry("compute a", "x", 0)], 10.0), "");
++    }
++
++    #[test]
++    fn f77_drops_text_gives_per_frame_counts_the_most_first() {
++        let drops = [
++            entry("compute 5dc3b25986622949", "no host pipeline: the host refused it", 10),
++            entry("compute 6d7fe7745ab9c6d8", "its walks", 30),
++            entry("compute 559d9f0184e15fe3", "its walks", 10),
++        ];
++        assert_eq!(
++            f7_drops_text(&drops, 10.0),
++            "compute 6d7fe7745ab9c6d8 3.0 (its walks); compute 559d9f0184e15fe3 1.0 (its walks); \
++             compute 5dc3b25986622949 1.0 (no host pipeline: the host refused it)"
++        );
++    }
++
++    #[test]
++    fn f77_drops_text_takes_no_frames_as_one() {
++        assert_eq!(f7_drops_text(&[entry("compute a", "x", 4)], 0.0), "compute a 4.0 (x)");
++    }
++}
++
+ /// Indirect executions dropped since the last call.
+ pub(crate) fn take_indirect() -> u64 {
+     INDIRECT.swap(0, std::sync::atomic::Ordering::Relaxed)
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index ad2dca4..e10ff51 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -991,6 +991,24 @@ pub(crate) fn quad_pipeline<'a>(this: This) -> Option<&'a host::HostPipeline> {
+     make::ready(p.quad.get_or_init(|| make::shared(make::Pending::quad_of(&p.host))))
+ }
+ 
++/// F7. [`make::f7_made`] of a title pipeline (`Some(false)` for none set).
++pub(crate) fn f7_host_made(this: This) -> Option<bool> {
++    if this.is_null() {
++        return Some(false);
++    }
++    make::f7_made(&pipeline(this).host)
++}
++
++/// F7. A title pipeline's programs as the log names them ("compute 5dc3b25986622949"), or
++/// "no pipeline set".
++pub(crate) fn f7_programs_of(this: This) -> String {
++    if this.is_null() {
++        return "no pipeline set".to_owned();
++    }
++    let names: Vec<String> = pipeline(this).shaders.iter().map(|s| format!("{} {}", s.stage, s.hash)).collect();
++    if names.is_empty() { "no program".to_owned() } else { names.join(", ") }
++}
++
+ /// Host pipelines queued and not made yet.
+ pub(crate) fn making() -> u64 {
+     make::waiting()
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index ce70054..8366c6b 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -730,6 +730,12 @@ pub(crate) fn f7_why_none(p: &Pending) -> &'static str {
+     }
+ }
+ 
++/// F7. Whether a pipeline's host pipeline is made (`Some(true)`), refused or not translated
++/// (`Some(false)`), or still being made (`None`). One read.
++pub(crate) fn f7_made(p: &Pending) -> Option<bool> {
++    p.made.get().map(Option::is_some)
++}
++
+ /// Why a pipeline has no host pipeline (diagnostics): its shaders that do
+ /// not translate, else "refused" or "being made"; `None` if it has one.
+ #[cfg(feature = "diagnostics")]
+-- 
+2.43.0
+

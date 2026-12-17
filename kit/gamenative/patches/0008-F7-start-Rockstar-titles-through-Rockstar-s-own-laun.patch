@@ -1,0 +1,137 @@
+From 7611f039e75505bef959bed726041ab00d46a83f Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 19:00:00 +0000
+Subject: [PATCH] F7: start Rockstar titles through Rockstar's own launcher
+
+GameNative's Rockstar stand-in runs only in the official package. In the
+side-by-side build, Rockstar titles now skip it: no helper download, no
+stand-in sign-in, no stand-in cloud-save sync, and Bionic Steam starts
+the game's own bootstrap (PlayGTAV.exe), which starts Rockstar's genuine
+launcher. The official package keeps the stand-in.
+---
+ app/src/main/java/app/gamenative/PluviaApp.kt   |  2 ++
+ .../service/rockstar/RockstarLaunchSupport.kt   | 17 ++++++++++++++---
+ .../main/java/app/gamenative/ui/PluviaMain.kt   |  2 +-
+ .../app/gamenative/ui/model/MainViewModel.kt    |  2 +-
+ .../screen/library/appscreen/SteamAppScreen.kt  |  2 +-
+ .../ui/screen/xserver/XServerScreen.kt          |  4 ++--
+ 6 files changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/PluviaApp.kt b/app/src/main/java/app/gamenative/PluviaApp.kt
+index 3d26034..1e869bd 100644
+--- a/app/src/main/java/app/gamenative/PluviaApp.kt
++++ b/app/src/main/java/app/gamenative/PluviaApp.kt
+@@ -112,6 +112,8 @@ class PluviaApp : SplitCompatApplication() {
+         // F7: in the side-by-side build, keep a rolling copy of this app's own log in Download/F7,
+         // where it can be read on the phone without adb.
+         if (packageName.endsWith(".f7")) startF7LogCopy()
++        // F7: Rockstar titles start through Rockstar's own launcher (GameNative's stand-in runs only in app.gamenative).
++        app.gamenative.service.rockstar.RockstarLaunchSupport.genuineLauncherOnly = packageName.endsWith(".f7")
+ 
+         // Android's record of why the last process died, then any debug run it never finished.
+         DebugReportUtils.recovery = appScope.async {
+diff --git a/app/src/main/java/app/gamenative/service/rockstar/RockstarLaunchSupport.kt b/app/src/main/java/app/gamenative/service/rockstar/RockstarLaunchSupport.kt
+index f75423c..07f76a4 100644
+--- a/app/src/main/java/app/gamenative/service/rockstar/RockstarLaunchSupport.kt
++++ b/app/src/main/java/app/gamenative/service/rockstar/RockstarLaunchSupport.kt
+@@ -18,22 +18,33 @@ object RockstarLaunchSupport {
+ 
+     fun isRockstarTitle(gameDir: File) = RockstarHelperArchive.usesRockstar(gameDir)
+ 
++    /**
++     * F7: start the game's own bootstrap, so Rockstar's genuine launcher signs in, checks the
++     * licence and starts the game, in place of GameNative's stand-in (which runs only in the
++     * official package). Set once at app start; the side-by-side build turns it on.
++     */
++    @Volatile
++    var genuineLauncherOnly: Boolean = false
++
++    /** A Rockstar title that GameNative's stand-in starts in this build. */
++    fun servedByStandIn(gameDir: File) = !genuineLauncherOnly && isRockstarTitle(gameDir)
++
+     /**
+      * An Epic copy goes through the stand-in only when its metadata names the title's Epic client
+      * and the installed helper can link Epic accounts; otherwise it starts its own executable.
+      */
+     fun servesEpicCopy(filesDir: File, installDir: File): Boolean =
+-        isRockstarTitle(installDir) && RockstarHelperArchive.supportsEpicCopies(filesDir) &&
++        servedByStandIn(installDir) && RockstarHelperArchive.supportsEpicCopies(filesDir) &&
+             RockstarTitleMetadata.find(installDir)?.let { RockstarTitleMetadata.parse(it) }?.epic != null
+ 
+     /** An Epic copy whose metadata names the title's Epic client: the launch that needs the helper downloaded. */
+     fun epicCopyNeedsHelper(gameId: Int): Boolean =
+         EpicService.getEpicGameOf(gameId)?.installPath?.takeIf { it.isNotEmpty() }?.let(::File)
+-            ?.let { isRockstarTitle(it) && RockstarTitleMetadata.find(it)?.let { file -> RockstarTitleMetadata.parse(file) }?.epic != null } == true
++            ?.let { servedByStandIn(it) && RockstarTitleMetadata.find(it)?.let { file -> RockstarTitleMetadata.parse(file) }?.epic != null } == true
+ 
+     fun servedSteamLaunch(container: Container, gameId: Int): Pair<File, RockstarStore>? =
+         if (container.isLaunchHeadlessSteam || container.isLaunchBionicSteam) {
+-            File(SteamService.getAppDirPath(gameId)).takeIf(::isRockstarTitle)?.let { it to RockstarStore.Steam(gameId) }
++            File(SteamService.getAppDirPath(gameId)).takeIf(::servedByStandIn)?.let { it to RockstarStore.Steam(gameId) }
+         } else {
+             null
+         }
+diff --git a/app/src/main/java/app/gamenative/ui/PluviaMain.kt b/app/src/main/java/app/gamenative/ui/PluviaMain.kt
+index 2081dd3..9bbb1ff 100644
+--- a/app/src/main/java/app/gamenative/ui/PluviaMain.kt
++++ b/app/src/main/java/app/gamenative/ui/PluviaMain.kt
+@@ -3536,7 +3536,7 @@ fun preLaunchApp(
+         ) {
+             try {
+                 val rockstarGameDir = File(SteamService.getAppDirPath(gameId))
+-                if (RockstarLaunchSupport.isRockstarTitle(rockstarGameDir)) {
++                if (RockstarLaunchSupport.servedByStandIn(rockstarGameDir)) {
+                     val rockstarPreference = when (rockstarPreferredSave) {
+                         SaveLocation.Local -> RockstarCloudPreference.LOCAL
+                         SaveLocation.Remote -> RockstarCloudPreference.REMOTE
+diff --git a/app/src/main/java/app/gamenative/ui/model/MainViewModel.kt b/app/src/main/java/app/gamenative/ui/model/MainViewModel.kt
+index f0f9881..222abd4 100644
+--- a/app/src/main/java/app/gamenative/ui/model/MainViewModel.kt
++++ b/app/src/main/java/app/gamenative/ui/model/MainViewModel.kt
+@@ -1049,7 +1049,7 @@ class MainViewModel @Inject constructor(
+         try {
+             withContext(Dispatchers.IO) {
+                 val gameDir = File(SteamService.getAppDirPath(gameId))
+-                if (!app.gamenative.service.rockstar.RockstarLaunchSupport.isRockstarTitle(gameDir)) return@withContext
++                if (!app.gamenative.service.rockstar.RockstarLaunchSupport.servedByStandIn(gameDir)) return@withContext
+                 val container = ContainerUtils.getContainer(context, appId)
+                 app.gamenative.service.rockstar.RockstarCloudSavesManager.syncAfterExit(context, container, gameDir)
+             }
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
+index 2f42d89..420dc39 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
+@@ -860,7 +860,7 @@ class SteamAppScreen : BaseAppScreen() {
+                 container?.isLaunchHeadlessSteam == true && EaLaunchSupport.isEaTitle(gameId, gameDir) ->
+                     CloudSaveBackupManager.PROVIDER_EA
+                 container != null && (container.isLaunchHeadlessSteam || container.isLaunchBionicSteam) &&
+-                    RockstarLaunchSupport.isRockstarTitle(gameDir) ->
++                    RockstarLaunchSupport.servedByStandIn(gameDir) ->
+                     CloudSaveBackupManager.PROVIDER_ROCKSTAR
+                 container != null && UbisoftLaunchSupport.servesLaunch(container, gameDir) ->
+                     CloudSaveBackupManager.PROVIDER_UBISOFT
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 13775e2..bbb66be 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -5522,7 +5522,7 @@ private fun getWineStartCommand(
+             // The native libsteamclient.so is already running in the Android process
+             // and will monitor the game via nativeWaitAppExit.
+             val appDirPath = SteamService.getAppDirPath(gameId)
+-            val isRockstar = RockstarLaunchSupport.isRockstarTitle(File(appDirPath))
++            val isRockstar = RockstarLaunchSupport.servedByStandIn(File(appDirPath))
+             val isUbisoft = usesUbisoftStandIn(File(appDirPath))
+             val originalExe by lazy { container.executablePath.ifEmpty { SteamService.getInstalledExe(gameId) } }
+             val exePath = when {
+@@ -5561,7 +5561,7 @@ private fun getWineStartCommand(
+             // arguments and working dir; a user-chosen exe in the container wins,
+             // and keeps the config's arguments only when it is the same executable.
+             val isEaLaunch = EaLaunchSupport.isEaTitle(gameId, File(appDirPath))
+-            val isRockstar = RockstarLaunchSupport.isRockstarTitle(File(appDirPath))
++            val isRockstar = RockstarLaunchSupport.servedByStandIn(File(appDirPath))
+             realSteamRockstarDirectory = if (isRockstar) File(appDirPath) else null
+             // The prefix pattern can be unpacked after the pre-launch step and replaces the registry files.
+             if (!isEaLaunch && UbisoftLaunchSupport.isUbisoftTitle(File(appDirPath))) {
+-- 
+2.43.0
+

@@ -1,0 +1,933 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 08:36:37 +0000
+Subject: [PATCH 31/32] lower, f64_as_f32, by_hash, pipeline: the console's
+ wave sums of doubles in single precision, by variable (F7)
+
+LARP_F7_F64_AS_F32 (1, or programs by hash; off unless set): a program whose
+code holds v_add_f64 that the variable takes has its wave sums of doubles
+(the console compiler's expansion of WaveActiveSum of a double, the only
+double-precision code the translator takes besides v_cvt_f32_f64, which
+needs no host double) translated with no host double: each lane's double
+rounded to the nearest f32 (to nearest even, by the integer code of
+v_cvt_f32_f64), the f32 wave sum, the f32 sum of the two host waves' sums
+where two host waves make one console wave, and the f32 widened back to the
+two words of a double exactly. Its DXIL then holds no double type or
+operation and sets neither the Doubles shader flag nor SFI0 bit 0x1, so a
+host without shaderFloat64 can make its pipeline (5dc3b25986622949 and
+6f225b641c5b0708, the water's transmission programs, are refused on the
+phone for FP64 operations). A sum keeps 24 significant bits instead of 53.
+
+The shader cache keys only the programs it changes on it (rules_for, tag 12);
+with it unset no key or translation moves (a test program's DXIL is
+byte-identical to b1c3f9b's). It is not runtime-only, so the pipeline blobs'
+identity takes it. When set, the start says so with the ray query policy, and
+the first pipeline of each program it changes says so once. Untested on the
+phone.
+---
+ crates/larp-gpu/src/host.rs                |   1 +
+ crates/larp-gpu/src/pipeline/host.rs       |  77 ++++++
+ crates/larp-shader/src/emit/bitcode/opt.rs | 126 +++++++++
+ crates/larp-shader/src/emit/by_hash.rs     |   6 +
+ crates/larp-shader/src/emit/f64_as_f32.rs  | 266 +++++++++++++++++++
+ crates/larp-shader/src/emit/lower.rs       | 284 ++++++++++++++-------
+ crates/larp-shader/src/emit/mod.rs         |   1 +
+ crates/larp-shader/src/lib.rs              |   4 +-
+ 8 files changed, 668 insertions(+), 97 deletions(-)
+ create mode 100644 crates/larp-shader/src/emit/f64_as_f32.rs
+
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index b432cbc..f04c2fc 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -2564,6 +2564,7 @@ fn require_ray_queries(device: &ID3D12Device) -> windows::core::Result<()> {
+     larp_shader::emit::sites::set_host_no_rt(no_rt);
+     tracing::info!(?tier, no_rt, rt_miss = larp_shader::emit::sites::missed(), "host ray query policy");
+     crate::rt::miss_walks_said();
++    crate::pipeline::host::f64_as_f32_start();
+     Ok(())
+ }
+ 
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index e4cafeb..eeb473f 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -1178,6 +1178,81 @@ fn mesh_replacement_retry_does_not_retry_abort_or_device_removed() {
+     assert!(!mesh_replacement_retry(windows::core::HRESULT(0x887A0005u32 as i32)));
+ }
+ 
++/// F7 (`LARP_F7_F64_AS_F32`). A stage whose translation (not a replacement) has the
++/// console's double-precision wave sums in single precision
++/// (`larp_shader::emit::f64_as_f32::lowered`): its DXIL holds no double, so a host without
++/// `shaderFloat64` takes it. Said once for each program.
++fn f64_as_f32_said(shader: &Shader, translated: &Translated) {
++    if translated.replaced || !larp_shader::emit::f64_as_f32::lowered(shader.container()) {
++        return;
++    }
++    static SAID: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if !said.iter().any(|h| *h == shader.hash) {
++        said.push(shader.hash.clone());
++        tracing::warn!(
++            hash = %shader.hash,
++            stage = shader.stage,
++            "host pipeline: a program's wave sums of doubles are translated in single precision \
++             (LARP_F7_F64_AS_F32; untested on the phone): its DXIL holds no double"
++        );
++    }
++}
++
++/// F7. The start line of `LARP_F7_F64_AS_F32` ([`f64_as_f32_text`]), said once at the start
++/// (`crate::host`, with the host's ray query policy) when it is set; a warning when it is not
++/// understood.
++pub(crate) fn f64_as_f32_start() {
++    match f64_as_f32_text(larp_shader::emit::f64_as_f32::f64_as_f32()) {
++        Some(Ok(text)) => tracing::info!("{text}"),
++        Some(Err(text)) => tracing::warn!("{text}"),
++        None => {}
++    }
++}
++
++/// F7. What the start says of `LARP_F7_F64_AS_F32` as `asked`: nothing when it is off; a
++/// warning's text when it is not understood (it is off then).
++fn f64_as_f32_text(
++    asked: &Result<larp_shader::emit::f64_as_f32::F64AsF32, String>,
++) -> Option<Result<String, String>> {
++    use larp_shader::emit::f64_as_f32::F64AsF32;
++    const WHAT: &str = "has the console's wave sums of doubles (v_add_f64) translated in single precision: \
++         each lane's double rounded to the nearest f32, the f32 wave sum, the result widened back to a \
++         double exactly, so its DXIL holds no double and a host without shaderFloat64 can make its \
++         pipeline. A sum keeps 24 significant bits instead of 53. A program the variable changes is \
++         translated again once (the shader cache keys it on the variable); a replaced program and every \
++         other one are as they were";
++    match asked {
++        Ok(F64AsF32::Off) => None,
++        Ok(F64AsF32::All) => Some(Ok(format!(
++            "host pipeline: LARP_F7_F64_AS_F32=1 (untested on the phone): each program whose code holds v_add_f64 {WHAT}"
++        ))),
++        Ok(F64AsF32::Only(only)) => {
++            let names = only.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(",");
++            Some(Ok(format!(
++                "host pipeline: LARP_F7_F64_AS_F32 names programs (untested on the phone): {names}; each of them \
++                 whose code holds v_add_f64 {WHAT}"
++            )))
++        }
++        Err(why) => Some(Err(format!(
++            "host pipeline: LARP_F7_F64_AS_F32 is not understood and is off ({why}; 1, or programs' hashes of 16 \
++             hex digits with commas between)"
++        ))),
++    }
++}
++
++#[test]
++fn f78_f64_as_f32_start_line_only_when_set() {
++    use larp_shader::emit::f64_as_f32::{F64AsF32, parse};
++    assert_eq!(f64_as_f32_text(&Ok(F64AsF32::Off)), None);
++    assert_eq!(f64_as_f32_text(&parse(None)), None);
++    let all = f64_as_f32_text(&parse(Some("1"))).unwrap().unwrap();
++    assert!(all.contains("LARP_F7_F64_AS_F32=1 (untested on the phone)"), "{all}");
++    let named = f64_as_f32_text(&parse(Some("5dc3b25986622949, 6F225B641C5B0708"))).unwrap().unwrap();
++    assert!(named.contains("5dc3b25986622949,6f225b641c5b0708;"), "{named}");
++    assert!(f64_as_f32_text(&parse(Some("5dc3b259"))).unwrap().is_err());
++}
++
+ impl HostPipeline {
+     /// A host pipeline for vertex and pixel shaders with the graphics
+     /// state `g`, or for one compute shader. With `quad`, the quad mask
+@@ -1320,6 +1395,7 @@ impl HostPipeline {
+                     fallback: fallback && !stage_quad && shader.translated().is_some_and(|t| t.replaced),
+                     plan: Plan::of(translated).into(),
+                 };
++                f64_as_f32_said(shader, translated);
+                 mesh_stage_root(
+                     t, visibility, params, ranges, samplers,
+                     &mut stage.user_data, &mut stage.root_cbvs, &mut stage.root_srvs, &mut stage.root_uavs,
+@@ -1818,6 +1894,7 @@ impl HostPipeline {
+                 fallback: stage_fallback,
+                 plan: translated.plan(),
+             };
++            f64_as_f32_said(shader, translated);
+             let dwords = t.user_data_dwords();
+             if dwords > 0 {
+                 stage.user_data = Some((params.len() as u32, dwords));
+diff --git a/crates/larp-shader/src/emit/bitcode/opt.rs b/crates/larp-shader/src/emit/bitcode/opt.rs
+index 2128fd6..f728042 100644
+--- a/crates/larp-shader/src/emit/bitcode/opt.rs
++++ b/crates/larp-shader/src/emit/bitcode/opt.rs
+@@ -8320,6 +8320,132 @@ mod tests {
+         }
+     }
+ 
++    /// F7 (`LARP_F7_F64_AS_F32`): the integer graphs of `f64_bits_to_f32` and
++    /// `f32_bits_to_f64` evaluated with the loads of the pointers in `inputs` as their values.
++    fn eval_words(m: &Module, v: V, inputs: &[(V, u32)]) -> u32 {
++        if let Some((_, k)) = m.int_k(v) {
++            return k as u32;
++        }
++        let eval = |v| eval_words(m, v, inputs);
++        match instruction(m, v) {
++            &Op::Load(p) => inputs.iter().find(|(q, _)| *q == p).expect("a load of an input").1,
++            &Op::Cast(Cast::Bitcast, x) => eval(x),
++            &Op::Cast(Cast::UiToFp, x) => (eval(x) as f32).to_bits(),
++            &Op::Bin(op, a, b) => {
++                let (a, b) = (eval(a), eval(b));
++                match op {
++                    Bin::Add => a.wrapping_add(b),
++                    Bin::Sub => a.wrapping_sub(b),
++                    Bin::And => a & b,
++                    Bin::Or => a | b,
++                    Bin::LShr => a.checked_shr(b).expect("a shift below 32"),
++                    Bin::Shl => a.checked_shl(b).expect("a shift below 32"),
++                    _ => panic!("unexpected binary operation {op:?}"),
++                }
++            }
++            &Op::Cmp(p, a, b) => {
++                let (a, b) = (eval(a), eval(b));
++                u32::from(match p {
++                    pred::EQ => a == b,
++                    pred::NE => a != b,
++                    pred::IUGE => a >= b,
++                    pred::IUGT => a > b,
++                    pred::IULT => a < b,
++                    _ => panic!("unexpected comparison {p}"),
++                })
++            }
++            &Op::Select(c, a, b) => eval(if eval(c) != 0 { a } else { b }),
++            op => panic!("unexpected instruction {op:?}"),
++        }
++    }
++
++    /// The two lowerings' graphs: `(bits, lo, hi)` input pointers, the f32 of the double
++    /// `(lo, hi)`, and the double words `(lo, hi)` of the f32 `bits`.
++    fn f78_f64_graphs() -> (Shader, [V; 3], V, (V, V)) {
++        let mut s = Shader::new(false);
++        let b = s.entry;
++        let ptrs = [s.m.global("bits", s.t.i32, 3), s.m.global("lo", s.t.i32, 3), s.m.global("hi", s.t.i32, 3)];
++        let [bits, lo, hi] = ptrs.map(|p| s.m.load(b, p));
++        let narrow = crate::emit::lower::f64_bits_to_f32(&mut s, b, lo, hi);
++        let wide = crate::emit::lower::f32_bits_to_f64(&mut s, b, bits);
++        (s, ptrs, narrow, wide)
++    }
++
++    /// The f32s the tests take: every class, the edges of each and a spread of the rest.
++    fn f78_f64_floats() -> Vec<u32> {
++        let mut all = vec![
++            0, 0x8000_0000, 1, 0x8000_0001, 0x0040_0000, 0x007F_FFFF, 0x807F_FFFF, 0x0080_0000,
++            0x3F80_0000, 0xBF80_0000, 0x3F80_0001, 0x7F7F_FFFF, 0xFF7F_FFFF, 0x7F80_0000,
++            0xFF80_0000, 0x7FC0_0000, 0xFFC0_0000, 0x7F80_0001, 0x7FBF_FFFF, 0x7FFF_FFFF,
++        ];
++        all.extend((0..=u32::MAX).step_by(65_521));
++        all
++    }
++
++    #[test]
++    fn f78_f64_f32_to_double_words_is_exact() {
++        let (s, [bits_p, _, _], _, (lo, hi)) = f78_f64_graphs();
++        for bits in f78_f64_floats() {
++            let words = (eval_words(&s.m, lo, &[(bits_p, bits)]), eval_words(&s.m, hi, &[(bits_p, bits)]));
++            let x = f32::from_bits(bits);
++            let want = if x.is_nan() {
++                // The payload in the top fraction bits, the quiet bit with it.
++                let m = bits & 0x007F_FFFF;
++                (m << 29, (bits & 0x8000_0000) | 0x7FF0_0000 | m >> 3)
++            } else {
++                let d = f64::from(x).to_bits();
++                (d as u32, (d >> 32) as u32)
++            };
++            assert_eq!(words, want, "f32 {bits:#010x}");
++        }
++    }
++
++    #[test]
++    fn f78_f64_double_words_to_f32_round_to_nearest_even() {
++        let (s, [bits_p, lo_p, hi_p], narrow, (lo, hi)) = f78_f64_graphs();
++        let narrow_of = |d: u64| eval_words(&s.m, narrow, &[(lo_p, d as u32), (hi_p, (d >> 32) as u32)]);
++        // Each f32 taken, through its double words, comes back as it was (NaNs quiet).
++        for bits in f78_f64_floats() {
++            let d = u64::from(eval_words(&s.m, hi, &[(bits_p, bits)])) << 32
++                | u64::from(eval_words(&s.m, lo, &[(bits_p, bits)]));
++            let want = if f32::from_bits(bits).is_nan() { bits | 0x0040_0000 } else { bits };
++            assert_eq!(narrow_of(d), want, "f32 {bits:#010x} as double {d:#018x}");
++        }
++        // Doubles between f32s, ties, overflow and underflow, against Rust's own rounding.
++        let mut cases: Vec<u64> = vec![
++            1.0f64.to_bits() + (1 << 28),          // half an f32 ulp above 1: tie, to even (1.0)
++            1.0f64.to_bits() + (3 << 28),          // a tie above an odd one: up
++            1.0f64.to_bits() + (1 << 28) + 1,      // just past the tie: up
++            f64::from(f32::MAX).to_bits() + (1 << 28), // the tie above the largest f32: infinity
++            f64::from(f32::MAX).to_bits() + (1 << 28) - 1,
++            1e39f64.to_bits(), (-1e39f64).to_bits(), f64::MAX.to_bits(), f64::MIN_POSITIVE.to_bits(),
++            2f64.powi(-150).to_bits(),             // half the least subnormal: tie, to 0
++            (2f64.powi(-150) * 1.5).to_bits(),     // up to the least subnormal
++            (-2f64.powi(-150) * 1.000001).to_bits(),
++            2f64.powi(-151).to_bits(), 1e-300f64.to_bits(),
++            (2f64.powi(-127) * 1.75).to_bits(),    // inside the subnormals
++            (2f64.powi(-126) * (1.0 - 2f64.powi(-25))).to_bits(), // rounds up to the least normal
++            0, 1 << 63, 0x7FF0_0000_0000_0000, 0xFFF0_0000_0000_0000, 1,
++        ];
++        let mut x: u64 = 0x9E37_79B9_7F4A_7C15;
++        for _ in 0..200_000 {
++            x ^= x << 13;
++            x ^= x >> 7;
++            x ^= x << 17;
++            cases.push(x);
++        }
++        for d in cases {
++            let f = f64::from_bits(d);
++            let want = if f.is_nan() {
++                let hi = (d >> 32) as u32;
++                (hi & 0x8000_0000) | 0x7FC0_0000 | (hi & 0x000F_FFFF) << 3 | (d as u32) >> 29
++            } else {
++                (f as f32).to_bits()
++            };
++            assert_eq!(narrow_of(d), want, "double {d:#018x}");
++        }
++    }
++
+     #[test]
+     fn every_f32_class_mask_matches_the_gcn_bits() {
+         use crate::emit::lower::emit_float_class;
+diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
+index aea7a9a..8a91a55 100644
+--- a/crates/larp-shader/src/emit/by_hash.rs
++++ b/crates/larp-shader/src/emit/by_hash.rs
+@@ -640,6 +640,12 @@ pub fn rules_for(container: &[u8]) -> [u8; 32] {
+         f.u64(11);
+         any = true;
+     }
++    // F7 (`LARP_F7_F64_AS_F32`, tag 12): likewise, only for a program whose double-precision
++    // wave sums it lowers in single precision.
++    if super::f64_as_f32::lowered_in(h, &c) {
++        f.u64(12);
++        any = true;
++    }
+     if any { *f.0.finalize().as_bytes() } else { NO_RULES }
+ }
+ 
+diff --git a/crates/larp-shader/src/emit/f64_as_f32.rs b/crates/larp-shader/src/emit/f64_as_f32.rs
+new file mode 100644
+index 0000000..4e1189b
+--- /dev/null
++++ b/crates/larp-shader/src/emit/f64_as_f32.rs
+@@ -0,0 +1,266 @@
++//! F7: `LARP_F7_F64_AS_F32` (1, or programs by hash; off unless set). The console's
++//! double-precision float operations translated in single precision, so that a program's DXIL
++//! holds no 64-bit float type or operation and declares no doubles. A host whose Vulkan
++//! driver has no `shaderFloat64` (Turnip on the Adreno 830) refuses a pipeline whose DXIL
++//! uses doubles: vkd3d-proton names FP64 operations and the pipeline is never made (the
++//! water's two transmission programs, 5dc3b25986622949 and 6f225b641c5b0708).
++//!
++//! What of the console's double precision the translator takes:
++//! - `v_add_f64` only as a step of a wave sum inside a whole-wave section (`wave.rs`,
++//!   `Sym::Red64F`, `Shape::ActiveF64`: the console compiler's expansion of an HLSL
++//!   `WaveActiveSum` of a `double`), lowered by `Lower::active_f64_sum` to `makeDouble`,
++//!   `waveActiveOp.f64` and `splitDouble`, plus a double `fadd` of the two host waves' sums
++//!   where two host waves make one console wave. These are the only doubles the translator
++//!   writes, and the only place it declares them (the `Doubles` shader flag, `SFI0` bit 0x1).
++//!   With a console wave of 32 on a host of 64-lane waves, `Shader::wave32_op` adds a
++//!   `makeDouble` of zero for the half of the host wave that is not this console wave's.
++//! - `v_cvt_f32_f64`, lowered with integer operations ([`super::lower::f64_bits_to_f32`]),
++//!   and the double inline constants of its operand: no host double.
++//! - Nothing else: every other `*_f64` instruction (`v_mul_f64`, `v_fma_f64`, `v_cvt_f64_*`,
++//!   `v_rcp_f64`, `v_sqrt_f64`, `v_cmp_*_f64`, `v_add_f64` outside a wave sum, ...) is
++//!   refused by name, and the program does not translate, with or without the variable.
++//!
++//! With the variable taking a program, its wave sums of doubles are lowered as each lane's
++//! double rounded to the nearest f32, the f32 wave sum of those (and the f32 sum of the two
++//! host waves' sums), and that f32 widened back to a double's two words exactly
++//! (`Lower::active_f64_sum_as_f32`). A double that an f32 holds exactly goes in unchanged;
++//! the sum has 24 significant bits instead of 53, and doubles beyond the f32 range become
++//! infinities (below it, zeros or subnormals).
++
++use super::sites::{MissWalks, miss_walks_takes, parse_miss_walks};
++
++/// What `LARP_F7_F64_AS_F32` asks: [`MissWalks::Off`], [`MissWalks::All`] (`1`) or
++/// [`MissWalks::Only`] the programs it names by hash.
++pub type F64AsF32 = MissWalks;
++
++/// `LARP_F7_F64_AS_F32` as it is written, by the rules of `LARP_F7_MISS_WALKS`: unset, empty
++/// or `0`/`off`/`false`/`no` is off; `1`/`on`/`true`/`yes` is every program; else programs by
++/// hash, 16 hex digits each, with commas between. Anything else is an error (off; `larp-gpu`
++/// says so at the start).
++pub fn parse(asked: Option<&str>) -> Result<F64AsF32, String> {
++    parse_miss_walks(asked)
++}
++
++/// `LARP_F7_F64_AS_F32` (opt-in, default off), read once. It changes translations: the
++/// shader cache keys each program it changes on it ([`crate::emit::rules_for`], tag 12), and
++/// no other program's key moves, so with it unset every key is as it was without it.
++pub fn f64_as_f32() -> &'static Result<F64AsF32, String> {
++    static ASKED: std::sync::OnceLock<Result<F64AsF32, String>> = std::sync::OnceLock::new();
++    ASKED.get_or_init(|| parse(std::env::var("LARP_F7_F64_AS_F32").ok().as_deref()))
++}
++
++/// Whether the translation of program `hash` lowers its wave sums of doubles in single
++/// precision (`Lower::active_f64_sum_as_f32`).
++pub(crate) fn of(hash: u64) -> bool {
++    #[cfg(test)]
++    if let Some(on) = TEST_F64_AS_F32.get() {
++        return on;
++    }
++    miss_walks_takes(f64_as_f32(), hash)
++}
++
++#[cfg(test)]
++thread_local! {
++    /// Tests: [`of`] for every program on this thread, whatever the variable says.
++    pub(super) static TEST_F64_AS_F32: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
++}
++
++/// Whether console code holds `v_add_f64`, the one double-precision instruction whose
++/// translation writes host doubles (as a wave sum; anywhere else it is refused).
++pub(crate) fn has_f64_add(code: &[u8]) -> bool {
++    crate::gfx10::decode(code).is_ok_and(|insts| insts.iter().any(|i| i.name() == Some("v_add_f64")))
++}
++
++/// Whether the translation of the program in `container` has its double-precision wave sums
++/// lowered in single precision: the variable takes it, and its code holds `v_add_f64`.
++/// False for any program when the variable is unset (one read of a `OnceLock`, no look at
++/// the container).
++pub fn lowered(container: &[u8]) -> bool {
++    if matches!(f64_as_f32(), Ok(MissWalks::Off) | Err(_)) {
++        return false;
++    }
++    crate::Container::parse(container).is_ok_and(|c| lowered_in(super::by_hash::hash(&c), &c))
++}
++
++/// [`lowered`] of the parsed container `c`, whose hash is `hash`.
++pub(super) fn lowered_in(hash: u64, c: &crate::Container) -> bool {
++    of(hash) && super::translated_program(c).is_ok_and(|p| has_f64_add(&p.code))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::{MissWalks, TEST_F64_AS_F32, has_f64_add, parse};
++    use crate::emit::sites::miss_walks_takes;
++    use crate::ShaderError;
++    use crate::emit::HostShader;
++    use crate::native::{ComputeIo, HwStage, NativeProgram, ResourceType, RootParam, RootType, StageIo, UsedResource};
++
++    const S_ENDPGM: u32 = 0xBF81_0000;
++    const EXEC_LO: u32 = 126;
++    const TV_TILED: u64 = 0x5dc3_b259_8662_2949;
++    const TV_LOCAL_LIGHTS: u64 = 0x6f22_5b64_1c5b_0708;
++
++    #[test]
++    fn f78_f64_variable_is_off_unless_set() {
++        for asked in [None, Some(""), Some("0"), Some("off"), Some("No")] {
++            assert_eq!(parse(asked), Ok(MissWalks::Off), "{asked:?}");
++            assert!(!miss_walks_takes(&parse(asked), TV_TILED));
++        }
++        assert_eq!(parse(Some("1")), Ok(MissWalks::All));
++        let named = parse(Some("5dc3b25986622949, 6F225B641C5B0708"));
++        assert_eq!(named, Ok(MissWalks::Only(vec![TV_TILED, TV_LOCAL_LIGHTS])));
++        assert!(miss_walks_takes(&named, TV_LOCAL_LIGHTS));
++        assert!(!miss_walks_takes(&named, 0xcad2_edef_5ece_a3ba));
++        assert!(parse(Some("5dc3b259")).is_err());
++    }
++
++    /// VOP3 (GFX10) `op vdst, src0, src1, src2` (sources as operand codes: 256 + n is vn).
++    fn vop3(op: u32, vdst: u32, src: [u32; 3]) -> [u32; 2] {
++        [0xD400_0000 | op << 16 | vdst, src[0] | src[1] << 9 | src[2] << 18]
++    }
++
++    /// `v_mov_b32_dpp vdst, vsrc row_xmask:n` (every row and bank).
++    fn mov_xmask(vdst: u32, vsrc: u32, n: u32) -> [u32; 2] {
++        [0x7E00_0000 | vdst << 17 | 0x01 << 9 | 0xFA, vsrc | (0x160 | n) << 8 | 0xF << 24 | 0xF << 28]
++    }
++
++    /// A console compute program of one wave (64 lanes with `wave64`, else 32) whose lanes
++    /// each hold the double `(v1, v2)` = `(0, 0x3FF0_0000 + lane << 12)` (1.0 and up, each
++    /// exact in an f32), summed over the wave as the console compiler expands
++    /// `WaveActiveSum` of a `double`: the identity into the inactive lanes with
++    /// `v_cndmask_b32`, `row_xmask` steps of `v_add_f64` within each row of 16, the rows' sums
++    /// read with `v_readlane_b32` and added. Both words of the sum are stored at bytes 0 and
++    /// 4, and the sum as an f32 (`v_cvt_f32_f64`) at byte 8.
++    fn wave_sum_code(wave64: bool) -> Vec<u8> {
++        let v = |n: u32| 256 + n;
++        let mut w: Vec<u32> = Vec::new();
++        // s_mov_b32 s5, 0; s_load_dwordx4 s[8:11], s[4:5]: the buffer view.
++        w.push(0xBE80_0000 | 5 << 16 | 0x03 << 8 | 0x80);
++        w.extend([0x3D << 26 | 0x02 << 18 | 8 << 6 | (4 >> 1), 125 << 25]);
++        // v1 = 0; v2 = 0x3FF00000 + (v0 << 12) (v_lshlrev_b32 v3, 12, v0; v_add_nc_u32 v2, lit, v3)
++        w.push(0x7E00_0200 | 1 << 17 | 128);
++        w.push(0x1A << 25 | 3 << 17 | (128 + 12));
++        w.extend([0x25 << 25 | 2 << 17 | 3 << 9 | 0xFF, 0x3FF0_0000]);
++        // s_or_saveexec_b32 s20, -1 (b64: s[20:21])
++        w.push(0xBE80_0000 | 20 << 16 | (if wave64 { 0x25 } else { 0x3D }) << 8 | 193);
++        // v_cndmask_b32 v3, 0, v1, s20; v_cndmask_b32 v4, 0, v2, s20
++        w.extend(vop3(0x101, 3, [128, v(1), 20]));
++        w.extend(vop3(0x101, 4, [128, v(2), 20]));
++        for n in [1, 2, 4, 8] {
++            w.extend(mov_xmask(5, 3, n));
++            w.extend(mov_xmask(6, 4, n));
++            // v_add_f64 v[3:4], v[3:4], v[5:6]
++            w.extend(vop3(0x164, 3, [v(3), v(5), 0]));
++        }
++        // v_readlane_b32 s24, v3, 0; s25, v4, 0; s26, v3, 16; s27, v4, 16 (and rows 2, 3)
++        let rows: &[u32] = if wave64 { &[0, 16, 32, 48] } else { &[0, 16] };
++        for (k, &lane) in rows.iter().enumerate() {
++            let sdst = 24 + 2 * k as u32;
++            w.extend(vop3(0x360, sdst, [v(3), 128 + lane, 0]));
++            w.extend(vop3(0x360, sdst + 1, [v(4), 128 + lane, 0]));
++        }
++        // v_add_f64 v[3:4], s[24:25], s[26:27] (wave64: v[7:8] of s[28:31], then v[3:4] += v[7:8])
++        w.extend(vop3(0x164, 3, [24, 26, 0]));
++        if wave64 {
++            w.extend(vop3(0x164, 7, [28, 30, 0]));
++            w.extend(vop3(0x164, 3, [v(3), v(7), 0]));
++        }
++        // s_mov_b32 exec_lo, s20 (s_mov_b64 exec, s[20:21])
++        w.push(0xBE80_0000 | EXEC_LO << 16 | (if wave64 { 0x04 } else { 0x03 }) << 8 | 20);
++        // v_cvt_f32_f64 v5, v[3:4] (VOP1 0x0f)
++        w.push(0x7E00_0000 | 5 << 17 | 0x0F << 9 | v(3));
++        // buffer_store_dword v3, v4 and v5, off, s[8:11], 0 at offsets 0, 4 and 8
++        for (k, vdata) in [3, 4, 5].into_iter().enumerate() {
++            w.extend([0x38 << 26 | 0x1C << 18 | 4 * k as u32, 0x80 << 24 | (8 >> 2) << 16 | vdata << 8]);
++        }
++        w.push(S_ENDPGM);
++        w.iter().flat_map(|w| w.to_le_bytes()).collect()
++    }
++
++    /// [`wave_sum_code`] translated as the variable would have it for the program (`as_f32`;
++    /// `None`: as with it unset), on a host of 32-lane waves with `host32` (`None`: the
++    /// tests' default host), with the DXIL operations the translation called.
++    fn wave_sum(wave64: bool, host32: Option<bool>, as_f32: Option<bool>) -> (Result<HostShader, ShaderError>, Vec<String>) {
++        let lanes = if wave64 { 64 } else { 32 };
++        let native = NativeProgram {
++            stage: HwStage::Cs,
++            wave64,
++            vgprs: 12,
++            layout: vec![
++                RootParam { root: RootType::Constants, table_offset_dwords: 0, sgprs: 4, base_register: 0, user_data: 0, slot: 0 },
++                RootParam { root: RootType::Table, table_offset_dwords: 0, sgprs: 1, base_register: 0, user_data: 4, slot: 1 },
++            ],
++            used: vec![UsedResource {
++                kind: ResourceType::Uav,
++                root: RootType::Table,
++                table_offset_dwords: 0,
++                lower_bound: 0,
++                stride: 0,
++                dwords: 4,
++                user_data: 4,
++                slot: 1,
++            }],
++            io: StageIo::Cs(ComputeIo { rsrc2: 5 << 1, threads: [lanes, 1, 1] }),
++            code: wave_sum_code(wave64),
++        };
++        let p = crate::ir::build(&native.code, native.wave64, native.vgprs).expect("ir::build");
++        let st = crate::structure::structure(&p).expect("structure");
++        let res = crate::resource::track(&p, &native.layout, native.stage, Some(&st)).expect("resource::track");
++        let io = crate::io::raise(&p, &native).expect("io::raise");
++        let c = crate::Container { digest: [0; 16], version: (0, 0), size: 0, parts: Vec::new(), raw: &[] };
++        let host = crate::emit::lower::TEST_HOST_WAVE32.replace(host32);
++        TEST_F64_AS_F32.set(as_f32);
++        let out = crate::emit::shader::recording(|| crate::emit::emit(&c, &native, &p, &st, &io, &res));
++        TEST_F64_AS_F32.set(None);
++        crate::emit::lower::TEST_HOST_WAVE32.set(host);
++        out
++    }
++
++    /// The forms the tests translate: a console wave of 32, and one of 64 on the tests'
++    /// default host and on a host of 32-lane waves (two host waves exchanging their sums).
++    const FORMS: [(bool, Option<bool>); 3] = [(false, None), (true, None), (true, Some(true))];
++
++    /// The `SFI0` feature bits of a translation.
++    fn features(dxil: &[u8]) -> u64 {
++        let c = crate::dxbc::Container::parse(dxil).expect("DXIL container");
++        let part = c.part(crate::dxbc::FourCC::SFI0).expect("SFI0").data;
++        u64::from_le_bytes(part[..8].try_into().expect("8 bytes"))
++    }
++
++    #[test]
++    fn f78_f64_the_test_code_is_a_double_wave_sum() {
++        assert!(has_f64_add(&wave_sum_code(false)));
++        assert!(has_f64_add(&wave_sum_code(true)));
++        assert!(!has_f64_add(&S_ENDPGM.to_le_bytes()));
++        assert!(!has_f64_add(&[1, 2, 3]));
++    }
++
++    #[test]
++    fn f78_f64_wave_sum_has_no_double_when_set() {
++        for (wave64, host32) in FORMS {
++            let form = format!("wave64 {wave64}, host32 {host32:?}");
++            let (doubles, ops) = wave_sum(wave64, host32, Some(false));
++            let doubles = doubles.unwrap_or_else(|e| panic!("{form}: the double wave sum translates: {e}"));
++            assert!(ops.iter().any(|o| o == "waveActiveOp.f64"), "{form}: {ops:?}");
++            assert_eq!(features(&doubles.dxil) & 0x1, 0x1, "{form}");
++
++            let (single, ops) = wave_sum(wave64, host32, Some(true));
++            let single = single.unwrap_or_else(|e| panic!("{form}: the sum translates in single precision: {e}"));
++            assert!(ops.iter().all(|o| !o.ends_with(".f64") && !o.contains("Double")), "{form}: {ops:?}");
++            assert!(ops.iter().any(|o| o == "waveActiveOp.f32"), "{form}: {ops:?}");
++            assert_eq!(features(&single.dxil) & 0x1, 0, "{form}: the Doubles feature bit");
++            assert_ne!(single.dxil, doubles.dxil, "{form}");
++        }
++    }
++
++    #[test]
++    fn f78_f64_unset_is_byte_identical() {
++        for (wave64, host32) in FORMS {
++            let (unset, unset_ops) = wave_sum(wave64, host32, None);
++            let (off, off_ops) = wave_sum(wave64, host32, Some(false));
++            let (unset, off) = (unset.expect("translates"), off.expect("translates"));
++            assert_eq!(unset.dxil, off.dxil, "wave64 {wave64}, host32 {host32:?}");
++            assert_eq!(unset_ops, off_ops);
++        }
++    }
++}
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index 760dbfd..ca8b5b0 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -122,6 +122,155 @@ fn legacy_product_fast_path_emits_one_instruction() {
+     }
+ }
+ 
++/// Converts IEEE-754 binary64 `(lo, hi)` to binary32 bits with round-to-nearest-even, in
++/// block `c`, without requiring host `DOUBLES` (`f64`) support (`v_cvt_f32_f64`; and
++/// `LARP_F7_F64_AS_F32`'s wave sums, [`super::f64_as_f32`]).
++pub(super) fn f64_bits_to_f32(s: &mut Shader, c: usize, lo: V, hi: V) -> V {
++    let k0 = s.m.i32(0);
++    let k1 = s.m.i32(1);
++    let sign_mask = s.m.i32(0x8000_0000);
++    let sign = s.m.bin(c, Bin::And, hi, sign_mask);
++
++    let k20 = s.m.i32(20);
++    let k7ff = s.m.i32(0x7FF);
++    let exp64 = s.m.bin(c, Bin::LShr, hi, k20);
++    let exp64 = s.m.bin(c, Bin::And, exp64, k7ff);
++
++    let frac_mask = s.m.i32(0x000F_FFFF);
++    let frac_hi = s.m.bin(c, Bin::And, hi, frac_mask);
++    let frac_any = s.m.bin(c, Bin::Or, frac_hi, lo);
++    let frac_nz = s.m.cmp(c, pred::NE, frac_any, k0);
++
++    let k3 = s.m.i32(3);
++    let k29 = s.m.i32(29);
++    let m23_hi = s.m.bin(c, Bin::Shl, frac_hi, k3);
++    let m23_lo = s.m.bin(c, Bin::LShr, lo, k29);
++    let m23 = s.m.bin(c, Bin::Or, m23_hi, m23_lo);
++
++    let rem_mask = s.m.i32(0x1FFF_FFFF);
++    let rem = s.m.bin(c, Bin::And, lo, rem_mask);
++    let half_rem = s.m.i32(0x1000_0000);
++    let gt_half = s.m.cmp(c, pred::IUGT, rem, half_rem);
++    let eq_half = s.m.cmp(c, pred::EQ, rem, half_rem);
++    let m23_odd_bit = s.m.bin(c, Bin::And, m23, k1);
++    let m23_odd = s.m.cmp(c, pred::NE, m23_odd_bit, k0);
++    let tie_up = s.m.bin(c, Bin::And, eq_half, m23_odd);
++    let norm_round = s.m.bin(c, Bin::Or, gt_half, tie_up);
++    let norm_inc = s.m.select(c, norm_round, k1, k0);
++
++    // Normal range: exp64 in [897, 1150] -> exp32 in [1, 254].
++    let k896 = s.m.i32(896);
++    let k23 = s.m.i32(23);
++    let exp32 = s.m.bin(c, Bin::Sub, exp64, k896);
++    let exp32_sh = s.m.bin(c, Bin::Shl, exp32, k23);
++    let norm_body = s.m.bin(c, Bin::Add, exp32_sh, m23);
++    let norm_body = s.m.bin(c, Bin::Add, norm_body, norm_inc);
++    let norm_res = s.m.bin(c, Bin::Or, sign, norm_body);
++
++    // Subnormal range: exp64 in [874, 896] -> shift in [1, 23].
++    let k897 = s.m.i32(897);
++    let k32 = s.m.i32(32);
++    let k31 = s.m.i32(31);
++    let imp = s.m.i32(0x0080_0000);
++    let sig24 = s.m.bin(c, Bin::Or, imp, m23);
++    let raw_shift = s.m.bin(c, Bin::Sub, k897, exp64);
++    // Clamp shift to [1, 23] so shifts never produce poison outside the subnormal branch.
++    let lt1 = s.m.cmp(c, pred::IULT, raw_shift, k1);
++    let shift = s.m.select(c, lt1, k1, raw_shift);
++    let gt23 = s.m.cmp(c, pred::IUGT, shift, k23);
++    let shift = s.m.select(c, gt23, k23, shift);
++    let sub_m = s.m.bin(c, Bin::LShr, sig24, shift);
++    let inv_shift = s.m.bin(c, Bin::Sub, k32, shift);
++    let lost = s.m.bin(c, Bin::Shl, sig24, inv_shift);
++    let round_bit = s.m.bin(c, Bin::LShr, lost, k31);
++    let round_on = s.m.cmp(c, pred::NE, round_bit, k0);
++    let low31 = s.m.i32(0x7FFF_FFFF);
++    let lost_lo = s.m.bin(c, Bin::And, lost, low31);
++    let sticky = s.m.bin(c, Bin::Or, lost_lo, rem);
++    let sticky_on = s.m.cmp(c, pred::NE, sticky, k0);
++    let sub_odd_bit = s.m.bin(c, Bin::And, sub_m, k1);
++    let sub_odd = s.m.cmp(c, pred::NE, sub_odd_bit, k0);
++    let sub_tie = s.m.bin(c, Bin::Or, sticky_on, sub_odd);
++    let sub_round = s.m.bin(c, Bin::And, round_on, sub_tie);
++    let sub_inc = s.m.select(c, sub_round, k1, k0);
++    let sub_body = s.m.bin(c, Bin::Add, sub_m, sub_inc);
++    let sub_res = s.m.bin(c, Bin::Or, sign, sub_body);
++
++    // Underflow range: exp64 < 874. Only exp64 == 873 with non-zero fraction rounds up to min subnormal (1).
++    let k873 = s.m.i32(873);
++    let eq873 = s.m.cmp(c, pred::EQ, exp64, k873);
++    let round_min = s.m.bin(c, Bin::And, eq873, frac_nz);
++    let min_bit = s.m.select(c, round_min, k1, k0);
++    let under_res = s.m.bin(c, Bin::Or, sign, min_bit);
++
++    // Overflow / Inf / NaN: exp64 >= 1151.
++    let is_exp_all = s.m.cmp(c, pred::EQ, exp64, k7ff);
++    let is_nan = s.m.bin(c, Bin::And, is_exp_all, frac_nz);
++    let inf_bits = s.m.i32(0x7F80_0000);
++    let qnan_bits = s.m.i32(0x7FC0_0000);
++    let nan_body = s.m.bin(c, Bin::Or, qnan_bits, m23);
++    let over_body = s.m.select(c, is_nan, nan_body, inf_bits);
++    let over_res = s.m.bin(c, Bin::Or, sign, over_body);
++
++    // Select final result by exponent range.
++    let k874 = s.m.i32(874);
++    let k1151 = s.m.i32(1151);
++    let is_under = s.m.cmp(c, pred::IULT, exp64, k874);
++    let is_sub = s.m.cmp(c, pred::IULT, exp64, k897);
++    let is_over = s.m.cmp(c, pred::IUGE, exp64, k1151);
++    let r = s.m.select(c, is_over, over_res, norm_res);
++    let r = s.m.select(c, is_sub, sub_res, r);
++    s.m.select(c, is_under, under_res, r)
++}
++
++/// F7 (`LARP_F7_F64_AS_F32`, [`super::f64_as_f32`]). The IEEE-754 binary64 `(lo, hi)` words
++/// of the binary32 `bits`, in block `c`, with integer operations only: exact, as every f32
++/// is a double. Zeros keep their sign; a subnormal f32 becomes the normal double of the same
++/// value (its significand normalised by an exact `uitofp`, below 2^23); infinities stay
++/// infinite and a NaN keeps its payload in the top fraction bits (a quiet one stays quiet).
++pub(super) fn f32_bits_to_f64(s: &mut Shader, c: usize, bits: V) -> (V, V) {
++    let sign_mask = s.m.i32(0x8000_0000);
++    let sign = s.m.bin(c, Bin::And, bits, sign_mask);
++    let (k23, kff, mant_mask) = (s.m.i32(23), s.m.i32(0xFF), s.m.i32(0x007F_FFFF));
++    let exp32 = s.m.bin(c, Bin::LShr, bits, k23);
++    let exp32 = s.m.bin(c, Bin::And, exp32, kff);
++    let mant = s.m.bin(c, Bin::And, bits, mant_mask);
++    // A subnormal's significand as an f32 (exact and normal for 1..2^23): biased exponent
++    // 127 + p for its top bit p, the bits below it its fraction. Its value m * 2^-149 is
++    // then 2^(p - 149) times that fraction's 1.f, a double biased exponent of
++    // (127 + p) + 747 = p + 874.
++    let f32t = s.t.f32;
++    let i32t = s.t.i32;
++    let as_float = s.m.cast(c, Cast::UiToFp, mant, f32t);
++    let normed = s.m.cast(c, Cast::Bitcast, as_float, i32t);
++    let n_exp = s.m.bin(c, Bin::LShr, normed, k23);
++    let n_mant = s.m.bin(c, Bin::And, normed, mant_mask);
++    let k0 = s.m.i32(0);
++    let is_sub = s.m.cmp(c, pred::EQ, exp32, k0);
++    let (k747, k896) = (s.m.i32(747), s.m.i32(896));
++    let sub_exp = s.m.bin(c, Bin::Add, n_exp, k747);
++    let norm_exp = s.m.bin(c, Bin::Add, exp32, k896);
++    let exp64 = s.m.select(c, is_sub, sub_exp, norm_exp);
++    let frac = s.m.select(c, is_sub, n_mant, mant);
++    // Infinities and NaNs: exponent all ones, the fraction as it is.
++    let is_special = s.m.cmp(c, pred::EQ, exp32, kff);
++    let k7ff = s.m.i32(0x7FF);
++    let exp64 = s.m.select(c, is_special, k7ff, exp64);
++    let frac = s.m.select(c, is_special, mant, frac);
++    // Zeros: exponent 0 (the fraction is 0 already: `uitofp 0` is +0.0).
++    let magnitude_mask = s.m.i32(0x7FFF_FFFF);
++    let magnitude = s.m.bin(c, Bin::And, bits, magnitude_mask);
++    let is_zero = s.m.cmp(c, pred::EQ, magnitude, k0);
++    let exp64 = s.m.select(c, is_zero, k0, exp64);
++    let (k20, k3, k29) = (s.m.i32(20), s.m.i32(3), s.m.i32(29));
++    let exp_hi = s.m.bin(c, Bin::Shl, exp64, k20);
++    let frac_hi = s.m.bin(c, Bin::LShr, frac, k3);
++    let hi = s.m.bin(c, Bin::Or, sign, exp_hi);
++    let hi = s.m.bin(c, Bin::Or, hi, frac_hi);
++    let lo = s.m.bin(c, Bin::Shl, frac, k29);
++    (lo, hi)
++}
++
+ /// The ten class bits are sNaN, qNaN, -inf, -normal, -subnormal, -0,
+ /// +0, +subnormal, +normal and +inf, in that order.
+ pub(super) fn emit_float_class(
+@@ -4741,6 +4890,10 @@ impl<'a> Lower<'a> {
+         let z = self.s.m.i32(0);
+         let lo = self.s.m.select(c, on, lo, z);
+         let hi = self.s.m.select(c, on, hi, z);
++        // F7 (`LARP_F7_F64_AS_F32`, off unless set): the sum in single precision.
++        if super::f64_as_f32::of(super::by_hash::current_hash()) {
++            return self.active_f64_sum_as_f32(lo, hi, high);
++        }
+         self.s.flags |= flags::WAVE_OPS | flags::DOUBLES;
+         let f64t = self.s.m.double();
+         let i32t = self.s.t.i32;
+@@ -4784,6 +4937,39 @@ impl<'a> Lower<'a> {
+         Ok(if high { r_hi } else { r_lo })
+     }
+ 
++    /// F7 (`LARP_F7_F64_AS_F32`, [`super::f64_as_f32`]). [`Lower::active_f64_sum`] with no
++    /// host double: each lane's double `(lo, hi)` (`+0.0` already where its mask is off)
++    /// rounded to the nearest f32 ([`f64_bits_to_f32`]), the f32 `WaveActiveSum` of those,
++    /// and where two host waves make one console wave the f32 sum of the two halves' sums,
++    /// then the low (`!high`) or high (`high`) word of that f32 as a double
++    /// ([`f32_bits_to_f64`], exact). The DXIL holds no `double` and the program does not
++    /// declare doubles.
++    fn active_f64_sum_as_f32(&mut self, lo: V, hi: V, high: bool) -> Result<V, Why> {
++        self.s.flags |= flags::WAVE_OPS;
++        let c = self.cur;
++        let f32t = self.s.t.f32;
++        let bits = f64_bits_to_f32(&mut self.s, c, lo, hi);
++        let arg = self.as_float(bits);
++        let (k0, k0b) = (self.s.m.i8(0), self.s.m.i8(0));
++        let mut sum = self
++            .s
++            .op(c, "waveActiveOp.f32", Attr::NoUnwind, f32t, 119, &[arg, k0, k0b]);
++        if self.exchange.is_some() {
++            if !self.all_lanes(self.cur_ir) {
++                need(self.cur_ir);
++                return Err("a wave reduction where not every lane runs");
++            }
++            let mine = self.as_int(sum);
++            let (s0, s1) = self.exchange_halves(self.cur, mine);
++            let (f0, f1) = (self.as_float(s0), self.as_float(s1));
++            sum = self.s.m.bin(self.cur, Bin::Add, f0, f1);
++        }
++        let bits = self.as_int(sum);
++        let c = self.cur;
++        let (r_lo, r_hi) = f32_bits_to_f64(&mut self.s, c, bits);
++        Ok(if high { r_hi } else { r_lo })
++    }
++
+     /// A store through the typed UAV handle `h` that writes nothing (to the last index there
+     /// is, past every view: the host drops it), so the handle counts as written as well as
+     /// read. dxil-spirv declares a heap UAV handle only read as a view of its own marked
+@@ -13204,104 +13390,10 @@ impl<'a> Lower<'a> {
+     }
+ 
+     /// Converts IEEE-754 binary64 `(lo, hi)` to binary32 bits with round-to-nearest-even,
+-    /// without requiring host `DOUBLES` (`f64`) support.
++    /// without requiring host `DOUBLES` (`f64`) support ([`f64_bits_to_f32`]).
+     fn f64_to_f32_bits(&mut self, lo: V, hi: V) -> V {
+         let c = self.cur;
+-        let k0 = self.s.m.i32(0);
+-        let k1 = self.s.m.i32(1);
+-        let sign_mask = self.s.m.i32(0x8000_0000);
+-        let sign = self.s.m.bin(c, Bin::And, hi, sign_mask);
+-
+-        let k20 = self.s.m.i32(20);
+-        let k7ff = self.s.m.i32(0x7FF);
+-        let exp64 = self.s.m.bin(c, Bin::LShr, hi, k20);
+-        let exp64 = self.s.m.bin(c, Bin::And, exp64, k7ff);
+-
+-        let frac_mask = self.s.m.i32(0x000F_FFFF);
+-        let frac_hi = self.s.m.bin(c, Bin::And, hi, frac_mask);
+-        let frac_any = self.s.m.bin(c, Bin::Or, frac_hi, lo);
+-        let frac_nz = self.s.m.cmp(c, pred::NE, frac_any, k0);
+-
+-        let k3 = self.s.m.i32(3);
+-        let k29 = self.s.m.i32(29);
+-        let m23_hi = self.s.m.bin(c, Bin::Shl, frac_hi, k3);
+-        let m23_lo = self.s.m.bin(c, Bin::LShr, lo, k29);
+-        let m23 = self.s.m.bin(c, Bin::Or, m23_hi, m23_lo);
+-
+-        let rem_mask = self.s.m.i32(0x1FFF_FFFF);
+-        let rem = self.s.m.bin(c, Bin::And, lo, rem_mask);
+-        let half_rem = self.s.m.i32(0x1000_0000);
+-        let gt_half = self.s.m.cmp(c, pred::IUGT, rem, half_rem);
+-        let eq_half = self.s.m.cmp(c, pred::EQ, rem, half_rem);
+-        let m23_odd_bit = self.s.m.bin(c, Bin::And, m23, k1);
+-        let m23_odd = self.s.m.cmp(c, pred::NE, m23_odd_bit, k0);
+-        let tie_up = self.s.m.bin(c, Bin::And, eq_half, m23_odd);
+-        let norm_round = self.s.m.bin(c, Bin::Or, gt_half, tie_up);
+-        let norm_inc = self.s.m.select(c, norm_round, k1, k0);
+-
+-        // Normal range: exp64 in [897, 1150] -> exp32 in [1, 254].
+-        let k896 = self.s.m.i32(896);
+-        let k23 = self.s.m.i32(23);
+-        let exp32 = self.s.m.bin(c, Bin::Sub, exp64, k896);
+-        let exp32_sh = self.s.m.bin(c, Bin::Shl, exp32, k23);
+-        let norm_body = self.s.m.bin(c, Bin::Add, exp32_sh, m23);
+-        let norm_body = self.s.m.bin(c, Bin::Add, norm_body, norm_inc);
+-        let norm_res = self.s.m.bin(c, Bin::Or, sign, norm_body);
+-
+-        // Subnormal range: exp64 in [874, 896] -> shift in [1, 23].
+-        let k897 = self.s.m.i32(897);
+-        let k32 = self.s.m.i32(32);
+-        let k31 = self.s.m.i32(31);
+-        let imp = self.s.m.i32(0x0080_0000);
+-        let sig24 = self.s.m.bin(c, Bin::Or, imp, m23);
+-        let raw_shift = self.s.m.bin(c, Bin::Sub, k897, exp64);
+-        // Clamp shift to [1, 23] so shifts never produce poison outside the subnormal branch.
+-        let lt1 = self.s.m.cmp(c, pred::IULT, raw_shift, k1);
+-        let shift = self.s.m.select(c, lt1, k1, raw_shift);
+-        let gt23 = self.s.m.cmp(c, pred::IUGT, shift, k23);
+-        let shift = self.s.m.select(c, gt23, k23, shift);
+-        let sub_m = self.s.m.bin(c, Bin::LShr, sig24, shift);
+-        let inv_shift = self.s.m.bin(c, Bin::Sub, k32, shift);
+-        let lost = self.s.m.bin(c, Bin::Shl, sig24, inv_shift);
+-        let round_bit = self.s.m.bin(c, Bin::LShr, lost, k31);
+-        let round_on = self.s.m.cmp(c, pred::NE, round_bit, k0);
+-        let low31 = self.s.m.i32(0x7FFF_FFFF);
+-        let lost_lo = self.s.m.bin(c, Bin::And, lost, low31);
+-        let sticky = self.s.m.bin(c, Bin::Or, lost_lo, rem);
+-        let sticky_on = self.s.m.cmp(c, pred::NE, sticky, k0);
+-        let sub_odd_bit = self.s.m.bin(c, Bin::And, sub_m, k1);
+-        let sub_odd = self.s.m.cmp(c, pred::NE, sub_odd_bit, k0);
+-        let sub_tie = self.s.m.bin(c, Bin::Or, sticky_on, sub_odd);
+-        let sub_round = self.s.m.bin(c, Bin::And, round_on, sub_tie);
+-        let sub_inc = self.s.m.select(c, sub_round, k1, k0);
+-        let sub_body = self.s.m.bin(c, Bin::Add, sub_m, sub_inc);
+-        let sub_res = self.s.m.bin(c, Bin::Or, sign, sub_body);
+-
+-        // Underflow range: exp64 < 874. Only exp64 == 873 with non-zero fraction rounds up to min subnormal (1).
+-        let k873 = self.s.m.i32(873);
+-        let eq873 = self.s.m.cmp(c, pred::EQ, exp64, k873);
+-        let round_min = self.s.m.bin(c, Bin::And, eq873, frac_nz);
+-        let min_bit = self.s.m.select(c, round_min, k1, k0);
+-        let under_res = self.s.m.bin(c, Bin::Or, sign, min_bit);
+-
+-        // Overflow / Inf / NaN: exp64 >= 1151.
+-        let is_exp_all = self.s.m.cmp(c, pred::EQ, exp64, k7ff);
+-        let is_nan = self.s.m.bin(c, Bin::And, is_exp_all, frac_nz);
+-        let inf_bits = self.s.m.i32(0x7F80_0000);
+-        let qnan_bits = self.s.m.i32(0x7FC0_0000);
+-        let nan_body = self.s.m.bin(c, Bin::Or, qnan_bits, m23);
+-        let over_body = self.s.m.select(c, is_nan, nan_body, inf_bits);
+-        let over_res = self.s.m.bin(c, Bin::Or, sign, over_body);
+-
+-        // Select final result by exponent range.
+-        let k874 = self.s.m.i32(874);
+-        let k1151 = self.s.m.i32(1151);
+-        let is_under = self.s.m.cmp(c, pred::IULT, exp64, k874);
+-        let is_sub = self.s.m.cmp(c, pred::IULT, exp64, k897);
+-        let is_over = self.s.m.cmp(c, pred::IUGE, exp64, k1151);
+-        let r = self.s.m.select(c, is_over, over_res, norm_res);
+-        let r = self.s.m.select(c, is_sub, sub_res, r);
+-        self.s.m.select(c, is_under, under_res, r)
++        f64_bits_to_f32(&mut self.s, c, lo, hi)
+     }
+ 
+     fn join64(&mut self, lo: V, hi: V) -> V {
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
+index 4042dc8..c870bb0 100644
+--- a/crates/larp-shader/src/emit/mod.rs
++++ b/crates/larp-shader/src/emit/mod.rs
+@@ -109,6 +109,7 @@ mod bary_gs;
+ pub use bary_gs::{barycentric_gs, mesh_position_guard_gs, reads_emulated_barycentrics};
+ pub use lower::{barycentrics_emulated, set_emulate_barycentrics};
+ mod counted;
++pub mod f64_as_f32;
+ mod f16native;
+ #[cfg(feature = "host")]
+ pub mod host;
+diff --git a/crates/larp-shader/src/lib.rs b/crates/larp-shader/src/lib.rs
+index c5d7455..ce07a0b 100644
+--- a/crates/larp-shader/src/lib.rs
++++ b/crates/larp-shader/src/lib.rs
+@@ -59,6 +59,7 @@ pub fn sources() -> &'static [&'static str] {
+         include_str!("emit/container.rs"),
+         include_str!("emit/counted.rs"),
+         include_str!("emit/f16native.rs"),
++        include_str!("emit/f64_as_f32.rs"),
+         include_str!("emit/halves.rs"),
+         include_str!("emit/host.rs"),
+         include_str!("emit/interphigh.rs"),
+@@ -100,7 +101,8 @@ pub fn sources() -> &'static [&'static str] {
+ /// `shader_cache` takes them from the settings and keys only the programs they change
+ /// ([`emit::with_postfx_strips`]). Nor is `LARP_F7_MISS_WALKS`
+ /// ([`emit::sites::miss_walks`]): only the programs it changes are keyed on it
+-/// ([`emit::rules_for`]), so with it unset every key is as it was.
++/// ([`emit::rules_for`]), so with it unset every key is as it was. Nor, likewise, is
++/// `LARP_F7_F64_AS_F32` ([`emit::f64_as_f32::f64_as_f32`]; tag 12 of [`emit::rules_for`]).
+ pub const SWITCHES: &[&str] = &[
+     "LARP_COHERENT_VIEWS",
+     "LARP_EMULATE_BARYCENTRICS",
+-- 
+2.43.0
+

@@ -1,0 +1,188 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 20:00:00 +0000
+Subject: [PATCH] mmdevapi: Size a spatial update by what the device has room
+ for, and say its real period (F7 builds)
+
+BeginUpdatingAudioObjects asked the device for a whole period whatever it
+still held, and failed the update with the device's AUDCLNT_E_BUFFER_TOO_LARGE
+once a title ran ahead of it; it now gives the part of a period that fits,
+down to none (patch 0030's zero-frame answer stays behind it).
+
+GetMaxFrameCount said 10 ms whatever the device; it now gives the device's
+own period, which is what an update holds. WINE_F7_SPATIAL_FRAMES=n caps an
+update, and that answer, for a title whose buffers are shorter than the
+period. WINE_F7_AUDIO_STRICT=1 gives Wine's answers back.
+
+The spatial.stream event gains buffer_frames, spatial.max_frames the period,
+and client.start is written after the timer thread is made, so its timer
+field says whether the stream runs (it always read 0).
+---
+ dlls/mmdevapi/client.c       |  6 ++--
+ dlls/mmdevapi/spatialaudio.c | 70 ++++++++++++++++++++++++++++++++----
+ 2 files changed, 67 insertions(+), 9 deletions(-)
+
+diff --git a/dlls/mmdevapi/client.c b/dlls/mmdevapi/client.c
+index 7f90fa9..36b1a07 100644
+--- a/dlls/mmdevapi/client.c
++++ b/dlls/mmdevapi/client.c
+@@ -1001,8 +1001,6 @@ static HRESULT WINAPI client_Start(IAudioClient3 *iface)
+ 
+     params.stream = This->stream;
+     wine_unix_call(start, &params);
+-    f7_audio_event("client.start", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"timer\":%d", This, params.result,
+-                   This->timer_thread != NULL);
+ 
+     if (SUCCEEDED(params.result) && !This->timer_thread) {
+         if ((This->timer_thread = CreateThread(NULL, 0, timer_loop_func, This, 0, NULL)))
+@@ -1013,6 +1011,10 @@ static HRESULT WINAPI client_Start(IAudioClient3 *iface)
+         }
+     }
+ 
++    /* F7 builds: after the timer thread is made, so "timer" says whether the stream runs */
++    f7_audio_event("client.start", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"timer\":%d", This, params.result,
++                   This->timer_thread != NULL);
++
+     sessions_unlock();
+ 
+     return params.result;
+diff --git a/dlls/mmdevapi/spatialaudio.c b/dlls/mmdevapi/spatialaudio.c
+index 05c8cf0..68b0931 100644
+--- a/dlls/mmdevapi/spatialaudio.c
++++ b/dlls/mmdevapi/spatialaudio.c
+@@ -108,7 +108,7 @@ struct SpatialAudioStreamImpl {
+     IAudioClient *client;
+     IAudioRenderClient *render;
+ 
+-    UINT32 period_frames, update_frames;
++    UINT32 period_frames, update_frames, buffer_frames;
+     WAVEFORMATEXTENSIBLE stream_fmtex;
+ 
+     float *buf;
+@@ -129,6 +129,7 @@ struct SpatialAudioImpl {
+     IMMDevice *mmdev;
+     LONG ref;
+     WAVEFORMATEXTENSIBLE object_fmtex;
++    REFERENCE_TIME f7_period; /* F7 builds: the device's period, 0 if it gave none */
+ };
+ 
+ /* F7 builds: a format as the text of one event-log value. */
+@@ -144,6 +145,26 @@ static const char *f7_fmt(const WAVEFORMATEX *fmt, char *buf, size_t size)
+     return buf;
+ }
+ 
++/* F7 builds: WINE_F7_SPATIAL_FRAMES=n caps the frames of one spatial update; 0 or unset, no cap */
++static UINT32 f7_spatial_frames(void)
++{
++    static LONG cached = -1;
++    char buf[16];
++    DWORD len;
++
++    if(cached < 0){
++        LONG n = 0;
++        DWORD i;
++
++        len = GetEnvironmentVariableA("WINE_F7_SPATIAL_FRAMES", buf, sizeof(buf));
++        if(len && len < sizeof(buf))
++            for(i = 0; i < len && buf[i] >= '0' && buf[i] <= '9' && n < 100000; ++i)
++                n = n * 10 + (buf[i] - '0');
++        cached = n;
++    }
++    return cached;
++}
++
+ static inline SpatialAudioObjectImpl *impl_from_ISpatialAudioObject(ISpatialAudioObject *iface)
+ {
+     return CONTAINING_RECORD(iface, SpatialAudioObjectImpl, ISpatialAudioObject_iface);
+@@ -466,6 +487,24 @@ static HRESULT WINAPI SAORS_BeginUpdatingAudioObjects(ISpatialAudioObjectRenderS
+ 
+     This->update_frames = This->period_frames;
+ 
++    /* F7 builds: never ask the device for more than it has room for. A shared stream's buffer
++     * holds three periods or more, so a whole period fits unless the title runs ahead of the
++     * device (it asks without waiting for its event, or the device has stalled); Wine then
++     * fails the update with the device's AUDCLNT_E_BUFFER_TOO_LARGE, which this call does not
++     * return on Windows, where every update is one whole period. Give the part of a period
++     * that fits instead, down to none. WINE_F7_SPATIAL_FRAMES caps an update for a title whose
++     * own buffers are shorter than the device's period. WINE_F7_AUDIO_STRICT=1 asks for a
++     * whole period, as Wine does. */
++    if(!f7_audio_strict() && This->update_frames > 0){
++        UINT32 padding = 0, cap = f7_spatial_frames();
++
++        if(cap && This->update_frames > cap)
++            This->update_frames = cap;
++        if(SUCCEEDED(IAudioClient_GetCurrentPadding(This->client, &padding)))
++            This->update_frames = This->buffer_frames > padding ?
++                    min(This->update_frames, This->buffer_frames - padding) : 0;
++    }
++
+     if(This->update_frames > 0){
+         hr = IAudioRenderClient_GetBuffer(This->render, This->update_frames, (BYTE **)&This->buf);
+         if(hr == AUDCLNT_E_BUFFER_TOO_LARGE && !f7_audio_strict()){
+@@ -732,14 +771,22 @@ static HRESULT WINAPI SAC_GetMaxFrameCount(ISpatialAudioClient *iface,
+ {
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+ 
+-    /* FIXME: should get device period from the device */
+-    static const REFERENCE_TIME period = 100000;
++    /* F7 builds: the device's own period, which is what a stream's updates hold (Wine says
++     * 10 ms whatever the device; the PulseAudio driver's period is ten of the server's
++     * requests and can be longer). WINE_F7_AUDIO_STRICT=1 gives Wine's 10 ms back. */
++    REFERENCE_TIME period = 100000;
++    UINT32 cap = f7_spatial_frames();
+ 
+     TRACE("(%p)->(%p, %p)\n", This, format, count);
+ 
++    if(This->f7_period && !f7_audio_strict())
++        period = This->f7_period;
++
+     *count = MulDiv(period, format->nSamplesPerSec, 10000000);
+-    f7_audio_event("spatial.max_frames", "\"client\":\"%p\",\"rate\":%lu,\"frames\":%u,\"hr\":\"0x00000000\"",
+-            This, format->nSamplesPerSec, *count);
++    if(cap && *count > cap && !f7_audio_strict())
++        *count = cap;
++    f7_audio_event("spatial.max_frames", "\"client\":\"%p\",\"rate\":%lu,\"frames\":%u,\"period_100ns\":%lu,\"hr\":\"0x00000000\"",
++            This, format->nSamplesPerSec, *count, (ULONG)period);
+ 
+     return S_OK;
+ }
+@@ -888,6 +935,11 @@ static HRESULT activate_stream(SpatialAudioStreamImpl *stream, const char **step
+     }
+ 
+     stream->period_frames = MulDiv(period, stream->stream_fmtex.Format.nSamplesPerSec, 10000000);
++
++    /* F7 builds: the device buffer's length, for BeginUpdatingAudioObjects to give the title
++     * only what fits */
++    if(FAILED(IAudioClient_GetBufferSize(stream->client, &stream->buffer_frames)))
++        stream->buffer_frames = stream->period_frames;
+     *step = "";
+ 
+     return S_OK;
+@@ -978,11 +1030,12 @@ static HRESULT WINAPI SAC_ActivateSpatialAudioStream(ISpatialAudioClient *iface,
+         hr = activate_stream(obj, &step);
+         f7_audio_event("spatial.stream", "\"client\":\"%p\",\"stream\":\"%p\",\"hr\":\"0x%08lx\",\"step\":\"%s\",\"static_mask\":\"0x%x\","
+                 "\"min_dynamic\":%u,\"max_dynamic\":%u,\"category\":%d,\"notify\":%d,\"asked\":\"%s\",\"channels\":%u,"
+-                "\"channel_mask\":\"0x%lx\",\"period_frames\":%u",
++                "\"channel_mask\":\"0x%lx\",\"period_frames\":%u,\"buffer_frames\":%u",
+                 This, obj, hr, step, obj->params.StaticObjectTypeMask, obj->params.MinDynamicObjectCount,
+                 obj->params.MaxDynamicObjectCount, (int)obj->params.Category, obj->params.NotifyObject != NULL,
+                 f7_fmt(obj->params.ObjectFormat, asked, sizeof(asked)), obj->stream_fmtex.Format.nChannels,
+-                obj->stream_fmtex.dwChannelMask, SUCCEEDED(hr) ? obj->period_frames : 0);
++                obj->stream_fmtex.dwChannelMask, SUCCEEDED(hr) ? obj->period_frames : 0,
++                SUCCEEDED(hr) ? obj->buffer_frames : 0);
+         if(FAILED(hr)){
+             if(obj->params.NotifyObject)
+                 ISpatialAudioObjectRenderStreamNotify_Release(obj->params.NotifyObject);
+@@ -1111,6 +1164,9 @@ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+         return hr;
+     }
+ 
++    if(FAILED(IAudioClient_GetDevicePeriod(aclient, &obj->f7_period, NULL)))
++        obj->f7_period = 0;
++
+     hr = IAudioClient_IsFormatSupported(aclient, AUDCLNT_SHAREMODE_SHARED, &obj->object_fmtex.Format, &closest);
+ 
+     IAudioClient_Release(aclient);
+-- 
+2.43.0
+

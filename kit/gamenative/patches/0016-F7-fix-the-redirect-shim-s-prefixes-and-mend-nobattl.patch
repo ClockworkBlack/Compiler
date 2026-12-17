@@ -1,0 +1,56 @@
+From 1d6b4690fb9f592c343cd198c36379b400dea9a9 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 03:43:16 +0000
+Subject: [PATCH] F7: fix the redirect shim's prefixes and mend '- nobattleye'
+
+From the first F7 run of GTA V Enhanced (9 Dec): the build workflow
+rewrites the official package's folder literals to this app's own, so
+the shim's first prefix became this app's own folder (harmless rewrites
+filled the log, and /data/data/<official>/ went uncovered). The prefixes
+are now built from parts. Exec Arguments read '- nobattleye', which
+reaches Steam as two words; the GTA V fix now mends it to -nobattleye.
+---
+ app/src/main/java/app/gamenative/f7/F7Redirect.kt     | 5 ++++-
+ app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt | 9 +++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Redirect.kt b/app/src/main/java/app/gamenative/f7/F7Redirect.kt
+index 9b429eef2..d57a93e29 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Redirect.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Redirect.kt
+@@ -13,7 +13,10 @@ import java.io.File
+  */
+ object F7Redirect {
+     const val EXTRA = "f7Redirect"
+-    private const val FROM = "/data/data/app.gamenative/:/data/user/0/app.gamenative/"
++    // Built from parts: the build workflow rewrites the official package's folder literals to this
++    // app's own, which turned the first prefix into this app's own folder (seen in the 9 Dec trace).
++    private val OFFICIAL = "app." + "gamenative"
++    private val FROM = "/data/data/$OFFICIAL/:/data/user/0/$OFFICIAL/"
+ 
+     @JvmStatic
+     fun apply(context: Context, container: Container?, envVars: EnvVars) {
+diff --git a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+index 1b42beb10..a3981ce8d 100644
+--- a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
++++ b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+@@ -79,9 +79,14 @@ private fun f7GtaVFix(id: String): KeyedGameFix = object : KeyedGameFix {
+ 
+         val launcherInstalled = File(container.rootDir, ".wine/drive_c/Program Files/Rockstar Games/Launcher/Launcher.exe").isFile
+         runCatching {
+-            val current = container.execArgs.orEmpty().trim()
++            // "- nobattleye" (a space after the dash) reaches Steam as two words; mend it.
++            val current = container.execArgs.orEmpty().trim().replace(Regex("(^|\\s)-\\s+nobattleye"), "$1-nobattleye")
+             val wanted = if (launcherInstalled) ARGS_LAUNCHER else ARGS_PLAIN
+-            if ((current.isEmpty() || current == ARGS_PLAIN || current == ARGS_LAUNCHER) && current != wanted) {
++            if (current != container.execArgs.orEmpty().trim() && current != ARGS_PLAIN && current != ARGS_LAUNCHER) {
++                container.execArgs = current
++                container.saveData()
++            }
++            if ((current.isEmpty() || current == ARGS_PLAIN || current == ARGS_LAUNCHER) && container.execArgs.orEmpty().trim() != wanted) {
+                 container.execArgs = wanted
+                 container.saveData()
+             }
+-- 
+2.43.0
+

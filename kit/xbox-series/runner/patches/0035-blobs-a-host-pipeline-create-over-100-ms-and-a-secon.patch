@@ -1,0 +1,110 @@
+From 4c6730afcee939a3103ce642764448dc37e9994e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 18:02:11 +0000
+Subject: [PATCH] blobs: a host pipeline create over 100 ms and a second create
+ of one name are said, with time and thread (F7)
+
+---
+ crates/larp-gpu/src/pipeline/blobs.rs | 58 +++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/blobs.rs b/crates/larp-gpu/src/pipeline/blobs.rs
+index 0eb2459..6a6cdf9 100644
+--- a/crates/larp-gpu/src/pipeline/blobs.rs
++++ b/crates/larp-gpu/src/pipeline/blobs.rs
+@@ -706,6 +706,7 @@ pub(super) fn pipeline(
+     if pass_over_if_on_disk(kind, name) {
+         return Err(windows::core::Error::from(windows::Win32::Foundation::E_ABORT));
+     }
++    note_create(name, kind);
+     let kind = KINDS.iter().position(|&k| k == kind).unwrap_or(KINDS.len() - 1);
+     let began = Instant::now();
+     let cached = if super::make::compiler_guard::active() && forgotten(name) { Found::Absent } else { read(name) };
+@@ -718,6 +719,7 @@ super::make::compiler_guard::driver_load(name, || create(Attempt { name, cached:
+             };
+             match made {
+                 Ok(pso) => {
++                    slow_create(name, KINDS[kind], "with its blob", created.elapsed());
+                     COUNTS.with_blob[kind].add(created.elapsed());
+                     COUNTS.blob_bytes[kind].fetch_add(blob.len() as u64, Relaxed);
+                     LOADED.fetch_add(1, Relaxed);
+@@ -769,6 +771,7 @@ super::make::compiler_guard::driver_load(name, || create(Attempt { name, cached:
+         let _call = call("make", name);
+ super::make::compiler_guard::driver_call(|| create(Attempt { name, cached: None }))?
+     };
++    slow_create(name, KINDS[kind], &found, created.elapsed());
+     COUNTS.without[kind].add(created.elapsed());
+     MADE.fetch_add(1, Relaxed);
+     crate::host::trail(|| {
+@@ -1084,6 +1087,47 @@ fn send(job: Job) -> bool {
+     writers[index].send(job).is_ok()
+ }
+ 
++/// F7 (f7.10): the pipeline names created so far, and how many second
++/// creations of one were said (a retry, a variant, a second make).
++static CREATED_NAMES: Mutex<Option<HashSet<String>>> = Mutex::new(None);
++static CREATED_AGAIN: AtomicU64 = AtomicU64::new(0);
++static SLOW_CREATES: AtomicU64 = AtomicU64::new(0);
++
++/// A pipeline named `name` is about to be created: said, up to 200 times,
++/// when it was created before in this run, with the thread, so a second
++/// create of one shader outside the timed call can be found by its time.
++fn note_create(name: &str, kind: &str) {
++    let again = {
++        let mut seen = CREATED_NAMES.lock().unwrap_or_else(|e| e.into_inner());
++        let seen = seen.get_or_insert_with(HashSet::new);
++        seen.len() < 200_000 && !seen.insert(name.to_owned())
++    };
++    if again && CREATED_AGAIN.fetch_add(1, Relaxed) < 200 {
++        tracing::info!(
++            name,
++            kind,
++            thread = std::thread::current().name().unwrap_or("-"),
++            "pipeline blobs: created again, a pipeline of this name was created before in this run (f7.10)"
++        );
++    }
++}
++
++/// A host create of 100 ms or more, said (up to 400) when it ends: how it
++/// was made, its time and the thread, to be read against the driver's own
++/// compile lines. The line's time is the call's end.
++fn slow_create(name: &str, kind: &str, how: &str, took: Duration) {
++    if took >= Duration::from_millis(100) && SLOW_CREATES.fetch_add(1, Relaxed) < 400 {
++        tracing::info!(
++            name,
++            kind,
++            how,
++            ms = took.as_millis() as u64,
++            thread = std::thread::current().name().unwrap_or("-"),
++            "pipeline blobs: a host pipeline create took long (f7.10); the line's time is the end of the call"
++        );
++    }
++}
++
+ /// F7 (f7.9): how long a pipeline's making must take for its blob to be
+ /// written at once ([`write_now`]).
+ const COSTLY: Duration = Duration::from_millis(500);
+@@ -1273,6 +1317,20 @@ pub(crate) fn report() {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn f710_a_second_create_is_found_and_a_fast_one_is_not_said() {
++        note_create("f710-a", "compute");
++        let before = CREATED_AGAIN.load(Relaxed);
++        note_create("f710-a", "compute");
++        assert!(CREATED_AGAIN.load(Relaxed) > before);
++        let before = SLOW_CREATES.load(Relaxed);
++        slow_create("f710-a", "compute", "x", Duration::from_millis(99));
++        assert_eq!(SLOW_CREATES.load(Relaxed), before);
++        slow_create("f710-a", "compute", "x", Duration::from_millis(100));
++        assert_eq!(SLOW_CREATES.load(Relaxed), before + 1);
++    }
++
++
+     #[test]
+     fn f79_a_long_make_is_written_at_once() {
+         assert!(!costly(Duration::from_millis(499)));
+-- 
+2.43.0
+

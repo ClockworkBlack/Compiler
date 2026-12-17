@@ -1,0 +1,243 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 00:20:36 +0000
+Subject: [PATCH] F7: direct memory one tap each and the F7mem1k driver
+ (1.4.20)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Variables and launch arguments… › Presets gains three switches of the F7
+runner f7.5's direct memory, one change each: LARP_F7_DIRECT=1 (the GPU
+uses the game's own memory for title buffers and windows, about 650 MB on
+paper), LARP_F7_DIRECT_HEAP=1 (the fed graphics heap in place, about
+174 MB) and LARP_F7_DIRECT_PIECES=1 (streamed geometry in place, 600 to
+770 MB). None has run on the phone; each says what it needs and that
+removing it is the way back.
+
+Driver… offers Banners-AIO r2 F7mem1k (kit/turnip 0001 to 0003, F7spill1's
+build ID pinned), pinned to its SHA-256: the host-memory import for the
+game's own container. 1.4.19's pin table already keys its pipeline cache
+on F7spill1's ID.
+
+versionCode 49, 1.4.20.
+---
+ app/build.gradle.kts                          |  4 +--
+ .../main/java/app/gamenative/f7/F7EnvRules.kt | 30 +++++++++++++++++++
+ .../java/app/gamenative/f7/F7GraphicsRules.kt | 17 +++++++++++
+ .../java/app/gamenative/f7/F7HeapRules.kt     |  2 +-
+ .../main/java/app/gamenative/f7/F7Setups.kt   |  8 ++++-
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  | 13 +++++++-
+ .../app/gamenative/f7/F7GraphicsRulesTest.kt  | 20 +++++++++++++
+ .../java/app/gamenative/f7/F7HeapRulesTest.kt |  2 ++
+ 8 files changed, 91 insertions(+), 5 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 24facfc..4365001 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 48
+-        versionName = "1.4.19"
++        versionCode = 49
++        versionName = "1.4.20"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index bace343..876fb31 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -72,6 +72,9 @@ object F7EnvRules {
+         "LARP_WINE_NO_SPARSE" -> "read by the runner: 1 makes each streamed-geometry buffer whole (256 MB each), 0 lets it map them as the game fills them (untested on Turnip)"
+         "LARP_F7_ALIAS_TILED_WINE" -> "read by the F7 runner f7.4 or newer: 1 lets the alias pool share the game's pages (untested on Wine)"
+         "LARP_STREAM_TOTAL_CAP" -> "read by the F7 runner f7.4 or newer (and Vodka Legacy 0.8.7): 1 caps the game's streaming pool at --stream-budget N; a small N can stall a load"
++        "LARP_F7_DIRECT" -> "read by the F7 runner f7.5 or newer: 1 lets the GPU use the game's own memory in place of the runner's copies; with a driver that lacks the host-memory import (F7mem1k has it) the runner keeps its copies and says so in its log (untested)"
++        "LARP_F7_DIRECT_HEAP" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT=1: 1 uses the fed graphics heap in place (untested)"
++        "LARP_F7_DIRECT_PIECES" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT=1: 1 puts streamed geometry pieces on the game's own pages (untested)"
+         F7MemoryRules.SWAP_VAR -> "set to 0 by itself for a LARP runner (vodka*.exe, larp*.exe); a value typed here is kept. Read by F7 Wine 7038 or newer"
+         else -> null
+     }
+@@ -161,6 +164,33 @@ object F7EnvRules {
+                 "only after A to D. Needs the f7.4 runner.",
+             "LARP_STREAM_TOTAL_CAP=1",
+         ),
++        // 1.4.20: the F7 runner f7.5's direct memory (the GPU on the title's own pages, imported through VKD3D-Proton 3.2
++        // build 5 and Turnip's VK_EXT_external_memory_host), one switch each. The savings are the 22:03 UTC run's
++        // minute-5 figures for what each copy holds (chain-inbox WLD120), not measured with the switch. None has run.
++        Preset(
++            "Vodka Legacy f7.5: direct memory · the GPU uses the game's own memory",
++            "The runner gives the GPU a second copy of the game's buffers and of 4 MB windows of its memory. With this the GPU reads and " +
++                "writes the game's own pages instead: about 650 MB less on paper, not measured. Needs the f7.5 runner, the F7mem1k " +
++                "driver (Try a set-up (F7 tests) › Driver…) and VKD3D-Proton 3.2 build 5. An older runner ignores it; on a driver without the " +
++                "host-memory import the runner keeps its copies and says so in its log. Not yet run on the phone: wrong pictures or a " +
++                "crash are possible; removing it is the way back.",
++            "LARP_F7_DIRECT=1",
++        ),
++        Preset(
++            "Vodka Legacy f7.5: direct memory · the fed graphics heap in place",
++            "The runner feeds one graphics heap from the game's memory into a copy of its own. With this the GPU uses the game's own " +
++                "range and the feeding stops: about 174 MB less on paper, not measured. Needs LARP_F7_DIRECT=1 too (the entry above); " +
++                "with an older runner or driver nothing changes. Not yet run on the phone; removing it is the way back.",
++            "LARP_F7_DIRECT_HEAP=1",
++        ),
++        Preset(
++            "Vodka Legacy f7.5: direct memory · streamed geometry in place (last)",
++            "Each geometry piece is a copy of streamed data. With this a piece sits on the game's own pages: 600 to 770 MB less on paper, " +
++                "not measured. The game frees and reuses those pages as it streams, so try it after the other two. Needs LARP_F7_DIRECT=1 " +
++                "too; with an older runner or driver nothing changes. Not yet run on the phone: missing geometry or a crash " +
++                "means removing it, which is the way back.",
++            "LARP_F7_DIRECT_PIECES=1",
++        ),
+     )
+ 
+     fun summary(count: Int, arguments: String): String =
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index a7cf840..7d5dab8 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -117,6 +117,23 @@ object F7GraphicsRules {
+         "Banners-AIO F7host1",
+     )
+ 
++    /**
++     * F7host1 rebuilt with kit/turnip 0001 to 0003 (16 Dec 2026, f7-turnip.yml run 13): the host-memory import, plus a
++     * census of the driver's own GPU memory (turnip-memory.log), built with F7spill1's GNU build ID pinned
++     * (-Dtu-build-id=477940b5…), so its pipeline cache UUID is F7spill1's and the two share one pipeline cache.
++     * Its own ELF note differs (afe7f70d…); F7GamescopeRules.PINNED_BUILD_IDS (1.4.19) maps that note to
++     * F7spill1's, as its meta.json declares no "tuBuildId". The driver for the runner's direct memory test
++     * (LARP_F7_DIRECT, runner f7.5) in the game's own container, where F7spill1 lacks the import.
++     */
++    @JvmField
++    val MEM = PinnedDriver(
++        "Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mem1k",
++        "https://github.com/ClockworkBlack/Compiler/releases/download/f7-turnip-v27.0.0-20261215-r2-F7mem1k-run13/Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mem1k.zip",
++        "7e7c483c05dc5061bc4fa6609c2e36fbfde3637ae2113b690bc934825d615a2f",
++        2_676_417L,
++        "Banners-AIO F7mem1k",
++    )
++
+     private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7host5-9324-run24"
+ 
+     /**
+diff --git a/app/src/main/java/app/gamenative/f7/F7HeapRules.kt b/app/src/main/java/app/gamenative/f7/F7HeapRules.kt
+index d76eac4..d1937ea 100644
+--- a/app/src/main/java/app/gamenative/f7/F7HeapRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7HeapRules.kt
+@@ -197,7 +197,7 @@ object F7HeapRules {
+         val total = Regex("""([\d,]+) MB in all""").find(head)?.groupValues?.get(1)?.replace(",", "")?.toLongOrNull() ?: return null
+         val vk = Regex("""libvulkan_freedreno\.so ([\d,]+) MB""").find(head)?.groupValues?.get(1)?.replace(",", "")?.toLongOrNull() ?: return null
+         if (vk < 1024 || vk * 2 < total) return null
+-        if (F7GraphicsRules.SPILL.isIt(driver.trim()) || F7GraphicsRules.HOST.isIt(driver.trim())) return "the Vulkan driver holds $vk of $total MB even on the F7spill driver: not the spiller's tables, or a second allocator; send the lists"
++        if (listOf(F7GraphicsRules.SPILL, F7GraphicsRules.HOST, F7GraphicsRules.MEM).any { it.isIt(driver.trim()) }) return "the Vulkan driver holds $vk of $total MB even on the F7spill driver: not the spiller's tables, or a second allocator; send the lists"
+         return "the Vulkan driver holds $vk of $total MB of big native blocks: most likely Turnip's shader compiler spilling registers on a huge shader (kit/turnip). " +
+             "Pick \"Banners-AIO r2 F7spill1\" in the game's menu › Driver…, which keeps those tables small and compiles the same code; then take F7_NAME_BLOCKS out"
+     }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index adeb8b2..80e4341 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -163,6 +163,11 @@ object F7Setups {
+         if (installed.none { F7GraphicsRules.HOST.isIt(it) }) {
+             arms += DriverArm("host-download", "Banners-AIO r2 F7host1 · F7spill1 plus the GPU on the game's own memory (for the probe; a game compiles every pipeline again on a new driver) · downloads 2.7 MB on first use", F7GraphicsRules.HOST.name, false)
+         }
++        // 1.4.20: F7host1's import with F7spill1's build ID, so the game shares F7spill1's pipeline cache (1.4.19's guard): the
++        // driver for the runner's direct memory test (LARP_F7_DIRECT, runner f7.5) in the game's own container.
++        if (installed.none { F7GraphicsRules.MEM.isIt(it) }) {
++            arms += DriverArm("mem-download", "Banners-AIO r2 F7mem1k · F7host1 for the game's own container: the GPU on the game's memory (LARP_F7_DIRECT), sharing F7spill1's pipeline cache · downloads 2.7 MB on first use", F7GraphicsRules.MEM.name, false)
++        }
+         if (installed.none { F7GraphicsRules.isPinnedAio(it) }) {
+             arms += DriverArm("aio-download", "Banners-AIO v27.0.0-20261215-r2 · downloads 2.7 MB on first use (Mesa 27.0.0-devel git-3ce7068f30, 15 Dec)", F7GraphicsRules.AIO_NAME, false)
+         }
+@@ -195,10 +200,11 @@ object F7Setups {
+                         SnackbarManager.show("Import the Banners-AIO zip first: Settings › Emulation › Driver Manager › Import ZIP from device")
+                         return@setPositiveButton
+                     }
+-                    if (arm.id == "aio-download" || arm.id == "spill-download" || arm.id == "host-download") {
++                    if (arm.id == "aio-download" || arm.id == "spill-download" || arm.id == "host-download" || arm.id == "mem-download") {
+                         val pin = when (arm.id) {
+                             "spill-download" -> F7GraphicsRules.SPILL
+                             "host-download" -> F7GraphicsRules.HOST
++                            "mem-download" -> F7GraphicsRules.MEM
+                             else -> F7GraphicsRules.AIO
+                         }
+                         SnackbarManager.show("${pin.label}: downloading 2.7 MB…")
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index 8b65125..528a63c 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -112,7 +112,7 @@ class F7EnvRulesTest {
+ 
+     @Test
+     fun everyLarpPresetReadsAsVariablesOnly() {
+-        assertEquals(11, F7EnvRules.LARP_PRESETS.size)
++        assertEquals(14, F7EnvRules.LARP_PRESETS.size)
+         for (p in F7EnvRules.LARP_PRESETS) {
+             val parsed = F7EnvRules.parse(p.text)
+             assertTrue(p.title, parsed.rejected.isEmpty() && parsed.remove.isEmpty() && parsed.set.isNotEmpty())
+@@ -131,6 +131,17 @@ class F7EnvRulesTest {
+         assertEquals(listOf("LARP_WINE_NO_SPARSE" to "0"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[8].text).set)
+         assertEquals(listOf("LARP_MESH_EMU_MB" to "4"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[9].text).set)
+         assertEquals(listOf("LARP_STREAM_TOTAL_CAP" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[10].text).set)
++        // 1.4.20: the runner's direct memory, one switch each, each saying it is untested and how to go back
++        assertEquals(listOf("LARP_F7_DIRECT" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[11].text).set)
++        assertEquals(listOf("LARP_F7_DIRECT_HEAP" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[12].text).set)
++        assertEquals(listOf("LARP_F7_DIRECT_PIECES" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[13].text).set)
++        for (p in F7EnvRules.LARP_PRESETS.subList(11, 14)) {
++            assertTrue(p.title, p.title.contains("f7.5") && p.note.contains("Not yet run on the phone") && p.note.contains("way back"))
++            assertTrue(p.title, p.note.contains("on paper, not measured") && !p.note.contains('\u2014'))
++            assertNotNull(F7EnvRules.note(F7EnvRules.parse(p.text).set.single().first))
++        }
++        assertTrue(F7EnvRules.LARP_PRESETS[11].note.contains("F7mem1k") && F7EnvRules.LARP_PRESETS[11].note.contains("build 5"))
++        assertTrue(F7EnvRules.LARP_PRESETS.subList(12, 14).all { it.note.contains("LARP_F7_DIRECT=1") })
+         assertNotNull(F7EnvRules.note("LARP_WINE_NO_SPARSE"))
+         assertNotNull(F7EnvRules.note("WINE_F7_WATCH_BLOCK_KB"))
+         assertNotNull(F7EnvRules.note("F7_NAME_BLOCKS"))
+diff --git a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+index 5f2810a..a70a664 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+@@ -206,4 +206,24 @@ class F7GraphicsRulesTest {
+         assertEquals("3.2-f7host5", F7GraphicsRules.relaxBuild)
+         assertTrue(F7GraphicsRules.relaxParts.all { it.url!!.contains("/f7-vkd3d-v3.2-f7host5-9324-run24/") })
+     }
++
++    @Test
++    fun theDirectMemoryBuildIsItsOwnPinnedDriver() {
++        val d = F7GraphicsRules.MEM
++        // the name its meta.json gives, which is the name the driver list shows
++        assertTrue(d.isIt("banners-aio (all soc) v27.0.0-20261215-r2-f7mem1k"))
++        for (other in listOf(F7GraphicsRules.SPILL, F7GraphicsRules.HOST, F7GraphicsRules.AIO)) {
++            assertFalse(d.isIt(other.name))
++            assertFalse(other.isIt(d.name))
++            assertFalse(d.url == other.url || d.sha256 == other.sha256)
++        }
++        assertFalse(F7GraphicsRules.isPinnedAio(d.name))
++        assertEquals(
++            "https://github.com/ClockworkBlack/Compiler/releases/download/f7-turnip-v27.0.0-20261215-r2-F7mem1k-run13/Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mem1k.zip",
++            d.url,
++        )
++        assertEquals("7e7c483c05dc5061bc4fa6609c2e36fbfde3637ae2113b690bc934825d615a2f", d.sha256)
++        assertEquals(2_676_417L, d.bytes)
++        assertFalse(d.name.contains("gen8", ignoreCase = true))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
+index 6aff6da..236b3ff 100644
+--- a/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
+@@ -163,6 +163,8 @@ class F7HeapRulesTest {
+         // on the F7spill driver already: say so, do not send the owner round again
+         val again = F7HeapRules.driverAdvice(naming, "Banners-AIO (all SoC) v27.0.0-20261215-r2-F7spill1")!!
+         assertTrue(again.contains("even on the F7spill driver"))
++        // F7host1 and F7mem1k carry the same spiller fix
++        assertTrue(F7HeapRules.driverAdvice(naming, "Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mem1k")!!.contains("even on the F7spill driver"))
+         // the driver holds little, or not most: nothing
+         assertNull(F7HeapRules.driverAdvice(listOf("x: 900 live native blocks of 128 KiB to 4,096 KiB, 3,000 MB in all. Asked for by: libwine.so 2,600 MB (800 blocks), libvulkan_freedreno.so 400 MB (100 blocks)"), ""))
+         assertNull(F7HeapRules.driverAdvice(listOf("x: 900 live native blocks of 128 KiB to 4,096 KiB, 800 MB in all. Asked for by: libvulkan_freedreno.so 800 MB (900 blocks)"), ""))
+-- 
+2.43.0
+

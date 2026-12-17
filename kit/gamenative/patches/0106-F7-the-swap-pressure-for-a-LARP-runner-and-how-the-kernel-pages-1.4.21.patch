@@ -1,0 +1,331 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 00:42:19 +0000
+Subject: [PATCH] F7: the swap pressure for a LARP runner, and how the kernel
+ pages at the start (1.4.21)
+
+The app's half of the memory report's P6. For a LARP runner the app now sets
+LARP_F7_PRESSURE_FILE (f7-pressure.txt in LARP_DATA_DIR) and once a second
+writes one line to it, renamed into place: v1 seq level swapin_mbs swapout_mbs
+refault_file_mbs avail_mb. The level (0 to 3) comes from swap read back and
+available memory over 3 s (30, 100, 200 MB/s; 1,500, 900, 600 MB), rises at
+once and falls one step after 5 s calm; each change is a trace line. Runner
+f7.5's LARP_F7_BACKPRESSURE=1 reads it; an older runner ignores it. The
+container's own LARP_F7_PRESSURE_FILE wins, "0" turns it off.
+
+At the start the trace now says how the kernel pages (F7 mem paging):
+lru_gen and its min_ttl_ms, swappiness, zram's mm_stat and bd_stat, and
+whether KSM exists, read by the app or through Shizuku: the report's
+Measure 1 without adb.
+---
+ app/build.gradle.kts                          |  4 +-
+ .../main/java/app/gamenative/f7/F7Memory.kt   | 83 ++++++++++++++++++
+ .../java/app/gamenative/f7/F7MemoryRules.kt   | 85 +++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Runner.kt   | 11 +++
+ .../app/gamenative/f7/F7MemoryRulesTest.kt    | 54 ++++++++++++
+ 5 files changed, 235 insertions(+), 2 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 4365001..860492b 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 49
+-        versionName = "1.4.20"
++        versionCode = 50
++        versionName = "1.4.21"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index 8477347..42b3e8d 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -493,6 +493,8 @@ object F7Memory {
+                 F7Trace.step("F7 mem", "last exits: " + exitReasons(context).take(3).joinToString(" | ").ifEmpty { "none recorded" })
+                 F7Trace.step("F7 mem", "at start: " + line() + "; suppressor " +
+                     (if (atPlay(context)) "armed" else "off") + ", Shizuku " + shell().name.lowercase(Locale.US) + "; swap (RAM Plus): " + swaps())
++                // 1.4.21: how the kernel pages, once: the report's Measure 1 without adb
++                runCatching { F7Trace.step("F7 mem paging", pagingRead()) }
+                 if (atPlay(context)) {
+                     val result = free(context, "at Play")
+                     runCatching { SnackbarManager.show(result) }
+@@ -501,12 +503,93 @@ object F7Memory {
+             runCatching { killerStart(context) }
+             runCatching { F7GameMode.start(context) }.onFailure { F7Trace.step("F7 game mode", "not applied: ${it.message ?: it.javaClass.simpleName}") }
+         }, "F7Memory").apply { isDaemon = true }.start()
++        pressureFile = null
++        pressureWin = null
+         val mine = ++watchGen
+         vmStart = emptyMap()
+         vmExtra = ""
+         lastAvailable = Long.MAX_VALUE
+         Thread({ fastWatch(context.applicationContext, mine) }, "F7MemWatch").apply { isDaemon = true }.start()
+         Thread({ vmWatch(mine) }, "F7MemVm").apply { isDaemon = true }.start()
++        Thread({ pressureWatch(mine) }, "F7MemPressure").apply { isDaemon = true }.start()
++    }
++
++    // ---- swap pressure for a LARP runner, the app's half of the report's P6 (1.4.21) ----
++
++    /** Set by F7Runner.prepare for a LARP runner: where the level goes, on the phone and as the runner names it. */
++    @Volatile var pressureFile: File? = null
++    @Volatile var pressureWin: String? = null
++
++    /**
++     * Once a second for the whole session, while [pressureFile] is set: swap read back and written, files read back
++     * and available memory over the last 3 s, made into a level 0 to 3 (F7MemoryRules.pressureTarget, up at once,
++     * down one step after 5 s calm) and written to the file in one rename, so the runner never reads half a line.
++     * A runner without the reader ignores the file; the trace gets a line at each change of level.
++     */
++    private fun pressureWatch(mine: Int) {
++        val window = ArrayDeque<Pair<Long, Map<String, Long>>>()
++        var level = 0
++        var lowerSince: Long? = null
++        var seq = 0L
++        var announced: File? = null
++        var failures = 0
++        var peakIn = 0L
++        while (watchGen == mine) {
++            try { Thread.sleep(F7MemoryRules.PRESSURE_MS) } catch (_: InterruptedException) { return }
++            if (watchGen != mine) return
++            val target = pressureFile ?: continue
++            runCatching {
++                if (announced != target) {
++                    announced = target
++                    F7Trace.step("F7 mem pressure", "the swap pressure goes to ${pressureWin ?: target.path} once a second " +
++                        "(${F7MemoryRules.PRESSURE_VAR}); a runner with the reader (f7.5, LARP_F7_BACKPRESSURE=1) streams less as it rises")
++                }
++                val now = android.os.SystemClock.elapsedRealtime()
++                val vm = vmNow()
++                if (vm.isNotEmpty()) window.addLast(now to vm)
++                while (window.size > 1 && now - window.first().first > 3_000) window.removeFirst()
++                val first = window.firstOrNull()
++                val last = window.lastOrNull()
++                val ms = if (first != null && last != null) last.first - first.first else 0L
++                fun rate(key: String) = if (first == null || last == null) 0L else F7MemoryRules.ratePages(first.second, last.second, key, ms, pageKb)
++                val swapIn = rate("pswpin")
++                val swapOut = rate("pswpout")
++                val refault = rate("workingset_refault_file")
++                val available = mem().availableMb
++                if (swapIn > peakIn) peakIn = swapIn
++                val (next, since) = F7MemoryRules.pressureStep(level, F7MemoryRules.pressureTarget(swapIn, available), now, lowerSince)
++                lowerSince = since
++                if (next != level) {
++                    F7Trace.step("F7 mem pressure", "level $level -> $next: swap read back $swapIn MB/s, written $swapOut MB/s, " +
++                        "files read back $refault MB/s, available $available MB (highest read-back so far $peakIn MB/s)")
++                    level = next
++                }
++                val tmp = File(target.parentFile, target.name + ".tmp")
++                tmp.writeText(F7MemoryRules.pressureLine(++seq, level, swapIn, swapOut, refault, available) + "\n")
++                if (!tmp.renameTo(target)) throw java.io.IOException("rename to ${target.path} failed")
++                failures = 0
++            }.onFailure {
++                if (++failures == 3) F7Trace.step("F7 mem pressure", "not written three times in a row: ${it.message ?: it.javaClass.simpleName}; trying on")
++            }
++        }
++    }
++
++    /** The paging settings of the start line: read by the app where it may, the rest with the shell's eyes. */
++    private fun pagingRead(): String {
++        val values = LinkedHashMap<String, String?>()
++        for (path in F7MemoryRules.PAGING_FILES) values[path] = runCatching { File(path).readText().take(200) }.getOrNull()
++        var ksm: Boolean? = runCatching { File("/sys/kernel/mm/ksm").isDirectory }.getOrNull()?.takeIf { it }
++        val missing = values.filterValues { it == null }.keys
++        if ((missing.isNotEmpty() || ksm == null) && shell() == Shell.READY) {
++            val script = missing.joinToString("; ") { "echo \"$it=\$(cat $it 2>&1 | head -c 200 | tr '\\n' ' ')\"" } +
++                (if (missing.isEmpty()) "" else "; ") + "[ -d /sys/kernel/mm/ksm ] && echo ksm=yes || echo ksm=no"
++            sh(script, 4_000)?.lineSequence()?.forEach { line ->
++                val key = line.substringBefore('=')
++                val value = line.substringAfter('=', "")
++                if (key == "ksm") ksm = value.trim() == "yes" else if (key in missing) values[key] = value
++            }
++        }
++        return F7MemoryRules.pagingLine(values, ksm)
+     }
+ 
+     // ---- who ended it (1.4.11) ----
+diff --git a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+index 34b1f6f..2082771 100644
+--- a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+@@ -536,4 +536,89 @@ object F7MemoryRules {
+             " mappings (vm.max_map_count, which an app cannot raise): at that limit the next mapping fails as \"not enough memory\" and the game ends, " +
+             "whatever memory is free. " + last.substringAfter("F7 mem maps: ").take(1200)
+     }
++    // ---- swap pressure for a LARP runner, the app's half of the report's P6 (1.4.21) ----
++
++    const val PRESSURE_VAR = "LARP_F7_PRESSURE_FILE"
++    const val PRESSURE_FILE = "f7-pressure.txt"
++
++    /** How often the level is written, and how long a lower level must last before the level steps down by one. */
++    const val PRESSURE_MS = 1_000L
++    const val PRESSURE_CALM_MS = 5_000L
++
++    /**
++     * The Windows path a LARP runner reads the level from, or null for none: the container's own [PRESSURE_VAR] as it
++     * is ("0" or empty: off), else f7-pressure.txt in LARP_DATA_DIR. A runner without the reader ignores the file.
++     */
++    fun pressurePath(program: String, env: Map<String, String>): String? {
++        if (!isLarpName(program)) return null
++        env[PRESSURE_VAR]?.let { own -> return own.trim().takeIf { it.isNotEmpty() && it != "0" } }
++        val data = env["LARP_DATA_DIR"]?.trim()?.trimEnd('\\', '/')?.takeIf { it.isNotEmpty() } ?: return null
++        return "$data\\$PRESSURE_FILE"
++    }
++
++    /**
++     * The level the last seconds ask for. The report's line for "not paging-bound" is 30 MB/s read back from swap;
++     * the 22:37 UTC run of 16 Dec read about 280 MB/s back in the world. Available memory counts as well, so the level
++     * rises before swap does: under 600 MB the brake's own line.
++     */
++    fun pressureTarget(swapInMbPerS: Long, availableMb: Long): Int = when {
++        swapInMbPerS >= 200 || availableMb in 1 until 600 -> 3
++        swapInMbPerS >= 100 || availableMb in 1 until 900 -> 2
++        swapInMbPerS >= 30 || availableMb in 1 until 1_500 -> 1
++        else -> 0
++    }
++
++    /**
++     * One step of the level: up at once to [target]; down by one only after [PRESSURE_CALM_MS] with the target below
++     * the level. Returns the new level and since when the target has been lower (null when it is not).
++     */
++    fun pressureStep(level: Int, target: Int, nowMs: Long, lowerSinceMs: Long?): Pair<Int, Long?> {
++        if (target >= level) return target to null
++        val since = lowerSinceMs ?: nowMs
++        if (nowMs - since < PRESSURE_CALM_MS) return level to since
++        val next = level - 1
++        return next to (if (target < next) nowMs else null)
++    }
++
++    /** MB a second of one /proc/vmstat counter (pages) between two readings [ms] apart; 0 when unknown. */
++    fun ratePages(before: Map<String, Long>, after: Map<String, Long>, key: String, ms: Long, pageKb: Long): Long {
++        val a = before[key] ?: return 0
++        val b = after[key] ?: return 0
++        if (ms <= 0 || b < a) return 0
++        return (b - a) * pageKb * 1_000 / 1_024 / ms
++    }
++
++    /** The file's one line, version 1 (the runner session's reader keys on it). */
++    fun pressureLine(seq: Long, level: Int, swapIn: Long, swapOut: Long, refaultFile: Long, availableMb: Long): String =
++        "v1 seq=$seq age_ms=0 level=$level swapin_mbs=$swapIn swapout_mbs=$swapOut refault_file_mbs=$refaultFile avail_mb=$availableMb"
++
++    // ---- how the kernel pages, read once at the start (1.4.21) ----
++
++    /** The files read, in the line's order; "ksm" stands for whether /sys/kernel/mm/ksm exists. */
++    val PAGING_FILES = listOf(
++        "/sys/kernel/mm/lru_gen/enabled", "/sys/kernel/mm/lru_gen/min_ttl_ms", "/proc/sys/vm/swappiness",
++        "/sys/block/zram0/mm_stat", "/sys/block/zram0/bd_stat",
++    )
++
++    /**
++     * The start line from what could be read (a missing value: not readable). min_ttl_ms above 0 means the kernel
++     * keeps pages used in that many milliseconds out of reclaim; RAM Plus writing to storage shows in bd_stat.
++     */
++    fun pagingLine(values: Map<String, String?>, ksm: Boolean?): String {
++        fun v(path: String) = values[path]?.trim()?.takeIf { it.isNotEmpty() && !it.contains("denied", ignoreCase = true) && !it.contains("No such") }
++        val parts = ArrayList<String>()
++        parts += "lru_gen " + (v(PAGING_FILES[0]) ?: "not readable")
++        parts += "min_ttl_ms " + (v(PAGING_FILES[1]) ?: "not readable")
++        parts += "swappiness " + (v(PAGING_FILES[2]) ?: "not readable")
++        val mm = v(PAGING_FILES[3])?.split(Regex("\\s+"))?.mapNotNull { it.toLongOrNull() }
++        parts += if (mm != null && mm.size >= 3)
++            String.format(Locale.US, "zram %,d MB of pages in %,d MB of RAM", mm[0] / 1_048_576, mm[2] / 1_048_576)
++        else "zram mm_stat not readable"
++        val bd = v(PAGING_FILES[4])?.split(Regex("\\s+"))?.mapNotNull { it.toLongOrNull() }
++        parts += if (bd != null && bd.size >= 3)
++            String.format(Locale.US, "written to storage (bd_stat) %,d MB held, %,d MB read back, %,d MB written", bd[0] * 4 / 1_024, bd[1] * 4 / 1_024, bd[2] * 4 / 1_024)
++        else "bd_stat not readable (no write-back, or no rights)"
++        parts += "ksm " + when (ksm) { true -> "present"; false -> "absent"; null -> "unknown" }
++        return parts.joinToString("; ")
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index 0cdd1a6..128e715 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -104,6 +104,17 @@ object F7Runner {
+                     "which kept about 13,600 mappings out of the game's process on 16 Dec (F7 Wine 7040 or newer; an older Wine ignores it; " +
+                     "the game's menu › Environment… overrides it)")
+             }
++            // 1.4.21: the app's half of P6: the swap pressure in a file the runner reads (LARP_F7_PRESSURE_FILE)
++            F7RunnerRules.programNames(guestExecutable.orEmpty()).firstNotNullOfOrNull { F7MemoryRules.pressurePath(it, env) }?.let { win ->
++                val unix = unixOf(container, win)
++                if (unix == null || unix.parentFile?.isDirectory != true) {
++                    F7Trace.step("F7 mem pressure", "$win names no folder of this container: no pressure file this launch")
++                } else {
++                    if (env[F7MemoryRules.PRESSURE_VAR] == null) envVars.put(F7MemoryRules.PRESSURE_VAR, win)
++                    F7Memory.pressureWin = win
++                    F7Memory.pressureFile = unix
++                }
++            }
+             F7RunnerRules.programNames(guestExecutable.orEmpty()).firstNotNullOfOrNull { F7MemoryRules.memfdWarning(it, env) }?.let { warning ->
+                 F7Trace.step("F7 mem", warning)
+                 runCatching { app.gamenative.ui.util.SnackbarManager.show(warning) }
+diff --git a/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+index f457ec3..69375da 100644
+--- a/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+@@ -354,4 +354,58 @@ class F7MemoryRulesTest {
+         assertNull(F7MemoryRules.mapsNote(near.take(1)))
+         assertNull(F7MemoryRules.mapsNote(listOf("[  1.0] F7 mem: at start")))
+     }
++
++    @Test
++    fun theRunnerGetsAPressureFileBesideItsData() {
++        val env = mapOf("LARP_DATA_DIR" to "A:\\vodka-data")
++        assertEquals("A:\\vodka-data\\f7-pressure.txt", F7MemoryRules.pressurePath("vodka-legacy.exe", env))
++        assertEquals("A:\\vodka-data\\f7-pressure.txt", F7MemoryRules.pressurePath("larp.exe", mapOf("LARP_DATA_DIR" to "A:\\vodka-data\\")))
++        assertNull(F7MemoryRules.pressurePath("game_scarlett_master.exe", env))
++        assertNull(F7MemoryRules.pressurePath("vodka-legacy.exe", emptyMap()))
++        assertNull(F7MemoryRules.pressurePath("vodka-legacy.exe", env + ("LARP_F7_PRESSURE_FILE" to "0")))
++        assertEquals("D:\\p.txt", F7MemoryRules.pressurePath("vodka-legacy.exe", env + ("LARP_F7_PRESSURE_FILE" to "D:\\p.txt")))
++    }
++
++    @Test
++    fun thePressureLevelRisesAtOnceAndFallsOneStepAfterFiveCalmSeconds() {
++        assertEquals(0, F7MemoryRules.pressureTarget(10, 4_000))
++        assertEquals(1, F7MemoryRules.pressureTarget(30, 4_000))
++        assertEquals(1, F7MemoryRules.pressureTarget(0, 1_400))
++        assertEquals(2, F7MemoryRules.pressureTarget(150, 4_000))
++        assertEquals(3, F7MemoryRules.pressureTarget(280, 4_000))
++        assertEquals(3, F7MemoryRules.pressureTarget(0, 500))
++        assertEquals(0, F7MemoryRules.pressureTarget(0, -1)) // available unknown
++        assertEquals(0, F7MemoryRules.pressureTarget(0, 0))
++        assertEquals(3 to null, F7MemoryRules.pressureStep(0, 3, 1_000, null))
++        assertEquals(3 to 1_000L, F7MemoryRules.pressureStep(3, 0, 1_000, null))
++        assertEquals(3 to 1_000L, F7MemoryRules.pressureStep(3, 0, 5_999, 1_000))
++        assertEquals(2 to 6_000L, F7MemoryRules.pressureStep(3, 0, 6_000, 1_000))
++        assertEquals(1 to null, F7MemoryRules.pressureStep(2, 1, 11_000, 6_000))
++        assertEquals(2 to null, F7MemoryRules.pressureStep(2, 2, 7_000, 6_000))
++    }
++
++    @Test
++    fun theLineAndTheRatesAreWhatTheRunnerReads() {
++        val before = mapOf("pswpin" to 1_000L)
++        val after = mapOf("pswpin" to 1_000L + 3 * 256 * 280) // 280 MB a second for 3 s, 4 KiB pages
++        assertEquals(280, F7MemoryRules.ratePages(before, after, "pswpin", 3_000, 4))
++        assertEquals(0, F7MemoryRules.ratePages(after, before, "pswpin", 3_000, 4))
++        assertEquals(0, F7MemoryRules.ratePages(before, after, "pswpout", 3_000, 4))
++        assertEquals("v1 seq=7 age_ms=0 level=3 swapin_mbs=280 swapout_mbs=250 refault_file_mbs=40 avail_mb=820",
++            F7MemoryRules.pressureLine(7, 3, 280, 250, 40, 820))
++    }
++
++    @Test
++    fun thePagingLineSaysWhatWasReadAndWhatWasNot() {
++        val line = F7MemoryRules.pagingLine(mapOf(
++            "/sys/kernel/mm/lru_gen/enabled" to "0x0007\n",
++            "/sys/kernel/mm/lru_gen/min_ttl_ms" to "0\n",
++            "/proc/sys/vm/swappiness" to "cat: /proc/sys/vm/swappiness: Permission denied",
++            "/sys/block/zram0/mm_stat" to "4294967296 1610612736 1717986918 0 1717986918 12 0 0 0",
++            "/sys/block/zram0/bd_stat" to null,
++        ), false)
++        assertEquals("lru_gen 0x0007; min_ttl_ms 0; swappiness not readable; zram 4,096 MB of pages in 1,638 MB of RAM; " +
++            "bd_stat not readable (no write-back, or no rights); ksm absent", line)
++    }
+ }
++
+-- 
+2.43.0
+

@@ -10,6 +10,7 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 - **The exam:** [chain/exam/](chain/exam/README.md), 52 questions answered from the chain alone and graded at the sources (3 Dec: 16 correct, 35 partly, none wrong; the fixes are folded in). Sit it again after a large change to the chain.
 - **The audit of 3 Dec:** [audit/2026-12-03/](audit/2026-12-03/README.md), every chain line checked at its sources, ratings per discipline and a fix queue, in order. Work the queue before adding to a full link.
 - **What changed in our sources:** [research/pool/DIGEST.md](research/pool/DIGEST.md), the same facts as JSON in `research/pool/data/` (`state.json` says when it last ran). Written by `kit/pool`: change `research/pool/registry/`, never the generated files. Check it before stating a project's newest release or a pull request's state.
+- **The sessions' board:** [coord/](coord/README.md), one JSON file per concurrent session: what each knows, tests and still has to learn, with the owner's next runs (`python3 kit/f7.py coord show --fetch`, `learn`, `runs`, `msg`).
 - **Staged for the chain:** [chain-inbox/](chain-inbox/) holds facts not yet folded into `chain/` or STATE.md (the Fold 7 runs of 3–4 Dec, and facts from the branches merged on 4 Dec). Fold a line in, then delete it there. [chain-inbox/README.md](chain-inbox/README.md) is the brief for preparing more: the form of a staged line and what a preparing agent may touch.
 - **Tools:**
   - `kit/`: the `f7` command line, manifests, the F7 Wine and GameNative patches;
@@ -24,6 +25,7 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 
 ## Working rules
 
+- **The start rule in [AGENTS.md](AGENTS.md), loaded below, comes first:** the chain, the pool and the web before any analysis, fix or build.
 - **Newer evidence wins.** A measurement from the phone's own logs beats any report. Newer reports beat older ones. Raw Gemini reports (09, 10) are unchecked.
 - **Label where a number comes from.** A figure not from the Fold 7's own logs names the device it came from. Reports use the FPS research labels: [F7], [8E], [other], [doc], [vendor], [report], [inferred], [lead].
 - **No game material in the repository.** No game binaries, assets, dumps, keys, firmware, caches, generated code or GPU driver blobs. The repository is public: take personal details out of logs (account names, serials, signer hashes, dump paths, time zones) *before* the first commit.
@@ -33,3 +35,5 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 - **Keep the indexes current.** Every research folder has a `CHAIN-INDEX.md`, written by `python3 kit/f7.py chain index --write`: each file and section against the chain lines that cite it. Run it after editing a report or a link, and read a folder's index before its reports. Beside each index it writes `CHAIN-QUEUE.json`, the sections no chain line cites yet, each with its likely link and whether it is ready to fold in (`python3 kit/f7.py chain queue`).
 - **Tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`; the source pool: `cd kit/pool/tests && python3 -m unittest` (after `pip install -r kit/pool/requirements.txt`).
 - **Git:** push only to the branch the session is given; open a pull request only when the owner asks.
+
+@AGENTS.md

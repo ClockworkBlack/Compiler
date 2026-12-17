@@ -1,0 +1,242 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 14:10:00 +0000
+Subject: [PATCH] ntdll: Say why a mapping failed, at any log level (F7 builds)
+
+An mmap, mprotect or munmap that fails with ENOMEM reaches the program
+as "not enough memory", and the line that would say more is an ERR,
+which WINEDEBUG=-all hides. Three different limits end that way: the
+count of mappings a process may hold (vm.max_map_count, 65,530 on
+Android, where splitting one mapping makes two), the kernel's own memory
+and the address space.
+
+A Galaxy Z Fold 7 on 16 Dec 2026: a console runner's MapViewOfFile3
+failed so 121 s into a game, with about 51,500 mappings four seconds
+earlier, 1 GB of memory available and 9 GB of swap free, and nothing
+recorded which limit it was.
+
+So one MESSAGE line with the call, the range, the errno and the count of
+mappings the process holds at that moment (and the kernel's limit where
+it is readable), for the first eight failures and then every one whose
+number is a power of two:
+
+  F7 map: mmap (a file or section) of 0x135080000-0x135090000 (64 KiB)
+  failed: Out of memory (errno 12); this process holds 65530 mappings
+  (the limit is not readable here); failure 1
+
+It covers anonymous mappings in place, anywhere and new, mappings of a
+file or section, an image's header, mprotect, munmap and the search for
+a free range. errno is left as it was, and nothing else changes.
+---
+ dlls/kernelbase/f7diag.c  |   2 +-
+ dlls/ntdll/unix/virtual.c | 107 +++++++++++++++++++++++++++++++++++---
+ 2 files changed, 100 insertions(+), 9 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 0bbbefa..d18f578 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1312,7 +1312,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":29,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":30,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+diff --git a/dlls/ntdll/unix/virtual.c b/dlls/ntdll/unix/virtual.c
+index c37e499..04dad72 100644
+--- a/dlls/ntdll/unix/virtual.c
++++ b/dlls/ntdll/unix/virtual.c
+@@ -393,21 +393,103 @@ static inline BOOL is_vprot_exec_write( BYTE vprot )
+     return (vprot & VPROT_EXEC) && (vprot & (VPROT_WRITE | VPROT_WRITECOPY));
+ }
+ 
++/* F7 builds: say why a mapping failed.
++ *
++ * An mmap, mprotect or munmap that fails with ENOMEM reaches the program as "not enough
++ * memory", and the line that would say more is an ERR, which WINEDEBUG=-all hides. Three
++ * different limits end that way: the count of mappings a process may hold (vm.max_map_count,
++ * 65,530 on Android, where splitting one mapping makes two), the kernel's own memory, and
++ * the address space. A Galaxy Z Fold 7 on 16 Dec 2026: a console runner's MapViewOfFile3
++ * failed so with about 51,500 mappings four seconds earlier and 1 GB of memory free, and
++ * nothing recorded which limit it was. So one line, at any log level, with the errno, the
++ * range and the count of mappings this process holds at that moment: the first eight
++ * failures, then every one whose number is a power of two. errno is left as it was. */
++static LONG f7_map_failures;
++
++static int f7_read_number( const char *path )
++{
++    char buf[32];
++    int fd, n;
++
++    if ((fd = open( path, O_RDONLY | O_CLOEXEC )) == -1) return -1;
++    n = read( fd, buf, sizeof(buf) - 1 );
++    close( fd );
++    if (n <= 0) return -1;
++    buf[n] = 0;
++    return atoi( buf );
++}
++
++static int f7_count_mappings(void)
++{
++    char buf[4096];
++    int fd, n, lines = 0;
++
++    if ((fd = open( "/proc/self/maps", O_RDONLY | O_CLOEXEC )) == -1) return -1;
++    for (;;)
++    {
++        n = read( fd, buf, sizeof(buf) );
++        if (n < 0 && errno == EINTR) continue;
++        if (n <= 0) break;
++        while (n) if (buf[--n] == '\n') lines++;
++    }
++    close( fd );
++    return lines;
++}
++
++static void f7_map_failed( const char *what, const void *addr, size_t size, int err )
++{
++    LONG nth = InterlockedIncrement( &f7_map_failures );
++    int count, limit;
++
++    if (nth <= 8 || !(nth & (nth - 1)))
++    {
++        count = f7_count_mappings();
++        limit = f7_read_number( "/proc/sys/vm/max_map_count" );
++        if (limit > 0)
++            MESSAGE( "F7 map: %s of %p-%p (%lu KiB) failed: %s (errno %d); this process holds %d of %d mappings; failure %d\n",
++                     what, addr, (const char *)addr + size, (unsigned long)(size / 1024),
++                     strerror( err ), err, count, limit, (int)nth );
++        else
++            MESSAGE( "F7 map: %s of %p-%p (%lu KiB) failed: %s (errno %d); this process holds %d mappings (the limit is not readable here); failure %d\n",
++                     what, addr, (const char *)addr + size, (unsigned long)(size / 1024),
++                     strerror( err ), err, count, (int)nth );
++    }
++    errno = err;
++}
++
++/* munmap that says so when it fails for want of memory: unmapping the middle of a mapping
++ * makes two of one */
++static int f7_munmap( void *addr, size_t size )
++{
++    int ret = munmap( addr, size );
++
++    if (ret && errno == ENOMEM) f7_map_failed( "munmap", addr, size, errno );
++    return ret;
++}
++
+ /* mmap() anonymous memory at a fixed address */
+ void *anon_mmap_fixed( void *start, size_t size, int prot, int flags )
+ {
++    void *ret;
++
+     assert( !((UINT_PTR)start & host_page_mask) );
+     assert( !(size & host_page_mask) );
+ 
+-    return mmap( start, size, prot, MAP_PRIVATE | MAP_ANON | MAP_FIXED | flags, -1, 0 );
++    ret = mmap( start, size, prot, MAP_PRIVATE | MAP_ANON | MAP_FIXED | flags, -1, 0 );
++    if (ret == MAP_FAILED && errno == ENOMEM) f7_map_failed( "mmap (anonymous, in place)", start, size, errno );
++    return ret;
+ }
+ 
+ /* allocate anonymous mmap() memory at any address */
+ void *anon_mmap_alloc( size_t size, int prot )
+ {
++    void *ret;
++
+     assert( !(size & host_page_mask) );
+ 
+-    return mmap( NULL, size, prot, MAP_PRIVATE | MAP_ANON, -1, 0 );
++    ret = mmap( NULL, size, prot, MAP_PRIVATE | MAP_ANON, -1, 0 );
++    if (ret == MAP_FAILED && errno == ENOMEM) f7_map_failed( "mmap (anonymous, anywhere)", NULL, size, errno );
++    return ret;
+ }
+ 
+ #ifdef USE_UFFD_WRITEWATCH
+@@ -725,6 +807,7 @@ static void *anon_mmap_tryfixed( void *start, size_t size, int prot, int flags )
+ 
+ #ifdef MAP_FIXED_NOREPLACE
+     ptr = mmap( start, size, prot, MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANON | flags, -1, 0 );
++    if (ptr == MAP_FAILED && errno == ENOMEM) f7_map_failed( "mmap (anonymous, new)", start, size, errno );
+ #elif defined(MAP_TRYFIXED)
+     ptr = mmap( start, size, prot, MAP_TRYFIXED | MAP_PRIVATE | MAP_ANON | flags, -1, 0 );
+ #elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
+@@ -1853,13 +1936,13 @@ static void remove_reserved_area( void *addr, size_t size )
+     {
+         if ((char *)view->base >= (char *)addr + size) break;
+         if ((char *)view->base + view->size <= (char *)addr) continue;
+-        if (view->base > addr) munmap( addr, (char *)view->base - (char *)addr );
++        if (view->base > addr) f7_munmap( addr, (char *)view->base - (char *)addr );
+         if ((char *)view->base + view->size > (char *)addr + size) return;
+         view_size = ROUND_SIZE( view->base, view->size, host_page_mask );
+         size = (char *)addr + size - ((char *)view->base + view_size);
+         addr = (char *)view->base + view_size;
+     }
+-    munmap( addr, size );
++    f7_munmap( addr, size );
+ }
+ 
+ 
+@@ -1890,7 +1973,7 @@ static void unmap_area( void *start, size_t size )
+         if (area_end <= start) continue;
+         if (area_start > start)
+         {
+-            munmap( start, (char *)area_start - (char *)start );
++            f7_munmap( start, (char *)area_start - (char *)start );
+             start = area_start;
+         }
+         if (area_end >= end)
+@@ -1901,7 +1984,7 @@ static void unmap_area( void *start, size_t size )
+         anon_mmap_fixed( start, (char *)area_end - (char *)start, PROT_NONE, MAP_NORESERVE );
+         start = area_end;
+     }
+-    munmap( start, (char *)end - (char *)start );
++    f7_munmap( start, (char *)end - (char *)start );
+ }
+ 
+ 
+@@ -2108,7 +2191,9 @@ static inline int mprotect_exec( void *base, size_t size, int unix_prot )
+         if (!(unix_prot & PROT_WRITE)) return -1;
+     }
+ 
+-    return mprotect( base, size, unix_prot );
++    if (!mprotect( base, size, unix_prot )) return 0;
++    if (errno == ENOMEM) f7_map_failed( "mprotect", base, size, errno );
++    return -1;
+ }
+ 
+ 
+@@ -2642,7 +2727,11 @@ static NTSTATUS map_view( struct file_view **view_ret, void *base, size_t size,
+             if (!is_win64) increase_try_map_step = FALSE;
+             ptr = alloc_free_area( (void *)limit_low, (void *)limit_high, size, top_down, unix_prot, align_mask );
+             if (!is_win64) increase_try_map_step = TRUE;
+-            if (!ptr) return STATUS_NO_MEMORY;
++            if (!ptr)
++            {
++                f7_map_failed( "the search for a free range", NULL, size, errno );
++                return STATUS_NO_MEMORY;
++            }
+         }
+     }
+ 
+@@ -2714,6 +2803,7 @@ static NTSTATUS map_file_into_view( struct file_view *view, int fd, size_t start
+             if (vprot & VPROT_WRITE) return STATUS_ACCESS_DENIED;
+             break;
+         default:
++            f7_map_failed( "mmap (a file or section)", host_addr, host_size, errno );
+             ERR( "mmap error %s, range %p-%p, unix_prot %#x\n",
+                  strerror(errno), map_addr, map_addr + map_size, prot );
+             return STATUS_NO_MEMORY;
+@@ -3063,6 +3153,7 @@ static NTSTATUS map_pe_header( void *ptr, size_t size, size_t map_size, int fd,
+             WARN( "file system doesn't support mmap, falling back to read\n" );
+             break;
+         default:
++            f7_map_failed( "mmap (an image's header)", ptr, map_size, errno );
+             ERR( "mmap error %s, range %p-%p\n", strerror(errno), ptr, (char *)ptr + size );
+             return STATUS_NO_MEMORY;
+         }
+-- 
+2.43.0
+

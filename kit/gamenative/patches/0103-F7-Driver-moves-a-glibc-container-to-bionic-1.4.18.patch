@@ -1,0 +1,95 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 22:38:00 +0000
+Subject: [PATCH] =?UTF-8?q?F7:=20Driver=E2=80=A6=20moves=20a=20glibc=20con?=
+ =?UTF-8?q?tainer=20to=20bionic=20with=20the=20Wrapper,=20F7=20Wine=20and?=
+ =?UTF-8?q?=20VKD3D=203.2=20(1.4.18)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A custom game made before (the probe's container) stayed glibc: its Config showed bionic but the
+Graphics tab kept Vortek's list after saving. A Turnip in the Wrapper needs a bionic container, so
+Driver… now writes what the Config's own switch writes: the newest F7 Wine, box64 0.3.7, the
+Wrapper's defaults with no device memory cap, and VKD3D 3.2 at 12_0.
+---
+ app/build.gradle.kts                          |  4 +-
+ .../main/java/app/gamenative/f7/F7Setups.kt   | 41 ++++++++++++++++++-
+ 2 files changed, 41 insertions(+), 4 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index e432eff60..d23b04d55 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 46
+-        versionName = "1.4.17"
++        versionCode = 47
++        versionName = "1.4.18"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index 61789ffa5..adeb8b2a7 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -236,14 +236,51 @@ object F7Setups {
+                         put("TU_DEBUG", tu.joinToString(","))
+                     }
+                 }
+-                val updated = data.copy(graphicsDriver = "Wrapper", graphicsDriverConfig = driver.toString(), envVars = env.toString())
++                // A Turnip in the Wrapper needs a bionic container. A container still on glibc (a custom game made
++                // before, whose Config could not be switched on 16 Dec) is moved over here with what the Config's own
++                // switch to bionic writes: the newest F7 Wine, box64 0.3.7, the Wrapper's defaults, no device memory cap,
++                // and VKD3D 3.2 (GameNative's id 3.2-0), over which F7Runner.syncVkd3d puts the F7 build at every start.
++                var notes = ""
++                var updated = data.copy(graphicsDriver = "Wrapper", graphicsDriverConfig = driver.toString(), envVars = env.toString())
++                if (!data.containerVariant.equals(Container.BIONIC, ignoreCase = true)) {
++                    val contents = ContentsManager(context).apply { syncContents() }
++                    val wine = newestF7Wine(contents)
++                        ?: return@runCatching "Driver not changed: this container is not bionic and no F7 Wine (7014 or newer) is installed: install one first (Settings › Contents)"
++                    driver.apply {
++                        put("syncFrame", "0")
++                        put("adrenotoolsTurnip", "1")
++                        if (get("disablePresentWait").isEmpty()) put("disablePresentWait", "0")
++                        put("exposedDeviceExtensions", "all")
++                        put("maxDeviceMemory", "0")
++                        if (get("presentMode").isEmpty()) put("presentMode", "mailbox")
++                        if (get("resourceType").isEmpty()) put("resourceType", "auto")
++                        if (get("bcnEmulation").isEmpty()) put("bcnEmulation", "auto")
++                        if (get("bcnEmulationType").isEmpty()) put("bcnEmulationType", "compute")
++                        if (get("bcnEmulationCache").isEmpty()) put("bcnEmulationCache", "1")
++                    }
++                    val dx = KeyValueSet(data.dxwrapperConfig).apply {
++                        if (!get("vkd3dVersion").startsWith("3.2")) put("vkd3dVersion", "3.2-0")
++                        put("vkd3dFeatureLevel", "12_0")
++                        if (get("version").isEmpty()) put("version", "async-1.10.3")
++                    }
++                    updated = updated.copy(
++                        containerVariant = Container.BIONIC,
++                        wineVersion = wine,
++                        box64Version = "0.3.7",
++                        graphicsDriverConfig = driver.toString(),
++                        dxwrapper = "vkd3d",
++                        dxwrapperConfig = dx.toString(),
++                    )
++                    F7Trace.step("F7 driver ${arm.id}", "container ${data.containerVariant}->bionic wine ${data.wineVersion}->$wine dx ${data.dxwrapper}->vkd3d ${dx.get("vkd3dVersion")} 12_0")
++                    notes = " The container is now bionic on $wine with VKD3D ${dx.get("vkd3dVersion")} at 12_0; the first Play sets its Windows folder up again."
++                }
+                 container.putExtra(EXTRA_DRIVER, arm.id)
+                 ContainerUtils.applyToContainer(context, container, updated)
+                 F7Trace.step(
+                     "F7 driver ${arm.id}",
+                     "version ${KeyValueSet(data.graphicsDriverConfig).get("version")}->${arm.version} wave64=${arm.wave64} TU_DEBUG=${env.get("TU_DEBUG")}",
+                 )
+-                "Driver ${arm.id} set. Start cool, cap 30, and play the same stretch as last time."
++                "Driver ${arm.id} set.$notes Start cool, cap 30, and play the same stretch as last time."
+             }.getOrElse { "Driver not changed: ${it.message ?: it.javaClass.simpleName}" }
+             withContext(Dispatchers.Main) { SnackbarManager.show(message) }
+         }
+-- 
+2.43.0
+

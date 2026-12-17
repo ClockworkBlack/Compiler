@@ -1,0 +1,153 @@
+name: F7 Turnip build
+
+# Rebuilds Banners-AIO v27.0.0-20261215-r2 (The412Banner/Banners-Turnip tag v27.0.0-20261215-r2, commit e61eb3b6,
+# Mesa 3ce7068f30, the AIO leg's patch and scripts, NDK r29) exactly as its own workflow does, plus the F7 kit's
+# Mesa patches in kit/turnip/patches, applied last. Patch 0001 makes ir3's register spiller keep next-use
+# distances only for the values that have one: the stock spiller took 8.9 GB for one shader of a Direct3D 12 game
+# on the Fold 7 (16 Dec naming run). 0002 adds VK_EXT_external_memory_host on KGSL; 0003 writes a census of the
+# driver's GPU memory by kind; 0004 makes private memory one size; 0005 logs the submits in flight, and what each ran on the GPU, when a wait takes a second or more; 0006 counts command buffers made, alive and reset; 0007 logs each shader's registers, waves and private-memory use (kit/turnip/README.md). The zip is a driver for GameNative's Driver Manager (Import ZIP); it is never
+# committed, only attached to a prerelease and to refs/builds/f7-turnip with the patches beside it.
+# Mesa is MIT-licensed; Banners-Turnip's scripts are its own (see its repository). A test build.
+
+on:
+  push:
+    paths: ["kit/turnip/patches/**", "kit/turnip/apply_f7.py", ".github/workflows/f7-turnip.yml"]
+  workflow_dispatch:
+    inputs:
+      banners_ref:
+        description: "Banners-Turnip tag or commit"
+        default: "v27.0.0-20261215-r2"
+      mesa_commit:
+        description: "Mesa commit (the one that Banners tag built)"
+        default: "3ce7068f30f24cf3989fcd353d4b8dd5ebc1a369"
+      label:
+        description: "a word for the driver name and the zip"
+        default: "F7mem1"
+      tu_build_id:
+        description: "Pin the driver's build ID (hex, e.g. an earlier build's GNU build ID) so its pipeline cache UUID, and the pipelines saved with it, carry over. Only when the compiler is unchanged"
+        default: ""
+      publish_release:
+        description: "Also attach the zip to a prerelease of this repository, for a download on the phone"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # the hand-over ref refs/builds/f7-turnip and the prerelease, never a branch
+
+env:
+  BANNERS_REF: ${{ inputs.banners_ref || 'v27.0.0-20261215-r2' }}
+  MESA_COMMIT: ${{ inputs.mesa_commit || '3ce7068f30f24cf3989fcd353d4b8dd5ebc1a369' }}
+  LABEL: ${{ inputs.label || 'F7mem1' }}
+  TU_BUILD_ID: ${{ inputs.tu_build_id || '' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Fetch Banners-Turnip
+        run: |
+          git clone https://github.com/The412Banner/Banners-Turnip.git bt
+          git -C bt checkout -q "$BANNERS_REF"
+          git -C bt log -1 --format='%H %cd %s' | tee banners.txt
+
+      - name: Install the build tools (as Banners' workflow does)
+        run: |
+          { grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null || true; } | xargs -r sudo rm -f
+          sudo apt-get update || { sleep 15; sudo apt-get update; }
+          sudo apt-get install -y ninja-build patchelf unzip flex bison git perl python3-pip glslang-tools curl zip patch ccache
+          pip3 install --break-system-packages meson mako
+
+      - name: Add the F7 patches to the AIO leg
+        run: |
+          mkdir -p bt/patches/f7
+          cp compiler/kit/turnip/apply_f7.py bt/patches/f7/
+          cp -r compiler/kit/turnip/patches bt/patches/f7/
+          ls -l bt/patches/f7 bt/patches/f7/patches
+
+      - name: Build (Banners' build_turnip.sh, the AIO leg's inputs)
+        working-directory: bt
+        run: |
+          chmod +x build_turnip.sh
+          if [ -n "$TU_BUILD_ID" ]; then
+            echo "$TU_BUILD_ID" | grep -Eq '^([0-9a-f]{2})+$' || { echo "tu_build_id is not hex"; exit 1; }
+            grep -q -- '-Dandroid-libbacktrace=disabled$' build_turnip.sh
+            sed -i "s/-Dandroid-libbacktrace=disabled\$/-Dandroid-libbacktrace=disabled\n\t\t-Dtu-build-id=$TU_BUILD_ID/" build_turnip.sh
+            grep -n -- "-Dtu-build-id=$TU_BUILD_ID" build_turnip.sh
+          fi
+          export BUILD_VERSION="${{ github.run_number }}"
+          export MESA_COMMIT
+          export EXTRA_PATCH="patches/a8xx_gen8.patch"
+          export EXTRA_SCRIPT="patches/a825_entry.py:patches/a710-720.py:patches/one/one_gpu_gates.py:patches/one/one_fixes.py:patches/a8xx_no_double_threadsize.py:patches/mr46926_d32s8_narrow.py:patches/one/malu.py:patches/f7/apply_f7.py"
+          export META_NAME="Banners-AIO (all SoC) ${BANNERS_REF}-${LABEL}"
+          export META_DESC="Banners-AIO ${BANNERS_REF} (Mesa ${MESA_COMMIT:0:10}) rebuilt with the F7 kit's Mesa patches: $(cd ../compiler/kit/turnip/patches && ls *.patch | cut -c1-4 | paste -sd, -) (see kit/turnip/README.md). F7 test build."
+          ./build_turnip.sh 2>&1 | tee ../build.log
+          test "$(git -C turnip_workdir/mesa rev-parse HEAD)" = "$MESA_COMMIT"
+          grep -q "apply_f7: applied" ../build.log
+          git -C turnip_workdir/mesa diff --stat | tail -3
+
+      - name: Name and check the zip
+        run: |
+          set -e
+          src=$(ls bt/turnip_workdir/mesa-turnip-*.zip | head -1)
+          zip="Turnip-${BANNERS_REF}-Banners-AIO-${LABEL}.zip"
+          cp "$src" "$zip"
+          unzip -p "$zip" meta.json | tee meta.json
+          python3 -c "import json;m=json.load(open('meta.json'));assert m['libraryName']=='libvulkan_freedreno.so';print(m['name'])"
+          unzip -l "$zip"
+          unzip -p "$zip" libvulkan_freedreno.so > drv.so && file drv.so
+          if [ -n "$TU_BUILD_ID" ]; then
+            # The ID reaches the code as -DTU_BUILD_ID_OVERRIDE (Mesa's -Dtu-build-id); clang may fold the hex into
+            # instructions, so the binary need not hold it as text or bytes: check the compile commands instead.
+            grep -q "TU_BUILD_ID_OVERRIDE=.*$TU_BUILD_ID" bt/turnip_workdir/mesa/build-android-aarch64/build.ninja \
+              || { echo "the build ID was not pinned"; exit 1; }
+            echo "build ID pinned to $TU_BUILD_ID"
+            # Declare it in meta.json: the F7 app (1.4.19 and later) keys its pipeline guard on a declared
+            # "tuBuildId" before the ELF note, so a pinned build keeps the saved pipelines with no app change.
+            python3 - "$TU_BUILD_ID" <<'PY'
+          import json, sys
+          m = json.load(open("meta.json"))
+          m["tuBuildId"] = sys.argv[1]
+          json.dump(m, open("meta.json", "w"), indent=2)
+          PY
+            zip -q "$zip" meta.json
+            unzip -p "$zip" meta.json | grep -q "\"tuBuildId\": \"$TU_BUILD_ID\"" || { echo "meta.json lacks tuBuildId"; exit 1; }
+          fi
+          rm drv.so
+          sha256sum "$zip" | tee SHA256SUMS
+          mkdir -p source && cp compiler/kit/turnip/patches/*.patch compiler/kit/turnip/apply_f7.py banners.txt source/
+          echo "$MESA_COMMIT" > source/mesa-commit.txt
+
+      - name: Hand the driver over (refs/builds/f7-turnip)
+        run: |
+          rm -rf handover && mkdir handover && cp Turnip-*.zip SHA256SUMS handover/ && cp -r source handover/
+          cd handover && git init -q && git add . \
+            && git -c user.name=f7-turnip -c user.email=f7-turnip@users.noreply.github.com commit -qm "F7 Turnip build of ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/f7-turnip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f7-turnip
+          path: |
+            Turnip-*.zip
+            SHA256SUMS
+            source/
+
+      - name: Create the prerelease
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: f7-turnip-${{ inputs.banners_ref }}-${{ inputs.label }}-run${{ github.run_number }}
+        run: |
+          set -e
+          { echo "Banners-AIO ${BANNERS_REF} rebuilt with the F7 kit's Mesa patches (${LABEL}). Test build; not run on the phone."; \
+            echo; echo "Banners-Turnip: $(cat banners.txt)"; echo "Mesa: ${MESA_COMMIT}"; \
+            echo; echo "Import: GameNative, Settings › Emulation › Driver Manager › Import ZIP; then the game's menu › Edit container › Graphics › Graphics Driver Version."; \
+            echo; echo "SHA-256:"; cat SHA256SUMS; } > notes.txt
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "F7 Turnip: Banners-AIO ${BANNERS_REF} ${LABEL} (test build)" \
+            --notes-file notes.txt Turnip-*.zip SHA256SUMS source/*.patch

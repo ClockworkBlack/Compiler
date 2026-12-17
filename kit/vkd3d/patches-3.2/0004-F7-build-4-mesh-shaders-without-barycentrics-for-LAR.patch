@@ -1,0 +1,409 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:00:00 +0000
+Subject: [PATCH] F7: build 4: mesh shaders without barycentrics for LARP,
+ force_mesh_shaders, a reason before each E_INVALIDARG
+
+VKD3D-Proton turns EXT_mesh_shader off on any device without
+KHR_fragment_shader_barycentric (a global Unreal Engine 5 workaround,
+issue #3573). LARP's runners translate mesh shaders themselves and
+emulate barycentrics, so vodka.exe and larp.exe get
+MESH_SHADER_WITHOUT_BARYCENTRICS in the application database, and
+VKD3D_CONFIG=force_mesh_shaders keeps mesh shaders for any program
+(no_force_mesh_shaders turns the workaround back on).
+
+GameNative runs VKD3D-Proton at VKD3D_DEBUG=err, so every line that
+explains a refusal is raised to ERR and starts with
+"F7 refused (E_INVALIDARG):"; returns that had no message get one.
+The build line, now at ERR, names the mesh shader tier, mesh and task
+support and whether barycentrics are native, emulated or missing.
+---
+ libs/vkd3d/device.c                          | 36 +++++++++-------
+ libs/vkd3d/device_workarounds.c              | 21 +++++++++-
+ libs/vkd3d/state.c                           | 44 ++++++++++++--------
+ libs/vkd3d/vkd3d_proton_app_workarounds.json |  9 ++++
+ 4 files changed, 77 insertions(+), 33 deletions(-)
+
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index d8b8621..2d2598a 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -9441,7 +9441,7 @@ static void d3d12_device_caps_init_feature_options1(struct d3d12_device *device)
+ 
+     /* F7: one line that names the driver this device really runs on and its subgroup sizes, so a log
+      * shows whether the picked driver loaded (a Turnip with half-wave subgroups reports [32, 64]). */
+-    INFO("F7: driver \"%s\" (%s), subgroup sizes [%u, %u], required-size stages %#x, relax_wave_size %s.\n",
++    ERR("F7: driver \"%s\" (%s), subgroup sizes [%u, %u], required-size stages %#x, relax_wave_size %s.\n",
+             device->device_info.vulkan_1_2_properties.driverName,
+             device->device_info.vulkan_1_2_properties.driverInfo,
+             device->device_info.vulkan_1_3_properties.minSubgroupSize,
+@@ -10453,7 +10453,13 @@ static void d3d12_device_f7_ray_query_policy(struct d3d12_device *device)
+     if (stub)
+         device->workarounds.quirks.global_quirks |= VKD3D_SHADER_QUIRK_STUB_RAY_QUERY;
+ 
+-    INFO("F7: build 3.2-f7relax3, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB.\n",
++    /* F7 build 4: at ERR, as GameNative runs VKD3D-Proton at VKD3D_DEBUG=err and an INFO line never shows. */
++    ERR("F7: build 3.2-f7relax4, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB.\n",
++            device->d3d12_caps.options7.MeshShaderTier,
++            device->device_info.mesh_shader_features.meshShader ? 1u : 0u,
++            device->device_info.mesh_shader_features.taskShader ? 1u : 0u,
++            device->device_info.barycentric_features_khr.fragmentShaderBarycentric ? "native" :
++                    (device->d3d12_caps.options3.BarycentricsSupported ? "emulated" : "none"),
+             ray_query ? 1u : 0u, device->d3d12_caps.options5.RaytracingTier,
+             stub ? "on" : (VKD3D_CONFIG_FLAG_IS_SET(HW_RAYQUERY) ? "off (hw_rayquery)" : "off (tier 1.1)"),
+             VKD3D_CONFIG_FLAG_IS_SET(NO_RELAX_WAVE_SIZE) ? "off" : "on",
+@@ -10944,19 +10950,19 @@ bool d3d12_device_validate_shader_meta(struct d3d12_device *device, const struct
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_NATIVE_16BIT_OPERATIONS) &&
+         !d3d12_device_supports_16bit_shader_ops(device, true))
+     {
+-        WARN("Attempting to use 16-bit operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use 16-bit operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
+         return false;
+     }
+ 
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_FP64) && !device->d3d12_caps.options.DoublePrecisionFloatShaderOps)
+     {
+-        WARN("Attempting to use FP64 operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use FP64 operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
+         return false;
+     }
+ 
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_INT64) && !device->d3d12_caps.options1.Int64ShaderOps)
+     {
+-        WARN("Attempting to use Int64 operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use Int64 operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
+         return false;
+     }
+ 
+@@ -10967,35 +10973,35 @@ bool d3d12_device_validate_shader_meta(struct d3d12_device *device, const struct
+             !device->d3d12_caps.options11.AtomicInt64OnDescriptorHeapResourceSupported &&
+             !device->d3d12_caps.options9.AtomicInt64OnTypedResourceSupported)
+     {
+-        WARN("Attempting to use Int64Atomic operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use Int64Atomic operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
+         return false;
+     }
+ 
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_INT64_ATOMICS_IMAGE) &&
+             !device->device_info.shader_image_atomic_int64_features.shaderImageInt64Atomics)
+     {
+-        WARN("Attempting to use typed Int64Atomic operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use typed Int64Atomic operations in shader %016"PRIx64", but this is not supported.\n", meta->hash);
+         return false;
+     }
+ 
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_FRAGMENT_BARYCENTRIC) &&
+             !device->d3d12_caps.options3.BarycentricsSupported)
+     {
+-        WARN("Attempting to use barycentrics in shader %016"PRIx64", but this is not supported.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use barycentrics in shader %016"PRIx64", but this is not supported.\n", meta->hash);
+         return false;
+     }
+ 
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_STENCIL_EXPORT) &&
+             !device->d3d12_caps.options.PSSpecifiedStencilRefSupported)
+     {
+-        WARN("Attempting to use stencil reference in shader %016"PRIx64", but this is not supported.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use stencil reference in shader %016"PRIx64", but this is not supported.\n", meta->hash);
+         return false;
+     }
+ 
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_FRAGMENT_FULLY_COVERED) &&
+             device->d3d12_caps.options.ConservativeRasterizationTier < D3D12_CONSERVATIVE_RASTERIZATION_TIER_3)
+     {
+-        WARN("Attempting to use fragment fully covered in shader %016"PRIx64", but this requires conservative raster tier 3.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use fragment fully covered in shader %016"PRIx64", but this requires conservative raster tier 3.\n", meta->hash);
+         return false;
+     }
+ 
+@@ -11005,21 +11011,21 @@ bool d3d12_device_validate_shader_meta(struct d3d12_device *device, const struct
+             (!device->device_info.vulkan_1_2_features.shaderOutputLayer ||
+                     !device->device_info.vulkan_1_2_features.shaderOutputViewportIndex))
+     {
+-        WARN("Attempting to use shader viewport index layer in shader %016"PRIx64", but this requires VK_EXT_shader_viewport_index_layer.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use shader viewport index layer in shader %016"PRIx64", but this requires VK_EXT_shader_viewport_index_layer.\n", meta->hash);
+         return false;
+     }
+ 
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_SPARSE_RESIDENCY) &&
+             device->d3d12_caps.options.TiledResourcesTier < D3D12_TILED_RESOURCES_TIER_2)
+     {
+-        WARN("Attempting to use sparse residency query in shader %016"PRIx64", but this requires sparse tier 2.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use sparse residency query in shader %016"PRIx64", but this requires sparse tier 2.\n", meta->hash);
+         return false;
+     }
+ 
+     if ((meta->flags & VKD3D_SHADER_META_FLAG_USES_RASTERIZER_ORDERED_VIEWS) &&
+             !device->d3d12_caps.options.ROVsSupported)
+     {
+-        WARN("Attempting to use rasterizer ordered views in shader %016"PRIx64", but this requires capability to be supported.\n", meta->hash);
++        ERR("F7 refused (E_INVALIDARG): attempting to use rasterizer ordered views in shader %016"PRIx64", but this requires capability to be supported.\n", meta->hash);
+         return false;
+     }
+ 
+@@ -11095,13 +11101,13 @@ bool d3d12_device_validate_shader_meta(struct d3d12_device *device, const struct
+                 static bool once;
+                 if (!once)
+                 {
+-                    WARN("F7: hw_rayquery: a shader uses inline ray queries below ray tracing tier 1.1.\n");
++                    ERR("F7: hw_rayquery: a shader uses inline ray queries below ray tracing tier 1.1.\n");
+                     once = true;
+                 }
+             }
+             else
+             {
+-                ERR("Requested rayquery but not exposed by device.\n");
++                ERR("F7 refused (E_INVALIDARG): a shader uses ray queries, which this device does not expose.\n");
+                 return false;
+             }
+         }
+diff --git a/libs/vkd3d/device_workarounds.c b/libs/vkd3d/device_workarounds.c
+index 654aac7..5cffa58 100644
+--- a/libs/vkd3d/device_workarounds.c
++++ b/libs/vkd3d/device_workarounds.c
+@@ -623,10 +623,29 @@ void vkd3d_physical_device_info_apply_workarounds(struct vkd3d_physical_device_i
+      * Unfortunately, we don't know of a robust way to detect UE5, so have to apply this globally.
+      * Similarly, Intel Arc does not expose barycentrics, but does expose mesh shaders ...
+      * Unclear if that will ever be resolved. */
++    /* F7 build 4: VKD3D_CONFIG=force_mesh_shaders keeps mesh shaders for any program (issue #3573);
++     * no_force_mesh_shaders turns the workaround back on, also for the programs listed in the database. */
++    {
++        char f7_config[VKD3D_PATH_MAX];
++
++        if (vkd3d_get_env_var("VKD3D_CONFIG", f7_config, sizeof(f7_config)))
++        {
++            if (vkd3d_debug_list_has_member(f7_config, "force_mesh_shaders"))
++                vkd3d_application_feature_override |= VKD3D_APPLICATION_FEATURE_MESH_SHADER_WITHOUT_BARYCENTRICS;
++            if (vkd3d_debug_list_has_member(f7_config, "no_force_mesh_shaders"))
++                vkd3d_application_feature_override &= ~VKD3D_APPLICATION_FEATURE_MESH_SHADER_WITHOUT_BARYCENTRICS;
++        }
++    }
++
++    if ((vkd3d_application_feature_override & VKD3D_APPLICATION_FEATURE_MESH_SHADER_WITHOUT_BARYCENTRICS) &&
++            !device->vk_info.KHR_fragment_shader_barycentric && device->vk_info.EXT_mesh_shader)
++        ERR("F7: mesh shaders kept without barycentrics (application database or VKD3D_CONFIG=force_mesh_shaders).\n");
++
+     if (!(vkd3d_application_feature_override & VKD3D_APPLICATION_FEATURE_MESH_SHADER_WITHOUT_BARYCENTRICS) &&
+             !device->vk_info.KHR_fragment_shader_barycentric && device->vk_info.EXT_mesh_shader)
+     {
+-        WARN("Mesh shaders are supported, but not barycentrics. Disabling mesh shaders as a global UE5 workaround.\n");
++        ERR("F7: mesh shaders are supported, but not barycentrics. Disabling mesh shaders as a global UE5 workaround "
++                "(VKD3D_CONFIG=force_mesh_shaders keeps them).\n");
+         device->vk_info.EXT_mesh_shader = false;
+         device->device_info.mesh_shader_features.meshShader = VK_FALSE;
+         device->device_info.mesh_shader_features.taskShader = VK_FALSE;
+diff --git a/libs/vkd3d/state.c b/libs/vkd3d/state.c
+index 66c7097..16397c8 100644
+--- a/libs/vkd3d/state.c
++++ b/libs/vkd3d/state.c
+@@ -338,7 +338,7 @@ HRESULT vkd3d_create_pipeline_layout(struct d3d12_device *device,
+ 
+     if (set_layout_count > device->vk_info.device_limits.maxBoundDescriptorSets)
+     {
+-        ERR("Root signature requires %u descriptor sets, but device only supports %u.\n",
++        ERR("F7 refused (E_INVALIDARG): Root signature requires %u descriptor sets, but device only supports %u.\n",
+             set_layout_count, device->vk_info.device_limits.maxBoundDescriptorSets);
+         return E_INVALIDARG;
+     }
+@@ -1860,7 +1860,7 @@ static HRESULT d3d12_root_signature_init_global(struct d3d12_root_signature *roo
+ 
+     if (info.cost > D3D12_MAX_ROOT_COST)
+     {
+-        WARN("Root signature cost %u exceeds maximum allowed cost.\n", info.cost);
++        ERR("F7 refused (E_INVALIDARG): Root signature cost %u exceeds maximum allowed cost.\n", info.cost);
+         return E_INVALIDARG;
+     }
+ 
+@@ -2032,7 +2032,10 @@ HRESULT d3d12_root_signature_create_local_static_samplers_layout(struct d3d12_ro
+     HRESULT hr;
+ 
+     if (!d3d12_device_supports_ray_tracing_tier_1_0(root_signature->device))
++    {
++        ERR("F7 refused (E_INVALIDARG): local static samplers need ray tracing tier 1.0.\n");
+         return E_INVALIDARG;
++    }
+ 
+     memcpy(set_layouts, root_signature->set_layouts, root_signature->raygen.num_set_layouts * sizeof(VkDescriptorSetLayout));
+     set_layouts[root_signature->raygen.num_set_layouts] = vk_set_layout;
+@@ -2237,6 +2240,7 @@ HRESULT d3d12_root_signature_create_from_subobject(struct d3d12_device *device,
+             &entry_points, &entry_point_size, &entry_point_count,
+             &subobjects, &subobjects_size, &subobjects_count) < 0)
+     {
++        ERR("F7 refused (E_INVALIDARG): DXIL library entry points and subobjects could not be read.\n");
+         return E_INVALIDARG;
+     }
+ 
+@@ -2481,7 +2485,7 @@ HRESULT vkd3d_pipeline_state_desc_from_d3d12_compute_desc(struct d3d12_pipeline_
+         } *subobject = (void *)stream_ptr; \
+         if (stream_ptr + sizeof(*subobject) > stream_end) \
+         { \
+-            ERR("Invalid pipeline state stream.\n"); \
++            ERR("F7 refused (E_INVALIDARG): Invalid pipeline state stream.\n"); \
+             return E_INVALIDARG; \
+         } \
+         stream_ptr += align(sizeof(*subobject), sizeof(void*)); \
+@@ -2545,7 +2549,7 @@ HRESULT vkd3d_pipeline_state_desc_from_d3d12_stream_desc(struct d3d12_pipeline_s
+     {
+         if (stream_ptr + sizeof(subobject_type) > stream_end)
+         {
+-            ERR("Invalid pipeline state stream.\n");
++            ERR("F7 refused (E_INVALIDARG): Invalid pipeline state stream.\n");
+             return E_INVALIDARG;
+         }
+ 
+@@ -2554,7 +2558,7 @@ HRESULT vkd3d_pipeline_state_desc_from_d3d12_stream_desc(struct d3d12_pipeline_s
+ 
+         if (defined_subobjects & subobject_bit)
+         {
+-            ERR("Duplicate pipeline subobject type %u.\n", subobject_type);
++            ERR("F7 refused (E_INVALIDARG): Duplicate pipeline subobject type %u.\n", subobject_type);
+             return E_INVALIDARG;
+         }
+ 
+@@ -2596,7 +2600,7 @@ HRESULT vkd3d_pipeline_state_desc_from_d3d12_stream_desc(struct d3d12_pipeline_s
+             VKD3D_HANDLE_SUBOBJECT(RASTERIZER2, D3D12_RASTERIZER_DESC2, desc->rasterizer_state);
+ 
+             default:
+-                ERR("Unhandled pipeline subobject type %u.\n", subobject_type);
++                ERR("F7 refused (E_INVALIDARG): Unhandled pipeline subobject type %u.\n", subobject_type);
+                 return E_INVALIDARG;
+         }
+     }
+@@ -2621,13 +2625,13 @@ HRESULT vkd3d_pipeline_state_desc_from_d3d12_stream_desc(struct d3d12_pipeline_s
+     }
+     else
+     {
+-        ERR("Cannot deduce pipeline type from shader stages 0x%#x.\n", defined_stages);
++        ERR("F7 refused (E_INVALIDARG): Cannot deduce pipeline type from shader stages 0x%#x.\n", defined_stages);
+         return E_INVALIDARG;
+     }
+ 
+     if (defined_stages & disallowed_stages)
+     {
+-        ERR("Invalid combination of shader stages 0x%#x.\n", defined_stages);
++        ERR("F7 refused (E_INVALIDARG): Invalid combination of shader stages 0x%#x.\n", defined_stages);
+         return E_INVALIDARG;
+     }
+ 
+@@ -3187,7 +3191,10 @@ static HRESULT vkd3d_setup_shader_stage(struct d3d12_pipeline_state *state, stru
+     stage_desc->module = VK_NULL_HANDLE;
+ 
+     if (!d3d12_device_validate_shader_meta(device, &spirv_code->meta))
++    {
++        ERR("F7 refused (E_INVALIDARG): shader needs a feature the device lacks (see the line above).\n");
+         return E_INVALIDARG;
++    }
+ 
+     if (!spirv_code->size && identifier_create_info && identifier_create_info->identifierSize)
+         vk_prepend_struct(stage_desc, identifier_create_info);
+@@ -4213,13 +4220,13 @@ static HRESULT compute_input_layout_offsets(const struct d3d12_device *device,
+ 
+         if (e->InputSlot >= ARRAY_SIZE(input_slot_offsets))
+         {
+-            WARN("Invalid input slot %#x.\n", e->InputSlot);
++            ERR("F7 refused (E_INVALIDARG): Invalid input slot %#x.\n", e->InputSlot);
+             return E_INVALIDARG;
+         }
+ 
+         if (!(format = vkd3d_get_format(device, e->Format, false)))
+         {
+-            WARN("Invalid input element format %#x.\n", e->Format);
++            ERR("F7 refused (E_INVALIDARG): Invalid input element format %#x.\n", e->Format);
+             return E_INVALIDARG;
+         }
+ 
+@@ -4852,7 +4859,7 @@ static HRESULT d3d12_pipeline_state_validate_blend_state(struct d3d12_pipeline_s
+ 
+             if (register_index >= ARRAY_SIZE(desc->rtv_formats.RTFormats))
+             {
+-                WARN("Register index %u out of bounds.\n", register_index);
++                ERR("F7 refused (E_INVALIDARG): Register index %u out of bounds.\n", register_index);
+                 return E_INVALIDARG;
+             }
+ 
+@@ -4860,13 +4867,13 @@ static HRESULT d3d12_pipeline_state_validate_blend_state(struct d3d12_pipeline_s
+             {
+                 if (desc->rtv_formats.RTFormats[register_index] != DXGI_FORMAT_UNKNOWN)
+                 {
+-                    WARN("Cannot enable dual-source blending for active RT %u.\n", register_index);
++                    ERR("F7 refused (E_INVALIDARG): Cannot enable dual-source blending for active RT %u.\n", register_index);
+                     return E_INVALIDARG;
+                 }
+ 
+                 if (desc->blend_state.IndependentBlendEnable && desc->blend_state.RenderTarget[i].BlendEnable)
+                 {
+-                    WARN("Blend enable cannot be set for render target %u when dual source blending is used.\n", i);
++                    ERR("F7 refused (E_INVALIDARG): Blend enable cannot be set for render target %u when dual source blending is used.\n", i);
+                     return E_INVALIDARG;
+                 }
+             }
+@@ -4889,7 +4896,7 @@ static HRESULT d3d12_pipeline_state_validate_blend_state(struct d3d12_pipeline_s
+             {
+                 if (sig->elements[j].register_index == i)
+                 {
+-                    ERR("Enabling blending on RT %u with format %s, but using integer format is not supported.\n", i,
++                    ERR("F7 refused (E_INVALIDARG): Enabling blending on RT %u with format %s, but using integer format is not supported.\n", i,
+                             debug_dxgi_format(desc->rtv_formats.RTFormats[i]));
+                     return E_INVALIDARG;
+                 }
+@@ -5083,7 +5090,7 @@ static HRESULT d3d12_pipeline_state_graphics_handle_meta(struct d3d12_pipeline_s
+         {
+             if (!d3d12_pipeline_state_validate_gs_input_toplogy(state, &graphics->code[i].meta, geometry_meta))
+             {
+-                WARN("GS input topology %u incompatible with pipeline topology type %u, flags %#x.\n",
++                ERR("F7 refused (E_INVALIDARG): GS input topology %u incompatible with pipeline topology type %u, flags %#x.\n",
+                         graphics->code[i].meta.gs_input_topology, graphics->primitive_topology_type, geometry_meta);
+                 return E_INVALIDARG;
+             }
+@@ -5438,7 +5445,7 @@ static HRESULT d3d12_pipeline_state_init_graphics_create_info(struct d3d12_pipel
+     {
+         if (desc->rtv_formats.RTFormats[i] != DXGI_FORMAT_UNKNOWN)
+         {
+-            WARN("Format must be set to DXGI_FORMAT_UNKNOWN for inactive render targets.\n");
++            ERR("F7 refused (E_INVALIDARG): Format must be set to DXGI_FORMAT_UNKNOWN for inactive render targets.\n");
+             return E_INVALIDARG;
+         }
+     }
+@@ -6306,7 +6313,7 @@ static HRESULT d3d12_pipeline_create_private_root_signature(struct d3d12_device
+ 
+             if ((*root_signature)->pso_compatibility_hash != compat)
+             {
+-                WARN("Incompatible private root signatures.\n");
++                ERR("F7 refused (E_INVALIDARG): Incompatible private root signatures.\n");
+                 d3d12_root_signature_dec_ref(*root_signature);
+                 return E_INVALIDARG;
+             }
+@@ -6320,7 +6327,10 @@ static HRESULT d3d12_pipeline_create_private_root_signature(struct d3d12_device
+     }
+ 
+     if (!*root_signature)
++    {
++        ERR("F7 refused (E_INVALIDARG): no root signature, in the desc or embedded in the shaders.\n");
+         return E_INVALIDARG;
++    }
+ 
+     return S_OK;
+ }
+diff --git a/libs/vkd3d/vkd3d_proton_app_workarounds.json b/libs/vkd3d/vkd3d_proton_app_workarounds.json
+index 0761689..2b6de0c 100644
+--- a/libs/vkd3d/vkd3d_proton_app_workarounds.json
++++ b/libs/vkd3d/vkd3d_proton_app_workarounds.json
+@@ -132,6 +132,15 @@
+       "applicationFeatures" : [ "MESH_SHADER_WITHOUT_BARYCENTRICS" ],
+       "name" : "AlanWake2.exe"
+     },
++    {
++      "_comment": [ "F7: LARP's runners translate mesh shaders and emulate barycentrics themselves (issue #3573)." ],
++      "applicationFeatures" : [ "MESH_SHADER_WITHOUT_BARYCENTRICS" ],
++      "name" : "vodka.exe"
++    },
++    {
++      "applicationFeatures" : [ "MESH_SHADER_WITHOUT_BARYCENTRICS" ],
++      "name" : "larp.exe"
++    },
+     {
+       "configEnable" : [ "NO_UPLOAD_HVV", "SKIP_NULL_SPARSE_TILES" ],
+       "name" : "MonsterHunterWilds.exe"
+-- 
+2.43.0
+

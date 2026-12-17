@@ -1,0 +1,814 @@
+From 7a317348ba7c018b68c27f9782c97609086c3138 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 22:40:30 +0000
+Subject: [PATCH] barriers: a pooled render target the title discards into a
+ read layout is cleared first, by variable (F7)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/barriers.rs          | 219 ++++++++++++-
+ crates/larp-gpu/src/f7aliasclear.rs      | 394 +++++++++++++++++++++++
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   5 +
+ crates/larp-gpu/src/poolheap.rs          |  48 ++-
+ crates/larp-gpu/src/sessionwatch.rs      |   6 +
+ 6 files changed, 669 insertions(+), 5 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7aliasclear.rs
+
+diff --git a/crates/larp-gpu/src/barriers.rs b/crates/larp-gpu/src/barriers.rs
+index 0ea5996..5ec20b0 100644
+--- a/crates/larp-gpu/src/barriers.rs
++++ b/crates/larp-gpu/src/barriers.rs
+@@ -235,7 +235,8 @@ pub(crate) const WHOLE: [u32; 6] = [ALL_SUBRESOURCES, 0, 0, 0, 0, 0];
+ /// queue's of these): a list whose entry takes a texture to one names it
+ /// as written for the order between the host queues
+ /// (`crate::host::HostList::stated`).
+-fn written_layout(layout: u32) -> bool {
++// F7 (f7.13 alias clear): crate-wide, for `crate::f7aliasclear::discarded_into_read`.
++pub(crate) fn written_layout(layout: u32) -> bool {
+     matches!(layout, 2 | 3 | 4 | 8 | 10 | 20 | 23)
+ }
+ 
+@@ -686,6 +687,16 @@ pub(crate) struct Read {
+     /// Texture entries whose texture has no host texture (the host refused
+     /// it): not passed.
+     refused: u32,
++    // F7 (f7.13 alias clear): the entries to clear, and whether they can be.
++    /// The entries in `textures` that [`plan_zero`] picked to clear to
++    /// zero before taking them to the layout the title named
++    /// ([`title_groups`], [`zero_textures`]); none while
++    /// `LARP_F7_ALIAS_CLEAR` is not set.
++    zeroed: Vec<ZeroEntry>,
++    /// The call is on a direct list (`D3D12_COMMAND_LIST_TYPE_DIRECT`),
++    /// the only kind a render target can be cleared on, and
++    /// `LARP_F7_ALIAS_CLEAR` is set: only then is an entry planned.
++    direct: bool,
+     /// Diagnostics: what the call's texture entries that name a whole
+     /// texture state of its layout, one entry a texture in the title's
+     /// order: the resource and the layout its last entry goes to; and the
+@@ -714,6 +725,8 @@ pub(crate) fn read(count: u32, groups: *const u8, read: &mut Read) {
+     read.says.clear();
+     read.twins.clear();
+     read.refused = 0;
++    // F7 (f7.13 alias clear): emptied with the rest (`direct` is the caller's).
++    read.zeroed.clear();
+     #[cfg(feature = "diagnostics")]
+     {
+         read.told.clear();
+@@ -1087,6 +1100,14 @@ impl Read {
+                 self.twins.push((into_twin, at, twin, r.sub));
+             }
+         }
++        // F7 (f7.13 alias clear): a pooled render target discarded into a
++        // read layout is cleared first. The host copy is `self.copies[at]`:
++        // `copy` was moved there above (LumeGX names `copy.texture`).
++        if self.direct
++            && let Some(format) = plan_zero(r, &self.copies[at].texture)
++        {
++            self.zeroed.push(ZeroEntry { index: self.textures.len(), format });
++        }
+         self.textures.push(Texture {
+             sync: [before.2, after.2],
+             access: [before.1, after.1],
+@@ -1537,6 +1558,11 @@ pub(crate) fn title_groups(list: &HostList, count: u32, groups: *const u8) -> bo
+         static READ: std::cell::RefCell<Read> = Default::default();
+     }
+     READ.with_borrow_mut(|read| {
++        // F7 (f7.13 alias clear): with `LARP_F7_ALIAS_CLEAR` not set this is
++        // the one look a call takes (a `OnceLock`), and nothing is planned.
++        read.direct = crate::f7aliasclear::on()
++            // SAFETY: a plain query on a live list.
++            && unsafe { list.list7.GetType() } == windows::Win32::Graphics::Direct3D12::D3D12_COMMAND_LIST_TYPE_DIRECT;
+         self::read(count, groups, read);
+         read.widen();
+         read.host_access();
+@@ -1572,13 +1598,23 @@ pub(crate) fn title_groups(list: &HostList, count: u32, groups: *const u8) -> bo
+         if !(read.kept.is_empty() && read.textures.is_empty()) {
+             #[cfg(feature = "diagnostics")]
+             crate::passes::by(stats::SITE_TITLE);
+-            if read.twins.is_empty() {
++            // F7 (f7.13 alias clear): a call with clears is GPU work: noted as
++            // a command, never as a barrier batch, so a list of barriers
++            // only is not folded into its batches at submission
++            // (`HostList::fold_barriers`), which would drop the clears.
++            if read.twins.is_empty() && read.zeroed.is_empty() {
+                 list.note_barriers(&read.kept, &read.textures);
++            } else if !read.zeroed.is_empty() {
++                list.note_gpu_commands(|| false);
+             } else {
+                 list.note_gpu_barrier_work();
+             }
+             list.bump_indirect_epoch();
+-            record(&list.list7, &read.kept, &read.textures);
++            if read.zeroed.is_empty() {
++                record(&list.list7, &read.kept, &read.textures);
++            } else {
++                zero_textures(list, read);
++            }
+             #[cfg(feature = "diagnostics")]
+             recorded(list, stats::SITE_TITLE);
+         }
+@@ -1596,6 +1632,183 @@ pub(crate) fn title_groups(list: &HostList, count: u32, groups: *const u8) -> bo
+     })
+ }
+ 
++// F7 (f7.13 alias clear): LumeGX 2301dba's clear (larpcity #4307), its
++// baseline only, by `LARP_F7_ALIAS_CLEAR` (`crate::f7aliasclear`, where the
++// decision, the ranges and the counts are). `SYNC_RENDER_TARGET` is this
++// module's already.
++const ACCESS_RENDER_TARGET: u32 = 0x8;
++
++// F7 (f7.13 alias clear): `crate::f7aliasclear` names D3D12's dimension and
++// flag values as plain numbers; they are the `windows` crate's.
++const _: () = {
++    use windows::Win32::Graphics::Direct3D12::*;
++    assert!(D3D12_RESOURCE_DIMENSION_TEXTURE2D.0 as u32 == crate::f7aliasclear::DIMENSION_TEXTURE2D);
++    assert!(D3D12_RESOURCE_DIMENSION_TEXTURE3D.0 as u32 == crate::f7aliasclear::DIMENSION_TEXTURE3D);
++    assert!(D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET.0 as u32 == crate::f7aliasclear::FLAG_ALLOW_RENDER_TARGET);
++    assert!(D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL.0 as u32 == crate::f7aliasclear::FLAG_ALLOW_DEPTH_STENCIL);
++};
++
++/// F7 (f7.13 alias clear): an entry of a title call to clear: its place in
++/// [`Read::textures`] and the format of the render target views it is
++/// cleared through.
++#[derive(Clone, Copy)]
++struct ZeroEntry {
++    index: usize,
++    format: u32,
++}
++
++/// F7 (f7.13 alias clear): the description of host texture `texture` as
++/// `crate::f7aliasclear` reads it.
++fn alias_clear_desc(texture: &ID3D12Resource) -> crate::f7aliasclear::Desc {
++    // SAFETY: a plain query on a live resource.
++    let desc = unsafe { texture.GetDesc() };
++    crate::f7aliasclear::Desc {
++        dimension: desc.Dimension.0 as u32,
++        width: desc.Width,
++        height: desc.Height,
++        depth_or_array: u32::from(desc.DepthOrArraySize),
++        mips: u32::from(desc.MipLevels),
++        format: desc.Format.0 as u32,
++        flags: desc.Flags.0 as u32,
++        samples: desc.SampleDesc.Count,
++    }
++}
++
++/// F7 (f7.13 alias clear): whether title entry `r` on host texture
++/// `texture`, in a call on a direct list, takes it out of the undefined
++/// layout with the discard flag straight into a layout the title only
++/// reads it in, on a render target placed in the alias pool's heap
++/// (`crate::poolheap::pooled`), and if so the format of the views it is
++/// cleared through (`crate::f7aliasclear::rtv_format`). The title does
++/// this to textures it then reads without having written them: the
++/// console's discard of a compressed target leaves its metadata saying
++/// cleared, and the reads give zero; the host's discard leaves the memory
++/// as it is, here other members' last writes (LumeGX: green and yellow
++/// blocks over a Series S profile's focus view, on an RX 5700 XT). So
++/// such a texture is cleared to zero on the host instead. The pool is
++/// asked last, as it is a query of the host's private data.
++fn plan_zero(r: &TextureRecord, texture: &ID3D12Resource) -> Option<u32> {
++    if !crate::f7aliasclear::discarded_into_read(r.layout, r.flags) {
++        return None;
++    }
++    let format = crate::f7aliasclear::rtv_format(r.layout, r.flags, true, &alias_clear_desc(texture))?;
++    crate::poolheap::pooled(texture).then_some(format)
++}
++
++/// F7 (f7.13 alias clear): records the call's barriers with the entries
++/// [`plan_zero`] picked sent to RENDER_TARGET, clears what those name to
++/// zero, and takes them on to the layout the title named in a second
++/// `Barrier` call (flags 0: the discard was the first call's). Each entry
++/// keeps its before side and its discard flag in the first call. Through
++/// [`record`], so the legacy and compute routes hold as for any call.
++fn zero_textures(list: &HostList, read: &Read) {
++    let mut first = read.textures.clone();
++    let mut then = Vec::with_capacity(read.zeroed.len());
++    for entry in &read.zeroed {
++        let t = read.textures[entry.index];
++        first[entry.index].layout[1] = LAYOUT_RENDER_TARGET;
++        first[entry.index].access[1] = ACCESS_RENDER_TARGET;
++        first[entry.index].sync[1] = SYNC_RENDER_TARGET;
++        then.push(Texture {
++            sync: [SYNC_RENDER_TARGET, t.sync[1]],
++            access: [ACCESS_RENDER_TARGET, t.access[1]],
++            layout: [LAYOUT_RENDER_TARGET, t.layout[1]],
++            resource: t.resource,
++            sub: t.sub,
++            flags: 0,
++        });
++    }
++    record(&list.list7, &read.kept, &first);
++    for entry in &read.zeroed {
++        let t = &read.textures[entry.index];
++        // SAFETY: the texture is borrowed from `read.copies`, live for the call.
++        let Some(texture) = (unsafe { ID3D12Resource::from_raw_borrowed(&t.resource) }) else { continue };
++        clear_rtv_range(&list.list7, texture, t.sub, entry.format, t.layout[1]);
++    }
++    record(&list.list7, &[], &then);
++}
++
++/// F7 (f7.13 alias clear): clears subresource range `sub` (a
++/// [`Texture::sub`]) of render target `texture`, in RENDER_TARGET, to zero
++/// through views of `format`, one a mip and slice
++/// (`crate::f7aliasclear::clear_ranges`); counted and said with `layout`,
++/// the host layout the entry then goes to
++/// (`crate::f7aliasclear::note_cleared`).
++fn clear_rtv_range(list: &ID3D12GraphicsCommandList7, texture: &ID3D12Resource, sub: [u32; 6], format: u32, layout: u32) {
++    use windows::Win32::Graphics::Direct3D12::*;
++    use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT;
++    // A view a clear: each subresource of the range its own slot of a heap
++    // of this thread's, grown to the most a texture has needed. (A clear's
++    // view is read when the clear is recorded, as for every
++    // non-shader-visible view, so the slots are free again once the clear
++    // is recorded.)
++    thread_local! {
++        static VIEWS: std::cell::RefCell<Option<(ID3D12DescriptorHeap, u32)>> = const { std::cell::RefCell::new(None) };
++    }
++    let desc = alias_clear_desc(texture);
++    let (mip_range, slice_range) = crate::f7aliasclear::clear_ranges(desc.mips, crate::f7aliasclear::slices(&desc), sub);
++    let count = mip_range.len() as u32 * slice_range.len() as u32;
++    if count == 0 {
++        return;
++    }
++    let Some(host) = crate::host::host() else { return };
++    let cleared = VIEWS.with(|views| {
++        let mut views = views.borrow_mut();
++        if views.as_ref().is_none_or(|(_, capacity)| *capacity < count) {
++            let capacity = count.max(16);
++            // SAFETY: a plain creation on our device.
++            let made = unsafe {
++                host.device.CreateDescriptorHeap::<ID3D12DescriptorHeap>(&D3D12_DESCRIPTOR_HEAP_DESC {
++                    Type: D3D12_DESCRIPTOR_HEAP_TYPE_RTV,
++                    NumDescriptors: capacity,
++                    ..Default::default()
++                })
++            };
++            let Ok(made) = made else { return 0 };
++            *views = Some((made, capacity));
++        }
++        let Some((heap, _)) = views.as_ref() else { return 0 };
++        // SAFETY: plain queries of a live heap and device.
++        let (start, step) = unsafe {
++            (heap.GetCPUDescriptorHandleForHeapStart(), host.device.GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV))
++        };
++        let mut slot = 0usize;
++        for mip in mip_range {
++            for slice in slice_range.clone() {
++                let handle = D3D12_CPU_DESCRIPTOR_HANDLE { ptr: start.ptr + slot * step as usize };
++                let mut view = D3D12_RENDER_TARGET_VIEW_DESC { Format: DXGI_FORMAT(format as i32), ..Default::default() };
++                match D3D12_RESOURCE_DIMENSION(desc.dimension as i32) {
++                    D3D12_RESOURCE_DIMENSION_TEXTURE3D => {
++                        view.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE3D;
++                        view.Anonymous.Texture3D = D3D12_TEX3D_RTV { MipSlice: mip, FirstWSlice: 0, WSize: u32::MAX };
++                    }
++                    D3D12_RESOURCE_DIMENSION_TEXTURE2D if desc.depth_or_array > 1 => {
++                        view.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2DARRAY;
++                        view.Anonymous.Texture2DArray =
++                            D3D12_TEX2D_ARRAY_RTV { MipSlice: mip, FirstArraySlice: slice, ArraySize: 1, PlaneSlice: 0 };
++                    }
++                    D3D12_RESOURCE_DIMENSION_TEXTURE2D => {
++                        view.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
++                        view.Anonymous.Texture2D = D3D12_TEX2D_RTV { MipSlice: mip, PlaneSlice: 0 };
++                    }
++                    _ => return slot as u32,
++                }
++                slot += 1;
++                // SAFETY: a slot of our heap no other clear of this texture
++                // uses, a live resource and a view of a subresource it has.
++                unsafe {
++                    host.device.CreateRenderTargetView(texture, Some(&view), handle);
++                    list.ClearRenderTargetView(handle, &[0.0; 4], None);
++                }
++            }
++        }
++        slot as u32
++    });
++    if cleared != 0 {
++        crate::f7aliasclear::note_cleared(&desc, layout, cleared);
++    }
++}
++
+ /// A legacy transition of the title's (`ResourceBarrier`) of title texture
+ /// `resource` from state `before` to `after`, of one subresource or all
+ /// (`u32::MAX`): the texture barrier between the layouts the specification
+diff --git a/crates/larp-gpu/src/f7aliasclear.rs b/crates/larp-gpu/src/f7aliasclear.rs
+new file mode 100644
+index 0000000..50829c2
+--- /dev/null
++++ b/crates/larp-gpu/src/f7aliasclear.rs
+@@ -0,0 +1,394 @@
++//! F7 (f7.13 alias clear): a render target of the alias pool that the
++//! title takes into use by discarding it straight into a layout it only
++//! reads is cleared to zero first, by variable. Nothing changes unless
++//! `LARP_F7_ALIAS_CLEAR` is set: the hook in `crate::barriers`
++//! (`title_groups`) is then one read of a `OnceLock` a title `Barrier`
++//! call.
++//!
++//! Where it is from: LumeGX `2301dba` ("clear pooled render targets the
++//! title discards into a read layout", larpcity #4307, itself from the
++//! Imontlaji/larp RDNA 1 line), with the conditions as LumeGX's HEAD
++//! (`d9b9e5e`) has them for its baseline (`plan_zero_desc` with its mode
++//! `Off`). LumeGX's extended mode (`LARP_ALIAS_CLEAR_UAV`: unordered-access
++//! and typeless targets, cleared through a ring of shader-visible
++//! descriptors) is not in this build.
++//!
++//! Why: the host copies of the alias pool's textures share memory where
++//! the title has them share pages (`crate::poolheap`), and the title takes
++//! one into use with a barrier from the undefined layout with the discard
++//! flag. The console's discard of a compressed target leaves its metadata
++//! saying cleared, so a read before any write gives zero; the host's
++//! discard leaves the memory as it is, which in the pool is another
++//! member's last write. Where the title then reads the texture without
++//! writing it, those bytes show: on an RX 5700 XT, green and yellow
++//! blocks over a Series S profile's focus view, which this clear took
++//! away [report, LumeGX's commit message]. On a Galaxy Z Fold 7 the pool
++//! is shared and the barriers are enhanced (the runner's logs), so the
++//! phone takes this path; whether it is behind the phone's white blocks
++//! is not known: **untested on the phone**.
++//!
++//! **`LARP_F7_ALIAS_CLEAR=1`**: a texture entry of a title `Barrier` call
++//! on a direct list is cleared when ([`rtv_format`], [`discarded_into_read`])
++//! - it goes from the undefined layout, with the discard flag, to a layout
++//!   the title only reads a texture in (not one it writes it in:
++//!   `crate::barriers` `written_layout`);
++//! - its host copy is a 2D or 3D texture of one sample, that may be a
++//!   render target and not a depth target, in a typed format a render
++//!   target view can be made in ([`rtv_typed`]);
++//! - its host copy is placed in the pool's heap or mapped to it
++//!   (`crate::poolheap::pooled`).
++//!
++//! It is then recorded in its call going to RENDER_TARGET instead, each
++//! mip and slice of its range ([`clear_ranges`]) cleared to zero through
++//! a render target view of its own, and a second `Barrier` call takes it
++//! on to the layout the title named. **`2`** is kept for LumeGX's extended
++//! mode: in this build it is said to be missing and acts as `1`. Unset,
++//! `0`, and anything else (said) leave every barrier as it was.
++//!
++//! What is said, while it is set: one line at the start; the first
++//! [`SAID_TEXTURES`] distinct textures cleared, once each (format, size,
++//! mips, slices and the layout they went to); and on the session watch's
++//! minute line ([`figures`]) the textures and the views cleared since the
++//! start, with the change since the last line (per minute).
++//!
++//! The parts that decide and count are apart from the host's, so that
++//! they can be tested (the crate builds only for Windows).
++
++use std::collections::HashSet;
++use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++use std::sync::{Mutex, OnceLock};
++
++/// Distinct cleared textures said, at most.
++pub(crate) const SAID_TEXTURES: usize = 20;
++/// `D3D12_RESOURCE_DIMENSION_TEXTURE2D` and `_TEXTURE3D` (checked against
++/// the `windows` crate's in `crate::barriers`).
++pub(crate) const DIMENSION_TEXTURE2D: u32 = 3;
++pub(crate) const DIMENSION_TEXTURE3D: u32 = 4;
++/// `D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET` and `_ALLOW_DEPTH_STENCIL`.
++pub(crate) const FLAG_ALLOW_RENDER_TARGET: u32 = 0x1;
++pub(crate) const FLAG_ALLOW_DEPTH_STENCIL: u32 = 0x2;
++/// A barrier's first mip level when it names every subresource
++/// (`crate::barriers`' `ALL_SUBRESOURCES`).
++const ALL_SUBRESOURCES: u32 = u32::MAX;
++/// The barrier flag that discards (`D3D12_TEXTURE_BARRIER_FLAG_DISCARD`).
++const FLAG_DISCARD: u32 = 1;
++
++/// What `LARP_F7_ALIAS_CLEAR` asks.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Asked {
++    /// Unset, `0`, or not understood: nothing is cleared.
++    Off,
++    /// `1`: pooled render targets discarded into a read layout.
++    Targets,
++    /// `2`: LumeGX's extended mode, not in this build: as `1`.
++    Extended,
++}
++
++impl Asked {
++    /// Whether anything is cleared.
++    pub(crate) fn clears(self) -> bool {
++        self != Asked::Off
++    }
++}
++
++/// `LARP_F7_ALIAS_CLEAR` as it is written; an error says what was not
++/// understood (and the clear is then off).
++pub(crate) fn parse(value: Option<&str>) -> Result<Asked, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(Asked::Off),
++        Some("1") => Ok(Asked::Targets),
++        Some("2") => Ok(Asked::Extended),
++        Some(other) => Err(format!("{other:?} is not 0, 1 or 2")),
++    }
++}
++
++/// Whether the clear is on: the variable, read once and said once at the
++/// first look.
++pub(crate) fn on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let asked = match parse(std::env::var("LARP_F7_ALIAS_CLEAR").ok().as_deref()) {
++            Ok(asked) => asked,
++            Err(why) => {
++                tracing::warn!("alias clear: LARP_F7_ALIAS_CLEAR is not understood and is off ({why})");
++                Asked::Off
++            }
++        };
++        if asked == Asked::Extended {
++            tracing::warn!(
++                "alias clear: LARP_F7_ALIAS_CLEAR=2 (LumeGX's extended clear of unordered-access and typeless targets) is \
++                 not in this build: acting as 1"
++            );
++        }
++        if asked.clears() {
++            tracing::info!(
++                "alias clear (LARP_F7_ALIAS_CLEAR, f7.13, untested): a render target of the alias pool that the title takes \
++                 from the undefined layout with discard straight into a layout it only reads, on a direct list, is cleared to \
++                 zero first, each mip and slice of the barrier's range by a render target view (typed formats, 2D and 3D, one \
++                 sample; LumeGX 2301dba, larpcity #4307). The first {SAID_TEXTURES} textures cleared are said once each; the \
++                 minute line counts the textures and views cleared"
++            );
++        }
++        asked.clears()
++    })
++}
++
++/// An entry from the undefined layout, with the discard flag, into a
++/// layout the title only reads a texture in. `layout` and `flags` are the
++/// title's, as its barrier names them.
++pub(crate) fn discarded_into_read(layout: [u32; 2], flags: u32) -> bool {
++    use crate::barriers::{LAYOUT_UNDEFINED, written_layout};
++    layout[0] == LAYOUT_UNDEFINED && flags & FLAG_DISCARD != 0 && layout[1] != LAYOUT_UNDEFINED && !written_layout(layout[1])
++}
++
++/// What of a host texture's description decides its clear
++/// (`D3D12_RESOURCE_DESC`'s fields as plain numbers).
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
++pub(crate) struct Desc {
++    /// `D3D12_RESOURCE_DIMENSION`.
++    pub(crate) dimension: u32,
++    pub(crate) width: u64,
++    pub(crate) height: u32,
++    /// Slices of an array, or depth of a 3D texture.
++    pub(crate) depth_or_array: u32,
++    pub(crate) mips: u32,
++    /// `DXGI_FORMAT`.
++    pub(crate) format: u32,
++    /// `D3D12_RESOURCE_FLAGS`.
++    pub(crate) flags: u32,
++    pub(crate) samples: u32,
++}
++
++/// The format of the render target views a barrier entry's host texture
++/// is cleared through, or `None` where it is not cleared: LumeGX's
++/// `plan_zero_desc` in its baseline mode, but for whether the texture is
++/// pooled, which the caller asks last (a query of the host's). `layout`
++/// and `barrier_flags` are the title's; `direct`: the call is on a direct
++/// list, the only kind a render target can be cleared on.
++pub(crate) fn rtv_format(layout: [u32; 2], barrier_flags: u32, direct: bool, desc: &Desc) -> Option<u32> {
++    if !direct || !discarded_into_read(layout, barrier_flags) {
++        return None;
++    }
++    if desc.flags & FLAG_ALLOW_DEPTH_STENCIL != 0 || depth_format(desc.format) {
++        return None;
++    }
++    if desc.dimension != DIMENSION_TEXTURE2D && desc.dimension != DIMENSION_TEXTURE3D {
++        return None;
++    }
++    if desc.samples > 1 || desc.flags & FLAG_ALLOW_RENDER_TARGET == 0 {
++        return None;
++    }
++    rtv_typed(desc.format).then_some(desc.format)
++}
++
++/// Depth and stencil formats, and the typeless ones of their families:
++/// never cleared here (LumeGX's `is_depth_format`).
++fn depth_format(format: u32) -> bool {
++    matches!(format, 19 | 20 | 21 | 22 | 40 | 44 | 45 | 46 | 47 | 55)
++}
++
++/// Typed formats a render target view can be made in, float, normalised
++/// (sRGB too) and integer (LumeGX's `resolve_clear_format` for a render
++/// target, typeless not allowed). A typeless format is left as it was.
++pub(crate) fn rtv_typed(format: u32) -> bool {
++    matches!(
++        format,
++        2 | 10 | 11 | 13 | 16 | 24 | 26 | 28 | 29 | 31 | 34 | 35 | 37 | 41 | 49 | 51 | 54 | 56 | 58 | 61 | 63 | 87 | 88 | 91 | 93
++            | 3 | 4 | 12 | 14 | 17 | 18 | 25 | 30 | 32 | 36 | 38 | 42 | 43 | 50 | 52 | 57 | 59 | 62 | 64
++    )
++}
++
++/// The slices a clear goes over: an array's slices; one for a 3D texture,
++/// whose view takes every depth slice of its mip at once.
++pub(crate) fn slices(desc: &Desc) -> u32 {
++    if desc.dimension == DIMENSION_TEXTURE3D { 1 } else { desc.depth_or_array.max(1) }
++}
++
++/// The mips and slices cleared for a barrier's subresource range `sub` (a
++/// `crate::barriers::Texture::sub`) of a texture of `mips` levels and
++/// `slices` slices: all, one subresource by index (`sub[1] == 0`), or a
++/// range of each, cut to the texture's (LumeGX's `clear_ranges`).
++pub(crate) fn clear_ranges(mips: u32, slices: u32, sub: [u32; 6]) -> (std::ops::Range<u32>, std::ops::Range<u32>) {
++    let (mips, slices) = (mips.max(1), slices.max(1));
++    if sub[0] == ALL_SUBRESOURCES {
++        (0..mips, 0..slices)
++    } else if sub[1] == 0 {
++        let (mip, slice) = (sub[0] % mips, (sub[0] / mips) % slices);
++        (mip..mip + 1, slice..slice + 1)
++    } else {
++        (sub[0]..(sub[0] + sub[1]).min(mips), sub[2]..(sub[2] + sub[3].max(1)).min(slices))
++    }
++}
++
++/// Textures and views cleared since the start.
++static CLEARED: [AtomicU64; 2] = [AtomicU64::new(0), AtomicU64::new(0)];
++
++/// One texture cleared through `views` views, its entry going on to host
++/// layout `layout`: counted, and said if it is one of the first
++/// [`SAID_TEXTURES`] distinct ones.
++pub(crate) fn note_cleared(desc: &Desc, layout: u32, views: u32) {
++    CLEARED[0].fetch_add(1, Relaxed);
++    CLEARED[1].fetch_add(u64::from(views), Relaxed);
++    static SAID: Mutex<Option<HashSet<(Desc, u32)>>> = Mutex::new(None);
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    let said = said.get_or_insert_with(HashSet::new);
++    if said.len() >= SAID_TEXTURES || !said.insert((*desc, layout)) {
++        return;
++    }
++    tracing::info!("alias clear (f7.13): {} (said once; {} of {SAID_TEXTURES})", cleared_text(desc, layout, views), said.len());
++}
++
++/// A cleared texture as it is said.
++pub(crate) fn cleared_text(desc: &Desc, layout: u32, views: u32) -> String {
++    format!(
++        "cleared a pooled {} render target of DXGI format {}, {}x{}{}, {} mips, {} slices: {views} views, then to layout {layout}",
++        if desc.dimension == DIMENSION_TEXTURE3D { "3D" } else { "2D" },
++        desc.format,
++        desc.width,
++        desc.height,
++        if desc.dimension == DIMENSION_TEXTURE3D { format!("x{}", desc.depth_or_array) } else { String::new() },
++        desc.mips.max(1),
++        slices(desc),
++    )
++}
++
++/// For the session watch's minute line, by name: the textures and the
++/// views cleared since the start. None while the variable is not set.
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    if !on() {
++        return Vec::new();
++    }
++    vec![
++        ("pooled render targets cleared at a discard (LARP_F7_ALIAS_CLEAR)", CLEARED[0].load(Relaxed)),
++        ("their views cleared (LARP_F7_ALIAS_CLEAR)", CLEARED[1].load(Relaxed)),
++    ]
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::barriers::LAYOUT_UNDEFINED;
++
++    /// D3D12's layouts the tests name (`D3D12_BARRIER_LAYOUT`).
++    const RENDER_TARGET: u32 = 2;
++    const UNORDERED_ACCESS: u32 = 3;
++    const DEPTH_STENCIL_WRITE: u32 = 4;
++    const SHADER_RESOURCE: u32 = 6;
++    const COPY_SOURCE: u32 = 7;
++    const COPY_DEST: u32 = 8;
++    const DIRECT_GENERIC_READ: u32 = 19;
++    const DIRECT_UNORDERED_ACCESS: u32 = 20;
++
++    fn target(format: u32) -> Desc {
++        Desc {
++            dimension: DIMENSION_TEXTURE2D,
++            width: 1920,
++            height: 1080,
++            depth_or_array: 1,
++            mips: 1,
++            format,
++            flags: FLAG_ALLOW_RENDER_TARGET,
++            samples: 1,
++        }
++    }
++
++    #[test]
++    fn f713_the_variable_is_0_1_or_2() {
++        assert_eq!(parse(None), Ok(Asked::Off));
++        assert_eq!(parse(Some("")), Ok(Asked::Off));
++        assert_eq!(parse(Some(" 0 ")), Ok(Asked::Off));
++        assert_eq!(parse(Some("1")), Ok(Asked::Targets));
++        assert_eq!(parse(Some(" 1\n")), Ok(Asked::Targets));
++        assert_eq!(parse(Some("2")), Ok(Asked::Extended));
++        for wrong in ["on", "true", "3", "x", "1,2"] {
++            assert!(parse(Some(wrong)).is_err(), "{wrong}");
++        }
++        assert!(!Asked::Off.clears());
++        assert!(Asked::Targets.clears());
++        assert!(Asked::Extended.clears(), "2 acts as 1 in this build");
++    }
++
++    /// Only an entry that discards a texture straight into a layout it is
++    /// read in qualifies; one into a layout it is then written in, or with
++    /// no discard, or out of a defined layout does not (LumeGX's test).
++    #[test]
++    fn f713_only_a_discard_into_a_read_layout_qualifies() {
++        let u = LAYOUT_UNDEFINED;
++        assert!(discarded_into_read([u, SHADER_RESOURCE], 1));
++        assert!(discarded_into_read([u, COPY_SOURCE], 1));
++        assert!(discarded_into_read([u, DIRECT_GENERIC_READ], 1));
++        assert!(!discarded_into_read([u, SHADER_RESOURCE], 0));
++        assert!(!discarded_into_read([u, u], 1));
++        for written in [RENDER_TARGET, UNORDERED_ACCESS, DEPTH_STENCIL_WRITE, COPY_DEST, DIRECT_UNORDERED_ACCESS] {
++            assert!(!discarded_into_read([u, written], 1), "{written}");
++        }
++        assert!(!discarded_into_read([RENDER_TARGET, SHADER_RESOURCE], 1));
++        assert!(!discarded_into_read([SHADER_RESOURCE, u], 1));
++    }
++
++    /// The baseline's textures: typed, single-sample, 2D or 3D render
++    /// targets that are not depth targets, on a direct list.
++    #[test]
++    fn f713_a_typed_render_target_on_a_direct_list_is_cleared() {
++        let into_read = [LAYOUT_UNDEFINED, SHADER_RESOURCE];
++        // R16G16B16A16_FLOAT, R11G11B10_FLOAT, R8G8B8A8_UNORM_SRGB, R32_UINT.
++        for format in [10, 26, 29, 42] {
++            assert_eq!(rtv_format(into_read, 1, true, &target(format)), Some(format), "{format}");
++        }
++        assert_eq!(rtv_format(into_read, 1, true, &Desc { dimension: DIMENSION_TEXTURE3D, ..target(10) }), Some(10));
++        // Not on a compute or copy list, nor without the discard.
++        assert_eq!(rtv_format(into_read, 1, false, &target(10)), None);
++        assert_eq!(rtv_format(into_read, 0, true, &target(10)), None);
++        assert_eq!(rtv_format([LAYOUT_UNDEFINED, RENDER_TARGET], 1, true, &target(10)), None);
++        // Typeless (R16G16B16A16_TYPELESS, R8G8B8A8_TYPELESS), depth formats, a
++        // format no target view takes (BC1).
++        for format in [9, 27, 40, 45, 55, 71] {
++            assert_eq!(rtv_format(into_read, 1, true, &target(format)), None, "{format}");
++        }
++        // No render target flag; a depth target's flag; several samples;
++        // a 1D texture or a buffer.
++        assert_eq!(rtv_format(into_read, 1, true, &Desc { flags: 0x4, ..target(10) }), None);
++        assert_eq!(rtv_format(into_read, 1, true, &Desc { flags: 0x3, ..target(10) }), None);
++        assert_eq!(rtv_format(into_read, 1, true, &Desc { samples: 4, ..target(10) }), None);
++        assert_eq!(rtv_format(into_read, 1, true, &Desc { dimension: 2, ..target(10) }), None);
++        assert_eq!(rtv_format(into_read, 1, true, &Desc { dimension: 1, ..target(10) }), None);
++    }
++
++    /// The clears of a barrier's range: each named subresource once, for
++    /// all, one by index, and a range of mips and slices of an array
++    /// (LumeGX's test).
++    #[test]
++    fn f713_each_subresource_of_a_range_is_cleared_once() {
++        let pairs = |(m, s): (std::ops::Range<u32>, std::ops::Range<u32>)| {
++            m.flat_map(move |mip| s.clone().map(move |slice| (mip, slice))).collect::<Vec<_>>()
++        };
++        let all = pairs(clear_ranges(4, 3, [ALL_SUBRESOURCES, 0, 0, 0, 0, 0]));
++        assert_eq!(all.len(), 12);
++        let mut unique = all.clone();
++        unique.sort_unstable();
++        unique.dedup();
++        assert_eq!(unique.len(), 12, "a subresource cleared twice: {all:?}");
++        // Subresource 5 of 4 mips: mip 1 of slice 1.
++        assert_eq!(pairs(clear_ranges(4, 3, [5, 0, 0, 0, 0, 0])), [(1, 1)]);
++        // Mips 1-2 of slices 0-2, and a range cut to the texture's.
++        assert_eq!(pairs(clear_ranges(4, 3, [1, 2, 0, 3, 0, 0])), [(1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]);
++        assert_eq!(pairs(clear_ranges(4, 3, [3, 5, 2, 9, 0, 0])), [(3, 2)]);
++        // A range past the texture's clears nothing.
++        assert!(pairs(clear_ranges(4, 3, [6, 2, 0, 1, 0, 0])).is_empty());
++        // A 3D texture is one slice: its view takes every depth slice.
++        let volume = Desc { dimension: DIMENSION_TEXTURE3D, depth_or_array: 32, ..target(10) };
++        assert_eq!(slices(&volume), 1);
++        assert_eq!(slices(&Desc { depth_or_array: 6, ..target(10) }), 6);
++    }
++
++    #[test]
++    fn f713_a_cleared_texture_is_said_with_its_shape() {
++        let text = cleared_text(&Desc { mips: 3, depth_or_array: 2, ..target(10) }, SHADER_RESOURCE, 6);
++        assert_eq!(
++            text,
++            "cleared a pooled 2D render target of DXGI format 10, 1920x1080, 3 mips, 2 slices: 6 views, then to layout 6"
++        );
++        let volume = Desc { dimension: DIMENSION_TEXTURE3D, depth_or_array: 32, ..target(26) };
++        assert!(cleared_text(&volume, SHADER_RESOURCE, 1).contains("3D render target of DXGI format 26, 1920x1080x32, 1 mips, 1 slices"));
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index cf994d3..fa354af 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -108,6 +108,8 @@ mod f7who;
+ mod f7mesh;
+ /// F7: indirect dispatches whose records count threads, by variable.
+ mod f7threads;
++/// F7 (f7.13 alias clear): pooled render targets the title discards into a read layout, cleared first, by variable.
++mod f7aliasclear;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 1148863..854ab48 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -243,6 +243,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7: indirect dispatches whose records count threads run from a copy our own pass writes
+     // (`crate::f7threads`); the title's pipelines are made as ever.
+     "LARP_F7_INDIRECT_THREADS",
++    // F7 (f7.13 alias clear): pooled render targets discarded into a read layout are cleared
++    // first, at the title's barriers (`crate::f7aliasclear`); no pipeline is described by it.
++    "LARP_F7_ALIAS_CLEAR",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -807,6 +810,8 @@ mod tests {
+             "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO", "LARP_F7_DROP_PROGRAMS", "LARP_F7_DISPATCH_EVERY",
+             "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES", "LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL",
+             "LARP_F7_INDIRECT_THREADS",
++            // F7 (f7.13 alias clear): changes barriers and clears only.
++            "LARP_F7_ALIAS_CLEAR",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/poolheap.rs b/crates/larp-gpu/src/poolheap.rs
+index e5929d5..f3dd5a6 100644
+--- a/crates/larp-gpu/src/poolheap.rs
++++ b/crates/larp-gpu/src/poolheap.rs
+@@ -299,12 +299,56 @@ pub(crate) fn refused() {
+     COUNT[REFUSED].fetch_add(1, Relaxed);
+ }
+ 
++/// The private data under which a placed resource holds its heap ([`hold`]).
++// F7 (f7.13 alias clear): at module level, for [`pooled`] (LumeGX 2301dba).
++// {8E0B2F64-6C1D-4E57-9A33-51D0C7A4E2B9}
++const KEY: windows::core::GUID = windows::core::GUID::from_u128(0x8e0b2f64_6c1d_4e57_9a33_51d0c7a4e2b9);
++
++/// F7 (f7.13 alias clear): whether host resource `resource` was placed in
++/// a pool's heap or mapped to it ([`hold`], which [`map`] calls for a
++/// reserved copy): its memory is other members' too, so what it held
++/// before the title took it into use again is not what it was left with
++/// (`crate::f7aliasclear`; LumeGX 2301dba, larpcity #4307).
++pub(crate) fn pooled(resource: &ID3D12Resource) -> bool {
++    let mut size = 0u32;
++    // SAFETY: a plain query on a live object; no data is asked for, only its size.
++    let asked = unsafe { resource.GetPrivateData(&KEY, &mut size, None) };
++    held(&asked, size)
++}
++
++/// F7 (f7.13 alias clear): whether a size query of private data
++/// ([`pooled`]) found some: the runtime answers it with S_OK and the size;
++/// an answer of DXGI_ERROR_MORE_DATA (the contract of a buffer too small)
++/// with a size is taken as found too, so the answer does not hang on which
++/// of the two a runtime gives.
++fn held(asked: &windows::core::Result<()>, size: u32) -> bool {
++    use windows::Win32::Graphics::Dxgi::DXGI_ERROR_MORE_DATA;
++    size != 0 && asked.as_ref().map_or_else(|e| e.code() == DXGI_ERROR_MORE_DATA, |()| true)
++}
++
++// F7 (f7.13 alias clear): LumeGX's test, under the F7 prefix.
++#[cfg(test)]
++mod held_tests {
++    use super::held;
++    use windows::Win32::Graphics::Dxgi::{DXGI_ERROR_MORE_DATA, DXGI_ERROR_NOT_FOUND};
++
++    /// A size query that found data says so by either answer, with a size; none
++    /// found (DXGI_ERROR_NOT_FOUND, or no size) is not held.
++    #[test]
++    fn f713_found_by_either_answer_with_a_size() {
++        assert!(held(&Ok(()), 8));
++        assert!(held(&Err(DXGI_ERROR_MORE_DATA.into()), 8));
++        assert!(!held(&Ok(()), 0));
++        assert!(!held(&Err(DXGI_ERROR_MORE_DATA.into()), 0));
++        assert!(!held(&Err(DXGI_ERROR_NOT_FOUND.into()), 0));
++        assert!(!held(&Err(DXGI_ERROR_NOT_FOUND.into()), 8));
++    }
++}
++
+ /// `resource`, placed in `heap`, holds it until the host destroys it.
+ /// `false` where it cannot be made to (said once): the caller lets the
+ /// resource go and makes the copy on its own.
+ pub(crate) fn hold(resource: &ID3D12Resource, heap: &ID3D12Heap) -> bool {
+-    // {8E0B2F64-6C1D-4E57-9A33-51D0C7A4E2B9}
+-    const KEY: windows::core::GUID = windows::core::GUID::from_u128(0x8e0b2f64_6c1d_4e57_9a33_51d0c7a4e2b9);
+     // SAFETY: a plain call on a live object; the host takes a reference of
+     // its own to the heap and releases it when it destroys the resource.
+     match unsafe { resource.SetPrivateDataInterface(&KEY, heap) } {
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 32614fd..772c08e 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -524,6 +524,12 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::f7who::figures() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.13 alias clear): `LARP_F7_ALIAS_CLEAR`, the pooled render targets
++    // cleared at a discard and their views since the start; the change since
++    // the last line is the minute's (none while it is not set).
++    for (name, count) in crate::f7aliasclear::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
+     // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
+     // process's commit above), and the two figures of streamed memory that
+-- 
+2.43.0
+

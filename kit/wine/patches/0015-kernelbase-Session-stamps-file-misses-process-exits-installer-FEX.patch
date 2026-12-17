@@ -1,0 +1,1559 @@
+From e240e13e511a610d302572d5de75cd1ef1ec36af Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 06:27:38 +0000
+Subject: [PATCH] kernelbase: Session stamps, file misses, process exits and
+ installer settings in the event log (F7 builds).
+
+A setup program that fails on the phone leaves too little behind: a message box whose
+text is garbled, and no record of which file it asked for or how its processes ended.
+This widens the event log (f7diag.c) and adds two launch rules for setup programs.
+
+Every event:
+- "sid" from F7_SESSION_ID, and "dt_ms", the milliseconds since F7_EPOCH_UNIX_MS by the
+  wall clock. Wine's tick count runs on CLOCK_MONOTONIC and Android's elapsedRealtime on
+  CLOCK_BOOTTIME, so F7_EPOCH_MONO_MS is not used; it is only handed on to children.
+- "ppid", and "upid", the Unix process id, read with ProcessWineUnixPid (wow64 now passes
+  that class through).
+- With F7_SESSION_DIR set and WINE_F7_EVENTLOG not, the file is session-events.jsonl in
+  that folder; it is never cut back to empty.
+
+New and wider events:
+- process.start: "f7":15, cmdline, argv (the C runtime's rules), cwd_win, cwd_unix,
+  engine (arm64ecfex, wow64fex or native) and fex_x87, fex_tso, fex_vtso, fex_multiblock,
+  fex_smc ("unset" where the variable is not set).
+- process.exit: exit_code, exit_hex, how, elapsed_ms, peak_rss_mb, noise_misses. ntdll's
+  RtlExitUserProcess calls kernelbase's new F7DiagProcessExit, as the exit code cannot be
+  read once libraries detach; TerminateProcess on the process itself writes it too. A
+  process that is killed or crashes writes none.
+- process.spawn_fail: app, cmdline, cwd_win, error, from CreateProcessInternalW.
+- file.miss, file.err: a failed CreateFileW, GetFileAttributesW, GetFileAttributesExW or
+  FindFirstFileExW, with op, asked, asked_hex (names of up to 96 characters), cwd_win,
+  unix (the host path, with unix_missing counting the parts that are not there), error,
+  and for CreateFileW disposition and access. Misses in the Windows folder and of bare
+  library names are only counted, unless the name ends in .exe; nothing under \Temp\is-
+  and no .bin, .cab, .arc, .msi, .bat, .exe, .tmp, .dat or .pak file is left out.
+- file.open_ok: the first open of each .bin, .cab, .arc, .msi, .bat, .exe or .tmp file
+  outside the Windows folder, with its size.
+- dll.load_fail: the first failure of each name in LoadLibraryExW.
+- msgbox.show: text_hex, the first 64 UTF-16 code units of the text.
+File and library events are written only in a session (F7_SESSION_ID) or an installer's
+process (WINE_F7_INSTALLER=1); WINE_F7_FILELOG=on or off overrides that.
+
+Two tiers: events that explain a failure are not stopped by the 1000 events a process
+may write and go on until the file holds 16 MB; the rest stop at 4 MB. File events have
+counts of their own. A repeating event (the same path, the same wintrust or crypt32
+call) is written once, and event.repeat gives its count when the process ends.
+
+Setup programs (f7_child_environment):
+- A program whose name fits WINE_F7_FEX_INSTALLER (default "setup*.exe,setup.tmp,
+  install*.exe,is-*.tmp,msiexec.exe,QuickSFV.EXE"; "off" disables it) starts with
+  FEX_X87REDUCEDPRECISION=0, the four exact memory orderings, FEX_MULTIBLOCK=0 and
+  WINE_F7_INSTALLER=1, and fex.installer_env is written.
+- In a process with WINE_F7_INSTALLER=1 no emulator setting is taken from a child, and a
+  child given an environment of its own still gets these settings and the session's
+  variables.
+- WINE_F7_STUB, a list of names: such a program is replaced by "cmd.exe /c exit 0", and
+  process.stub records what would have run.
+
+No hook changes a call's result or its last error. Not compiled as a whole and not run
+on the phone: checked only with clang's syntax pass for the x86_64, i686 and aarch64
+Windows targets, and a host test of the argument, pattern, path-class and repeat logic.
+---
+ dlls/kernelbase/f7diag.c        | 860 +++++++++++++++++++++++++++++++-
+ dlls/kernelbase/file.c          |  15 +-
+ dlls/kernelbase/kernelbase.h    |   6 +
+ dlls/kernelbase/kernelbase.spec |   1 +
+ dlls/kernelbase/loader.c        |   7 +-
+ dlls/kernelbase/process.c       | 147 +++++-
+ dlls/ntdll/loader.c             |  16 +
+ dlls/user32/msgbox.c            |  19 +-
+ dlls/wow64/process.c            |   1 +
+ 9 files changed, 1035 insertions(+), 37 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 8e0f3a1..93fdd42 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -29,9 +29,27 @@
+  *   Android log under the tag ProcessOutput, so `adb logcat` shows events live.
+  *
+  * WINE_F7_EVENTLOG=stderr keeps only the stderr copy; WINE_F7_EVENTLOG=off turns
+- * events off. The file is cut back to empty once it passes 4 MB, and a process
+- * writes at most 1000 events. Processes append to the same file without a lock, so
+- * two writing at the same moment can lose a line; the stderr copy keeps it.
++ * events off. Processes append to the same file without a lock, so two writing at
++ * the same moment can lose a line; the stderr copy keeps it.
++ *
++ * A session of the GameNative F7 app names itself in the environment: with
++ * F7_SESSION_DIR set and WINE_F7_EVENTLOG not, the file is session-events.jsonl in
++ * that folder; F7_SESSION_ID is written into every event as "sid", and with
++ * F7_EPOCH_UNIX_MS (the session's start, in milliseconds since 1970) every event
++ * carries "dt_ms", the time since that start by the wall clock. Wine's tick count
++ * runs on CLOCK_MONOTONIC and Android's on CLOCK_BOOTTIME, so F7_EPOCH_MONO_MS is
++ * not used here.
++ *
++ * Two tiers. Events that explain a failure (a process starting, failing to start or
++ * ending, a message box, an unhandled exception, a library that would not load) are
++ * never dropped by the per-process count of 1000 and are written until the file holds
++ * 16 MB. Everything else stops at 1000 events a process and at a file of 4 MB; file
++ * events are counted apart from those 1000 (600 a process, and 4000 more for the files
++ * a setup cannot do without). Events
++ * that repeat (a file asked for again and again, the same wintrust or crypt32 call) are
++ * written once and counted; "event.repeat" gives the count when the process ends.
++ * The shared wine-events.log is cut back to empty by a process that finds it over
++ * 4 MB as it starts; a session's own file never is.
+  */
+ 
+ #include <stdarg.h>
+@@ -49,20 +67,57 @@
+ 
+ #define F7DIAG_MAX_FILE_SIZE  (4 * 1024 * 1024)
+ #define F7DIAG_MAX_EVENTS     1000
+-#define F7DIAG_LINE_SIZE      1536
++#define F7DIAG_LINE_SIZE      5120
+ #define F7DIAG_PREFIX         "f7diag: "
++/* file events a process writes: for any file, and for the ones a setup cannot do without */
++#define F7DIAG_MAX_FILE_EVENTS      600
++#define F7DIAG_MAX_KEY_FILE_EVENTS  4000
++#define F7DIAG_TABLE_SIZE     256
++#define F7DIAG_TABLE_PROBE    8
++
++/* one event that repeats: written once, then counted */
++struct f7diag_repeat
++{
++    ULONG    hash;
++    LONG     count;
++    LONGLONG first;      /* ms, as in "dt_ms" */
++    LONGLONG last;
++    char     event[32];
++    char     key[160];
++};
+ 
+ static RTL_RUN_ONCE f7diag_once = RTL_RUN_ONCE_INIT;
+ static HANDLE f7diag_file;
+ static BOOL f7diag_on;
+ static LONG f7diag_count;
+ static char f7diag_exe[128];
++static char f7diag_sid[96];            /* F7_SESSION_ID, escaped for JSON */
++static LONGLONG f7diag_epoch_ms;       /* F7_EPOCH_UNIX_MS, 0 when there is none */
++static LONGLONG f7diag_start_ms;       /* when this process began to log */
++static ULONG_PTR f7diag_ppid;
++static int f7diag_upid;                /* this process's Unix pid, 0 when unknown */
++static BOOL f7diag_session_file;       /* the file is a session's own: never cut back */
++static LONG f7diag_file_state;         /* 0 room, 1 no room for tier 1, 2 full */
++static LONG f7diag_writes;
++static BOOL f7diag_files;              /* file and library events are on */
++static LONG f7diag_file_events[2];     /* written: any file, key files */
++static LONG f7diag_noise;              /* misses in the Windows folder and library probes, only counted */
++static LONG f7diag_exited;
++static LONG f7diag_hook_tid;
++static LONG f7diag_table_lock;
++static struct f7diag_repeat f7diag_table[F7DIAG_TABLE_SIZE];
+ 
+-/* Escapes a UTF-16 string for a JSON string value; len < 0 means NUL-terminated. */
+-int f7diag_json_w( char *dst, int size, const WCHAR *src, int len )
++/* Escapes a UTF-16 string for a JSON string value; len < 0 means NUL-terminated.
++ * With mark set, a string that did not fit ends in an ellipsis (\u2026). */
++static int f7diag_json_w_ex( char *dst, int size, const WCHAR *src, int len, BOOL mark )
+ {
+     int pos = 0, i;
+ 
++    if (mark)
++    {
++        if (size <= 8) mark = FALSE;
++        else size -= 6;
++    }
+     if (size <= 0) return 0;
+     for (i = 0; src && (len < 0 ? src[i] != 0 : i < len); i++)
+     {
+@@ -80,7 +135,15 @@ int f7diag_json_w( char *dst, int size, const WCHAR *src, int len )
+             tmp[4] = hex[(c >> 4) & 0xf]; tmp[5] = hex[c & 0xf];
+             n = 6;
+         }
+-        if (pos + n >= size) break;
++        if (pos + n >= size)
++        {
++            if (mark)
++            {
++                memcpy( dst + pos, "\\u2026", 6 );
++                pos += 6;
++            }
++            break;
++        }
+         memcpy( dst + pos, tmp, n );
+         pos += n;
+     }
+@@ -88,6 +151,11 @@ int f7diag_json_w( char *dst, int size, const WCHAR *src, int len )
+     return pos;
+ }
+ 
++int f7diag_json_w( char *dst, int size, const WCHAR *src, int len )
++{
++    return f7diag_json_w_ex( dst, size, src, len, FALSE );
++}
++
+ /* Same for an 8-bit string. */
+ int f7diag_json_a( char *dst, int size, const char *src )
+ {
+@@ -170,7 +238,8 @@ static BOOL f7diag_open( WCHAR *nt_path )
+     }
+     if (status) return FALSE;
+ 
+-    if (!NtQueryInformationFile( file, &io, &info, sizeof(info), FileStandardInformation ) &&
++    if (!f7diag_session_file &&
++        !NtQueryInformationFile( file, &io, &info, sizeof(info), FileStandardInformation ) &&
+         info.EndOfFile.QuadPart > F7DIAG_MAX_FILE_SIZE)
+     {
+         HANDLE fresh;
+@@ -183,14 +252,99 @@ static BOOL f7diag_open( WCHAR *nt_path )
+     return TRUE;
+ }
+ 
++/* How full the file is: tier 1 events stop at 4 MB, the others at 16 MB. */
++static void f7diag_check_size(void)
++{
++    FILE_STANDARD_INFORMATION info;
++    IO_STATUS_BLOCK io;
++
++    if (!f7diag_file) return;
++    if (NtQueryInformationFile( f7diag_file, &io, &info, sizeof(info), FileStandardInformation )) return;
++    if (info.EndOfFile.QuadPart > 4 * (LONGLONG)F7DIAG_MAX_FILE_SIZE) f7diag_file_state = 2;
++    else if (info.EndOfFile.QuadPart > F7DIAG_MAX_FILE_SIZE) f7diag_file_state = 1;
++    else f7diag_file_state = 0;
++}
++
++/* A variable's value as UTF-16; FALSE when it is not set or does not fit. */
++static BOOL f7diag_env_w( const WCHAR *name, WCHAR *buffer, SIZE_T count )
++{
++    UNICODE_STRING var, value;
++
++    RtlInitUnicodeString( &var, name );
++    value.Buffer = buffer;
++    value.Length = 0;
++    value.MaximumLength = (count - 1) * sizeof(WCHAR);
++    buffer[0] = 0;
++    if (RtlQueryEnvironmentVariable_U( NULL, &var, &value )) return FALSE;
++    buffer[value.Length / sizeof(WCHAR)] = 0;
++    return TRUE;
++}
++
++/* Milliseconds since 1970, from a system time. */
++static LONGLONG f7diag_unix_ms( const LARGE_INTEGER *time )
++{
++    TIME_FIELDS tf;
++    ULONG seconds;
++
++    if (!RtlTimeToSecondsSince1970( time, &seconds )) return 0;
++    RtlTimeToTimeFields( time, &tf );
++    return (LONGLONG)seconds * 1000 + tf.Milliseconds;
++}
++
++/* The time for "dt_ms": since the session began, else since this process began to log. */
++static LONGLONG f7diag_dt_now(void)
++{
++    LARGE_INTEGER now;
++
++    NtQuerySystemTime( &now );
++    return f7diag_unix_ms( &now ) - (f7diag_epoch_ms ? f7diag_epoch_ms : f7diag_start_ms);
++}
++
++/* What a session of the F7 app says about itself, and who this process is. */
++static void f7diag_init_session(void)
++{
++    PROCESS_BASIC_INFORMATION pbi;
++    WCHAR buffer[80];
++    LARGE_INTEGER now;
++    int upid = 0, i;
++
++    NtQuerySystemTime( &now );
++    f7diag_start_ms = f7diag_unix_ms( &now );
++    if (f7diag_env_w( L"F7_SESSION_ID", buffer, ARRAY_SIZE(buffer) ))
++        f7diag_json_w( f7diag_sid, sizeof(f7diag_sid), buffer, -1 );
++    if (f7diag_env_w( L"F7_EPOCH_UNIX_MS", buffer, ARRAY_SIZE(buffer) ))
++    {
++        LONGLONG value = 0;
++
++        for (i = 0; i < 18 && buffer[i] >= '0' && buffer[i] <= '9'; i++) value = value * 10 + (buffer[i] - '0');
++        if (!buffer[i]) f7diag_epoch_ms = value;
++    }
++    if (!NtQueryInformationProcess( GetCurrentProcess(), ProcessBasicInformation, &pbi, sizeof(pbi), NULL ))
++        f7diag_ppid = pbi.InheritedFromUniqueProcessId;
++    if (!NtQueryInformationProcess( GetCurrentProcess(), ProcessWineUnixPid, &upid, sizeof(upid), NULL ))
++        f7diag_upid = upid;
++
++    /* file and library events: on in a session of the F7 app and in an installer's
++     * processes, or as WINE_F7_FILELOG says ("on", "off") */
++    f7diag_files = f7diag_sid[0] != 0;
++    if (f7diag_env_w( L"WINE_F7_INSTALLER", buffer, ARRAY_SIZE(buffer) ) && buffer[0] == '1') f7diag_files = TRUE;
++    if (f7diag_env_w( L"WINE_F7_FILELOG", buffer, ARRAY_SIZE(buffer) ))
++    {
++        if (!wcsicmp( buffer, L"on" ) || !wcscmp( buffer, L"1" )) f7diag_files = TRUE;
++        else if (!wcsicmp( buffer, L"off" ) || !wcscmp( buffer, L"0" )) f7diag_files = FALSE;
++    }
++}
++
+ static DWORD WINAPI f7diag_init( RTL_RUN_ONCE *once, void *param, void **context )
+ {
+     static const WCHAR shared_path[] = L"\\??\\unix/storage/emulated/0/Download/F7/wine-events.log";
+     static const WCHAR prefix_path[] = L"\\??\\C:\\ProgramData\\f7-wine-events.log";
++    static const WCHAR session_name[] = L"session-events.jsonl";
+     UNICODE_STRING var = RTL_CONSTANT_STRING( L"WINE_F7_EVENTLOG" ), value;
+     const UNICODE_STRING *image = &NtCurrentTeb()->Peb->ProcessParameters->ImagePathName;
+     WCHAR buffer[MAX_PATH + 1], path[MAX_PATH + 16];
+     const WCHAR *base = image->Buffer;
++    BOOL opened = FALSE, named = FALSE;
+     int i;
+ 
+     for (i = 0; i < image->Length / sizeof(WCHAR); i++)
+@@ -206,24 +360,45 @@ static DWORD WINAPI f7diag_init( RTL_RUN_ONCE *once, void *param, void **context
+ 
+     if (!wcsicmp( buffer, L"off" ) || !wcsicmp( buffer, L"none" ) || !wcscmp( buffer, L"0" ))
+         return TRUE;
++    f7diag_init_session();
+     f7diag_on = TRUE;
+     if (!wcsicmp( buffer, L"stderr" )) return TRUE;
+ 
++    if (!buffer[0])  /* no file named: a session's own folder comes before the shared one */
++    {
++        UNICODE_STRING dir_var = RTL_CONSTANT_STRING( L"F7_SESSION_DIR" );
++
++        value.Length = 0;
++        if (!RtlQueryEnvironmentVariable_U( NULL, &dir_var, &value ) && value.Length &&
++            value.Length / sizeof(WCHAR) + ARRAY_SIZE(session_name) + 1 < ARRAY_SIZE(buffer))
++        {
++            i = value.Length / sizeof(WCHAR);
++            while (i > 1 && (buffer[i - 1] == '/' || buffer[i - 1] == '\\')) i--;
++            buffer[i++] = buffer[0] == '/' ? '/' : '\\';
++            wcscpy( buffer + i, session_name );
++            f7diag_session_file = TRUE;
++        }
++        else buffer[0] = 0;
++    }
++
+     if (buffer[0] == '/')
+     {
+         wcscpy( path, L"\\??\\unix" );
+         wcscat( path, buffer );
+-        f7diag_open( path );
++        opened = f7diag_open( path );
++        named = TRUE;
+     }
+     else if (buffer[0] && buffer[1] == ':' && (buffer[2] == '\\' || buffer[2] == '/'))
+     {
+         wcscpy( path, L"\\??\\" );
+         wcscat( path, buffer );
+         for (i = 4; path[i]; i++) if (path[i] == '/') path[i] = '\\';
+-        f7diag_open( path );
++        opened = f7diag_open( path );
++        named = TRUE;
+     }
+-    else
++    if (!opened && (!named || f7diag_session_file))
+     {
++        f7diag_session_file = FALSE;
+         wcscpy( path, shared_path );
+         if (!f7diag_open( path ))
+         {
+@@ -231,9 +406,26 @@ static DWORD WINAPI f7diag_init( RTL_RUN_ONCE *once, void *param, void **context
+             f7diag_open( path );
+         }
+     }
++    f7diag_check_size();
+     return TRUE;
+ }
+ 
++/* Events that explain a failure: the count of events a process may write does not
++ * stop them, and they are written until the file is four times its usual size. */
++static BOOL f7diag_tier0( const char *event )
++{
++    static const char *const names[] =
++    {
++        "process.start", "process.spawn_fail", "process.exit", "process.stub", "msgbox.show",
++        "msgbox.closed", "exception.unhandled", "dll.load_fail", "overlay.error",
++        "f7diag.limit_reached", "event.repeat",
++    };
++    unsigned int i;
++
++    for (i = 0; i < ARRAY_SIZE(names); i++) if (!strcmp( event, names[i] )) return TRUE;
++    return FALSE;
++}
++
+ static void f7diag_write( const char *source, const char *event, const char *format, va_list args )
+ {
+     static const char cut[] = ",\"f7diag_cut\":true";
+@@ -242,26 +434,41 @@ static void f7diag_write( const char *source, const char *event, const char *for
+     char output[sizeof(F7DIAG_PREFIX) - 1 + F7DIAG_LINE_SIZE] = F7DIAG_PREFIX;
+     char *line = output + sizeof(F7DIAG_PREFIX) - 1;
+     DWORD last_error = NtCurrentTeb()->LastErrorValue;
++    char stamp[200], upid[32] = "";
+     LARGE_INTEGER now;
+     TIME_FIELDS tf;
+-    LONG count;
++    LONG count = 0;
++    BOOL tier0;
+     int len, n, room;
+ 
+     RtlRunOnceExecuteOnce( &f7diag_once, f7diag_init, NULL, NULL );
+     if (!f7diag_on) goto done;
+-    count = InterlockedIncrement( &f7diag_count );
+-    if (count > F7DIAG_MAX_EVENTS + 1) goto done;
++    tier0 = f7diag_tier0( event );
++    /* file events have a count of their own (f7diag_file_allowance) */
++    if (!tier0 && strncmp( event, "file.", 5 ))
++    {
++        count = InterlockedIncrement( &f7diag_count );
++        if (count > F7DIAG_MAX_EVENTS + 1) goto done;
++    }
+ 
+     NtQuerySystemTime( &now );
+     RtlTimeToTimeFields( &now, &tf );
++    stamp[0] = 0;
++    if (f7diag_sid[0]) snprintf( stamp, sizeof(stamp), "\"sid\":\"%s\",", f7diag_sid );
++    if (f7diag_epoch_ms)
++    {
++        n = strlen( stamp );
++        snprintf( stamp + n, sizeof(stamp) - n, "\"dt_ms\":%I64d,", f7diag_unix_ms( &now ) - f7diag_epoch_ms );
++    }
++    if (f7diag_upid) snprintf( upid, sizeof(upid), "\"upid\":%d,", f7diag_upid );
+     /* every field here is bounded, so this always fits */
+     len = snprintf( line, F7DIAG_LINE_SIZE,
+-                    "{\"t\":\"%04u-%02u-%02uT%02u:%02u:%02u.%03uZ\",\"pid\":%lu,\"tid\":%lu,"
++                    "{\"t\":\"%04u-%02u-%02uT%02u:%02u:%02u.%03uZ\",%s\"pid\":%lu,\"ppid\":%Iu,%s\"tid\":%lu,"
+                     "\"exe\":\"%s\",\"src\":\"%s\",\"ev\":\"%s\"",
+                     (unsigned int)tf.Year, (unsigned int)tf.Month, (unsigned int)tf.Day,
+                     (unsigned int)tf.Hour, (unsigned int)tf.Minute, (unsigned int)tf.Second,
+-                    (unsigned int)tf.Milliseconds,
+-                    GetCurrentProcessId(), GetCurrentThreadId(), f7diag_exe, source,
++                    (unsigned int)tf.Milliseconds, stamp,
++                    GetCurrentProcessId(), f7diag_ppid, upid, GetCurrentThreadId(), f7diag_exe, source,
+                     count > F7DIAG_MAX_EVENTS ? "f7diag.limit_reached" : event );
+     if (len < 0 || len > F7DIAG_LINE_SIZE - (int)sizeof(cut) - 3) goto done;
+ 
+@@ -289,7 +496,10 @@ static void f7diag_write( const char *source, const char *event, const char *for
+     if (f7diag_file)
+     {
+         IO_STATUS_BLOCK io;
+-        NtWriteFile( f7diag_file, NULL, NULL, NULL, &io, line, len, NULL, NULL );
++
++        if (!(InterlockedIncrement( &f7diag_writes ) & 63)) f7diag_check_size();
++        if (!f7diag_file_state || (tier0 && f7diag_file_state == 1))
++            NtWriteFile( f7diag_file, NULL, NULL, NULL, &io, line, len, NULL, NULL );
+     }
+     __wine_dbg_write( output, sizeof(F7DIAG_PREFIX) - 1 + len );
+ done:
+@@ -306,10 +516,132 @@ void f7diag_event( const char *source, const char *event, const char *format, ..
+     va_end( args );
+ }
+ 
++/* The table of repeating events is only ever held for a few instructions. A thread that
++ * was killed while holding it must not stop the others for good, so the wait gives up. */
++static void f7diag_lock(void)
++{
++    unsigned int spins = 0;
++
++    while (InterlockedCompareExchange( &f7diag_table_lock, 1, 0 ))
++    {
++        if (++spins > 20000) break;
++        NtYieldExecution();
++    }
++}
++
++static void f7diag_unlock(void)
++{
++    InterlockedExchange( &f7diag_table_lock, 0 );
++}
++
++static ULONG f7diag_hash( ULONG hash, const char *str )
++{
++    for (; *str; str++) hash = (hash ^ (unsigned char)*str) * 16777619u;
++    return hash;
++}
++
++static void f7diag_repeat_event( const struct f7diag_repeat *entry )
++{
++    f7diag_event( "kernelbase", "event.repeat",
++                  "\"of\":\"%s\",\"key\":\"%s\",\"repeat_count\":%ld,\"first_dt_ms\":%I64d,\"last_dt_ms\":%I64d",
++                  entry->event, entry->key, entry->count, entry->first, entry->last );
++}
++
++/* Copies a string that is already escaped for JSON, cutting it between characters
++ * and never inside an escape. */
++static void f7diag_copy_json( char *dst, size_t size, const char *src )
++{
++    size_t pos = 0, unit;
++
++    while (src[pos])
++    {
++        unit = src[pos] != '\\' ? 1 : src[pos + 1] == 'u' ? 6 : 2;
++        if (pos + unit >= size) break;
++        while (unit && src[pos]) { pos++; unit--; }
++    }
++    memcpy( dst, src, pos );
++    dst[pos] = 0;
++}
++
++/* TRUE when this is the first time the process has the event with this key: write it.
++ * FALSE when it is a repeat: it has been counted. key is the text of a JSON string; full,
++ * when given, is what tells two events apart. An entry that had to make room and had
++ * repeats is reported at once. */
++static BOOL f7diag_coalesce( const char *event, const char *key, const char *full )
++{
++    struct f7diag_repeat evicted, *entry, *slot = NULL;
++    ULONG hash = f7diag_hash( f7diag_hash( 2166136261u, event ), full ? full : key );
++    LONGLONG now = f7diag_dt_now();
++    char short_key[sizeof(evicted.key)];
++    unsigned int i;
++    BOOL first = TRUE;
++
++    f7diag_copy_json( short_key, sizeof(short_key), key );
++
++    evicted.count = 0;
++    f7diag_lock();
++    for (i = 0; i < F7DIAG_TABLE_PROBE; i++)
++    {
++        entry = &f7diag_table[(hash + i) % F7DIAG_TABLE_SIZE];
++        if (!entry->count)
++        {
++            if (!slot || slot->count) slot = entry;
++            continue;
++        }
++        if (entry->hash == hash && !strncmp( entry->event, event, sizeof(entry->event) - 1 ) &&
++            !strcmp( entry->key, short_key ))
++        {
++            entry->count++;
++            entry->last = now;
++            first = FALSE;
++            break;
++        }
++        if (!slot || (slot->count && entry->last < slot->last)) slot = entry;
++    }
++    if (first && slot)
++    {
++        if (slot->count > 1) evicted = *slot;
++        slot->hash = hash;
++        slot->count = 1;
++        slot->first = slot->last = now;
++        f7diag_copy_json( slot->event, sizeof(slot->event), event );
++        strcpy( slot->key, short_key );
++    }
++    f7diag_unlock();
++    if (evicted.count > 1)
++    {
++        evicted.event[sizeof(evicted.event) - 1] = 0;
++        evicted.key[sizeof(evicted.key) - 1] = 0;
++        f7diag_repeat_event( &evicted );
++    }
++    return first;
++}
++
++/* When the process ends: how often each repeating event came. */
++static void f7diag_flush_repeats(void)
++{
++    struct f7diag_repeat entry;
++    unsigned int i;
++
++    for (i = 0; i < F7DIAG_TABLE_SIZE; i++)
++    {
++        if (f7diag_table[i].count < 2) continue;
++        f7diag_lock();
++        entry = f7diag_table[i];
++        f7diag_table[i].count = 1;
++        f7diag_unlock();
++        entry.event[sizeof(entry.event) - 1] = 0;
++        entry.key[sizeof(entry.key) - 1] = 0;
++        if (entry.count > 1) f7diag_repeat_event( &entry );
++    }
++}
++
+ /***********************************************************************
+  *         F7DiagWriteEvent   (kernelbase.@)
+  *
+- * For other modules: detail holds JSON members, already escaped.
++ * For other modules: detail holds JSON members, already escaped. The same wintrust or
++ * crypt32 event with the same members is written once and then counted; "event.repeat"
++ * names it "wintrust.helper", "crypt32.call" and so on.
+  */
+ void WINAPI F7DiagWriteEvent( const char *source, const char *event, const char *detail )
+ {
+@@ -318,6 +650,25 @@ void WINAPI F7DiagWriteEvent( const char *source, const char *event, const char
+     if (!source || !event) return;
+     f7diag_json_a( src, sizeof(src), source );
+     f7diag_json_a( ev, sizeof(ev), event );
++    if (!strcmp( src, "wintrust" ) || !strcmp( src, "crypt32" ))
++    {
++        DWORD last_error = NtCurrentTeb()->LastErrorValue;
++        char key[sizeof(f7diag_table[0].key)], name[sizeof(f7diag_table[0].event)];
++        unsigned int i;
++        BOOL first;
++
++        snprintf( name, sizeof(name), "%s.%s", src, ev );
++        name[sizeof(name) - 1] = 0;
++
++        /* the members, as the text of one JSON string */
++        for (i = 0; detail && detail[i] && i < sizeof(key) - 1; i++)
++            key[i] = detail[i] == '"' ? '\'' : detail[i] == '\\' ? '/' : detail[i];
++        key[i] = 0;
++        RtlRunOnceExecuteOnce( &f7diag_once, f7diag_init, NULL, NULL );
++        first = !f7diag_on || f7diag_coalesce( name, key, detail ? detail : "" );
++        NtCurrentTeb()->LastErrorValue = last_error;
++        if (!first) return;
++    }
+     if (detail && *detail) f7diag_event( src, ev, "%s", detail );
+     else f7diag_event( src, ev, NULL );
+ }
+@@ -455,6 +806,180 @@ static void f7diag_env( char *dst, int size, const WCHAR *name )
+         f7diag_json_w( dst, size, buffer, value.Length / sizeof(WCHAR) );
+ }
+ 
++/* An emulator setting as this process got it in its environment; "unset" leaves it to
++ * the emulator's own configuration files. */
++static void f7diag_fex( char *dst, int size, const WCHAR *name )
++{
++    f7diag_env( dst, size, name );
++    if (!dst[0] && size > 5) strcpy( dst, "unset" );
++}
++
++/* The Unix path Wine uses for a DOS path, as a JSON string: that of the deepest folder
++ * that opens, with what is missing below it added. Returns how many components at the
++ * end did not open (0: the path itself exists), -1 when nothing could be resolved. */
++static int f7diag_unix_path( char *dst, int size, const WCHAR *dos )
++{
++    ULONG buffer[(sizeof(WINE_FILE_UNIX_NAME_INFORMATION) + 1024) / sizeof(ULONG) + 1];
++    WINE_FILE_UNIX_NAME_INFORMATION *info = (WINE_FILE_UNIX_NAME_INFORMATION *)buffer;
++    UNICODE_STRING nt_name;
++    OBJECT_ATTRIBUTES attr;
++    IO_STATUS_BLOCK io;
++    WCHAR path[1100];
++    HANDLE handle = 0;
++    NTSTATUS status;
++    DWORD chars = 0;
++    USHORT full;
++    ULONG i, j;
++    int missing = 0;
++
++    dst[0] = 0;
++    if (!dos || !dos[0] || !RtlDosPathNameToNtPathName_U( dos, &nt_name, NULL, NULL )) return -1;
++    full = nt_name.Length;
++    InitializeObjectAttributes( &attr, &nt_name, OBJ_CASE_INSENSITIVE, 0, NULL );
++    status = NtOpenFile( &handle, FILE_READ_ATTRIBUTES | SYNCHRONIZE, &attr, &io,
++                         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++                         FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_FOR_BACKUP_INTENT );
++    while (status && missing < 8)
++    {
++        i = nt_name.Length / sizeof(WCHAR);
++        while (i && nt_name.Buffer[i - 1] == '\\') i--;
++        while (i && nt_name.Buffer[i - 1] != '\\') i--;
++        while (i && nt_name.Buffer[i - 1] == '\\') i--;
++        if (i == 6 && nt_name.Buffer[i - 1] == ':') i++;  /* keep the backslash after a drive */
++        if (i <= 5 || i * sizeof(WCHAR) >= nt_name.Length) break;
++        nt_name.Length = i * sizeof(WCHAR);
++        missing++;
++        status = NtOpenFile( &handle, FILE_READ_ATTRIBUTES | SYNCHRONIZE, &attr, &io,
++                             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++                             FILE_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_FOR_BACKUP_INTENT );
++    }
++    if (status)
++    {
++        RtlFreeUnicodeString( &nt_name );
++        return -1;
++    }
++    status = NtQueryInformationFile( handle, &io, info, sizeof(buffer) - sizeof(ULONG), WineFileUnixNameInformation );
++    NtClose( handle );
++    if (!status && info->Length <= 1024 &&
++        !RtlUTF8ToUnicodeN( path, 1024 * sizeof(WCHAR), &chars, info->Name, info->Length ))
++    {
++        chars /= sizeof(WCHAR);
++        /* what did not open, with forward slashes */
++        i = nt_name.Length / sizeof(WCHAR);
++        j = full / sizeof(WCHAR);
++        while (i < j && nt_name.Buffer[i] == '\\') i++;
++        if (i < j && chars && path[chars - 1] != '/' && chars < ARRAY_SIZE(path) - 1) path[chars++] = '/';
++        for (; i < j && chars < ARRAY_SIZE(path) - 1; i++)
++            path[chars++] = nt_name.Buffer[i] == '\\' ? '/' : nt_name.Buffer[i];
++        f7diag_json_w_ex( dst, size, path, chars, TRUE );
++    }
++    else missing = -1;
++    RtlFreeUnicodeString( &nt_name );
++    return missing;
++}
++
++/* The current folder as the program sees it. */
++static void f7diag_cwd( WCHAR *buffer, ULONG count )
++{
++    ULONG len = RtlGetCurrentDirectory_U( (count - 1) * sizeof(WCHAR), buffer );
++
++    if (len >= (count - 1) * sizeof(WCHAR)) len = 0;
++    buffer[len / sizeof(WCHAR)] = 0;
++}
++
++/* The arguments of a command line as the members of a JSON array ("a","b"), split the
++ * way the C runtime splits them. An array that did not fit ends in an ellipsis. */
++static void f7diag_argv( char *dst, int size, const WCHAR *s, int len )
++{
++    BOOL hide = s && f7diag_sensitive( s, len ), cut = FALSE;
++    int i = 0, pos = 0, count = 0, n, bs, j;
++    WCHAR arg[300];
++
++    dst[0] = 0;
++    while (s && i < len)
++    {
++        BOOL quoted = FALSE;
++
++        n = 0;
++        if (!count)  /* the program: up to the closing quote, or to the first blank */
++        {
++            if (s[i] == '"')
++            {
++                for (i++; i < len && s[i] != '"'; i++) if (n < (int)ARRAY_SIZE(arg)) arg[n++] = s[i];
++                if (i < len) i++;
++            }
++            else for (; i < len && s[i] != ' ' && s[i] != '\t'; i++) if (n < (int)ARRAY_SIZE(arg)) arg[n++] = s[i];
++        }
++        else
++        {
++            while (i < len && (s[i] == ' ' || s[i] == '\t')) i++;
++            if (i >= len) break;
++            if (hide)
++            {
++                static const WCHAR hidden[] = L"<arguments not logged: sign-in words>";
++                memcpy( arg, hidden, sizeof(hidden) );
++                n = ARRAY_SIZE(hidden) - 1;
++                i = len;
++            }
++            while (i < len)
++            {
++                if (!quoted && (s[i] == ' ' || s[i] == '\t')) break;
++                for (bs = 0; i < len && s[i] == '\\'; i++) bs++;
++                if (i < len && s[i] == '"')
++                {
++                    /* 2n backslashes and a quote: n backslashes; one more makes the quote a character */
++                    for (j = 0; j < bs / 2; j++) if (n < (int)ARRAY_SIZE(arg)) arg[n++] = '\\';
++                    if (bs & 1) { if (n < (int)ARRAY_SIZE(arg)) arg[n++] = '"'; }
++                    else if (quoted && i + 1 < len && s[i + 1] == '"')
++                    {
++                        if (n < (int)ARRAY_SIZE(arg)) arg[n++] = '"';
++                        i++;
++                    }
++                    else quoted = !quoted;
++                    i++;
++                    continue;
++                }
++                for (j = 0; j < bs; j++) if (n < (int)ARRAY_SIZE(arg)) arg[n++] = '\\';
++                if (bs) continue;
++                if (n < (int)ARRAY_SIZE(arg)) arg[n++] = s[i];
++                i++;
++            }
++        }
++        /* room for this argument's quotes and comma, and for the ellipsis after it */
++        if (pos + 16 >= size)
++        {
++            cut = TRUE;
++            break;
++        }
++        if (count) dst[pos++] = ',';
++        dst[pos++] = '"';
++        pos += f7diag_json_w_ex( dst + pos, size - pos - 12, arg, n, TRUE );
++        dst[pos++] = '"';
++        dst[pos] = 0;
++        count++;
++    }
++    if (cut && pos + 10 < size) strcpy( dst + pos, count ? ",\"\\u2026\"" : "\"\\u2026\"" );
++}
++
++/* How the program's code runs: under FEX as x86-64 inside an ARM64EC process, under FEX
++ * as 32-bit code through wow64, or as it is. Read from the image's machine. */
++static const char *f7diag_engine( USHORT machine )
++{
++#ifdef __arm64ec__
++    if (machine == IMAGE_FILE_MACHINE_AMD64) return "arm64ecfex";
++#endif
++#ifdef __i386__
++    {
++        USHORT process_machine, native_machine;
++
++        if (IsWow64Process2( GetCurrentProcess(), &process_machine, &native_machine ) &&
++            native_machine == IMAGE_FILE_MACHINE_ARM64)
++            return "wow64fex";
++    }
++#endif
++    return "native";
++}
++
+ /* Called once from DllMain: what started, from where and how, so a run can be read
+  * as a timeline. The image name is kept as the creator spelled it. */
+ void f7diag_process_start(void)
+@@ -462,8 +987,9 @@ void f7diag_process_start(void)
+     const RTL_USER_PROCESS_PARAMETERS *params = NtCurrentTeb()->Peb->ProcessParameters;
+     UNICODE_STRING var = RTL_CONSTANT_STRING( L"WINEDLLOVERRIDES" ), value;
+     const char * (CDECL *get_build_id)(void) = NULL;
+-    UNICODE_STRING smc_var = RTL_CONSTANT_STRING( L"FEX_TSOENABLED" );
+-    char image[256], cmdline[640], build[80] = "", overrides[320] = "", smc[32] = "";
++    char image[256], cmdline[640], build[80] = "", overrides[320] = "";
++    char fex_x87[16], fex_tso[16], fex_vtso[16], fex_multiblock[16], fex_smc[16];
++    char full_cmdline[800], argv[900], cwd_win[200], cwd_unix[280];
+     char vkd3d_fl[16], vkd3d_log[300], dxvk_log[300];
+     PROCESS_BASIC_INFORMATION pbi;
+     IMAGE_NT_HEADERS *nt;
+@@ -483,9 +1009,22 @@ void f7diag_process_start(void)
+     if (!RtlQueryEnvironmentVariable_U( NULL, &var, &value ))
+         f7diag_json_w( overrides, sizeof(overrides), buffer, value.Length / sizeof(WCHAR) );
+ 
+-    value.Length = 0;
+-    if (!RtlQueryEnvironmentVariable_U( NULL, &smc_var, &value ))
+-        f7diag_json_w( smc, sizeof(smc), buffer, value.Length / sizeof(WCHAR) );
++    f7diag_fex( fex_x87, sizeof(fex_x87), L"FEX_X87REDUCEDPRECISION" );
++    f7diag_fex( fex_tso, sizeof(fex_tso), L"FEX_TSOENABLED" );
++    f7diag_fex( fex_vtso, sizeof(fex_vtso), L"FEX_VECTORTSOENABLED" );
++    f7diag_fex( fex_multiblock, sizeof(fex_multiblock), L"FEX_MULTIBLOCK" );
++    f7diag_fex( fex_smc, sizeof(fex_smc), L"FEX_SMCCHECKS" );
++
++    /* the command line again, whole and split, and where the program starts */
++    if (params->CommandLine.Buffer &&
++        !f7diag_sensitive( params->CommandLine.Buffer, params->CommandLine.Length / sizeof(WCHAR) ))
++        f7diag_json_w_ex( full_cmdline, sizeof(full_cmdline), params->CommandLine.Buffer,
++                          params->CommandLine.Length / sizeof(WCHAR), TRUE );
++    else strcpy( full_cmdline, cmdline );
++    f7diag_argv( argv, sizeof(argv), params->CommandLine.Buffer, params->CommandLine.Length / sizeof(WCHAR) );
++    f7diag_cwd( buffer, ARRAY_SIZE(buffer) );
++    f7diag_json_w_ex( cwd_win, sizeof(cwd_win), buffer, -1, TRUE );
++    f7diag_unix_path( cwd_unix, sizeof(cwd_unix), buffer );
+ 
+     if (NtQueryInformationProcess( GetCurrentProcess(), ProcessBasicInformation, &pbi, sizeof(pbi), NULL ))
+         pbi.InheritedFromUniqueProcessId = 0;
+@@ -496,10 +1035,277 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":14,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+-                  "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\"",
++                  "\"dll_overrides\":\"%s\",\"f7\":15,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
++                  "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
++                  "\"cwd_win\":\"%s\",\"cwd_unix\":\"%s\",\"cmdline\":\"%s\",\"argv\":[%s]",
+                   (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
+-                  build, image, overrides, smc, vkd3d_fl, vkd3d_log, dxvk_log );
++                  build, image, overrides, fex_tso, vkd3d_fl, vkd3d_log, dxvk_log,
++                  f7diag_engine( nt ? nt->FileHeader.Machine : 0 ), fex_x87, fex_vtso, fex_multiblock,
++                  fex_smc, cwd_win, cwd_unix, full_cmdline, argv );
+     f7diag_event( "kernelbase", "process.cmdline", "\"cmdline\":\"%s\"", cmdline );
+     f7diag_watch_modules();
+ }
++
++/* The hooks below sit in functions every program calls. One thread is never inside two
++ * of them: nothing here calls back into the functions that are hooked, and this mark
++ * keeps it so if that ever changes. */
++static BOOL f7diag_enter( BOOL *owned )
++{
++    LONG tid = GetCurrentThreadId();
++
++    *owned = FALSE;
++    if (f7diag_hook_tid == tid) return FALSE;
++    *owned = !InterlockedCompareExchange( &f7diag_hook_tid, tid, 0 );
++    return TRUE;
++}
++
++static void f7diag_leave( BOOL owned )
++{
++    if (owned) InterlockedExchange( &f7diag_hook_tid, 0 );
++}
++
++/* The extension of a path's last component, with its dot, or NULL. */
++static const WCHAR *f7diag_extension( const WCHAR *name )
++{
++    const WCHAR *ext = NULL;
++
++    for (; *name; name++)
++    {
++        if (*name == '\\' || *name == '/') ext = NULL;
++        else if (*name == '.') ext = name;
++    }
++    return ext;
++}
++
++static BOOL f7diag_extension_in( const WCHAR *ext, const WCHAR *const *list, unsigned int count )
++{
++    unsigned int i;
++
++    if (!ext) return FALSE;
++    for (i = 0; i < count; i++) if (!wcsicmp( ext, list[i] )) return TRUE;
++    return FALSE;
++}
++
++static BOOL f7diag_in_windows_dir( const WCHAR *name )
++{
++    SIZE_T len = wcslen( windows_dir );
++
++    if (!wcsncmp( name, L"\\\\?\\", 4 )) name += 4;
++    return !wcsnicmp( name, windows_dir, len ) && (!name[len] || name[len] == '\\' || name[len] == '/');
++}
++
++/* Whether name holds "\temp\is-" in any case: Inno Setup's own folder. */
++static BOOL f7diag_in_setup_temp( const WCHAR *name )
++{
++    static const WCHAR part[] = L"\\temp\\is-";
++
++    for (; *name; name++)
++        if ((*name == '\\' || *name == '/') && !wcsnicmp( name + 1, part + 1, ARRAY_SIZE(part) - 2 )) return TRUE;
++    return FALSE;
++}
++
++/* How much a file that could not be opened matters: 0, only counted (anything but a program
++ * in the Windows folder, and a library asked for by name alone); 2, a file a setup cannot do
++ * without; 1, the rest. */
++static int f7diag_file_class( const WCHAR *name )
++{
++    static const WCHAR *const key_exts[] =
++    {
++        L".bin", L".cab", L".arc", L".msi", L".bat", L".exe", L".tmp", L".dat", L".pak",
++    };
++    const WCHAR *ext = f7diag_extension( name );
++
++    if (f7diag_in_setup_temp( name )) return 2;
++    if (f7diag_in_windows_dir( name )) return ext && !wcsicmp( ext, L".exe" ) ? 2 : 0;
++    if (ext && !wcsicmp( ext, L".dll" ) && !wcspbrk( name, L"\\/:" )) return 0;
++    return f7diag_extension_in( ext, key_exts, ARRAY_SIZE(key_exts) ) ? 2 : 1;
++}
++
++/* Takes one file event from the process's allowance; FALSE when it is used up. */
++static BOOL f7diag_file_allowance( int kind )
++{
++    LONG max = kind == 2 ? F7DIAG_MAX_KEY_FILE_EVENTS : F7DIAG_MAX_FILE_EVENTS;
++    LONG count = InterlockedIncrement( &f7diag_file_events[kind - 1] );
++
++    if (count == max + 1)
++        f7diag_event( "kernelbase", "f7diag.limit_reached", "\"what\":\"%s\",\"limit\":%ld",
++                      kind == 2 ? "key file events" : "file events", max );
++    return count <= max;
++}
++
++/* A file a program asked for and did not get. Called after the last error is set:
++ * "file.miss" when the file or its folder is not there, "file.err" for any other failure.
++ * Each path is written once per process and then counted. create is the Win32 creation
++ * disposition, 0 for a call that only looks. */
++void f7diag_file_fail( const char *op, const WCHAR *name, DWORD access, DWORD creation )
++{
++    DWORD error = NtCurrentTeb()->LastErrorValue;
++    char asked[700], hex[4 * 96 + 20] = "", cwd_a[260], unix_path[700], mode[64] = "";
++    static const char digits[] = "0123456789abcdef";
++    const char *event;
++    WCHAR cwd[MAX_PATH];
++    BOOL owned;
++    int kind, missing;
++    SIZE_T len, i;
++
++    if (!f7diag_files || !name || !name[0]) return;
++    if (!wcsncmp( name, L"\\\\.\\", 4 )) return;  /* devices and pipes */
++    if (!f7diag_enter( &owned )) return;
++
++    if (!(kind = f7diag_file_class( name )))
++    {
++        InterlockedIncrement( &f7diag_noise );
++        goto done;
++    }
++    if (f7diag_file_events[kind - 1] > (kind == 2 ? F7DIAG_MAX_KEY_FILE_EVENTS : F7DIAG_MAX_FILE_EVENTS)) goto done;
++    event = (error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND || error == ERROR_BAD_PATHNAME ||
++             error == ERROR_INVALID_NAME || error == ERROR_BAD_NETPATH) ? "file.miss" : "file.err";
++    f7diag_json_w_ex( asked, sizeof(asked), name, -1, TRUE );
++    if (!f7diag_coalesce( event, asked, NULL )) goto done;
++    if (!f7diag_file_allowance( kind )) goto done;
++
++    if ((len = wcslen( name )) <= 96)
++    {
++        /* the name as UTF-16 code units, for one that arrives garbled */
++        char *h = hex + snprintf( hex, sizeof(hex), ",\"asked_hex\":\"" );
++
++        for (i = 0; i < len; i++)
++        {
++            *h++ = digits[(name[i] >> 12) & 0xf];
++            *h++ = digits[(name[i] >> 8) & 0xf];
++            *h++ = digits[(name[i] >> 4) & 0xf];
++            *h++ = digits[name[i] & 0xf];
++        }
++        *h++ = '"';
++        *h = 0;
++    }
++    f7diag_cwd( cwd, ARRAY_SIZE(cwd) );
++    f7diag_json_w_ex( cwd_a, sizeof(cwd_a), cwd, -1, TRUE );
++    missing = f7diag_unix_path( unix_path, sizeof(unix_path), name );
++    if (creation) snprintf( mode, sizeof(mode), ",\"disposition\":\"0x%lx\",\"access\":\"0x%lx\"", creation, access );
++    f7diag_event( "kernelbase", event,
++                  "\"op\":\"%s\",\"asked\":\"%s\"%s,\"cwd_win\":\"%s\",\"unix\":\"%s\","
++                  "\"unix_missing\":%d,\"error\":%lu%s",
++                  op, asked, hex, cwd_a, unix_path, missing, error, mode );
++done:
++    f7diag_leave( owned );
++    NtCurrentTeb()->LastErrorValue = error;
++}
++
++/* A file a setup works from, opened: the first time each is, with its size. */
++void f7diag_file_ok( const char *op, const WCHAR *name, HANDLE handle )
++{
++    static const WCHAR *const exts[] =
++    {
++        L".bin", L".cab", L".arc", L".msi", L".bat", L".exe", L".tmp",
++    };
++    DWORD error = NtCurrentTeb()->LastErrorValue;
++    FILE_STANDARD_INFORMATION info;
++    char asked[700], unix_path[700];
++    IO_STATUS_BLOCK io;
++    LONG size_mb = -1;
++    BOOL owned;
++
++    if (!f7diag_files || !name) return;
++    if (!f7diag_extension_in( f7diag_extension( name ), exts, ARRAY_SIZE(exts) )) return;
++    if (f7diag_in_windows_dir( name )) return;
++    if (!f7diag_enter( &owned )) return;
++
++    if (f7diag_file_events[1] > F7DIAG_MAX_KEY_FILE_EVENTS) goto done;
++    f7diag_json_w_ex( asked, sizeof(asked), name, -1, TRUE );
++    if (!f7diag_coalesce( "file.open_ok", asked, NULL )) goto done;
++    if (!f7diag_file_allowance( 2 )) goto done;
++    if (!NtQueryInformationFile( handle, &io, &info, sizeof(info), FileStandardInformation ))
++        size_mb = (LONG)(info.EndOfFile.QuadPart >> 20);
++    f7diag_unix_path( unix_path, sizeof(unix_path), name );
++    f7diag_event( "kernelbase", "file.open_ok", "\"op\":\"%s\",\"asked\":\"%s\",\"unix\":\"%s\",\"size_mb\":%ld",
++                  op, asked, unix_path, size_mb );
++done:
++    f7diag_leave( owned );
++    NtCurrentTeb()->LastErrorValue = error;
++}
++
++/* A library LoadLibraryEx could not load: the first time each name fails. */
++void f7diag_dll_fail( const WCHAR *name, DWORD flags )
++{
++    DWORD error = NtCurrentTeb()->LastErrorValue;
++    char name_a[400];
++    BOOL owned;
++
++    if (!f7diag_files || !name) return;
++    if (!f7diag_enter( &owned )) return;
++    f7diag_json_w_ex( name_a, sizeof(name_a), name, -1, TRUE );
++    if (f7diag_coalesce( "dll.load_fail", name_a, NULL ))
++        f7diag_event( "kernelbase", "dll.load_fail", "\"name\":\"%s\",\"flags\":\"0x%lx\",\"error\":%lu",
++                      name_a, flags, error );
++    f7diag_leave( owned );
++    NtCurrentTeb()->LastErrorValue = error;
++}
++
++/* A program that could not be started, with what was asked for. */
++void f7diag_spawn_fail( const WCHAR *app, const WCHAR *cmdline, const WCHAR *cur_dir, DWORD error )
++{
++    DWORD last_error = NtCurrentTeb()->LastErrorValue;
++    char app_a[300], cmd_a[800], cwd_a[260];
++    UNICODE_STRING str;
++    WCHAR cwd[MAX_PATH];
++
++    f7diag_json_w_ex( app_a, sizeof(app_a), app ? app : L"", -1, TRUE );
++    RtlInitUnicodeString( &str, cmdline ? cmdline : L"" );
++    f7diag_cmdline( cmd_a, sizeof(cmd_a), &str );
++    if (!cur_dir)
++    {
++        f7diag_cwd( cwd, ARRAY_SIZE(cwd) );
++        cur_dir = cwd;
++    }
++    f7diag_json_w_ex( cwd_a, sizeof(cwd_a), cur_dir, -1, TRUE );
++    f7diag_event( "kernelbase", "process.spawn_fail", "\"app\":\"%s\",\"cmdline\":\"%s\",\"cwd_win\":\"%s\",\"error\":%lu",
++                  app_a, cmd_a, cwd_a, error );
++    NtCurrentTeb()->LastErrorValue = last_error;
++}
++
++/* A program left out at the container's wish (WINE_F7_STUB): what would have run. */
++void f7diag_process_stub( const WCHAR *name, const WCHAR *cmdline )
++{
++    char name_a[200], cmd_a[800];
++    UNICODE_STRING str;
++
++    f7diag_json_w_ex( name_a, sizeof(name_a), name, -1, TRUE );
++    RtlInitUnicodeString( &str, cmdline ? cmdline : L"" );
++    f7diag_cmdline( cmd_a, sizeof(cmd_a), &str );
++    f7diag_event( "kernelbase", "process.stub", "\"name\":\"%s\",\"cmdline\":\"%s\"", name_a, cmd_a );
++}
++
++/* The process ends by its own doing: how each repeating event counted up, then the exit
++ * code, how long the process ran and the most memory it held. how is "exit" (ExitProcess,
++ * a return from main) or "terminate" (TerminateProcess on itself). A process that is
++ * killed or crashes writes nothing here. */
++void f7diag_process_exit( DWORD code, const char *how )
++{
++    DWORD last_error = NtCurrentTeb()->LastErrorValue;
++    VM_COUNTERS vm;
++    LARGE_INTEGER now;
++
++    if (!f7diag_on || InterlockedExchange( &f7diag_exited, 1 )) return;
++    f7diag_flush_repeats();
++    memset( &vm, 0, sizeof(vm) );
++    NtQueryInformationProcess( GetCurrentProcess(), ProcessVmCounters, &vm, sizeof(vm), NULL );
++    NtQuerySystemTime( &now );
++    f7diag_event( "kernelbase", "process.exit",
++                  "\"exit_code\":%d,\"exit_hex\":\"0x%08x\",\"how\":\"%s\",\"elapsed_ms\":%I64d,"
++                  "\"peak_rss_mb\":%lu,\"noise_misses\":%ld",
++                  (int)code, (unsigned int)code, how, f7diag_unix_ms( &now ) - f7diag_start_ms,
++                  (ULONG)(vm.PeakWorkingSetSize >> 20), f7diag_noise );
++    NtCurrentTeb()->LastErrorValue = last_error;
++}
++
++/***********************************************************************
++ *         F7DiagProcessExit   (kernelbase.@)
++ *
++ * For ntdll's RtlExitUserProcess, which every orderly exit goes through.
++ */
++void WINAPI F7DiagProcessExit( DWORD code )
++{
++    f7diag_process_exit( code, "exit" );
++}
+diff --git a/dlls/kernelbase/file.c b/dlls/kernelbase/file.c
+index 6a821d7..c208ad6 100644
+--- a/dlls/kernelbase/file.c
++++ b/dlls/kernelbase/file.c
+@@ -851,6 +851,7 @@ HANDLE WINAPI DECLSPEC_HOTPATCH CreateFileW( LPCWSTR filename, DWORD access, DWO
+     if (!RtlDosPathNameToNtPathName_U( filename, &nameW, NULL, NULL ))
+     {
+         SetLastError( ERROR_PATH_NOT_FOUND );
++        f7diag_file_fail( "CreateFileW", filename, access, creation );
+         return INVALID_HANDLE_VALUE;
+     }
+ 
+@@ -899,6 +900,7 @@ HANDLE WINAPI DECLSPEC_HOTPATCH CreateFileW( LPCWSTR filename, DWORD access, DWO
+             SetLastError( ERROR_PATH_NOT_FOUND );
+         else
+             SetLastError( RtlNtStatusToDosError(status) );
++        f7diag_file_fail( "CreateFileW", filename, access, creation );
+     }
+     else
+     {
+@@ -907,6 +909,7 @@ HANDLE WINAPI DECLSPEC_HOTPATCH CreateFileW( LPCWSTR filename, DWORD access, DWO
+             SetLastError( ERROR_ALREADY_EXISTS );
+         else
+             SetLastError( 0 );
++        if (io.Information == FILE_OPENED) f7diag_file_ok( "CreateFileW", filename, ret );
+     }
+     RtlFreeUnicodeString( &nameW );
+ 
+@@ -1375,6 +1378,7 @@ HANDLE WINAPI DECLSPEC_HOTPATCH FindFirstFileExW( LPCWSTR filename, FINDEX_INFO_
+             SetLastError( ERROR_PATH_NOT_FOUND );
+         else
+             SetLastError( RtlNtStatusToDosError(status) );
++        f7diag_file_fail( "FindFirstFileExW", filename, 0, 0 );
+         goto error;
+     }
+ 
+@@ -1415,6 +1419,7 @@ HANDLE WINAPI DECLSPEC_HOTPATCH FindFirstFileExW( LPCWSTR filename, FINDEX_INFO_
+         {
+             FindClose( info );
+             SetLastError( RtlNtStatusToDosError( status ) );
++            f7diag_file_fail( "FindFirstFileExW", filename, 0, 0 );
+             return INVALID_HANDLE_VALUE;
+         }
+ 
+@@ -1426,6 +1431,7 @@ HANDLE WINAPI DECLSPEC_HOTPATCH FindFirstFileExW( LPCWSTR filename, FINDEX_INFO_
+             TRACE( "%s not found\n", debugstr_w(filename) );
+             FindClose( info );
+             SetLastError( ERROR_FILE_NOT_FOUND );
++            f7diag_file_fail( "FindFirstFileExW", filename, 0, 0 );
+             return INVALID_HANDLE_VALUE;
+         }
+         if (!has_wildcard)  /* we can't find two files with the same name */
+@@ -1777,6 +1783,7 @@ DWORD WINAPI DECLSPEC_HOTPATCH GetFileAttributesW( LPCWSTR name )
+     if (!RtlDosPathNameToNtPathName_U( name, &nt_name, NULL, NULL ))
+     {
+         SetLastError( ERROR_PATH_NOT_FOUND );
++        f7diag_file_fail( "GetFileAttributesW", name, 0, 0 );
+         return INVALID_FILE_ATTRIBUTES;
+     }
+ 
+@@ -1790,6 +1797,7 @@ DWORD WINAPI DECLSPEC_HOTPATCH GetFileAttributesW( LPCWSTR name )
+     if (RtlIsDosDeviceName_U( name )) return FILE_ATTRIBUTE_ARCHIVE;
+ 
+     SetLastError( RtlNtStatusToDosError(status) );
++    f7diag_file_fail( "GetFileAttributesW", name, 0, 0 );
+     return INVALID_FILE_ATTRIBUTES;
+ }
+ 
+@@ -1828,13 +1836,18 @@ BOOL WINAPI DECLSPEC_HOTPATCH GetFileAttributesExW( LPCWSTR name, GET_FILEEX_INF
+     if (!RtlDosPathNameToNtPathName_U( name, &nt_name, NULL, NULL ))
+     {
+         SetLastError( ERROR_PATH_NOT_FOUND );
++        f7diag_file_fail( "GetFileAttributesExW", name, 0, 0 );
+         return FALSE;
+     }
+ 
+     InitializeObjectAttributes( &attr, &nt_name, OBJ_CASE_INSENSITIVE, 0, NULL );
+     status = NtQueryFullAttributesFile( &attr, &info );
+     RtlFreeUnicodeString( &nt_name );
+-    if (!set_ntstatus( status )) return FALSE;
++    if (!set_ntstatus( status ))
++    {
++        f7diag_file_fail( "GetFileAttributesExW", name, 0, 0 );
++        return FALSE;
++    }
+ 
+     data->dwFileAttributes                = info.FileAttributes;
+     data->ftCreationTime.dwLowDateTime    = info.CreationTime.u.LowPart;
+diff --git a/dlls/kernelbase/kernelbase.h b/dlls/kernelbase/kernelbase.h
+index 2681d58..6e8a6cd 100644
+--- a/dlls/kernelbase/kernelbase.h
++++ b/dlls/kernelbase/kernelbase.h
+@@ -61,5 +61,11 @@ extern void f7diag_event( const char *source, const char *event, const char *for
+ extern int f7diag_json_w( char *dst, int size, const WCHAR *src, int len );
+ extern int f7diag_json_a( char *dst, int size, const char *src );
+ extern void f7diag_process_start(void);
++extern void f7diag_process_exit( DWORD code, const char *how );
++extern void f7diag_process_stub( const WCHAR *name, const WCHAR *cmdline );
++extern void f7diag_spawn_fail( const WCHAR *app, const WCHAR *cmdline, const WCHAR *cur_dir, DWORD error );
++extern void f7diag_file_fail( const char *op, const WCHAR *name, DWORD access, DWORD creation );
++extern void f7diag_file_ok( const char *op, const WCHAR *name, HANDLE handle );
++extern void f7diag_dll_fail( const WCHAR *name, DWORD flags );
+ 
+ #endif /* __WINE_KERNELBASE_H */
+diff --git a/dlls/kernelbase/kernelbase.spec b/dlls/kernelbase/kernelbase.spec
+index 0cc8e64..05e120a 100644
+--- a/dlls/kernelbase/kernelbase.spec
++++ b/dlls/kernelbase/kernelbase.spec
+@@ -351,6 +351,7 @@
+ @ stdcall ExpandEnvironmentStringsW(wstr ptr long)
+ @ stdcall ExpungeConsoleCommandHistoryA(str)
+ @ stdcall ExpungeConsoleCommandHistoryW(wstr)
++@ stdcall -private F7DiagProcessExit(long)
+ @ stdcall -private F7DiagWriteEvent(str str str)
+ @ stdcall FatalAppExitA(long str)
+ @ stdcall FatalAppExitW(long wstr)
+diff --git a/dlls/kernelbase/loader.c b/dlls/kernelbase/loader.c
+index e69ceb8..1f93ae0 100644
+--- a/dlls/kernelbase/loader.c
++++ b/dlls/kernelbase/loader.c
+@@ -572,7 +572,11 @@ HMODULE WINAPI DECLSPEC_HOTPATCH LoadLibraryExW( LPCWSTR name, HANDLE file, DWOR
+     }
+ 
+     RtlInitUnicodeString( &str, name );
+-    if (str.Length && str.Buffer[str.Length/sizeof(WCHAR) - 1] != ' ') return load_library( &str, flags );
++    if (str.Length && str.Buffer[str.Length/sizeof(WCHAR) - 1] != ' ')
++    {
++        if (!(module = load_library( &str, flags ))) f7diag_dll_fail( name, flags );
++        return module;
++    }
+ 
+     /* library name has trailing spaces */
+     RtlCreateUnicodeString( &str, name );
+@@ -581,6 +585,7 @@ HMODULE WINAPI DECLSPEC_HOTPATCH LoadLibraryExW( LPCWSTR name, HANDLE file, DWOR
+ 
+     str.Buffer[str.Length/sizeof(WCHAR)] = 0;
+     module = load_library( &str, flags );
++    if (!module) f7diag_dll_fail( name, flags );
+     RtlFreeUnicodeString( &str );
+     return module;
+ }
+diff --git a/dlls/kernelbase/process.c b/dlls/kernelbase/process.c
+index 00572bc..686e277 100644
+--- a/dlls/kernelbase/process.c
++++ b/dlls/kernelbase/process.c
+@@ -162,6 +162,51 @@ static BOOL f7_list_match( const WCHAR *list, const WCHAR *name, const WCHAR **o
+     return FALSE;
+ }
+ 
++/* F7 builds: whether a name fits a pattern in which '*' stands for any run of characters.
++ * Case is ignored for the letters A to Z. */
++static BOOL f7_glob_match( const WCHAR *pattern, SIZE_T len, const WCHAR *name )
++{
++    while (len)
++    {
++        WCHAR a = *pattern, b = *name;
++
++        if (a == '*')
++        {
++            pattern++;
++            if (!--len) return TRUE;
++            for (;; name++)
++            {
++                if (f7_glob_match( pattern, len, name )) return TRUE;
++                if (!*name) return FALSE;
++            }
++        }
++        if (a >= 'A' && a <= 'Z') a += 'a' - 'A';
++        if (b >= 'A' && b <= 'Z') b += 'a' - 'A';
++        if (!b || a != b) return FALSE;
++        pattern++;
++        len--;
++        name++;
++    }
++    return !*name;
++}
++
++/* F7 builds: whether a comma-separated list of such patterns names the program. */
++static BOOL f7_glob_list_match( const WCHAR *list, const WCHAR *name )
++{
++    const WCHAR *p = list;
++
++    while (*p)
++    {
++        const WCHAR *end = p + wcscspn( p, L"," ), *start = p, *stop = end;
++
++        while (start < stop && *start == ' ') start++;
++        while (stop > start && stop[-1] == ' ') stop--;
++        if (stop > start && f7_glob_match( start, stop - start, name )) return TRUE;
++        p = *end ? end + 1 : end;
++    }
++    return FALSE;
++}
++
+ /* F7 builds: the value of a variable in an environment block made by RtlCreateEnvironment. */
+ static BOOL f7_env_get( WCHAR *env, const WCHAR *name, WCHAR *value, SIZE_T size )
+ {
+@@ -199,18 +244,39 @@ static void f7_env_set( WCHAR **env, const WCHAR *name, const WCHAR *value )
+  * Enhanced and the kit's DirectX 12 probe; "off" disables this) get DXVK and vkd3d-proton
+  * warnings written to D:\F7 (the F7 folder in Download), where GameNative otherwise turns
+  * DXVK's log off: DXVK_LOG_LEVEL=warn and DXVK_LOG_PATH, VKD3D_DEBUG=warn and VKD3D_LOG_FILE,
+- * each only where the container has not set it. */
++ * each only where the container has not set it.
++ *
++ * 3. Setup programs. A Delphi or Inno Setup installer copies memory through the x87 unit,
++ * which the emulator's fast presets round to 53 bits: its strings come out garbled and its
++ * files are "not found". A program whose name fits WINE_F7_FEX_INSTALLER (default
++ * "setup*.exe,setup.tmp,install*.exe,is-*.tmp,msiexec.exe,QuickSFV.EXE"; "off" disables
++ * this) gets full x87 precision, the exact memory orderings and one block at a time, and
++ * WINE_F7_INSTALLER=1, which every program it starts inherits. In a process that has
++ * WINE_F7_INSTALLER=1, set here or by the app for a whole installer session, nothing is
++ * taken away from a child whatever its name, and a child that is given an environment of
++ * its own still gets the emulator settings and the session's variables of this process. */
+ static WCHAR *f7_child_environment( const WCHAR *imagepath, const WCHAR *env )
+ {
+     static const WCHAR *exact[] =
+     {
+         L"FEX_TSOENABLED", L"FEX_VECTORTSOENABLED", L"FEX_MEMCPYSETTSOENABLED", L"FEX_HALFBARRIERTSOENABLED",
+     };
++    static const WCHAR *installer_vars[] =
++    {
++        L"FEX_X87REDUCEDPRECISION", L"FEX_TSOENABLED", L"FEX_VECTORTSOENABLED",
++        L"FEX_MEMCPYSETTSOENABLED", L"FEX_HALFBARRIERTSOENABLED", L"FEX_MULTIBLOCK",
++    };
++    static const WCHAR *installer_values[] = { L"0", L"1", L"1", L"1", L"1", L"0" };
++    static const WCHAR *session_vars[] =
++    {
++        L"FEX_SMCCHECKS", L"WINE_F7_INSTALLER", L"WINE_F7_FEX_INSTALLER", L"WINE_F7_STUB", L"WINE_F7_FILELOG",
++        L"F7_SESSION_ID", L"F7_SESSION_DIR", L"F7_EPOCH_UNIX_MS", L"F7_EPOCH_MONO_MS",
++    };
+     static const WCHAR marker[] = L"WINE_F7_FEX_EXACT_SET";
+     static const WCHAR logdir[] = L"D:\\F7";
+     WCHAR list[512], value[MAX_PATH], buffer[16], *copy = NULL;
+     const WCHAR *name = imagepath, *p, *option;
+-    BOOL match = FALSE, tso_only = FALSE, marked, gfx;
++    BOOL match = FALSE, tso_only = FALSE, marked, gfx, installer, installer_match = FALSE;
+     DWORD attr;
+     SIZE_T i;
+ 
+@@ -230,7 +296,16 @@ static WCHAR *f7_child_environment( const WCHAR *imagepath, const WCHAR *env )
+         wcscpy( list, L"GTA5.exe,GTA5_Enhanced.exe,f7d3d12probe.exe" );
+     gfx = wcsicmp( list, L"off" ) && f7_list_match( list, name, NULL );
+ 
+-    if (!match && !marked && !gfx) return NULL;
++    installer = GetEnvironmentVariableW( L"WINE_F7_INSTALLER", buffer, ARRAY_SIZE(buffer) ) && buffer[0] == '1';
++    if (!installer)
++    {
++        if (!GetEnvironmentVariableW( L"WINE_F7_FEX_INSTALLER", list, ARRAY_SIZE(list) ))
++            wcscpy( list, L"setup*.exe,setup.tmp,install*.exe,is-*.tmp,msiexec.exe,QuickSFV.EXE" );
++        installer_match = wcsicmp( list, L"off" ) && f7_glob_list_match( list, name );
++    }
++
++    /* in an installer's process a child that inherits the environment needs nothing done */
++    if (installer ? (!env && !gfx) : (!match && !marked && !gfx && !installer_match)) return NULL;
+ 
+     if (env)
+     {
+@@ -249,7 +324,36 @@ static WCHAR *f7_child_environment( const WCHAR *imagepath, const WCHAR *env )
+     }
+     else if (RtlCreateEnvironment( TRUE, &copy )) return NULL;
+ 
+-    if (match && !tso_only)
++    if (installer)
++    {
++        /* an environment made for the child: the installer's settings and the session go with it */
++        if (env)
++        {
++            for (i = 0; i < ARRAY_SIZE(installer_vars); i++)
++                if (!f7_env_get( copy, installer_vars[i], value, ARRAY_SIZE(value) ) &&
++                    GetEnvironmentVariableW( installer_vars[i], value, ARRAY_SIZE(value) ))
++                    f7_env_set( &copy, installer_vars[i], value );
++            for (i = 0; i < ARRAY_SIZE(session_vars); i++)
++                if (!f7_env_get( copy, session_vars[i], value, ARRAY_SIZE(value) ) &&
++                    GetEnvironmentVariableW( session_vars[i], value, ARRAY_SIZE(value) ))
++                    f7_env_set( &copy, session_vars[i], value );
++        }
++    }
++    else if (installer_match)
++    {
++        char name_a[160];
++
++        /* process parameters are made twice for one program: the event is written the first time */
++        if (!f7_env_get( copy, L"WINE_F7_INSTALLER", value, ARRAY_SIZE(value) ))
++        {
++            f7diag_json_w( name_a, sizeof(name_a), name, -1 );
++            f7diag_event( "kernelbase", "fex.installer_env", "\"image\":\"%s\"", name_a );
++        }
++        for (i = 0; i < ARRAY_SIZE(installer_vars); i++) f7_env_set( &copy, installer_vars[i], installer_values[i] );
++        f7_env_set( &copy, L"WINE_F7_INSTALLER", L"1" );
++        if (marked) f7_env_set( &copy, marker, NULL );
++    }
++    else if (match && !tso_only)
+     {
+         for (i = 0; i < ARRAY_SIZE(exact); i++) f7_env_set( &copy, exact[i], L"1" );
+     }
+@@ -263,7 +367,7 @@ static WCHAR *f7_child_environment( const WCHAR *imagepath, const WCHAR *env )
+     {
+         for (i = 0; i < ARRAY_SIZE(exact); i++) f7_env_set( &copy, exact[i], NULL );
+     }
+-    if (match || marked) f7_env_set( &copy, marker, match ? L"1" : NULL );
++    if (!installer && !installer_match && (match || marked)) f7_env_set( &copy, marker, match ? L"1" : NULL );
+ 
+     if (gfx)
+     {
+@@ -364,7 +468,11 @@ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename
+     RtlInitUnicodeString( &desktopW, startup->lpDesktop );
+     runtimeW.Buffer = (WCHAR *)startup->lpReserved2;
+     runtimeW.Length = runtimeW.MaximumLength = startup->cbReserved2;
+-    f7env = f7_child_environment( imagepath, envW );
++    {
++        DWORD f7error = GetLastError();
++        f7env = f7_child_environment( imagepath, envW );
++        SetLastError( f7error );
++    }
+     if (RtlCreateProcessParametersEx( &params, &imageW, NULL, cur_dir ? &curdirW : NULL,
+                                       &cmdlineW, f7env ? f7env : envW, &titleW, &desktopW,
+                                       NULL, &runtimeW, PROCESS_PARAMS_FLAG_NORMALIZED ))
+@@ -930,6 +1038,7 @@ BOOL WINAPI DECLSPEC_HOTPATCH CreateProcessInternalW( HANDLE token, const WCHAR
+         if (!tidy_cmdline)
+         {
+             HeapFree( GetProcessHeap(), 0, cmdline_new );
++            f7diag_spawn_fail( NULL, cmd_line, cur_dir, GetLastError() );
+             return FALSE;
+         }
+ 
+@@ -941,6 +1050,30 @@ BOOL WINAPI DECLSPEC_HOTPATCH CreateProcessInternalW( HANDLE token, const WCHAR
+         app_name = name;
+     }
+ 
++    /* F7 builds: a program the container asks to leave out (WINE_F7_STUB, a list of names such
++     * as "dxwebsetup.exe", '*' allowed) is replaced by a command that ends at once with exit
++     * code 0, so the program that started it carries on as if it had done its work. */
++    {
++        WCHAR stub_list[512], *stub_cmd;
++        const WCHAR *base = app_name, *q;
++        DWORD stub_error = GetLastError();
++        BOOL stub;
++
++        for (q = app_name; *q; q++) if (*q == '\\' || *q == '/') base = q + 1;
++        stub = GetEnvironmentVariableW( L"WINE_F7_STUB", stub_list, ARRAY_SIZE(stub_list) ) &&
++               f7_glob_list_match( stub_list, base );
++        SetLastError( stub_error );
++        if (stub && (stub_cmd = RtlAllocateHeap( GetProcessHeap(), 0, sizeof(L"cmd.exe /c exit 0") )))
++        {
++            f7diag_process_stub( base, tidy_cmdline );
++            if (tidy_cmdline != cmd_line) HeapFree( GetProcessHeap(), 0, tidy_cmdline );
++            wcscpy( stub_cmd, L"cmd.exe /c exit 0" );
++            tidy_cmdline = stub_cmd;
++            swprintf( name, ARRAY_SIZE(name), L"%s\\cmd.exe", system_dir );
++            app_name = name;
++        }
++    }
++
+     product_name = get_product_name( app_name );
+     if (battleye_launcher_redirect_hack( app_name, name, ARRAY_SIZE(name), &orig_app_name, product_name ))
+         app_name = name;
+@@ -1142,6 +1275,7 @@ BOOL WINAPI DECLSPEC_HOTPATCH CreateProcessInternalW( HANDLE token, const WCHAR
+     }
+ 
+  done:
++    if (status) f7diag_spawn_fail( app_name, tidy_cmdline, cur_dir, RtlNtStatusToDosError( status ));
+     RtlDestroyProcessParameters( params );
+     if (tidy_cmdline != cmd_line) HeapFree( GetProcessHeap(), 0, tidy_cmdline );
+     HeapFree( GetProcessHeap(), 0, product_name );
+@@ -1764,6 +1898,7 @@ BOOL WINAPI DECLSPEC_HOTPATCH TerminateProcess( HANDLE handle, DWORD exit_code )
+         SetLastError( ERROR_INVALID_HANDLE );
+         return FALSE;
+     }
++    if (handle == GetCurrentProcess()) f7diag_process_exit( exit_code, "terminate" );
+     return set_ntstatus( NtTerminateProcess( handle, exit_code ));
+ }
+ 
+diff --git a/dlls/ntdll/loader.c b/dlls/ntdll/loader.c
+index 113310a..83ed1ad 100644
+--- a/dlls/ntdll/loader.c
++++ b/dlls/ntdll/loader.c
+@@ -4119,11 +4119,27 @@ void WINAPI LdrShutdownProcess(void)
+ }
+ 
+ 
++/* F7 builds: tell the event log in kernelbase (f7diag.c) that the process ends, and with
++ * what code. Every orderly exit comes through RtlExitUserProcess; the exit code cannot be
++ * read back once the libraries are being detached. */
++static void f7_process_exit( DWORD status )
++{
++    UNICODE_STRING name = RTL_CONSTANT_STRING( L"kernelbase.dll" );
++    ANSI_STRING func = RTL_CONSTANT_STRING( "F7DiagProcessExit" );
++    void (WINAPI *notify)( DWORD ) = NULL;
++    HMODULE module;
++
++    if (LdrGetDllHandle( NULL, 0, &name, &module )) return;
++    if (LdrGetProcedureAddress( module, &func, 0, (void **)&notify ) || !notify) return;
++    notify( status );
++}
++
+ /******************************************************************
+  *		RtlExitUserProcess (NTDLL.@)
+  */
+ void WINAPI RtlExitUserProcess( DWORD status )
+ {
++    f7_process_exit( status );
+     RtlEnterCriticalSection( &loader_section );
+     RtlAcquirePebLock();
+     NtTerminateProcess( 0, status );
+diff --git a/dlls/user32/msgbox.c b/dlls/user32/msgbox.c
+index 801c4b8..5e058c4 100644
+--- a/dlls/user32/msgbox.c
++++ b/dlls/user32/msgbox.c
+@@ -548,8 +548,9 @@ static void f7_msgbox_event( const MSGBOXPARAMSW *msgbox, const char *event, int
+ {
+     static void (WINAPI *write_event)( const char *, const char *, const char * );
+     static LONG state;  /* 0 unknown, 1 on, 2 off */
+-    char detail[1300];
+-    int len;
++    static const char hex[] = "0123456789abcdef";
++    char detail[1600];
++    int len, i;
+ 
+     if (state == 2) return;
+     if (!state)
+@@ -568,6 +569,20 @@ static void f7_msgbox_event( const MSGBOXPARAMSW *msgbox, const char *event, int
+         len += f7_msgbox_json( detail + len, sizeof(detail) - len - 2, msgbox->lpszCaption, 160 );
+         len += snprintf( detail + len, sizeof(detail) - len, "\"" );
+     }
++    if (result < 0 && msgbox->lpszText && !IS_INTRESOURCE(msgbox->lpszText) && len < (int)sizeof(detail) - 300)
++    {
++        /* the first 64 characters as UTF-16 code units, for a text that arrives garbled */
++        len += snprintf( detail + len, sizeof(detail) - len, ",\"text_hex\":\"" );
++        for (i = 0; i < 64 && msgbox->lpszText[i]; i++)
++        {
++            detail[len++] = hex[(msgbox->lpszText[i] >> 12) & 0xf];
++            detail[len++] = hex[(msgbox->lpszText[i] >> 8) & 0xf];
++            detail[len++] = hex[(msgbox->lpszText[i] >> 4) & 0xf];
++            detail[len++] = hex[msgbox->lpszText[i] & 0xf];
++        }
++        detail[len++] = '"';
++        detail[len] = 0;
++    }
+     if (result < 0 && msgbox->lpszText && !IS_INTRESOURCE(msgbox->lpszText) && len < (int)sizeof(detail) - 16)
+     {
+         len += snprintf( detail + len, sizeof(detail) - len, ",\"text\":\"" );
+diff --git a/dlls/wow64/process.c b/dlls/wow64/process.c
+index af7a8ec..c106e80 100644
+--- a/dlls/wow64/process.c
++++ b/dlls/wow64/process.c
+@@ -702,6 +702,7 @@ NTSTATUS WINAPI wow64_NtQueryInformationProcess( UINT *args )
+         return STATUS_INFO_LENGTH_MISMATCH;
+ 
+     case ProcessWineUnixDebuggerPid:
++    case ProcessWineUnixPid:  /* F7 builds: the event log gives each program's Unix pid */
+         return NtQueryInformationProcess( handle, class, ptr, len, retlen );
+ 
+     default:
+-- 
+2.43.0
+

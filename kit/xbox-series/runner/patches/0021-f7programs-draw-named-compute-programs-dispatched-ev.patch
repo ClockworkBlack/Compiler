@@ -1,0 +1,605 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 06:37:07 +0000
+Subject: [PATCH 21/24] f7programs, draw: named compute programs dispatched
+ every n-th frame, or never, by variable (F7)
+
+LARP_F7_DISPATCH_EVERY and LARP_F7_DROP_PROGRAMS, each off unless set.
+With both unset nothing changes: the one read of a OnceLock where a
+title compute pipeline is bound for a dispatch, which
+LARP_F7_PROGRAM_INFO put there.
+
+Two compute programs take some 350 ms of the card's time each, a frame,
+on the phone, and nothing is known of them yet. These two say what the
+frame rate is without them, or with each run half the time, before
+anything is fixed.
+
+LARP_F7_DROP_PROGRAMS=<hash>[,<hash>...], 16 hex digits each, any case:
+every dispatch of the named compute programs is dropped where the
+pipeline is bound, on the path that drops a dispatch over unbuilt
+structures (LARP_DROP_UNBUILT_RT) and one of LARP_F7_DROP_WALKS: a
+direct dispatch is counted with the dropped, one by record with the
+indirect executions dropped. The pipeline is made as ever. This is
+LARP_SKIP_PIPELINES without its cost: that variable names pipelines
+that are never made and is part of the warm manifest's identity, so a
+run with it warms a manifest of its own; this one is in RUNTIME_ONLY
+and needs no change of the manifest, as it acts at the dispatch.
+LARP_F7_DROP_WALKS keeps its meaning (programs of the site table, where
+the host traces nothing). Announced once:
+"program dispatch: LARP_F7_DROP_PROGRAMS drops every dispatch of the
+named compute programs where the pipeline is bound (untested). ..."
+and once per program:
+"program dispatch: a dispatch of a compute program is dropped
+(LARP_F7_DROP_PROGRAMS; said once per program) program=...".
+
+LARP_F7_DISPATCH_EVERY=<hash>:<n>[,<hash>:<n>...], n from 2 to 60: the
+named program's dispatches run only in the frames whose number is a
+multiple of n and are dropped in the others, on the same path. Programs
+with the same n are staggered a frame each, so that two heavy ones do
+not fall in one frame: the second runs in the frames whose number
+leaves 1 over n, the third 2, around again at n. Announced once:
+"program dispatch: LARP_F7_DISPATCH_EVERY runs the named compute
+programs' dispatches only in the frames whose number leaves what is
+said over their n, and drops them in the others where the pipeline is
+bound (untested). ... programs=<hash> every <n> (frames that leave
+<k>), ..." and once per program:
+"program dispatch: a dispatch of a compute program is dropped in a
+frame LARP_F7_DISPATCH_EVERY leaves out (said once per program)
+program=... every=... leaves=...".
+
+What it does to the picture: what a program writes keeps what its last
+run wrote only where the title keeps the targets from frame to frame.
+A target that is the frame's own (made, cleared or handed to another
+pass each frame) holds, in the frames left out, whatever was there
+before, and what reads it shows that. The layer cannot tell the two
+apart: a view names a resource, not how long the title keeps it. Both
+are probes for a figure, not settings. The frame's number is the count
+of presents when the dispatch is translated; a list translated behind
+the title's recording can be counted in the frame after.
+
+A value that is not understood is warned of once and the variable is
+off, whole: "program dispatch: LARP_F7_DISPATCH_EVERY is not understood
+and is off (...)", "program dispatch: LARP_F7_DROP_PROGRAMS is not
+understood and is off (...)". A program both name is dropped.
+
+The session watch's lines gain, per named program,
+"dispatches run of compute <hash> (LARP_F7_DISPATCH_EVERY)",
+"dispatches dropped of compute <hash> (LARP_F7_DISPATCH_EVERY)" and
+"dispatches dropped of compute <hash> (LARP_F7_DROP_PROGRAMS)", since
+the start. Run means let through here: a later drop of the same bind
+can still take the dispatch. The line of LARP_F7_PROGRAM_INFO ends with
+"; this dispatch: dropped (LARP_F7_DROP_PROGRAMS)" or with the frame's
+verdict of LARP_F7_DISPATCH_EVERY.
+---
+ crates/larp-gpu/src/draw.rs              |   6 +-
+ crates/larp-gpu/src/f7programs.rs        | 407 ++++++++++++++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   6 +-
+ 3 files changed, 405 insertions(+), 14 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index beeb48d..0063776 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4452,8 +4452,10 @@ impl State {
+                 return false;
+             }
+             // F7 (f7.7 programs): a compute program a variable of `crate::f7programs` names
+-            // (`LARP_F7_PROGRAM_INFO`: counted, and its line said where one is due). With
+-            // none set, one read. (What the dispatch asks is told right before its bind, in
++            // (`LARP_F7_PROGRAM_INFO`: counted, and its line said where one is due;
++            // `LARP_F7_DROP_PROGRAMS`, `LARP_F7_DISPATCH_EVERY`: its dispatch dropped, always or
++            // in the frames left out, as the one over unbuilt structures below). With none
++            // set, one read. (What the dispatch asks is told right before its bind, in
+             // `dispatch` and `execute_indirect`: the counts are known only there.)
+             if compute_title && crate::f7programs::on() {
+                 let roots = &self.compute;
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index a550bee..2b097ea 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -52,12 +52,39 @@
+ //! The session watch's minute line gains, per named program, its
+ //! dispatches per 100 frames ([`figures`]): 100 is one a frame.
+ //!
++//! **`LARP_F7_DISPATCH_EVERY=<hash>:<n>[,<hash>:<n>...]`**, n from
++//! [`EVERY_LEAST`] to [`EVERY_MOST`]: the named program's dispatches run
++//! only in the frames whose number is a multiple of n, and in the others
++//! are dropped where the pipeline is bound, on the path that drops a
++//! dispatch over unbuilt structures (`crate::draw` `bind_inner`). Programs
++//! with the same n are staggered a frame each: the second runs in the
++//! frames whose number leaves 1 over n ([`parse_every`], [`runs_in`]). To
++//! learn what a heavy program costs the frame rate before anything is
++//! known of it. What it writes then keeps what its last run wrote only
++//! where the title keeps the targets; where a target is the frame's own
++//! (made, cleared or reused for something else each frame) the frames
++//! between read what was there before, and the layer cannot tell the two
++//! apart: a probe, not a setting. The frame's number is the count of
++//! presents when the dispatch is translated, which for a list translated
++//! behind the title can be the frame after.
++//!
++//! **`LARP_F7_DROP_PROGRAMS=<hash>[,<hash>...]`**: every dispatch of the
++//! named compute programs is dropped, on the same path. The pipeline is
++//! made as ever, and the variable is no part of the warm manifest's
++//! identity, which `LARP_SKIP_PIPELINES` is: that one names pipelines
++//! that are never made, so a run with it warms a manifest of its own.
++//! `LARP_F7_DROP_WALKS` keeps its meaning (programs of the site table
++//! only, where the host traces nothing).
++//!
++//! Both count, per named program, the dispatches run and dropped
++//! ([`figures`]), and say a program's first drop once.
++//!
+ //! The parts that reckon and format are apart from the parts that read the
+ //! host, so that they can be tested (the crate builds only for Windows).
+ 
+ use std::cell::Cell;
+ use std::fmt::Write as _;
+-use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+ use std::sync::{Mutex, OnceLock};
+ use std::time::{Duration, Instant};
+ 
+@@ -124,14 +151,156 @@ fn parse_info(asked: Option<&str>) -> Result<Option<Info>, String> {
+     Ok(Some(info))
+ }
+ 
++/// The least and the most n of `LARP_F7_DISPATCH_EVERY`.
++const EVERY_LEAST: u32 = 2;
++const EVERY_MOST: u32 = 60;
++
++/// `LARP_F7_DISPATCH_EVERY` as it is written: `<hash>:<n>` with commas
++/// between. `Ok(None)`: off. Each program with its n and the frames it
++/// runs in ([`runs_in`]): those whose number leaves this over n, which is
++/// the program's place among those with the same n (the first 0, the
++/// second 1, around again at n). A program named twice with one n is
++/// named once; with two, an error, as is anything else.
++fn parse_every(asked: Option<&str>) -> Result<Option<Vec<(u64, u32, u32)>>, String> {
++    let Some(said) = asked_value(asked) else { return Ok(None) };
++    let mut every: Vec<(u64, u32, u32)> = Vec::new();
++    for part in said.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++        let Some((hash, n)) = part.split_once(':') else {
++            return Err(format!("{part:?} is not a program's hash, a colon and a number"));
++        };
++        let hash = parse_hash(hash.trim())?;
++        let digits = n.trim();
++        // Digits alone: no sign, no leading zero.
++        let n: u32 = match digits.parse() {
++            Ok(n) if (EVERY_LEAST..=EVERY_MOST).contains(&n) && n.to_string() == digits => n,
++            _ => return Err(format!("{digits:?} is not a number from {EVERY_LEAST} to {EVERY_MOST}")),
++        };
++        match every.iter().find(|e| e.0 == hash) {
++            Some(&(_, other, _)) if other != n => return Err(format!("{hash:016x} is named with {other} and with {n}")),
++            Some(_) => {}
++            None => {
++                let before = every.iter().filter(|e| e.1 == n).count() as u32;
++                every.push((hash, n, before % n));
++            }
++        }
++    }
++    if every.is_empty() {
++        return Err(format!("{said:?} names no program"));
++    }
++    Ok(Some(every))
++}
++
++/// Whether a program of `LARP_F7_DISPATCH_EVERY` with `n` and its place
++/// `over` runs its dispatches in frame `frame`.
++fn runs_in(frame: u64, n: u32, over: u32) -> bool {
++    frame % u64::from(n.max(1)) == u64::from(over)
++}
++
++/// `LARP_F7_DROP_PROGRAMS` as it is written: programs by hash with commas
++/// between, each once. `Ok(None)`: off. Anything else is an error.
++fn parse_drop(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
++    let Some(said) = asked_value(asked) else { return Ok(None) };
++    let mut drop = Vec::new();
++    for part in said.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++        let hash = parse_hash(part)?;
++        if !drop.contains(&hash) {
++            drop.push(hash);
++        }
++    }
++    if drop.is_empty() {
++        return Err(format!("{said:?} names no program"));
++    }
++    Ok(Some(drop))
++}
++
++/// What becomes of a dispatch of a program, by the two variables that
++/// drop: `drop` those of `LARP_F7_DROP_PROGRAMS`, `every` those of
++/// `LARP_F7_DISPATCH_EVERY` ([`parse_every`]), `frame` the frame's number.
++/// A program both name is dropped.
++fn verdict(hash: u64, frame: u64, drop: &[u64], every: &[(u64, u32, u32)]) -> Verdict {
++    if drop.contains(&hash) {
++        return Verdict::Dropped;
++    }
++    match every.iter().find(|e| e.0 == hash) {
++        Some(&(_, n, over)) if runs_in(frame, n, over) => Verdict::Run { n, over },
++        Some(&(_, n, over)) => Verdict::Left { n, over },
++        None => Verdict::Free,
++    }
++}
++
++/// See [`verdict`].
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Verdict {
++    /// Neither variable names the program.
++    Free,
++    /// `LARP_F7_DROP_PROGRAMS`: dropped.
++    Dropped,
++    /// `LARP_F7_DISPATCH_EVERY`: one of its frames, run.
++    Run { n: u32, over: u32 },
++    /// `LARP_F7_DISPATCH_EVERY`: a frame it leaves out, dropped.
++    Left { n: u32, over: u32 },
++}
++
++impl Verdict {
++    fn dropped(self) -> bool {
++        matches!(self, Self::Dropped | Self::Left { .. })
++    }
++
++    /// What the program's line says of this dispatch behind its facts.
++    fn said(self) -> String {
++        match self {
++            Self::Free => String::new(),
++            Self::Dropped => "; this dispatch: dropped (LARP_F7_DROP_PROGRAMS)".to_owned(),
++            Self::Run { n, over } => {
++                format!("; this dispatch: run, in a frame whose number leaves {over} over {n} (LARP_F7_DISPATCH_EVERY)")
++            }
++            Self::Left { n, over } => format!(
++                "; this dispatch: dropped, in a frame whose number does not leave {over} over {n} (LARP_F7_DISPATCH_EVERY)"
++            ),
++        }
++    }
++}
++
++/// The programs of `LARP_F7_DISPATCH_EVERY` as a line lists them.
++fn every_text(every: &[(u64, u32, u32)]) -> String {
++    every.iter().map(|(hash, n, over)| format!("{hash:016x} every {n} (frames that leave {over})")).collect::<Vec<_>>().join(", ")
++}
++
+ /// Programs by hash as a line lists them.
+ fn hashes(of: &[u64]) -> String {
+     of.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(",")
+ }
+ 
+-/// What the variables of this module ask, read once.
++/// What the variables of this module ask, read once, and what the two
++/// that drop counted.
+ struct Set {
+     info: Option<Info>,
++    /// `LARP_F7_DISPATCH_EVERY` ([`parse_every`]), and per program its
++    /// dispatches run and dropped.
++    every: Vec<(u64, u32, u32)>,
++    every_counts: Vec<Counts>,
++    /// `LARP_F7_DROP_PROGRAMS`, and per program its dispatches dropped.
++    drop: Vec<u64>,
++    drop_counts: Vec<Counts>,
++}
++
++/// A program's dispatches run and dropped by a variable, whether its
++/// first drop was said, and the two counts' names in the session watch's
++/// lines.
++struct Counts {
++    run: AtomicU64,
++    dropped: AtomicU64,
++    said: AtomicBool,
++    names: [&'static str; 2],
++}
++
++impl Counts {
++    fn new(hash: u64, variable: &str) -> Self {
++        let name = |what: &str| -> &'static str {
++            Box::leak(format!("dispatches {what} of compute {hash:016x} ({variable})").into_boxed_str())
++        };
++        Self { run: AtomicU64::new(0), dropped: AtomicU64::new(0), said: AtomicBool::new(false), names: [name("run"), name("dropped")] }
++    }
+ }
+ 
+ static SET: OnceLock<Option<Set>> = OnceLock::new();
+@@ -179,7 +348,88 @@ fn init() -> Option<Set> {
+             None
+         }
+     };
+-    info.is_some().then_some(Set { info })
++    let every = match parse_every(std::env::var("LARP_F7_DISPATCH_EVERY").ok().as_deref()) {
++        Ok(None) => Vec::new(),
++        Ok(Some(every)) => {
++            tracing::info!(
++                programs = %every_text(&every),
++                "program dispatch: LARP_F7_DISPATCH_EVERY runs the named compute programs' dispatches only in the frames \
++                 whose number leaves what is said over their n, and drops them in the others where the pipeline is bound \
++                 (untested). What they write then keeps what their last run wrote only where the title keeps the targets; \
++                 a target that is the frame's own reads what was there before, and the layer cannot tell: a probe, not a \
++                 setting"
++            );
++            every
++        }
++        Err(why) => {
++            tracing::warn!(
++                %why,
++                "program dispatch: LARP_F7_DISPATCH_EVERY is not understood and is off (a program's hash of 16 hex digits, \
++                 a colon and a number from {EVERY_LEAST} to {EVERY_MOST}, with commas between)"
++            );
++            Vec::new()
++        }
++    };
++    let drop = match parse_drop(std::env::var("LARP_F7_DROP_PROGRAMS").ok().as_deref()) {
++        Ok(None) => Vec::new(),
++        Ok(Some(drop)) => {
++            tracing::info!(
++                programs = %hashes(&drop),
++                "program dispatch: LARP_F7_DROP_PROGRAMS drops every dispatch of the named compute programs where the \
++                 pipeline is bound (untested). The pipelines are made and the warm manifest is the same; what they would \
++                 write is never written: a probe, not a setting"
++            );
++            drop
++        }
++        Err(why) => {
++            tracing::warn!(
++                %why,
++                "program dispatch: LARP_F7_DROP_PROGRAMS is not understood and is off (programs' hashes of 16 hex digits \
++                 with commas between)"
++            );
++            Vec::new()
++        }
++    };
++    if info.is_none() && every.is_empty() && drop.is_empty() {
++        return None;
++    }
++    let every_counts = every.iter().map(|e| Counts::new(e.0, "LARP_F7_DISPATCH_EVERY")).collect();
++    let drop_counts = drop.iter().map(|&hash| Counts::new(hash, "LARP_F7_DROP_PROGRAMS")).collect();
++    Some(Set { info, every, every_counts, drop, drop_counts })
++}
++
++/// Counts a dispatch of the program `hash` by its verdict, and says the
++/// program's first drop.
++fn count(set: &Set, hash: u64, verdict: Verdict) {
++    let counts = match verdict {
++        Verdict::Free => return,
++        Verdict::Dropped => set.drop.iter().position(|&h| h == hash).map(|at| &set.drop_counts[at]),
++        Verdict::Run { .. } | Verdict::Left { .. } => {
++            set.every.iter().position(|e| e.0 == hash).map(|at| &set.every_counts[at])
++        }
++    };
++    let Some(counts) = counts else { return };
++    if !verdict.dropped() {
++        counts.run.fetch_add(1, Ordering::Relaxed);
++        return;
++    }
++    counts.dropped.fetch_add(1, Ordering::Relaxed);
++    if counts.said.swap(true, Ordering::Relaxed) {
++        return;
++    }
++    match verdict {
++        Verdict::Left { n, over } => tracing::info!(
++            program = format_args!("{hash:016x}"),
++            every = n,
++            leaves = over,
++            "program dispatch: a dispatch of a compute program is dropped in a frame LARP_F7_DISPATCH_EVERY leaves out \
++             (said once per program)"
++        ),
++        _ => tracing::info!(
++            program = format_args!("{hash:016x}"),
++            "program dispatch: a dispatch of a compute program is dropped (LARP_F7_DROP_PROGRAMS; said once per program)"
++        ),
++    }
+ }
+ 
+ /// The programs `top` took so far ([`heaviest`]); 0: none there.
+@@ -912,19 +1162,29 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
+ /// `root`: what the title set at a root slot. A program
+ /// `LARP_F7_PROGRAM_INFO` names is counted, and at its first dispatch and
+ /// then at most once every [`EVERY_S`] s while its line would differ, the
+-/// line is said. True: the dispatch is dropped (never, here).
++/// line is said. True: the dispatch is dropped, by `LARP_F7_DROP_PROGRAMS`
++/// or in a frame `LARP_F7_DISPATCH_EVERY` leaves out; the caller returns as
++/// for a dispatch over unbuilt structures. (A dispatch counted as run here
++/// is one these variables let through: a later drop of the bind can still
++/// take it.)
+ pub(crate) fn bound(p: &HostPipeline, stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> bool {
+     let asked = ASKED.take();
+     let Some(set) = set() else { return false };
+     let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return false };
++    let verdict = if set.every.is_empty() && set.drop.is_empty() {
++        Verdict::Free
++    } else {
++        verdict(hash, crate::queue::presented(), &set.drop, &set.every)
++    };
++    count(set, hash, verdict);
+     if set.info.as_ref().is_some_and(|info| named(info, hash)) {
+-        note(p, stage, hash, root, asked);
++        note(p, stage, hash, root, asked, verdict);
+     }
+-    false
++    verdict.dropped()
+ }
+ 
+ /// Counts a named program's dispatch and says its line where one is due.
+-fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg, asked: Option<Asked>) {
++fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg, asked: Option<Asked>, verdict: Verdict) {
+     let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+     let seen = seen_of(&mut all, hash);
+     seen.dispatches += 1;
+@@ -953,7 +1213,7 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+     if text == seen.line {
+         return;
+     }
+-    tracing::info!("{text}; dispatches of it bound since the start: {}", seen.dispatches);
++    tracing::info!("{text}; dispatches of it bound since the start: {}{}", seen.dispatches, verdict.said());
+     seen.line = text;
+ }
+ 
+@@ -969,11 +1229,25 @@ fn per_hundred(dispatches: u64, frames: u64) -> u64 {
+ /// For the session watch's minute line, by name: each named program's
+ /// dispatches per 100 frames over the frames presented since the figures
+ /// were last made (anew at most every half minute, as
+-/// `crate::f7gputime::figures`). None while no variable is set.
++/// `crate::f7gputime::figures`); and each program's dispatches run and
++/// dropped by `LARP_F7_DISPATCH_EVERY` and dropped by
++/// `LARP_F7_DROP_PROGRAMS`, since the start. None while no variable is set.
+ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
+-    if !on() {
+-        return Vec::new();
++    let Some(set) = on().then(set).flatten() else { return Vec::new() };
++    let mut out = rates();
++    for counts in &set.every_counts {
++        out.push((counts.names[0], counts.run.load(Ordering::Relaxed)));
++        out.push((counts.names[1], counts.dropped.load(Ordering::Relaxed)));
++    }
++    for counts in &set.drop_counts {
++        out.push((counts.names[1], counts.dropped.load(Ordering::Relaxed)));
+     }
++    out
++}
++
++/// The dispatches per 100 frames of the programs `LARP_F7_PROGRAM_INFO`
++/// names.
++fn rates() -> Vec<(&'static str, u64)> {
+     let mut made = FIGURES.lock().unwrap_or_else(|e| e.into_inner());
+     if made.0.is_none_or(|at| at.elapsed().as_secs() >= 30) {
+         let frame = crate::queue::presented();
+@@ -1025,6 +1299,117 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn every_takes_programs_with_their_n_and_staggers_those_with_the_same() {
++        for off in [None, Some(""), Some(" "), Some("0"), Some("off"), Some("No")] {
++            assert_eq!(parse_every(off), Ok(None), "{off:?}");
++        }
++        const A: u64 = 0x715d_a27a_0501_263f;
++        const B: u64 = 0x5ff1_c28e_b259_04c0;
++        const C: u64 = 0x5124_16d9_75ac_e48b;
++        assert_eq!(parse_every(Some("715da27a0501263f:2")), Ok(Some(vec![(A, 2, 0)])));
++        // Two with the same n: the second a frame behind. Any case, spaces, an empty place.
++        assert_eq!(parse_every(Some(" 715DA27A0501263F:2 , 5ff1c28eb25904c0 : 2,")), Ok(Some(vec![(A, 2, 0), (B, 2, 1)])));
++        // A third with the same n comes around to the first's frames; another n starts at 0.
++        assert_eq!(
++            parse_every(Some("715da27a0501263f:2,5ff1c28eb25904c0:2,512416d975ace48b:2,00000000000000aa:3,00000000000000bb:60")),
++            Ok(Some(vec![(A, 2, 0), (B, 2, 1), (C, 2, 0), (0xaa, 3, 0), (0xbb, 60, 0)]))
++        );
++        assert_eq!(
++            parse_every(Some("715da27a0501263f:3,5ff1c28eb25904c0:3,512416d975ace48b:3")),
++            Ok(Some(vec![(A, 3, 0), (B, 3, 1), (C, 3, 2)]))
++        );
++        // Named twice with one n: once, and its place is not taken twice.
++        assert_eq!(
++            parse_every(Some("715da27a0501263f:4,715da27a0501263f:4,5ff1c28eb25904c0:4")),
++            Ok(Some(vec![(A, 4, 0), (B, 4, 1)]))
++        );
++        for bad in [
++            "715da27a0501263f",
++            "715da27a0501263f:1",
++            "715da27a0501263f:0",
++            "715da27a0501263f:61",
++            "715da27a0501263f:",
++            "715da27a0501263f:two",
++            "715da27a0501263f:+2",
++            "715da27a0501263f:02",
++            "715da27a0501263f:2:3",
++            "715da27a0501263f=2",
++            "715da27a0501263:2",
++            "top:2",
++            "1",
++            ",",
++            // One program with two numbers.
++            "715da27a0501263f:2,715da27a0501263f:3",
++            // One good and one bad: off, not half on.
++            "715da27a0501263f:2,5ff1c28eb25904c0",
++        ] {
++            assert!(parse_every(Some(bad)).is_err(), "{bad:?}");
++        }
++    }
++
++    #[test]
++    fn a_program_runs_in_the_frames_of_its_place() {
++        assert_eq!((0..6).map(|f| runs_in(f, 2, 0)).collect::<Vec<_>>(), [true, false, true, false, true, false]);
++        assert_eq!((0..6).map(|f| runs_in(f, 2, 1)).collect::<Vec<_>>(), [false, true, false, true, false, true]);
++        assert_eq!((0..7).filter(|&f| runs_in(f, 3, 2)).collect::<Vec<_>>(), [2, 5]);
++        assert_eq!((0..200).filter(|&f| runs_in(f, 60, 0)).collect::<Vec<_>>(), [0, 60, 120, 180]);
++        // Two programs with the same n never run in the same frame, and each runs once in n.
++        let every = parse_every(Some("715da27a0501263f:2,5ff1c28eb25904c0:2")).unwrap().unwrap();
++        for frame in 0..100 {
++            let run = every.iter().filter(|&&(_, n, over)| runs_in(frame, n, over)).count();
++            assert_eq!(run, 1, "frame {frame}");
++        }
++        assert!(runs_in(u64::MAX - 1, 2, 0) && runs_in(u64::MAX, 2, 1));
++    }
++
++    #[test]
++    fn drop_takes_programs_by_hash() {
++        for off in [None, Some(""), Some("0"), Some("off"), Some("FALSE")] {
++            assert_eq!(parse_drop(off), Ok(None), "{off:?}");
++        }
++        assert_eq!(
++            parse_drop(Some("715DA27A0501263F, 5ff1c28eb25904c0,,715da27a0501263f")),
++            Ok(Some(vec![0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0]))
++        );
++        // `1` and `all` name no program: this variable drops only what it names.
++        for bad in ["1", "all", "on", "top", "715da27a0501263f:2", "715da27a0501263", "715da27a0501263f 5ff1c28eb25904c0", ","] {
++            assert!(parse_drop(Some(bad)).is_err(), "{bad:?}");
++        }
++    }
++
++    #[test]
++    fn a_dispatch_s_verdict() {
++        const A: u64 = 0x715d_a27a_0501_263f;
++        const B: u64 = 0x5ff1_c28e_b259_04c0;
++        let every = [(A, 2, 0), (B, 2, 1)];
++        assert_eq!(verdict(A, 10, &[], &every), Verdict::Run { n: 2, over: 0 });
++        assert_eq!(verdict(A, 11, &[], &every), Verdict::Left { n: 2, over: 0 });
++        assert_eq!(verdict(B, 10, &[], &every), Verdict::Left { n: 2, over: 1 });
++        assert_eq!(verdict(B, 11, &[], &every), Verdict::Run { n: 2, over: 1 });
++        assert_eq!(verdict(0xaa, 11, &[A], &every), Verdict::Free);
++        // A program both variables name is dropped in every frame.
++        assert_eq!(verdict(A, 10, &[A], &every), Verdict::Dropped);
++        assert_eq!(verdict(A, 10, &[A], &[]), Verdict::Dropped);
++        assert_eq!(verdict(A, 10, &[], &[]), Verdict::Free);
++        assert!(Verdict::Dropped.dropped() && Verdict::Left { n: 2, over: 0 }.dropped());
++        assert!(!Verdict::Free.dropped() && !Verdict::Run { n: 2, over: 0 }.dropped());
++        assert_eq!(Verdict::Free.said(), "");
++        assert_eq!(Verdict::Dropped.said(), "; this dispatch: dropped (LARP_F7_DROP_PROGRAMS)");
++        assert_eq!(
++            Verdict::Run { n: 2, over: 1 }.said(),
++            "; this dispatch: run, in a frame whose number leaves 1 over 2 (LARP_F7_DISPATCH_EVERY)"
++        );
++        assert_eq!(
++            Verdict::Left { n: 3, over: 0 }.said(),
++            "; this dispatch: dropped, in a frame whose number does not leave 0 over 3 (LARP_F7_DISPATCH_EVERY)"
++        );
++        assert_eq!(
++            every_text(&every),
++            "715da27a0501263f every 2 (frames that leave 0), 5ff1c28eb25904c0 every 2 (frames that leave 1)"
++        );
++    }
++
+     #[test]
+     fn a_mark_names_its_compute_program() {
+         assert_eq!(hash_in_mark("compute 715da27a0501263f"), Some(0x715d_a27a_0501_263f));
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 325fa66..23a748f 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -225,6 +225,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_DROP_WALKS",
+     // F7: what is said of a named compute program at its dispatches; no pipeline is described by it.
+     "LARP_F7_PROGRAM_INFO",
++    // F7: which dispatches of named compute programs are dropped at their bind (every one, or
++    // all but each n-th frame's); their pipelines are made as ever.
++    "LARP_F7_DROP_PROGRAMS",
++    "LARP_F7_DISPATCH_EVERY",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -786,7 +790,7 @@ mod tests {
+             "LARP_F7_DIRECT", "LARP_F7_DIRECT_HEAP", "LARP_F7_DIRECT_HEAP_REMAP", "LARP_F7_DIRECT_PIECES",
+             "LARP_F7_DIRECT_MIN_KB", "LARP_F7_DIRECT_MAX_MB", "LARP_F7_DIRECT_MAX_HEAPS",
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+-            "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO",
++            "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO", "LARP_F7_DROP_PROGRAMS", "LARP_F7_DISPATCH_EVERY",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+

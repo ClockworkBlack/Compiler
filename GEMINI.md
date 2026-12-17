@@ -1,0 +1,1 @@
+Instructions for Gemini in this repository: follow AGENTS.md at the repository's root in full, then CLAUDE.md, research/STATE.md and chain/README.md, which apply to every AI agent. Start every task at the chain (python3 kit/f7.py chain find WORDS), then the pool (research/pool/DIGEST.md), then the web, as AGENTS.md sets out.

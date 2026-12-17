@@ -1,0 +1,1294 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 07:54:00 +0000
+Subject: [PATCH 27/32] f7who, draw, list: what writes title memory at named
+ addresses, by variable (F7)
+
+LARP_F7_WHO_WRITES, off unless set. With it unset nothing changes: one
+read of a OnceLock at a dispatch, an indirect dispatch, a bind, a title
+copy, a value write, a submission with uploads of taken buffers and the
+minute line (and at a drop of the bind's, which is off the hot path).
+
+On the phone the two heavy programs' records lie in a buffer the card
+owns, written on the card by a pass nobody has named; the layer drops
+programs every frame (walks_unbuilt, no host pipeline). This says who
+writes there, a dropped writer among them, without changing what runs.
+
+LARP_F7_WHO_WRITES=<address>[+<bytes>][,...], at most 8 title addresses
+in hex (0x optional), a range with + and its bytes (hex with 0x, else
+decimal). Anything else (an address of 0, a range of 0 bytes or past the
+end, more than 8, not Unicode) is warned of once and the variable is off.
+Announced once: "who writes: LARP_F7_WHO_WRITES names title addresses
+(untested): ...".
+
+Compared with them:
+- every dispatch of a title compute program, in draw.rs dispatch and
+  execute_indirect before their first drop: each UAV of the program's
+  used-resource list, as PROGRAM_INFO's listing resolves it (a table's
+  first entry by its view's buffer range, a root view by its address and
+  stored size, one with no size on to its buffer's end), from the host
+  pipeline's stage, or where there is none from the program's
+  translation if made (pipeline::f7_compute, Shader::f7_translated_now:
+  nothing made or queued). The line is said when the dispatch is let go,
+  with what became of it: run, or dropped and why, for LARP_SKIP_PIPELINES,
+  the structure builder, no host pipeline (being made, a shader that does
+  not translate, refused by the host: make::f7_why_none), and the bind's
+  drops that name a reason (LARP_F7_DROP_WALKS, LARP_F7_DROP_PROGRAMS or
+  LARP_F7_DISPATCH_EVERY, heap structures not ready, walks_unbuilt, table
+  lists), else "at the bind, by a check that names no reason here" or
+  "before the bind (its record, buffers, clamp or signature ...)";
+- every draw, the same of its stages, before the bind;
+- the destination of CopyBufferRegion, CopyResource of buffers and copies
+  of memory, every bottom-of-pipe value write, and every upload of the
+  title's CPU bytes into a taken buffer's copy (host small_send).
+
+Lines, the first hit of each address and writer only (1024 pairs at most):
+"who writes (LARP_F7_WHO_WRITES): 0x... is in UAV r<slot>+<dword> (a
+view of 0x...+0x...) | root UAV r<slot> (...) of compute <hash> <name>
+(dispatch direct|indirect, run | dropped: <why>); frame N", and of a
+draw's stage, a title copy (... is in the destination 0x...+0x... of a
+title copy (<method>) from 0x...), a value write, an upload. Each
+address's place once, at its first hit, or at a minute line before any
+once it lies in a known title buffer: "who writes (LARP_F7_WHO_WRITES):
+0x... lies in title buffer 0x...+0x..., host copy <n> | whose host copy
+is not made yet[, a buffer the card owns from its creation (title memory
+is stale there)]; in the alias pool | not in the alias pool"
+(shadow::f7_holder, regions::touches_taken, regions::pool_range_of).
+
+Minute line: "hits of 0x... by <writer> (LARP_F7_WHO_WRITES)" and, for a
+compute program, "hits in dropped dispatches of 0x... by compute <hash>
+(LARP_F7_WHO_WRITES)", 128 writers at most.
+
+Not seen: stores through raw addresses, views picked from the heap by
+an index, a table's entries past the first, texture views, the layer's
+own passes and copies, clears of UAVs (the title's lists have no such
+method hooked).
+
+In RUNTIME_ONLY and its test: it changes no pipeline, translation, bind
+or cache key; it reads and says.
+
+Tests: f78_who_writes_is_off_unless_asked,
+f78_who_writes_takes_addresses_and_ranges,
+f78_who_writes_refuses_what_it_does_not_understand,
+f78_a_range_meets_what_shares_a_byte_with_it,
+f78_each_pair_of_address_and_writer_is_said_once,
+f78_a_dispatch_says_what_became_of_it,
+f78_an_address_says_its_buffer_copy_and_pool.
+---
+ crates/larp-gpu/src/draw.rs              |  86 +++
+ crates/larp-gpu/src/f7programs.rs        |   6 +
+ crates/larp-gpu/src/f7who.rs             | 756 +++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs              |   6 +
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/list.rs              |  22 +
+ crates/larp-gpu/src/pipeline.rs          |  18 +
+ crates/larp-gpu/src/pipeline/make.rs     |  14 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   5 +-
+ crates/larp-gpu/src/sessionwatch.rs      |   5 +
+ crates/larp-gpu/src/shadow.rs            |  13 +
+ 11 files changed, 932 insertions(+), 1 deletion(-)
+ create mode 100644 crates/larp-gpu/src/f7who.rs
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 5e4e36e..bf82080 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4339,6 +4339,12 @@ impl State {
+         compute_host: bool,
+     ) -> bool {
+         let _zone = larp_tracy::zone_fine!("draw: bind (pipeline, roots, tables)");
++        // F7 (f7.9 who writes): a draw's views that meet `LARP_F7_WHO_WRITES`'s addresses, said
++        // before the bind (a dispatch's are found by `dispatch` and `execute_indirect`).
++        if !compute_host && crate::f7who::on() {
++            let roots = &self.graphics;
++            crate::f7who::draw(stages, &|slot| f7_root(roots, slot));
++        }
+         // The pass that gave a depth plane what shaders wrote to its twin
+         // (`HostList::twin_out`) left the list with state of its own.
+         if list.pass_state_left() {
+@@ -4450,6 +4456,9 @@ impl State {
+             // dispatch of such a program is dropped, as the one over unbuilt structures below.
+             // A dispatch only: a draw with such a program as a stage is drawn.
+             if compute_title && stage.walks_listed && crate::rt::walks_dropped(&stage.shader.hash) {
++                if crate::f7who::on() {
++                    crate::f7who::bind_dropped("its walks of structures the host does not trace (LARP_F7_DROP_WALKS)");
++                }
+                 return false;
+             }
+             // F7 (f7.7 programs): a compute program a variable of `crate::f7programs` names
+@@ -4467,18 +4476,29 @@ impl State {
+                     Some(Root::None) | None => crate::f7programs::RootArg::None,
+                 };
+                 if crate::f7programs::bound(p, stage, &root) {
++                    if crate::f7who::on() {
++                        crate::f7who::bind_dropped("LARP_F7_DROP_PROGRAMS, or a frame LARP_F7_DISPATCH_EVERY leaves out");
++                    }
+                     return false;
+                 }
+             }
+             // Structures it picks from the view heap: kept for the list, or the dispatch is
+             // dropped before the host side is ready.
+             if stage.heap_structures && !crate::rt::heap_structures(list, &stage.shader.hash) {
++                if crate::f7who::on() {
++                    crate::f7who::bind_dropped("the structures it picks from the view heap are not ready");
++                }
+                 return false;
+             }
+             // A program that reads title memory by address and traces no host structure walks
+             // the console's structures, which nothing builds: the dispatch is dropped
+             // (`LARP_DROP_UNBUILT_RT=0` runs it).
+             if plan.memory && !plan.structures && !crate::rt::walks_unbuilt(&stage.shader.hash) {
++                if crate::f7who::on() {
++                    crate::f7who::bind_dropped(
++                        "it walks the console's structures, which nothing builds (walks_unbuilt; LARP_DROP_UNBUILT_RT=0 runs it)",
++                    );
++                }
+                 return false;
+             }
+             STORES.set(t.stores);
+@@ -4502,6 +4522,9 @@ impl State {
+             crate::nullviews::end(stage.shader.stage, &stage.shader.hash);
+             STORES.set(true);
+             if plan.lists && list_view.is_none() {
++                if crate::f7who::on() {
++                    crate::f7who::bind_dropped("its tables' lists could not be made");
++                }
+                 self.scratch.made = made;
+                 once!(
+                     "draw: dropped, its tables' lists could not be made (a table nothing described, no scratch memory or \
+@@ -5373,7 +5396,13 @@ impl State {
+     /// thread groups.
+     pub(crate) fn dispatch(&mut self, list: &HostList, x: u32, y: u32, z: u32, threads: bool) {
+         self.rect_indirect_cache = None;
++        // F7 (f7.9 who writes): the views of the program that meet `LARP_F7_WHO_WRITES`'s
++        // addresses, found before any drop and said with what became of the dispatch.
++        let mut who = if crate::f7who::on() { self.f7_who(false) } else { None };
+         if crate::pipeline::is_skipped(self.pipeline as This) {
++            if let Some(w) = &mut who {
++                w.dropped("LARP_SKIP_PIPELINES names its pipeline");
++            }
+             DROPPED.fetch_add(1, Ordering::Relaxed);
+             crate::benchmark::dropped_draw();
+             #[cfg(feature = "diagnostics")]
+@@ -5383,6 +5412,9 @@ impl State {
+         // The console's structure builder never runs (`crate::bvh`): reached only with its
+         // calls not hooked.
+         if crate::pipeline::is_builder(self.pipeline as This) {
++            if let Some(w) = &mut who {
++                w.dropped("a stage of the console's ray-tracing structure builder, which never runs");
++            }
+             DROPPED.fetch_add(1, Ordering::Relaxed);
+             crate::benchmark::dropped_draw();
+             once!("ray-tracing structure builder: a stage of the console's is dispatched (its calls are not hooked), not run");
+@@ -5394,6 +5426,9 @@ impl State {
+             return;
+         }
+         let Some(p) = crate::pipeline::host_pipeline(self.pipeline as This) else {
++            if let Some(w) = &mut who {
++                w.dropped(crate::pipeline::f7_compute(self.pipeline as This).and_then(|c| c.1).unwrap_or("no host pipeline"));
++            }
+             once!(
+                 pipeline = format_args!("{:#x}", self.pipeline),
+                 "dispatch: dropped, no host pipeline"
+@@ -5416,11 +5451,17 @@ impl State {
+         if crate::f7programs::on() && crate::f7programs::info_on() {
+             crate::f7programs::asked(crate::f7programs::Asked::Direct { counts: [x, y, z], threads });
+         }
++        if let Some(w) = &mut who {
++            w.binding();
++        }
+         if !self.bind(list, p, true) {
+             DROPPED.fetch_add(1, Ordering::Relaxed);
+             crate::benchmark::dropped_draw();
+             return;
+         }
++        if let Some(w) = &mut who {
++            w.ran();
++        }
+         self.observe_rr_dispatch(p);
+         let asked = [x, y, z];
+         let [x, y, z] = if threads { groups_of(p, asked) } else { asked };
+@@ -9640,13 +9681,21 @@ impl State {
+         if max == 0 {
+             return true;
+         }
++        // F7 (f7.9 who writes): as in `dispatch`, for an indirect dispatch (kind 2).
++        let mut who = if kind == 2 && crate::f7who::on() { self.f7_who(true) } else { None };
+         // Skip before the argument clamp can mutate the indirect buffer.
+         if crate::pipeline::is_skipped(self.pipeline as This) {
++            if let Some(w) = &mut who {
++                w.dropped("LARP_SKIP_PIPELINES names its pipeline");
++            }
+             #[cfg(feature = "diagnostics")]
+             crate::pipeline::note_drop(self.pipeline as This);
+             return false;
+         }
+         if crate::pipeline::is_builder(self.pipeline as This) {
++            if let Some(w) = &mut who {
++                w.dropped("a stage of the console's ray-tracing structure builder, which never runs");
++            }
+             return false;
+         }
+         const DRAW: u32 = 0;
+@@ -9664,6 +9713,9 @@ impl State {
+         #[cfg(not(feature = "diagnostics"))]
+         let why = |what: &str| tracing::debug!(kind, stride, max, list = list.id(), pipeline = pipeline_id, reason = what, "indirect execution refused");
+         let Some(p) = crate::pipeline::host_pipeline(self.pipeline as This) else {
++            if let Some(w) = &mut who {
++                w.dropped(crate::pipeline::f7_compute(self.pipeline as This).and_then(|c| c.1).unwrap_or("no host pipeline"));
++            }
+             #[cfg(feature = "diagnostics")]
+             crate::pipeline::note_drop(self.pipeline as This);
+             return false;
+@@ -9923,6 +9975,9 @@ impl State {
+                 copy: (args.id(), args.writes_pending()),
+             });
+         }
++        if let Some(w) = &mut who {
++            w.binding();
++        }
+         let ran = match exec_kind {
+             DRAW | INDEXED => self.prepare_with(list, p, exec_kind == INDEXED),
+             MESH => self.prepare_with(list, p, false),
+@@ -9933,6 +9988,9 @@ impl State {
+             why("prepare failed");
+             return false;
+         }
++        if let Some(w) = &mut who {
++            w.ran();
++        }
+         // F7 (f7.9 programs): where the bind took a look at a named program, the record the card
+         // will read, copied into a read-back of the program's right before the execution
+         // (`LARP_F7_PROGRAM_INFO`'s alone; at most one in the air per program).
+@@ -10031,6 +10089,34 @@ impl State {
+     }
+ }
+ 
++/// F7: a root argument as `crate::f7programs` and `crate::f7who` take it.
++fn f7_root(roots: &[Root], slot: u8) -> crate::f7programs::RootArg {
++    match roots.get(usize::from(slot)) {
++        Some(Root::Table(table)) => crate::f7programs::RootArg::Table(*table),
++        Some(Root::Constants(words)) => crate::f7programs::RootArg::Constants(words.len() as u32),
++        Some(Root::View(at, size)) => crate::f7programs::RootArg::View(*at, *size),
++        Some(Root::None) | None => crate::f7programs::RootArg::None,
++    }
++}
++
++impl State {
++    /// F7 (f7.9 who writes, with `LARP_F7_WHO_WRITES` set): the dispatch of the title's
++    /// compute pipeline set now, if a view of its program meets an address the variable
++    /// names (`crate::f7who::dispatch`). Its translation is the host pipeline's stage's,
++    /// or, where it has none, the program's if made: nothing is made or queued here.
++    fn f7_who(&self, indirect: bool) -> Option<crate::f7who::Dispatch> {
++        let roots = &self.compute;
++        let root = |slot: u8| f7_root(roots, slot);
++        match crate::pipeline::peek_host_pipeline(self.pipeline as This).filter(|p| p.compute).and_then(|p| p.stages.first()) {
++            Some(stage) => crate::f7who::dispatch(&stage.shader, Some(stage.translated()), &root, indirect),
++            None => {
++                let (shader, _) = crate::pipeline::f7_compute(self.pipeline as This)?;
++                crate::f7who::dispatch(shader, shader.f7_translated_now(), &root, indirect)
++            }
++        }
++    }
++}
++
+ /// The thread groups that hold `threads` threads in each dimension of a
+ /// compute pipeline's program: each count divided by the console program's
+ /// group size, rounded up. The host starts every lane of the last group.
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index cbdce19..29f673a 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -1006,6 +1006,12 @@ fn name_in(container: &[u8], prefix: &[u8]) -> Option<String> {
+     None
+ }
+ 
++/// The name a stage's container carries in its bytes, if one ([`name_in`];
++/// `crate::f7who`'s lines).
++pub(crate) fn program_name(container: &[u8], stage: &str) -> Option<String> {
++    name_in(container, name_prefix(stage))
++}
++
+ /// The prefix of a stage's names in the title's containers.
+ fn name_prefix(stage: &str) -> &'static [u8] {
+     match stage {
+diff --git a/crates/larp-gpu/src/f7who.rs b/crates/larp-gpu/src/f7who.rs
+new file mode 100644
+index 0000000..0e61c13
+--- /dev/null
++++ b/crates/larp-gpu/src/f7who.rs
+@@ -0,0 +1,756 @@
++//! F7 (f7.9 who writes): what writes title memory at named addresses, said
++//! from the phone, by variable. Nothing unless `LARP_F7_WHO_WRITES` is set:
++//! each hook in `crate::draw`, `crate::list` and `crate::host` is then one
++//! read of a `OnceLock`.
++//!
++//! Why: on a Galaxy Z Fold 7 two compute programs run some 0.9 s a frame
++//! each from an indirect record whose title memory is stale (the card owns
++//! its buffer) and whose writer is not known; the layer drops programs
++//! every frame (those that walk the console's structures, those with no
++//! host pipeline), and a record such a program would have written holds
++//! what the memory held. This says who writes there, a dropped writer
++//! among them.
++//!
++//! **`LARP_F7_WHO_WRITES=<address>[+<bytes>][,...]`**, at most [`MOST`]
++//! title addresses in hex (`0x` optional), each a range with `+` and its
++//! bytes (hex with `0x`, else decimal); a bare address is one byte
++//! ([`parse`]). Compared with them ([`meets`]):
++//! - at every dispatch of a title compute program, before the layer
++//!   decides whether it runs (`crate::draw` `dispatch` and
++//!   `execute_indirect`, ahead of their first drop): each unordered access
++//!   view the program's used-resource list names, by the title memory it
++//!   views, as `LARP_F7_PROGRAM_INFO`'s listing resolves it (a table's
++//!   entry by its view, a root view by its address and the size its setter
++//!   stored; one with no size reads on to its buffer's end). Its line says
++//!   whether the dispatch then ran or was dropped, and why where the layer
++//!   tells (each drop of the bind's that names its reason, [`bind_dropped`];
++//!   no host pipeline, `LARP_SKIP_PIPELINES`, the structure builder);
++//! - at every draw, the same of its stages, before the bind;
++//! - the destination of every title copy the layer sees
++//!   (`CopyBufferRegion`, `CopyResource` of buffers, copies of memory),
++//!   every value the title writes at the bottom of the pipe, and every
++//!   upload of the title's CPU bytes into a buffer the card owns (its
++//!   initial data, a write lock's close: `crate::shadow::owned_sends`).
++//!
++//! The first hit of each address and writer is said in one line (at most
++//! [`PAIRS_MOST`] pairs); each address's title buffer, its host copy's
++//! number and whether it is in the alias pool once, at its first hit
++//! ([`place_text`]), and at a minute line for one with no hit yet once it
++//! lies in a title buffer the layer knows; the session watch counts the hits per writer, and of
++//! a compute program's those in dispatches that were dropped
++//! ([`figures`], at most [`WRITERS_MOST`] writers).
++//!
++//! **Not seen:** stores through raw addresses (a program that writes title
++//! memory by address names no view of it), the views a program picks from
++//! the heap by an index it computes, a table's entries past the first a
++//! program reads, texture views, the layer's own passes and copies, and
++//! clears of unordered access views (no list method of the title's is
++//! hooked for them, `crate::list` `METHODS`).
++//!
++//! The parts that reckon and format are apart from the parts that read the
++//! host, so that they can be tested (the crate builds only for Windows).
++
++use std::cell::Cell;
++use std::collections::HashSet;
++use std::sync::{Arc, Mutex, OnceLock};
++
++use crate::f7programs::RootArg;
++use crate::pipeline::Translated;
++
++/// Addresses the variable names at most.
++pub(crate) const MOST: usize = 8;
++/// Pairs of address and writer said, at most.
++const PAIRS_MOST: usize = 1024;
++/// Writers counted, at most.
++const WRITERS_MOST: usize = 128;
++/// A root view with no size stored reads on to its buffer's end: an
++/// address further than this from the view's is not looked up.
++const TO_END_MOST: u64 = 1 << 30;
++
++/// A range the variable names: its first title address and its bytes.
++pub(crate) type Target = (u64, u64);
++
++/// A number of the variable: hex, with or without `0x` (`hex`), else
++/// decimal unless it starts with `0x`.
++fn number(text: &str, hex: bool) -> Result<u64, String> {
++    let text = text.trim();
++    let (digits, radix) = match text.strip_prefix("0x").or_else(|| text.strip_prefix("0X")) {
++        Some(digits) => (digits, 16),
++        None if hex => (text, 16),
++        None => (text, 10),
++    };
++    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_hexdigit()) {
++        return Err(format!("{text:?} is not a number"));
++    }
++    u64::from_str_radix(digits, radix).map_err(|e| format!("{text:?}: {e}"))
++}
++
++/// `LARP_F7_WHO_WRITES` as it is written: title addresses in hex, each
++/// with `+<bytes>` after it if a range, with commas between, at most
++/// [`MOST`]. `Ok(None)`: off (unset, empty, `0`, `off`, `false`, `no`).
++/// Anything else is an error (the caller says it, and the variable is
++/// off): an address of 0, a range of 0 bytes or past the end of the
++/// address space, more than [`MOST`].
++pub(crate) fn parse(asked: Option<&str>) -> Result<Option<Vec<Target>>, String> {
++    let Some(said) = asked.map(str::trim).filter(|s| !s.is_empty()) else { return Ok(None) };
++    if ["0", "off", "false", "no"].iter().any(|off| said.eq_ignore_ascii_case(off)) {
++        return Ok(None);
++    }
++    let mut targets: Vec<Target> = Vec::new();
++    for part in said.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++        let (at, len) = match part.split_once('+') {
++            Some((at, len)) => (number(at, true)?, number(len, false)?),
++            None => (number(part, true)?, 1),
++        };
++        if at == 0 || len == 0 || at.checked_add(len).is_none() {
++            return Err(format!("{part:?}: an address of 0, a range of 0 bytes, or one past the address space"));
++        }
++        if !targets.contains(&(at, len)) {
++            targets.push((at, len));
++        }
++    }
++    if targets.is_empty() {
++        return Err("no address".to_owned());
++    }
++    if targets.len() > MOST {
++        return Err(format!("{} addresses, at most {MOST}", targets.len()));
++    }
++    Ok(Some(targets))
++}
++
++/// Whether `target` and the `len` bytes from `from` have a byte in common
++/// (a `len` of 0 is taken as 1).
++pub(crate) fn meets(target: Target, from: u64, len: u64) -> bool {
++    let end = from.saturating_add(len.max(1));
++    target.0 < end && from < target.0.saturating_add(target.1)
++}
++
++/// The indexes of the targets the `len` bytes from `from` meet.
++fn met(targets: &[Target], from: u64, len: u64) -> impl Iterator<Item = usize> + '_ {
++    targets.iter().enumerate().filter(move |(_, t)| meets(**t, from, len)).map(|(i, _)| i)
++}
++
++/// What wrote, as the lines and counts key it.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
++pub(crate) enum Writer {
++    /// A dispatch of the title compute program of this hash.
++    Compute(u64),
++    /// A draw, by the hash of the stage whose view it is.
++    Draw(u64),
++    /// The title's copies, its value writes, the uploads of its CPU bytes.
++    Copy,
++    Value,
++    Upload,
++}
++
++impl Writer {
++    fn text(self) -> String {
++        match self {
++            Writer::Compute(hash) => format!("compute {hash:016x}"),
++            Writer::Draw(hash) => format!("draws of {hash:016x}"),
++            Writer::Copy => "title copies".to_owned(),
++            Writer::Value => "the title's value writes".to_owned(),
++            Writer::Upload => "uploads of the title's CPU bytes".to_owned(),
++        }
++    }
++}
++
++/// What a hit is to the lines: the first of its address and writer (said),
++/// one before (not said), or one the full set of pairs cannot keep
++/// (`said_full`: the first such, which is said).
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Hit {
++    First,
++    Again,
++    Full { said_full: bool },
++}
++
++/// The pairs of address and writer said so far, at most `most`.
++#[derive(Debug, Default)]
++pub(crate) struct Pairs {
++    seen: HashSet<(usize, Writer)>,
++    most: usize,
++    full: bool,
++}
++
++impl Pairs {
++    pub(crate) fn new(most: usize) -> Self {
++        Self { seen: HashSet::new(), most, full: false }
++    }
++
++    /// A hit of `writer` at target `at`.
++    pub(crate) fn hit(&mut self, at: usize, writer: Writer) -> Hit {
++        if self.seen.contains(&(at, writer)) {
++            return Hit::Again;
++        }
++        if self.seen.len() >= self.most {
++            return Hit::Full { said_full: !std::mem::replace(&mut self.full, true) };
++        }
++        self.seen.insert((at, writer));
++        Hit::First
++    }
++}
++
++/// A writer's hits at a target, and of a compute program's those in
++/// dispatches that were dropped, with their names in the session watch's
++/// line.
++struct Count {
++    at: usize,
++    writer: Writer,
++    hits: u64,
++    dropped: u64,
++    names: [&'static str; 2],
++}
++
++/// What the hooks found so far.
++struct Book {
++    pairs: Pairs,
++    counts: Vec<Count>,
++    /// Whether each target's place was said ([`place_text`]) at its first
++    /// hit, and at a minute line before any.
++    placed: [bool; MOST],
++    unhit_placed: [bool; MOST],
++    /// Hits of writers past [`WRITERS_MOST`].
++    over: u64,
++}
++
++impl Book {
++    fn new() -> Self {
++        Self {
++            pairs: Pairs::new(PAIRS_MOST),
++            counts: Vec::new(),
++            placed: [false; MOST],
++            unhit_placed: [false; MOST],
++            over: 0,
++        }
++    }
++}
++
++static BOOK: Mutex<Option<Book>> = Mutex::new(None);
++
++/// The variable, read once.
++static SET: OnceLock<Option<Vec<Target>>> = OnceLock::new();
++
++/// Whether `LARP_F7_WHO_WRITES` is set: unset, each hook is this one read.
++#[inline(always)]
++pub(crate) fn on() -> bool {
++    match SET.get() {
++        Some(set) => set.is_some(),
++        None => targets().is_some(),
++    }
++}
++
++fn targets() -> Option<&'static [Target]> {
++    SET.get_or_init(init).as_deref()
++}
++
++fn hex_list(targets: &[Target]) -> String {
++    targets
++        .iter()
++        .map(|&(at, len)| if len == 1 { format!("{at:#x}") } else { format!("{at:#x}+{len:#x}") })
++        .collect::<Vec<_>>()
++        .join(",")
++}
++
++/// Reads the variable, and says it once.
++#[cold]
++#[inline(never)]
++fn init() -> Option<Vec<Target>> {
++    let value = std::env::var_os("LARP_F7_WHO_WRITES")?;
++    let Some(text) = value.to_str() else {
++        tracing::warn!("who writes: LARP_F7_WHO_WRITES is not Unicode and is off (f7.9)");
++        return None;
++    };
++    match parse(Some(text)) {
++        Ok(None) => None,
++        Ok(Some(targets)) => {
++            tracing::info!(
++                addresses = %hex_list(&targets),
++                "who writes: LARP_F7_WHO_WRITES names title addresses (untested): at every dispatch of a title compute \
++                 program, before the layer decides whether it runs, and at every draw, each unordered access view its \
++                 used-resource list names is compared with them by the title memory it views; so is the destination of \
++                 every title copy the layer sees (CopyBufferRegion, CopyResource of buffers, copies of memory), every \
++                 value the title writes at the bottom of the pipe and every upload of the title's CPU bytes into a buffer \
++                 the card owns. The first hit of each address and writer is said in one line, with whether the dispatch \
++                 ran or was dropped, and why where the layer tells; each address's title buffer, host copy and whether it \
++                 is in the alias pool once; the session watch counts the hits per writer. Not seen: stores through raw \
++                 addresses, views a program picks from the heap by an index, a table's entries past the first, texture \
++                 views, the layer's own passes, clears of unordered access views. Each dispatch and draw costs a range \
++                 check per view"
++            );
++            Some(targets)
++        }
++        Err(why) => {
++            tracing::warn!(
++                %why,
++                "who writes: LARP_F7_WHO_WRITES is not understood and is off (title addresses in hex, each with \
++                 +<bytes> after it if a range, with commas between, at most {MOST})"
++            );
++            None
++        }
++    }
++}
++
++/// Where a target lies, as its first hit's second line says it: the title
++/// buffer that holds it (start, bytes), its host copy's number if one is
++/// made, whether the card owns it from its creation; and whether it is in
++/// the alias pool.
++pub(crate) fn place_text(at: Target, holder: Option<(u64, u64, Option<u64>, bool)>, pool: bool) -> String {
++    let mut text = format!("who writes (LARP_F7_WHO_WRITES): {:#x} ", at.0);
++    match holder {
++        Some((start, len, copy, taken)) => {
++            text.push_str(&format!("lies in title buffer {start:#x}+{len:#x}, "));
++            match copy {
++                Some(copy) => text.push_str(&format!("host copy {copy}")),
++                None => text.push_str("whose host copy is not made yet"),
++            }
++            if taken {
++                text.push_str(", a buffer the card owns from its creation (title memory is stale there)");
++            }
++        }
++        None => text.push_str("lies in no title buffer the layer knows"),
++    }
++    text.push_str(if pool { "; in the alias pool" } else { "; not in the alias pool" });
++    text
++}
++
++/// Books a hit of `writer` at target `at` (`dropped`: in a dispatch that
++/// was dropped). The line to say if it is the first of the pair, and the
++/// target's place first if that was not said.
++fn book(at: usize, target: Target, writer: Writer, dropped: bool, line: impl FnOnce() -> String) {
++    let (hit, place) = {
++        let mut guard = BOOK.lock().unwrap_or_else(|e| e.into_inner());
++        let book = guard.get_or_insert_with(Book::new);
++        let kept = book.counts.len();
++        match book.counts.iter_mut().find(|c| c.at == at && c.writer == writer) {
++            Some(count) => {
++                count.hits += 1;
++                count.dropped += u64::from(dropped);
++            }
++            None if kept < WRITERS_MOST => {
++                let name = |what: &str| -> &'static str {
++                    Box::leak(format!("{what} {:#x} by {} (LARP_F7_WHO_WRITES)", target.0, writer.text()).into_boxed_str())
++                };
++                book.counts.push(Count {
++                    at,
++                    writer,
++                    hits: 1,
++                    dropped: u64::from(dropped),
++                    names: [name("hits of"), name("hits in dropped dispatches of")],
++                });
++            }
++            None => book.over += 1,
++        }
++        let hit = book.pairs.hit(at, writer);
++        let place = hit == Hit::First && at < MOST && !std::mem::replace(&mut book.placed[at], true);
++        (hit, place)
++    };
++    if place {
++        say_place(target);
++    }
++    match hit {
++        Hit::First => tracing::info!("{}; frame {}", line(), crate::queue::presented()),
++        Hit::Again | Hit::Full { said_full: false } => {}
++        Hit::Full { said_full: true } => tracing::info!(
++            "who writes (LARP_F7_WHO_WRITES): {PAIRS_MOST} pairs of address and writer said; no further one is said, \
++             their hits are still counted"
++        ),
++    }
++}
++
++/// The title buffer that holds `target` (`crate::shadow::f7_holder`), taken
++/// as the card's where its own entry or `crate::regions` says so (the
++/// test `LARP_F7_PROGRAM_INFO`'s reads of title memory make); and whether
++/// it is in the alias pool.
++fn holder_of(target: Target) -> (Option<(u64, u64, Option<u64>, bool)>, bool) {
++    let taken = crate::regions::touches_taken(target.0 as usize, target.1 as usize);
++    let holder = crate::shadow::f7_holder(target.0).map(|(start, len, copy, own)| (start, len, copy, own || taken));
++    (holder, crate::regions::pool_range_of(target.0 as usize).is_some())
++}
++
++/// Says where `target` lies ([`place_text`]).
++fn say_place(target: Target) {
++    let (holder, pool) = holder_of(target);
++    tracing::info!("{}", place_text(target, holder, pool));
++}
++
++/// The title memory a view of unordered access views: a buffer view's
++/// range, or a buffer's whole where the view describes none; `None` for a
++/// texture or a view of what is no buffer.
++fn view_range(view: &crate::descriptor::View) -> Option<(u64, u64)> {
++    use crate::descriptor::View;
++    if let Some(range) = crate::descriptor::host::buffer_range(view) {
++        return Some(range);
++    }
++    match view {
++        View::Unordered(r, _, None) => {
++            let (base, size) = crate::resource::buffer_bytes(*r as crate::object::This)?;
++            Some((base as u64, size))
++        }
++        _ => None,
++    }
++}
++
++/// The unordered access views of `t` that meet a target, by root slot as
++/// `root` gives the title's arguments: per hit, the target and where the
++/// view is bound (`r<slot>+<dword>` for a table's entry, `r<slot>` for a
++/// root view) with the memory it views.
++fn uav_hits(targets: &[Target], t: &Translated, root: &dyn Fn(u8) -> RootArg) -> Vec<(usize, String)> {
++    use larp_shader::{ResourceType, RootType};
++    let mut out: Vec<(usize, String)> = Vec::new();
++    let mut push = |i: usize, text: String| {
++        if !out.iter().any(|(j, t)| *j == i && *t == text) {
++            out.push((i, text));
++        }
++    };
++    for u in t.used.iter().filter(|u| u.kind == ResourceType::Uav && u.slot < larp_shader::emit::sites::SLOT_RTAS) {
++        match (u.root, root(u.slot)) {
++            (RootType::Table, RootArg::Table(table)) => {
++                let Some(view) = crate::descriptor::view(table + u64::from(u.table_offset_dwords) * 4) else { continue };
++                let Some((from, len)) = view_range(&view) else { continue };
++                for i in met(targets, from, len) {
++                    push(i, format!("UAV r{}+{} (a view of {from:#x}+{len:#x})", u.slot, u.table_offset_dwords));
++                }
++            }
++            (RootType::Table, _) => {}
++            (_, RootArg::View(at, size)) if size != 0 => {
++                for i in met(targets, at, size) {
++                    push(i, format!("root UAV r{} (at {at:#x}, {size} bytes stored)", u.slot));
++                }
++            }
++            (_, RootArg::View(at, _)) => {
++                // No size stored: it reads on to its buffer's end; looked up only near a target.
++                for (i, &target) in targets.iter().enumerate() {
++                    if target.0.saturating_add(target.1) <= at || target.0.saturating_sub(at) >= TO_END_MOST {
++                        continue;
++                    }
++                    let end = crate::shadow::f7_holder(at).map_or(at.saturating_add(1), |(start, len, ..)| start + len);
++                    if meets(target, at, end - at) {
++                        push(i, format!("root UAV r{} (at {at:#x}, no size stored: on to its buffer's end {end:#x})", u.slot));
++                    }
++                }
++            }
++            _ => {}
++        }
++    }
++    out
++}
++
++thread_local! {
++    /// Why the bind on this thread dropped the dispatch, where it says
++    /// ([`bind_dropped`]).
++    static BIND_WHY: Cell<Option<&'static str>> = const { Cell::new(None) };
++}
++
++/// The bind drops the title compute program's dispatch it binds for `why`
++/// (`crate::draw` `bind_inner`, with the variable set).
++pub(crate) fn bind_dropped(why: &'static str) {
++    BIND_WHY.set(Some(why));
++}
++
++/// A dispatch of a title compute program with a view that meets a target
++/// ([`dispatch`]): its hits are booked and said when it is let go, with
++/// what became of it ([`Dispatch::ran`], [`Dispatch::dropped`], else the
++/// bind's reason or a plain drop).
++pub(crate) struct Dispatch {
++    shader: Arc<crate::pipeline::Shader>,
++    hash: u64,
++    indirect: bool,
++    hits: Vec<(usize, String)>,
++    /// `Ok`: it ran; `Err`: dropped, and why; `None`: not told.
++    verdict: Option<Result<(), &'static str>>,
++    /// Its bind was asked ([`Dispatch::binding`]).
++    at_bind: bool,
++}
++
++/// Before the drops of a title compute program's dispatch (`crate::draw`,
++/// with the variable set): `t`, its translation (`None` where none is made:
++/// nothing is looked at), `root` the title's arguments. `None` where no
++/// view meets a target, which is every dispatch but those looked for.
++pub(crate) fn dispatch(
++    shader: &Arc<crate::pipeline::Shader>,
++    t: Option<&Translated>,
++    root: &dyn Fn(u8) -> RootArg,
++    indirect: bool,
++) -> Option<Dispatch> {
++    let targets = targets()?;
++    let hits = uav_hits(targets, t?, root);
++    if hits.is_empty() {
++        return None;
++    }
++    BIND_WHY.set(None);
++    let hash = u64::from_str_radix(&shader.hash, 16).unwrap_or(0);
++    Some(Dispatch { shader: shader.clone(), hash, indirect, hits, verdict: None, at_bind: false })
++}
++
++impl Dispatch {
++    /// It ran: recorded into the list.
++    pub(crate) fn ran(&mut self) {
++        self.verdict = Some(Ok(()));
++    }
++
++    /// It was dropped, for `why`.
++    pub(crate) fn dropped(&mut self, why: &'static str) {
++        self.verdict = Some(Err(why));
++    }
++
++    /// Its bind is asked next: a drop not told of after it is the bind's.
++    pub(crate) fn binding(&mut self) {
++        self.at_bind = true;
++    }
++}
++
++/// What became of a dispatch, as its line says it.
++pub(crate) fn verdict_text(indirect: bool, verdict: Result<(), &str>) -> String {
++    let how = if indirect { "indirect" } else { "direct" };
++    match verdict {
++        Ok(()) => format!("dispatch {how}, run"),
++        Err(why) => format!("dispatch {how}, dropped: {why}"),
++    }
++}
++
++impl Drop for Dispatch {
++    fn drop(&mut self) {
++        let Some(targets) = targets() else { return };
++        let told = BIND_WHY.take();
++        let verdict = self.verdict.unwrap_or(Err(match (self.at_bind, told) {
++            (true, Some(why)) => why,
++            (true, None) => "at the bind, by a check that names no reason here (a view or table it reads)",
++            (false, _) => "before the bind (its record, buffers, clamp or signature; the layer's debug line says which)",
++        }));
++        let writer = Writer::Compute(self.hash);
++        let mut name: Option<Option<String>> = None;
++        for (at, place) in std::mem::take(&mut self.hits) {
++            let Some(&target) = targets.get(at) else { continue };
++            book(at, target, writer, verdict.is_err(), || {
++                let name = name
++                    .get_or_insert_with(|| crate::f7programs::program_name(self.shader.container(), self.shader.stage))
++                    .as_deref()
++                    .map_or(String::new(), |n| format!(" {n}"));
++                format!(
++                    "who writes (LARP_F7_WHO_WRITES): {:#x} is in {place} of compute {}{name} ({})",
++                    target.0,
++                    self.shader.hash,
++                    verdict_text(self.indirect, verdict)
++                )
++            });
++        }
++    }
++}
++
++/// Before the bind of a draw (`crate::draw` `bind_inner`, with the variable
++/// set): each stage's views, said at once (a draw is not followed to its
++/// verdict).
++pub(crate) fn draw(stages: &[crate::pipeline::host::Stage], root: &dyn Fn(u8) -> RootArg) {
++    let Some(targets) = targets() else { return };
++    for stage in stages {
++        let hits = uav_hits(targets, stage.translated(), root);
++        if hits.is_empty() {
++            continue;
++        }
++        let hash = u64::from_str_radix(&stage.shader.hash, 16).unwrap_or(0);
++        for (at, place) in hits {
++            let Some(&target) = targets.get(at) else { continue };
++            book(at, target, Writer::Draw(hash), false, || {
++                format!(
++                    "who writes (LARP_F7_WHO_WRITES): {:#x} is in {place} of a draw's {} stage {} (before the bind's \
++                     verdict)",
++                    target.0, stage.shader.stage, stage.shader.hash
++                )
++            });
++        }
++    }
++}
++
++/// A title copy of `len` bytes from title address `src` to `dst`
++/// (`crate::list`, with the variable set); `what`: the method.
++pub(crate) fn copy(dst: u64, src: u64, len: u64, what: &'static str) {
++    let Some(targets) = targets() else { return };
++    for at in met(targets, dst, len) {
++        let target = targets[at];
++        book(at, target, Writer::Copy, false, || {
++            format!(
++                "who writes (LARP_F7_WHO_WRITES): {:#x} is in the destination {dst:#x}+{len:#x} of a title copy ({what}) \
++                 from {src:#x}",
++                target.0
++            )
++        });
++    }
++}
++
++/// A value of `bytes` the title writes at `address` at the bottom of the
++/// pipe (`crate::list`, with the variable set).
++pub(crate) fn value(address: u64, bytes: u64) {
++    let Some(targets) = targets() else { return };
++    for at in met(targets, address, bytes) {
++        let target = targets[at];
++        book(at, target, Writer::Value, false, || {
++            format!(
++                "who writes (LARP_F7_WHO_WRITES): {:#x} is written by a value of {bytes} bytes the title writes at \
++                 {address:#x} at the bottom of the pipe",
++                target.0
++            )
++        });
++    }
++}
++
++/// An upload of the title's CPU bytes, `len` from `start`, into the host
++/// copy of a buffer the card owns, ahead of a submission (`crate::host`,
++/// with the variable set).
++pub(crate) fn upload(start: u64, len: u64) {
++    let Some(targets) = targets() else { return };
++    for at in met(targets, start, len) {
++        let target = targets[at];
++        book(at, target, Writer::Upload, false, || {
++            format!(
++                "who writes (LARP_F7_WHO_WRITES): {:#x} is in an upload of the title's CPU bytes {start:#x}+{len:#x} (its \
++                 initial data or a write lock's close) into the host copy the card reads",
++                target.0
++            )
++        });
++    }
++}
++
++/// For the session watch's minute line, by name: each writer's hits at
++/// each address since the start, and of a compute program's those in
++/// dispatches that were dropped; the hits of writers past the most kept.
++/// None while the variable is unset.
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    let Some(targets) = on().then(targets).flatten() else { return Vec::new() };
++    let mut guard = BOOK.lock().unwrap_or_else(|e| e.into_inner());
++    let book = guard.get_or_insert_with(Book::new);
++    // Where an address no writer was seen at lies, said once it lies in a title buffer the
++    // layer knows (again at its first hit).
++    let unhit: Vec<usize> = (0..targets.len().min(MOST)).filter(|&at| !book.placed[at] && !book.unhit_placed[at]).collect();
++    let mut out = Vec::with_capacity(book.counts.len() * 2 + 1);
++    for count in &book.counts {
++        out.push((count.names[0], count.hits));
++        if matches!(count.writer, Writer::Compute(_)) {
++            out.push((count.names[1], count.dropped));
++        }
++    }
++    if book.over > 0 {
++        out.push(("hits of writers past the most counted (LARP_F7_WHO_WRITES)", book.over));
++    }
++    drop(guard);
++    for at in unhit {
++        let target = targets[at];
++        let (Some(holder), pool) = holder_of(target) else { continue };
++        tracing::info!(
++            "{}; no writer of it seen so far (said once, and again at its first hit)",
++            place_text(target, Some(holder), pool)
++        );
++        if let Some(book) = BOOK.lock().unwrap_or_else(|e| e.into_inner()).as_mut() {
++            book.unhit_placed[at] = true;
++        }
++    }
++    out
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f78_who_writes_is_off_unless_asked() {
++        for off in [None, Some(""), Some("  "), Some("0"), Some("off"), Some(" OFF "), Some("false"), Some("no")] {
++            assert_eq!(parse(off), Ok(None), "{off:?}");
++        }
++    }
++
++    #[test]
++    fn f78_who_writes_takes_addresses_and_ranges() {
++        assert_eq!(parse(Some("0x9a2dcfdd0")), Ok(Some(vec![(0x9_a2dc_fdd0, 1)])));
++        // Hex without 0x, any case, spaces, an empty place, one named twice.
++        assert_eq!(
++            parse(Some(" 9A2DCFDD0 , 0x9a2dcfe30,,9a2dcfdd0 ")),
++            Ok(Some(vec![(0x9_a2dc_fdd0, 1), (0x9_a2dc_fe30, 1)]))
++        );
++        // A range: decimal bytes, or hex with 0x.
++        assert_eq!(parse(Some("0x9a2dcfdd0+192")), Ok(Some(vec![(0x9_a2dc_fdd0, 192)])));
++        assert_eq!(parse(Some("9a2dcfdd0+0xc0, 0x10+12")), Ok(Some(vec![(0x9_a2dc_fdd0, 0xc0), (0x10, 12)])));
++        // Eight is the most.
++        let eight: Vec<String> = (1..=8).map(|i| format!("{:#x}", i * 0x100)).collect();
++        assert_eq!(parse(Some(&eight.join(","))).map(|t| t.map(|t| t.len())), Ok(Some(8)));
++    }
++
++    #[test]
++    fn f78_who_writes_refuses_what_it_does_not_understand() {
++        let nine: Vec<String> = (1..=9).map(|i| format!("{:#x}", i * 0x100)).collect();
++        for bad in [
++            "on".to_owned(),
++            "0x".to_owned(),
++            "0x0".to_owned(),
++            "9a2dcfdd0+0".to_owned(),
++            "9a2dcfdd0+".to_owned(),
++            "+12".to_owned(),
++            "9a2dcfdd0+c0".to_owned(),
++            "9a2dcfdd0;9a2dcfe30".to_owned(),
++            "0xffffffffffffffff+2".to_owned(),
++            "1ffffffffffffffff".to_owned(),
++            ",".to_owned(),
++            "9a2dcfdd0+12+4".to_owned(),
++            nine.join(","),
++        ] {
++            assert!(parse(Some(&bad)).is_err(), "{bad:?}");
++        }
++    }
++
++    #[test]
++    fn f78_a_range_meets_what_shares_a_byte_with_it() {
++        let record = (0x1000, 12);
++        assert!(meets(record, 0x1000, 12));
++        assert!(meets(record, 0xff0, 0x11)); // its last byte is the record's first
++        assert!(!meets(record, 0xff0, 0x10)); // ends right before it
++        assert!(meets(record, 0x100b, 1)); // the record's last byte
++        assert!(!meets(record, 0x100c, 4)); // right after it
++        assert!(meets(record, 0, u64::MAX)); // a view of everything
++        assert!(meets((0x1004, 1), 0x1000, 8)); // a bare address inside a view
++        assert!(meets((0x1000, 1), 0x1000, 0)); // a length of 0 is one byte
++        assert!(!meets((u64::MAX - 1, 1), 0, u64::MAX - 1));
++        assert!(meets((u64::MAX - 1, 1), u64::MAX - 1, u64::MAX)); // no overflow at the end
++        let targets = [(0x1000, 12), (0x2000, 1), (0x1008, 1)];
++        assert_eq!(met(&targets, 0x1004, 8).collect::<Vec<_>>(), vec![0, 2]);
++    }
++
++    #[test]
++    fn f78_each_pair_of_address_and_writer_is_said_once() {
++        let mut pairs = Pairs::new(3);
++        let a = Writer::Compute(0x715d_a27a_0501_263f);
++        let b = Writer::Compute(0x5ff1_c28e_b259_04c0);
++        assert_eq!(pairs.hit(0, a), Hit::First);
++        assert_eq!(pairs.hit(0, a), Hit::Again);
++        assert_eq!(pairs.hit(1, a), Hit::First); // another address
++        assert_eq!(pairs.hit(0, b), Hit::First); // another writer
++        assert_eq!(pairs.hit(0, Writer::Copy), Hit::Full { said_full: true });
++        assert_eq!(pairs.hit(1, Writer::Copy), Hit::Full { said_full: false });
++        assert_eq!(pairs.hit(1, a), Hit::Again); // one kept is still known
++    }
++
++    #[test]
++    fn f78_a_dispatch_says_what_became_of_it() {
++        assert_eq!(verdict_text(false, Ok(())), "dispatch direct, run");
++        assert_eq!(
++            verdict_text(true, Err("it walks the console's structures, which nothing builds")),
++            "dispatch indirect, dropped: it walks the console's structures, which nothing builds"
++        );
++    }
++
++    #[test]
++    fn f78_an_address_says_its_buffer_copy_and_pool() {
++        assert_eq!(
++            place_text((0x9_a2dc_fdd0, 1), Some((0x9_a2dc_fdd0, 0xc0, Some(1009), true)), false),
++            "who writes (LARP_F7_WHO_WRITES): 0x9a2dcfdd0 lies in title buffer 0x9a2dcfdd0+0xc0, host copy 1009, a buffer \
++             the card owns from its creation (title memory is stale there); not in the alias pool"
++        );
++        assert_eq!(
++            place_text((0x10, 1), Some((0x0, 0x100, None, false)), true),
++            "who writes (LARP_F7_WHO_WRITES): 0x10 lies in title buffer 0x0+0x100, whose host copy is not made yet; in \
++             the alias pool"
++        );
++        assert_eq!(
++            place_text((0x10, 1), None, false),
++            "who writes (LARP_F7_WHO_WRITES): 0x10 lies in no title buffer the layer knows; not in the alias pool"
++        );
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index b1177eb..b6c75ba 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -8469,6 +8469,12 @@ impl Host {
+         if owned.is_empty() {
+             return;
+         }
++        // F7 (f7.9 who writes): each upload's title range, against `LARP_F7_WHO_WRITES`'s addresses.
++        if crate::f7who::on() {
++            for send in &owned {
++                crate::f7who::upload(send.copy.span().0, send.len);
++            }
++        }
+         let (owned, up): (Vec<_>, Vec<_>) = owned.into_iter().partition(|send| send.copy.readback().is_some());
+         // Flush any pending alias-pool tile mappings on the graphics queue
+         // ahead of uploads into newly created tiled alias-pool buffers
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 32652d7..fce7129 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -102,6 +102,8 @@ pub mod cardzones;
+ mod f7gputime;
+ /// F7: what a named compute program is and is bound to, by variable.
+ mod f7programs;
++/// F7: what writes title memory at named addresses, by variable.
++mod f7who;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
+index 765de09..598fff6 100644
+--- a/crates/larp-gpu/src/list.rs
++++ b/crates/larp-gpu/src/list.rs
+@@ -1332,6 +1332,12 @@ extern "system" fn copy_buffer_region(
+     len: u64,
+ ) {
+     let _zone = larp_tracy::zone_fine!("list: copy buffer region");
++    // F7 (f7.9 who writes): its destination, against `LARP_F7_WHO_WRITES`'s addresses.
++    if crate::f7who::on()
++        && let (Some((to, _)), Some((from, _))) = (crate::resource::buffer_bytes(dst), crate::resource::buffer_bytes(src))
++    {
++        crate::f7who::copy(to as u64 + dst_offset, from as u64 + src_offset, len, "CopyBufferRegion");
++    }
+     if let Some(list) = host_list(this)
+         && let Some(to) = buffer_range(dst, dst_offset, len)
+         && let Some(from) = buffer_range(src, src_offset, len)
+@@ -1358,6 +1364,12 @@ fn unlike(dst: This, src: This) -> bool {
+ 
+ extern "system" fn copy_resource(this: This, dst: This, src: This) {
+     let _zone = larp_tracy::zone_fine!("list: copy resource");
++    // F7 (f7.9 who writes): a buffer's destination, against `LARP_F7_WHO_WRITES`'s addresses.
++    if crate::f7who::on()
++        && let (Some((to, a)), Some((from, b))) = (crate::resource::buffer_bytes(dst), crate::resource::buffer_bytes(src))
++    {
++        crate::f7who::copy(to as u64, from as u64, a.min(b), "CopyResource");
++    }
+     let Some(list) = host_list(this) else {
+         return;
+     };
+@@ -2005,6 +2017,10 @@ extern "system" fn clear_dsv(
+ /// are title memory, copied at submission like buffer copies (if mapped).
+ extern "system" fn copy_memory(this: This, dst: u64, src: u64, len: u64, _flags: u32) {
+     let _zone = larp_tracy::zone_fine!("list: copy memory");
++    // F7 (f7.9 who writes): its destination, against `LARP_F7_WHO_WRITES`'s addresses.
++    if crate::f7who::on() && dst != 0 {
++        crate::f7who::copy(dst, src, len, "a copy of memory");
++    }
+     if let Some(list) = host_list(this)
+         && dst != 0
+         && src != 0
+@@ -2877,6 +2893,9 @@ extern "system" fn barrier_groups(this: This, count: u32, groups: *const u8) {
+ /// (the clocks a few frames later for its frame statistics, the
+ /// watchdog's location markers at a crash).
+ extern "system" fn write32(this: This, address: u64, value: u32, _flush: u32, _flags: u32) {
++    if crate::f7who::on() && address != 0 {
++        crate::f7who::value(address, 4); // F7 (f7.9 who writes)
++    }
+     crate::queues::write(crate::queues::WRITE_VALUE32);
+     value_written(this, address, u64::from(value));
+     write_value(this, address, Written::Value(u64::from(value)), 4);
+@@ -2884,6 +2903,9 @@ extern "system" fn write32(this: This, address: u64, value: u32, _flush: u32, _f
+ extern "system" fn write64(this: This, address: u64, value: u64, _flush: u32, flags: u32) {
+     const GPU_TIMESTAMP: u32 = 1;
+     const SYSTEM_TIMESTAMP: u32 = 2;
++    if crate::f7who::on() && address != 0 {
++        crate::f7who::value(address, 8); // F7 (f7.9 who writes)
++    }
+     let what = match flags {
+         GPU_TIMESTAMP => Written::GpuTimestamp,
+         SYSTEM_TIMESTAMP => Written::SystemTimestamp,
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index e493b5c..ad2dca4 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -93,6 +93,12 @@ impl Shader {
+     pub(crate) fn container(&self) -> &[u8] {
+         &self.container
+     }
++
++    /// F7 (f7.9, `crate::f7who`): its translation if one is made; none is
++    /// made here.
++    pub(crate) fn f7_translated_now(&self) -> Option<&Translated> {
++        self.translated.get().and_then(Option::as_ref)
++    }
+ }
+ 
+ impl std::fmt::Debug for Shader {
+@@ -951,6 +957,18 @@ pub(crate) fn host_pipeline<'a>(this: This) -> Option<&'a host::HostPipeline> {
+     make::ready(&pipeline(this).host)
+ }
+ 
++/// F7 (f7.9, `crate::f7who`): the compute program of the title's pipeline
++/// `this`, and why it has no host pipeline (`None`: it has one), with
++/// nothing made or queued.
++pub(crate) fn f7_compute<'a>(this: This) -> Option<(&'a Arc<Shader>, Option<&'static str>)> {
++    if this.is_null() {
++        return None;
++    }
++    let p = pipeline(this);
++    let shader = p.shaders.iter().find(|s| s.stage == "compute")?;
++    Some((shader, make::peek(&p.host).is_none().then(|| make::f7_why_none(&p.host))))
++}
++
+ /// Non-blocking peek of a title pipeline's host pipeline for read-only draw
+ /// probes so they never queue or trigger a pipeline wait before `prepare`.
+ pub(crate) fn peek_host_pipeline<'a>(this: This) -> Option<&'a host::HostPipeline> {
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 8e6bebc..ce70054 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -716,6 +716,20 @@ pub(crate) fn note_dropped(p: &Pending) {
+     );
+ }
+ 
++/// F7 (f7.9, `crate::f7who`): why a pipeline has no host pipeline, in
++/// every build: being made, a shader that does not translate, or refused
++/// by the host.
++pub(crate) fn f7_why_none(p: &Pending) -> &'static str {
++    match p.made.get() {
++        Some(Some(_)) => "it has a host pipeline",
++        None => "no host pipeline yet: it is being made",
++        Some(None) if p.shaders.iter().any(|s| matches!(s.translated.get(), Some(None))) => {
++            "no host pipeline: a shader of it does not translate"
++        }
++        Some(None) => "no host pipeline: the host refused it",
++    }
++}
++
+ /// Why a pipeline has no host pipeline (diagnostics): its shaders that do
+ /// not translate, else "refused" or "being made"; `None` if it has one.
+ #[cfg(feature = "diagnostics")]
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 16a4680..5b96a10 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -232,6 +232,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7: which indirect dispatches run from a clamped copy of their records; no pipeline is
+     // described by it.
+     "LARP_F7_GUARD_DISPATCH",
++    // F7: which title addresses the layer says the writers of (views, copies, value writes,
++    // uploads); it changes no pipeline, translation or bind, only what is said.
++    "LARP_F7_WHO_WRITES",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -794,7 +797,7 @@ mod tests {
+             "LARP_F7_DIRECT_MIN_KB", "LARP_F7_DIRECT_MAX_MB", "LARP_F7_DIRECT_MAX_HEAPS",
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+             "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO", "LARP_F7_DROP_PROGRAMS", "LARP_F7_DISPATCH_EVERY",
+-            "LARP_F7_GUARD_DISPATCH",
++            "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index f569507..32614fd 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -519,6 +519,11 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::f7programs::figures() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.9 who writes): `LARP_F7_WHO_WRITES`, the hits per address and writer since the
++    // start (none while it is not set).
++    for (name, count) in crate::f7who::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
+     // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
+     // process's commit above), and the two figures of streamed memory that
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index b247a0f..09c361e 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -5571,6 +5571,19 @@ pub(crate) fn extent(address: u64) -> Option<(u64, u64)> {
+         .map(|(k, e)| (k.0, e.end - k.0))
+ }
+ 
++/// F7 (f7.9, `crate::f7who`): the title buffer holding `address`, as
++/// [`extent`] finds it and without making its copy: its start and length,
++/// its copy's number if one is made, and whether the card owns it from its
++/// creation (a taken buffer of `crate::wcheap`).
++pub(crate) fn f7_holder(address: u64) -> Option<(u64, u64, Option<u64>, bool)> {
++    buffers()
++        .range(..=(address, usize::MAX))
++        .rev()
++        .take(64)
++        .find(|(_, e)| e.end > address)
++        .map(|(k, e)| (k.0, e.end - k.0, e.shadow.as_ref().map(|s| s.id), e.taken))
++}
++
+ /// The copy of the innermost title buffer holding `[address, address +
+ /// len)`, made on first use. A `len` of 0 or 1 is an ask without a length
+ /// (a root view: the caller reads on to the copy's end).
+-- 
+2.43.0
+

@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 06:00:00 +0000
+Subject: [PATCH] F7: the wave32 quirk for every application while
+ relax_wave_size is on; name the driver
+
+- CLAMP_WAVE_SIZE_TO_THREAD_GROUP32, the quirk upstream gives ARC Raiders
+  (699aa4df), Half Sword and others one by one, becomes a global quirk unless
+  VKD3D_CONFIG has no_relax_wave_size. A [WaveSize(32)] shader with a
+  32-thread group then reads a lane count of 32 on a 64-wide GPU, as upstream
+  intends; relax_wave_size is left with the shaders outside that case.
+- The relax_wave_size line is INFO, so it shows at the default log level.
+- One INFO line per device: the driver's name and info and its subgroup
+  sizes, so a log shows which driver really ran.
+---
+ libs/vkd3d/device.c             | 12 +++++++++++-
+ libs/vkd3d/device_workarounds.c |  5 +++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index 3d5eedb1..e532feed 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -9439,6 +9439,16 @@ static void d3d12_device_caps_init_feature_options1(struct d3d12_device *device)
+             options1->WaveLaneCountMin, options1->WaveLaneCountMax);
+     }
+ 
++    /* F7: one line that names the driver this device really runs on and its subgroup sizes, so a log
++     * shows whether the picked driver loaded (a Turnip with half-wave subgroups reports [32, 64]). */
++    INFO("F7: driver \"%s\" (%s), subgroup sizes [%u, %u], required-size stages %#x, relax_wave_size %s.\n",
++            device->device_info.vulkan_1_2_properties.driverName,
++            device->device_info.vulkan_1_2_properties.driverInfo,
++            device->device_info.vulkan_1_3_properties.minSubgroupSize,
++            device->device_info.vulkan_1_3_properties.maxSubgroupSize,
++            device->device_info.vulkan_1_3_properties.requiredSubgroupSizeStages,
++            VKD3D_CONFIG_FLAG_IS_SET(NO_RELAX_WAVE_SIZE) ? "off" : "on");
++
+     if (device->vk_info.AMD_shader_core_properties)
+     {
+         const VkPhysicalDeviceShaderCorePropertiesAMD *amd = &device->device_info.shader_core_properties;
+@@ -11003,7 +11013,7 @@ bool d3d12_device_validate_shader_meta(struct d3d12_device *device, const struct
+                 static uint32_t relaxed_count;
+                 if (vkd3d_atomic_uint32_increment(&relaxed_count, vkd3d_memory_order_relaxed) <= 8)
+                 {
+-                    WARN("relax_wave_size: shader %016"PRIx64" requires WaveSize range [%u, %u], supported range is [%u, %u]; "
++                    INFO("relax_wave_size: shader %016"PRIx64" requires WaveSize range [%u, %u], supported range is [%u, %u]; "
+                             "running it at the device's subgroup size.\n", meta->hash,
+                             meta->cs_wave_size_min, meta->cs_wave_size_max,
+                             device->d3d12_caps.options1.WaveLaneCountMin,
+diff --git a/libs/vkd3d/device_workarounds.c b/libs/vkd3d/device_workarounds.c
+index 8e574ac7..654aac7b 100644
+--- a/libs/vkd3d/device_workarounds.c
++++ b/libs/vkd3d/device_workarounds.c
+@@ -493,6 +493,11 @@ void vkd3d_instance_apply_global_shader_quirks(void)
+     {
+         { VKD3D_CONFIG_FLAG_STATIC(FORCE_NO_INVARIANT_POSITION), VKD3D_SHADER_QUIRK_INVARIANT_POSITION, true },
+         { VKD3D_CONFIG_FLAG_STATIC(DESCRIPTOR_HEAP_ROBUSTNESS), VKD3D_SHADER_QUIRK_DESCRIPTOR_HEAP_ROBUSTNESS, false },
++        /* F7: while relax_wave_size is on, every application gets the quirk upstream gives ARC Raiders,
++         * Half Sword and others: a [WaveSize(32)] shader whose thread group has 32 threads reads a lane
++         * count of 32 on a wider GPU, which is exact, since one group fits in one wave. Only shaders
++         * outside that case are left to relax_wave_size. */
++        { VKD3D_CONFIG_FLAG_STATIC(NO_RELAX_WAVE_SIZE), VKD3D_SHADER_QUIRK_CLAMP_WAVE_SIZE_TO_THREAD_GROUP32, true },
+     };
+     bool eq_test;
+     unsigned int i;
+-- 
+2.43.0
+

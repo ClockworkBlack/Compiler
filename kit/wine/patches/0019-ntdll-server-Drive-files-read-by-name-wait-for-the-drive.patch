@@ -1,0 +1,861 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 21:30:00 +0000
+Subject: [PATCH] ntdll, server, kernelbase: Files on a drive that may be
+ unplugged are read by name and wait for the drive (F7 builds).
+
+Android's volume daemon ends every process that still has a file, a
+mapping or a working directory on a USB drive when the drive goes away
+(ForceUnmount in vold: SIGINT, SIGTERM, then SIGKILL to each process
+found in /proc with a reference below the mount point). A setup program
+that reads its archives from such a drive dies with the Wine server the
+moment the cable is bumped, and it cannot be unplugged to charge a phone
+that has one port.
+
+With WINE_F7_DETACH set to the drive's mount point:
+
+- server: a file or directory below it that is opened only to read is
+  checked and closed again. The fd object keeps a nameless stand-in on
+  the server's own storage (a sparse file of the same size and times, or
+  an empty directory) and the real name. Opens for writing or deleting
+  are as before. get_handle_fd marks a stand-in in the options it
+  returns. A lookup below a directory handle goes there by name.
+- server: when such a file is mapped, a file of up to 128 MB is copied
+  into its stand-in first; a larger one is held open on the drive again,
+  for that file only, and the server says so.
+- ntdll: NtReadFile reads a marked file through its name, the real file
+  open only for the length of the read, at the position the stand-in
+  keeps. If the open or the read fails it waits until the mount point is
+  back and reads that part again; a file of another size is refused
+  (STATUS_WRONG_VOLUME), never read. NtReadFileScatter, directory
+  listings, lookups below a directory handle and volume queries open the
+  real file or directory for the one call.
+- ntdll: NtCreateFile and the two attribute queries wait while the drive
+  is away when the name is on a drive letter that points below the mount
+  point, and try again when an open failed because it had just gone.
+
+kernelbase: process.start says "f7":19 and carries the variable as
+"detach".
+
+Unset, nothing changes. A child's unix working directory is the
+stand-in directory, so it is not on the drive either.
+
+Checked on an x86-64 Linux build with a test program that verifies
+every byte against a pattern (sequential, seek, overlapped, listing,
+relative open, mappings, a child started from the "drive"): the same
+/proc scan vold makes finds the server and the programs without the
+variable and nothing with it, in every second of the run; with the
+folder moved away for five seconds during a read, during opens and
+while a child reads, each waits and carries on with no failure. 300 MB
+read in 0.84 s against 0.83 s. Not run on the phone.
+---
+ dlls/kernelbase/f7diag.c |   6 +-
+ dlls/ntdll/unix/file.c   | 362 ++++++++++++++++++++++++++++++++++++++-
+ server/fd.c              | 165 +++++++++++++++++-
+ server/file.h            |   1 +
+ server/mapping.c         |   9 +
+ 5 files changed, 529 insertions(+), 14 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 6c1a2ff..cb22538 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1132,6 +1132,7 @@ void f7diag_process_start(void)
+     char fex_x87[16], fex_tso[16], fex_vtso[16], fex_multiblock[16], fex_smc[16];
+     char full_cmdline[800], argv[900], cwd_win[200], cwd_unix[280];
+     char vkd3d_fl[16], vkd3d_log[300], dxvk_log[300];
++    char detach[128];
+     PROCESS_BASIC_INFORMATION pbi;
+     IMAGE_NT_HEADERS *nt;
+     WCHAR buffer[512];
+@@ -1171,18 +1172,19 @@ void f7diag_process_start(void)
+         pbi.InheritedFromUniqueProcessId = 0;
+     nt = RtlImageNtHeader( NtCurrentTeb()->Peb->ImageBaseAddress );
+     f7diag_env( vkd3d_fl, sizeof(vkd3d_fl), L"VKD3D_FEATURE_LEVEL" );
++    f7diag_env( detach, sizeof(detach), L"WINE_F7_DETACH" );
+     f7diag_env( vkd3d_log, sizeof(vkd3d_log), L"VKD3D_LOG_FILE" );
+     f7diag_env( dxvk_log, sizeof(dxvk_log), L"DXVK_LOG_PATH" );
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":18,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":19,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+                   "\"cwd_win\":\"%s\",\"cwd_unix\":\"%s\",\"cmdline\":\"%s\",\"argv\":[%s]",
+                   (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
+-                  build, image, overrides, fex_tso, vkd3d_fl, vkd3d_log, dxvk_log,
++                  build, image, overrides, detach, fex_tso, vkd3d_fl, vkd3d_log, dxvk_log,
+                   f7diag_engine( nt ? nt->FileHeader.Machine : 0 ), fex_x87, fex_vtso, fex_multiblock,
+                   fex_smc, f7diag_fex_app_file( &params->ImagePathName ),
+                   nt ? (unsigned int)nt->OptionalHeader.Subsystem : 0,
+diff --git a/dlls/ntdll/unix/file.c b/dlls/ntdll/unix/file.c
+index 964752c..9bcfc45 100644
+--- a/dlls/ntdll/unix/file.c
++++ b/dlls/ntdll/unix/file.c
+@@ -2161,6 +2161,290 @@ static unsigned int server_get_unix_name( HANDLE handle, char **unix_name )
+     return ret;
+ }
+ 
++/* F7: files on a drive that may be unplugged (WINE_F7_DETACH is the drive's mount point).
++ *
++ * Android ends every process that has a file, a mapping or a working directory on a drive when
++ * the drive goes away. So the server gives out a stand-in fd for a file or directory opened there
++ * to read (see server/fd.c) and marks it with F7_DETACH_OPTION. Such a file is read by name, the
++ * real file open only for the length of one read; while the drive is away the read waits.
++ */
++#define F7_DETACH_OPTION 0x00100000  /* FILE_RESERVE_OPFILTER, unused in Wine */
++
++static pthread_mutex_t f7_detach_mutex = PTHREAD_MUTEX_INITIALIZER;
++
++struct f7_detached_file
++{
++    dev_t           dev;    /* the stand-in's device and inode */
++    ino_t           ino;
++    off_t           size;
++    struct timespec mtime;
++    char           *path;   /* the real file */
++};
++
++static struct f7_detached_file f7_detached_files[64];
++static unsigned int f7_detached_next;
++
++static const char *f7_detach_prefix( size_t *len )
++{
++    static const char *prefix;
++    static size_t prefix_len;
++    static int init;
++
++    if (!init)
++    {
++        const char *env = getenv( "WINE_F7_DETACH" );
++
++        if (env && env[0] == '/' && env[1])
++        {
++            size_t n = strlen( env );
++            while (n > 1 && env[n - 1] == '/') n--;
++            prefix_len = n;
++            prefix = env;
++        }
++        init = 1;
++    }
++    if (len) *len = prefix_len;
++    return prefix;
++}
++
++static BOOL f7_drive_present(void)
++{
++    const char *prefix = f7_detach_prefix( NULL );
++    return !prefix || !access( prefix, F_OK );
++}
++
++/* wait until the drive is back; TRUE if it had been away */
++static BOOL f7_wait_for_drive( const char *what )
++{
++    BOOL waited = FALSE;
++
++    while (!f7_drive_present())
++    {
++        if (!waited) MESSAGE( "f7detach: the drive is away, waiting for it (%s)\n", what );
++        waited = TRUE;
++        usleep( 500000 );
++    }
++    if (waited)
++    {
++        usleep( 2000000 );  /* let the mount settle */
++        MESSAGE( "f7detach: the drive is back (%s)\n", what );
++    }
++    return waited;
++}
++
++/* open a file or directory on the drive by name, waiting while the drive is away */
++static int f7_open_real( const char *path, int flags )
++{
++    int fd, failures = 0;
++
++    for (;;)
++    {
++        if ((fd = open( path, flags | O_CLOEXEC )) != -1) return fd;
++        if (errno == EINTR) continue;
++        if (f7_wait_for_drive( path ))
++        {
++            failures = 0;
++            continue;
++        }
++        /* the drive is there and the file cannot be opened: ten seconds, then give up */
++        if (++failures >= 20) return -1;
++        usleep( 500000 );
++    }
++}
++
++/* the real name behind a stand-in fd; the caller frees it */
++static char *f7_detached_path( HANDLE handle, const struct stat *st )
++{
++    size_t len;
++    const char *prefix = f7_detach_prefix( &len );
++    struct f7_detached_file *entry;
++    char *path = NULL, *name;
++    sigset_t sigset;
++    unsigned int i;
++
++    if (!prefix) return NULL;
++
++    server_enter_uninterrupted_section( &f7_detach_mutex, &sigset );
++    for (i = 0; i < ARRAY_SIZE(f7_detached_files); i++)
++    {
++        entry = &f7_detached_files[i];
++        if (!entry->path || entry->dev != st->st_dev || entry->ino != st->st_ino) continue;
++        if (entry->size != st->st_size || entry->mtime.tv_sec != st->st_mtim.tv_sec ||
++            entry->mtime.tv_nsec != st->st_mtim.tv_nsec) continue;
++        path = strdup( entry->path );
++        break;
++    }
++    server_leave_uninterrupted_section( &f7_detach_mutex, &sigset );
++    if (path) return path;
++
++    if (server_get_unix_name( handle, &name )) return NULL;
++    if (strncmp( name, prefix, len ) || (name[len] && name[len] != '/'))
++    {
++        free( name );
++        return NULL;
++    }
++    if ((path = strdup( name )))
++    {
++        server_enter_uninterrupted_section( &f7_detach_mutex, &sigset );
++        entry = &f7_detached_files[f7_detached_next++ % ARRAY_SIZE(f7_detached_files)];
++        free( entry->path );
++        entry->path  = path;
++        entry->dev   = st->st_dev;
++        entry->ino   = st->st_ino;
++        entry->size  = st->st_size;
++        entry->mtime = st->st_mtim;
++        server_leave_uninterrupted_section( &f7_detach_mutex, &sigset );
++    }
++    return name;
++}
++
++/* read from a file on the drive through its name */
++static NTSTATUS f7_detached_read( HANDLE handle, int fd, void *buffer, ULONG length,
++                                  LARGE_INTEGER *offset, BOOL async_read, UINT *total_ret )
++{
++    BOOL use_pos = !offset || offset->QuadPart == FILE_USE_FILE_POINTER_POSITION;
++    NTSTATUS status = STATUS_SUCCESS;
++    struct stat st, real_st;
++    int real = -1, failures = 0;
++    UINT total = 0;
++    off_t pos;
++    char *path;
++
++    if (fstat( fd, &st ) == -1) return errno_to_status( errno );
++    if (!(path = f7_detached_path( handle, &st ))) return STATUS_DEVICE_NOT_READY;
++    pos = use_pos ? lseek( fd, 0, SEEK_CUR ) : offset->QuadPart;
++
++    while (total < length)
++    {
++        ssize_t got;
++
++        if (real == -1)
++        {
++            if ((real = f7_open_real( path, O_RDONLY )) == -1)
++            {
++                status = STATUS_DEVICE_NOT_READY;
++                break;
++            }
++            if (fstat( real, &real_st ) == -1 || !S_ISREG( real_st.st_mode ) || real_st.st_size != st.st_size)
++            {
++                MESSAGE( "f7detach: %s is not the file that was opened (%s bytes, was %s)\n", path,
++                         wine_dbgstr_longlong( real_st.st_size ), wine_dbgstr_longlong( st.st_size ));
++                status = STATUS_WRONG_VOLUME;
++                break;
++            }
++        }
++        got = virtual_locked_pread( real, (char *)buffer + total, length - total, pos + total );
++        if (got > 0)
++        {
++            total += got;
++            failures = 0;
++            continue;
++        }
++        if (!got) break;  /* end of file */
++        if (errno == EINTR) continue;
++        if (errno == EFAULT)
++        {
++            status = STATUS_ACCESS_VIOLATION;
++            break;
++        }
++        /* the drive went away during the read: wait for it and read this part again */
++        close( real );
++        real = -1;
++        if (f7_wait_for_drive( path )) failures = 0;
++        else if (++failures >= 20)
++        {
++            status = STATUS_DEVICE_NOT_READY;
++            break;
++        }
++        else usleep( 500000 );
++    }
++    if (real != -1) close( real );
++    free( path );
++    if (status) return status;
++
++    if (use_pos || !async_read) lseek( fd, pos + total, SEEK_SET );
++    *total_ret = total;
++    return (total || !length) ? STATUS_SUCCESS : STATUS_END_OF_FILE;
++}
++
++/* the fd of a file or directory on the drive is a stand-in: open the real one for this call */
++static void f7_real_fd( HANDLE handle, unsigned int options, int *fd, int *needs_close, int flags )
++{
++    char *name;
++    int real;
++
++    if (!(options & F7_DETACH_OPTION) || !f7_detach_prefix( NULL )) return;
++    if (server_get_unix_name( handle, &name )) return;
++    real = f7_open_real( name, flags );
++    free( name );
++    if (real == -1) return;
++    if (*needs_close) close( *fd );
++    *fd = real;
++    *needs_close = 1;
++}
++
++/* is this name on a drive letter that points into the drive? waits while the drive is away */
++static BOOL f7_detach_gate( const OBJECT_ATTRIBUTES *attr )
++{
++    static unsigned int mask;
++    static int mask_init;
++    size_t prefix_len;
++    const char *prefix = f7_detach_prefix( &prefix_len );
++    const WCHAR *name;
++    WCHAR letter;
++
++    if (!prefix || !attr || attr->RootDirectory || !attr->ObjectName || !attr->ObjectName->Buffer) return FALSE;
++    name = attr->ObjectName->Buffer;
++    if (attr->ObjectName->Length < 6 * sizeof(WCHAR)) return FALSE;
++    if (name[0] != '\\' || name[1] != '?' || name[2] != '?' || name[3] != '\\' || name[5] != ':') return FALSE;
++    letter = name[4] | 0x20;
++    if (letter < 'a' || letter > 'z') return FALSE;
++
++    if (!mask_init)
++    {
++        unsigned int i, found = 0;
++        char link[PATH_MAX], *path;
++
++        if ((path = malloc( strlen( config_dir ) + sizeof("/dosdevices/a:") )))
++        {
++            for (i = 0; i < 26; i++)
++            {
++                ssize_t n;
++
++                sprintf( path, "%s/dosdevices/%c:", config_dir, 'a' + i );
++                if ((n = readlink( path, link, sizeof(link) - 1 )) <= 0) continue;
++                link[n] = 0;
++                if (!strncmp( link, prefix, prefix_len ) && (!link[prefix_len] || link[prefix_len] == '/'))
++                    found |= 1u << i;
++            }
++            free( path );
++        }
++        mask = found;
++        mask_init = 1;
++    }
++    if (!(mask & (1u << (letter - 'a')))) return FALSE;
++    f7_wait_for_drive( "a file is being opened" );
++    return TRUE;
++}
++
++/* did an open on the drive fail because the drive went away? */
++static BOOL f7_detach_lost( NTSTATUS status )
++{
++    if (!status) return FALSE;
++    if (!f7_drive_present()) return TRUE;
++    switch (status)
++    {
++    case STATUS_DEVICE_NOT_READY:
++    case STATUS_NO_SUCH_DEVICE:
++    case STATUS_NO_MEDIA_IN_DEVICE:
++    case STATUS_IO_DEVICE_ERROR:
++        /* the drive may be on its way out: look again in a moment */
++        usleep( 1500000 );
++        return !f7_drive_present();
++    }
++    return FALSE;
++}
++
+ static NTSTATUS server_get_name_info( HANDLE handle, FILE_NAME_INFORMATION *info, LONG *name_len )
+ {
+     data_size_t size = 1024;
+@@ -2939,6 +3223,8 @@ NTSTATUS WINAPI NtQueryDirectoryFile( HANDLE handle, HANDLE event, PIO_APC_ROUTI
+     struct dir_data *data;
+     unsigned int status;
+ 
++    unsigned int f7_options = 0;
++
+     TRACE("(%p %p %p %p %p %p 0x%08x 0x%08x 0x%08x %s 0x%08x\n",
+           handle, event, apc_routine, apc_context, io, buffer,
+           length, info_class, single_entry, debugstr_us(mask),
+@@ -2975,7 +3261,7 @@ NTSTATUS WINAPI NtQueryDirectoryFile( HANDLE handle, HANDLE event, PIO_APC_ROUTI
+     }
+     if (!buffer) return STATUS_ACCESS_VIOLATION;
+ 
+-    if ((status = server_get_unix_fd( handle, FILE_LIST_DIRECTORY, &fd, &needs_close, &type, NULL )))
++    if ((status = server_get_unix_fd( handle, FILE_LIST_DIRECTORY, &fd, &needs_close, &type, &f7_options )))
+     {
+         if (status == STATUS_BAD_DEVICE_TYPE)
+             return server_query_directory_file( handle, io, buffer, length, info_class, single_entry, restart_scan);
+@@ -2987,6 +3273,7 @@ NTSTATUS WINAPI NtQueryDirectoryFile( HANDLE handle, HANDLE event, PIO_APC_ROUTI
+         if (needs_close) close( fd );
+         return STATUS_INVALID_PARAMETER;
+     }
++    f7_real_fd( handle, f7_options, &fd, &needs_close, O_RDONLY | O_DIRECTORY );
+ 
+     io->Information = 0;
+     if (mask && mask->Length == 0) mask = NULL;
+@@ -3959,6 +4246,7 @@ static NTSTATUS nt_to_unix_file_name_internal( OBJECT_ATTRIBUTES *attr, UNICODE_
+ {
+     enum server_fd_type type;
+     int root_fd, needs_close;
++    unsigned int f7_options = 0;
+     const WCHAR *name;
+     char *unix_name;
+     int name_len, unix_len;
+@@ -3979,7 +4267,7 @@ static NTSTATUS nt_to_unix_file_name_internal( OBJECT_ATTRIBUTES *attr, UNICODE_
+     if (!(unix_name = malloc( unix_len ))) return STATUS_NO_MEMORY;
+     unix_name[0] = '.';
+ 
+-    if (!(status = server_get_unix_fd( attr->RootDirectory, 0, &root_fd, &needs_close, &type, NULL )))
++    if (!(status = server_get_unix_fd( attr->RootDirectory, 0, &root_fd, &needs_close, &type, &f7_options )))
+     {
+         if (type != FD_TYPE_DIR)
+         {
+@@ -3988,6 +4276,7 @@ static NTSTATUS nt_to_unix_file_name_internal( OBJECT_ATTRIBUTES *attr, UNICODE_
+         }
+         else
+         {
++            f7_real_fd( attr->RootDirectory, f7_options, &root_fd, &needs_close, O_RDONLY | O_DIRECTORY );
+             status = lookup_unix_name( root_fd, attr, nt_name, 0, &unix_name, unix_len,
+                                        1, disposition, open_reparse, FALSE, 0 );
+             if (needs_close) close( root_fd );
+@@ -4879,10 +5168,10 @@ NTSTATUS open_unix_file( HANDLE *handle, const char *unix_name, ACCESS_MASK acce
+ /******************************************************************************
+  *              NtCreateFile   (NTDLL.@)
+  */
+-NTSTATUS WINAPI NtCreateFile( HANDLE *handle, ACCESS_MASK access, OBJECT_ATTRIBUTES *attr,
+-                              IO_STATUS_BLOCK *io, LARGE_INTEGER *alloc_size,
+-                              ULONG attributes, ULONG sharing, ULONG disposition,
+-                              ULONG options, void *ea_buffer, ULONG ea_length )
++static NTSTATUS create_file_once( HANDLE *handle, ACCESS_MASK access, OBJECT_ATTRIBUTES *attr,
++                                  IO_STATUS_BLOCK *io, LARGE_INTEGER *alloc_size,
++                                  ULONG attributes, ULONG sharing, ULONG disposition,
++                                  ULONG options, void *ea_buffer, ULONG ea_length )
+ {
+     OBJECT_ATTRIBUTES new_attr;
+     UNICODE_STRING nt_name;
+@@ -4991,6 +5280,29 @@ NTSTATUS WINAPI NtOpenFile( HANDLE *handle, ACCESS_MASK access, OBJECT_ATTRIBUTE
+ }
+ 
+ 
++/******************************************************************************
++ *              NtCreateFile   (NTDLL.@)
++ *
++ * F7: an open on a drive that is away waits for the drive (see f7_detach_gate).
++ */
++NTSTATUS WINAPI NtCreateFile( HANDLE *handle, ACCESS_MASK access, OBJECT_ATTRIBUTES *attr,
++                              IO_STATUS_BLOCK *io, LARGE_INTEGER *alloc_size,
++                              ULONG attributes, ULONG sharing, ULONG disposition,
++                              ULONG options, void *ea_buffer, ULONG ea_length )
++{
++    BOOL gated = f7_detach_gate( attr );
++    NTSTATUS status;
++
++    for (;;)
++    {
++        status = create_file_once( handle, access, attr, io, alloc_size, attributes, sharing,
++                                   disposition, options, ea_buffer, ea_length );
++        if (!gated || !f7_detach_lost( status )) return status;
++        f7_detach_gate( attr );
++    }
++}
++
++
+ /******************************************************************************
+  *		NtCreateMailslotFile    (NTDLL.@)
+  */
+@@ -5113,7 +5425,10 @@ NTSTATUS WINAPI NtQueryFullAttributesFile( const OBJECT_ATTRIBUTES *attr,
+     unsigned int status;
+     UNICODE_STRING nt_name;
+     OBJECT_ATTRIBUTES new_attr = *attr;
++    BOOL f7_gated = f7_detach_gate( attr );
+ 
++f7_again:
++    new_attr = *attr;
+     if (!(status = get_nt_and_unix_names( &new_attr, &nt_name, &unix_name, FILE_OPEN, TRUE )))
+     {
+         ULONG attributes;
+@@ -5129,6 +5444,11 @@ NTSTATUS WINAPI NtQueryFullAttributesFile( const OBJECT_ATTRIBUTES *attr,
+     else WARN( "%s not found (%x)\n", debugstr_us(attr->ObjectName), status );
+     free( unix_name );
+     free( nt_name.Buffer );
++    if (f7_gated && f7_detach_lost( status ))
++    {
++        f7_detach_gate( attr );
++        goto f7_again;
++    }
+     return status;
+ }
+ 
+@@ -5142,7 +5462,10 @@ NTSTATUS WINAPI NtQueryAttributesFile( const OBJECT_ATTRIBUTES *attr, FILE_BASIC
+     unsigned int status;
+     UNICODE_STRING nt_name;
+     OBJECT_ATTRIBUTES new_attr = *attr;
++    BOOL f7_gated = f7_detach_gate( attr );
+ 
++f7_again:
++    new_attr = *attr;
+     if (!(status = get_nt_and_unix_names( &new_attr, &nt_name, &unix_name, FILE_OPEN, TRUE )))
+     {
+         ULONG attributes;
+@@ -5158,6 +5481,11 @@ NTSTATUS WINAPI NtQueryAttributesFile( const OBJECT_ATTRIBUTES *attr, FILE_BASIC
+     else WARN( "%s not found (%x)\n", debugstr_us(attr->ObjectName), status );
+     free( unix_name );
+     free( nt_name.Buffer );
++    if (f7_gated && f7_detach_lost( status ))
++    {
++        f7_detach_gate( attr );
++        goto f7_again;
++    }
+     return status;
+ }
+ 
+@@ -6556,6 +6884,12 @@ NTSTATUS WINAPI NtReadFile( HANDLE handle, HANDLE event, PIO_APC_ROUTINE apc, vo
+             goto done;
+         }
+ 
++        if (options & F7_DETACH_OPTION)  /* F7: a file on a drive that may be unplugged */
++        {
++            status = f7_detached_read( handle, unix_handle, buffer, length, offset, async_read, &total );
++            goto done;
++        }
++
+         if (ac_odyssey && async_read && length && event && !apc)
+         {
+             status = queue_async_file_read( handle, unix_handle, needs_close, event, io, buffer, length, offset );
+@@ -6757,6 +7091,16 @@ NTSTATUS WINAPI NtReadFileScatter( HANDLE file, HANDLE event, PIO_APC_ROUTINE ap
+         goto error;
+     }
+ 
++    if (options & F7_DETACH_OPTION)  /* F7: a file on a drive that may be unplugged */
++    {
++        if (!offset || offset->QuadPart == FILE_USE_FILE_POINTER_POSITION)
++        {
++            status = STATUS_NOT_SUPPORTED;
++            goto error;
++        }
++        f7_real_fd( file, options, &unix_handle, &needs_close, O_RDONLY );
++    }
++
+     while (length)
+     {
+         if (offset && offset->QuadPart != FILE_USE_FILE_POINTER_POSITION)
+@@ -7878,9 +8222,11 @@ NTSTATUS WINAPI NtQueryVolumeInformationFile( HANDLE handle, IO_STATUS_BLOCK *io
+ {
+     enum server_fd_type fd_type;
+     int fd, needs_close;
+-    unsigned int status;
++    unsigned int status, f7_options = 0;
+ 
+-    status = server_get_unix_fd( handle, 0, &fd, &needs_close, &fd_type, NULL );
++    status = server_get_unix_fd( handle, 0, &fd, &needs_close, &fd_type, &f7_options );
++    if (!status)  /* F7: the volume of a file on the drive, not of its stand-in */
++        f7_real_fd( handle, f7_options, &fd, &needs_close, fd_type == FD_TYPE_DIR ? O_RDONLY | O_DIRECTORY : O_RDONLY );
+     if (status == STATUS_BAD_DEVICE_TYPE)
+     {
+         struct async_irp *async;
+diff --git a/server/fd.c b/server/fd.c
+index aa71e6d..403d8a6 100644
+--- a/server/fd.c
++++ b/server/fd.c
+@@ -155,6 +155,7 @@ struct fd
+     unsigned int         no_fd_status;/* status to return when unix_fd is -1 */
+     unsigned int         cacheable :1;/* can the fd be cached on the client side? */
+     unsigned int         fs_locks :1; /* can we use filesystem locks for this fd? */
++    unsigned int         f7_detached :1; /* F7: unix_fd is a stand-in, the file is read by name */
+     int                  poll_index;  /* index of fd in poll array */
+     struct async_queue   read_q;      /* async readers of this fd */
+     struct async_queue   write_q;     /* async writers of this fd */
+@@ -1736,6 +1737,7 @@ static struct fd *alloc_fd_object(void)
+     fd->nt_namelen = 0;
+     fd->cacheable  = 0;
+     fd->fs_locks   = 1;
++    fd->f7_detached = 0;
+     fd->poll_index = -1;
+     fd->completion = NULL;
+     fd->comp_flags = 0;
+@@ -1778,6 +1780,7 @@ struct fd *alloc_pseudo_fd( const struct fd_ops *fd_user_ops, struct object *use
+     fd->unix_fd    = -1;
+     fd->cacheable  = 0;
+     fd->fs_locks   = 0;
++    fd->f7_detached = 0;
+     fd->poll_index = -1;
+     fd->completion = NULL;
+     fd->comp_flags = 0;
+@@ -1796,6 +1799,131 @@ struct fd *alloc_pseudo_fd( const struct fd_ops *fd_user_ops, struct object *use
+     return fd;
+ }
+ 
++/* F7: source files on a drive that may be unplugged.
++ *
++ * Android's volume daemon ends every process that still has a file, a mapping or a working
++ * directory on a drive when the drive goes away. With WINE_F7_DETACH set to the drive's mount
++ * point, a file or directory opened there for reading is checked and closed again; the server
++ * keeps a stand-in of the same size on its own storage and remembers the real name. ntdll reads
++ * such a file by name, one read at a time, and waits while the drive is away.
++ */
++#define F7_DETACH_OPTION    0x00100000  /* FILE_RESERVE_OPFILTER, unused in Wine: marks a stand-in */
++#define F7_DETACH_COPY_MAX  (128u * 1024 * 1024)
++
++static const char *f7_detach_prefix;
++static size_t f7_detach_len;
++
++static int f7_detach_wanted(void)
++{
++    static int init;
++
++    if (!init)
++    {
++        const char *env = getenv( "WINE_F7_DETACH" );
++        init = 1;
++        if (env && env[0] == '/' && env[1])
++        {
++            f7_detach_prefix = env;
++            f7_detach_len = strlen( env );
++            while (f7_detach_len > 1 && env[f7_detach_len - 1] == '/') f7_detach_len--;
++        }
++    }
++    return f7_detach_prefix != NULL;
++}
++
++static int f7_under_detach_prefix( const char *path )
++{
++    if (strncmp( path, f7_detach_prefix, f7_detach_len )) return 0;
++    return !path[f7_detach_len] || path[f7_detach_len] == '/';
++}
++
++/* a stand-in for a file or directory on the drive: nameless, on the server's own storage */
++static int f7_standin_fd( const struct stat *st )
++{
++    static unsigned int counter;
++    struct timespec times[2];
++    char name[64];
++    int fd;
++
++    snprintf( name, sizeof(name), "f7src-%u-%u", (unsigned int)getpid(), counter++ );
++    if (S_ISDIR( st->st_mode ))
++    {
++        if (mkdirat( server_dir_fd, name, 0700 ) == -1) return -1;
++        fd = openat( server_dir_fd, name, O_RDONLY | O_DIRECTORY | O_CLOEXEC );
++        unlinkat( server_dir_fd, name, AT_REMOVEDIR );
++        return fd;
++    }
++    if ((fd = openat( server_dir_fd, name, O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0600 )) == -1) return -1;
++    unlinkat( server_dir_fd, name, 0 );
++    if (ftruncate( fd, st->st_size ) == -1)
++    {
++        close( fd );
++        return -1;
++    }
++    times[0] = st->st_atim;
++    times[1] = st->st_mtim;
++    futimens( fd, times );
++    return fd;
++}
++
++/* a mapping needs the file's bytes behind the fd: copy a small file into its stand-in,
++ * hold the real file again for a large one */
++int f7_attach_fd( struct fd *fd )
++{
++    struct stat st;
++    struct fd *ptr;
++    int real, ok = 0;
++
++    if (!fd->f7_detached) return 1;
++    if (!fd->unix_name || (real = open( fd->unix_name, O_RDONLY | O_CLOEXEC )) == -1) return 0;
++    if (fstat( real, &st ) == -1 || !S_ISREG( st.st_mode ))
++    {
++        close( real );
++        return 0;
++    }
++    if (st.st_size <= F7_DETACH_COPY_MAX)
++    {
++        static char buffer[1 << 20];
++        off_t pos = 0;
++
++        ok = 1;
++        while (pos < st.st_size)
++        {
++            ssize_t got = pread( real, buffer, sizeof(buffer), pos );
++            if (got == -1 && errno == EINTR) continue;
++            if (got <= 0 || pwrite( fd->unix_fd, buffer, got, pos ) != got)
++            {
++                ok = 0;
++                break;
++            }
++            pos += got;
++        }
++    }
++    if (!ok)
++    {
++        /* too large to copy, or no room: every fd of this open holds the real file from here on */
++        ok = 1;
++        if (fd->inode)
++        {
++            LIST_FOR_EACH_ENTRY( ptr, &fd->inode->open, struct fd, inode_entry )
++                if (ptr->unix_fd != -1 && dup2( real, ptr->unix_fd ) == -1) ok = 0;
++        }
++        else if (dup2( real, fd->unix_fd ) == -1) ok = 0;
++        if (ok) fprintf( stderr, "f7detach: %s is mapped and too large to copy: held open on the drive\n", fd->unix_name );
++    }
++    close( real );
++    if (ok)
++    {
++        if (fd->inode)
++        {
++            LIST_FOR_EACH_ENTRY( ptr, &fd->inode->open, struct fd, inode_entry ) ptr->f7_detached = 0;
++        }
++        fd->f7_detached = 0;
++    }
++    return ok;
++}
++
++
+ /* duplicate an fd object for a different user */
+ struct fd *dup_fd_object( struct fd *orig, unsigned int access, unsigned int sharing, unsigned int options )
+ {
+@@ -1806,6 +1934,7 @@ struct fd *dup_fd_object( struct fd *orig, unsigned int access, unsigned int sha
+ 
+     fd->options    = options;
+     fd->cacheable  = orig->cacheable;
++    fd->f7_detached = orig->f7_detached;
+ 
+     if (orig->unix_name)
+     {
+@@ -1938,6 +2067,7 @@ struct fd *open_fd( struct fd *root, const char *name, struct unicode_str nt_nam
+     int root_fd = -1;
+     int rw_mode;
+     char *path;
++    char *f7_name = NULL;
+ 
+     if (((options & FILE_DELETE_ON_CLOSE) && !(access & DELETE)) ||
+         ((options & FILE_DIRECTORY_FILE) && (flags & O_TRUNC)))
+@@ -1948,7 +2078,7 @@ struct fd *open_fd( struct fd *root, const char *name, struct unicode_str nt_nam
+ 
+     if (!(fd = alloc_fd_object())) return NULL;
+ 
+-    fd->options = options;
++    fd->options = options & ~F7_DETACH_OPTION;
+     if (!(closed_fd = mem_alloc( sizeof(*closed_fd) )))
+     {
+         release_object( fd );
+@@ -1958,7 +2088,8 @@ struct fd *open_fd( struct fd *root, const char *name, struct unicode_str nt_nam
+     if (root)
+     {
+         if ((root_fd = get_unix_fd( root )) == -1) goto error;
+-        if (fchdir( root_fd ) == -1)
++        /* F7: the fd of a directory on the drive is a stand-in, go there by name */
++        if ((root->f7_detached && root->unix_name) ? chdir( root->unix_name ) == -1 : fchdir( root_fd ) == -1)
+         {
+             file_set_error();
+             root_fd = -1;
+@@ -2012,6 +2143,26 @@ struct fd *open_fd( struct fd *root, const char *name, struct unicode_str nt_nam
+     fstat( fd->unix_fd, &st );
+     *mode = st.st_mode;
+ 
++    /* F7: a file or directory on the drive, opened only to read: keep a stand-in, not the file */
++    if (f7_detach_wanted() && (S_ISREG(st.st_mode) || S_ISDIR(st.st_mode)) && rw_mode == O_RDONLY &&
++        !(flags & (O_CREAT | O_TRUNC)) && !(options & FILE_DELETE_ON_CLOSE) && !(access & DELETE) &&
++        (path = dup_fd_name( root, name )))
++    {
++        char *real = realpath( path, NULL );
++        int standin;
++
++        free( path );
++        if (real && f7_under_detach_prefix( real ) && (standin = f7_standin_fd( &st )) != -1)
++        {
++            close( fd->unix_fd );
++            fd->unix_fd = standin;
++            fstat( fd->unix_fd, &st );
++            fd->f7_detached = 1;
++            f7_name = real;
++        }
++        else free( real );
++    }
++
+     /* only bother with an inode for normal files and directories */
+     if (S_ISREG(st.st_mode) || S_ISDIR(st.st_mode))
+     {
+@@ -2026,7 +2177,12 @@ struct fd *open_fd( struct fd *root, const char *name, struct unicode_str nt_nam
+             goto error;
+         }
+ 
+-        if ((path = dup_fd_name( root, name )))
++        if (f7_name)
++        {
++            fd->unix_name = f7_name;
++            f7_name = NULL;
++        }
++        else if ((path = dup_fd_name( root, name )))
+         {
+             fd->unix_name = realpath( path, NULL );
+             free( path );
+@@ -2107,6 +2263,7 @@ struct fd *open_fd( struct fd *root, const char *name, struct unicode_str nt_nam
+ error:
+     release_object( fd );
+     free( closed_fd );
++    free( f7_name );
+     if (root_fd != -1) fchdir( server_dir_fd ); /* go back to the server dir */
+     return NULL;
+ }
+@@ -3134,7 +3291,7 @@ DECL_HANDLER(get_handle_fd)
+         if (unix_fd != -1)
+         {
+             reply->type = fd->fd_ops->get_fd_type( fd );
+-            reply->options = fd->options;
++            reply->options = fd->options | (fd->f7_detached ? F7_DETACH_OPTION : 0);
+             reply->access = get_handle_access( current->process, req->handle );
+             send_client_fd( current->process, unix_fd, req->handle );
+         }
+diff --git a/server/file.h b/server/file.h
+index d516681..bc7acb3 100644
+--- a/server/file.h
++++ b/server/file.h
+@@ -99,6 +99,7 @@ extern client_ptr_t get_fd_map_address( struct fd *fd );
+ extern void set_fd_map_address( struct fd *fd, client_ptr_t addr, mem_size_t size );
+ extern int is_same_file_fd( struct fd *fd1, struct fd *fd2 );
+ extern int is_fd_removable( struct fd *fd );
++extern int f7_attach_fd( struct fd *fd );
+ extern int check_fd_events( struct fd *fd, int events );
+ extern void set_fd_events( struct fd *fd, int events );
+ extern obj_handle_t lock_fd( struct fd *fd, file_pos_t offset, file_pos_t count, int shared, int wait );
+diff --git a/server/mapping.c b/server/mapping.c
+index 3af7d84..21f2a75 100644
+--- a/server/mapping.c
++++ b/server/mapping.c
+@@ -1168,6 +1168,15 @@ static struct mapping *create_mapping( struct object *root, const struct unicode
+         if (!(file = get_file_obj( current->process, handle, file_access ))) goto error;
+         fd = get_obj_fd( (struct object *)file );
+ 
++        /* F7: a file read by name from a drive needs its bytes behind the fd before it is mapped */
++        if (fd && !f7_attach_fd( fd ))
++        {
++            release_object( file );
++            release_object( fd );
++            set_error( STATUS_DEVICE_NOT_READY );
++            goto error;
++        }
++
+         /* file sharing rules for mappings are different so we use magic the access rights */
+         if (flags & SEC_IMAGE) mapping_access |= FILE_MAPPING_IMAGE;
+         else if (file_access & FILE_WRITE_DATA) mapping_access |= FILE_MAPPING_WRITE;
+-- 
+2.43.0
+

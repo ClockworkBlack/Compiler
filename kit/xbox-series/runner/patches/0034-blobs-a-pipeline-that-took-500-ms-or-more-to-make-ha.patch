@@ -1,0 +1,79 @@
+From 5022cb5ff5742739a210f32746c78d387cccd624 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 16:46:13 +0000
+Subject: [PATCH 34/34] blobs: a pipeline that took 500 ms or more to make has
+ its blob written at once, past the writers' queue (F7)
+
+---
+ crates/larp-gpu/src/pipeline/blobs.rs | 41 +++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/blobs.rs b/crates/larp-gpu/src/pipeline/blobs.rs
+index 1cc83b4..0eb2459 100644
+--- a/crates/larp-gpu/src/pipeline/blobs.rs
++++ b/crates/larp-gpu/src/pipeline/blobs.rs
+@@ -792,6 +792,11 @@ super::make::compiler_guard::driver_call(|| create(Attempt { name, cached: None
+     drop(getting);
+     COUNTS.get_blob.add(asked.elapsed());
+     match blob {
++        // F7 (f7.9): a pipeline that took long to make is written here and
++        // now, not queued: a queue with no room drops a title thread's blob,
++        // and a quick-menu exit kills the writers with their queue, so the
++        // world's largest programs were compiled again in every run.
++        Ok(blob) if !blob.is_empty() && costly(created.elapsed()) => write_now(name, &blob, replace),
+         Ok(blob) if !blob.is_empty() => queue(name, blob, replace),
+         Ok(_) => {
+             COUNTS.blob_failed.fetch_add(1, Relaxed);
+@@ -1079,6 +1084,34 @@ fn send(job: Job) -> bool {
+     writers[index].send(job).is_ok()
+ }
+ 
++/// F7 (f7.9): how long a pipeline's making must take for its blob to be
++/// written at once ([`write_now`]).
++const COSTLY: Duration = Duration::from_millis(500);
++
++fn costly(took: Duration) -> bool {
++    took >= COSTLY
++}
++
++/// Writes the blob of a pipeline that took long to make on this thread,
++/// past the writers' queue and its room, and says so.
++fn write_now(name: &str, blob: &[u8], replace: bool) {
++    let Some(dir) = entries() else { return };
++    let before = COUNTS.written.load(Relaxed);
++    let began = Instant::now();
++    write(dir, disk_index(dir), name, blob, replace);
++    if COSTLY_WRITTEN.fetch_add(1, Relaxed) < 64 {
++        tracing::info!(
++            name,
++            kb = blob.len() / 1024,
++            ms = began.elapsed().as_millis() as u64,
++            written = COUNTS.written.load(Relaxed) > before,
++            "pipeline blobs: a pipeline that took long to make, written at once (f7.9)"
++        );
++    }
++}
++
++static COSTLY_WRITTEN: AtomicU64 = AtomicU64::new(0);
++
+ /// Writes to a unique temporary path beside the entry, then renames it when whole.
+ fn write(dir: &Path, index: &DiskIndex, name: &str, blob: &[u8], replace: bool) {
+     let _zone = larp_tracy::zone!("pipeline blob: write");
+@@ -1240,6 +1273,14 @@ pub(crate) fn report() {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn f79_a_long_make_is_written_at_once() {
++        assert!(!costly(Duration::from_millis(499)));
++        assert!(costly(Duration::from_millis(500)));
++        assert!(costly(Duration::from_secs(39)));
++    }
++
++
+     #[test]
+     fn a_faulted_blob_is_not_read_again_this_run() {
+         let name = "00000000000000000000000000000000faulted";
+-- 
+2.43.0
+

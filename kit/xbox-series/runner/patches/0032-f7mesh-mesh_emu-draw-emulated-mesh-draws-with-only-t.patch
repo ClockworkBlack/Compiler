@@ -1,0 +1,1496 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 08:48:13 +0000
+Subject: [PATCH 32/32] f7mesh, mesh_emu, draw: emulated mesh draws with only
+ their live triangles, in order, and culled, by variable (F7)
+
+On the Fold 7 LARP_CARD_TIMES puts "mesh emulation raster" at 105-175 ms
+a frame: the raster half draws every declared primitive slot of every
+group, the culled and unused ones as off-screen triangles, so the unpack
+vertex shader runs for all of them, and on a tiler again in each bin.
+LARP_MESH_EMU_COMPACT draws only the live ones, but a whole batch falls
+back when one item does not fit its 2 MiB buffer, and its one atomic per
+128 primitives orders the blocks as the card happens to run them.
+
+LARP_F7_MESH_COMPACT=1 (untested): each batched item gets three passes
+after its compute pass, in the "mesh emulation compact" zone: each block
+of 128 declared primitives writes its live bits (live as the unpack
+shader tests: bit 31 clear, three indices below max_vertices); one group
+of 256 turns the blocks' counts into their starts, in order, and writes
+the draw's index count; each live primitive writes 3t, 3t+1, 3t+2 at its
+block's start plus the live bits below it. Then DrawIndexedInstanced
+through ExecuteIndirect with the title's own unpack pipeline, as
+LARP_MESH_EMU_COMPACT does: SV_VertexID is the index, so the unpack
+shader and the pixel shader are unchanged, and the primitives keep the
+order of the uncompacted draw. A slot's index buffer is as large as its
+output buffer (at most 12 MiB, all any item can need), so an item fits
+unless its groups hold under 12 bytes per declared primitive; an item
+that does not, or whose pixel shader reads SV_PrimitiveID (which a
+compacted draw numbers anew), is drawn the old way alone, with a line
+once per reason; no batch falls back. The prep and header are
+COMPACT's; two barriers more a flush (scoped with
+LARP_MESH_SCOPED_BARRIERS). The programs are cs_5_1 HLSL for D3DCompile
+with no atomics, wave operations or countbits; if they do not compile or
+are refused, a line says so and every draw is drawn the old way.
+
+LARP_F7_MESH_CULL=1 (with the first; untested): the first pass also
+drops a live triangle whose three corners lie outside the same clip
+plane (x, y within -w..w; z within 0..w unless depth clip is off), each
+by more than 1/65536 of its size, or, with every w above 0, has two
+corners equal in x, y and w or all three equal in x and w or in y and w.
+The rasterizer would make no sample of either. Not for a pipeline with
+clip or cull distances, conservative or non-solid rasterization, or a
+position or rasterizer state the runner cannot read (said once for each
+reason); a corner that is not finite keeps its triangle; back faces are
+left to the rasterizer.
+
+The mesh_emu/frame line, which had no caller, now prints with a
+mesh_emu/f7 line at most every 5 s while emulated draws are flushed with
+LARP_F7_MESH_COMPACT=1: batches, items, compacted items and the
+primitives they declare, items drawn the old way by reason, draws not
+batched. Live and drawn counts are on the card only.
+
+Both variables are runtime-only: the title's pipelines, their names and
+the translation are as before, and the programs are made at run time.
+With both unset nothing changes: the same buffers, pipelines,
+dispatches, draws and barriers; one OnceLock read per push and per flush.
+---
+ crates/larp-gpu/src/draw.rs              |   4 +
+ crates/larp-gpu/src/f7mesh.rs            | 849 +++++++++++++++++++++++
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/mesh_emu.rs          | 411 ++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   7 +-
+ 5 files changed, 1268 insertions(+), 5 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7mesh.rs
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 98db63a..588d7e4 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -6972,6 +6972,7 @@ impl State {
+                     list.keep(&fused.cs_root);
+                 }
+             }
++            let f7 = crate::mesh_emu::f7_draw(p, emu); // F7 (f7.8 mesh)
+             let fused_for = |groups| emu.fused_direct.as_ref().filter(|_| bufs.ordered_index.is_some()
+                 && crate::mesh_emu::compact_fits(bufs.compact_bytes, groups, emu.info.max_primitives));
+             if total <= cap {
+@@ -7005,6 +7006,7 @@ impl State {
+                     pre_om: Vec::new(),
+                     dred_label: HostList::close_trace_enabled().then(|| p.name.to_string()),
+                     profile_label: crate::mesh_emu::pipeline_profile_enabled().then(|| p.name.to_string()),
++                    f7,
+                 });
+             } else {
+                 let mut base = 0u32;
+@@ -7040,6 +7042,7 @@ impl State {
+                         pre_om: Vec::new(),
+                         dred_label: HostList::close_trace_enabled().then(|| p.name.to_string()),
+                         profile_label: crate::mesh_emu::pipeline_profile_enabled().then(|| p.name.to_string()),
++                        f7,
+                     });
+                     base += count;
+                 }
+@@ -7484,6 +7487,7 @@ impl State {
+                 pre_om: Vec::new(),
+                 dred_label: HostList::close_trace_enabled().then(|| p.name.to_string()),
+                 profile_label: crate::mesh_emu::pipeline_profile_enabled().then(|| p.name.to_string()),
++                f7: crate::mesh_emu::f7_draw(p, emu), // F7 (f7.8 mesh)
+             });
+             if batching {
+                 crate::mesh_emu::STAT_INDIRECT_BATCH.fetch_add(1, Ordering::Relaxed);
+diff --git a/crates/larp-gpu/src/f7mesh.rs b/crates/larp-gpu/src/f7mesh.rs
+new file mode 100644
+index 0000000..dae7be0
+--- /dev/null
++++ b/crates/larp-gpu/src/f7mesh.rs
+@@ -0,0 +1,849 @@
++//! F7 (f7.8 mesh): the emulated mesh draws drawn with only their live
++//! triangles, in their order, and optionally without the triangles the
++//! rasterizer would discard, by variable. The pure part: the switches, the
++//! layout of a slot's compaction buffer, what a pipeline allows, the three
++//! compute programs' HLSL and their arithmetic mirrored in Rust for the
++//! tests. `crate::mesh_emu` runs them.
++//!
++//! Why: on a Galaxy Z Fold 7 `LARP_CARD_TIMES` puts "mesh emulation
++//! raster" at 105–175 ms a frame. The raster half draws every declared
++//! primitive slot of every group (`DrawInstanced(groups * max_primitives *
++//! 3)`), the culled and unused ones as finite off-screen triangles, so the
++//! unpack vertex shader runs for all of them; on a tiler it runs again in
++//! each bin. `LARP_MESH_EMU_COMPACT` draws only the live ones, but only
++//! when every item of a batch fits its 2 MiB buffer, and its one atomic
++//! per 128 primitives orders the blocks as the card happens to run them.
++//!
++//! **`LARP_F7_MESH_COMPACT=1`**: each batched item whose pixel shader does
++//! not read `SV_PrimitiveID` gets three passes after its mesh compute pass:
++//! 1. [`MASK_MAIN`], one thread per declared primitive, 128 to a group: a
++//!    primitive is live when the unpack vertex shader would draw it (bit 31
++//!    clear and its three vertex indices below `max_vertices`, as
++//!    `larp_shader::emit::unpack_vertex_shader` tests) and, with
++//!    `LARP_F7_MESH_CULL`, [`cull_triangle`] keeps it; the group writes its
++//!    128 live bits as four words;
++//! 2. [`SCAN_MAIN`], one group of [`SCAN_THREADS`]: each thread sums the
++//!    live bits of a run of blocks, thread 0 turns the runs' sums into
++//!    their starts in order and writes the draw's index count, and each
++//!    thread writes its blocks' starts;
++//! 3. [`WRITE_MAIN`], shaped as pass 1: each live primitive writes its three
++//!    vertex numbers, `3 * tri + k` as the uncompacted draw numbers them, at
++//!    its block's start plus the live bits below its own.
++//!
++//! The draw is then `DrawIndexedInstanced` through `ExecuteIndirect` with the
++//! title's own unpack pipeline, as `LARP_MESH_EMU_COMPACT` does: under an
++//! indexed draw `SV_VertexID` is the index (base vertex 0), so the unpack
++//! vertex shader reads the same slot and corner. The primitives keep the
++//! order of the uncompacted draw, so blending and equal-depth geometry draw
++//! as before; only `SV_PrimitiveID` would change, hence the exception.
++//!
++//! **`LARP_F7_MESH_CULL=1`** (with `LARP_F7_MESH_COMPACT=1`): pass 1 also
++//! drops a live triangle the rasterizer produces no sample for ([`cull_triangle`]).
++
++/// Primitives per block: pass 1's and pass 3's group size.
++pub(crate) const BLOCK: u32 = 128;
++/// Threads of the scan's one group.
++#[cfg(test)]
++pub(crate) const SCAN_THREADS: u32 = 256;
++/// Bytes before the indices in a slot's compaction buffer: the draw's
++/// `D3D12_DRAW_INDEXED_ARGUMENTS` (20 bytes) and the declared primitive
++/// count at byte 20 (`crate::mesh_emu::COMPACT_IB_OFFSET`).
++pub(crate) const HEADER: u64 = 32;
++/// The most indices one item can need: the group cap (4096) times the most
++/// primitives a mesh shader declares (256), three each, four bytes each.
++pub(crate) const MOST_INDEX_BYTES: u64 = 4096 * 256 * 12;
++/// The most thread groups of one dimension of a dispatch.
++const MOST_GROUPS: u64 = 65535;
++
++/// The culling tests [`cull_triangle`] makes, as bits of the programs'
++/// `cull` constant.
++pub(crate) const CULL_XY: u32 = 1;
++pub(crate) const CULL_Z: u32 = 2;
++pub(crate) const CULL_AREA: u32 = 4;
++
++/// `LARP_F7_MESH_COMPACT` and `LARP_F7_MESH_CULL`: on with `1`; off unset,
++/// empty or with an off word; anything else is not understood (off).
++pub(crate) fn parse_switch(value: Option<&str>) -> Result<bool, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(false),
++        Some("1") => Ok(true),
++        Some(v) if ["off", "false", "no"].contains(&v.to_ascii_lowercase().as_str()) => Ok(false),
++        Some(v) => Err(format!("{v:?}")),
++    }
++}
++
++/// A slot's compaction buffer: the header, the index buffer, then each
++/// block's four words of live bits and its start.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct Layout {
++    /// Bytes of the index buffer, a multiple of 12 (from [`HEADER`]).
++    pub(crate) index_bytes: u64,
++    /// Primitives that fit: `index_bytes / 12`.
++    pub(crate) max_prims: u64,
++    /// Blocks of [`BLOCK`] primitives that `max_prims` takes.
++    pub(crate) max_blocks: u64,
++    /// Byte offset of the blocks' live bits, 16 bytes a block.
++    pub(crate) mask_offset: u64,
++    /// Byte offset of the blocks' starts, 4 bytes a block.
++    pub(crate) start_offset: u64,
++    /// Bytes of the whole buffer.
++    pub(crate) total: u64,
++}
++
++impl Layout {
++    /// The layout for a slot whose output buffer is `output_bytes`: an index
++    /// buffer as large as the output buffer, at most [`MOST_INDEX_BYTES`].
++    /// A group writes at least 4 bytes per declared primitive (its index
++    /// word) and its vertices, so an item fits unless its groups hold fewer
++    /// than 12 bytes per declared primitive.
++    pub(crate) fn for_output(output_bytes: u64) -> Layout {
++        let index_bytes = output_bytes.min(MOST_INDEX_BYTES) / 12 * 12;
++        let max_prims = index_bytes / 12;
++        let max_blocks = max_prims.div_ceil(u64::from(BLOCK));
++        let mask_offset = (HEADER + index_bytes).next_multiple_of(16);
++        let start_offset = mask_offset + max_blocks * 16;
++        Layout { index_bytes, max_prims, max_blocks, mask_offset, start_offset, total: start_offset + max_blocks * 4 }
++    }
++
++    /// Whether an item of `groups` groups of `max_primitives` declared
++    /// primitives fits: all its indices, and its blocks in one dispatch.
++    pub(crate) fn fits(&self, groups: u32, max_primitives: u32) -> bool {
++        let prims = u64::from(groups) * u64::from(max_primitives);
++        prims <= self.max_prims && prims.div_ceil(u64::from(BLOCK)) <= MOST_GROUPS
++    }
++
++    /// Indices the index buffer holds, a multiple of 3.
++    pub(crate) fn max_indices(&self) -> u32 {
++        (self.max_prims * 3) as u32
++    }
++}
++
++/// The blocks of `total` primitives: pass 1's and pass 3's groups.
++pub(crate) fn blocks(total: u32) -> u32 {
++    total.div_ceil(BLOCK)
++}
++
++/// The rasterizer state a pipeline was made with, as the runner's
++/// description of it (`HostPipeline::state`: `D3D12_RASTERIZER_DESC`'s
++/// `Debug`) gives it. None when a field is not found as expected.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct Raster {
++    pub(crate) solid: bool,
++    pub(crate) depth_clip: bool,
++    pub(crate) conservative: bool,
++}
++
++fn field(state: &str, name: &str) -> Option<i64> {
++    let at = state.find(name)? + name.len();
++    let rest = &state[at..];
++    let end = rest.find(')')?;
++    let value = rest[..end].trim().parse().ok()?;
++    // The field is said once: a second one would be another state's.
++    state[at..].find(name).is_none().then_some(value)
++}
++
++pub(crate) fn raster_of(state: &str) -> Option<Raster> {
++    let fill = field(state, "FillMode: D3D12_FILL_MODE(")?;
++    let clip = field(state, "DepthClipEnable: BOOL(")?;
++    let conservative = field(state, "ConservativeRaster: D3D12_CONSERVATIVE_RASTERIZATION_MODE(")?;
++    Some(Raster { solid: fill == 3, depth_clip: clip != 0, conservative: conservative != 0 })
++}
++
++/// An output of the emulated mesh shader, as `larp_shader::emit::MeshOutput`
++/// has it: semantic kind (DXIL: 3 position, 6 clip distance, 7 cull
++/// distance), columns, component type (9: 32-bit float), first dword in
++/// its record, and whether it is per primitive.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct Output {
++    pub(crate) kind: u8,
++    pub(crate) cols: u8,
++    pub(crate) comp: u8,
++    pub(crate) dword_offset: u32,
++    pub(crate) primitive: bool,
++}
++
++/// Why a pipeline's compacted draws are not culled, or culled in part.
++pub(crate) const CULL_OFF: u8 = 0;
++pub(crate) const CULL_ALL: u8 = 1;
++pub(crate) const CULL_NO_DEPTH_CLIP: u8 = 2;
++pub(crate) const CULL_RASTER_UNKNOWN: u8 = 3;
++pub(crate) const CULL_CONSERVATIVE: u8 = 4;
++pub(crate) const CULL_NOT_SOLID: u8 = 5;
++pub(crate) const CULL_DISTANCES: u8 = 6;
++pub(crate) const CULL_NO_POSITION: u8 = 7;
++pub(crate) const CULL_REASONS: usize = 8;
++
++pub(crate) fn cull_reason(why: u8) -> &'static str {
++    match why {
++        CULL_OFF => "LARP_F7_MESH_CULL is not set",
++        CULL_ALL => "culled by the six clip planes and zero area",
++        CULL_NO_DEPTH_CLIP => "depth clip is off, so only the four side planes and zero area are tested",
++        CULL_RASTER_UNKNOWN => "not culled: the rasterizer state could not be read",
++        CULL_CONSERVATIVE => "not culled: conservative rasterization",
++        CULL_NOT_SOLID => "not culled: the fill mode is not solid",
++        CULL_DISTANCES => "not culled: the mesh shader writes clip or cull distances",
++        _ => "not culled: the position is not one four-float vertex output the unpack shader reads",
++    }
++}
++
++/// Where the unpack vertex shader reads the position: the dword offset in a
++/// vertex record of the one output of kind 3. It takes four dwords from it
++/// (`build_output_plan`), so the output must be a whole float4 within the
++/// record; more than one position output, or one per primitive, and the
++/// runner cannot be sure which it reads.
++pub(crate) fn position_dword(outputs: &[Output], vertex_dwords: u32) -> Option<u32> {
++    let mut positions = outputs.iter().filter(|o| o.kind == 3);
++    let position = positions.next()?;
++    (positions.next().is_none()
++        && !position.primitive
++        && position.cols == 4
++        && position.comp == 9
++        && position.dword_offset.checked_add(4).is_some_and(|end| end <= vertex_dwords))
++    .then_some(position.dword_offset)
++}
++
++/// The tests a pipeline's compacted draws may make ([`CULL_XY`] and so on)
++/// and why ([`CULL_ALL`] and so on). Every test is off unless the runner
++/// knows the position's place and the rasterizer state, the rasterizer is
++/// solid and not conservative, and the mesh shader writes no clip or cull
++/// distance; with depth clip off the two depth planes are not tested.
++pub(crate) fn cull_plan(asked: bool, raster: Option<Raster>, outputs: &[Output], vertex_dwords: u32) -> (u32, u8, Option<u32>) {
++    if !asked {
++        return (0, CULL_OFF, None);
++    }
++    let Some(raster) = raster else { return (0, CULL_RASTER_UNKNOWN, None) };
++    if raster.conservative {
++        return (0, CULL_CONSERVATIVE, None);
++    }
++    if !raster.solid {
++        return (0, CULL_NOT_SOLID, None);
++    }
++    if outputs.iter().any(|o| matches!(o.kind, 6 | 7)) {
++        return (0, CULL_DISTANCES, None);
++    }
++    let Some(position) = position_dword(outputs, vertex_dwords) else { return (0, CULL_NO_POSITION, None) };
++    if raster.depth_clip {
++        (CULL_XY | CULL_Z | CULL_AREA, CULL_ALL, Some(position))
++    } else {
++        (CULL_XY | CULL_AREA, CULL_NO_DEPTH_CLIP, Some(position))
++    }
++}
++
++/// Whether a pixel shader's input signature (an `ISG1` part) has
++/// `SV_PrimitiveID` (system value 7). None when the part cannot be read.
++pub(crate) fn reads_primitive_id(isg1: &[u8]) -> Option<bool> {
++    let word = |at: usize| isg1.get(at..at + 4).map(|b| u32::from_le_bytes(b.try_into().expect("4 bytes")));
++    let count = word(0)? as usize;
++    let base = word(4)? as usize;
++    if count > 64 {
++        return None;
++    }
++    let mut found = false;
++    for i in 0..count {
++        found |= word(base.checked_add(32 * i)?.checked_add(12)?)? == 7;
++    }
++    Some(found)
++}
++
++/// The relative margin a corner must be outside a plane by: far more than
++/// the rounding of the rasterizer's own clipping, so a triangle within
++/// rounding of a plane is always kept.
++#[cfg(test)]
++pub(crate) const MARGIN: f32 = 1.0 / 65536.0;
++
++#[cfg(test)]
++fn finite(bits: [u32; 4]) -> bool {
++    bits.iter().all(|&b| b & 0x7f80_0000 != 0x7f80_0000)
++}
++
++/// The planes a corner lies outside of, a bit each: x < -w, x > w, y < -w,
++/// y > w, z < 0, z > w, each by more than [`MARGIN`] of its size.
++#[cfg(test)]
++pub(crate) fn outside(p: [f32; 4]) -> u32 {
++    let [x, y, z, w] = p;
++    let mx = (x.abs() + w.abs()) * MARGIN;
++    let my = (y.abs() + w.abs()) * MARGIN;
++    let mz = (z.abs() + w.abs()) * MARGIN;
++    let mut bits = 0;
++    if x + w < -mx { bits |= 1; }
++    if w - x < -mx { bits |= 2; }
++    if y + w < -my { bits |= 4; }
++    if w - y < -my { bits |= 8; }
++    if z < -mz { bits |= 16; }
++    if w - z < -mz { bits |= 32; }
++    bits
++}
++
++/// Whether a live triangle whose corners' clip-space positions are `corners`
++/// (their bits as stored) can be left out of the draw because the
++/// rasterizer would make no sample of it:
++/// - all three corners outside the same plane of the clip volume
++///   (-w <= x <= w, -w <= y <= w, and with [`CULL_Z`] 0 <= z <= w, as
++///   D3D12 clips): the volume is an intersection of half-spaces in the
++///   four coordinates, and a triangle is the set of mixes of its corners,
++///   so all of it lies outside that half-space and nothing of it is
++///   rasterized, whatever the signs of w;
++/// - with [`CULL_AREA`], all three w above 0 and two corners equal in x, y
++///   and w, or all three equal in x and w, or in y and w: the same inputs
++///   give the same screen position after the divide, the viewport and the
++///   snap, so the triangle has no area and covers no sample. A triangle
++///   whose float area only comes out 0 is kept: the snap can give it area.
++///
++/// A corner that is not finite keeps the triangle.
++#[cfg(test)]
++pub(crate) fn cull_triangle(cull: u32, corners: [[u32; 4]; 3]) -> bool {
++    if cull == 0 || !corners.iter().all(|&c| finite(c)) {
++        return false;
++    }
++    let [a, b, c] = corners.map(|c| c.map(f32::from_bits));
++    let mut planes = 0;
++    if cull & CULL_XY != 0 { planes |= 15; }
++    if cull & CULL_Z != 0 { planes |= 48; }
++    if outside(a) & outside(b) & outside(c) & planes != 0 {
++        return true;
++    }
++    if cull & CULL_AREA != 0 && a[3] > 0.0 && b[3] > 0.0 && c[3] > 0.0 {
++        let same = |p: [f32; 4], q: [f32; 4]| p[0] == q[0] && p[1] == q[1] && p[3] == q[3];
++        let ws = a[3] == b[3] && b[3] == c[3];
++        return same(a, b) || same(b, c) || same(c, a)
++            || (ws && a[0] == b[0] && b[0] == c[0])
++            || (ws && a[1] == b[1] && b[1] == c[1]);
++    }
++    false
++}
++
++/// Whether the unpack vertex shader draws a primitive whose index word is
++/// `packed`: bit 31 clear and its three 9-bit vertex indices below
++/// `max_vertices`.
++#[cfg(test)]
++pub(crate) fn live(packed: u32, max_vertices: u32) -> bool {
++    packed & 0x8000_0000 == 0 && (0..3).all(|k| (packed >> (10 * k)) & 511 < max_vertices)
++}
++
++/// The programs' bit count (`popc` in [`COMMON`]): shifts, masks and a
++/// multiply, which every HLSL compiler of `cs_5_1` takes.
++#[cfg(test)]
++pub(crate) fn popc(v: u32) -> u32 {
++    let v = v - ((v >> 1) & 0x5555_5555);
++    let v = (v & 0x3333_3333) + ((v >> 2) & 0x3333_3333);
++    let v = (v + (v >> 4)) & 0x0f0f_0f0f;
++    v.wrapping_mul(0x0101_0101) >> 24
++}
++
++/// The three passes over `live` (one flag per declared primitive) as the
++/// programs run them: the blocks' live bits, their starts, the index count
++/// and the indices.
++#[cfg(test)]
++pub(crate) fn compact(live: &[bool], max_blocks: u32) -> (Vec<[u32; 4]>, Vec<u32>, u32, Vec<u32>) {
++    let total = live.len() as u32;
++    let groups = blocks(total).min(max_blocks);
++    // Pass 1: each group of BLOCK threads writes its four words.
++    let masks: Vec<[u32; 4]> = (0..groups)
++        .map(|block| {
++            let mut words = [0u32; 4];
++            for (w, word) in words.iter_mut().enumerate() {
++                for i in 0..32u32 {
++                    let tri = block * BLOCK + w as u32 * 32 + i;
++                    if live.get(tri as usize).copied().unwrap_or(false) {
++                        *word |= 1 << i;
++                    }
++                }
++            }
++            words
++        })
++        .collect();
++    // Pass 2: SCAN_THREADS runs of `per` blocks each.
++    let per = groups.div_ceil(SCAN_THREADS);
++    let sum = |m: &[u32; 4]| m.iter().map(|&w| popc(w)).sum::<u32>();
++    let mut runs: Vec<u32> = (0..SCAN_THREADS)
++        .map(|t| {
++            let first = (t * per).min(groups);
++            let last = (first + per).min(groups);
++            (first..last).map(|b| sum(&masks[b as usize])).sum()
++        })
++        .collect();
++    let mut running = 0;
++    for run in &mut runs {
++        let v = *run;
++        *run = running;
++        running += v;
++    }
++    let count = running * 3;
++    let mut starts = vec![0u32; groups as usize];
++    for t in 0..SCAN_THREADS {
++        let first = (t * per).min(groups);
++        let last = (first + per).min(groups);
++        let mut at = runs[t as usize];
++        for b in first..last {
++            starts[b as usize] = at;
++            at += sum(&masks[b as usize]);
++        }
++    }
++    // Pass 3: each live primitive writes its corners.
++    let mut indices = vec![u32::MAX; count as usize];
++    for block in 0..groups {
++        let m = masks[block as usize];
++        for tid in 0..BLOCK {
++            let w = (tid >> 5) as usize;
++            let bit = 1u32 << (tid & 31);
++            if m[w] & bit == 0 {
++                continue;
++            }
++            let mut local = popc(m[w] & (bit - 1));
++            for earlier in &m[..w] {
++                local += popc(*earlier);
++            }
++            let dst = ((starts[block as usize] + local) * 3) as usize;
++            let v0 = (block * BLOCK + tid) * 3;
++            indices[dst..dst + 3].copy_from_slice(&[v0, v0 + 1, v0 + 2]);
++        }
++    }
++    (masks, starts, count, indices)
++}
++
++/// The constants all three programs take (`F7Args`), in order.
++pub(crate) const CONSTANTS: u32 = 11;
++
++/// What the three programs share: their constants, views and helpers.
++/// `cs_5_1` for `D3DCompile`: no wave operations, no atomics, no
++/// `countbits`, nothing a plain HLSL compiler might lack.
++pub(crate) const COMMON: &str = r#"
++cbuffer F7Args : register(b0) {
++    uint max_primitives;
++    uint group_bytes;
++    uint max_vertices;
++    uint direct_prims;
++    uint vertex_stride;
++    uint position_offset;
++    uint cull;
++    uint mask_offset;
++    uint start_offset;
++    uint max_blocks;
++    uint max_indices;
++};
++
++ByteAddressBuffer mesh_out : register(t0);
++RWByteAddressBuffer out_comp : register(u0);
++
++uint popc(uint v) {
++    v = v - ((v >> 1u) & 0x55555555u);
++    v = (v & 0x33333333u) + ((v >> 2u) & 0x33333333u);
++    v = (v + (v >> 4u)) & 0x0F0F0F0Fu;
++    return (v * 0x01010101u) >> 24u;
++}
++
++uint declared() {
++    return direct_prims != 0u ? direct_prims : out_comp.Load(20u);
++}
++"#;
++
++/// Pass 1: the live bits of each block of 128 declared primitives.
++pub(crate) const MASK_MAIN: &str = r#"
++bool finite4(uint4 r) {
++    return ((r.x & 0x7F800000u) != 0x7F800000u) && ((r.y & 0x7F800000u) != 0x7F800000u)
++        && ((r.z & 0x7F800000u) != 0x7F800000u) && ((r.w & 0x7F800000u) != 0x7F800000u);
++}
++
++uint outside(float4 p) {
++    float mx = (abs(p.x) + abs(p.w)) * (1.0 / 65536.0);
++    float my = (abs(p.y) + abs(p.w)) * (1.0 / 65536.0);
++    float mz = (abs(p.z) + abs(p.w)) * (1.0 / 65536.0);
++    uint bits = 0u;
++    if (p.x + p.w < -mx) bits = bits | 1u;
++    if (p.w - p.x < -mx) bits = bits | 2u;
++    if (p.y + p.w < -my) bits = bits | 4u;
++    if (p.w - p.y < -my) bits = bits | 8u;
++    if (p.z < -mz) bits = bits | 16u;
++    if (p.w - p.z < -mz) bits = bits | 32u;
++    return bits;
++}
++
++bool culled(uint4 ra, uint4 rb, uint4 rc) {
++    if (!finite4(ra) || !finite4(rb) || !finite4(rc)) return false;
++    float4 a = asfloat(ra);
++    float4 b = asfloat(rb);
++    float4 c = asfloat(rc);
++    uint planes = 0u;
++    if ((cull & 1u) != 0u) planes = planes | 15u;
++    if ((cull & 2u) != 0u) planes = planes | 48u;
++    if ((outside(a) & outside(b) & outside(c) & planes) != 0u) return true;
++    if ((cull & 4u) != 0u && a.w > 0.0 && b.w > 0.0 && c.w > 0.0) {
++        bool ab = a.x == b.x && a.y == b.y && a.w == b.w;
++        bool bc = b.x == c.x && b.y == c.y && b.w == c.w;
++        bool ca = c.x == a.x && c.y == a.y && c.w == a.w;
++        bool ws = a.w == b.w && b.w == c.w;
++        bool xs = ws && a.x == b.x && b.x == c.x;
++        bool ys = ws && a.y == b.y && b.y == c.y;
++        if (ab || bc || ca || xs || ys) return true;
++    }
++    return false;
++}
++
++groupshared uint sh_live[128];
++
++[numthreads(128, 1, 1)]
++void main(uint3 gid : SV_GroupID, uint3 gtid : SV_GroupThreadID) {
++    uint tid = gtid.x;
++    uint block = gid.x;
++    uint tri = block * 128u + tid;
++    uint live = 0u;
++    if (block < max_blocks && tri < declared()) {
++        uint g = tri / max_primitives;
++        uint p = tri - g * max_primitives;
++        uint base = g * group_bytes;
++        uint packed = mesh_out.Load(base + p * 4u);
++        uint i0 = packed & 511u;
++        uint i1 = (packed >> 10u) & 511u;
++        uint i2 = (packed >> 20u) & 511u;
++        if ((packed & 0x80000000u) == 0u && i0 < max_vertices && i1 < max_vertices && i2 < max_vertices) {
++            live = 1u;
++            if (cull != 0u) {
++                uint4 ra = mesh_out.Load4(base + position_offset + i0 * vertex_stride);
++                uint4 rb = mesh_out.Load4(base + position_offset + i1 * vertex_stride);
++                uint4 rc = mesh_out.Load4(base + position_offset + i2 * vertex_stride);
++                if (culled(ra, rb, rc)) live = 0u;
++            }
++        }
++    }
++    sh_live[tid] = live;
++    GroupMemoryBarrierWithGroupSync();
++    if (tid < 4u && block < max_blocks) {
++        uint word = 0u;
++        for (uint i = 0u; i < 32u; ++i) {
++            word = word | (sh_live[tid * 32u + i] << i);
++        }
++        out_comp.Store(mask_offset + block * 16u + tid * 4u, word);
++    }
++}
++"#;
++
++/// Pass 2: the blocks' starts in order, and the draw's index count.
++pub(crate) const SCAN_MAIN: &str = r#"
++groupshared uint sh_run[256];
++
++uint block_live(uint b) {
++    uint4 m = out_comp.Load4(mask_offset + b * 16u);
++    return popc(m.x) + popc(m.y) + popc(m.z) + popc(m.w);
++}
++
++[numthreads(256, 1, 1)]
++void main(uint3 gtid : SV_GroupThreadID) {
++    uint t = gtid.x;
++    uint blocks = min((declared() + 127u) / 128u, max_blocks);
++    uint per = (blocks + 255u) / 256u;
++    uint first = min(t * per, blocks);
++    uint last = min(first + per, blocks);
++    uint sum = 0u;
++    for (uint b = first; b < last; ++b) {
++        sum += block_live(b);
++    }
++    sh_run[t] = sum;
++    GroupMemoryBarrierWithGroupSync();
++    if (t == 0u) {
++        uint running = 0u;
++        for (uint i = 0u; i < 256u; ++i) {
++            uint v = sh_run[i];
++            sh_run[i] = running;
++            running += v;
++        }
++        out_comp.Store(0u, min(running * 3u, max_indices));
++    }
++    GroupMemoryBarrierWithGroupSync();
++    uint at = sh_run[t];
++    for (uint b2 = first; b2 < last; ++b2) {
++        out_comp.Store(start_offset + b2 * 4u, at);
++        at += block_live(b2);
++    }
++}
++"#;
++
++/// Pass 3: each live primitive's three vertex numbers at its place.
++pub(crate) const WRITE_MAIN: &str = r#"
++[numthreads(128, 1, 1)]
++void main(uint3 gid : SV_GroupID, uint3 gtid : SV_GroupThreadID) {
++    uint tid = gtid.x;
++    uint block = gid.x;
++    if (block >= max_blocks) return;
++    uint4 m = out_comp.Load4(mask_offset + block * 16u);
++    uint w = tid >> 5u;
++    uint bit = 1u << (tid & 31u);
++    uint word = w == 0u ? m.x : (w == 1u ? m.y : (w == 2u ? m.z : m.w));
++    if ((word & bit) == 0u) return;
++    uint local = popc(word & (bit - 1u));
++    if (w > 0u) local += popc(m.x);
++    if (w > 1u) local += popc(m.y);
++    if (w > 2u) local += popc(m.z);
++    uint dst = (out_comp.Load(start_offset + block * 4u) + local) * 3u;
++    if (dst + 3u > max_indices) return;
++    uint v0 = (block * 128u + tid) * 3u;
++    out_comp.Store3(32u + dst * 4u, uint3(v0, v0 + 1u, v0 + 2u));
++}
++"#;
++
++/// The three programs' sources, in pass order.
++pub(crate) fn sources() -> [String; 3] {
++    [MASK_MAIN, SCAN_MAIN, WRITE_MAIN].map(|main| format!("{COMMON}{main}"))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// A small deterministic generator for the patterns.
++    fn lcg(seed: &mut u64) -> u32 {
++        *seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
++        (*seed >> 33) as u32
++    }
++
++    #[test]
++    fn f78_mesh_switches_are_off_unless_1() {
++        for off in [None, Some(""), Some(" "), Some("0"), Some("off"), Some("OFF"), Some(" false "), Some("no")] {
++            assert_eq!(parse_switch(off), Ok(false), "{off:?}");
++        }
++        assert_eq!(parse_switch(Some("1")), Ok(true));
++        assert_eq!(parse_switch(Some(" 1 ")), Ok(true));
++        for odd in ["2", "yes", "on", "true", "x"] {
++            assert!(parse_switch(Some(odd)).is_err(), "{odd}");
++        }
++    }
++
++    #[test]
++    fn f78_mesh_layout_fits_any_item_of_the_slot() {
++        let l = Layout::for_output(8 << 20);
++        assert_eq!(l.index_bytes, (8 << 20) / 12 * 12);
++        assert_eq!(l.max_prims, (8 << 20) / 12);
++        assert_eq!(l.max_blocks, l.max_prims.div_ceil(128));
++        assert_eq!(l.mask_offset % 16, 0);
++        assert!(l.mask_offset >= HEADER + l.index_bytes);
++        assert_eq!(l.start_offset, l.mask_offset + l.max_blocks * 16);
++        assert_eq!(l.total, l.start_offset + l.max_blocks * 4);
++        assert_eq!(l.max_indices() % 3, 0);
++        assert_eq!(u64::from(l.max_indices()) * 4, l.index_bytes);
++        // A group writes 4 bytes per declared primitive and its vertices: with
++        // at least 12 bytes per primitive every item the group cap allows fits.
++        for (max_primitives, group_bytes) in [(256u32, 3072u32), (126, 126 * 12), (64, 64 * 40), (1, 64)] {
++            let cap = ((8u64 << 20) / u64::from(group_bytes)).min(4096) as u32;
++            assert!(l.fits(cap, max_primitives), "{max_primitives} {group_bytes}");
++            assert!(!l.fits(cap + 1 + (l.max_prims / u64::from(max_primitives)) as u32, max_primitives));
++        }
++        // The largest item there can be fits the largest layout.
++        let most = Layout::for_output(1 << 30);
++        assert_eq!(most.index_bytes, MOST_INDEX_BYTES);
++        assert!(most.fits(4096, 256));
++        assert!(most.total < u64::from(u32::MAX));
++        assert!(Layout::for_output(2 << 20).fits(1, 256));
++        assert!(!Layout::for_output(2 << 20).fits(4096, 256));
++        assert_eq!(Layout::for_output(0).max_prims, 0);
++        assert!(Layout::for_output(0).fits(0, 256));
++        assert!(!Layout::for_output(0).fits(1, 1));
++    }
++
++    #[test]
++    fn f78_mesh_block_scan_keeps_the_draw_order() {
++        let mut seed = 7;
++        for total in [0usize, 1, 2, 31, 32, 127, 128, 129, 255, 256, 257, 1000, 128 * 256, 128 * 256 + 1, 128 * 257 + 5, 200_000] {
++            for density in [0u32, 1, 30, 50, 97, 100] {
++                let live: Vec<bool> = (0..total).map(|_| lcg(&mut seed) % 100 < density).collect();
++                let layout = Layout::for_output(8 << 20);
++                let (masks, starts, count, indices) = compact(&live, layout.max_blocks as u32);
++                let expected: Vec<u32> = live.iter().enumerate().filter(|(_, l)| **l)
++                    .flat_map(|(t, _)| [3 * t as u32, 3 * t as u32 + 1, 3 * t as u32 + 2]).collect();
++                assert_eq!(count as usize, expected.len(), "{total} {density}");
++                assert_eq!(indices, expected, "{total} {density}");
++                assert_eq!(masks.len(), blocks(total as u32) as usize);
++                let mut at = 0;
++                for (b, m) in masks.iter().enumerate() {
++                    assert_eq!(starts[b], at);
++                    at += m.iter().map(|w| w.count_ones()).sum::<u32>();
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn f78_mesh_scan_runs_cover_every_block_once() {
++        for groups in [0u32, 1, 255, 256, 257, 511, 512, 513, 5462, 65535] {
++            let per = groups.div_ceil(SCAN_THREADS);
++            let mut seen = vec![0u8; groups as usize];
++            for t in 0..SCAN_THREADS {
++                let first = (t * per).min(groups);
++                let last = (first + per).min(groups);
++                for b in first..last {
++                    seen[b as usize] += 1;
++                }
++            }
++            assert!(seen.iter().all(|&n| n == 1), "{groups}");
++        }
++    }
++
++    #[test]
++    fn f78_mesh_popc_counts_bits() {
++        let mut seed = 3;
++        for v in [0u32, 1, 2, 3, 0x8000_0000, u32::MAX, 0x5555_5555, 0xaaaa_aaaa, 0x0f0f_0f0f, 0x7fff_ffff] {
++            assert_eq!(popc(v), v.count_ones());
++        }
++        for _ in 0..10_000 {
++            let v = lcg(&mut seed) ^ (lcg(&mut seed) << 16);
++            assert_eq!(popc(v), v.count_ones());
++        }
++    }
++
++    #[test]
++    fn f78_mesh_live_is_the_unpack_shaders_test() {
++        assert!(live(0, 1));
++        assert!(!live(0x8000_0000, 64));
++        assert!(live(1 | 2 << 10 | 3 << 20, 4));
++        assert!(!live(1 | 2 << 10 | 4 << 20, 4));
++        assert!(!live(64, 64));
++        assert!(live(63 | 63 << 10 | 63 << 20, 64));
++        // Edge flags (bits 9, 19, 29, 30) are not indices.
++        assert!(live(1 << 9 | 1 << 19 | 1 << 29 | 1 << 30, 1));
++    }
++
++    fn bits(p: [f32; 4]) -> [u32; 4] {
++        p.map(f32::to_bits)
++    }
++
++    #[test]
++    fn f78_mesh_cull_drops_only_what_no_sample_sees() {
++        let all = CULL_XY | CULL_Z | CULL_AREA;
++        let tri = |a: [f32; 4], b: [f32; 4], c: [f32; 4]| [bits(a), bits(b), bits(c)];
++        let inside = tri([0.0, 0.0, 0.5, 1.0], [0.5, 0.0, 0.5, 1.0], [0.0, 0.5, 0.5, 1.0]);
++        assert!(!cull_triangle(all, inside));
++        // All three left of x = -w, and each side in turn.
++        assert!(cull_triangle(all, tri([-2.0, 0.0, 0.5, 1.0], [-3.0, 1.0, 0.5, 1.0], [-1.5, -1.0, 0.5, 1.0])));
++        assert!(cull_triangle(all, tri([2.0, 0.0, 0.5, 1.0], [3.0, 1.0, 0.5, 1.0], [1.5, -1.0, 0.5, 1.0])));
++        assert!(cull_triangle(all, tri([0.0, -2.0, 0.5, 1.0], [1.0, -3.0, 0.5, 1.0], [-1.0, -1.5, 0.5, 1.0])));
++        assert!(cull_triangle(all, tri([0.0, 2.0, 0.5, 1.0], [1.0, 3.0, 0.5, 1.0], [-1.0, 1.5, 0.5, 1.0])));
++        // Outside different planes: a corner of the volume is crossed, keep it.
++        assert!(!cull_triangle(all, tri([-2.0, 0.0, 0.5, 1.0], [0.0, 2.0, 0.5, 1.0], [-2.0, 2.0, 0.5, 1.0])));
++        // One corner inside: keep.
++        assert!(!cull_triangle(all, tri([-2.0, 0.0, 0.5, 1.0], [-3.0, 1.0, 0.5, 1.0], [0.0, 0.0, 0.5, 1.0])));
++        // Within the margin of the plane: keep.
++        assert!(!cull_triangle(all, tri([-1.000001, 0.0, 0.5, 1.0], [-1.000002, 1.0, 0.5, 1.0], [-1.0000015, -1.0, 0.5, 1.0])));
++        // Depth: in front of z = 0 and past z = w, only with CULL_Z.
++        let near = tri([0.0, 0.0, -1.0, 1.0], [0.5, 0.0, -1.0, 1.0], [0.0, 0.5, -1.0, 1.0]);
++        let far = tri([0.0, 0.0, 2.0, 1.0], [0.5, 0.0, 2.0, 1.0], [0.0, 0.5, 2.0, 1.0]);
++        assert!(cull_triangle(all, near));
++        assert!(cull_triangle(all, far));
++        assert!(!cull_triangle(CULL_XY | CULL_AREA, near));
++        assert!(!cull_triangle(CULL_XY | CULL_AREA, far));
++        // Behind the eye (w < 0) but in the half-space x >= -w on one corner: keep.
++        assert!(!cull_triangle(CULL_XY, tri([2.0, 0.0, 0.5, -1.0], [-2.0, 0.0, 0.5, 1.0], [-3.0, 0.0, 0.5, 1.0])));
++        // Every corner with x + w < 0, whatever the sign of w: drop.
++        assert!(cull_triangle(CULL_XY, tri([-0.5, 0.0, 0.5, -1.0], [-2.0, 0.0, 0.5, 1.0], [-3.0, 0.0, 0.5, 1.0])));
++        // The off-screen degenerate the unpack shader writes is outside x < -w.
++        assert!(cull_triangle(CULL_XY, tri([-2.0, -2.0, -2.0, 1.0], [-2.0, -2.0, -2.0, 1.0], [-2.0, -2.0, -2.0, 1.0])));
++        // Zero area: two corners the same in x, y and w, or a line of equal x or y and w.
++        assert!(cull_triangle(all, tri([0.1, 0.2, 0.1, 1.0], [0.1, 0.2, 0.9, 1.0], [0.5, 0.0, 0.5, 1.0])));
++        assert!(cull_triangle(all, tri([0.1, 0.2, 0.5, 2.0], [0.1, 0.4, 0.5, 2.0], [0.1, -0.3, 0.5, 2.0])));
++        assert!(cull_triangle(all, tri([0.1, 0.2, 0.5, 2.0], [0.4, 0.2, 0.5, 2.0], [-0.3, 0.2, 0.5, 2.0])));
++        assert!(!cull_triangle(CULL_XY | CULL_Z, tri([0.1, 0.2, 0.1, 1.0], [0.1, 0.2, 0.9, 1.0], [0.5, 0.0, 0.5, 1.0])));
++        // Equal x but different w: the divide can part them, keep.
++        assert!(!cull_triangle(all, tri([0.1, 0.2, 0.5, 2.0], [0.1, 0.4, 0.5, 3.0], [0.1, -0.3, 0.5, 2.0])));
++        // Colinear in float but not by equal coordinates: keep (the snap can give area).
++        assert!(!cull_triangle(all, tri([0.0, 0.0, 0.5, 1.0], [0.25, 0.25, 0.5, 1.0], [0.5, 0.5, 0.5, 1.0])));
++        // Zero area needs every w above 0.
++        assert!(!cull_triangle(all, tri([0.1, 0.2, 0.5, 0.0], [0.1, 0.2, 0.5, 0.0], [0.5, 0.0, 0.5, 1.0])));
++        // A corner that is not finite keeps the triangle, even outside.
++        assert!(!cull_triangle(all, tri([f32::NAN, 0.0, 0.5, 1.0], [-3.0, 1.0, 0.5, 1.0], [-2.0, -1.0, 0.5, 1.0])));
++        assert!(!cull_triangle(all, tri([-f32::INFINITY, 0.0, 0.5, 1.0], [-3.0, 1.0, 0.5, 1.0], [-2.0, -1.0, 0.5, 1.0])));
++        // Huge finite values: the sums and the margin overflow to infinity, which keeps it.
++        let huge = [-3e38, 3e38, 0.0, -3e38];
++        assert!(!cull_triangle(CULL_XY, tri(huge, huge, huge)));
++        // Nothing asked: nothing dropped.
++        assert!(!cull_triangle(0, tri([-2.0, 0.0, 0.5, 1.0], [-3.0, 1.0, 0.5, 1.0], [-1.5, -1.0, 0.5, 1.0])));
++    }
++
++    #[test]
++    fn f78_mesh_raster_state_is_read_from_the_description() {
++        let state = "D3D12_BLEND_DESC { AlphaToCoverageEnable: BOOL(0) } 4294967295 D3D12_RASTERIZER_DESC { \
++            FillMode: D3D12_FILL_MODE(3), CullMode: D3D12_CULL_MODE(3), FrontCounterClockwise: BOOL(0), DepthBias: 0, \
++            DepthBiasClamp: 0.0, SlopeScaledDepthBias: 0.0, DepthClipEnable: BOOL(1), MultisampleEnable: BOOL(0), \
++            AntialiasedLineEnable: BOOL(0), ForcedSampleCount: 0, ConservativeRaster: D3D12_CONSERVATIVE_RASTERIZATION_MODE(0) } \
++            D3D12_DEPTH_STENCIL_DESC { DepthEnable: BOOL(1) } [] 0 3";
++        assert_eq!(raster_of(state), Some(Raster { solid: true, depth_clip: true, conservative: false }));
++        let wire = state.replace("FILL_MODE(3)", "FILL_MODE(2)").replace("DepthClipEnable: BOOL(1)", "DepthClipEnable: BOOL(0)");
++        assert_eq!(raster_of(&wire), Some(Raster { solid: false, depth_clip: false, conservative: false }));
++        let over = state.replace("RASTERIZATION_MODE(0)", "RASTERIZATION_MODE(1)");
++        assert_eq!(raster_of(&over), Some(Raster { solid: true, depth_clip: true, conservative: true }));
++        assert_eq!(raster_of(&format!("{state} quad mask")), raster_of(state));
++        assert_eq!(raster_of(""), None);
++        assert_eq!(raster_of(&state.replace("DepthClipEnable", "DepthClip")), None);
++        assert_eq!(raster_of(&format!("{state} {state}")), None);
++    }
++
++    fn position(dword_offset: u32) -> Output {
++        Output { kind: 3, cols: 4, comp: 9, dword_offset, primitive: false }
++    }
++
++    #[test]
++    fn f78_mesh_cull_needs_a_known_position_and_plain_rasterizer() {
++        let solid = Some(Raster { solid: true, depth_clip: true, conservative: false });
++        let attr = Output { kind: 0, cols: 4, comp: 9, dword_offset: 0, primitive: false };
++        let outputs = [attr, position(4)];
++        assert_eq!(cull_plan(true, solid, &outputs, 8), (CULL_XY | CULL_Z | CULL_AREA, CULL_ALL, Some(4)));
++        assert_eq!(cull_plan(false, solid, &outputs, 8), (0, CULL_OFF, None));
++        assert_eq!(cull_plan(true, None, &outputs, 8), (0, CULL_RASTER_UNKNOWN, None));
++        let no_clip = Some(Raster { solid: true, depth_clip: false, conservative: false });
++        assert_eq!(cull_plan(true, no_clip, &outputs, 8), (CULL_XY | CULL_AREA, CULL_NO_DEPTH_CLIP, Some(4)));
++        let wire = Some(Raster { solid: false, depth_clip: true, conservative: false });
++        assert_eq!(cull_plan(true, wire, &outputs, 8).1, CULL_NOT_SOLID);
++        let over = Some(Raster { solid: true, depth_clip: true, conservative: true });
++        assert_eq!(cull_plan(true, over, &outputs, 8).1, CULL_CONSERVATIVE);
++        for kind in [6, 7] {
++            let with = [attr, position(4), Output { kind, cols: 4, comp: 9, dword_offset: 8, primitive: false }];
++            assert_eq!(cull_plan(true, solid, &with, 12).1, CULL_DISTANCES);
++        }
++        // The position must be one whole float4 vertex output inside the record.
++        assert_eq!(cull_plan(true, solid, &outputs, 7).1, CULL_NO_POSITION);
++        assert_eq!(cull_plan(true, solid, &[attr], 8).1, CULL_NO_POSITION);
++        assert_eq!(cull_plan(true, solid, &[position(0), position(4)], 8).1, CULL_NO_POSITION);
++        assert_eq!(cull_plan(true, solid, &[Output { primitive: true, ..position(0) }], 8).1, CULL_NO_POSITION);
++        assert_eq!(cull_plan(true, solid, &[Output { cols: 3, ..position(0) }], 8).1, CULL_NO_POSITION);
++        assert_eq!(cull_plan(true, solid, &[Output { comp: 5, ..position(0) }], 8).1, CULL_NO_POSITION);
++        assert_eq!(position_dword(&[position(u32::MAX - 1)], u32::MAX), None);
++    }
++
++    /// An `ISG1` part with these system values (D3D_NAME).
++    fn isg1(values: &[u32]) -> Vec<u8> {
++        let mut part = Vec::new();
++        part.extend_from_slice(&(values.len() as u32).to_le_bytes());
++        part.extend_from_slice(&8u32.to_le_bytes());
++        for &v in values {
++            for word in [0u32, 0, 0, v, 3, 0, 0x0f0f, 0] {
++                part.extend_from_slice(&word.to_le_bytes());
++            }
++        }
++        part
++    }
++
++    #[test]
++    fn f78_mesh_primitive_id_in_the_pixel_inputs() {
++        assert_eq!(reads_primitive_id(&isg1(&[])), Some(false));
++        assert_eq!(reads_primitive_id(&isg1(&[1, 0, 0])), Some(false));
++        assert_eq!(reads_primitive_id(&isg1(&[1, 7])), Some(true));
++        assert_eq!(reads_primitive_id(&isg1(&[9, 0])), Some(false));
++        let mut cut = isg1(&[1, 7]);
++        cut.truncate(40);
++        assert_eq!(reads_primitive_id(&cut), None);
++        assert_eq!(reads_primitive_id(&[]), None);
++    }
++
++    #[test]
++    fn f78_mesh_sources_share_their_constants() {
++        let [mask, scan, write] = sources();
++        for source in [&mask, &scan, &write] {
++            assert!(source.starts_with(COMMON));
++            assert_eq!(source.matches("void main(").count(), 1);
++            assert_eq!(COMMON.matches("    uint ").count(), CONSTANTS as usize);
++        }
++        assert!(mask.contains("[numthreads(128, 1, 1)]") && write.contains("[numthreads(128, 1, 1)]"));
++        assert!(scan.contains("[numthreads(256, 1, 1)]") && scan.contains("sh_run[256]"));
++        for source in [&mask, &scan, &write] {
++            for missing in ["Interlocked", "countbits", "Wave"] {
++                assert!(!source.contains(missing), "{missing}");
++            }
++        }
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index fce7129..ffa1d8d 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -104,6 +104,8 @@ mod f7gputime;
+ mod f7programs;
+ /// F7: what writes title memory at named addresses, by variable.
+ mod f7who;
++/// F7: emulated mesh draws with only their live triangles, in order, by variable.
++mod f7mesh;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 4bb9021..5c678c0 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -80,6 +80,377 @@ use windows::Win32::Graphics::Direct3D12::*;
+ use windows::core::s;
+ 
+ use crate::host::{Host, host};
++use crate::f7mesh;
++
++/// F7 (f7.8 mesh): `LARP_F7_MESH_COMPACT=1` ([`crate::f7mesh`]).
++pub(crate) fn f7_compact_enabled() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| f7mesh::parse_switch(std::env::var("LARP_F7_MESH_COMPACT").ok().as_deref()).unwrap_or(false))
++}
++
++/// F7 (f7.8 mesh): `LARP_F7_MESH_CULL=1`, which acts only with `LARP_F7_MESH_COMPACT=1`.
++fn f7_cull_asked() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| f7mesh::parse_switch(std::env::var("LARP_F7_MESH_CULL").ok().as_deref()).unwrap_or(false))
++}
++
++fn f7_cull_enabled() -> bool {
++    f7_compact_enabled() && f7_cull_asked()
++}
++
++/// What `LARP_F7_MESH_COMPACT` may do with a pipeline's batched draws
++/// ([`PendingMeshDraw::f7`]; 0 while it is not set).
++const F7_COMPACT: u8 = 1;
++const F7_PRIMITIVE_ID: u8 = 2;
++const F7_INPUTS_UNKNOWN: u8 = 3;
++
++/// F7 (f7.8 mesh): what a pipeline allows its compacted draws, read once per
++/// pipeline ([`f7_draw`]); all zero while `LARP_F7_MESH_COMPACT` is not set.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct F7Draw {
++    /// `F7_COMPACT`, or why not (`F7_PRIMITIVE_ID`, `F7_INPUTS_UNKNOWN`).
++    why: u8,
++    /// The culling tests (`f7mesh::CULL_XY` and so on).
++    cull: u32,
++    /// Where the unpack vertex shader reads a vertex's position: the
++    /// record's stride and the position's byte offset in a group.
++    vertex_stride: u32,
++    position_offset: u32,
++}
++
++/// The facts of the pipelines draws were pushed of, by their PSO, read once
++/// for the run (a pixel shader's DXIL may be read back from the shader
++/// cache). Each entry holds its PSO, so no other pipeline can come to have
++/// its address while the entry stands.
++struct F7Seen(std::collections::HashMap<usize, (ID3D12PipelineState, F7Draw)>);
++
++// SAFETY: the PSOs are only held, never called; D3D12 objects are free-threaded.
++unsafe impl Send for F7Seen {}
++unsafe impl Sync for F7Seen {}
++
++static F7_SEEN: std::sync::LazyLock<std::sync::RwLock<F7Seen>> =
++    std::sync::LazyLock::new(|| std::sync::RwLock::new(F7Seen(std::collections::HashMap::new())));
++
++/// F7 (f7.8 mesh): what `LARP_F7_MESH_COMPACT` may do with the draws of `p`;
++/// one read of a `OnceLock` while it is not set.
++pub(crate) fn f7_draw(p: &crate::pipeline::host::HostPipeline, emu: &crate::pipeline::host::EmulatedMeshPipeline) -> F7Draw {
++    if !f7_compact_enabled() {
++        return F7Draw::default();
++    }
++    let key = windows::core::Interface::as_raw(&p.pso) as usize;
++    if let Some(seen) = F7_SEEN.read().unwrap_or_else(|e| e.into_inner()).0.get(&key).map(|entry| entry.1) {
++        return seen;
++    }
++    let draw = f7_draw_of(p, emu);
++    let mut seen = F7_SEEN.write().unwrap_or_else(|e| e.into_inner());
++    if seen.0.len() >= 4096 {
++        seen.0.clear();
++    }
++    seen.0.insert(key, (p.pso.clone(), draw));
++    draw
++}
++
++fn f7_draw_of(p: &crate::pipeline::host::HostPipeline, emu: &crate::pipeline::host::EmulatedMeshPipeline) -> F7Draw {
++    // Whether the pixel shader reads SV_PrimitiveID: a compacted draw
++    // numbers its primitives anew.
++    let mut reads = Some(false);
++    for stage in &p.stages {
++        let read = stage.shader.dxil_bytes(stage.quad, stage.fallback).and_then(|dxil| {
++            let container = larp_shader::dxbc::Container::parse(&dxil).ok()?;
++            f7mesh::reads_primitive_id(container.part(larp_shader::dxbc::FourCC::ISG1)?.data)
++        });
++        reads = reads.zip(read).map(|(a, b)| a || b);
++    }
++    let why = match reads {
++        Some(false) => F7_COMPACT,
++        Some(true) => F7_PRIMITIVE_ID,
++        None => F7_INPUTS_UNKNOWN,
++    };
++    let info = &emu.info;
++    let outputs: Vec<f7mesh::Output> = info.vertex_outputs.iter().map(|o| (o, false))
++        .chain(info.prim_outputs.iter().map(|o| (o, true)))
++        .map(|(o, primitive)| f7mesh::Output { kind: o.kind, cols: o.cols, comp: o.comp, dword_offset: o.dword_offset, primitive })
++        .collect();
++    let (cull, cull_why, position) = f7mesh::cull_plan(f7_cull_enabled(), f7mesh::raster_of(&p.state), &outputs, info.vertex_dwords);
++    if why == F7_COMPACT && cull_why != f7mesh::CULL_OFF && cull_why != f7mesh::CULL_ALL {
++        static SAID: [std::sync::atomic::AtomicBool; f7mesh::CULL_REASONS] =
++            [const { std::sync::atomic::AtomicBool::new(false) }; f7mesh::CULL_REASONS];
++        if !SAID[usize::from(cull_why).min(f7mesh::CULL_REASONS - 1)].swap(true, Ordering::Relaxed) {
++            tracing::info!(
++                pipeline = %p.name,
++                "mesh emulation: LARP_F7_MESH_CULL: a pipeline's draws are compacted, {} (said once for this reason)",
++                f7mesh::cull_reason(cull_why)
++            );
++        }
++    }
++    F7Draw {
++        why,
++        cull: if why == F7_COMPACT { cull } else { 0 },
++        vertex_stride: info.vertex_stride_bytes(),
++        position_offset: position.map_or(0, |dword| info.vertex_offset_bytes() + dword * 4),
++    }
++}
++
++/// F7 (f7.8 mesh): the compaction programs and the layout of a slot's
++/// compaction buffer they write.
++pub(crate) struct F7Programs {
++    layout: f7mesh::Layout,
++    /// Root signature and pipeline of each pass, in order.
++    passes: [(ID3D12RootSignature, ID3D12PipelineState); 3],
++}
++
++fn f7_programs(device: &ID3D12Device, output_bytes: u64) -> Option<F7Programs> {
++    let [mask, scan, write] = f7mesh::sources();
++    Some(F7Programs {
++        layout: f7mesh::Layout::for_output(output_bytes),
++        passes: [
++            create_compact_pipeline(device, &mask, f7mesh::CONSTANTS)?,
++            create_compact_pipeline(device, &scan, f7mesh::CONSTANTS)?,
++            create_compact_pipeline(device, &write, f7mesh::CONSTANTS)?,
++        ],
++    })
++}
++
++/// Why a batched item is drawn as it is, for the `mesh_emu/f7` line:
++/// compacted, or drawn the old way because it is too large for a slot's
++/// index buffer, its pixel shader reads `SV_PrimitiveID`, its pixel inputs
++/// could not be read, it is on `LARP_MESH_EMU_INDEXED`'s path, or the
++/// programs could not be made.
++const F7_ITEM_COMPACTED: usize = 0;
++const F7_ITEM_TOO_LARGE: usize = 1;
++const F7_ITEM_PRIMITIVE_ID: usize = 2;
++const F7_ITEM_INPUTS_UNKNOWN: usize = 3;
++const F7_ITEM_INDEXED: usize = 4;
++const F7_ITEM_NO_PROGRAMS: usize = 5;
++static F7_ITEMS: [AtomicU64; 6] = [const { AtomicU64::new(0) }; 6];
++/// The primitives those items declare (an indirect item's at most: its
++/// group count is on the card).
++static F7_PRIMS: [AtomicU64; 6] = [const { AtomicU64::new(0) }; 6];
++/// Compacted items that are culled too.
++static F7_CULLED: AtomicU64 = AtomicU64::new(0);
++
++fn f7_count(items: &[PendingMeshDraw], layout: Option<f7mesh::Layout>, compacted: impl Fn(&PendingMeshDraw) -> bool, indexed: impl Fn(&PendingMeshDraw) -> bool) {
++    static SAID: [std::sync::atomic::AtomicBool; 6] = [const { std::sync::atomic::AtomicBool::new(false) }; 6];
++    for item in items {
++        let groups = if item.direct_groups == 0 { item.cap } else { item.direct_groups };
++        let reason = if compacted(item) {
++            if item.f7.cull != 0 {
++                F7_CULLED.fetch_add(1, Ordering::Relaxed);
++            }
++            F7_ITEM_COMPACTED
++        } else if layout.is_none() {
++            F7_ITEM_NO_PROGRAMS
++        } else if item.f7.why == F7_PRIMITIVE_ID {
++            F7_ITEM_PRIMITIVE_ID
++        } else if item.f7.why == F7_INPUTS_UNKNOWN {
++            F7_ITEM_INPUTS_UNKNOWN
++        } else if indexed(item) {
++            F7_ITEM_INDEXED
++        } else {
++            F7_ITEM_TOO_LARGE
++        };
++        F7_ITEMS[reason].fetch_add(1, Ordering::Relaxed);
++        F7_PRIMS[reason].fetch_add(u64::from(groups) * u64::from(item.max_primitives), Ordering::Relaxed);
++        if reason != F7_ITEM_COMPACTED && reason != F7_ITEM_NO_PROGRAMS && !SAID[reason].swap(true, Ordering::Relaxed) {
++            let why = match reason {
++                F7_ITEM_TOO_LARGE => "it declares more primitives than a slot's index buffer holds",
++                F7_ITEM_PRIMITIVE_ID => "its pixel shader reads SV_PrimitiveID, which a compacted draw numbers anew",
++                F7_ITEM_INPUTS_UNKNOWN => "its pixel shader's inputs could not be read",
++                _ => "it is drawn indexed by LARP_MESH_EMU_INDEXED's path",
++            };
++            tracing::info!(
++                groups,
++                max_primitives = item.max_primitives,
++                fits_primitives = layout.map_or(0, |l| l.max_prims),
++                indirect = item.direct_groups == 0,
++                "mesh emulation: LARP_F7_MESH_COMPACT: an item is drawn the old way, alone, as {why}; the rest of its \
++                 batch is compacted (said once for this reason)"
++            );
++        }
++    }
++}
++
++/// Every 5 s at most, while emulated mesh draws are flushed with
++/// `LARP_F7_MESH_COMPACT=1`: the `mesh_emu/frame` and `mesh_emu/f7` lines
++/// over the frames presented since the last (none while none was: a load).
++fn f7_tick() {
++    static LAST: std::sync::Mutex<Option<(std::time::Instant, u64)>> = std::sync::Mutex::new(None);
++    let Ok(mut last) = LAST.try_lock() else { return };
++    let now = std::time::Instant::now();
++    let frame = crate::queue::presented();
++    match *last {
++        None => {
++            // The counts so far belong to no window.
++            let _ = f7_take();
++            take_counts();
++            *last = Some((now, frame));
++        }
++        Some((at, from)) if now.duration_since(at).as_secs() >= 5 && frame > from => {
++            *last = Some((now, frame));
++            let frames = (frame - from) as f64;
++            f7_report(frames);
++            report(frames);
++        }
++        _ => {}
++    }
++}
++
++fn f7_take() -> ([u64; 6], [u64; 6], u64) {
++    (
++        F7_ITEMS.each_ref().map(|n| n.swap(0, Ordering::Relaxed)),
++        F7_PRIMS.each_ref().map(|n| n.swap(0, Ordering::Relaxed)),
++        F7_CULLED.swap(0, Ordering::Relaxed),
++    )
++}
++
++fn take_counts() {
++    for count in [
++        &STAT_DIRECT_BATCH, &STAT_DIRECT_IMM, &STAT_INDIRECT_BATCH, &STAT_INDIRECT_IMM, &STAT_SHADOW_SKIP,
++        &STAT_FLUSHES, &STAT_FLUSH_ITEMS, &STAT_DIRECT_GROUPS, &STAT_DIRECT_VERTS, &STAT_FAST_DIRECT,
++        &STAT_FAST_INDIRECT, &STAT_INDEXED_UNPACK, &STAT_PREP_SKIPPED, &STAT_SCOPED_BARRIERS, &STAT_GLOBAL_BARRIERS,
++    ] {
++        count.swap(0, Ordering::Relaxed);
++    }
++}
++
++/// The `mesh_emu/f7` line (before [`report`], which takes the counts it reads).
++fn f7_report(frames: f64) {
++    let (items, prims, culled) = f7_take();
++    let per = |n: u64| n as f64 / frames;
++    let old: u64 = items[1..].iter().sum();
++    let old_prims: u64 = prims[1..].iter().sum();
++    let unbatched = STAT_DIRECT_IMM.load(Ordering::Relaxed) + STAT_INDIRECT_IMM.load(Ordering::Relaxed);
++    tracing::info!(
++        "mesh_emu/f7 per frame: {:.1} batches of {:.1} items; compacted {:.1} items ({:.1} of them culled too) declaring \
++         at most {:.0} primitives; drawn the old way {:.1} batched items declaring at most {:.0} primitives ({:.1} larger \
++         than a slot's index buffer, {:.1} whose pixel shader reads SV_PrimitiveID, {:.1} whose pixel inputs could not be \
++         read, {:.1} on LARP_MESH_EMU_INDEXED's path, {:.1} with no compaction programs) and {:.1} draws not batched; the \
++         live and drawn primitives are counted on the card only, with no read-back",
++        per(STAT_FLUSHES.load(Ordering::Relaxed)),
++        per(STAT_FLUSH_ITEMS.load(Ordering::Relaxed)),
++        per(items[F7_ITEM_COMPACTED]),
++        per(culled),
++        per(prims[F7_ITEM_COMPACTED]),
++        per(old),
++        per(old_prims),
++        per(items[F7_ITEM_TOO_LARGE]),
++        per(items[F7_ITEM_PRIMITIVE_ID]),
++        per(items[F7_ITEM_INPUTS_UNKNOWN]),
++        per(items[F7_ITEM_INDEXED]),
++        per(items[F7_ITEM_NO_PROGRAMS]),
++        per(unbatched),
++    );
++}
++
++/// The three passes of `LARP_F7_MESH_COMPACT` over the items it compacts
++/// ([`crate::f7mesh`]), after their headers are made and their output is
++/// readable; their compaction buffers are left as unordered access.
++fn f7_passes(list: &crate::host::HostList, bufs: &Buffers, f7: &F7Programs, items: &[PendingMeshDraw], compacted: impl Fn(&PendingMeshDraw) -> bool) {
++    let l = &list.list;
++    let layout = f7.layout;
++    for (pass, (root, pso)) in f7.passes.iter().enumerate() {
++        if pass > 0 {
++            if scoped_barriers_enabled() {
++                scoped_uav_barriers(l, items.iter().filter(|item| compacted(item)).map(|item| &bufs.slot(item.slot_index).compact));
++                STAT_SCOPED_BARRIERS.fetch_add(1, Ordering::Relaxed);
++            } else {
++                uav_barrier_all(l);
++                STAT_GLOBAL_BARRIERS.fetch_add(1, Ordering::Relaxed);
++            }
++        }
++        // SAFETY: an open compute-capable list; every view lives in `bufs`.
++        unsafe {
++            l.SetComputeRootSignature(root);
++            l.SetPipelineState(pso);
++            for item in items.iter().filter(|item| compacted(item)) {
++                let slot = bufs.slot(item.slot_index);
++                let direct_prims = item.direct_groups.saturating_mul(item.max_primitives);
++                let consts: [u32; f7mesh::CONSTANTS as usize] = [
++                    item.max_primitives,
++                    item.group_bytes,
++                    item.max_vertices,
++                    direct_prims,
++                    item.f7.vertex_stride,
++                    item.f7.position_offset,
++                    item.f7.cull,
++                    layout.mask_offset as u32,
++                    layout.start_offset as u32,
++                    layout.max_blocks as u32,
++                    layout.max_indices(),
++                ];
++                l.SetComputeRoot32BitConstants(0, f7mesh::CONSTANTS, consts.as_ptr().cast(), 0);
++                l.SetComputeRootShaderResourceView(1, slot.output_va);
++                l.SetComputeRootUnorderedAccessView(2, slot.compact_va);
++                note_dred(list, || format!(
++                    "mesh_emu f7 compact pass={pass} slot={} out={:#x} comp={:#x} {}",
++                    slot.index, slot.output_va, slot.compact_va,
++                    item.dred_label.as_deref().unwrap_or("")
++                ));
++                if pass == 1 {
++                    l.Dispatch(1, 1, 1);
++                } else if item.direct_groups != 0 {
++                    let groups = f7mesh::blocks(direct_prims);
++                    if groups > 0 {
++                        l.Dispatch(groups, 1, 1);
++                    }
++                } else {
++                    l.ExecuteIndirect(&bufs.dispatch_sig, 1, &slot.indirect, INDIRECT_COMPACT_DISPATCH_OFFSET, None, 0);
++                }
++            }
++        }
++    }
++}
++
++/// F7 (f7.8 mesh): what the two variables do, said once when the emulation's
++/// buffers are made.
++fn f7_start_lines(f7: Option<&F7Programs>, output_bytes: u64, slots: usize) {
++    for (name, value) in ["LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL"].map(|n| (n, std::env::var(n).ok())) {
++        if let Err(why) = f7mesh::parse_switch(value.as_deref()) {
++            tracing::warn!(value = %why, "mesh emulation: {name} is not understood and is off (1 turns it on)");
++        }
++    }
++    if f7_cull_asked() && !f7_compact_enabled() {
++        tracing::warn!("mesh emulation: LARP_F7_MESH_CULL=1 does nothing without LARP_F7_MESH_COMPACT=1");
++    }
++    if !f7_compact_enabled() {
++        return;
++    }
++    let Some(f7) = f7 else {
++        tracing::warn!(
++            "mesh emulation: LARP_F7_MESH_COMPACT=1, but its three compute programs could not be compiled (D3DCompile, \
++             cs_5_1) or made: every emulated mesh draw is drawn the old way, as without it"
++        );
++        return;
++    };
++    let layout = f7.layout;
++    tracing::info!(
++        index_buffer_primitives = layout.max_prims,
++        index_buffer_mb = format_args!("{:.1}", layout.index_bytes as f64 / f64::from(1u32 << 20)),
++        slots,
++        output_mb = output_bytes >> 20,
++        "mesh emulation: LARP_F7_MESH_COMPACT=1 draws each batched emulated mesh draw with only its live triangles, in \
++         the order of the uncompacted draw (untested): after its compute pass, three passes (each block of 128 \
++         primitives' live bits; the blocks' starts, in order, in one group; the indices) and an indexed draw through \
++         ExecuteIndirect with the title's own unpack pipeline. Each slot's index buffer holds the primitives said here; \
++         an item that declares more, or whose pixel shader reads SV_PrimitiveID, is drawn the old way, alone, and \
++         counted: no batch falls back for one item. Only batched draws (LARP_MESH_EMU_BATCH not 0). The warm manifest \
++         is the same. Every 5 s while emulated mesh draws are flushed: the mesh_emu/frame and mesh_emu/f7 lines"
++    );
++    if compact_enabled() {
++        tracing::info!("mesh emulation: LARP_F7_MESH_COMPACT=1 takes the place of LARP_MESH_EMU_COMPACT=1's compaction");
++    }
++    if f7_cull_asked() {
++        tracing::info!(
++            "mesh emulation: LARP_F7_MESH_CULL=1 also leaves out, in the first pass, a live triangle the rasterizer \
++             makes no sample of (untested): all three corners outside the same clip plane (x and y within -w..w, z \
++             within 0..w unless depth clip is off), each by more than 1/65536 of its size; or, with every w above 0, two \
++             corners equal in x, y and w, or all three equal in x and w, or in y and w. Not for a pipeline that writes \
++             clip or cull distances, rasterizes conservatively or not solid, or whose position or rasterizer state the \
++             runner cannot read (a line says so once for each reason); a corner that is not finite keeps its triangle; \
++             back faces are left to the rasterizer"
++        );
++    }
++}
+ 
+ /// Maximum number of output buffer slots in the ring.
+ pub(crate) const RING: usize = 64;
+@@ -137,6 +508,8 @@ pub(crate) struct Buffers {
+     prep_compact: Option<(ID3D12RootSignature, ID3D12PipelineState)>,
+     compact: Option<(ID3D12RootSignature, ID3D12PipelineState)>,
+     pub(crate) ordered_index: Option<(ID3D12RootSignature, ID3D12PipelineState)>,
++    /// F7 (f7.8 mesh): `LARP_F7_MESH_COMPACT`'s programs, when it is set and they were made.
++    f7: Option<F7Programs>,
+     /// Permanent zeroed upload-heap (`GENERIC_READ`) buffer bound as the unused
+     /// `slot_map` SRV during direct dispatches and `single_fast` indirect draws
+     /// so `slot.slot_map` is never implicitly promoted on those paths.
+@@ -376,6 +749,8 @@ pub(crate) struct PendingMeshDraw {
+     /// Pipeline name recorded only when `LARP_D3D12_DRED=1` (`None` during normal play).
+     pub(crate) dred_label: Option<String>,
+     pub(crate) profile_label: Option<String>,
++    /// F7 (f7.8 mesh): what `LARP_F7_MESH_COMPACT` may do with it ([`f7_draw`]).
++    pub(crate) f7: F7Draw,
+ }
+ 
+ #[inline]
+@@ -629,8 +1004,19 @@ pub(crate) fn flush_batch(
+         compact_fits(bufs.compact_bytes, groups, item.max_primitives)
+     };
+     let ordered = |item: &PendingMeshDraw| bufs.ordered_index.is_some() && item.indexed_pso.is_some() && fits(item);
+-    let legacy_compact = bufs.prep_compact.is_some() && bufs.compact.is_some() && items.iter().all(fits);
+-    let indexed_draw = |item: &PendingMeshDraw| ordered(item) || legacy_compact;
++    // F7 (f7.8 mesh): each item on its own, never the whole batch.
++    let f7 = bufs.f7.as_ref();
++    let f7_item = |item: &PendingMeshDraw| {
++        let groups = if item.direct_groups == 0 { item.cap } else { item.direct_groups };
++        f7.is_some_and(|f7| item.f7.why == F7_COMPACT && f7.layout.fits(groups, item.max_primitives))
++            && item.fused_index_param.is_none() && !ordered(item)
++    };
++    let legacy_compact = f7.is_none() && bufs.prep_compact.is_some() && bufs.compact.is_some() && items.iter().all(fits);
++    let indexed_draw = |item: &PendingMeshDraw| ordered(item) || f7_item(item) || legacy_compact;
++    if f7_compact_enabled() {
++        f7_count(items, f7.map(|f7| f7.layout), f7_item, |item| ordered(item) || item.fused_index_param.is_some());
++        f7_tick();
++    }
+     let use_compact = items.iter().any(indexed_draw);
+     let needs_prep = |item: &PendingMeshDraw| item.direct_groups == 0 || (indexed_draw(item) && !ordered(item));
+     let needs_compact_prep = |item: &PendingMeshDraw| indexed_draw(item) && needs_prep(item);
+@@ -946,7 +1332,7 @@ pub(crate) fn flush_batch(
+         let max_compact_indices = ((bufs.compact_bytes - COMPACT_IB_OFFSET) / 4) as u32;
+         unsafe {
+             let mut previous_ordered = None;
+-            for item in items.iter().filter(|item| indexed_draw(item) && item.fused_index_param.is_none()) {
++            for item in items.iter().filter(|item| indexed_draw(item) && item.fused_index_param.is_none() && !f7_item(item)) {
+                 let is_ordered = ordered(item);
+                 if previous_ordered != Some(is_ordered) {
+                     let (root, pso) = if is_ordered {
+@@ -997,6 +1383,9 @@ pub(crate) fn flush_batch(
+                 }
+             }
+         }
++        if let Some(f7) = f7 && items.iter().any(f7_item) {
++            f7_passes(list, bufs, f7, items, f7_item);
++        }
+ 
+         let mut to_comp_read: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING] =
+             [None; RING];
+@@ -1021,6 +1410,7 @@ pub(crate) fn flush_batch(
+     let mut cur_gfx_pso = 0usize;
+     let mut prev_gfx: Option<&PendingMeshDraw> = None;
+     let ib_bytes = (bufs.compact_bytes - COMPACT_IB_OFFSET) as u32;
++    let f7_ib_bytes = f7.map_or(0, |f7| f7.layout.index_bytes as u32);
+     unsafe {
+         l.IASetPrimitiveTopology(
+             windows::Win32::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST,
+@@ -1087,7 +1477,7 @@ pub(crate) fn flush_batch(
+                 });
+                 let ibv = D3D12_INDEX_BUFFER_VIEW {
+                     BufferLocation: slot.compact_va + COMPACT_IB_OFFSET,
+-                    SizeInBytes: ib_bytes,
++                    SizeInBytes: if f7_item(item) { f7_ib_bytes } else { ib_bytes },
+                     Format: windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_R32_UINT,
+                 };
+                 l.IASetIndexBuffer(Some(&ibv));
+@@ -1596,6 +1986,9 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+         } else {
+             COMPACT_FALLBACK_SIZES[2]
+         };
++        if f7_compact_enabled() {
++            compact_size = compact_size.max(f7mesh::Layout::for_output(size).total);
++        }
+         for count in mesh_ring_candidates(preferred_ring) {
+             if !mesh_pool_allowed(size, compact_size, count, memory) {
+                 tracing::warn!(output_mb = size >> 20, ring = count, "mesh emulation scratch exceeds memory allowance; trying a smaller pool");
+@@ -1667,6 +2060,14 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+     } else {
+         (None, None)
+     };
++    // F7 (f7.8 mesh): its passes start from the same header as `COMPACT`'s.
++    let (prep_compact, f7) = if f7_compact_enabled() {
++        let prep = prep_compact.or_else(|| create_prep_compact_pipeline(&h.device));
++        let f7 = prep.as_ref().and_then(|_| f7_programs(&h.device, output_bytes));
++        (prep, f7)
++    } else {
++        (prep_compact, None)
++    };
+     let ordered_index = if indexed_unpack_enabled() {
+         let pipeline = create_compact_pipeline(&h.device, ORDERED_INDEX_SOURCE, 7);
+         if pipeline.is_none() {
+@@ -1699,6 +2100,7 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+         out_va_range = format_args!("{out_va_min:#x}..{out_va_max:#x}"),
+         "mesh emulation runtime buffers ready"
+     );
++    f7_start_lines(f7.as_ref(), output_bytes, slots.len());
+ 
+     Some(Buffers {
+         slots,
+@@ -1712,6 +2114,7 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+         prep_compact,
+         compact,
+         ordered_index,
++        f7,
+         dummy_srv,
+         dummy_srv_va,
+         dispatch_sig,
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 5b96a10..6ae7adc 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -235,6 +235,11 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7: which title addresses the layer says the writers of (views, copies, value writes,
+     // uploads); it changes no pipeline, translation or bind, only what is said.
+     "LARP_F7_WHO_WRITES",
++    // F7: emulated mesh draws drawn indexed with only their live triangles (with the second,
++    // without those no sample sees); the title's pipelines are made as ever, and the three
++    // compaction programs are compiled at run time and named nowhere (`crate::f7mesh`).
++    "LARP_F7_MESH_COMPACT",
++    "LARP_F7_MESH_CULL",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -797,7 +802,7 @@ mod tests {
+             "LARP_F7_DIRECT_MIN_KB", "LARP_F7_DIRECT_MAX_MB", "LARP_F7_DIRECT_MAX_HEAPS",
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+             "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO", "LARP_F7_DROP_PROGRAMS", "LARP_F7_DISPATCH_EVERY",
+-            "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES",
++            "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES", "LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+

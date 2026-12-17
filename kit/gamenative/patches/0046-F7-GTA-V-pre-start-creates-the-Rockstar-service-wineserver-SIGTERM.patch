@@ -1,0 +1,212 @@
+From 3471e75fad0439e6d61731a402b8830101d8a491 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 16:30:00 +0000
+Subject: [PATCH] F7: GTA V pre-start creates the Rockstar service; wineserver
+ ends with SIGTERM so the registry is saved
+
+The Rockstar launcher installs RockstarService.exe at every start and checks it after 5 s, while the
+install takes 9 to 15 s under FEX. A pre-start session now runs 'sc create "Rockstar Service"' for
+GTA V (271590, 3240220) and waits for it and its wineserver to exit.
+
+The environment's stop sent SIGKILL to every process, wineserver included, before 'wineserver -k'.
+Proton's wineserver saves the registry only when it exits normally, so every HKLM change of a session
+was lost. It now gets SIGTERM first (it writes system.reg and user.reg, then exits), up to 3 s.
+---
+ .../app/gamenative/f7/F7RockstarService.kt    | 77 +++++++++++++++++++
+ .../ui/screen/xserver/XServerScreen.kt        |  7 ++
+ .../java/com/winlator/core/ProcessHelper.java | 47 +++++++++++
+ .../BionicProgramLauncherComponent.java       |  3 +
+ .../GlibcProgramLauncherComponent.java        |  3 +
+ 5 files changed, 137 insertions(+)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7RockstarService.kt b/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+new file mode 100644
+index 0000000..78f4387
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+@@ -0,0 +1,77 @@
++package app.gamenative.f7
++
++import com.winlator.xenvironment.ImageFs
++import com.winlator.xenvironment.components.GuestProgramLauncherComponent
++import java.io.File
++import timber.log.Timber
++
++/**
++ * GTA V's pre-start: registers the Rockstar Game Library Service before Rockstar's launcher runs.
++ *
++ * The launcher runs `RockstarService.exe install` at every start, checks the service again after 5 s and
++ * stops with "Failed to initialize background service". Under FEX that install takes 9 to 15 s, so the
++ * check always comes too early (five runs, 11 Dec 2026). Created here, before the launcher, the service
++ * is already there when the launcher looks.
++ *
++ * The command runs in the container as its own short Wine session, like the steamhost CEG pass, then
++ * `wineserver -k` ends that session normally, which writes the registry (system.reg) to disk before the
++ * game's session starts. `sc create` on a service that already exists fails with error 1073 and changes
++ * nothing.
++ */
++object F7RockstarService {
++    /** GTA V Legacy and GTA V Enhanced. */
++    private val GTA_V_APP_IDS = setOf(271590, 3240220)
++
++    private const val SERVICE_EXE = "drive_c/Program Files/Rockstar Games/Launcher/RockstarService.exe"
++    private const val BATCH = "drive_c/f7_rockstar_service.bat"
++
++    private const val SC_CREATE =
++        "sc create \"Rockstar Service\" binPath= \"\\\"C:\\Program Files\\Rockstar Games\\Launcher\\RockstarService.exe\\\"\" " +
++            "DisplayName= \"Rockstar Game Library Service\" start= demand"
++
++    @JvmStatic
++    fun appliesTo(steamAppId: Int?): Boolean = steamAppId != null && steamAppId in GTA_V_APP_IDS
++
++    /** Runs `sc create` in the container and waits for it and the session's wineserver to exit. Never throws. */
++    @JvmStatic
++    fun createBeforeLaunch(steamAppId: Int?, imageFs: ImageFs, launcher: GuestProgramLauncherComponent) {
++        if (!appliesTo(steamAppId)) return
++        runCatching {
++            val prefix = File(imageFs.wineprefix)
++            if (!File(prefix, SERVICE_EXE).isFile) {
++                F7Trace.step("rockstar service pre-start", "skipped: RockstarService.exe is not installed yet")
++                return
++            }
++            val batch = File(prefix, BATCH)
++            batch.writeText("@echo off\r\n$SC_CREATE\r\necho f7-sc-exit=%errorlevel%\r\n")
++            F7Trace.step("rockstar service pre-start", "wine sc create \"Rockstar Service\" (start= demand)")
++            val started = System.currentTimeMillis()
++            val output = launcher.execShellCommand("wine cmd /c C:\\f7_rockstar_service.bat")
++            val exit = Regex("f7-sc-exit=(-?\\d+)").find(output ?: "")?.groupValues?.get(1) ?: "unknown"
++            val scLines = (output ?: "").lineSequence()
++                .map { it.trim() }
++                .filter { it.startsWith("[SC]") || it.contains("CreateService", ignoreCase = true) }
++                .joinToString(" | ")
++                .take(300)
++            // Ends the short session normally: SIGINT to wineserver, which writes system.reg before it exits.
++            runCatching {
++                launcher.execShellCommand("wineserver -k")
++                launcher.execShellCommand("wineserver -w")
++            }
++            val ms = System.currentTimeMillis() - started
++            val meaning = when (exit) {
++                "0" -> "created"
++                "1073" -> "already there"
++                else -> "failed"
++            }
++            F7Trace.step(
++                "rockstar service pre-start",
++                "sc exit $exit ($meaning) in $ms ms" + (if (scLines.isNotEmpty()) "; $scLines" else ""),
++            )
++            batch.delete()
++        }.onFailure {
++            Timber.w(it, "Rockstar service pre-start failed")
++            F7Trace.step("rockstar service pre-start", "failed to run: ${it.javaClass.simpleName}: ${it.message}")
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index fed1a79..0b5578d 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4803,6 +4803,13 @@ private fun setupXEnvironment(
+             if (container.isLaunchHeadlessSteam && gameSource == GameSource.STEAM && !bootToContainer) {
+                 runSteamHostCegPass(appId, imageFs, guestProgramLauncherComponent, onGameLaunchError)
+             }
++            if (!bootToContainer && gameSource == GameSource.STEAM) {
++                app.gamenative.f7.F7RockstarService.createBeforeLaunch(
++                    runCatching { ContainerUtils.extractGameIdFromContainerId(appId) }.getOrNull(),
++                    imageFs,
++                    guestProgramLauncherComponent,
++                )
++            }
+             if (guestProgramLauncherComponent is BionicProgramLauncherComponent && !bootToContainer && !testGraphics) {
+                 FossilizeManager.prepareBeforeLaunch(context, container, guestProgramLauncherComponent) { launchCancel.get() }
+             }
+diff --git a/app/src/main/java/com/winlator/core/ProcessHelper.java b/app/src/main/java/com/winlator/core/ProcessHelper.java
+index 1a74bf8..a81450a 100644
+--- a/app/src/main/java/com/winlator/core/ProcessHelper.java
++++ b/app/src/main/java/com/winlator/core/ProcessHelper.java
+@@ -56,6 +56,53 @@ public abstract class ProcessHelper {
+         Process.sendSignal(pid, SIGKILL);
+     }
+ 
++    /**
++     * Ends wineserver with SIGTERM and waits up to timeoutMs for it to exit. On SIGTERM wineserver writes the
++     * registry (system.reg, user.reg) to disk before it exits; Proton's wineserver has no timed save, so one
++     * killed with SIGKILL loses every registry change of its session. Returns how many wineservers were asked.
++     */
++    public static int stopWineserversGracefully(long timeoutMs) {
++        List<Integer> pids = listWineserverPids();
++        if (pids.isEmpty()) return 0;
++        for (int pid : pids) {
++            Process.sendSignal(pid, SIGCONT); // a paused session's wineserver would never see SIGTERM
++            Process.sendSignal(pid, SIGTERM);
++        }
++        long deadline = System.currentTimeMillis() + timeoutMs;
++        while (System.currentTimeMillis() < deadline) {
++            boolean alive = false;
++            for (int pid : pids) {
++                if (new File("/proc/" + pid).exists()) { alive = true; break; }
++            }
++            if (!alive) break;
++            try { Thread.sleep(50); } catch (InterruptedException e) { Thread.currentThread().interrupt(); break; }
++        }
++        for (int pid : pids) {
++            Log.i("ProcessHelper", "wineserver " + pid + (new File("/proc/" + pid).exists() ? " still running after SIGTERM" : " exited after SIGTERM (registry saved)"));
++        }
++        return pids.size();
++    }
++
++    /** Processes whose argv[0] ends in "wineserver". */
++    public static List<Integer> listWineserverPids() {
++        List<Integer> result = new ArrayList<>();
++        String[] all = new File("/proc").list((dir, name) -> name.matches("[0-9]+"));
++        if (all == null) return result;
++        for (String pid : all) {
++            try (FileInputStream in = new FileInputStream("/proc/" + pid + "/cmdline")) {
++                byte[] buf = new byte[512];
++                int n = in.read(buf);
++                if (n <= 0) continue;
++                int end = 0;
++                while (end < n && buf[end] != 0) end++;
++                String argv0 = new String(buf, 0, end);
++                if (argv0.equals("wineserver") || argv0.endsWith("/wineserver")) result.add(Integer.parseInt(pid));
++            }
++            catch (IOException | NumberFormatException ignored) {}
++        }
++        return result;
++    }
++
+     public static void terminateAllWineProcesses() {
+         for (String process : listRunningWineProcesses()) {
+             terminateProcess(Integer.parseInt(process));
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 00a5b4a..5e7ba22 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -191,6 +191,9 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+     @Override
+     public void stop() {
+         synchronized (lock) {
++            // Before any SIGKILL: wineserver must exit by itself to write the registry (F7, 11 Dec 2026).
++            int asked = ProcessHelper.stopWineserversGracefully(3000);
++            app.gamenative.f7.F7Trace.step("wineserver stop", asked == 0 ? "none running" : "SIGTERM to " + asked + " (writes the registry), then the usual kill");
+             if (pid != -1) {
+                 Process.killProcess(pid);
+                 Log.d("BionicProgramLauncherComponent", "Stopped process " + pid);
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
+index 250472d..66ed667 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
+@@ -83,6 +83,9 @@ public class GlibcProgramLauncherComponent extends GuestProgramLauncherComponent
+     public void stop() {
+         Log.d("GlibcProgramLauncherComponent", "Stopping...");
+         synchronized (lock) {
++            // Before any SIGKILL: wineserver must exit by itself to write the registry (F7, 11 Dec 2026).
++            int asked = ProcessHelper.stopWineserversGracefully(3000);
++            app.gamenative.f7.F7Trace.step("wineserver stop", asked == 0 ? "none running" : "SIGTERM to " + asked + " (writes the registry), then the usual kill");
+             if (pid != -1) {
+                 Process.killProcess(pid);
+                 Log.d("GlibcProgramLauncherComponent", "Stopped process " + pid);
+-- 
+2.43.0
+

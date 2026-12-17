@@ -6,8 +6,8 @@ name: F7 proton-wine build
 # containers switched to it use it. No game files are in it or touched by it. kit/wine/README.md has
 # the install steps.
 #
-# The SHA-256 check and the DirectX 12 probe (kit/wine/tools/d3d12probe, artifact f7d3d12probe) build
-# on every push that changes kit/wine. The Wine build is manual and takes one to three hours (most of
+# The SHA-256 check, the DirectX 12 probe (kit/wine/tools/d3d12probe, artifact f7d3d12probe) and the
+# setup probe (kit/wine/tools/setupprobe, artifact f7setupprobe) build on every push that changes kit/wine. The Wine build is manual and takes one to three hours (most of
 # it compiling Wine three times: arm64ec, aarch64 and i386).
 
 on:
@@ -28,6 +28,9 @@ on:
         description: "Also attach the .wcp to a prerelease of this repository, for a direct download on the phone"
         type: boolean
         default: false
+      icu_ref:
+        description: "ValveSoftware/Proton commit to take the ICU 68 libraries from (icu/icu-6.8.2-*.tar.xz); empty for a package without them"
+        default: "e91ca2be0df2cef4c230cbbc0b86604d73a0bbf6"
 
 permissions:
   contents: read
@@ -114,6 +117,48 @@ jobs:
           path: probe/
           retention-days: 30
 
+  setupprobe:
+    name: Build the setup probe (f7setupprobe.exe, 32-bit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Install the 32-bit MinGW compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-mingw-w64-i686 binutils-mingw-w64-i686
+
+      # Two copies of one program: a setup is 32-bit and may or may not carry the large-address flag,
+      # and Wine treats the two differently once WINE_LARGE_ADDRESS_AWARE=0 is set.
+      - name: Compile
+        run: |
+          set -e
+          src=compiler/kit/wine/tools/setupprobe
+          mkdir -p probe
+          flags="-O2 -Wall -Wextra -Werror -municode -mwindows -static"
+          i686-w64-mingw32-gcc $flags -o probe/f7setupprobe.exe "$src/f7setupprobe.c" -luser32
+          i686-w64-mingw32-gcc $flags -Wl,--large-address-aware -o probe/f7setupprobe-laa.exe "$src/f7setupprobe.c" -luser32
+          for exe in f7setupprobe f7setupprobe-laa; do
+            i686-w64-mingw32-objdump -p "probe/$exe.exe" | grep -E 'file format|DLL Name|large address' || true
+          done
+          i686-w64-mingw32-objdump -p probe/f7setupprobe-laa.exe | grep -q 'large address aware' \
+            || { echo "f7setupprobe-laa.exe lacks the large-address flag"; exit 1; }
+          if i686-w64-mingw32-objdump -p probe/f7setupprobe.exe | grep -q 'large address aware'; then
+            echo "f7setupprobe.exe carries the large-address flag"; exit 1
+          fi
+          cp "$src/README.md" probe/README.md
+          (cd probe && sha256sum f7setupprobe.exe f7setupprobe-laa.exe | tee SHA256SUMS)
+
+      - name: Upload the probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: f7setupprobe
+          path: probe/
+          retention-days: 30
+
   build:
     name: Build proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp
     if: github.event_name == 'workflow_dispatch'
@@ -123,6 +168,7 @@ jobs:
     env:
       VERSION_CODE: ${{ inputs.version_code }}
       PREFIX_PACK_REF: ${{ inputs.prefix_pack_ref }}
+      ICU_REF: ${{ inputs.icu_ref }}
       PROTON_VERSION: "11.0-2"
     steps:
       - name: Free disk space
@@ -289,6 +335,56 @@ jobs:
         working-directory: wine
         run: bash build-scripts/build-step-arm64ec.sh --install
 
+      # Wine's icu.dll only forwards to ICU 68 (icuuc68.dll, icuin68.dll, data in icudt68.dll). Proton ships
+      # those as prebuilt Windows libraries (icu/ in ValveSoftware/Proton, Unicode licence) in lib/wine/icu and
+      # its launcher script links them into each prefix. GameNative starts bin/wine directly, and builds a
+      # package's base prefix by copying every file of lib/wine/aarch64-windows into system32 and of
+      # lib/wine/i386-windows into syswow64 (ContainerManager.extractCommonDlls). So the libraries go there:
+      # the base prefix then holds them, and every container of this package sees them. Wine itself ignores
+      # them in those folders (they are not builtins) and loads the copies in the prefix as native libraries.
+      # Without them (icu_ref empty) patch 0026 keeps the forwarder from loading, and .NET uses Windows NLS.
+      - name: Add the ICU 68 libraries (from ValveSoftware/Proton)
+        if: env.ICU_REF != ''
+        run: |
+          set -e
+          out="$HOME/compiled-files-aarch64"
+          objdump="$HOME/toolchains/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64/bin/llvm-objdump"
+          work="$RUNNER_TEMP/icu"; mkdir -p "$work"; cd "$work"
+          base="https://raw.githubusercontent.com/ValveSoftware/Proton/$ICU_REF/icu"
+          for f in icu-6.8.2-x86_64.tar.xz icu-6.8.2-x86.tar.xz LICENSE; do
+            wget -q --tries=4 --waitretry=15 "$base/$f" -O "$f"
+          done
+          sha256sum -c - <<'SUMS'
+          5fc3a5cf3af42d96f11c59db3033401ebd9488a2807175dd1931c873ca9a3387  icu-6.8.2-x86_64.tar.xz
+          baca946cfcd542ef6db86193660dfd65040673ce293ee46ad9442fdd3286b640  icu-6.8.2-x86.tar.xz
+          SUMS
+          put() {  # tarball, folder under lib/wine, the machine llvm-objdump must report
+            mkdir -p "$work/$2"
+            tar --no-same-owner -xf "$1" -C "$work/$2"
+            for dll in icuuc68.dll icuin68.dll icudt68.dll; do
+              [ -f "$work/$2/$dll" ] || { echo "$1 holds no $dll"; exit 1; }
+              [ ! -e "$out/lib/wine/$2/$dll" ] || { echo "the Wine build already has $2/$dll"; exit 1; }
+              "$objdump" -f "$work/$2/$dll" | grep -q "$3" || { echo "$2/$dll is not $3 code"; "$objdump" -f "$work/$2/$dll"; exit 1; }
+              install -m 644 "$work/$2/$dll" "$out/lib/wine/$2/$dll"
+            done
+            [ -f "$out/lib/wine/$2/icu.dll" ] || { echo "no icu.dll in $2: nothing forwards to ICU 68 there"; exit 1; }
+          }
+          put icu-6.8.2-x86_64.tar.xz aarch64-windows x86-64
+          put icu-6.8.2-x86.tar.xz i386-windows i386
+          # every library icu.dll forwards to is now beside it
+          for dir in aarch64-windows i386-windows; do
+            strings -n 6 "$out/lib/wine/$dir/icu.dll" | grep -oE '^icu[a-z]+[0-9]+\.' | sort -u | tee "$work/$dir.forwards"
+            while read -r lib; do
+              [ -f "$out/lib/wine/$dir/${lib}dll" ] || { echo "$dir/icu.dll forwards to ${lib}dll, which is missing"; exit 1; }
+            done < "$work/$dir.forwards"
+            [ -s "$work/$dir.forwards" ] || { echo "found no forward in $dir/icu.dll"; exit 1; }
+          done
+          mkdir -p "$out/share/doc/icu"
+          install -m 644 LICENSE "$out/share/doc/icu/LICENSE"
+          echo "ICU 68.2 from ValveSoftware/Proton $ICU_REF: icuuc68.dll, icuin68.dll, icudt68.dll (x86_64 and x86); licence in share/doc/icu/LICENSE" \
+            | tee "$out/share/doc/icu/SOURCE"
+          du -sh "$out/lib/wine/aarch64-windows" "$out/lib/wine/i386-windows"
+
       - name: Check that the patched code is in the build
         run: |
           set -e
@@ -301,11 +397,62 @@ jobs:
             grep -c 'image_name.drive_case_fixed' "$kb" >/dev/null || { echo "no f7diag events in $kb"; exit 1; }
             grep -c 'union_choice' "$out/lib/wine/$dir/wintrust.dll" >/dev/null || { echo "no verify event in $dir/wintrust.dll"; exit 1; }
             grep -c 'dll.load' "$kb" >/dev/null || { echo "no dll.load event in $kb"; exit 1; }
+            grep -c 'pe_arch' "$kb" >/dev/null || { echo "no pe_arch field in $kb"; exit 1; }
+            grep -c 'process.env' "$kb" >/dev/null || { echo "no process.env event in $kb"; exit 1; }
             grep -c 'msgbox.show' "$out/lib/wine/$dir/user32.dll" >/dev/null || { echo "no msgbox event in $dir/user32.dll"; exit 1; }
+            grep -c 'process.memory' "$kb" >/dev/null || { echo "no process.memory event in $kb (patch 0016)"; exit 1; }
+            grep -c 'ram_cap_mb' "$kb" >/dev/null || { echo "no memory limit in $kb's process.memory (patch 0017)"; exit 1; }
+            grep -c 'host_cpus' "$kb" >/dev/null || { echo "no host processor count in $kb's process.memory (patch 0018)"; exit 1; }
+            grep -c 'fex_app_file' "$kb" >/dev/null || { echo "no FEX file check in $kb's process.start (patch 0018)"; exit 1; }
+            grep -c 'sync.cs_timeout' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no lock-wait event in $dir/ntdll.dll (patch 0017)"; exit 1; }
+            grep -c 'dll.forward_fail' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no forward-failure event in $dir/ntdll.dll (patch 0026)"; exit 1; }
+            grep -c 'dll.icu_hidden' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no ICU guard in $dir/ntdll.dll (patch 0026)"; exit 1; }
+            grep -c 'size_bytes' "$kb" >/dev/null || { echo "no size_bytes in $kb's section.anon (patch 0026)"; exit 1; }
+            # the variable names are wide strings in the DLL: read them as UTF-16
+            strings -el "$kb" | grep -c 'DOTNET_SYSTEM_GLOBALIZATION_USENLS' >/dev/null || { echo "no .NET globalization variable in $kb's process.env (patch 0026)"; exit 1; }
+            grep -c '"frames":' "$kb" >/dev/null || { echo "no caller frames in $kb's exception.unhandled (patch 0027)"; exit 1; }
+            strings -el "$kb" | grep -c 'WINE_F7_CONSOLE_LOG' >/dev/null || { echo "no console log variable in $kb (patch 0029)"; exit 1; }
+            grep -c 'audio\.' "$kb" >/dev/null || { echo "no audio events kept past the limit in $kb (patch 0030)"; exit 1; }
+            grep -c 'exception.code' "$kb" >/dev/null || { echo "no code-byte event in $kb (patch 0031)"; exit 1; }
+            strings -el "$kb" | grep -c 'WINE_F7_CODE_BYTES' >/dev/null || { echo "no code-byte switch in $kb (patch 0031)"; exit 1; }
+            grep -c 'WINE_F7_CODE_AT' "$kb" >/dev/null || { echo "no named code places in $kb (patch 0031)"; exit 1; }
+            grep -c 'spatial.begin' "$out/lib/wine/$dir/mmdevapi.dll" >/dev/null || { echo "no spatial audio events in $dir/mmdevapi.dll (patch 0030)"; exit 1; }
+            strings -el "$out/lib/wine/$dir/mmdevapi.dll" | grep -c 'WINE_F7_AUDIO_STRICT' >/dev/null || { echo "no strict switch in $dir/mmdevapi.dll (patch 0030)"; exit 1; }
+            grep -c 'WINE_F7_SPATIAL_FRAMES' "$out/lib/wine/$dir/mmdevapi.dll" >/dev/null || { echo "no spatial frame cap in $dir/mmdevapi.dll (patch 0032)"; exit 1; }
+            grep -c 'buffer_frames' "$out/lib/wine/$dir/mmdevapi.dll" >/dev/null || { echo "no buffer_frames in $dir/mmdevapi.dll (patch 0032)"; exit 1; }
+            pso=$(find "$out/lib/wine" -name winepulse.so | head -1)
+            [ -n "$pso" ] && grep -c 'WINE_F7_PULSE_PERIOD_MS' "$pso" >/dev/null || { echo "no F7 period in winepulse.so (patch 0033)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
+          # patch 0027: the x64-to-ARM context conversion lives in the ARM64EC side only
+          grep -c 'F7 context:' "$out/lib/wine/aarch64-windows/ntdll.dll" >/dev/null || { echo "no AVX-block guard in aarch64 ntdll.dll (patch 0027)"; exit 1; }
+          # patch 0028: the unwinder leaves the AVX area alone for an x64 caller
+          grep -c 'F7 context: unwinding' "$out/lib/wine/aarch64-windows/ntdll.dll" >/dev/null || { echo "no unwinder guard in aarch64 ntdll.dll (patch 0028)"; exit 1; }
+          # patch 0021: the setup resume lives in the 32-bit side only (unarc.dll is 32-bit)
+          grep -c 'resume.check' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no setup resume in i386 kernelbase.dll (patch 0021)"; exit 1; }
+          grep -c 'F7UnarcRegister' "$out/lib/wine/i386-windows/ntdll.dll" >/dev/null || { echo "no FreeArcExtract hook in i386 ntdll.dll (patch 0021)"; exit 1; }
+          # patch 0022: calls without -o+, reasons for a call not picked up, the cost of what is left
+          grep -c 'ideal_mb' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no resume cost report in i386 kernelbase.dll (patch 0022)"; exit 1; }
+          # patch 0023: FitGirl's CRC-32, and the -o- pick-up when more files are left than unarc.dll takes by name
+          grep -c "FitGirl's" "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no FitGirl CRC in i386 kernelbase.dll (patch 0023)"; exit 1; }
+          grep -c '"keep":true' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no -o- pick-up in i386 kernelbase.dll (patch 0023)"; exit 1; }
+          # patch 0024: what was the same is not written again, and an unpacking that missed its own end is ended
+          grep -c 'resume.spot' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no exact-spot report in i386 kernelbase.dll (patch 0024)"; exit 1; }
+          grep -c 'resume.unstuck' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no watch for unarc.dll's missed end in i386 kernelbase.dll (patch 0024)"; exit 1; }
+          grep -c 'resume.unpacker' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no report of the unpacker's kind in i386 kernelbase.dll (patch 0024)"; exit 1; }
+          grep -c 'WINE_F7_KEEP' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no keep-what-is-there file layer in ntdll.so (patch 0024)"; exit 1; }
+          grep -c 'WINE_F7_AHEAD' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no read-ahead for drive reads in ntdll.so (patch 0024)"; exit 1; }
+          echo "i386-windows: kernelbase and ntdll carry the setup resume"
           grep -c 'rockstar games' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no launcher Direct3D default in ntdll.so"; exit 1; }
           echo "aarch64-unix/ntdll.so carries the launcher Direct3D default"
+          grep -c 'WINE_F7_MAX_PHYS_RAM_MB' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no memory limit in ntdll.so (patch 0017)"; exit 1; }
+          echo "aarch64-unix/ntdll.so carries the limit on reported memory"
+          # patch 0016: the server keeps anonymous mappings in memory, by the system call itself
+          # (the C library of API level 28 has no memfd_create)
+          ws=$(find "$out" -type f -name wineserver | head -1)
+          [ -n "$ws" ] || { echo "no wineserver in $out"; exit 1; }
+          grep -c 'F7: anonymous mappings are kept in memory' "$ws" >/dev/null || { echo "no memfd path in $ws"; exit 1; }
+          echo "$ws carries the memfd path"
           for dll in rsaenh bcrypt; do
             if "$objdump" -d "$out/lib/wine/aarch64-windows/$dll.dll" > "$RUNNER_TEMP/$dll.txt" 2>&1; then
               n=$(grep -cE 'sha256(h|h2|su0|su1)' "$RUNNER_TEMP/$dll.txt" || true)
@@ -325,12 +472,14 @@ jobs:
           wget -q "https://github.com/GameNative/bionic-prefix-files/raw/$PREFIX_PACK_REF/prefixPack-arm64ec-11.txz" \
             -O "$out/prefixPack.txz"
           patches=$(cd compiler/kit/wine/patches && ls *.patch | sed 's/^[0-9]*-//; s/\.patch$//' | paste -sd ';' -)
+          if [ -f "$out/lib/wine/aarch64-windows/icuuc68.dll" ]; then ICU_NOTE="included (ValveSoftware/Proton ${ICU_REF::12})"
+          else ICU_NOTE="not included, so icu.dll is kept from loading"; fi
           cat > "$out/profile.json" <<EOF
           {
             "type": "Proton",
             "versionName": "$PROTON_VERSION-arm64ec",
             "versionCode": $VERSION_CODE,
-            "description": "F7: GameNative Proton $PROTON_VERSION arm64ec ($BASE_REF) with the Compiler kit's Wine patches: lowercase drive letters in QueryFullProcessImageNameW (Rockstar Games Launcher service), ARMv8 SHA-256 in rsaenh/bcrypt, and an event log (WINE_F7_EVENTLOG). Built from ClockworkBlack/Compiler ${GITHUB_SHA::12}.",
+            "description": "F7: GameNative Proton $PROTON_VERSION arm64ec ($BASE_REF) with the Compiler kit's Wine patches: lowercase drive letters in QueryFullProcessImageNameW (Rockstar Games Launcher service), ARMv8 SHA-256 in rsaenh/bcrypt, and an event log (WINE_F7_EVENTLOG). ICU 68: $ICU_NOTE. Built from ClockworkBlack/Compiler ${GITHUB_SHA::12}.",
             "files": [],
             "wine": {
               "binPath": "bin",
@@ -349,6 +498,7 @@ jobs:
             echo "patched tree: $WINE_COMMIT"
             echo "patches: $patches"
             echo "prefixPack: GameNative/bionic-prefix-files $PREFIX_PACK_REF"
+            echo "ICU 68: $ICU_NOTE"
             echo "compiler: $GITHUB_SHA"
             echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } > build-info.txt
@@ -356,6 +506,10 @@ jobs:
           cat build-info.txt SHA256SUMS
           ls -la "$name.wcp"
           tar -I zstd -tf "$name.wcp" | grep -E '^(profile.json|prefixPack.txz|lib/wine/aarch64-windows/kernelbase.dll)$'
+          if [ -n "$ICU_REF" ]; then
+            n=$(tar -I zstd -tf "$name.wcp" | grep -cE '^lib/wine/(aarch64|i386)-windows/icu(uc|in|dt)68\.dll$')
+            [ "$n" = 6 ] || { echo "the package holds $n of the 6 ICU 68 libraries"; exit 1; }
+          fi
           echo "WCP_NAME=$name" >> "$GITHUB_ENV"
 
       - name: Upload the package
@@ -372,7 +526,7 @@ jobs:
   release:
     name: Attach the .wcp to a prerelease
     if: github.event_name == 'workflow_dispatch' && inputs.publish_release
-    needs: [build, d3d12probe]
+    needs: [build, d3d12probe, setupprobe]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -384,6 +538,10 @@ jobs:
         with:
           name: f7d3d12probe
           path: probe
+      - uses: actions/download-artifact@v4
+        with:
+          name: f7setupprobe
+          path: setupprobe
       - name: Create the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
@@ -392,4 +550,5 @@ jobs:
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "F7 Proton 11.0-2 arm64ec ${{ inputs.version_code }} (test build)" \
             --notes-file build-info.txt \
-            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS probe/f7d3d12probe.exe
+            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS probe/f7d3d12probe.exe \
+            setupprobe/f7setupprobe.exe setupprobe/f7setupprobe-laa.exe

@@ -1,0 +1,712 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 04:10:00 +0000
+Subject: [PATCH] F7: stage the runner's FidelityFX DLLs, put VKD3D-Proton 3.2
+ relax_wave_size in the prefix, version 1.4.2
+
+- F7Runner.prepare (every launch): where a program is a DirectX 12 FSR runner
+  (LARP_FSR_PATH set, vodka.exe, or amd_fidelityfx_* beside it), copies
+  amd_fidelityfx_upscaler_dx12.dll and amd_fidelityfx_framegeneration_dx12.dll
+  (x86-64, non-empty) from anywhere on the game's drive into the program's
+  folder and LARP_FSR_PATH, with their folder's companions; d3dcompiler_47.dll
+  and SDL3.dll from sibling folders; checks msvcp140, vcruntime140,
+  vcruntime140_1, concrt140 and d3dcompiler_47 in the prefix and drops a
+  32-bit copy in the overlay's upper layer where the lower one is right;
+  removes 00000000-0000-0000-0000-000000000000.dmp under LARP_DATA_DIR/*/temp.
+  Nothing is bundled: only the owner's own copies are staged.
+- F7Runner.syncVkd3d (every start, after GameNative's DLLs): on VKD3D 3.2,
+  puts this repository's relax_wave_size build (x64 or ARM64X, matching what
+  is in system32; fetched and SHA-256-checked once) over d3d12.dll and
+  d3d12core.dll by SHA-256, so an existing container needs no wipe. Off per
+  game in Graphics parts. F7DxFresh leaves it alone.
+- f7diag: a dll.load_fail line names whether the file exists, its machine
+  and the imports that are missing beside it.
+- versionName 1.4.2 (versionCode 29); the code is still GameNative c1dc119.
+---
+ app/build.gradle.kts                          |   4 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |   5 +-
+ .../java/app/gamenative/f7/F7DiagRules.kt     |   3 +-
+ .../main/java/app/gamenative/f7/F7DxFresh.kt  |   2 +
+ .../main/java/app/gamenative/f7/F7Graphics.kt |  13 +-
+ .../java/app/gamenative/f7/F7GraphicsRules.kt |  21 +-
+ .../main/java/app/gamenative/f7/F7Runner.kt   | 245 ++++++++++++++++++
+ .../java/app/gamenative/f7/F7RunnerRules.kt   | 148 +++++++++++
+ .../ui/screen/xserver/XServerScreen.kt        |   2 +
+ .../BionicProgramLauncherComponent.java       |   2 +
+ .../app/gamenative/f7/F7RunnerRulesTest.kt    |  96 +++++++
+ 11 files changed, 533 insertions(+), 8 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Runner.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 7a0a80750..c506249cc 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 28
+-        versionName = "1.4.1"
++        versionCode = 29
++        versionName = "1.4.2"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index 7e252becf..973bc3c76 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -599,7 +599,10 @@ object F7Diag {
+         fun strings(key: String): List<String> = meta.optJSONArray(key)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
+         val env = meta.optJSONObject("env")?.let { o -> o.keys().asSequence().associateWith { o.optString(it) } }.orEmpty().toMutableMap()
+         repeat(meta.optInt("box64")) { env["BOX64_$it"] = "" }
+-        val guest = events(File(d, EVENTS)).filter { it["sid"] == null || it["sid"] == d.name }
++        val guest = events(File(d, EVENTS)).filter { it["sid"] == null || it["sid"] == d.name }.map { e ->
++            // F7Runner: whether a library that failed to load exists, and which of its imports are missing.
++            if (e["ev"] == "dll.load_fail") F7Runner.explainLoadFail(e["name"]?.toString().orEmpty())?.let { e + ("why" to it) } ?: e else e
++        }
+         val notes = ArrayList<String>()
+         val hostEvents = events(File(d, HOST))
+         hostEvents.filter { it["ev"] == "host.trim_memory" }.let { if (it.isNotEmpty()) notes += "Android asked this app to trim memory ${it.size} time(s) (highest level ${it.maxOf { e -> (e["level"] as? Long) ?: 0L }})" }
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index 849aaa356..e913f5ec5 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -388,7 +388,8 @@ object F7DiagRules {
+             out += "- +${secs(it.n("dt_ms"))} `${cell(it.s("exe"), 30)}` could not start `${cell(it.s("app").ifEmpty { it.s("cmdline") }, 120)}` in `${cell(it.s("cwd_win"), 60)}`: error ${it.s("error")}"
+         }
+         dllFails.groupBy { it.s("name").lowercase(Locale.US) }.entries.take(12).forEach { (_, l) ->
+-            out += "- library not loaded: `${cell(l.first().s("name"), 80)}` (error ${l.first().s("error")}) by ${l.map { it.s("exe") }.distinct().take(3).joinToString(", ")}"
++            out += "- library not loaded: `${cell(l.first().s("name"), 80)}` (error ${l.first().s("error")}) by ${l.map { it.s("exe") }.distinct().take(3).joinToString(", ")}" +
++                l.first().s("why").let { if (it.isEmpty()) "" else "; $it" }
+         }
+         exceptions.take(8).forEach { e ->
+             out += "- +${secs(e.n("dt_ms"))} `${cell(e.s("exe"), 30)}` ${e.s("ev")}: " + cell(e.filterKeys { it !in setOf("t", "sid", "dt_ms", "pid", "tid", "ppid", "upid", "exe", "src", "ev") }.entries.joinToString(", ") { "${it.key}=${it.value}" }, 200)
+diff --git a/app/src/main/java/app/gamenative/f7/F7DxFresh.kt b/app/src/main/java/app/gamenative/f7/F7DxFresh.kt
+index 3d6a2c69e..a023c81c7 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DxFresh.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DxFresh.kt
+@@ -25,6 +25,8 @@ object F7DxFresh {
+     fun stale(context: Context, container: Container, dxwrapper: String, contentsManager: ContentsManager): Boolean {
+         if (!context.packageName.endsWith(".f7")) return false
+         if (!dxwrapper.startsWith("vkd3d-") && !dxwrapper.startsWith("dxvk-")) return false
++        // F7Runner.syncVkd3d puts the F7 3.2 build over the packaged one and checks it by SHA-256 itself.
++        if (dxwrapper.startsWith("vkd3d-") && F7Runner.relaxWanted(container)) return false
+         return runCatching {
+             val profile = contentsManager.getProfileByEntryName(dxwrapper)
+             if (profile != null) {
+diff --git a/app/src/main/java/app/gamenative/f7/F7Graphics.kt b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+index 4e5073fbc..b28c870b1 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Graphics.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+@@ -117,6 +117,7 @@ object F7Graphics {
+             val items = F7GraphicsRules.parts.map { it.title } + listOf(
+                 "Back to VKD3D 3.1 and DXVK 2.4.1-gplasync (GameNative's defaults)",
+                 "VKD3D-Proton switches (VKD3D_CONFIG)…",
++                "relax_wave_size on VKD3D 3.2 for this game: " + (if (container.getExtra(F7Runner.EXTRA_RELAX, "") == "off") "OFF (tap to turn on)" else "on (tap to turn off)"),
+                 "Wrapper archives, for every game… (now: ${F7GraphicsRules.wrapperSetWords(wrapperSet(context))})",
+                 "What the next Play gets",
+             )
+@@ -128,7 +129,13 @@ object F7Graphics {
+                         which < n -> usePart(context, appId, F7GraphicsRules.parts[which])
+                         which == n -> change(context, appId) { c -> backToDefaults(context, c) }
+                         which == n + 1 -> showSwitches(context, activity, appId, container)
+-                        which == n + 2 -> showWrappers(context, activity)
++                        which == n + 2 -> change(context, appId) { c ->
++                            val off = c.getExtra(F7Runner.EXTRA_RELAX, "") != "off"
++                            c.putExtra(F7Runner.EXTRA_RELAX, if (off) "off" else null); c.saveData()
++                            if (off) "relax_wave_size off for this game: VKD3D 3.2 as packaged from the next Play (a [WaveSize(32)] shader is refused again)."
++                            else "relax_wave_size on for this game: the F7 VKD3D 3.2 build from the next Play."
++                        }
++                        which == n + 3 -> showWrappers(context, activity)
+                         else -> AlertDialog.Builder(activity).setTitle("The next Play gets").setMessage(details(context, container)).setPositiveButton("Close", null).show()
+                     }
+                 }
+@@ -186,7 +193,7 @@ object F7Graphics {
+     }
+ 
+     /** Fetches and installs a part; null when it is installed, else the words for the owner. */
+-    private suspend fun install(context: Context, part: F7GraphicsRules.Part): String? {
++    internal suspend fun install(context: Context, part: F7GraphicsRules.Part): String? {
+         val contentType = if (part.type == F7GraphicsRules.VKD3D) ContentProfile.ContentType.CONTENT_TYPE_VKD3D else ContentProfile.ContentType.CONTENT_TYPE_DXVK
+         if (part.url == null) {
+             val key = if (part.type == F7GraphicsRules.VKD3D) ManifestContentTypes.VKD3D else ManifestContentTypes.DXVK
+@@ -202,7 +209,7 @@ object F7Graphics {
+             val sum = sha256(file)
+             if (!sum.equals(part.sha256, ignoreCase = true)) {
+                 F7Trace.step(TAG, "${part.id}: ${part.url}: sha256 $sum is not ${part.sha256}: not installed")
+-                return "${part.verName} not installed: the file on the hub is not the one that was read on 14 Dec (its SHA-256 differs). Nothing changed."
++                return "${part.verName} not installed: the downloaded file is not the one this app knows (its SHA-256 differs). Nothing changed."
+             }
+             val manager = ContentsManager(context)
+             val (profile, reason, error) = ManifestInstaller.extractContent(manager, Uri.fromFile(file))
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index 2955f8e17..b09542b70 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -61,7 +61,26 @@ object F7GraphicsRules {
+         ),
+     )
+ 
+-    fun part(id: String): Part? = parts.firstOrNull { it.id == id }
++    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax-9320-run12"
++
++    /**
++     * VKD3D-Proton 3.2 with relax_wave_size (kit/vkd3d/patches-3.2, built by f7-vkd3d.yml run 12 on 15 Dec 2026).
++     * F7Runner.syncVkd3d puts the one that matches the container's 3.2 over it on every start; the menu can also pick it.
++     */
++    val relaxParts = listOf(
++        Part(
++            "vkd3d32relax", VKD3D, "3.2-f7relax", "VKD3D-Proton 3.2 F7 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64 instead of being refused)",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax-x64-9320.wcp",
++            "652f1d71d3bacad8b11cd032b9eb5dea8178b349033d7e5a407d90694f6eef87", false,
++        ),
++        Part(
++            "vkd3d32relaxec", VKD3D, "3.2-f7relax-arm64x", "VKD3D-Proton 3.2 F7 · ARM64X, relax_wave_size. Untested here",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax-arm64x-9320.wcp",
++            "f53fd853a8923c235965c4b44a6d92665cf95e278e6eae57c0eeafd49974b6c9", true,
++        ),
++    )
++
++    fun part(id: String): Part? = (parts + relaxParts).firstOrNull { it.id == id }
+ 
+     /** The dxwrapperConfig key a part's version goes into. */
+     fun configKey(type: String): String = if (type == VKD3D) "vkd3dVersion" else "version"
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+new file mode 100644
+index 000000000..e874abe7a
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -0,0 +1,245 @@
++package app.gamenative.f7
++
++import android.content.Context
++import com.winlator.container.Container
++import com.winlator.container.ContainerFiles
++import com.winlator.contents.ContentProfile
++import com.winlator.contents.ContentsManager
++import com.winlator.core.KeyValueSet
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++import java.io.RandomAccessFile
++import java.security.MessageDigest
++
++/**
++ * F7 build: the pieces a runner of console builds (LARP and its kind) needs before it starts, and the patched
++ * VKD3D-Proton 3.2 that lets an Adreno run [WaveSize(32)] shaders (report 19, kit/vkd3d).
++ *
++ *  - [prepare], before every start: stages AMD's FidelityFX DirectX 12 DLLs where the runner looks (LARP_FSR_PATH
++ *    and beside its program) from the owner's own copies elsewhere on the game's drive, checks the 64-bit runtime
++ *    DLLs they import (an empty or 32-bit copy in the container's own layer is taken away when the base has a good
++ *    one), and removes the runner's stale crash dump. Nothing is bundled or downloaded: only files already on A:.
++ *  - [syncVkd3d], after GameNative has put its DirectX DLLs in place: in a container on VKD3D-Proton 3.2, puts the
++ *    F7 build (relax_wave_size, on by default) in its place, fetched once from this repository's prerelease and
++ *    checked by SHA-256. Off for a game: Graphics parts… › relax_wave_size.
++ *  - [explainLoadFail], for ai-summary.md: whether a library that failed to load (error 126) exists, and which
++ *    of its imports cannot be found.
++ */
++object F7Runner {
++    const val EXTRA_RELAX = "f7Vkd3dRelax"
++    private const val TAG = "F7 vkd3d"
++
++    @Volatile private var dosdevices: File? = null
++    @Volatile private var system32: File? = null
++
++    private fun unixOf(container: Container, win: String): File? = F7RunnerRules.splitWin(win)?.let { (drive, rest) ->
++        File(container.rootDir, ".wine/dosdevices/$drive:" + if (rest.isEmpty()) "" else "/$rest")
++    }
++
++    private fun head(file: File, bytes: Int = 64 * 1024): ByteArray = runCatching {
++        RandomAccessFile(file, "r").use { f -> ByteArray(minOf(bytes.toLong(), f.length()).toInt()).also { f.readFully(it) } }
++    }.getOrDefault(ByteArray(0))
++
++    private fun machine(file: File): Int = if (file.isFile) F7RunnerRules.machine(head(file)) else -1
++
++    /** Called by the launcher with the final environment, before Wine starts. */
++    @JvmStatic
++    fun prepare(context: Context, container: Container?, envVars: EnvVars, guestExecutable: String?) {
++        if (!context.packageName.endsWith(".f7") || container == null) return
++        runCatching {
++            dosdevices = File(container.rootDir, ".wine/dosdevices")
++            system32 = File(container.rootDir, ".wine/drive_c/windows/system32")
++            val env = envVars.toStringArray().mapNotNull { e -> e.indexOf('=').takeIf { it > 0 }?.let { e.substring(0, it) to e.substring(it + 1) } }.toMap()
++            cleanDumps(container, env)
++            val win = F7RunnerRules.programPath(guestExecutable.orEmpty()) ?: return
++            val exe = unixOf(container, win) ?: return
++            val exeDir = exe.parentFile ?: return
++            val beside = exeDir.list()?.toList().orEmpty()
++            if (!F7RunnerRules.isRunner(env, exe.name, beside)) return
++            stage(container, env, win, exeDir)
++            runtimes(container)
++        }.onFailure { F7Trace.step("F7 fsr", "not checked: ${it.message ?: it.javaClass.simpleName}") }
++    }
++
++    private fun stage(container: Container, env: Map<String, String>, win: String, exeDir: File) {
++        val drive = F7RunnerRules.splitWin(win)?.first ?: return
++        val root = File(container.rootDir, ".wine/dosdevices/$drive:")
++        val fsrDir = env["LARP_FSR_PATH"]?.takeIf { it.isNotBlank() }?.let { unixOf(container, it) }
++        fsrDir?.mkdirs()
++        val targets = listOfNotNull(exeDir, fsrDir).distinctBy { runCatching { it.canonicalPath }.getOrDefault(it.path) }
++        val staged = ArrayList<String>()
++        val missing = ArrayList<String>()
++        for (name in F7RunnerRules.fsrDlls) {
++            val need = targets.filter { t -> val f = File(t, name); !F7RunnerRules.serves(f.length(), machine(f)) }
++            if (need.isEmpty()) continue
++            val found = find(root, name)
++            val src = F7RunnerRules.pick(found)
++            if (src == null) { missing += name; continue }
++            for (t in need) {
++                val dst = File(t, name)
++                if (runCatching { File(src.path).copyTo(dst, overwrite = true) }.isSuccess) staged += "$name -> ${t.name}/"
++            }
++            // The companions of the folder the FidelityFX DLL came from, where the program's folder lacks them.
++            val from = File(src.path).parentFile
++            val more = (from?.listFiles()?.map { it.name }.orEmpty().filter { it.lowercase().startsWith("amd_fidelityfx_") && it.lowercase().endsWith(".dll") } +
++                F7RunnerRules.companions).distinct()
++            for (c in more) {
++                val s = File(from, c)
++                val d = File(exeDir, c)
++                if (s.isFile && s.length() > 0 && !d.exists() && machine(s) == F7RunnerRules.MACHINE_X64 &&
++                    runCatching { s.copyTo(d) }.isSuccess) staged += "$c -> ${exeDir.name}/"
++            }
++        }
++        // d3dcompiler_47.dll and SDL3.dll from the program's sibling folders, where its own lacks them.
++        for (c in listOf("d3dcompiler_47.dll", "SDL3.dll")) {
++            val d = File(exeDir, c)
++            if (d.exists()) continue
++            val s = exeDir.parentFile?.listFiles()?.filter { it.isDirectory && it != exeDir }?.map { File(it, c) }
++                ?.firstOrNull { it.isFile && it.length() > 0 && machine(it) == F7RunnerRules.MACHINE_X64 } ?: continue
++            if (runCatching { s.copyTo(d) }.isSuccess) staged += "$c -> ${exeDir.name}/ (from ${s.parentFile?.name}/)"
++        }
++        F7Trace.step("F7 fsr", F7RunnerRules.stagedLine(staged, exeDir.path, fsrDir?.path) +
++            (if (missing.isEmpty()) "" else "; NOT on the game's drive: ${missing.joinToString(", ")} (put the runner's FidelityFX DLLs anywhere on A: and start again)"))
++        if (missing.isNotEmpty()) runCatching {
++            app.gamenative.ui.util.SnackbarManager.show("${missing.joinToString(" and ")} not found on the game's drive: the runner will fall back to the game's own FidelityFX code.")
++        }
++    }
++
++    /** Copies of [name] under the drive's root, three folders deep at most, in at most 4,000 folders. */
++    private fun find(root: File, name: String): List<F7RunnerRules.Found> {
++        val out = ArrayList<F7RunnerRules.Found>()
++        var folders = 0
++        fun walk(dir: File, depth: Int) {
++            if (depth > 3 || folders++ > 4000) return
++            val kids = dir.listFiles() ?: return
++            kids.firstOrNull { it.isFile && it.name.equals(name, ignoreCase = true) }?.let { f ->
++                out += F7RunnerRules.Found(f.path, depth, f.length(), machine(f))
++            }
++            kids.filter { it.isDirectory && !it.name.startsWith(".") }.forEach { walk(it, depth + 1) }
++        }
++        walk(root, 0)
++        return out
++    }
++
++    private fun runtimes(container: Container) {
++        val notes = ArrayList<String>()
++        val upper = ContainerFiles.upperDir(container)
++        val lower = ContainerFiles.lowerDir(container)
++        for (dll in F7RunnerRules.runtimes) {
++            val rel = "drive_c/windows/system32/$dll"
++            val up = File(upper, rel)
++            val upProblem = if (up.isFile) F7RunnerRules.runtimeProblem(up.length(), machine(up)) else null
++            val low = lower?.let { File(it, rel) }?.takeIf { it.isFile }
++            val lowOk = low != null && F7RunnerRules.runtimeProblem(low.length(), machine(low)) == null
++            when {
++                upProblem != null && lowOk && container.isOverlay -> {
++                    val healed = runCatching { up.delete() }.getOrDefault(false)
++                    notes += "$dll: the container's copy was $upProblem; ${if (healed) "removed, the base's 64-bit copy serves" else "could not be removed"}"
++                }
++                upProblem != null -> notes += "$dll: $upProblem (no good copy to fall back on)"
++                !up.isFile && !lowOk -> notes += "$dll: not in system32 (Wine's builtin, if it has one, is used)"
++            }
++        }
++        F7Trace.step("F7 fsr runtimes", if (notes.isEmpty()) "msvcp140, vcruntime140, vcruntime140_1, concrt140, d3dcompiler_47: 64-bit copies in place" else notes.joinToString("; "))
++    }
++
++    private fun cleanDumps(container: Container, env: Map<String, String>) {
++        val data = env["LARP_DATA_DIR"]?.takeIf { it.isNotBlank() }?.let { unixOf(container, it) } ?: return
++        val rel = data.listFiles()?.filter { it.isDirectory }?.flatMap { d ->
++            File(d, "temp").list()?.map { "${d.name}/temp/$it" }.orEmpty()
++        }.orEmpty()
++        val gone = F7RunnerRules.staleDumps(rel).filter { File(data, it).delete() }
++        if (gone.isNotEmpty()) F7Trace.step("F7 larp", "removed ${gone.size} stale crash dump(s) under LARP_DATA_DIR: ${gone.joinToString(", ")}")
++    }
++
++    // ---- ai-summary.md ----
++
++    /** For a library that did not load: whether it exists, and its imports that cannot be found; null when unknown. */
++    @JvmStatic
++    fun explainLoadFail(name: String): String? = runCatching {
++        val dev = dosdevices ?: return null
++        val (drive, rest) = F7RunnerRules.splitWin(name) ?: return null
++        val file = File(dev, "$drive:/$rest")
++        if (!file.isFile) return "unix_exists=false"
++        val bytes = if (file.length() in 1..(64L shl 20)) file.readBytes() else return "unix_exists=true"
++        val dirs = listOfNotNull(file.parentFile, system32)
++        val missing = F7RunnerRules.imports(bytes).filter { imp ->
++            !F7RunnerRules.alwaysThere(imp) && dirs.none { d -> d.list()?.any { it.equals(imp, ignoreCase = true) } == true }
++        }
++        "unix_exists=true, ${F7RunnerRules.machineName(F7RunnerRules.machine(bytes))}" +
++            if (missing.isEmpty()) ", every import found" else ", missing_import: ${missing.joinToString(", ")}"
++    }.getOrNull()
++
++    // ---- VKD3D-Proton 3.2 with relax_wave_size ----
++
++    /** Whether a container gets the F7 VKD3D-Proton 3.2 in place of the one it names. */
++    @JvmStatic
++    fun relaxWanted(container: Container): Boolean {
++        if (!container.getDXWrapper().orEmpty().contains("vkd3d", ignoreCase = true)) return false
++        if (container.getExtra(EXTRA_RELAX, "") == "off") return false
++        return KeyValueSet(container.getDXWrapperConfig()).get("vkd3dVersion").startsWith("3.2")
++    }
++
++    /** After GameNative's DirectX DLLs are in place: the F7 3.2 build over them, where wanted. */
++    @JvmStatic
++    suspend fun syncVkd3d(context: Context, container: Container) {
++        if (!context.packageName.endsWith(".f7")) return
++        val version = KeyValueSet(container.getDXWrapperConfig()).get("vkd3dVersion")
++        if (!container.getDXWrapper().orEmpty().contains("vkd3d", ignoreCase = true) || !version.startsWith("3.2")) return
++        if (container.getExtra(EXTRA_RELAX, "") == "off") {
++            F7Trace.step(TAG, "relax_wave_size off for this game: VKD3D $version as packaged")
++            return
++        }
++        runCatching {
++            val sys32 = File(container.rootDir, ".wine/drive_c/windows/system32")
++            val arm = machine(File(sys32, "d3d12core.dll")).let { it == 0xA64E || it == 0xA641 || it == 0xAA64 }
++            val part = F7GraphicsRules.part(if (arm) "vkd3d32relaxec" else "vkd3d32relax") ?: return
++            var profile = profileOf(context, part.verName)
++            if (profile == null) {
++                F7Graphics.install(context, part)?.let { why ->
++                    F7Trace.step(TAG, "relax_wave_size build not on the phone and not fetched ($why): VKD3D $version as packaged")
++                    return
++                }
++                profile = profileOf(context, part.verName) ?: return
++            }
++            val upper = ContainerFiles.upperDir(container)
++            var copied = 0
++            for (f in profile.fileList.orEmpty()) {
++                val rel = F7GamescopeRules.prefixPath(f.target) ?: continue
++                val src = ContentsManager.getSourceFile(context, profile, f.source)
++                val dst = File(upper, rel)
++                if (!src.isFile || sha(src) == sha(dst)) continue
++                ContainerFiles.removeWhiteout(upper, rel)
++                dst.parentFile?.mkdirs()
++                src.copyTo(dst, overwrite = true)
++                copied++
++            }
++            val core = File(sys32, "d3d12core.dll")
++            val marker = hasMarker(core)
++            F7Trace.step(TAG, "synced d3d12core.dll (${core.length()} B, " +
++                "relax_wave_size=${if (marker) "default_on" else "MISSING: not the F7 build"}) from ${part.verName} over VKD3D $version " +
++                "(${if (arm) "ARM64X" else "x64"}; ${if (copied > 0) "$copied file(s) copied" else "already current"})")
++        }.onFailure { F7Trace.step(TAG, "relax_wave_size build not put in place: ${it.message ?: it.javaClass.simpleName}") }
++    }
++
++    private fun profileOf(context: Context, verName: String): ContentProfile? =
++        (ContentsManager(context).apply { syncContents() }.getProfiles(ContentProfile.ContentType.CONTENT_TYPE_VKD3D) ?: emptyList())
++            .filter { it.verName == verName }.maxByOrNull { it.verCode }
++
++    /** The patched build names its switch: "no_relax_wave_size" is in its option table. */
++    private fun hasMarker(file: File): Boolean = runCatching {
++        val needle = "no_relax_wave_size".toByteArray()
++        val b = file.readBytes()
++        (0..b.size - needle.size).any { i -> b[i] == needle[0] && needle.indices.all { b[i + it] == needle[it] } }
++    }.getOrDefault(false)
++
++    private fun sha(file: File): String? {
++        if (!file.isFile) return null
++        val md = MessageDigest.getInstance("SHA-256")
++        file.inputStream().use { input ->
++            val buf = ByteArray(1 shl 16)
++            while (true) { val n = input.read(buf); if (n <= 0) break; md.update(buf, 0, n) }
++        }
++        return md.digest().joinToString("") { "%02x".format(it) }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt b/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
+new file mode 100644
+index 000000000..678dc5046
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
+@@ -0,0 +1,148 @@
++package app.gamenative.f7
++
++/**
++ * F7 build: the rules behind F7Runner, pure so they test without Android.
++ *
++ * A runner that starts a console build of a game from the game's drive (A:), LARP for one, loads AMD's FidelityFX
++ * DirectX 12 DLLs from the folder its LARP_FSR_PATH names or from beside its program. When they are not there,
++ * LoadLibrary fails with error 126 and the runner falls back to the game's own FidelityFX code, whose
++ * [WaveSize(32)] compute shaders an Adreno cannot run (report 19). These rules find the owner's own copies
++ * elsewhere on the game's drive; nothing is bundled or downloaded.
++ */
++object F7RunnerRules {
++    const val FSR_UPSCALER = "amd_fidelityfx_upscaler_dx12.dll"
++    const val FSR_FRAMEGEN = "amd_fidelityfx_framegeneration_dx12.dll"
++    val fsrDlls = listOf(FSR_UPSCALER, FSR_FRAMEGEN)
++
++    /** Copied beside the program too when the folder the FidelityFX DLLs came from has them and the program's does not. */
++    val companions = listOf("libxess.dll", "d3dcompiler_47.dll", "SDL3.dll")
++
++    /** The 64-bit runtime DLLs a FidelityFX DLL imports; a missing one is error 126 as well. */
++    val runtimes = listOf("msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll", "concrt140.dll", "d3dcompiler_47.dll")
++
++    const val MACHINE_X64 = 0x8664
++    const val MACHINE_I386 = 0x014c
++    private val machines64 = setOf(MACHINE_X64, 0xAA64, 0xA641, 0xA64E)
++
++    /** The crash dump a runner writes in each temp folder under its data folder, which a leftover copy makes fail (error 80). */
++    const val STALE_DUMP = "00000000-0000-0000-0000-000000000000.dmp"
++
++    fun is64(machine: Int): Boolean = machine in machines64
++
++    fun machineName(machine: Int): String = when (machine) {
++        MACHINE_X64 -> "x64"; MACHINE_I386 -> "x86 (32-bit)"; 0xAA64 -> "ARM64"; 0xA641 -> "ARM64EC"; 0xA64E -> "ARM64X"
++        -1 -> "not a PE file"; else -> String.format("machine 0x%04x", machine)
++    }
++
++    private fun u16(b: ByteArray, o: Int): Int = if (o < 0 || o + 2 > b.size) -1 else (b[o].toInt() and 0xff) or ((b[o + 1].toInt() and 0xff) shl 8)
++    private fun u32(b: ByteArray, o: Int): Long = if (o < 0 || o + 4 > b.size) -1L else
++        (u16(b, o).toLong()) or (u16(b, o + 2).toLong() shl 16)
++
++    /** The PE machine of a file's first bytes (64 KiB are enough for any header); -1 when it is not a PE file. */
++    fun machine(head: ByteArray): Int {
++        if (head.size < 0x40 || head[0] != 'M'.code.toByte() || head[1] != 'Z'.code.toByte()) return -1
++        val pe = u32(head, 0x3c).toInt()
++        if (pe < 0 || pe + 6 > head.size) return -1
++        if (head[pe] != 'P'.code.toByte() || head[pe + 1] != 'E'.code.toByte() || head[pe + 2].toInt() != 0 || head[pe + 3].toInt() != 0) return -1
++        return u16(head, pe + 4)
++    }
++
++    /** The DLL names a PE file imports (its import directory), lower case; empty when unreadable. */
++    fun imports(b: ByteArray): List<String> {
++        if (machine(b) == -1) return emptyList()
++        val pe = u32(b, 0x3c).toInt()
++        val sections = u16(b, pe + 6)
++        val optSize = u16(b, pe + 20)
++        val opt = pe + 24
++        val magic = u16(b, opt)
++        val dirs = opt + if (magic == 0x20b) 112 else 96
++        val importRva = u32(b, dirs + 8).toInt()
++        if (importRva <= 0) return emptyList()
++        val secTable = opt + optSize
++        fun offset(rva: Int): Int {
++            for (i in 0 until sections) {
++                val s = secTable + i * 40
++                val va = u32(b, s + 12).toInt(); val raw = u32(b, s + 16).toInt(); val ptr = u32(b, s + 20).toInt()
++                val vsize = maxOf(u32(b, s + 8).toInt(), raw)
++                if (rva >= va && rva < va + vsize) return rva - va + ptr
++            }
++            return -1
++        }
++        val out = ArrayList<String>()
++        var d = offset(importRva)
++        if (d < 0) return emptyList()
++        while (out.size < 256 && d + 20 <= b.size) {
++            val nameRva = u32(b, d + 12).toInt()
++            if (nameRva == 0 && u32(b, d).toInt() == 0) break
++            val n = offset(nameRva)
++            if (n < 0) break
++            var e = n
++            while (e < b.size && b[e].toInt() != 0 && e - n < 260) e++
++            out += String(b, n, e - n, Charsets.US_ASCII).lowercase()
++            d += 20
++        }
++        return out
++    }
++
++    /** API sets and the DLLs every Wine prefix serves from its own builtins: never "missing". */
++    fun alwaysThere(name: String): Boolean {
++        val n = name.lowercase()
++        return n.startsWith("api-ms-win-") || n.startsWith("ext-ms-") || n in setOf(
++            "kernel32.dll", "kernelbase.dll", "ntdll.dll", "user32.dll", "gdi32.dll", "advapi32.dll", "ole32.dll", "oleaut32.dll",
++            "shell32.dll", "shlwapi.dll", "ws2_32.dll", "version.dll", "dxgi.dll", "d3d12.dll", "d3d11.dll", "dbghelp.dll", "winmm.dll",
++            "setupapi.dll", "crypt32.dll", "bcrypt.dll", "ucrtbase.dll", "msvcrt.dll", "combase.dll", "rpcrt4.dll", "secur32.dll", "psapi.dll",
++            "imm32.dll", "dwmapi.dll", "uxtheme.dll", "comdlg32.dll", "comctl32.dll", "hid.dll", "xinput1_4.dll", "dinput8.dll", "powrprof.dll")
++    }
++
++    /** A Windows path as its drive letter and the rest with forward slashes; null when it names no drive. */
++    fun splitWin(win: String): Pair<Char, String>? {
++        val w = win.trim().trim('"')
++        if (w.length < 2 || w[1] != ':' || !w[0].isLetter()) return null
++        return w[0].lowercaseChar() to w.substring(2).replace('\\', '/').trim('/')
++    }
++
++    /** The last quoted or bare X:\… program path in a launch line. */
++    fun programPath(guestExecutable: String): String? {
++        Regex("\"([A-Za-z]:\\\\[^\"]+\\.exe)\"", RegexOption.IGNORE_CASE).findAll(guestExecutable).lastOrNull()?.let { return it.groupValues[1] }
++        return Regex("([A-Za-z]:\\\\\\S+\\.exe)", RegexOption.IGNORE_CASE).findAll(guestExecutable).lastOrNull()?.groupValues?.get(1)
++    }
++
++    /** Whether a launch is a runner's that loads FidelityFX DLLs: LARP's variable, its program, or a FidelityFX loader beside it. */
++    fun isRunner(env: Map<String, String>, programName: String, besideProgram: List<String>): Boolean =
++        env["LARP_FSR_PATH"].orEmpty().isNotBlank() || programName.equals("vodka.exe", ignoreCase = true) ||
++            besideProgram.any { it.lowercase().startsWith("amd_fidelityfx_") }
++
++    /** A copy of a DLL found on the game's drive. [depth] counts folders below the drive's root. */
++    data class Found(val path: String, val depth: Int, val size: Long, val machine: Int)
++
++    /**
++     * The copy to stage: a non-empty x64 one; one in a folder named fsr first, then the shallowest, then the
++     * largest (a newer FidelityFX build is not smaller). Null when there is none.
++     */
++    fun pick(found: List<Found>): Found? = found.filter { it.size > 0 && it.machine == MACHINE_X64 }
++        .sortedWith(compareBy<Found>({ if (it.path.replace('\\', '/').lowercase().contains("/fsr/")) 0 else 1 }, { it.depth }, { -it.size }))
++        .firstOrNull()
++
++    /** Whether a DLL already in place serves: non-empty and x64. */
++    fun serves(size: Long, machine: Int): Boolean = size > 0 && machine == MACHINE_X64
++
++    /** What is wrong with a runtime DLL's copy, or null when it serves a 64-bit program. */
++    fun runtimeProblem(size: Long, machine: Int): String? = when {
++        size == 0L -> "an empty file"
++        machine == MACHINE_I386 -> "a 32-bit (x86) copy"
++        machine == -1 -> "not a PE file"
++        !is64(machine) -> machineName(machine)
++        else -> null
++    }
++
++    /** The stale dumps among paths relative to a data folder ("<x>/temp/<name>"). */
++    fun staleDumps(relPaths: List<String>): List<String> = relPaths.filter { p ->
++        val parts = p.replace('\\', '/').split('/')
++        parts.size == 3 && parts[1].equals("temp", ignoreCase = true) && parts[2].equals(STALE_DUMP, ignoreCase = true)
++    }
++
++    /** The trace line for what was staged. */
++    fun stagedLine(staged: List<String>, exeDir: String, fsrDir: String?): String =
++        "staged ${staged.size} FidelityFX/runtime DLLs into $exeDir" + (fsrDir?.let { " and $it" } ?: "") +
++            if (staged.isEmpty()) "" else " (" + staged.joinToString(", ") + ")"
++}
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 5cb9c97f7..7040b843a 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -6379,6 +6379,8 @@ private suspend fun setupWineSystemFiles(
+         runCatching { app.gamenative.f7.F7DxFresh.copied(context, container, xServerState.value.dxwrapper) }
+         containerDataChanged = true
+     }
++    // F7: on VKD3D-Proton 3.2, the F7 build (relax_wave_size) over the packaged one, on every start, by SHA-256.
++    runCatching { app.gamenative.f7.F7Runner.syncVkd3d(context, container) }
+ 
+     if (xServerState.value.dxwrapper == "cnc-ddraw") envVars.put("CNC_DDRAW_CONFIG_FILE", "C:\\ProgramData\\cnc-ddraw\\ddraw.ini")
+ 
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index f06f81bfb..b6dbdf4b8 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -564,6 +564,8 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         app.gamenative.f7.F7Icu.apply(context, container, envVars, wineInfo != null ? wineInfo.path : imageFs.getWinePath(), wineInfo != null && wineInfo.isArm64EC());
+         // F7: GameNative's default VKD3D_SHADER_MODEL=6_0 leaves a DirectX 12 container once; one trace line of the graphics parts.
+         app.gamenative.f7.F7Graphics.applyLaunch(context, container, envVars);
++        // F7: a runner's FidelityFX DLLs from the owner's own copies on A:, the runtimes they import, its stale crash dump.
++        app.gamenative.f7.F7Runner.prepare(context, container, envVars, guestExecutable);
+         app.gamenative.f7.F7Diag.applyLaunchEnv(context, container, envVars);
+         Log.d("BionicProgramLauncherComponent", "env vars are " + EnvVarRedaction.redact(envVars));
+         app.gamenative.f7.F7Trace.step("environment", String.valueOf(EnvVarRedaction.redact(envVars)));
+diff --git a/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
+new file mode 100644
+index 000000000..1701146f0
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
+@@ -0,0 +1,96 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7RunnerRulesTest {
++    /** A minimal PE32+ file: DOS header, PE header, one section holding an import directory for [dlls]. */
++    private fun pe(machine: Int, dlls: List<String>): ByteArray {
++        val b = ByteArray(0x600)
++        fun w16(o: Int, v: Int) { b[o] = (v and 0xff).toByte(); b[o + 1] = ((v shr 8) and 0xff).toByte() }
++        fun w32(o: Int, v: Int) { w16(o, v and 0xffff); w16(o + 2, (v ushr 16) and 0xffff) }
++        b[0] = 'M'.code.toByte(); b[1] = 'Z'.code.toByte(); w32(0x3c, 0x80)
++        b[0x80] = 'P'.code.toByte(); b[0x81] = 'E'.code.toByte()
++        w16(0x84, machine); w16(0x86, 1); w16(0x94, 240)
++        val opt = 0x98
++        w16(opt, 0x20b)
++        val sec = opt + 240
++        // section: VirtualSize, VA 0x1000, raw size 0x400, raw ptr 0x200
++        w32(sec + 8, 0x400); w32(sec + 12, 0x1000); w32(sec + 16, 0x400); w32(sec + 20, 0x200)
++        w32(opt + 112 + 8, 0x1000) // import directory RVA
++        var names = 0x200 + 20 * (dlls.size + 1)
++        dlls.forEachIndexed { i, n ->
++            val d = 0x200 + i * 20
++            val rva = 0x1000 + (names - 0x200)
++            w32(d + 12, rva)
++            n.toByteArray().copyInto(b, names); names += n.length + 1
++        }
++        return b
++    }
++
++    @Test
++    fun machineAndImportsAreRead() {
++        val dll = pe(0x8664, listOf("MSVCP140.dll", "VCRUNTIME140.dll", "d3d12.dll"))
++        assertEquals(0x8664, F7RunnerRules.machine(dll))
++        assertEquals(listOf("msvcp140.dll", "vcruntime140.dll", "d3d12.dll"), F7RunnerRules.imports(dll))
++        assertEquals(-1, F7RunnerRules.machine(ByteArray(10)))
++        assertEquals(emptyList<String>(), F7RunnerRules.imports(ByteArray(0x100)))
++        assertEquals(0x014c, F7RunnerRules.machine(pe(0x014c, emptyList())))
++        assertTrue(F7RunnerRules.alwaysThere("api-ms-win-crt-runtime-l1-1-0.dll"))
++        assertFalse(F7RunnerRules.alwaysThere("msvcp140.dll"))
++    }
++
++    @Test
++    fun windowsPathsAndProgramsAreSplit() {
++        assertEquals('a' to "vodka-linux-amd-main/fsr", F7RunnerRules.splitWin("A:\\vodka-linux-amd-main\\fsr\\"))
++        assertNull(F7RunnerRules.splitWin("fsr"))
++        assertEquals("A:\\vodka-linux-amd-main\\vodka.exe",
++            F7RunnerRules.programPath("wine explorer /desktop=shell \"A:\\vodka-linux-amd-main\\vodka.exe\" run x"))
++        assertEquals("A:\\game\\run.exe", F7RunnerRules.programPath("wine A:\\game\\run.exe --x"))
++    }
++
++    @Test
++    fun aRunnerIsKnownByItsVariableProgramOrLoader() {
++        assertTrue(F7RunnerRules.isRunner(mapOf("LARP_FSR_PATH" to "A:\\x\\fsr"), "game.exe", emptyList()))
++        assertTrue(F7RunnerRules.isRunner(emptyMap(), "VODKA.EXE", emptyList()))
++        assertTrue(F7RunnerRules.isRunner(emptyMap(), "x.exe", listOf("amd_fidelityfx_loader_dx12.dll")))
++        assertFalse(F7RunnerRules.isRunner(emptyMap(), "GTA5.exe", listOf("d3d12.dll")))
++    }
++
++    @Test
++    fun theStagedCopyIsAnX64OneInAnFsrFolderFirst() {
++        val f = listOf(
++            F7RunnerRules.Found("/g/vodka-legacy-vodka-patch/amd_fidelityfx_upscaler_dx12.dll", 1, 900, 0x8664),
++            F7RunnerRules.Found("/g/vodka-legacy-vodka-patch/fsr/amd_fidelityfx_upscaler_dx12.dll", 2, 800, 0x8664),
++            F7RunnerRules.Found("/g/fsr/amd_fidelityfx_upscaler_dx12.dll", 1, 0, 0x8664),
++            F7RunnerRules.Found("/g/x86/fsr/amd_fidelityfx_upscaler_dx12.dll", 2, 700, 0x014c),
++        )
++        assertEquals("/g/vodka-legacy-vodka-patch/fsr/amd_fidelityfx_upscaler_dx12.dll", F7RunnerRules.pick(f)?.path)
++        assertNull(F7RunnerRules.pick(f.filter { it.machine != 0x8664 || it.size == 0L }))
++        assertTrue(F7RunnerRules.serves(10, 0x8664))
++        assertFalse(F7RunnerRules.serves(0, 0x8664))
++    }
++
++    @Test
++    fun runtimeProblemsAreNamed() {
++        assertEquals("an empty file", F7RunnerRules.runtimeProblem(0, 0x8664))
++        assertEquals("a 32-bit (x86) copy", F7RunnerRules.runtimeProblem(100, 0x014c))
++        assertNull(F7RunnerRules.runtimeProblem(100, 0x8664))
++        assertNull(F7RunnerRules.runtimeProblem(100, 0xA64E))
++    }
++
++    @Test
++    fun onlyTheRunnersStaleDumpGoes() {
++        val dmp = F7RunnerRules.STALE_DUMP
++        assertEquals(listOf("abc/temp/$dmp"), F7RunnerRules.staleDumps(listOf("abc/temp/$dmp", "abc/$dmp", "abc/temp/other.dmp", "a/b/temp/$dmp")))
++    }
++
++    @Test
++    fun theStagedLineNamesTheFolders() {
++        assertEquals("staged 2 FidelityFX/runtime DLLs into /e and /f (a.dll, b.dll)", F7RunnerRules.stagedLine(listOf("a.dll", "b.dll"), "/e", "/f"))
++        assertEquals("staged 0 FidelityFX/runtime DLLs into /e", F7RunnerRules.stagedLine(emptyList(), "/e", null))
++    }
++}
+-- 
+2.43.0
+

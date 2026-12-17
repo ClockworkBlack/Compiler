@@ -1,0 +1,564 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 07:53:31 +0000
+Subject: [PATCH 26/32] f7programs, draw, host: the card's record of a named
+ indirect dispatch read back, by variable (F7)
+
+LARP_F7_PROGRAM_INFO, as before; with it unset nothing changes (one read
+of a OnceLock at an indirect execution, as before). With it set and no
+named program dispatched indirectly, nothing more is recorded.
+
+On the phone (17 Dec, f7.7) both heavy programs run from records that
+title memory says are 0x0x0, and the read was flagged stale: the buffer
+is the card's, and the group count an earlier pass wrote on the card is
+in the host copy only. So at each look the line already takes (a named
+program's first dispatch, then at most once every 10 s), for an indirect
+dispatch with no read-back of the program in the air, the layer records
+in the same list, right before the execution and after its bind, one
+global barrier (barriers::Wait::CopyBefore, the one the layer's copies
+on the card take) and copies of the first 4 records (12 bytes each, one
+copy where the stride is 12) and the count buffer's 4 bytes from their
+host copies into a 256-byte read-back buffer of the program's (made once,
+in the read-back heap, copy destination for good). The host copies are
+used as the clamp uses them: common, or generic read under the legacy
+barriers (HostList::legacy_buffer_use, a no-op where the refresh put
+them there). The read-back is held by the list (Deferred::f7_records)
+and lands in host read_backs, where the layer's other read-backs land,
+once the list has run; its line is said where it differs from the last:
+
+"program info (LARP_F7_PROGRAM_INFO): compute <hash>: the card's record
+read back: X x Y x Z groups = G groups, I invocations[, count N][;
+records 2 to n of m: ...] (frame F; the record at 0x... as the title
+made it, copied from host copy <n> right before the execution; the
+execution: <how>)"
+
+One read-back per program in the air at most; one that never lands (its
+list reset or let go before it ran) frees its place when dropped and is
+said once. One that cannot be recorded (records past their host copy's
+end, no read-back buffer, a mapping refused) is said once and skipped.
+Announced with the variable: "program info: for a named program
+dispatched indirectly, each look also copies the record the card will
+read ... (untested) ...".
+
+Read-back at every look rather than only where the line changed: title
+memory there is stale, so the line can stay the same while the card's
+record changes. Cost: one barrier and up to 5 small copies per look, at
+most one look every 10 s per named program.
+
+Tests: f78_a_read_back_says_the_first_record_its_count_and_the_rest,
+f78_a_read_back_is_read_as_records_then_the_count.
+---
+ crates/larp-gpu/src/draw.rs       |  17 ++
+ crates/larp-gpu/src/f7programs.rs | 348 +++++++++++++++++++++++++++++-
+ crates/larp-gpu/src/host.rs       |  17 ++
+ 3 files changed, 381 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index d7dde04..5e4e36e 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -9933,6 +9933,23 @@ impl State {
+             why("prepare failed");
+             return false;
+         }
++        // F7 (f7.9 programs): where the bind took a look at a named program, the record the card
++        // will read, copied into a read-back of the program's right before the execution
++        // (`LARP_F7_PROGRAM_INFO`'s alone; at most one in the air per program).
++        if exec_kind == DISPATCH && crate::f7programs::on() && crate::f7programs::info_on()
++            && let Some(stage) = p.stages.first()
++        {
++            crate::f7programs::read_back(list, &stage.shader.hash, crate::f7programs::ToRead {
++                src: (&args.buffer, offset),
++                stride,
++                records: max,
++                count: counter.as_ref().map(|(s, at)| (&s.buffer, s.offset(*at))),
++                at: arguments,
++                copy: args.id(),
++                how: crate::f7programs::how(parts.is_some(), clamped.is_some()),
++                group: stage.translated().threads,
++            });
++        }
+         if exec_kind == DISPATCH {
+             self.observe_rr_dispatch(p);
+         }
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index e9f9d76..cbdce19 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -54,6 +54,24 @@
+ //! The session watch's minute line gains, per named program, its
+ //! dispatches per 100 frames ([`figures`]): 100 is one a frame.
+ //!
++//! **The card's record** (f7.9). Title memory is stale where the card owns
++//! a buffer, and a record an earlier pass wrote on the card is in the host
++//! copy only. So at each look at a named program that is dispatched
++//! indirectly (its first dispatch, then at most once every [`EVERY_S`] s),
++//! the layer records, in the same list right before the execution, a copy
++//! of what the card will read: the first [`RECORDS_READ`] records of 12
++//! bytes from the record's host copy, and the count buffer's 4 bytes if
++//! there is one, into a small read-back buffer of the program's
++//! ([`read_back`]), behind one global barrier (`crate::barriers::Wait::
++//! CopyBefore`, the one the layer's copies on the card take). When the list
++//! has run (`crate::host` `read_backs`, where the layer's other read-backs
++//! land) a second line says them ([`records_landed`], [`back_text`]), where
++//! they differ from what it said last. At most one read-back of a program
++//! is in the air; one that never lands (its list reset or dropped before it
++//! ran) frees its place and is said once. The record is the title's as the
++//! card holds it, before any clamp the layer puts in front of the
++//! execution.
++//!
+ //! **`LARP_F7_DISPATCH_EVERY=<hash>:<n>[,<hash>:<n>...]`**, n from
+ //! [`EVERY_LEAST`] to [`EVERY_MOST`]: the named program's dispatches run
+ //! only in the frames whose number is a multiple of n, and in the others
+@@ -143,6 +161,11 @@ const TOP_KEPT: usize = 8;
+ /// lists at most.
+ const WORDS_SAID: usize = 12;
+ const ENTRIES_SAID: usize = 48;
++/// The records of an indirect dispatch a read-back copies at most, and
++/// the bytes of the read-back buffer: the records, then the count.
++const RECORDS_READ: u32 = 4;
++const COUNT_AT: u64 = 12 * RECORDS_READ as u64;
++const BACK_BYTES: u64 = 256;
+ 
+ /// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
+ #[derive(Debug, Clone, PartialEq, Eq, Default)]
+@@ -441,6 +464,13 @@ fn init() -> Option<Set> {
+                  bound to it (facts, no code); the session watch counts its dispatches per 100 frames. top: the compute \
+                  programs LARP_CARD_TIMES ranks heaviest, at most {TOP_KEPT}"
+             );
++            tracing::info!(
++                "program info: for a named program dispatched indirectly, each look also copies the record the card will \
++                 read (its first {RECORDS_READ} records and the count, from their host copies) into a small read-back \
++                 buffer, in the list right before the execution, behind one global barrier (untested): a second line says \
++                 what the card's record holds once the list has run, where it differs from what it said last. At most \
++                 one read-back of a program is in the air"
++            );
+             if info.top && !crate::cardzones::times() {
+                 tracing::warn!("program info: LARP_F7_PROGRAM_INFO has top, which names nothing without LARP_CARD_TIMES=1");
+             }
+@@ -808,6 +838,10 @@ pub(crate) fn how(parts: bool, clamped: bool) -> &'static str {
+ thread_local! {
+     /// What the dispatch this thread binds next asks.
+     static ASKED: Cell<Option<Asked>> = const { Cell::new(None) };
++    /// The named program whose look the bind on this thread just took, for
++    /// an indirect dispatch with no read-back of it in the air: its record
++    /// is read back right before the execution ([`read_back`]).
++    static READ_DUE: Cell<Option<u64>> = const { Cell::new(None) };
+ }
+ 
+ /// Before the bind of a dispatch (`crate::draw`, with
+@@ -1382,6 +1416,11 @@ struct Seen {
+     container: Option<(Vec<String>, String, String)>,
+     /// Its name in the session watch's line.
+     figure: &'static str,
++    /// A read-back of its record is in the air ([`read_back`]), the
++    /// buffer read-backs go to, and what the last landed one said.
++    reading: bool,
++    back: Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
++    back_said: String,
+ }
+ 
+ static SEEN: Mutex<Vec<Seen>> = Mutex::new(Vec::new());
+@@ -1393,7 +1432,18 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
+         None => {
+             let figure: &'static str =
+                 Box::leak(format!("dispatches per 100 frames of compute {hash:016x} (LARP_F7_PROGRAM_INFO)").into_boxed_str());
+-            seen.push(Seen { hash, dispatches: 0, figured: 0, looked: None, line: String::new(), container: None, figure });
++            seen.push(Seen {
++                hash,
++                dispatches: 0,
++                figured: 0,
++                looked: None,
++                line: String::new(),
++                container: None,
++                figure,
++                reading: false,
++                back: None,
++                back_said: String::new(),
++            });
+             seen.len() - 1
+         }
+     };
+@@ -1412,6 +1462,7 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
+ /// take it.)
+ pub(crate) fn bound(p: &HostPipeline, stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> bool {
+     let asked = ASKED.take();
++    READ_DUE.set(None);
+     let Some(set) = set() else { return false };
+     let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return false };
+     let verdict = if set.every.is_empty() && set.drop.is_empty() {
+@@ -1458,6 +1509,10 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+             return;
+         }
+         seen.looked = Some(now);
++        // f7.9: the record the card will read, read back at this look.
++        if matches!(asked, Some(Asked::Indirect { .. })) && !seen.reading {
++            READ_DUE.set(Some(hash));
++        }
+         (seen.dispatches, seen.container.clone())
+     };
+     let first = made.is_none();
+@@ -1493,6 +1548,263 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+     tracing::info!("{text}; dispatches of it bound since the start: {dispatches}{}", verdict.said());
+ }
+ 
++/// What a read-back of an indirect dispatch's records says, after "the
++/// card's record read back: " ([`records_landed`]): the first record's
++/// groups, their product and the invocations (by the thread-group size
++/// `group`), the count where a count buffer bounds the records, and the
++/// further records' groups; `of`: the records the execution has.
++pub(crate) fn back_text(records: &[[u32; 3]], of: u32, count: Option<u32>, group: Option<[u32; 3]>) -> String {
++    let Some(&first) = records.first() else { return "no record copied".to_owned() };
++    let (all, invocations) = work(first, group);
++    let [x, y, z] = first;
++    let mut text = format!("{x} x {y} x {z} groups = {all} groups, {invocations} invocations");
++    if let Some(count) = count {
++        let _ = write!(text, ", count {count}");
++    }
++    if records.len() > 1 {
++        let more: Vec<String> = records[1..].iter().map(|[x, y, z]| format!("{x}x{y}x{z}")).collect();
++        let _ = write!(text, "; records 2 to {} of {of}: {}", records.len(), more.join(", "));
++    } else if of > 1 {
++        let _ = write!(text, "; the first of {of} records");
++    }
++    text
++}
++
++/// The words of a read-back: `bytes` as little-endian records of three
++/// words, `records` of them, and the count at [`COUNT_AT`] if `counted`.
++fn back_words(bytes: &[u8], records: u32, counted: bool) -> (Vec<[u32; 3]>, Option<u32>) {
++    let word = |at: usize| bytes.get(at..at + 4).map_or(0, |w| u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
++    let records = (0..records as usize).map(|r| std::array::from_fn(|i| word(12 * r + 4 * i))).collect();
++    (records, counted.then(|| word(COUNT_AT as usize)))
++}
++
++/// A read-back of a named program's records recorded into a list
++/// ([`read_back`]): landed by `crate::host` `read_backs` once the list has
++/// run ([`records_landed`]). One dropped unlanded (its list reset or let go
++/// before it ran) frees the program's place for the next look.
++pub(crate) struct RecordBack {
++    hash: u64,
++    buffer: windows::Win32::Graphics::Direct3D12::ID3D12Resource,
++    /// Records copied, and those the execution has.
++    records: u32,
++    of: u32,
++    counted: bool,
++    group: Option<[u32; 3]>,
++    /// The count of presents when it was recorded, the record's title
++    /// address, its host copy's number, how the execution runs.
++    frame: u64,
++    at: u64,
++    copy: u64,
++    how: &'static str,
++    landed: bool,
++}
++
++impl Drop for RecordBack {
++    fn drop(&mut self) {
++        let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        if let Some(seen) = all.iter_mut().find(|s| s.hash == self.hash) {
++            seen.reading = false;
++        }
++        drop(all);
++        if !self.landed {
++            static SAID: AtomicBool = AtomicBool::new(false);
++            if !SAID.swap(true, Ordering::Relaxed) {
++                tracing::info!(
++                    program = format_args!("{:016x}", self.hash),
++                    "program info: a read-back of an indirect dispatch's record did not land (its list was reset or let go \
++                     before it ran); the next look reads it again (LARP_F7_PROGRAM_INFO; said once)"
++                );
++            }
++        }
++    }
++}
++
++/// Says once that a read-back could not be recorded, and why.
++fn not_read_back(why: &'static str) {
++    static SAID: AtomicBool = AtomicBool::new(false);
++    if !SAID.swap(true, Ordering::Relaxed) {
++        tracing::warn!(
++            %why,
++            "program info: the card's record of an indirect dispatch could not be read back; its line says title \
++             memory's alone (LARP_F7_PROGRAM_INFO; said once)"
++        );
++    }
++}
++
++/// A read-back buffer of [`BACK_BYTES`] in the read-back heap, in the
++/// copy destination's state for good.
++fn back_buffer() -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource> {
++    use windows::Win32::Graphics::Direct3D12::*;
++    use windows::Win32::Graphics::Dxgi::Common::DXGI_SAMPLE_DESC;
++    let device = &crate::host::host()?.device;
++    let heap = D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_READBACK, ..Default::default() };
++    let desc = D3D12_RESOURCE_DESC {
++        Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
++        Width: BACK_BYTES,
++        Height: 1,
++        DepthOrArraySize: 1,
++        MipLevels: 1,
++        SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++        Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
++        ..Default::default()
++    };
++    let mut buffer: Option<ID3D12Resource> = None;
++    // SAFETY: plain creation.
++    let made = unsafe {
++        device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, D3D12_RESOURCE_STATE_COPY_DEST, None, &mut buffer)
++    };
++    let buffer = buffer.filter(|_| made.is_ok())?;
++    crate::hostmem::committed(crate::hostmem::Pool::Diagnostics, &heap, &buffer);
++    Some(buffer)
++}
++
++/// What [`read_back`] copies: the record's host copy and the offset of
++/// the first record in it, the records' stride and number, the count
++/// buffer and its offset if any; the record's title address, its copy's
++/// number, how the execution runs ([`how`]), the program's thread-group
++/// size.
++pub(crate) struct ToRead<'a> {
++    pub(crate) src: (&'a windows::Win32::Graphics::Direct3D12::ID3D12Resource, u64),
++    pub(crate) stride: u32,
++    pub(crate) records: u32,
++    pub(crate) count: Option<(&'a windows::Win32::Graphics::Direct3D12::ID3D12Resource, u64)>,
++    pub(crate) at: u64,
++    pub(crate) copy: u64,
++    pub(crate) how: &'static str,
++    pub(crate) group: Option<[u32; 3]>,
++}
++
++/// Right before an indirect execution of the compute program `hash`
++/// (`crate::draw` `execute_indirect`, its bind done, with
++/// `LARP_F7_PROGRAM_INFO` set): where the bind took a look at a named
++/// program ([`note`]) and no read-back of it is in the air, records into
++/// `list` a copy of what the card will read into the program's read-back
++/// buffer, behind one global barrier, to be said when the list has run.
++/// The source host copies are used as the clamp uses them (common, or
++/// generic read under the layer's legacy barriers, where
++/// `HostList::legacy_buffer_use` puts them).
++pub(crate) fn read_back(list: &crate::host::HostList, hash: &str, r: ToRead<'_>) {
++    let Some(due) = READ_DUE.take() else { return };
++    if u64::from_str_radix(hash, 16) != Ok(due) || r.records == 0 {
++        return;
++    }
++    let n = r.records.min(RECORDS_READ);
++    // SAFETY: plain queries of live buffers.
++    let width = |b: &windows::Win32::Graphics::Direct3D12::ID3D12Resource| unsafe { b.GetDesc() }.Width;
++    let span = u64::from(r.stride) * u64::from(n - 1) + 12;
++    if r.stride < 12 || r.src.1.checked_add(span).is_none_or(|end| end > width(r.src.0)) {
++        not_read_back("the records lie past the end of their host copy");
++        return;
++    }
++    if let Some((c, at)) = r.count
++        && at.checked_add(4).is_none_or(|end| end > width(c))
++    {
++        not_read_back("the count lies past the end of its host copy");
++        return;
++    }
++    let buffer = {
++        let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        let Some(seen) = all.iter_mut().find(|s| s.hash == due) else { return };
++        if seen.reading {
++            return;
++        }
++        if seen.back.is_none() {
++            seen.back = back_buffer();
++        }
++        let Some(buffer) = seen.back.clone() else {
++            drop(all);
++            not_read_back("no read-back buffer could be made");
++            return;
++        };
++        seen.reading = true;
++        buffer
++    };
++    // From here the place is held: a `RecordBack` frees it, landed or not.
++    let back = RecordBack {
++        hash: due,
++        buffer,
++        records: n,
++        of: r.records,
++        counted: r.count.is_some(),
++        group: r.group,
++        frame: crate::queue::presented(),
++        at: r.at,
++        copy: r.copy,
++        how: r.how,
++        landed: false,
++    };
++    list.legacy_buffer_use(r.src.0, crate::askwhy::Who::CopySource);
++    if let Some((c, _)) = r.count {
++        list.legacy_buffer_use(c, crate::askwhy::Who::CopySource);
++    }
++    // What the list wrote before (the record's writers among it), then the copies.
++    crate::barriers::wait(list, crate::barriers::Wait::CopyBefore);
++    list.note_gpu_work();
++    // SAFETY: an open list; the read-back buffer (held by `back`, which the
++    // list holds until it has run) and the host copies (which the list
++    // holds) are live, and every range lies inside its buffer (checked above).
++    unsafe {
++        let (src, from) = r.src;
++        if r.stride == 12 {
++            list.list.CopyBufferRegion(&back.buffer, 0, src, from, 12 * u64::from(n));
++        } else {
++            for i in 0..u64::from(n) {
++                list.list.CopyBufferRegion(&back.buffer, 12 * i, src, from + u64::from(r.stride) * i, 12);
++            }
++        }
++        if let Some((c, at)) = r.count {
++            list.list.CopyBufferRegion(&back.buffer, COUNT_AT, c, at, 4);
++        }
++    }
++    list.defer_f7_record(back);
++}
++
++/// The read-backs of a list that has run (`crate::host` `read_backs`): each
++/// said where it differs from what was said last of its program.
++pub(crate) fn records_landed(backs: Vec<RecordBack>) {
++    for mut back in backs {
++        back.landed = true;
++        let mut data = std::ptr::null_mut();
++        let range = windows::Win32::Graphics::Direct3D12::D3D12_RANGE { Begin: 0, End: (COUNT_AT + 4) as usize };
++        // SAFETY: a read-back buffer of ours that the list's run wrote; the
++        // read stays inside the range mapped.
++        let bytes: Option<[u8; (COUNT_AT + 4) as usize]> = unsafe {
++            if back.buffer.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
++                let mut bytes = [0u8; (COUNT_AT + 4) as usize];
++                std::ptr::copy_nonoverlapping(data.cast::<u8>().cast_const(), bytes.as_mut_ptr(), bytes.len());
++                back.buffer.Unmap(0, Some(&windows::Win32::Graphics::Direct3D12::D3D12_RANGE::default()));
++                Some(bytes)
++            } else {
++                None
++            }
++        };
++        let Some(bytes) = bytes else {
++            not_read_back("its read-back buffer could not be mapped");
++            continue;
++        };
++        let (records, count) = back_words(&bytes, back.records, back.counted);
++        let text = back_text(&records, back.of, count, back.group);
++        {
++            let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++            let Some(seen) = all.iter_mut().find(|s| s.hash == back.hash) else { continue };
++            if seen.back_said == text {
++                continue;
++            }
++            seen.back_said = text.clone();
++        }
++        tracing::info!(
++            "program info (LARP_F7_PROGRAM_INFO): compute {:016x}: the card's record read back: {text} (frame {}; the \
++             record at {:#x} as the title made it, copied from host copy {} right before the execution; the execution: \
++             {})",
++            back.hash,
++            back.frame,
++            back.at,
++            back.copy,
++            back.how,
++        );
++    }
++}
++
+ /// When the figures were last made, at which frame, and what they were.
+ type Made = (Option<Instant>, u64, Vec<(&'static str, u64)>);
+ static FIGURES: Mutex<Made> = Mutex::new((None, 0, Vec::new()));
+@@ -1722,6 +2034,40 @@ mod tests {
+             .collect()
+     }
+ 
++    #[test]
++    fn f78_a_read_back_says_the_first_record_its_count_and_the_rest() {
++        // One record, a group of 32 threads.
++        assert_eq!(
++            back_text(&[[1200, 1, 1]], 1, None, Some([32, 1, 1])),
++            "1200 x 1 x 1 groups = 1200 groups, 38400 invocations"
++        );
++        // A count buffer, and the further records of four copied of nine.
++        assert_eq!(
++            back_text(&[[0, 0, 0], [2, 1, 1], [3, 1, 1], [4, 2, 1]], 9, Some(4), Some([8, 8, 1])),
++            "0 x 0 x 0 groups = 0 groups, 0 invocations, count 4; records 2 to 4 of 9: 2x1x1, 3x1x1, 4x2x1"
++        );
++        // One copied of two; no thread-group size read; a record far past the host's limits.
++        assert_eq!(
++            back_text(&[[u32::MAX, u32::MAX, 1]], 2, None, None),
++            "4294967295 x 4294967295 x 1 groups = 18446744065119617025 groups, 18446744065119617025 invocations; the \
++             first of 2 records"
++        );
++        assert_eq!(back_text(&[], 1, None, None), "no record copied");
++    }
++
++    #[test]
++    fn f78_a_read_back_is_read_as_records_then_the_count() {
++        let mut bytes = [0u8; (COUNT_AT + 4) as usize];
++        for (i, w) in [7u32, 1, 1, 9, 2, 1].iter().enumerate() {
++            bytes[4 * i..4 * i + 4].copy_from_slice(&w.to_le_bytes());
++        }
++        bytes[COUNT_AT as usize..].copy_from_slice(&3u32.to_le_bytes());
++        assert_eq!(back_words(&bytes, 2, true), (vec![[7, 1, 1], [9, 2, 1]], Some(3)));
++        assert_eq!(back_words(&bytes, 1, false), (vec![[7, 1, 1]], None));
++        // The records and the count fit the buffer.
++        assert!(COUNT_AT + 4 <= BACK_BYTES && COUNT_AT == 12 * u64::from(RECORDS_READ));
++    }
++
+     #[test]
+     fn f78_a_program_runs_while_the_present_count_stands_still() {
+         // A load: the count of presents stands at 7, a frame program 0 of
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index b2fed32..b1177eb 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -4785,6 +4785,9 @@ struct Deferred {
+     /// For `crate::copyback`: the copies of readback objects recorded
+     /// behind the list's submission, landed once it has run.
+     readback_backs: Vec<crate::copyback::readbacks::Back>,
++    /// F7 (f7.9, `LARP_F7_PROGRAM_INFO`): read-backs of indirect dispatches'
++    /// records recorded into the list, said once it has run.
++    f7_records: Vec<crate::f7programs::RecordBack>,
+     /// Whether the indirect-work budget is zeroed for this recording (a
+     /// step on the CPU, or in the list for the card's copy).
+     budget_zeroed: bool,
+@@ -4900,6 +4903,7 @@ impl Deferred {
+             texture_backs,
+             readbacks,
+             readback_backs,
++            f7_records,
+             budget_zeroed,
+             indirect_used,
+             open_uses,
+@@ -4934,6 +4938,7 @@ impl Deferred {
+         texture_backs.reuse();
+         readbacks.reuse();
+         readback_backs.reuse();
++        f7_records.reuse();
+         *budget_zeroed = false;
+         *indirect_used = 0;
+         open_uses.reuse();
+@@ -7789,6 +7794,11 @@ fn read_backs(list: &HostList) {
+     if !readback_backs.is_empty() {
+         crate::copyback::readbacks::land(readback_backs);
+     }
++    // F7 (f7.9, `LARP_F7_PROGRAM_INFO`): the records read back for the line.
++    let f7_records = std::mem::take(&mut list.deferred().f7_records);
++    if !f7_records.is_empty() {
++        crate::f7programs::records_landed(f7_records);
++    }
+     for (buffer, at, [row, rows, pitch]) in &list.deferred().backs {
+         let mut data = std::ptr::null_mut();
+         // SAFETY: a read-back buffer of ours, written by the list that has
+@@ -14129,6 +14139,13 @@ impl HostList {
+         self.deferred().readback_backs.extend(backs);
+     }
+ 
++    /// F7 (f7.9, `LARP_F7_PROGRAM_INFO`): a read-back of an indirect
++    /// dispatch's record recorded into the list, said once it has run
++    /// (`read_backs`); dropped with the list's reset if it never ran.
++    pub(crate) fn defer_f7_record(&self, back: crate::f7programs::RecordBack) {
++        self.deferred().f7_records.push(back);
++    }
++
+     #[cfg(test)]
+     pub(crate) fn land_readbacks_for_test(&self) {
+         read_backs(self);
+-- 
+2.43.0
+

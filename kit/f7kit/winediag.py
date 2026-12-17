@@ -24,7 +24,7 @@ import time
 import zipfile
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from . import log
+from . import log, runinfo
 from .adb import quote
 
 F7_PREFIX = "f7diag: "
@@ -101,7 +101,8 @@ def events_from_texts(texts: Iterable[str]) -> List[Dict]:
 
 
 _DETAIL_ORDER = ("reason", "file", "path", "target_pid", "ms", "result", "status", "code", "module", "offset",
-                 "message", "parent_pid", "image", "cmdline", "dll_overrides", "build")
+                 "message", "pe_arch", "parent_pid", "image", "cmdline", "dll_overrides", "build", "app_file",
+                 "app_cfg", "main_cfg", "env", "vars")
 
 
 def describe_event(ev: Dict, width: int = 160) -> str:
@@ -115,6 +116,8 @@ def describe_event(ev: Dict, width: int = 160) -> str:
             v = ev[k]
             if k == "result" and isinstance(v, str):
                 v = f"{v} ({code_name(v)})" if code_name(v) else v
+            if isinstance(v, dict):
+                v = ",".join(f"{name}={value}" for name, value in v.items())
             parts.append(f"{k}={v}")
     line = head + (" " + " ".join(parts) if parts else "")
     return line if len(line) <= width else line[:width - 3] + "..."
@@ -216,6 +219,25 @@ def _finding(level: str, title: str, detail: str = "", next_step: str = "") -> D
 _NOTABLE = re.compile(r"(?i)\b(error|fail(ed|ure)?|timed out|exception|unable|denied|crash)")
 
 
+def _forward_finding(exe, importer, forward, why) -> Dict:
+    """A forwarded export with no target. For ICU 68 this is the .NET start-up abort (exit code 3)."""
+    forward = str(forward or "")
+    importer = str(importer or "")
+    target = forward.split(".")[0]
+    who = f" in {exe}" if exe else ""
+    if re.match(r"(?i)icu(uc|in|dt)\d+$", target):
+        return _finding(
+            "error", f"{os.path.basename(importer.replace(chr(92), '/'))} forwards to {target}.dll, which is not there{who}",
+            f"Forward {forward} ({why}). Wine's icu.dll only forwards to ICU 68 (icuuc68.dll, icuin68.dll, with their data "
+            "in icudt68.dll); this Wine package has no such libraries. A self-contained .NET 5 to 9 program loads "
+            "icu.dll, fails at its first ICU call and stops with exit code 3.",
+            "Use F7 Wine 7030 or later (its package has ICU 68, and its loader leaves icu.dll out when they are "
+            "missing), or GameNative F7 with patch 0079, which sets DOTNET_SYSTEM_GLOBALIZATION_USENLS=1. By hand: "
+            "the game's menu > Edit container > Environment > +, DOTNET_SYSTEM_GLOBALIZATION_USENLS = 1.")
+    return _finding("error", f"A forwarded export found no target{who}: {forward}",
+                    f"Used by {importer} ({why}). The library that should hold it is missing from the prefix.")
+
+
 def _notable_lines(text: str, limit: int = 25) -> List[str]:
     seen, out = set(), []
     for line in text.splitlines():
@@ -261,6 +283,10 @@ def analyze(inputs: List[Tuple[str, str, str]]) -> Dict:
             "In GameNative, open the game's container settings and check that Wine version is "
             "proton-11.0-2-arm64ec-7001. Run collect again right after the problem, so logcat still has it."))
 
+    # How each program runs: its code type, FEX settings and run variables (F7 Wine patch 0025)
+    for f in runinfo.findings(events, (text for _n, _k, text in inputs)):
+        findings.append(_finding(f["level"], f["title"], f["detail"]))
+
     # Image names (the Rockstar service's check of the launcher)
     fixed = [e for e in events if e.get("ev") == "image_name.drive_case_fixed"]
     failed = [e for e in events if e.get("ev") == "image_name.failed"]
@@ -300,6 +326,34 @@ def analyze(inputs: List[Tuple[str, str, str]]) -> Dict:
         findings.append(_finding(
             "error", f"Unhandled exception in {e.get('exe')}[{e.get('pid')}]: {e.get('message') or e.get('code')}",
             f"Code {e.get('code')} ({code_name(e.get('code', ''))}) at {where}, thread {e.get('fault_tid')}."))
+
+    # Forwarded exports that found no target (F7 Wine patch 0026), and the same from Wine's own error line
+    # (any Wine): a library that loads and then fails at the first call.
+    forward_fails = [e for e in events if e.get("ev") == "dll.forward_fail"]
+    seen_forwards = set()
+    for e in forward_fails:
+        key = (str(e.get("importer", "")).lower(), str(e.get("forward", "")).split(".")[0].lower())
+        if key in seen_forwards:
+            continue
+        seen_forwards.add(key)
+        findings.append(_forward_finding(e.get("exe"), e.get("importer"), e.get("forward"), e.get("why")))
+    all_text = "\n".join(t for _n, _k, t in inputs)
+    for m in re.finditer(r"find_forwarded_export (module|function) not found for forward '([^']+)' used by L\"([^\"]+)\"",
+                         all_text):
+        importer = m.group(3).replace("\\\\", "\\")
+        key = (importer.lower(), m.group(2).split(".")[0].lower())
+        if key in seen_forwards:
+            continue
+        seen_forwards.add(key)
+        findings.append(_forward_finding(None, importer, m.group(2), m.group(1) + " not found"))
+    hidden = [e for e in events if e.get("ev") == "dll.icu_hidden"]
+    if hidden:
+        e = hidden[0]
+        findings.append(_finding(
+            "info", f"Wine left icu.dll out for {len({h.get('pid') for h in hidden})} process(es): {e.get('missing')} is missing",
+            "icu.dll only forwards to ICU 68; without it the program gets 'not found' for icu.dll and a .NET program "
+            "uses Windows' own NLS functions. Nothing to fix for .NET; a program that needs ICU itself needs the "
+            "libraries (F7 Wine 7030's package has them; a prefix made by an older Wine may not)."))
 
     # Rockstar's launcher, service and installer logs
     launcher = joined("launcher")

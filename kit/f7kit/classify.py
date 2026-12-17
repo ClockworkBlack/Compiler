@@ -109,7 +109,7 @@ def parse_pe(read_at: ReadAt) -> Optional[Dict]:
     if len(dirs) > 10 and dirs[10][0] and info["pe32plus"]:
         off = rva_to_off(dirs[10][0])
         if off is not None:
-            lc = read_at(off, 208)
+            lc = read_at(off, 264)
             if len(lc) >= 208 and _u32(lc, 0) >= 208:
                 chpe = _u64(lc, 200)
                 info["hybrid"] = chpe != 0
@@ -117,6 +117,19 @@ def parse_pe(read_at: ReadAt) -> Optional[Dict]:
                     info["arch"] = "arm64ec" if machine == 0x8664 else ("arm64x" if machine == 0xAA64 else info["arch"])
             else:
                 info["hybrid"] = False
+            # Volatile metadata: the compiler's list of the instructions that touch memory other threads
+            # share. FEX (VolatileMetadata, on by default) keeps exact x86 memory ordering only there, so
+            # an image that has it gets most of "TSO off" without the risk. The pointer is a virtual address.
+            if len(lc) >= 264 and _u32(lc, 0) >= 264 and len(opt) >= 32:
+                va = _u64(lc, 256)
+                vm_off = rva_to_off(va - _u64(opt, 24)) if va > _u64(opt, 24) else None
+                vm = read_at(vm_off, 24) if vm_off is not None else b""
+                if va and len(vm) >= 24:
+                    info["volatile_metadata"] = {"instructions": _u32(vm, 12) // 4, "ranges": _u32(vm, 20) // 8}
+                elif va:
+                    info["volatile_metadata"] = None  # outside the bytes read
+                else:
+                    info["volatile_metadata"] = False
         else:
             info["hybrid"] = None  # load config outside the bytes read
     return info

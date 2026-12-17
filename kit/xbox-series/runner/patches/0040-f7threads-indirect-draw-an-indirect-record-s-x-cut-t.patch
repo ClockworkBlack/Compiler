@@ -1,0 +1,449 @@
+From 31eea59fd06b5f63b06ab74f0882eb4b4ff7a72b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 23:24:12 +0000
+Subject: [PATCH] f7threads, indirect, draw: an indirect record's x cut to its
+ type-105 signature's field, as threads or groups, by variable (F7)
+
+---
+ crates/larp-gpu/src/draw.rs              |  29 ++--
+ crates/larp-gpu/src/f7threads.rs         | 209 +++++++++++++++++++++--
+ crates/larp-gpu/src/indirect.rs          |   4 +-
+ crates/larp-gpu/src/list.rs              |   6 +-
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +-
+ 5 files changed, 219 insertions(+), 33 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 4824ab8..46b598d 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -9692,7 +9692,7 @@ impl State {
+         arguments: u64,
+         available: u64,
+         count: Option<u64>,
+-        f7_threads: bool,
++        f7_sig: crate::f7threads::Sig,
+     ) -> bool {
+         if max == 0 {
+             return true;
+@@ -9872,7 +9872,7 @@ impl State {
+             .filter(|_| exempt.is_none() && has_host_signature(DISPATCH, crate::indirect::PART_BYTES as u32));
+         // F7 (f7.12 threads): `LARP_F7_INDIRECT_THREADS`, a dispatch whose record counts threads:
+         // its group base (if any), the console program's group size and the parts it runs in.
+-        let f7_parts = Self::f7_thread_parts(p, kind == DISPATCH, f7_threads, max, count.is_some());
++        let f7_parts = Self::f7_thread_parts(p, kind == DISPATCH, f7_sig, max, count.is_some());
+         let parts = if f7_parts.is_some() { None } else { parts };
+         let (clamped, at, exec_kind, exec_stride) = {
+             args.refresh(list, arguments, len, Ask::sized(Who::Indirect, len));
+@@ -9925,10 +9925,10 @@ impl State {
+                         None => None,
+                     }
+                 }
+-            } else if let Some((_, group, n)) = f7_parts {
+-                // F7 (f7.12 threads): the record's thread counts as groups, in parts.
++            } else if let Some((_, group, n, cap)) = f7_parts {
++                // F7 (f7.12 threads; f7.14 cap): the record's thread counts as groups, in parts.
+                 ran_compute = true;
+-                let converted = crate::indirect::threads_into_parts(list, (&args.buffer, offset), group, n);
++                let converted = crate::indirect::threads_into_parts(list, (&args.buffer, offset), group, n, cap);
+                 if converted.is_none() {
+                     crate::f7threads::not_converted("its conversion pass could not be recorded, so it is dropped");
+                     why("f7.12 threads: conversion pass not recorded");
+@@ -10102,7 +10102,7 @@ impl State {
+         // SAFETY: an open list with everything set; the scratch buffer and
+         // host copies are kept alive by the list, and the signature is cached on `self.last_sig`.
+         let signature = &self.last_sig.2.as_ref().unwrap().0;
+-        if let Some((base, _, n)) = f7_parts {
++        if let Some((base, _, n, _)) = f7_parts {
+             // F7 (f7.12 threads): each part with its first group, as the direct path's parts.
+             unsafe {
+                 match base {
+@@ -10225,18 +10225,17 @@ impl State {
+     fn f7_thread_parts(
+         p: &HostPipeline,
+         dispatch: bool,
+-        by_signature: bool,
++        sig: crate::f7threads::Sig,
+         max: u32,
+         counted: bool,
+-    ) -> Option<(Option<(u32, u32)>, [u32; 3], u32)> {
++    ) -> Option<(Option<(u32, u32)>, [u32; 3], u32, u32)> {
+         if !dispatch {
+             return None;
+         }
+         let stage = p.stages.first()?;
+         let hash = stage.shader.hash.as_str();
+-        if !crate::f7threads::applies(by_signature, hash) {
+-            return None;
+-        }
++        // F7 (f7.14 cap): `LARP_F7_INDIRECT_CAP` first, else `LARP_F7_INDIRECT_THREADS`.
++        let plan = crate::f7threads::plan(sig, hash)?;
+         if max != 1 || counted {
+             crate::f7threads::not_converted("more than one record, or a count buffer");
+             return None;
+@@ -10249,9 +10248,11 @@ impl State {
+             crate::f7threads::not_converted("the program has no thread-group size");
+             return None;
+         };
+-        let n = if p.group_base.is_some() { crate::f7threads::PARTS } else { 1 };
+-        crate::f7threads::note_converted(hash, group, n, p.group_base.is_some());
+-        Some((p.group_base, group, n))
++        // As groups, the record's counts are divided by one.
++        let divisor = if plan.divide { group } else { [1, 1, 1] };
++        let n = if p.group_base.is_some() { crate::f7threads::parts_needed(plan, divisor[0]) } else { 1 };
++        crate::f7threads::note_converted(hash, divisor, n, p.group_base.is_some(), plan);
++        Some((p.group_base, divisor, n, plan.cap))
+     }
+ 
+     /// F7. The title pipeline set for the next draw or dispatch, as `crate::pipeline` names one.
+diff --git a/crates/larp-gpu/src/f7threads.rs b/crates/larp-gpu/src/f7threads.rs
+index 198887d..3f0f91e 100644
+--- a/crates/larp-gpu/src/f7threads.rs
++++ b/crates/larp-gpu/src/f7threads.rs
+@@ -33,6 +33,19 @@
+ //! each dimension cut to 65,535 and empty past 2^20 groups. Records past
+ //! the parts (over [`PARTS`] times 65,535 groups) are not run.
+ //!
++//! **f7.14: `LARP_F7_INDIRECT_CAP=threads` or `groups`** (optionally
++//! `:` and programs' hashes). The 23:10 run of 17 Dec on f7.13 read the
++//! title's only type-105 signature, `[105: 0x0 0xea60 0x0]`, and with the
++//! two programs converted to their full 29 million threads the picture
++//! filled with coloured noise and each cost 40 to 66 ms a frame: more
++//! work than the clamp's 2.1 million threads made it worse, and none
++//! (the two dropped) left the dots. The middle field, 60,000, is most
++//! likely a cap the console applies to the record's count. With the
++//! variable, the record's x is cut to that field first, then read as
++//! threads (1,875 groups of 32) or as groups (60,000), and run as above;
++//! it takes the place of `LARP_F7_INDIRECT_THREADS` for the dispatches
++//! it takes ([`plan_for`]).
++//!
+ //! The parts that reckon and format are apart from the parts that read the
+ //! host, so that they can be tested (the crate builds only for Windows).
+ 
+@@ -123,6 +136,124 @@ pub(crate) fn signature_counts_threads(argument: &[u32; 4]) -> bool {
+     argument[0] == DISPATCH_SINGLE && argument[1..].iter().any(|f| f & USE_THREAD_DIMENSIONS != 0)
+ }
+ 
++/// F7 (f7.14 cap): what a dispatch's signature says: whether its fields
++/// pass [`signature_counts_threads`], and its middle field when it is a
++/// type-105 dispatch (0 otherwise). The title's only type-105 signature,
++/// read on the phone on 17 Dec, is stride 12, `[105: 0x0 0xea60 0x0]`: the
++/// middle field is 60,000, a round number rather than a flag word, and bit
++/// 5 of it is what made it pass the thread test.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Sig {
++    pub(crate) counts_threads: bool,
++    pub(crate) cap: u32,
++}
++
++/// [`Sig`] of a signature argument (its type, then three fields).
++pub(crate) fn sig_of(argument: &[u32; 4]) -> Sig {
++    Sig {
++        counts_threads: signature_counts_threads(argument),
++        cap: if argument[0] == DISPATCH_SINGLE { argument[2] } else { 0 },
++    }
++}
++
++/// What `LARP_F7_INDIRECT_CAP` asks (f7.14): the record's x count cut to
++/// the signature's middle field, read as threads (divided by the group
++/// size after the cut) or as groups; for the programs named, or, with
++/// none named, for every dispatch through a type-105 signature whose
++/// middle field is not 0.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) enum Cap {
++    Off,
++    Threads(Vec<u64>),
++    Groups(Vec<u64>),
++}
++
++/// `LARP_F7_INDIRECT_CAP` as it is written: `threads` or `groups`,
++/// optionally `:` and programs' hashes with commas between.
++pub(crate) fn parse_cap(value: Option<&str>) -> Result<Cap, String> {
++    let Some(text) = value.map(str::trim).filter(|t| !t.is_empty() && *t != "0") else {
++        return Ok(Cap::Off);
++    };
++    let (how, named) = text.split_once(':').unwrap_or((text, ""));
++    let named = match named.trim() {
++        "" => Vec::new(),
++        list => match parse(Some(list))? {
++            Mode::Named(named) => named,
++            _ => return Err(format!("{list:?} is not a list of programs' hashes")),
++        },
++    };
++    match how.trim().to_ascii_lowercase().as_str() {
++        "threads" => Ok(Cap::Threads(named)),
++        "groups" => Ok(Cap::Groups(named)),
++        other => Err(format!("{other:?} is neither threads nor groups")),
++    }
++}
++
++/// The cap variable, read once; said once at the first look.
++pub(crate) fn cap_mode() -> &'static Cap {
++    static CAP: OnceLock<Cap> = OnceLock::new();
++    CAP.get_or_init(|| match parse_cap(std::env::var("LARP_F7_INDIRECT_CAP").ok().as_deref()) {
++        Ok(Cap::Off) => Cap::Off,
++        Ok(cap) => {
++            tracing::info!(
++                ?cap,
++                "indirect cap (LARP_F7_INDIRECT_CAP, f7.14, untested): an indirect dispatch of one record and no count                  buffer through a type-105 signature whose middle field is not 0 (the title's reads 60,000) has its                  record's x cut to that field on the card, {}, then runs as LARP_F7_INDIRECT_THREADS's conversion                  does; this takes the place of LARP_F7_INDIRECT_THREADS for the dispatches it takes",
++                match &cap {
++                    Cap::Threads(_) => "as threads (then divided by the program's group size, rounded up)",
++                    _ => "as groups",
++                }
++            );
++            cap
++        }
++        Err(why) => {
++            tracing::warn!("indirect cap: LARP_F7_INDIRECT_CAP is not understood and is off ({why}; threads or groups,                             optionally :programs' hashes)");
++            Cap::Off
++        }
++    })
++}
++
++/// What the conversion pass does to one dispatch: divide the record's
++/// counts by the group size (threads) or not (groups), and the cut of
++/// its x before that (`u32::MAX`: none).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct Plan {
++    pub(crate) divide: bool,
++    pub(crate) cap: u32,
++}
++
++/// The [`Plan`] for a dispatch of program `hash` through a signature of
++/// [`Sig`] `sig` under `cap` and `mode`: the cap first, where it takes the
++/// dispatch, else the thread conversion, else none.
++pub(crate) fn plan_for(cap: &Cap, mode: &Mode, sig: Sig, hash: &str) -> Option<Plan> {
++    let named = |list: &Vec<u64>| list.is_empty() || u64::from_str_radix(hash, 16).is_ok_and(|h| list.contains(&h));
++    match cap {
++        Cap::Threads(list) if sig.cap != 0 && named(list) => return Some(Plan { divide: true, cap: sig.cap }),
++        Cap::Groups(list) if sig.cap != 0 && named(list) => return Some(Plan { divide: false, cap: sig.cap }),
++        _ => {}
++    }
++    applies_to(mode, sig.counts_threads, hash).then_some(Plan { divide: true, cap: u32::MAX })
++}
++
++/// [`plan_for`] with the variables.
++pub(crate) fn plan(sig: Sig, hash: &str) -> Option<Plan> {
++    let (cap, mode) = (cap_mode(), mode());
++    if *cap == Cap::Off && *mode == Mode::Off {
++        return None;
++    }
++    plan_for(cap, mode, sig, hash)
++}
++
++/// The parts a dispatch of `plan` needs at most, for a program with a
++/// group base and a group `group` threads wide in x: all of [`PARTS`]
++/// with no cap, else enough for the cap's groups.
++pub(crate) fn parts_needed(plan: Plan, group: u32) -> u32 {
++    if plan.cap == u32::MAX {
++        return PARTS;
++    }
++    let groups = if plan.divide { groups_of(plan.cap, group) } else { plan.cap };
++    groups.div_ceil(65_535).clamp(1, PARTS)
++}
++
+ /// Whether the variable takes an indirect dispatch of program `hash`
+ /// through a signature that does (`by_signature`) or does not count
+ /// threads.
+@@ -134,13 +265,6 @@ pub(crate) fn applies_to(mode: &Mode, by_signature: bool, hash: &str) -> bool {
+     }
+ }
+ 
+-/// [`applies_to`] with the variable.
+-pub(crate) fn applies(by_signature: bool, hash: &str) -> bool {
+-    let mode = mode();
+-    *mode != Mode::Off && applies_to(mode, by_signature, hash)
+-}
+-
+-#[cfg_attr(not(test), allow(dead_code))]
+ /// The thread groups that hold `threads` threads, a group `group`
+ /// threads, in one dimension: rounded up (as the conversion pass does).
+ pub(crate) fn groups_of(threads: u32, group: u32) -> u32 {
+@@ -152,7 +276,14 @@ pub(crate) fn groups_of(threads: u32, group: u32) -> u32 {
+ /// in `parts` parts: each part's groups in x, y and z (the pass's own
+ /// arithmetic, for the tests).
+ pub(crate) fn parts_of(threads: [u32; 3], group: [u32; 3], parts: u32) -> Vec<[u32; 3]> {
++    parts_capped(threads, group, parts, u32::MAX)
++}
++
++#[cfg_attr(not(test), allow(dead_code))]
++/// [`parts_of`] with the record's x cut to `cap` first (f7.14).
++pub(crate) fn parts_capped(threads: [u32; 3], group: [u32; 3], parts: u32, cap: u32) -> Vec<[u32; 3]> {
+     const PART: u32 = 65_535;
++    let threads = [threads[0].min(cap), threads[1], threads[2]];
+     let g: [u32; 3] = std::array::from_fn(|d| groups_of(threads[d], group[d]));
+     (0..parts)
+         .map(|part| {
+@@ -175,7 +306,8 @@ pub(crate) fn parts_of(threads: [u32; 3], group: [u32; 3], parts: u32) -> Vec<[u
+ /// The conversion pass's HLSL (the clamp's root signature: six constants,
+ /// two root SRVs, two root UAVs; `crate::indirect`). Constants: the group
+ /// size in x and y, the parts, the record's offset in bytes, the group
+-/// size in z, the groups of a part. Written for both compilers
++/// size in z, the cut of the record's x (f7.14; all ones: none). A part is
++/// 65,535 groups. Written for both compilers
+ /// `D3DCompile` may be, as the clamp is (structured words, no
+ /// byte-address buffers).
+ pub(crate) const SOURCE: &str = r#"
+@@ -185,8 +317,10 @@ cbuffer Record : register(b0) {
+     uint parts;
+     uint args_offset;
+     uint group_z;
+-    uint part_groups;
++    // f7.14: the record's x is cut to this first (all ones: no cut).
++    uint cap;
+ };
++static const uint part_groups = 65535u;
+ StructuredBuffer<uint> src_args : register(t0);
+ StructuredBuffer<uint> count_buf : register(t1);
+ RWStructuredBuffer<uint> dst_args : register(u0);
+@@ -204,7 +338,7 @@ void main(uint3 id : SV_DispatchThreadID) {
+         return;
+     }
+     uint at = args_offset / 4u;
+-    uint gx = groups_of(src_args[at], group_x);
++    uint gx = groups_of(min(src_args[at], cap), group_x);
+     uint gy = groups_of(src_args[at + 1u], group_y);
+     uint gz = groups_of(src_args[at + 2u], group_z);
+     uint before = part * part_groups;
+@@ -255,7 +389,7 @@ pub(crate) fn signature_text(arguments: &[[u32; 4]]) -> String {
+ }
+ 
+ /// Says a program's first converted dispatch (at most 64 programs).
+-pub(crate) fn note_converted(hash: &str, group: [u32; 3], parts: u32, based: bool) {
++pub(crate) fn note_converted(hash: &str, group: [u32; 3], parts: u32, based: bool, plan: Plan) {
+     static SAID: Mutex<Option<HashSet<String>>> = Mutex::new(None);
+     let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
+     let said = said.get_or_insert_with(HashSet::new);
+@@ -267,9 +401,12 @@ pub(crate) fn note_converted(hash: &str, group: [u32; 3], parts: u32, based: boo
+         group = ?group,
+         parts,
+         based,
+-        "indirect threads (f7.12): this program's indirect dispatch runs with its record's counts divided by its group \
+-         size, rounded up{}",
+-        if based { ", in parts" } else { ", in one part (no group base: x cut to 65,535 groups)" }
++        cap = plan.cap,
++        divide = plan.divide,
++        "indirect threads (f7.12; cap f7.14): this program's indirect dispatch runs with its record's x cut to the cap \
++         (all ones: none) and its counts {} {}",
++        if plan.divide { "divided by its group size, rounded up," } else { "taken as groups," },
++        if based { "in parts" } else { "in one part (no group base: x cut to 65,535 groups)" }
+     );
+ }
+ 
+@@ -341,6 +478,50 @@ mod tests {
+         assert_eq!(far.iter().map(|p| u64::from(p[0])).sum::<u64>(), u64::from(PARTS) * 65_535);
+     }
+ 
++    #[test]
++    fn f714_the_cap_is_threads_or_groups_with_programs_or_none() {
++        assert_eq!(parse_cap(None), Ok(Cap::Off));
++        assert_eq!(parse_cap(Some("0")), Ok(Cap::Off));
++        assert_eq!(parse_cap(Some("threads")), Ok(Cap::Threads(vec![])));
++        assert_eq!(parse_cap(Some(" Groups ")), Ok(Cap::Groups(vec![])));
++        assert_eq!(
++            parse_cap(Some("threads:5ff1c28eb25904c0,715da27a0501263f")),
++            Ok(Cap::Threads(vec![0x5ff1_c28e_b259_04c0, 0x715d_a27a_0501_263f]))
++        );
++        assert!(parse_cap(Some("lanes")).is_err());
++        assert!(parse_cap(Some("threads:1")).is_err());
++        assert_eq!(sig_of(&[105, 0, 0xea60, 0]), Sig { counts_threads: true, cap: 60_000 });
++        assert_eq!(sig_of(&[2, 0, 0xea60, 0]), Sig { counts_threads: false, cap: 0 });
++    }
++
++    #[test]
++    fn f714_the_cap_comes_first_and_needs_the_field() {
++        let sig = Sig { counts_threads: true, cap: 60_000 };
++        let vt = "5ff1c28eb25904c0";
++        let named = Mode::Named(vec![0x5ff1_c28e_b259_04c0]);
++        assert_eq!(plan_for(&Cap::Threads(vec![]), &Mode::Off, sig, vt), Some(Plan { divide: true, cap: 60_000 }));
++        assert_eq!(plan_for(&Cap::Groups(vec![]), &named, sig, vt), Some(Plan { divide: false, cap: 60_000 }));
++        assert_eq!(plan_for(&Cap::Groups(vec![1]), &named, sig, vt), Some(Plan { divide: true, cap: u32::MAX }));
++        assert_eq!(plan_for(&Cap::Threads(vec![]), &Mode::Off, Sig { counts_threads: false, cap: 0 }, vt), None);
++        assert_eq!(plan_for(&Cap::Off, &Mode::Off, sig, vt), None);
++    }
++
++    #[test]
++    fn f714_the_phones_records_capped_at_60000() {
++        let record = [27_787_264, 1, 1];
++        // As threads: 60,000 threads of 32 are 1,875 groups, one part.
++        let plan = Plan { divide: true, cap: 60_000 };
++        assert_eq!(parts_needed(plan, 32), 1);
++        assert_eq!(parts_capped(record, [32, 1, 1], 1, 60_000), vec![[1_875, 1, 1]]);
++        // As groups: 60,000 groups, one part.
++        let plan = Plan { divide: false, cap: 60_000 };
++        assert_eq!(parts_needed(plan, 32), 1);
++        assert_eq!(parts_capped(record, [1, 1, 1], 1, 60_000), vec![[60_000, 1, 1]]);
++        // A record under the cap is left as it is; no cap needs every part.
++        assert_eq!(parts_capped([640, 1, 1], [32, 1, 1], 1, 60_000), vec![[20, 1, 1]]);
++        assert_eq!(parts_needed(Plan { divide: true, cap: u32::MAX }, 32), PARTS);
++    }
++
+     #[test]
+     fn f712_the_pass_is_written_for_both_compilers() {
+         assert!(SOURCE.contains("StructuredBuffer<uint> src_args : register(t0);"));
+diff --git a/crates/larp-gpu/src/indirect.rs b/crates/larp-gpu/src/indirect.rs
+index f68013a..df40b51 100644
+--- a/crates/larp-gpu/src/indirect.rs
++++ b/crates/larp-gpu/src/indirect.rs
+@@ -593,6 +593,7 @@ pub(crate) fn threads_into_parts(
+     (src, src_offset): (&ID3D12Resource, u64),
+     group: [u32; 3],
+     parts: u32,
++    cap: u32,
+ ) -> Option<(ID3D12Resource, u64)> {
+     if parts == 0 || !src_offset.is_multiple_of(4) {
+         return None;
+@@ -609,7 +610,8 @@ pub(crate) fn threads_into_parts(
+         None => (src_base.checked_add(src_offset)?, 0),
+     };
+     list.legacy_buffer_use(&dst, crate::askwhy::Who::RootUav);
+-    let constants = [group[0], group[1], parts, args_offset, group[2], PART];
++    // F7 (f7.14 cap): the sixth constant cuts the record's x first (all ones: no cut).
++    let constants = [group[0], group[1], parts, args_offset, group[2], cap];
+     record_passes(c, &list.list, budget, &[(src_gpu, src_gpu, dst_gpu, constants, parts)]);
+     list.note_gpu_work();
+     crate::barriers::clamp_after(list, &dst);
+diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
+index ad7678a..32f1f67 100644
+--- a/crates/larp-gpu/src/list.rs
++++ b/crates/larp-gpu/src/list.rs
+@@ -2634,12 +2634,12 @@ extern "system" fn execute_indirect(
+     {
+         const DISPATCH: u32 = 2;
+         const DISPATCH_SINGLE: u32 = 105;
+-        // F7 (f7.12 threads): whether the signature's fields say its records count threads.
+-        let f7_threads = crate::f7threads::signature_counts_threads(&args[0]);
++        // F7 (f7.12 threads; f7.14 cap): what the signature's fields say of its records.
++        let f7_sig = crate::f7threads::sig_of(&args[0]);
+         let kind = if *kind == DISPATCH_SINGLE { DISPATCH } else { *kind };
+         with_state_mesh_emu(this, |list, s| {
+             list.trace_close(|| format!("indirect kind={kind} stride={stride} max={max} available={available} binding={:?}", s.indirect_binding()));
+-            ran = s.execute_indirect(list, (kind, stride, max), address, available, counter, f7_threads);
++            ran = s.execute_indirect(list, (kind, stride, max), address, available, counter, f7_sig);
+             if !ran {
+                 recording = Some((list.id(), s.indirect_binding()));
+                 list.trace_close(|| format!("indirect rejected kind={kind} stride={stride} max={max} available={available} binding={:?}", s.indirect_binding()));
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 854ab48..66a9b39 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -246,6 +246,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7 (f7.13 alias clear): pooled render targets discarded into a read layout are cleared
+     // first, at the title's barriers (`crate::f7aliasclear`); no pipeline is described by it.
+     "LARP_F7_ALIAS_CLEAR",
++    // F7 (f7.14): the indirect conversion with the record's x cut to its signature's field first.
++    "LARP_F7_INDIRECT_CAP",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -811,7 +813,7 @@ mod tests {
+             "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES", "LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL",
+             "LARP_F7_INDIRECT_THREADS",
+             // F7 (f7.13 alias clear): changes barriers and clears only.
+-            "LARP_F7_ALIAS_CLEAR",
++            "LARP_F7_ALIAS_CLEAR", "LARP_F7_INDIRECT_CAP",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+

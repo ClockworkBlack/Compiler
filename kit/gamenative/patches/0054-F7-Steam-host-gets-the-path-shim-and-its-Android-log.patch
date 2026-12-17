@@ -1,0 +1,189 @@
+From 937906a60d72da8026293d30b8270cff236be1db Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 17:35:39 +0000
+Subject: [PATCH] F7: the Steam host gets the path shim (its certificates and
+ saved login), and its Android log goes into the trace
+
+The Steam host (libsteambootstrap.so, a binary with no source in the tree) has the official
+package's name built in. It sets STEAM_SSL_CERT_FILE to that package's files/cacert.pem and keeps
+the saved Steam login under that package's files/imagefs/.steambootstrap. Under the F7 package
+neither can be opened: the 12 Dec 17:26 UTC trace shows "unable to load trusted SSL root
+certificates", then "not logged on -- aborting" 1.5 s after the start (FAILED:login), and
+Rockstar's launcher stopped at "Steam failed to initialize".
+
+- SteamBootstrap.prepareApp preloads libf7redirect.so into the host, with the same prefixes the
+  game gets (F7Redirect.applyToSteamHost), and writes to the trace whether cacert.pem is there
+  and whether the account name, token and SteamID were set.
+- libf7redirect.so also rewrites symlink and symlinkat (the host links its saved login into the
+  Steam folder) and the 64-bit-offset names of the calls it already had.
+- At the end of a session the trace also gets the host's Android log lines of this launch (tags
+  SteamHost and SteamBootstrap: "Login failed with EResult=N", saved login found or not), with
+  the account name and SteamID taken out. The stderr lines are scrubbed the same way.
+- The trace line "SteamBootstrap.start rc=0 (logged on)" now says what it means: settings stored.
+---
+ app/src/main/cpp/f7redirect.c                 | 43 +++++++++++++++++++
+ .../java/app/gamenative/SteamBootstrap.kt     | 37 +++++++++++++++-
+ .../main/java/app/gamenative/f7/F7Redirect.kt | 22 ++++++++++
+ .../BionicProgramLauncherComponent.java       |  2 +-
+ 4 files changed, 102 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/cpp/f7redirect.c b/app/src/main/cpp/f7redirect.c
+index d33beb4..2fe720a 100644
+--- a/app/src/main/cpp/f7redirect.c
++++ b/app/src/main/cpp/f7redirect.c
+@@ -305,3 +305,46 @@ int chmod(const char *path, mode_t mode)
+     if (!real_chmod) return -1;
+     return real_chmod(fix(path, b), mode);
+ }
++
++/* The Steam host links its saved login into the Steam folder: both names can be under the official package. */
++int symlink(const char *target, const char *linkpath)
++{
++    char b1[PATH_MAX], b2[PATH_MAX];
++    REAL(symlink, int (*)(const char *, const char *));
++    if (!real_symlink) return -1;
++    return real_symlink(fix(target, b1), fix(linkpath, b2));
++}
++
++int symlinkat(const char *target, int dirfd, const char *linkpath)
++{
++    char b1[PATH_MAX], b2[PATH_MAX];
++    REAL(symlinkat, int (*)(const char *, int, const char *));
++    if (!real_symlinkat) return -1;
++    return real_symlinkat(fix(target, b1), dirfd, fix(linkpath, b2));
++}
++
++/*
++ * The 64-bit-offset names. On arm64 they are the same calls under other names, and closed code such as
++ * Steam's libsteamclient.so may import either: each goes through the wrapper above.
++ */
++int open64(const char *path, int flags, ...)
++{
++    mode_t mode = 0;
++    if (wants_mode(flags)) { va_list ap; va_start(ap, flags); mode = (mode_t)va_arg(ap, int); va_end(ap); }
++    return open(path, flags, mode);
++}
++
++int openat64(int dirfd, const char *path, int flags, ...)
++{
++    mode_t mode = 0;
++    if (wants_mode(flags)) { va_list ap; va_start(ap, flags); mode = (mode_t)va_arg(ap, int); va_end(ap); }
++    return openat(dirfd, path, flags, mode);
++}
++
++int creat64(const char *path, mode_t mode) { return creat(path, mode); }
++FILE *fopen64(const char *path, const char *mode) { return fopen(path, mode); }
++FILE *freopen64(const char *path, const char *mode, FILE *f) { return freopen(path, mode, f); }
++int stat64(const char *path, struct stat64 *st) { return stat(path, (struct stat *)st); }
++int lstat64(const char *path, struct stat64 *st) { return lstat(path, (struct stat *)st); }
++int fstatat64(int dirfd, const char *path, struct stat64 *st, int flags) { return fstatat(dirfd, path, (struct stat *)st, flags); }
++int truncate64(const char *path, off64_t len) { return truncate(path, (off_t)len); }
+diff --git a/app/src/main/java/app/gamenative/SteamBootstrap.kt b/app/src/main/java/app/gamenative/SteamBootstrap.kt
+index 076c379..61d55bf 100644
+--- a/app/src/main/java/app/gamenative/SteamBootstrap.kt
++++ b/app/src/main/java/app/gamenative/SteamBootstrap.kt
+@@ -153,6 +153,10 @@ object SteamBootstrap {
+             cfg.refreshToken?.let { put("SB_REFRESH_TOKEN", it) }
+             if (cfg.steamId64 != 0L) put("SB_STEAMID64", cfg.steamId64.toString())
+         }
++        f7Account = cfg.account
++        f7SteamId = cfg.steamId64
++        f7Note("prepareApp($appId): " + runCatching { app.gamenative.f7.F7Redirect.applyToSteamHost(cfg.context, pb.environment()) }.getOrElse { "shim not set ($it)" } +
++            "; account ${if (cfg.account != null) "set" else "MISSING"}, token ${if (cfg.refreshToken != null) "set" else "MISSING"}, SteamID ${if (cfg.steamId64 != 0L) "set" else "MISSING"}")
+ 
+         val proc = try { pb.start() } catch (t: Throwable) { f7Note("prepareApp($appId): the Steam host did not start ($t)"); return }
+         hostProcess = proc
+@@ -182,6 +186,31 @@ object SteamBootstrap {
+     @Volatile private var f7Log: File? = null
+     @Volatile private var f7Proc: Process? = null
+     @Volatile private var f7T0 = 0L
++    @Volatile private var f7Account: String? = null
++    @Volatile private var f7SteamId = 0L
++
++    /** Takes the Steam account name and SteamID out of a line that goes into the trace. */
++    private fun f7Scrub(line: String): String {
++        var s = line
++        f7Account?.takeIf { it.length >= 3 }?.let { s = s.replace(it, "<account>", ignoreCase = true) }
++        if (f7SteamId != 0L) s = s.replace(f7SteamId.toString(), "<steamid>")
++        s = s.replace(Regex("account=\"[^\"]*\""), "account=\"<account>\"")
++        s = s.replace(Regex("\\b7656119\\d{10}\\b"), "<steamid>")
++        return s
++    }
++
++    /**
++     * The host's own Android log lines of this launch (tags SteamHost and SteamBootstrap): they hold what its
++     * stderr log lacks, such as "Login failed with EResult=N" and whether it found a saved login.
++     */
++    private fun f7HostLogcat(): List<String> = runCatching {
++        val p = ProcessBuilder("logcat", "-d", "-v", "time", "-t", "3000", "-s", "SteamHost:V", "SteamBootstrap:V")
++            .redirectErrorStream(true).start()
++        val all = p.inputStream.bufferedReader().use { it.readLines() }
++        p.waitFor()
++        val from = all.indexOfLast { it.contains("start: appid=") }
++        (if (from >= 0) all.drop(from) else all.takeLast(60)).filter { it.isNotBlank() && !it.startsWith("-----") }.take(80)
++    }.getOrElse { listOf("logcat not read: $it") }
+ 
+     private fun f7Note(what: String) {
+         runCatching {
+@@ -226,7 +255,13 @@ object SteamBootstrap {
+             app.gamenative.f7.F7Trace.step(
+                 "steam host",
+                 "at the end: alive=${p?.isAlive} status=${f7Status()}; its log of this launch has ${lines.size} line(s) (last 20, may hold the account name)" +
+-                    lines.joinToString("") { "\n          " + it.take(300) },
++                    lines.joinToString("") { "\n          " + f7Scrub(it).take(300) },
++            )
++            val cat = f7HostLogcat()
++            app.gamenative.f7.F7Trace.step(
++                "steam host",
++                "its Android log of this launch, ${cat.size} line(s) (account name and SteamID taken out)" +
++                    cat.joinToString("") { "\n          " + f7Scrub(it).take(300) },
+             )
+         }
+     }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Redirect.kt b/app/src/main/java/app/gamenative/f7/F7Redirect.kt
+index 4d35d10..405bf5b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Redirect.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Redirect.kt
+@@ -40,4 +40,26 @@ object F7Redirect {
+         }
+         F7Trace.step("F7 redirect shim", "on: ${FROM} -> ${context.dataDir.path}/")
+     }
++
++    /**
++     * The Steam host (libsteambootstrap.so, shipped only as a binary) has the official package's name
++     * built in: it sets STEAM_SSL_CERT_FILE to that package's files/cacert.pem and keeps the saved Steam
++     * login under that package's files/imagefs/.steambootstrap. Under this package neither can be opened
++     * (its log: "unable to load trusted SSL root certificates", 12 Dec 2026), so the host gets the shim too.
++     * Returns what was done, for the trace.
++     */
++    @JvmStatic
++    fun applyToSteamHost(context: Context, env: MutableMap<String, String>): String {
++        if (!context.packageName.endsWith(".f7")) return "not the F7 package: no shim needed"
++        val shim = File(context.applicationInfo.nativeLibraryDir, "libf7redirect.so")
++        if (!shim.exists()) return "libf7redirect.so missing from the APK: the host cannot reach its certificates"
++        val cur = env["LD_PRELOAD"].orEmpty()
++        env["LD_PRELOAD"] = if (cur.isEmpty()) shim.path else shim.path + ":" + cur
++        env["F7_REDIRECT_FROM"] = FROM
++        env["F7_REDIRECT_TO"] = context.dataDir.path.trimEnd('/') + "/"
++        val cert = File(context.filesDir, "cacert.pem")
++        val saved = File(context.filesDir, "imagefs/.steambootstrap")
++        return "path shim on; cacert.pem " + (if (cert.exists()) "${cert.length()} bytes" else "MISSING") +
++            "; saved login folder " + (if (saved.isDirectory) "present" else "not made yet")
++    }
+ }
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 891f7a6..bf7ece5 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -1072,7 +1072,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+                     refreshToken,
+                     steamId64);
+             Log.i("BionicProgramLauncherComponent", "SteamBootstrap.start rc=" + rc);
+-            app.gamenative.f7.F7Trace.step("bionic steam", "SteamBootstrap.start rc=" + rc + (rc == 0 ? " (logged on)" : " (FAILED)"));
++            app.gamenative.f7.F7Trace.step("bionic steam", "SteamBootstrap.start rc=" + rc + (rc == 0 ? " (settings stored; the log-on is the steam host's, below)" : " (FAILED)"));
+ 
+             // Once the engine is logged on, kick PICS + encrypted-ticket
+             // pre-warm for the app we're about to launch. The Wine-side
+-- 
+2.43.0
+

@@ -1,0 +1,221 @@
+From 8c34d964bdab5e0fa0ef34434936cc3d582bd0ae Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 08:46:23 +0000
+Subject: [PATCH] F7: VKD3D-Proton build 7 over any 3.2, and pinned marks keep
+ pipelines (1.4.27)
+
+Every start now puts VKD3D-Proton 3.2 F7 build 7 (run 36) over a
+container's 3.2: build 6 plus one line per shader module
+(F7 shader: <stage> hash <16 hex> module <16 hex>), which ties
+VKD3D-Proton's shader hash to the module Turnip F7mem7names prints on its
+census line. Build 7 carries build 5's vkd3d_build; its d3d12core.dll is
+keyed as build 5's. F7mem6census's ELF note is mapped to F7spill1's
+build ID, and a stored cache mark is compared through the same maps, so
+a mark written under F7mem6census, or naming build 6's DLL, keeps
+pipelines/. VKD3D_F7_SHADER_NAMES and TU_F7_SHADER_CENSUS are described
+in the environment editor.
+---
+ app/build.gradle.kts                          |  4 +--
+ .../main/java/app/gamenative/f7/F7EnvRules.kt |  2 ++
+ .../app/gamenative/f7/F7GamescopeRules.kt     | 18 ++++++++++++-
+ .../java/app/gamenative/f7/F7GraphicsRules.kt | 25 +++++++++++--------
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt | 18 +++++++++++++
+ .../app/gamenative/f7/F7GraphicsRulesTest.kt  | 19 +++++++-------
+ 6 files changed, 63 insertions(+), 23 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index e683796..28a5d9a 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 55
+-        versionName = "1.4.26"
++        versionCode = 56
++        versionName = "1.4.27"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index e4c7112..add7589 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -72,6 +72,8 @@ object F7EnvRules {
+         "LARP_WINE_NO_SPARSE" -> "read by the runner: 1 makes each streamed-geometry buffer whole (256 MB each), 0 lets it map them as the game fills them (untested on Turnip)"
+         "LARP_F7_ALIAS_TILED_WINE" -> "read by the F7 runner f7.4 or newer: 1 lets the alias pool share the game's pages (untested on Wine)"
+         "LARP_STREAM_TOTAL_CAP" -> "read by the F7 runner f7.4 or newer (and Vodka Legacy 0.8.7): 1 caps the game's streaming pool at --stream-budget N; a small N can stall a load"
++        "VKD3D_F7_SHADER_NAMES" -> "read by VKD3D-Proton F7 build 7: 0 stops its line per shader module (F7 shader: … hash … module …), which ties a program to the driver's census line"
++        "TU_F7_SHADER_CENSUS" -> "read by the F7mem6census and F7mem7names drivers: 0 stops the per-shader census in turnip-memory.log, 2 logs every shader (1, the default: only shaders that spill, use private memory, keep 4 waves or fewer, or have 4,096 instructions or more)"
+         "TU_F7_PVTMEM" -> "read by the F7mem2 driver: bytes a fiber of spill memory made at once, WAVE:FIBER (4096:2048 without it, at most 65536; one number sets both; 0: the stock growth)"
+         "LARP_F7_DIRECT" -> "read by the F7 runner f7.5 or newer: 1 lets the GPU use the game's loose memory in place of the runner's copies, 2 the game's buffers as well; with a driver that lacks the host-memory import (F7mem1k has it) the runner keeps its copies and says so in its log (untested)"
+         "LARP_F7_DIRECT_HEAP" -> "read by the F7 runner f7.5 or newer, on its own (LARP_F7_DIRECT need not be set): 1 uses the fed graphics heap in place, what shaders write through it treated as today; 2 also tells every shader write to the runner when its submission lands, more exact but the GPU's queues may wait for each other: only if 1 shows wrong pictures (untested)"
+diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+index 03ce026..117aa6b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+@@ -339,7 +339,20 @@ object F7GamescopeRules {
+      */
+     fun pipelinesStale(stored: String?, now: String, legacy: String? = null): Boolean {
+         val s = stored?.trim() ?: return true
+-        return s != now && (legacy == null || s != legacy)
++        return s != now && (legacy == null || s != legacy) && normalMark(s) != normalMark(now)
++    }
++
++    /**
++     * A mark with each pinned ID put through the maps above (1.4.27): a mark written under a pinned driver's own
++     * ELF note (F7mem6census's, before its ID was mapped) or a pinned VKD3D-Proton build's own DLL names the same
++     * pipelines as the ID it is pinned to, so it is not stale.
++     */
++    fun normalMark(mark: String): String = mark.split("|").joinToString("|") { part ->
++        when {
++            part.startsWith("id:") -> PINNED_BUILD_IDS[part.removePrefix("id:").lowercase()]?.let { "id:$it" } ?: part
++            Regex("[0-9a-fA-F]{16}").matches(part) -> coreKey(part) ?: part
++            else -> part
++        }
+     }
+ 
+     /**
+@@ -376,6 +389,9 @@ object F7GamescopeRules {
+     val PINNED_D3D12CORE = mapOf(
+         "7aa1b0c61a3225e8" to "b25840518ce09356",
+         "2d27dc206bd7b8f4" to "a4d1feb4bee5e11d",
++        // build 7 (run 36, 17 Dec, 1.4.27) carries build 5's too
++        "6a93793376a35fc5" to "b25840518ce09356",
++        "3896b68bf356c2a2" to "a4d1feb4bee5e11d",
+     )
+ 
+     /** VKD3D-Proton's part of the pipeline fingerprint: the d3d12core.dll's short SHA-256, or the build it is pinned to. */
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index c0203d9..637b987 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -150,7 +150,7 @@ object F7GraphicsRules {
+         "Banners-AIO F7mem2",
+     )
+ 
+-    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7host6-9326-run31"
++    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7host7-9327-run36"
+ 
+     /**
+      * VKD3D-Proton 3.2 with relax_wave_size (kit/vkd3d/patches-3.2, built by f7-vkd3d.yml run 21 on 15 Dec 2026:
+@@ -163,19 +163,22 @@ object F7GraphicsRules {
+      * on 17 Dec (1.4.26), adds VKD3D_F7_CMD_RECYCLE=<n>, off unless set (each command allocator keeps at most n reset
+      * command buffers and trims its pool, so the driver gets their memory back), and logs each new high of command
+      * allocators alive. It carries build 5's vkd3d_build, so the runner's pipeline blobs made on build 5 still load,
+-     * and F7GamescopeRules.PINNED_D3D12CORE keeps the pipeline guard from removing them.
++     * and F7GamescopeRules.PINNED_D3D12CORE keeps the pipeline guard from removing them; build 7, run 36 on 17 Dec
++     * (1.4.27), adds one ERR line per shader module, `F7 shader: <stage> hash <16 hex> module <16 hex>`, tying
++     * VKD3D-Proton's shader hash (the runner's "host container fnv1") to the SPIR-V module identifier that Turnip
++     * F7mem7names prints on its census line (VKD3D_F7_SHADER_NAMES=0 turns it off); it carries build 5's vkd3d_build too.
+      * F7Runner.syncVkd3d puts the one that matches the container's 3.2 over it on every start; the menu can also pick it.
+      */
+     val relaxParts = listOf(
+         Part(
+-            "vkd3d32relax", VKD3D, "3.2-f7host6", "VKD3D-Proton 3.2 F7 build 6 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64), stub_rayquery (an inline ray query never hits instead of failing), mesh shaders for LARP without barycentrics, a reason before each refusal, a program's own memory imported or refused (never quietly copied), VKD3D_F7_CMD_RECYCLE (off unless set)",
+-            null, "$F7_VKD3D/vkd3d-proton-3.2-f7host6-x64-9326.wcp",
+-            "1d9e928b3213b86f798084cf6e8680e4eb6b415bad14a4eea7b11aedce32ca53", false,
++            "vkd3d32relax", VKD3D, "3.2-f7host7", "VKD3D-Proton 3.2 F7 build 7 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64), stub_rayquery (an inline ray query never hits instead of failing), mesh shaders for LARP without barycentrics, a reason before each refusal, a program's own memory imported or refused (never quietly copied), VKD3D_F7_CMD_RECYCLE (off unless set), a line per shader naming its module (VKD3D_F7_SHADER_NAMES)",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7host7-x64-9327.wcp",
++            "eec3f89405d6cd82f4cb12d92fabbbe72ea241b7a6930875c5d8d159decb12a1", false,
+         ),
+         Part(
+-            "vkd3d32relaxec", VKD3D, "3.2-f7host6-arm64x", "VKD3D-Proton 3.2 F7 build 6 · ARM64X, relax_wave_size, stub_rayquery, mesh shaders for LARP, host memory import, VKD3D_F7_CMD_RECYCLE. Untested here",
+-            null, "$F7_VKD3D/vkd3d-proton-3.2-f7host6-arm64x-9326.wcp",
+-            "41ac3e02d1472d9a967c56be50380388671484130a035bd377956ecba4a8ea34", true,
++            "vkd3d32relaxec", VKD3D, "3.2-f7host7-arm64x", "VKD3D-Proton 3.2 F7 build 7 · ARM64X, relax_wave_size, stub_rayquery, mesh shaders for LARP, host memory import, VKD3D_F7_CMD_RECYCLE, shader names. Untested here",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7host7-arm64x-9327.wcp",
++            "21022c76b1a2725575f65dfdf523ea2f1e3700049b424557f619006e492eaaac", true,
+         ),
+     )
+ 
+@@ -186,7 +189,7 @@ object F7GraphicsRules {
+ 
+     /**
+      * How a container's picked VKD3D reads in the menu, the trace and ai-summary.md. The picked name alone
+-     * misled: a container that still names an older F7 build (3.2-f7relax2-9321) runs the newest F7 build (6) all the same,
++     * misled: a container that still names an older F7 build (3.2-f7relax2-9321) runs the newest F7 build (7) all the same,
+      * since every start puts it over any 3.2 unless relax_wave_size is off for the game.
+      */
+     fun vkd3dLabel(picked: String, dxWrapper: String, relaxOff: Boolean): String {
+@@ -194,8 +197,8 @@ object F7GraphicsRules {
+         val synced = dxWrapper.contains(VKD3D, ignoreCase = true) && picked.startsWith("3.2") && !relaxOff
+         return when {
+             !synced -> name
+-            picked.startsWith(relaxBuild) -> "$name (F7 build 6)"
+-            else -> "$name as picked, run as $relaxBuild (F7 build 6, put over any 3.2 at every start)"
++            picked.startsWith(relaxBuild) -> "$name (F7 build 7)"
++            else -> "$name as picked, run as $relaxBuild (F7 build 7, put over any 3.2 at every start)"
+         }
+     }
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+index 9eebdd9..10d7488 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+@@ -207,6 +207,24 @@ class F7GamescopeRulesTest {
+         assertNull(F7GamescopeRules.cacheBuildId(null, "{\"tuBuildId\": \"xyz\"}"))
+     }
+ 
++    @Test
++    fun build7AndF7mem6censusMarksKeepThePipelines() {
++        // build 7 carries build 5's vkd3d_build (1.4.27)
++        assertEquals("b25840518ce09356", F7GamescopeRules.coreKey("6a93793376a35fc5"))
++        assertEquals("a4d1feb4bee5e11d", F7GamescopeRules.coreKey("3896B68BF356C2A2"))
++        // a mark written under F7mem6census's own ELF note (1.4.26) names F7spill1's pipelines
++        val census = "x11|id:a5f78ea12faf7a9425ee09248bc01ff2f70f1d7a|b25840518ce09356"
++        val names = F7GamescopeRules.fingerprint("x11", null, "id:477940b5621f205cd36cd817f3dc54ee13242f69",
++            F7GamescopeRules.coreKey("6a93793376a35fc5"))
++        assertFalse(F7GamescopeRules.pipelinesStale(census, names))
++        // so does a mark that names build 6's own DLL
++        assertFalse(F7GamescopeRules.pipelinesStale("x11|id:477940b5621f205cd36cd817f3dc54ee13242f69|7aa1b0c61a3225e8", names))
++        // another driver's ID still refreshes them
++        assertTrue(F7GamescopeRules.pipelinesStale("x11|id:0123456789abcdef0123456789abcdef01234567|b25840518ce09356", names))
++        assertTrue(F7GamescopeRules.pipelinesStale(census.replace("x11", "gamescope"), names))
++        assertTrue(F7GamescopeRules.pipelinesStale(null, names))
++    }
++
+     @Test
+     fun vkd3dBuild6IsKeyedAsBuild5() {
+         // build 6 carries build 5's vkd3d_build, so the cache made on build 5 stays (1.4.26)
+diff --git a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+index bd9e4fb..398c581 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+@@ -103,12 +103,13 @@ class F7GraphicsRulesTest {
+     fun theVkd3dLabelSaysWhichBuildRuns() {
+         // The trace of 15 Dec said "VKD3D 3.2-f7relax2-9321" while build 3 ran: the picked name alone.
+         val stale = F7GraphicsRules.vkd3dLabel("3.2-f7relax2-9321", "vkd3d", false)
+-        assertTrue(stale, stale.startsWith("3.2-f7relax2-9321 as picked, run as 3.2-f7host6"))
+-        assertEquals("3.2-f7host6-9326 (F7 build 6)", F7GraphicsRules.vkd3dLabel("3.2-f7host6-9326", "vkd3d", false))
+-        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-f7host5-9324", "vkd3d", false).contains("run as 3.2-f7host6"))
+-        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-f7relax4-9323", "vkd3d", false).contains("run as 3.2-f7host6"))
+-        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-f7relax3-9322", "vkd3d", false).contains("run as 3.2-f7host6"))
+-        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-0", "vkd3d", false).contains("run as 3.2-f7host6"))
++        assertTrue(stale, stale.startsWith("3.2-f7relax2-9321 as picked, run as 3.2-f7host7"))
++        assertEquals("3.2-f7host7-9327 (F7 build 7)", F7GraphicsRules.vkd3dLabel("3.2-f7host7-9327", "vkd3d", false))
++        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-f7host6-9326", "vkd3d", false).contains("run as 3.2-f7host7"))
++        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-f7host5-9324", "vkd3d", false).contains("run as 3.2-f7host7"))
++        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-f7relax4-9323", "vkd3d", false).contains("run as 3.2-f7host7"))
++        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-f7relax3-9322", "vkd3d", false).contains("run as 3.2-f7host7"))
++        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-0", "vkd3d", false).contains("run as 3.2-f7host7"))
+         // Not synced: relax_wave_size off, an older VKD3D, or another DX wrapper.
+         assertEquals("3.2-0", F7GraphicsRules.vkd3dLabel("3.2-0", "vkd3d", true))
+         assertEquals("3.1-gn1-0", F7GraphicsRules.vkd3dLabel("3.1-gn1-0", "vkd3d", false))
+@@ -203,9 +204,9 @@ class F7GraphicsRulesTest {
+         assertTrue(d.url.endsWith("/Turnip-v27.0.0-20261215-r2-Banners-AIO-F7host1.zip"))
+         assertTrue(Regex("[0-9a-f]{64}").matches(d.sha256))
+         assertFalse(d.name.contains("gen8", ignoreCase = true))
+-        // the F7 VKD3D build that goes over any 3.2 is build 6, from its own release (run 31, not the withdrawn run 29)
+-        assertEquals("3.2-f7host6", F7GraphicsRules.relaxBuild)
+-        assertTrue(F7GraphicsRules.relaxParts.all { it.url!!.contains("/f7-vkd3d-v3.2-f7host6-9326-run31/") && it.url!!.endsWith("-9326.wcp") })
++        // the F7 VKD3D build that goes over any 3.2 is build 7, from its own release (run 36)
++        assertEquals("3.2-f7host7", F7GraphicsRules.relaxBuild)
++        assertTrue(F7GraphicsRules.relaxParts.all { it.url!!.contains("/f7-vkd3d-v3.2-f7host7-9327-run36/") && it.url!!.endsWith("-9327.wcp") })
+     }
+ 
+     @Test
+-- 
+2.43.0
+

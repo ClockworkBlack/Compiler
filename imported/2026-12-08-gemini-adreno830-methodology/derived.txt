@@ -1,0 +1,79 @@
+
+## 1. OPP table
+steps in bin 0x01: 15
+kBps per DDR MHz (mainline/Samsung), every step: [3906.25, 4402.85]
+steps where mainline vote != Samsung default: [967]
+
+## 2. Ratio table (Gemini's section a)
+734 MHz: f_mem,eq 803.3 MHz, r_core 1.635, r_mem 1.494, naive 0.612, pure-BW 0.669, regimes 0.665-0.748, vs naive +8.7% to +22.3%; pure-BW vs naive +9.4%
+607 MHz: f_mem,eq 527.3 MHz, r_core 1.977, r_mem 2.276, naive 0.506, pure-BW 0.439, regimes 0.539-0.631, vs naive +6.5% to +24.7%; pure-BW vs naive -13.1%
+443 MHz: f_mem,eq 391.9 MHz, r_core 2.709, r_mem 3.062, naive 0.369, pure-BW 0.327, regimes 0.422-0.544, vs naive +14.2% to +47.2%; pure-BW vs naive -11.5%
+160 MHz: f_mem,eq 137.9 MHz, r_core 7.500, r_mem 8.704, naive 0.133, pure-BW 0.115, regimes 0.215-0.387, vs naive +61.5% to +190.2%; pure-BW vs naive -13.8%
+967 MHz on Samsung's default vote: r_mem 1.127 (mainline 1.000)
+
+## 3. The phone's own pair (chain-inbox XD1-XD3): run A porch 734 MHz median, run E 1,200
+T1200/T734 observed: 0.639
+if c = 0: compute share at 734: 0.518
+largest fixed share (b = 0): 0.072
+naive ratio at 660 MHz: 0.550; observed is +16.3% vs naive
+naive ratio at 700 MHz: 0.583; observed is +9.6% vs naive
+naive ratio at 734 MHz: 0.612; observed is +4.5% vs naive
+alpha from the pair at 734: 0.910
+
+## 4. Collinearity (VIF)
+[443, 734, 967] mainline: corr 0.9995, VIF 1054.89, scaled cond 222.79
+[443, 734, 967] samsung: corr 0.9966, VIF 146.07, scaled cond 84.02
+[389, 525, 660, 832, 967, 1200] mainline: corr 0.9198, VIF 6.49, scaled cond 15.47
+[389, 525, 660, 832, 967, 1200] samsung: corr 0.9213, VIF 6.62, scaled cond 15.76
+[443, 525, 607, 660, 967, 1200] mainline: corr 0.9654, VIF 14.71, scaled cond 28.04
+[443, 525, 607, 660, 967, 1200] samsung: corr 0.9705, VIF 17.21, scaled cond 30.70
+
+## 5. Mann-Whitney: smallest two-sided p
+n = 3 per arm: 0.1000
+n = 4 per arm: 0.0286
+
+## 6. Two-sample HL interval cut-offs (Bauer 1972)
+n = 8: [15, 50]: coverage 95.0117%; widest-k giving >= 95 %: 15
+n = 10: [25, 76]: coverage 95.6743%; widest-k giving >= 95 %: 25
+n = 20: [129, 272]: coverage 95.0910%; widest-k giving >= 95 %: 129
+
+## 7. Wilcoxon signed-rank
+m = 5: smallest two-sided p: 0.06250
+m = 6: smallest two-sided p: 0.03125
+m = 8: Walsh [4, 33]: coverage 97.6562%
+m = 8: Walsh [5, 32]: coverage 96.0938%
+m = 8: Walsh [6, 31]: coverage 94.5312%
+
+## 8. Log effects and log SDs
+CV 0.022: sigma_ln 0.0220
+CV 0.05: sigma_ln 0.0500
+CV 0.1: sigma_ln 0.0998
+CV 0.15: sigma_ln 0.1492
+CV 0.25: sigma_ln 0.2462
++10% speed-up: ln 0.0953
++35% speed-up: ln 0.3001
+-10% frame time: -ln 0.1054
+-35% frame time: -ln 0.4308
+
+## 9. Sample sizes (spot checks of Gemini's power table)
+CV 10%, delta 0.0953: unpaired t 19/25; MW ~20; paired rho0 t 20; rho0.5 t 11
+CV 10%, delta 0.3001: unpaired t 4/4; MW ~5; paired rho0 t 5; rho0.5 t 4
+CV 5%, delta 0.0953: unpaired t 6/7; MW ~7; paired rho0 t 7; rho0.5 t 5
+CV 15%, delta 0.0953: unpaired t 40/53; MW ~42; paired rho0 t 41; rho0.5 t 22
+CV 25%, delta 0.0953: unpaired t 106/142; MW ~112; paired rho0 t 107; rho0.5 t 55
+CV 25%, delta 0.3001: unpaired t 12/16; MW ~13; paired rho0 t 13; rho0.5 t 8
+
+## 10. Worked example B (illustration) recomputed
+medians: 15.975 / 19.200
+CVs: 1.86% / 2.64%
+HL ratio: 1.202; CI [15,50] 1.176-1.233
+MW: MannwhitneyuResult(statistic=np.float64(64.0), pvalue=np.float64(0.0001554001554001554))
+Jensen: mean 29.14 ms; mean of fps 49.97; true fps 34.31
+
+## 11. Worked example C (illustration) recomputed
+paired HL: 0.9601; CI [5,32] 0.9543-0.9654
+paired t CI: 0.9553-0.9653
+
+## 12. Worked example A (illustration): refit
+W-NNLS a, b, c: [9.91 6.41 2.32]
+T1200: 15.93 ms; naive from 443 15.17

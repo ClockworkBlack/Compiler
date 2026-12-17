@@ -1,0 +1,195 @@
+From 586a0bec0710a7bf1a01dea5b6823f2137879faf Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 23:55:06 +0000
+Subject: [PATCH] F7: the pad monitor counts events where the pad's input
+ really goes; the early warning reads heat headroom, not GPU load
+
+---
+ .../main/java/app/gamenative/f7/F7Input.kt    |  2 +-
+ .../main/java/app/gamenative/f7/F7Session.kt  | 20 +++++++++----------
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  6 +++---
+ .../ui/screen/xserver/XServerScreen.kt        | 18 +++++++++++++----
+ .../com/winlator/winhandler/WinHandler.java   |  6 ------
+ 5 files changed, 27 insertions(+), 25 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Input.kt b/app/src/main/java/app/gamenative/f7/F7Input.kt
+index 12ee611..e605dd8 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Input.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Input.kt
+@@ -177,7 +177,7 @@ object F7Input {
+         val mapped = lines.count { it.contains("mmap'd") }
+         val missing = lines.count { it.contains("missing shm") }
+         val errors = lines.filter { it.startsWith("E/") && !it.contains("missing shm") }.takeLast(2).joinToString(" | ") { it.substringAfter("): ").take(120) }
+-        "pad bridge (app side): $mapped player slots mapped, $missing 'missing shm' errors" + if (errors.isNotEmpty()) "; errors: $errors" else ""
++        "pad bridge (app side, last 2000 log lines): " + (if (missing == 0) "no 'missing shm' errors" else "$missing 'missing shm' errors") + if (errors.isNotEmpty()) "; errors: $errors" else ""
+     }.getOrElse { "pad bridge (app side): log unread (${it.javaClass.simpleName})" }
+ 
+     // ---- pads ----
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 6ec97e7..3ef4e9d 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -119,8 +119,11 @@ object F7Session {
+         val firstGpu = mutableListOf<Float>()
+         var steady = 0 // windows in a row at 28 fps or more: loading screens and the launcher are not the baseline
+         var inGame = false
+-        val risePoints = when (loadStep) { "early" -> 10f; "veryEarly" -> 5f; else -> null }
+-        val headroomMark = if (loadStep == "veryEarly") 0.75f else 0.80f
++        // GPU load is no heat signal here: it jumps 10 -> 80 % when menus give way to play (23:29 run).
++        // Heat headroom on this phone read 0.85-0.88 at status 1, about 0.90 at status 2, about 1.00 at status 3 (9 Dec).
++        val risePoints = when (loadStep) { "early", "veryEarly" -> 0f; else -> null }
++        val headroomMark = if (loadStep == "veryEarly") 0.90f else 0.93f
++        var overMark = 0
+         var fiveMin = 0
+         try {
+             Thread.sleep(PERIOD_MS)
+@@ -141,20 +144,15 @@ object F7Session {
+                     if (inGame) windows += Window(m.fps, watts, m.thermalHeadroom)
+                     val gpu = m.gpuUsagePercent?.toFloat()
+                     if (risePoints != null && !early && gpu != null && inGame) {
+-                        if (firstGpu.size < 4) firstGpu += gpu
+-                        else {
+-                            val base = firstGpu.average().toFloat()
++                        run {
+                             val head = m.thermalHeadroom
+-                            val why = when {
+-                                gpu - base > risePoints -> String.format(Locale.US, "GPU load %.0f%% against %.0f%% in the first 2 minutes of play", gpu, base)
+-                                head != null && head >= headroomMark -> String.format(Locale.US, "heat headroom %.2f", head)
+-                                else -> null
+-                            }
++                            overMark = if (head != null && head >= headroomMark) overMark + 1 else 0
++                            val why = if (overMark >= 2) String.format(Locale.US, "heat headroom %.2f for a minute (mark %.2f)", head, headroomMark) else null
+                             if (why != null) {
+                                 early = true
+                                 heatStepNow(context, "early warning ($why)", 30f)
+                                 Handler(Looper.getMainLooper()).post {
+-                                    runCatching { app.gamenative.ui.util.SnackbarManager.show("Heat is building: screen to 30 Hz and dimmed. The cap stays 30.") }
++                                    runCatching { app.gamenative.ui.util.SnackbarManager.show("Heat is building: screen dimmed. The cap stays 30. A pause in the menu lets the phone cool.") }
+                                 }
+                             }
+                         }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 0735f97..49ce89a 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -243,15 +243,15 @@ object F7Tests {
+         val ids = listOf("", "early", "veryEarly")
+         val titles = arrayOf(
+             "Off",
+-            "Early · GPU load 10 points over the first 3 minutes, or heat headroom 0.80",
+-            "Very early · 5 points, or heat headroom 0.75",
++            "Early · heat headroom 0.93 for a minute (heat level 3 came at about 1.00)",
++            "Very early · heat headroom 0.90 for a minute (about heat level 2)",
+         )
+         CoroutineScope(Dispatchers.Main).launch {
+             val current = withContext(Dispatchers.IO) {
+                 runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(F7Session.EXTRA_LOAD_STEP, "") }.getOrDefault("")
+             }
+             AlertDialog.Builder(activity)
+-                .setTitle("Early heat warning (untested idea): then 30 Hz and a dim screen, cap stays 30")
++                .setTitle("Early heat warning: then a dim screen, cap stays 30 (the 30 Hz vote is overridden)")
+                 .setSingleChoiceItems(titles, ids.indexOf(current).coerceAtLeast(0)) { dialog, which ->
+                     CoroutineScope(Dispatchers.IO).launch {
+                         runCatching {
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index fce14f7..fed1a79 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -1813,15 +1813,20 @@ fun XServerScreen(
+                     winHandler.refreshControllerMappingsForHotplug()
+                 }
+                 val assignedSlot = ControllerManager.getInstance().getSlotForDevice(it.event.device.id)
++                app.gamenative.f7.F7Input.key(it.event)
++                var f7Path = ""
+                 if (assignedSlot > 0) {
+                     handled = winHandler.onKeyEvent(it.event)
++                    f7Path = "key to player ${assignedSlot + 1}"
+                 } else {
+                     winHandler.setCurrentController(it.event.device.id)
+                     handled = ui.physicalControllerHandler?.onKeyEvent(it.event) == true
+-                    if (!handled) handled = PluviaApp.inputControlsView?.onKeyEvent(it.event) == true
++                    f7Path = "key to player 1 (profile handler)"
++                    if (!handled) { handled = PluviaApp.inputControlsView?.onKeyEvent(it.event) == true; f7Path = "key to on-screen controls" }
+                     // Final fallback to WinHandler passthrough
+-                    if (!handled) handled = winHandler.onKeyEvent(it.event)
++                    if (!handled) { handled = winHandler.onKeyEvent(it.event); f7Path = "key to player 1 (fall-through)" }
+                 }
++                if (it.event.repeatCount == 0) app.gamenative.f7.F7Input.route(if (handled) f7Path else "key not handled (slot $assignedSlot)")
+             }
+             if (!handled && isKeyboard) {
+                 val isShiftEscPressed = it.event.keyCode == KeyEvent.KEYCODE_ESCAPE &&
+@@ -1865,15 +1870,20 @@ fun XServerScreen(
+                 val winHandler = ui.xServerView!!.getxServer().winHandler
+                 ControllerManager.getInstance().noteGamepadActivity(it.event)
+                 val assignedSlot = ControllerManager.getInstance().getSlotForDevice(it.event.device.id)
++                app.gamenative.f7.F7Input.motion(it.event)
++                var f7Path = ""
+                 if (assignedSlot > 0) {
+                     handled = winHandler.onGenericMotionEvent(it.event)
++                    f7Path = "motion to player ${assignedSlot + 1}"
+                 } else {
+                     winHandler.setCurrentController(it.event.device.id)
+                     handled = ui.physicalControllerHandler?.onGenericMotionEvent(it.event!!) == true
+-                    if (!handled) handled = PluviaApp.inputControlsView?.onGenericMotionEvent(it.event) == true
++                    f7Path = "motion to player 1 (profile handler)"
++                    if (!handled) { handled = PluviaApp.inputControlsView?.onGenericMotionEvent(it.event) == true; f7Path = "motion to on-screen controls" }
+                     // Final fallback to WinHandler passthrough
+-                    if (!handled) handled = winHandler.onGenericMotionEvent(it.event)
++                    if (!handled) { handled = winHandler.onGenericMotionEvent(it.event); f7Path = "motion to player 1 (fall-through)" }
+                 }
++                app.gamenative.f7.F7Input.route(if (handled) f7Path else "motion not handled (slot $assignedSlot)")
+             }
+             if (PluviaApp.touchpadView?.hasPointerCapture() != true && !PluviaApp.isOverlayPaused) {
+                 if ((it.event != null) && (it.event.device != null)) {
+diff --git a/app/src/main/java/com/winlator/winhandler/WinHandler.java b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+index d812e7d..3da8e25 100644
+--- a/app/src/main/java/com/winlator/winhandler/WinHandler.java
++++ b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+@@ -1324,7 +1324,6 @@ public class WinHandler {
+ 
+     public boolean onGenericMotionEvent(MotionEvent event) {
+         boolean handled = false;
+-        app.gamenative.f7.F7Input.motion(event);
+         int slot = controllerManager.getSlotForDevice(event.getDeviceId());
+         if (slot >= 0) {
+             ExternalController controller = getControllerFromSlot(slot);
+@@ -1337,7 +1336,6 @@ public class WinHandler {
+             }
+             if (isEventFromController(controller, event.getDeviceId())) {
+                 handled = controller.updateStateFromMotionEvent(event);
+-                app.gamenative.f7.F7Input.route("motion to player " + (slot + 1) + (handled ? "" : " (not used)"));
+                 if (handled) {
+                     sendMemoryFileState(controller, getGamepadBuffer(slot), slot);
+                     sendGamepadState();
+@@ -1377,12 +1375,10 @@ public class WinHandler {
+                 sendMemoryFileState();
+             }
+         }
+-        app.gamenative.f7.F7Input.route(handled ? "motion to player 1 (fall-through)" : "motion not handled");
+         return handled;
+     }
+ 
+     public boolean onKeyEvent(KeyEvent event) {
+-        app.gamenative.f7.F7Input.key(event);
+         MappedByteBuffer buffer = null;
+         boolean handled = false;
+         ExternalController externalController = this.currentController;
+@@ -1410,7 +1406,6 @@ public class WinHandler {
+                         + " -> P" + (slot + 1)
+                         + " handled=" + handled
+                         + " buffer=" + (getGamepadBuffer(slot) != null));
+-                app.gamenative.f7.F7Input.route("key to player " + (slot + 1) + (handled ? "" : " (not used)"));
+                 sendMemoryFileState(controller, getGamepadBuffer(slot), slot);
+                 if (handled) sendGamepadState();
+                 return handled;
+@@ -1456,7 +1451,6 @@ public class WinHandler {
+                 sendGamepadState();
+             }
+         }
+-        app.gamenative.f7.F7Input.route(handled ? "key to player 1 (fall-through)" : "key not handled");
+         return handled;
+     }
+ 
+-- 
+2.43.0
+

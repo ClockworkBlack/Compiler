@@ -1,0 +1,1594 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 23:00:00 +0000
+Subject: [PATCH] =?UTF-8?q?F7:=20Files=E2=80=A6,=20a=20file=20manager=20fo?=
+ =?UTF-8?q?r=20a=20game's=20container:=20copy,=20paste,=20folders,=20an=20?=
+ =?UTF-8?q?.ini=20editor=20(1.4.7)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A game's menu › Files…: the game's folder, C:, the Windows user folder,
+system32 and SysWOW64, the container's home, each drive letter and,
+marked shared, the Wine runtime, the installed contents and the system
+image. Select several files and folders, Copy or Cut, Paste anywhere
+(also into another game's container: the clipboard stays); a folder
+pasted onto one of the same name merges into it, with Replace, Skip or
+Keep both. Rename, Delete, New folder or text file, Import files or a
+whole folder, Export, Details, Make executable. Text files open in an
+editor that writes back the file's own encoding (UTF-8, UTF-16 as
+Windows writes .reg files, ANSI) and line endings and keeps the first
+original as name.f7-original. Links are never followed by a copy or a
+delete; a replaced file keeps its permissions.
+---
+ app/build.gradle.kts                          |   4 +-
+ .../main/java/app/gamenative/f7/F7FileOps.kt  | 277 ++++++
+ .../main/java/app/gamenative/f7/F7Files.kt    | 831 ++++++++++++++++++
+ .../java/app/gamenative/f7/F7FilesRules.kt    | 190 ++++
+ .../gamenative/ui/enums/AppOptionMenuType.kt  |   1 +
+ .../screen/library/appscreen/BaseAppScreen.kt |   9 +
+ .../library/components/GameOptionsPanel.kt    |   2 +
+ app/src/main/res/values/strings.xml           |   1 +
+ .../java/app/gamenative/f7/F7FilesTest.kt     | 152 ++++
+ 9 files changed, 1465 insertions(+), 2 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7FileOps.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Files.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7FilesRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7FilesTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 83f4c1646..e532ef5a5 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 35
+-        versionName = "1.4.6"
++        versionCode = 36
++        versionName = "1.4.7"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7FileOps.kt b/app/src/main/java/app/gamenative/f7/F7FileOps.kt
+new file mode 100644
+index 000000000..288e04acc
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7FileOps.kt
+@@ -0,0 +1,277 @@
++package app.gamenative.f7
++
++import java.io.IOException
++import java.io.InputStream
++import java.nio.file.FileAlreadyExistsException
++import java.nio.file.Files
++import java.nio.file.LinkOption
++import java.nio.file.Path
++import java.nio.file.StandardCopyOption
++import java.nio.file.attribute.PosixFilePermission
++
++/**
++ * F7 build: the file manager's work on disk (F7Files), in plain java.nio so it runs in unit tests.
++ *
++ * Links are never followed: a Wine prefix's dosdevices links reach the whole image (z: is /), so a copy or a delete
++ * that followed them would copy or delete far more than the owner chose. A link is copied as a link and deleted as a link.
++ *
++ * A folder pasted onto a folder of the same name merges into it, file by file: that is how a runner, a DLL set or a
++ * mod's folder tree is updated in one paste. [Conflict] says what happens to a file that is already there.
++ */
++object F7FileOps {
++    enum class Conflict { REPLACE, SKIP, KEEP_BOTH }
++
++    class Result {
++        var copied = 0
++        var replaced = 0
++        var skipped = 0
++        var folders = 0
++        var bytes = 0L
++        val failed = ArrayList<String>()
++
++        fun words(verb: String): String = buildString {
++            append("$verb $copied files")
++            if (replaced > 0) append(" ($replaced replaced)")
++            if (folders > 0) append(", $folders folders")
++            append(", ${F7FilesRules.size(bytes)}")
++            if (skipped > 0) append("; $skipped already there, skipped")
++            if (failed.isNotEmpty()) append("; ${failed.size} failed")
++        }
++    }
++
++    /** Called before each file: its name and how many files are done. Return false to stop. */
++    fun interface Progress {
++        fun step(name: String, done: Int): Boolean
++    }
++
++    class Stopped : IOException("stopped")
++
++    private val NOFOLLOW = arrayOf(LinkOption.NOFOLLOW_LINKS)
++
++    fun isLink(p: Path) = Files.isSymbolicLink(p)
++    fun isDir(p: Path) = Files.isDirectory(p, *NOFOLLOW)
++
++    /** The executable bits a new file should get: a Linux program or a script needs them to run as part of a runner. */
++    fun wantsExec(name: String, head: ByteArray): Boolean {
++        if (head.size >= 4 && head[0] == 0x7F.toByte() && head[1] == 'E'.code.toByte() && head[2] == 'L'.code.toByte() && head[3] == 'F'.code.toByte()) return true
++        if (head.size >= 2 && head[0] == '#'.code.toByte() && head[1] == '!'.code.toByte()) return true
++        return name.endsWith(".sh") || name.endsWith(".so") || name.contains(".so.")
++    }
++
++    private fun perms(p: Path): Set<PosixFilePermission>? = runCatching { Files.getPosixFilePermissions(p, *NOFOLLOW) }.getOrNull()
++
++    private fun setPerms(p: Path, perms: Set<PosixFilePermission>?) {
++        if (perms != null) runCatching { Files.setPosixFilePermissions(p, perms) }
++    }
++
++    private fun addExec(p: Path) {
++        val now = perms(p) ?: return
++        setPerms(p, now + setOf(PosixFilePermission.OWNER_EXECUTE, PosixFilePermission.GROUP_EXECUTE, PosixFilePermission.OTHERS_EXECUTE))
++    }
++
++    /**
++     * Writes [input] to [target] through a temporary file beside it and one rename, so a game or Wine never reads half a
++     * file and a failed copy leaves the old one. A file replaced keeps its permissions (a runner's binary stays
++     * executable); a new one gets [sourcePerms], or the executable bits when [wantsExec] says so.
++     */
++    fun writeFile(input: InputStream, target: Path, sourcePerms: Set<PosixFilePermission>? = null): Long {
++        val dir = target.parent
++        val tmp = dir.resolve(".${target.fileName}.f7tmp")
++        val oldPerms = if (Files.exists(target, *NOFOLLOW) && !isLink(target)) perms(target) else null
++        var written = 0L
++        try {
++            val head = ByteArray(4)
++            Files.newOutputStream(tmp).use { out ->
++                val buf = ByteArray(256 * 1024)
++                var first = true
++                while (true) {
++                    val n = input.read(buf)
++                    if (n < 0) break
++                    if (first && n > 0) { System.arraycopy(buf, 0, head, 0, minOf(4, n)); first = false }
++                    out.write(buf, 0, n)
++                    written += n
++                }
++            }
++            when {
++                oldPerms != null -> setPerms(tmp, oldPerms)
++                sourcePerms != null -> setPerms(tmp, sourcePerms)
++                wantsExec(target.fileName.toString(), head) -> addExec(tmp)
++            }
++            if (isLink(target)) Files.delete(target)
++            try {
++                Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
++            } catch (_: IOException) {
++                Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING)
++            }
++        } finally {
++            runCatching { Files.deleteIfExists(tmp) }
++        }
++        return written
++    }
++
++    /** Where an item named [name] goes in [destDir] under [conflict]; null to skip it. */
++    fun placeFor(destDir: Path, name: String, isDir: Boolean, conflict: Conflict): Path? {
++        val target = destDir.resolve(name)
++        if (!Files.exists(target, *NOFOLLOW)) return target
++        return when (conflict) {
++            Conflict.REPLACE -> target
++            Conflict.SKIP -> if (isDir && isDir(target)) target else null // a folder still merges, its files are skipped
++            Conflict.KEEP_BOTH -> destDir.resolve(F7FilesRules.freeName(name, isDir) { Files.exists(destDir.resolve(it), *NOFOLLOW) })
++        }
++    }
++
++    /** Copies [sources] (files, folders, links) into [destDir]. */
++    fun copy(sources: List<Path>, destDir: Path, conflict: Conflict, progress: Progress): Result {
++        val result = Result()
++        val destReal = destDir.toRealPath().toString()
++        for (src in sources) {
++            val name = src.fileName.toString()
++            try {
++                if (isDir(src) && F7FilesRules.inside(src.toRealPath().toString(), destReal)) {
++                    result.failed += "$name: a folder cannot be pasted into itself"
++                    continue
++                }
++                val target = placeFor(destDir, name, isDir(src), conflict)
++                if (target == null) { result.skipped++; continue }
++                // Pasting a file onto itself (same folder, Replace) would empty it.
++                if (Files.exists(target, *NOFOLLOW) && !isDir(src) && runCatching { Files.isSameFile(src, target) }.getOrDefault(false)) {
++                    result.skipped++
++                    continue
++                }
++                copyOne(src, target, conflict, progress, result)
++            } catch (e: Stopped) {
++                throw e
++            } catch (e: Exception) {
++                result.failed += "$name: ${e.message ?: e.javaClass.simpleName}"
++            }
++        }
++        return result
++    }
++
++    private fun copyOne(src: Path, target: Path, conflict: Conflict, progress: Progress, result: Result) {
++        val name = src.fileName.toString()
++        when {
++            isLink(src) -> {
++                if (!progress.step(name, result.copied)) throw Stopped()
++                if (Files.exists(target, *NOFOLLOW)) {
++                    if (conflict != Conflict.REPLACE) { result.skipped++; return }
++                    if (isDir(target)) deleteTree(target) else Files.delete(target)
++                    result.replaced++
++                }
++                Files.createSymbolicLink(target, Files.readSymbolicLink(src))
++                result.copied++
++            }
++            isDir(src) -> {
++                if (Files.exists(target, *NOFOLLOW) && !isDir(target)) {
++                    if (conflict != Conflict.REPLACE) { result.skipped++; return }
++                    Files.delete(target)
++                }
++                if (!Files.exists(target, *NOFOLLOW)) {
++                    Files.createDirectory(target)
++                    setPerms(target, perms(src))
++                    result.folders++
++                }
++                val children = Files.newDirectoryStream(src).use { s -> s.sortedBy { it.fileName.toString() } }
++                for (child in children) {
++                    val childName = child.fileName.toString()
++                    try {
++                        val childTarget = target.resolve(childName)
++                        if (Files.exists(childTarget, *NOFOLLOW) && !isDir(child) && conflict == Conflict.SKIP) {
++                            result.skipped++
++                            continue
++                        }
++                        val place = if (conflict == Conflict.KEEP_BOTH) placeFor(target, childName, isDir(child), conflict) ?: continue else childTarget
++                        copyOne(child, place, conflict, progress, result)
++                    } catch (e: Stopped) {
++                        throw e
++                    } catch (e: Exception) {
++                        result.failed += "${target.fileName}/$childName: ${e.message ?: e.javaClass.simpleName}"
++                    }
++                }
++            }
++            else -> {
++                if (!progress.step(name, result.copied)) throw Stopped()
++                val existed = Files.exists(target, *NOFOLLOW)
++                if (existed && isDir(target)) {
++                    if (conflict != Conflict.REPLACE) { result.skipped++; return }
++                    deleteTree(target)
++                }
++                result.bytes += Files.newInputStream(src).use { writeFile(it, target, perms(src)) }
++                runCatching { Files.setLastModifiedTime(target, Files.getLastModifiedTime(src, *NOFOLLOW)) }
++                result.copied++
++                if (existed) result.replaced++
++            }
++        }
++    }
++
++    /**
++     * Moves [sources] into [destDir]: one rename when nothing is in the way and both are on one file system, else a copy
++     * and then the delete of what was copied in full.
++     */
++    fun move(sources: List<Path>, destDir: Path, conflict: Conflict, progress: Progress): Result {
++        val result = Result()
++        val destReal = destDir.toRealPath().toString()
++        for (src in sources) {
++            val name = src.fileName.toString()
++            try {
++                if (src.parent != null && runCatching { Files.isSameFile(src.parent, destDir) }.getOrDefault(false)) {
++                    result.skipped++ // already here
++                    continue
++                }
++                if (isDir(src) && F7FilesRules.inside(src.toRealPath().toString(), destReal)) {
++                    result.failed += "$name: a folder cannot be moved into itself"
++                    continue
++                }
++                val target = destDir.resolve(name)
++                if (!Files.exists(target, *NOFOLLOW)) {
++                    if (!progress.step(name, result.copied)) throw Stopped()
++                    val moved = runCatching { Files.move(src, target, StandardCopyOption.ATOMIC_MOVE); true }.getOrDefault(false)
++                    if (moved) {
++                        if (isDir(target)) result.folders++ else result.copied++
++                        continue
++                    }
++                }
++                val part = copy(listOf(src), destDir, conflict, progress)
++                result.copied += part.copied
++                result.replaced += part.replaced
++                result.skipped += part.skipped
++                result.folders += part.folders
++                result.bytes += part.bytes
++                result.failed += part.failed
++                if (part.failed.isEmpty() && part.skipped == 0) deleteTree(src)
++                else result.failed += "$name: left where it was, as not all of it was copied"
++            } catch (e: Stopped) {
++                throw e
++            } catch (e: FileAlreadyExistsException) {
++                result.failed += "$name: already there"
++            } catch (e: Exception) {
++                result.failed += "$name: ${e.message ?: e.javaClass.simpleName}"
++            }
++        }
++        return result
++    }
++
++    /** Deletes [p] and, for a folder, everything in it; a link is removed, never what it points to. */
++    fun deleteTree(p: Path) {
++        if (isDir(p)) {
++            Files.newDirectoryStream(p).use { s -> s.toList() }.forEach { deleteTree(it) }
++        }
++        Files.deleteIfExists(p)
++    }
++
++    /** Files and bytes under [p], links not followed; stops counting at [limit] files. */
++    fun measure(p: Path, limit: Int = 200_000): Pair<Int, Long> {
++        var files = 0
++        var bytes = 0L
++        fun walk(x: Path) {
++            if (files >= limit) return
++            when {
++                isLink(x) -> files++
++                isDir(x) -> runCatching { Files.newDirectoryStream(x).use { s -> s.toList() } }.getOrDefault(emptyList()).forEach { walk(it) }
++                else -> { files++; bytes += runCatching { Files.size(x) }.getOrDefault(0L) }
++            }
++        }
++        walk(p)
++        return files to bytes
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Files.kt b/app/src/main/java/app/gamenative/f7/F7Files.kt
+new file mode 100644
+index 000000000..e82833803
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Files.kt
+@@ -0,0 +1,831 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.app.Dialog
++import android.content.Context
++import android.content.ContextWrapper
++import android.graphics.Typeface
++import android.net.Uri
++import android.text.Editable
++import android.text.InputType
++import android.text.TextWatcher
++import android.view.Gravity
++import android.view.KeyEvent
++import android.view.View
++import android.view.ViewGroup
++import android.view.WindowManager
++import android.view.inputmethod.EditorInfo
++import android.widget.BaseAdapter
++import android.widget.Button
++import android.widget.CheckBox
++import android.widget.EditText
++import android.widget.HorizontalScrollView
++import android.widget.LinearLayout
++import android.widget.ListView
++import android.widget.TextView
++import androidx.activity.ComponentActivity
++import androidx.activity.result.ActivityResultLauncher
++import androidx.activity.result.contract.ActivityResultContracts
++import androidx.documentfile.provider.DocumentFile
++import app.gamenative.mods.ModContainerResolver
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.contents.ContentsManager
++import com.winlator.core.WineInfo
++import com.winlator.xenvironment.ImageFs
++import java.io.File
++import java.nio.file.Files
++import java.nio.file.Path
++import java.nio.file.attribute.PosixFilePermission
++import java.text.SimpleDateFormat
++import java.util.Date
++import java.util.Locale
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build: Files…, a file manager for a game's container (a game's menu › Files…).
++ *
++ * Places: the game's folder, C:, the Windows user folder (Documents, AppData), system32 and SysWOW64, the container's own
++ * folder (its Linux home, with .wine), each drive letter the container has, and, marked shared, the Wine or Proton
++ * runtime the container uses, every installed content (Wine, DXVK, VKD3D, drivers) and the system image (Z:).
++ *
++ * In any of them: select several files and folders, Copy or Cut, open another folder (or another game's Files…: the
++ * clipboard stays) and Paste; a folder pasted onto one of the same name merges into it, so a runner or a DLL set is
++ * updated in one paste. Rename, Delete, New folder, New text file, Import files or a whole folder from the phone, Export
++ * to the phone, Details, Make executable. A text file (.ini, .cfg, .json, .xml, .reg, .bat, .txt and so on) opens in an
++ * editor that writes it back in its own encoding and line endings and keeps the first original beside it as
++ * name.f7-original, which Restore original puts back.
++ *
++ * Links are never followed by a copy or a delete (F7FileOps). A file replaced keeps its permissions, so a runner's
++ * binary stays executable.
++ */
++object F7Files {
++    data class Place(val label: String, val dir: File, val shared: Boolean = false, val driveC: File? = null)
++
++    private enum class ClipMode { COPY, CUT }
++
++    // The clipboard outlives the screen, so files can go from one game's container to another's.
++    @Volatile private var clip: List<File> = emptyList()
++    @Volatile private var clipMode = ClipMode.COPY
++
++    private fun activityOf(context: Context): Activity? =
++        generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
++
++    @JvmStatic
++    fun show(context: Context, appId: String, gameName: String, gamePath: String?) {
++        val activity = activityOf(context) ?: return
++        CoroutineScope(Dispatchers.Main).launch {
++            val places = withContext(Dispatchers.IO) { runCatching { places(context, appId, gamePath) }.getOrElse { emptyList() } }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            if (places.isEmpty()) {
++                SnackbarManager.show("Files: this game's container could not be opened.")
++                return@launch
++            }
++            Browser(activity, gameName, places).open()
++        }
++    }
++
++    private fun places(context: Context, appId: String, gamePath: String?): List<Place> {
++        val out = ArrayList<Place>()
++        val container = runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull()
++        val prefix = File(ModContainerResolver.getWinePrefix(context, appId))
++        val driveC = File(prefix, "drive_c")
++        gamePath?.let { File(it) }?.takeIf { it.isDirectory }?.let { out += Place("Game folder", it, driveC = driveC) }
++        if (driveC.isDirectory) {
++            out += Place("C: drive", driveC, driveC = driveC)
++            runCatching { ModContainerResolver.getWineUserHome(prefix.path) }.getOrNull()?.takeIf { it.isDirectory }?.let {
++                out += Place("Windows user folder (Documents, AppData)", it, driveC = driveC)
++            }
++            File(driveC, "windows/system32").takeIf { it.isDirectory }?.let { out += Place("C:\\windows\\system32 (64-bit DLLs)", it, driveC = driveC) }
++            File(driveC, "windows/syswow64").takeIf { it.isDirectory }?.let { out += Place("C:\\windows\\syswow64 (32-bit DLLs)", it, driveC = driveC) }
++        }
++        val home = container?.rootDir ?: prefix.parentFile
++        home?.takeIf { it.isDirectory }?.let { out += Place("Container folder (its home: .wine, .config)", it) }
++        container?.drivesIterator()?.forEach { d ->
++            val letter = d[0]
++            val path = d[1]
++            File(path).takeIf { it.isDirectory }?.let { out += Place("$letter: drive ($path)", it) }
++        }
++        val imageFs = runCatching { ImageFs.find(context) }.getOrNull()
++        container?.let { c ->
++            val path = runCatching {
++                val cm = ContentsManager(context)
++                cm.syncContents()
++                WineInfo.fromIdentifier(context, cm, c.wineVersion).path
++            }.getOrNull()
++            val dir = path?.takeIf { it.isNotBlank() }?.let { File(it) }?.takeIf { it.isDirectory }
++                ?: imageFs?.let { File(it.rootDir, "opt/wine") }?.takeIf { it.isDirectory }
++            dir?.let { out += Place("Wine runtime: ${c.wineVersion} (shared)", it, shared = true) }
++        }
++        runCatching { ContentsManager.getContentDir(context) }.getOrNull()?.takeIf { it.isDirectory }?.let {
++            out += Place("Installed contents: Wine, DXVK, VKD3D, drivers (shared)", it, shared = true)
++        }
++        imageFs?.rootDir?.takeIf { it.isDirectory }?.let { out += Place("System image, Z: (shared)", it, shared = true) }
++        return out.distinctBy { it.dir.absolutePath }
++    }
++
++    private class Entry(val file: File, val isDir: Boolean, val isLink: Boolean, val size: Long, val modified: Long, val link: String?)
++
++    private class Browser(val activity: Activity, val gameName: String, val places: List<Place>) {
++        private val dialog = Dialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar)
++        private var place = places.first()
++        private var dir = place.dir
++        private val entries = ArrayList<Entry>()
++        private val selected = LinkedHashSet<String>()
++        private lateinit var placeButton: Button
++        private lateinit var pathText: TextView
++        private lateinit var statusText: TextView
++        private lateinit var pasteButton: Button
++        private lateinit var list: ListView
++        private val dateFormat = SimpleDateFormat("d MMM yyyy HH:mm", Locale.US)
++        private val adapter = object : BaseAdapter() {
++            override fun getCount() = entries.size
++            override fun getItem(position: Int) = entries[position]
++            override fun getItemId(position: Int) = position.toLong()
++            override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View = row(entries[position], convertView)
++        }
++
++        private fun dp(v: Int) = (v * activity.resources.displayMetrics.density).toInt()
++
++        private fun button(text: String, onClick: () -> Unit) = Button(activity).apply {
++            this.text = text
++            isAllCaps = false
++            setOnClickListener { onClick() }
++        }
++
++        fun open() {
++            val root = LinearLayout(activity).apply {
++                orientation = LinearLayout.VERTICAL
++                setPadding(dp(12), dp(8), dp(12), dp(8))
++            }
++            val top = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
++            top.addView(TextView(activity).apply {
++                text = "Files: $gameName"
++                textSize = 18f
++                setTypeface(typeface, Typeface.BOLD)
++            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
++            top.addView(button("Close") { dialog.dismiss() })
++            root.addView(top)
++
++            val nav = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
++            placeButton = button("") { choosePlace() }
++            nav.addView(placeButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
++            nav.addView(button("Up") { up() })
++            root.addView(nav)
++
++            pathText = TextView(activity).apply { textSize = 12f; setTextIsSelectable(true) }
++            root.addView(pathText)
++
++            list = ListView(activity).apply {
++                adapter = this@Browser.adapter
++                setOnItemClickListener { _, _, position, _ -> tap(entries[position]) }
++                setOnItemLongClickListener { _, _, position, _ -> toggle(entries[position]); true }
++            }
++            root.addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
++
++            statusText = TextView(activity).apply { textSize = 12f }
++            root.addView(statusText)
++
++            val bar = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
++            bar.addView(button("Select all") { selectAll() })
++            bar.addView(button("Copy") { toClip(ClipMode.COPY, chosen()) })
++            bar.addView(button("Cut") { toClip(ClipMode.CUT, chosen()) })
++            pasteButton = button("Paste") { paste() }
++            bar.addView(pasteButton)
++            bar.addView(button("Delete") { delete(chosen()) })
++            bar.addView(button("Rename") { chosen().singleOrNull()?.let { rename(it) } ?: say("Select one item to rename.") })
++            bar.addView(button("New…") { newItem() })
++            bar.addView(button("Import…") { importMenu() })
++            bar.addView(button("Export…") { export(chosen()) })
++            bar.addView(button("Details") { details(chosen().ifEmpty { listOf(dir) }) })
++            root.addView(HorizontalScrollView(activity).apply { addView(bar) })
++
++            dialog.setContentView(root)
++            dialog.setOnKeyListener { _, keyCode, event ->
++                if (keyCode != KeyEvent.KEYCODE_BACK) return@setOnKeyListener false
++                if (event.action == KeyEvent.ACTION_UP) {
++                    if (selected.isNotEmpty()) { selected.clear(); refresh() }
++                    else if (!atPlaceTop()) up()
++                    else dialog.dismiss()
++                }
++                true
++            }
++            dialog.show()
++            dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
++            F7Trace.step("F7 files", "opened for $gameName: ${places.size} places")
++            refresh()
++        }
++
++        private fun say(text: String) = SnackbarManager.show(text)
++
++        private fun atPlaceTop() = runCatching { dir.canonicalPath == place.dir.canonicalPath }.getOrDefault(true)
++
++        private fun up() {
++            if (atPlaceTop()) return
++            val parent = dir.parentFile
++            dir = if (parent != null && F7FilesRules.inside(place.dir.canonicalPath, parent.canonicalPath)) parent else place.dir
++            selected.clear()
++            refresh()
++        }
++
++        private fun choosePlace() {
++            AlertDialog.Builder(activity)
++                .setTitle("Place")
++                .setItems(places.map { it.label }.toTypedArray()) { _, which ->
++                    place = places[which]
++                    dir = place.dir
++                    selected.clear()
++                    refresh()
++                }
++                .show()
++        }
++
++        fun refresh() {
++            val items = (dir.listFiles() ?: emptyArray()).map { f ->
++                val p = f.toPath()
++                val link = F7FileOps.isLink(p)
++                Entry(
++                    f, if (link) f.isDirectory else F7FileOps.isDir(p), link,
++                    if (f.isFile) f.length() else 0L, f.lastModified(),
++                    if (link) runCatching { Files.readSymbolicLink(p).toString() }.getOrNull() else null,
++                )
++            }.sortedWith(compareBy<Entry>({ !it.isDir }, { it.file.name.lowercase(Locale.US) }))
++            entries.clear()
++            entries.addAll(items)
++            selected.retainAll(items.map { it.file.absolutePath }.toSet())
++            placeButton.text = "${place.label} ▾"
++            val win = place.driveC?.let { F7FilesRules.windowsPath(it.absolutePath, dir.absolutePath) }
++            pathText.text = (win?.let { "$it\n" } ?: "") + dir.absolutePath + (if (dir.canWrite()) "" else "\n(read-only for this app)")
++            updateStatus()
++            adapter.notifyDataSetChanged()
++        }
++
++        private fun updateStatus() {
++            val c = clip
++            pasteButton.text = if (c.isEmpty()) "Paste" else "Paste ${c.size}"
++            pasteButton.isEnabled = c.isNotEmpty()
++            statusText.text = buildString {
++                append("${entries.size} items")
++                if (selected.isNotEmpty()) append(" · ${selected.size} selected (long-press or tick to select)")
++                else append(" · tap a folder to open it, a file for its actions; long-press to select")
++                if (c.isNotEmpty()) append("\nClipboard: ${c.size} to ${if (clipMode == ClipMode.CUT) "move" else "copy"} (${c.take(3).joinToString(", ") { it.name }}${if (c.size > 3) ", …" else ""}): open the folder and tap Paste")
++            }
++        }
++
++        private fun row(e: Entry, convert: View?): View {
++            val row = (convert as? LinearLayout) ?: LinearLayout(activity).apply {
++                orientation = LinearLayout.HORIZONTAL
++                gravity = Gravity.CENTER_VERTICAL
++                setPadding(0, dp(4), 0, dp(4))
++                addView(CheckBox(activity).apply { isFocusable = false })
++                addView(LinearLayout(activity).apply {
++                    orientation = LinearLayout.VERTICAL
++                    addView(TextView(activity).apply { textSize = 15f })
++                    addView(TextView(activity).apply { textSize = 12f; alpha = 0.7f })
++                }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
++            }
++            val box = row.getChildAt(0) as CheckBox
++            val texts = row.getChildAt(1) as LinearLayout
++            box.setOnCheckedChangeListener(null)
++            box.isChecked = e.file.absolutePath in selected
++            box.setOnCheckedChangeListener { _, checked ->
++                if (checked) selected += e.file.absolutePath else selected -= e.file.absolutePath
++                updateStatus()
++            }
++            (texts.getChildAt(0) as TextView).text = when {
++                e.isDir -> "📁 ${e.file.name}"
++                F7FilesRules.isTextName(e.file.name) -> "📝 ${e.file.name}"
++                else -> "📄 ${e.file.name}"
++            }
++            (texts.getChildAt(1) as TextView).text = buildString {
++                if (e.isLink) append("link → ${e.link} · ")
++                if (!e.isDir) append(F7FilesRules.size(e.size)).append(" · ")
++                append(dateFormat.format(Date(e.modified)))
++            }
++            return row
++        }
++
++        private fun toggle(e: Entry) {
++            val key = e.file.absolutePath
++            if (!selected.remove(key)) selected += key
++            adapter.notifyDataSetChanged()
++            updateStatus()
++        }
++
++        private fun selectAll() {
++            if (selected.size == entries.size) selected.clear() else entries.forEach { selected += it.file.absolutePath }
++            adapter.notifyDataSetChanged()
++            updateStatus()
++        }
++
++        private fun chosen(): List<File> = selected.map { File(it) }
++
++        private fun tap(e: Entry) {
++            if (selected.isNotEmpty()) { toggle(e); return }
++            if (e.isDir) {
++                dir = e.file
++                refresh()
++                list.setSelection(0)
++                return
++            }
++            fileMenu(e.file)
++        }
++
++        private fun fileMenu(f: File) {
++            val actions = ArrayList<Pair<String, () -> Unit>>()
++            val text = F7FilesRules.isTextName(f.name)
++            if (f.length() <= F7FilesRules.EDIT_MAX_BYTES) actions += (if (text) "Edit" else "Edit as text") to { edit(f) }
++            val original = File(f.parentFile, f.name + F7FilesRules.ORIGINAL_SUFFIX)
++            if (original.isFile) actions += "Restore original (as it was before the first edit here)" to { restore(f, original) }
++            actions += "Copy" to { toClip(ClipMode.COPY, listOf(f)) }
++            actions += "Cut" to { toClip(ClipMode.CUT, listOf(f)) }
++            actions += "Duplicate" to { duplicate(f) }
++            actions += "Rename…" to { rename(f) }
++            actions += "Delete…" to { delete(listOf(f)) }
++            actions += "Export to the phone…" to { export(listOf(f)) }
++            val exec = f.canExecute()
++            actions += (if (exec) "Make not executable" else "Make executable (a Linux program or script in a runner)") to { setExec(f, !exec) }
++            actions += "Details" to { details(listOf(f)) }
++            AlertDialog.Builder(activity)
++                .setTitle(f.name)
++                .setItems(actions.map { it.first }.toTypedArray()) { _, which -> actions[which].second() }
++                .show()
++        }
++
++        private fun toClip(mode: ClipMode, files: List<File>) {
++            if (files.isEmpty()) { say("Select files or folders first (long-press, or tick them)."); return }
++            clip = files
++            clipMode = mode
++            selected.clear()
++            refresh()
++            say("${files.size} ${if (mode == ClipMode.CUT) "to move" else "to copy"}: open the folder, then Paste.")
++        }
++
++        private fun sharedNote() = if (place.shared) "\n\nThis place is shared: every container that uses it sees the change." else ""
++
++        /** Asks what to do with names already in [target] when any of [names] is there; null means nothing is in the way. */
++        private fun askConflict(target: File, names: List<String>, then: (F7FileOps.Conflict) -> Unit) {
++            val clash = names.filter { File(target, it).exists() || Files.isSymbolicLink(File(target, it).toPath()) }
++            if (clash.isEmpty()) { then(F7FileOps.Conflict.REPLACE); return }
++            AlertDialog.Builder(activity)
++                .setTitle("${clash.size} already here")
++                .setMessage(clash.take(8).joinToString("\n") + (if (clash.size > 8) "\n…" else "") +
++                    "\n\nReplace: folders merge, files of the same name are replaced (each keeps its permissions).\n" +
++                    "Skip: folders merge, files already here stay as they are.\nKeep both: the new ones get a number, as name (2).ini." + sharedNote())
++                .setPositiveButton("Replace") { _, _ -> then(F7FileOps.Conflict.REPLACE) }
++                .setNeutralButton("Keep both") { _, _ -> then(F7FileOps.Conflict.KEEP_BOTH) }
++                .setNegativeButton("Skip") { _, _ -> then(F7FileOps.Conflict.SKIP) }
++                .show()
++        }
++
++        private fun paste() {
++            val files = clip.filter { it.exists() || Files.isSymbolicLink(it.toPath()) }
++            if (files.isEmpty()) { clip = emptyList(); refresh(); say("What was copied is no longer there."); return }
++            val target = dir
++            val mode = clipMode
++            askConflict(target, files.map { it.name }) { conflict ->
++                work(if (mode == ClipMode.CUT) "Moving" else "Copying") { progress ->
++                    val r = if (mode == ClipMode.CUT) F7FileOps.move(files.map { it.toPath() }, target.toPath(), conflict, progress)
++                    else F7FileOps.copy(files.map { it.toPath() }, target.toPath(), conflict, progress)
++                    if (mode == ClipMode.CUT) clip = emptyList()
++                    F7Trace.step("F7 files", "${if (mode == ClipMode.CUT) "move" else "paste"} into ${target.path}: ${r.words("done")}")
++                    r.words(if (mode == ClipMode.CUT) "Moved" else "Copied") to r.failed
++                }
++            }
++        }
++
++        private fun delete(files: List<File>) {
++            if (files.isEmpty()) { say("Select files or folders first (long-press, or tick them)."); return }
++            AlertDialog.Builder(activity)
++                .setTitle("Delete ${files.size}?")
++                .setMessage(files.take(10).joinToString("\n") { it.name } + (if (files.size > 10) "\n…" else "") +
++                    "\n\nFolders go with everything in them. Links are removed, never what they point to. There is no undo." + sharedNote())
++                .setPositiveButton("Delete") { _, _ ->
++                    work("Deleting") { progress ->
++                        val failed = ArrayList<String>()
++                        files.forEachIndexed { i, f ->
++                            if (!progress.step(f.name, i)) throw F7FileOps.Stopped()
++                            runCatching { F7FileOps.deleteTree(f.toPath()) }.onFailure { failed += "${f.name}: ${it.message ?: it.javaClass.simpleName}" }
++                        }
++                        F7Trace.step("F7 files", "deleted ${files.size - failed.size} of ${files.size} in ${dir.path}")
++                        "Deleted ${files.size - failed.size} of ${files.size}" to failed
++                    }
++                }
++                .setNegativeButton("Cancel", null)
++                .show()
++        }
++
++        private fun ask(title: String, initial: String, hint: String, then: (String) -> Unit) {
++            val input = EditText(activity).apply {
++                setText(initial)
++                this.hint = hint
++                setSingleLine()
++                val dot = initial.lastIndexOf('.')
++                setSelection(0, if (dot > 0) dot else initial.length)
++            }
++            AlertDialog.Builder(activity)
++                .setTitle(title)
++                .setView(input)
++                .setPositiveButton("OK") { _, _ ->
++                    val name = input.text.toString().trim()
++                    if (!F7FilesRules.validName(name)) say("\"$name\" is not a name Windows accepts (no \\ / : * ? \" < > |, not ending in a dot or space).")
++                    else then(name)
++                }
++                .setNegativeButton("Cancel", null)
++                .show()
++        }
++
++        private fun rename(f: File) {
++            ask("Rename", f.name, "New name") { name ->
++                val target = File(f.parentFile, name)
++                when {
++                    name == f.name -> Unit
++                    target.exists() && !target.name.equals(f.name, ignoreCase = true) -> say("$name is already there.")
++                    else -> {
++                        val ok = runCatching { Files.move(f.toPath(), target.toPath()); true }.getOrDefault(false)
++                        say(if (ok) "Renamed to $name." else "Could not rename ${f.name}.")
++                        if (ok) F7Trace.step("F7 files", "renamed ${f.path} to $name")
++                        refresh()
++                    }
++                }
++            }
++        }
++
++        private fun duplicate(f: File) {
++            work("Copying") { progress ->
++                val r = F7FileOps.copy(listOf(f.toPath()), f.parentFile!!.toPath(), F7FileOps.Conflict.KEEP_BOTH, progress)
++                r.words("Duplicated") to r.failed
++            }
++        }
++
++        private fun newItem() {
++            AlertDialog.Builder(activity)
++                .setTitle("New")
++                .setItems(arrayOf("Folder", "Text file (.ini, .cfg, .txt, .bat…)")) { _, which ->
++                    if (which == 0) {
++                        ask("New folder", "New folder", "Folder name") { name ->
++                            val ok = File(dir, name).let { !it.exists() && it.mkdir() }
++                            say(if (ok) "Folder $name made." else "Could not make $name (already there, or read-only).")
++                            refresh()
++                        }
++                    } else {
++                        ask("New text file", "settings.ini", "File name") { name ->
++                            val f = File(dir, name)
++                            if (f.exists()) { say("$name is already there."); return@ask }
++                            val ok = runCatching { f.writeBytes(ByteArray(0)); true }.getOrDefault(false)
++                            if (!ok) { say("Could not make $name here."); return@ask }
++                            refresh()
++                            edit(f)
++                        }
++                    }
++                }
++                .show()
++        }
++
++        private fun details(files: List<File>) {
++            work("Measuring", quiet = true) { _ ->
++                val text = files.joinToString("\n\n") { f ->
++                    val p = f.toPath()
++                    val (count, bytes) = F7FileOps.measure(p)
++                    val perms = runCatching { java.nio.file.attribute.PosixFilePermissions.toString(Files.getPosixFilePermissions(p)) }.getOrDefault("?")
++                    val win = place.driveC?.let { F7FilesRules.windowsPath(it.absolutePath, f.absolutePath) }
++                    buildString {
++                        append(f.name).append('\n')
++                        win?.let { append("Windows: ").append(it).append('\n') }
++                        append("Path: ").append(f.absolutePath).append('\n')
++                        if (F7FileOps.isLink(p)) append("Link to: ").append(runCatching { Files.readSymbolicLink(p).toString() }.getOrDefault("?")).append('\n')
++                        if (F7FileOps.isDir(p)) append("Folder: $count files, ").append(F7FilesRules.size(bytes)).append('\n')
++                        else append("Size: ").append(F7FilesRules.size(f.length())).append(" (${f.length()} bytes)\n")
++                        append("Changed: ").append(dateFormat.format(Date(f.lastModified()))).append('\n')
++                        append("Permissions: ").append(perms)
++                    }
++                }
++                text to emptyList()
++            }
++        }
++
++        private fun setExec(f: File, on: Boolean) {
++            val p = f.toPath()
++            val ok = runCatching {
++                val now = Files.getPosixFilePermissions(p).toMutableSet()
++                val bits = listOf(PosixFilePermission.OWNER_EXECUTE, PosixFilePermission.GROUP_EXECUTE, PosixFilePermission.OTHERS_EXECUTE)
++                if (on) now += bits else now -= bits.toSet()
++                Files.setPosixFilePermissions(p, now)
++                true
++            }.getOrDefault(false)
++            say(if (ok) "${f.name} is ${if (on) "now executable" else "no longer executable"}." else "Could not change ${f.name}.")
++            refresh()
++        }
++
++        private fun restore(f: File, original: File) {
++            AlertDialog.Builder(activity)
++                .setTitle("Restore ${f.name}?")
++                .setMessage("Puts back the file as it was before its first edit in Files… (saved beside it as ${original.name}), and removes that copy.")
++                .setPositiveButton("Restore") { _, _ ->
++                    val ok = runCatching {
++                        original.inputStream().use { F7FileOps.writeFile(it, f.toPath()) }
++                        original.delete()
++                        true
++                    }.getOrDefault(false)
++                    say(if (ok) "${f.name} restored." else "Could not restore ${f.name}.")
++                    refresh()
++                }
++                .setNegativeButton("Cancel", null)
++                .show()
++        }
++
++        /** Runs [job] off the main thread behind a progress dialog with Stop; it returns a summary and the failures. */
++        private fun work(title: String, quiet: Boolean = false, job: (F7FileOps.Progress) -> Pair<String, List<String>>) {
++            val message = TextView(activity).apply { setPadding(dp(24), dp(16), dp(24), dp(8)) }
++            message.text = "$title…"
++            val stop = java.util.concurrent.atomic.AtomicBoolean(false)
++            val progressDialog = AlertDialog.Builder(activity)
++                .setTitle(title)
++                .setView(message)
++                .setCancelable(false)
++                .setNegativeButton("Stop") { _, _ -> stop.set(true) }
++                .show()
++            dialog.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
++            Thread({
++                val progress = F7FileOps.Progress { name, done ->
++                    activity.runOnUiThread { message.text = "$title: $done done\n$name" }
++                    !stop.get()
++                }
++                val outcome = try {
++                    job(progress)
++                } catch (_: F7FileOps.Stopped) {
++                    "Stopped: what was done so far stays." to emptyList()
++                } catch (e: Exception) {
++                    "Failed: ${e.message ?: e.javaClass.simpleName}" to emptyList()
++                }
++                activity.runOnUiThread {
++                    runCatching { progressDialog.dismiss() }
++                    dialog.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
++                    if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
++                    refresh()
++                    val (summary, failed) = outcome
++                    if (quiet || failed.isNotEmpty()) {
++                        AlertDialog.Builder(activity)
++                            .setTitle(if (quiet) "Details" else title)
++                            .setMessage(if (failed.isEmpty()) summary else summary + "\n\nNot done:\n" + failed.take(30).joinToString("\n") + (if (failed.size > 30) "\n…and ${failed.size - 30} more" else ""))
++                            .setPositiveButton("OK", null)
++                            .show()
++                    } else {
++                        say(summary)
++                    }
++                }
++            }, "F7Files").apply { isDaemon = true }.start()
++        }
++
++        // ---- Import and export, through Android's pickers ----
++
++        private fun importMenu() {
++            AlertDialog.Builder(activity)
++                .setTitle("Import into ${dir.name}")
++                .setItems(arrayOf("Files… (pick several)", "A whole folder… (with everything in it)")) { _, which ->
++                    if (which == 0) pickFiles() else pickTree { importTree(it) }
++                }
++                .show()
++        }
++
++        private fun owner(): ComponentActivity? = activity as? ComponentActivity
++            ?: run { say("Files: this screen cannot open the phone's file picker."); null }
++
++        private fun pickFiles() {
++            val owner = owner() ?: return
++            lateinit var launcher: ActivityResultLauncher<Array<String>>
++            launcher = owner.activityResultRegistry.register("f7files-${System.nanoTime()}", ActivityResultContracts.OpenMultipleDocuments()) { uris ->
++                launcher.unregister()
++                if (!uris.isNullOrEmpty()) importFiles(uris)
++            }
++            runCatching { launcher.launch(arrayOf("*/*")) }.onFailure { launcher.unregister(); say("The file picker did not open.") }
++        }
++
++        private fun pickTree(then: (Uri) -> Unit) {
++            val owner = owner() ?: return
++            lateinit var launcher: ActivityResultLauncher<Uri?>
++            launcher = owner.activityResultRegistry.register("f7filestree-${System.nanoTime()}", ActivityResultContracts.OpenDocumentTree()) { uri ->
++                launcher.unregister()
++                if (uri != null) then(uri)
++            }
++            runCatching { launcher.launch(null) }.onFailure { launcher.unregister(); say("The folder picker did not open.") }
++        }
++
++        private fun importFiles(uris: List<Uri>) {
++            val docs = uris.mapNotNull { DocumentFile.fromSingleUri(activity, it) }
++            val target = dir
++            askConflict(target, docs.mapNotNull { it.name }) { conflict ->
++                work("Importing") { progress ->
++                    val r = F7FileOps.Result()
++                    docs.forEachIndexed { i, d -> importDoc(d, target.toPath(), conflict, progress, r, i) }
++                    F7Trace.step("F7 files", "import into ${target.path}: ${r.words("done")}")
++                    r.words("Imported") to r.failed
++                }
++            }
++        }
++
++        private fun importTree(uri: Uri) {
++            val tree = DocumentFile.fromTreeUri(activity, uri) ?: return say("That folder cannot be read.")
++            val target = dir
++            askConflict(target, listOfNotNull(tree.name)) { conflict ->
++                work("Importing") { progress ->
++                    val r = F7FileOps.Result()
++                    importDoc(tree, target.toPath(), conflict, progress, r, 0)
++                    F7Trace.step("F7 files", "import of a folder into ${target.path}: ${r.words("done")}")
++                    r.words("Imported") to r.failed
++                }
++            }
++        }
++
++        private fun importDoc(d: DocumentFile, destDir: Path, conflict: F7FileOps.Conflict, progress: F7FileOps.Progress, r: F7FileOps.Result, index: Int) {
++            val name = d.name ?: "file-$index"
++            if (!F7FilesRules.validName(name)) { r.failed += "$name: not a valid name"; return }
++            try {
++                val at = F7FileOps.placeFor(destDir, name, d.isDirectory, conflict) ?: run { r.skipped++; return }
++                if (d.isDirectory) {
++                    if (!Files.exists(at)) { Files.createDirectory(at); r.folders++ }
++                    else if (!Files.isDirectory(at)) { r.failed += "$name: a file of that name is in the way"; return }
++                    d.listFiles().forEachIndexed { i, child ->
++                        // Inside a merged folder Skip and Replace apply per file; Keep both numbers only what clashes.
++                        importDoc(child, at, conflict, progress, r, i)
++                    }
++                } else {
++                    if (!progress.step(name, r.copied)) throw F7FileOps.Stopped()
++                    val existed = Files.exists(at)
++                    val input = activity.contentResolver.openInputStream(d.uri) ?: throw java.io.IOException("cannot be opened")
++                    r.bytes += input.use { F7FileOps.writeFile(it, at) }
++                    r.copied++
++                    if (existed) r.replaced++
++                }
++            } catch (e: F7FileOps.Stopped) {
++                throw e
++            } catch (e: Exception) {
++                r.failed += "$name: ${e.message ?: e.javaClass.simpleName}"
++            }
++        }
++
++        private fun export(files: List<File>) {
++            if (files.isEmpty()) { say("Select files or folders first (long-press, or tick them)."); return }
++            pickTree { uri ->
++                val tree = DocumentFile.fromTreeUri(activity, uri) ?: return@pickTree say("That folder cannot be written.")
++                work("Exporting") { progress ->
++                    val r = F7FileOps.Result()
++                    files.forEach { exportOne(it, tree, progress, r) }
++                    r.words("Exported") to r.failed
++                }
++            }
++        }
++
++        private fun exportOne(f: File, into: DocumentFile, progress: F7FileOps.Progress, r: F7FileOps.Result) {
++            try {
++                if (F7FileOps.isLink(f.toPath())) { r.skipped++; return }
++                if (f.isDirectory) {
++                    val sub = into.findFile(f.name)?.takeIf { it.isDirectory } ?: into.createDirectory(f.name) ?: throw java.io.IOException("folder not made")
++                    r.folders++
++                    (f.listFiles() ?: emptyArray()).sortedBy { it.name }.forEach { exportOne(it, sub, progress, r) }
++                } else {
++                    if (!progress.step(f.name, r.copied)) throw F7FileOps.Stopped()
++                    into.findFile(f.name)?.delete()
++                    val doc = into.createFile("application/octet-stream", f.name) ?: throw java.io.IOException("file not made")
++                    activity.contentResolver.openOutputStream(doc.uri, "w")?.use { out -> f.inputStream().use { r.bytes += it.copyTo(out, 256 * 1024) } }
++                        ?: throw java.io.IOException("cannot be written")
++                    r.copied++
++                }
++            } catch (e: F7FileOps.Stopped) {
++                throw e
++            } catch (e: Exception) {
++                r.failed += "${f.name}: ${e.message ?: e.javaClass.simpleName}"
++            }
++        }
++
++        // ---- The text editor ----
++
++        private fun edit(f: File) {
++            if (f.length() > F7FilesRules.EDIT_MAX_BYTES) { say("${f.name} is over ${F7FilesRules.size(F7FilesRules.EDIT_MAX_BYTES)}: too big for the editor."); return }
++            val bytes = runCatching { f.readBytes() }.getOrElse { say("${f.name} cannot be read."); return }
++            val decoded = F7FilesRules.decode(bytes)
++            if (decoded.binary) {
++                AlertDialog.Builder(activity)
++                    .setTitle("${f.name} is not text")
++                    .setMessage("It holds bytes a text file does not (a program, an archive or an image). Saving it from the editor would break it.")
++                    .setPositiveButton("Open read-only") { _, _ -> Editor(f, bytes, decoded, readOnly = true).open() }
++                    .setNegativeButton("Cancel", null)
++                    .show()
++            } else {
++                Editor(f, bytes, decoded, readOnly = !f.canWrite()).open()
++            }
++        }
++
++        private inner class Editor(val file: File, val originalBytes: ByteArray, val decoded: F7FilesRules.Decoded, val readOnly: Boolean) {
++            private val editorDialog = Dialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar)
++            private lateinit var edit: EditText
++            private lateinit var info: TextView
++            private var dirty = false
++            private var query = ""
++            private var wrap = false
++
++            fun open() {
++                val root = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(8), dp(6), dp(8), dp(6)) }
++                val bar = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
++                if (!readOnly) bar.addView(button("Save") { save(close = false) })
++                bar.addView(button("Find") { find() })
++                bar.addView(button("Next") { findNext() })
++                bar.addView(button("Wrap") { wrap = !wrap; edit.setHorizontallyScrolling(!wrap) })
++                bar.addView(button("Close") { close() })
++                root.addView(HorizontalScrollView(activity).apply { addView(bar) })
++                info = TextView(activity).apply { textSize = 12f }
++                root.addView(info)
++                edit = EditText(activity).apply {
++                    setText(decoded.text)
++                    typeface = Typeface.MONOSPACE
++                    textSize = 13f
++                    gravity = Gravity.TOP or Gravity.START
++                    inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
++                    imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
++                    setHorizontallyScrolling(true)
++                    isVerticalScrollBarEnabled = true
++                    if (readOnly) { keyListener = null; setTextIsSelectable(true) }
++                    addTextChangedListener(object : TextWatcher {
++                        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
++                        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
++                        override fun afterTextChanged(s: Editable?) { if (!dirty) { dirty = true; showInfo() } }
++                    })
++                }
++                root.addView(edit, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
++                editorDialog.setContentView(root)
++                editorDialog.setOnKeyListener { _, keyCode, event ->
++                    if (keyCode != KeyEvent.KEYCODE_BACK) return@setOnKeyListener false
++                    if (event.action == KeyEvent.ACTION_UP) close()
++                    true
++                }
++                editorDialog.show()
++                editorDialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
++                editorDialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
++                showInfo()
++            }
++
++            private fun showInfo() {
++                val win = place.driveC?.let { F7FilesRules.windowsPath(it.absolutePath, file.absolutePath) }
++                info.text = buildString {
++                    append(if (dirty) "● " else "").append(file.name)
++                    if (readOnly) append(" (read-only)")
++                    append(" · ").append(decoded.encoding.label).append(" · ").append(decoded.ending.label)
++                    win?.let { append('\n').append(it) }
++                }
++            }
++
++            private fun find() {
++                val input = EditText(activity).apply { setText(query); setSingleLine(); hint = "Text to find (case ignored)" }
++                AlertDialog.Builder(activity)
++                    .setTitle("Find")
++                    .setView(input)
++                    .setPositiveButton("Find") { _, _ -> query = input.text.toString(); findNext() }
++                    .setNegativeButton("Cancel", null)
++                    .show()
++            }
++
++            private fun findNext() {
++                if (query.isEmpty()) { find(); return }
++                val text = edit.text.toString()
++                val at = F7FilesRules.findNext(text, query, edit.selectionEnd)
++                if (at < 0) { say("\"$query\" is not in ${file.name}."); return }
++                edit.requestFocus()
++                edit.setSelection(at, at + query.length)
++            }
++
++            private fun save(close: Boolean) {
++                val text = edit.text.toString()
++                val lost = F7FilesRules.unencodable(text, decoded.encoding)
++                val encoding = if (lost > 0) F7FilesRules.Encoding.UTF8 else decoded.encoding
++                val out = F7FilesRules.encode(text, encoding, decoded.ending)
++                val original = File(file.parentFile, file.name + F7FilesRules.ORIGINAL_SUFFIX)
++                val ok = runCatching {
++                    if (!original.exists() && originalBytes.isNotEmpty()) original.writeBytes(originalBytes)
++                    out.inputStream().use { F7FileOps.writeFile(it, file.toPath()) }
++                    true
++                }.getOrElse { say("Not saved: ${it.message ?: it.javaClass.simpleName}"); false }
++                if (!ok) return
++                dirty = false
++                showInfo()
++                F7Trace.step("F7 files", "saved ${file.path} (${out.size} bytes, ${encoding.label}, ${decoded.ending.label})")
++                say("Saved ${file.name}" + (if (lost > 0) " as UTF-8: $lost characters did not fit its old code page" else "") +
++                    (if (original.exists()) ". The first original is kept as ${original.name}." else "."))
++                if (close) { editorDialog.dismiss(); refresh() }
++            }
++
++            private fun close() {
++                if (!dirty || readOnly) { editorDialog.dismiss(); refresh(); return }
++                AlertDialog.Builder(activity)
++                    .setTitle("Save ${file.name}?")
++                    .setPositiveButton("Save") { _, _ -> save(close = true) }
++                    .setNeutralButton("Keep editing", null)
++                    .setNegativeButton("Discard") { _, _ -> editorDialog.dismiss(); refresh() }
++                    .show()
++            }
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7FilesRules.kt b/app/src/main/java/app/gamenative/f7/F7FilesRules.kt
+new file mode 100644
+index 000000000..701f089bc
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7FilesRules.kt
+@@ -0,0 +1,190 @@
++package app.gamenative.f7
++
++import java.nio.ByteBuffer
++import java.nio.charset.CharacterCodingException
++import java.nio.charset.Charset
++import java.nio.charset.CodingErrorAction
++import java.util.Locale
++
++/**
++ * F7 build: the pure rules of the container file manager (F7Files), with no Android in them, so they run in unit tests.
++ *
++ * A text file is written back exactly as it came: the same encoding (UTF-8 with or without its mark, UTF-16 as Windows
++ * writes .reg and many .ini files, or the single-byte Windows code page), the same line endings (CRLF or LF) and a final
++ * line break only if it had one.
++ */
++object F7FilesRules {
++    /** The largest file the editor opens: an EditText slows down well before this. */
++    const val EDIT_MAX_BYTES = 4L * 1024 * 1024
++
++    /** The copy kept the first time a file is saved from the editor, beside it, so Restore original can put it back. */
++    const val ORIGINAL_SUFFIX = ".f7-original"
++
++    /** Names the editor opens without asking (anything else: "Edit as text" with a warning if it looks binary). */
++    private val TEXT_EXTENSIONS = setOf(
++        "ini", "cfg", "conf", "config", "txt", "log", "json", "xml", "yaml", "yml", "toml", "reg", "bat", "cmd", "ps1",
++        "sh", "lua", "properties", "inf", "csv", "md", "nfo", "vdf", "acf", "env", "manifest", "html", "htm", "css",
++        "js", "py", "sii", "cvars", "lst", "dxvk", "vkd3d", "rc", "def", "url", "desktop",
++    )
++
++    enum class Encoding(val label: String) {
++        UTF8("UTF-8"),
++        UTF8_BOM("UTF-8 with BOM"),
++        UTF16LE_BOM("UTF-16 LE (Windows Unicode)"),
++        UTF16BE_BOM("UTF-16 BE"),
++        UTF16LE("UTF-16 LE, no BOM"),
++        CP1252("Windows-1252 (ANSI)"),
++    }
++
++    enum class LineEnding(val label: String, val text: String) {
++        CRLF("CRLF (Windows)", "\r\n"),
++        LF("LF (Linux)", "\n"),
++        CR("CR (old Mac)", "\r"),
++    }
++
++    /** A decoded file: the text with "\n" line breaks, and what is needed to write it back the same way. */
++    data class Decoded(val text: String, val encoding: Encoding, val ending: LineEnding, val binary: Boolean)
++
++    fun isTextName(name: String): Boolean {
++        val dot = name.lastIndexOf('.')
++        if (dot < 0) return false
++        return name.substring(dot + 1).lowercase(Locale.US) in TEXT_EXTENSIONS
++    }
++
++    fun detectEncoding(bytes: ByteArray): Encoding {
++        if (bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte()) return Encoding.UTF8_BOM
++        if (bytes.size >= 2 && bytes[0] == 0xFF.toByte() && bytes[1] == 0xFE.toByte()) return Encoding.UTF16LE_BOM
++        if (bytes.size >= 2 && bytes[0] == 0xFE.toByte() && bytes[1] == 0xFF.toByte()) return Encoding.UTF16BE_BOM
++        // UTF-16 LE with no mark: ASCII text leaves every odd byte zero.
++        val sample = minOf(bytes.size, 4096) and 1.inv()
++        if (sample >= 4) {
++            var oddZero = 0
++            var evenZero = 0
++            for (i in 0 until sample step 2) {
++                if (bytes[i] == 0.toByte()) evenZero++
++                if (bytes[i + 1] == 0.toByte()) oddZero++
++            }
++            val pairs = sample / 2
++            if (oddZero * 10 >= pairs * 7 && evenZero * 10 < pairs) return Encoding.UTF16LE
++        }
++        return if (validUtf8(bytes)) Encoding.UTF8 else Encoding.CP1252
++    }
++
++    private fun validUtf8(bytes: ByteArray): Boolean = try {
++        Charsets.UTF_8.newDecoder()
++            .onMalformedInput(CodingErrorAction.REPORT)
++            .onUnmappableCharacter(CodingErrorAction.REPORT)
++            .decode(ByteBuffer.wrap(bytes))
++        true
++    } catch (_: CharacterCodingException) {
++        false
++    }
++
++    private fun charsetOf(encoding: Encoding): Charset = when (encoding) {
++        Encoding.UTF8, Encoding.UTF8_BOM -> Charsets.UTF_8
++        Encoding.UTF16LE_BOM, Encoding.UTF16LE -> Charsets.UTF_16LE
++        Encoding.UTF16BE_BOM -> Charsets.UTF_16BE
++        // ISO-8859-1 maps every byte to one char and back, so a file in any single-byte code page survives unchanged.
++        Encoding.CP1252 -> Charsets.ISO_8859_1
++    }
++
++    private fun bomOf(encoding: Encoding): ByteArray = when (encoding) {
++        Encoding.UTF8_BOM -> byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte())
++        Encoding.UTF16LE_BOM -> byteArrayOf(0xFF.toByte(), 0xFE.toByte())
++        Encoding.UTF16BE_BOM -> byteArrayOf(0xFE.toByte(), 0xFF.toByte())
++        else -> ByteArray(0)
++    }
++
++    fun detectEnding(text: String): LineEnding {
++        var crlf = 0
++        var lf = 0
++        var cr = 0
++        var i = 0
++        while (i < text.length) {
++            when (text[i]) {
++                '\r' -> if (i + 1 < text.length && text[i + 1] == '\n') { crlf++; i++ } else cr++
++                '\n' -> lf++
++            }
++            i++
++        }
++        return when {
++            crlf == 0 && lf == 0 && cr == 0 -> LineEnding.CRLF // a one-line file: Windows' own
++            crlf >= lf && crlf >= cr -> LineEnding.CRLF
++            lf >= cr -> LineEnding.LF
++            else -> LineEnding.CR
++        }
++    }
++
++    fun decode(bytes: ByteArray): Decoded {
++        val encoding = detectEncoding(bytes)
++        val body = bytes.copyOfRange(bomOf(encoding).size, bytes.size)
++        val raw = String(body, charsetOf(encoding))
++        val binary = encoding != Encoding.UTF16LE && encoding != Encoding.UTF16LE_BOM && encoding != Encoding.UTF16BE_BOM &&
++            raw.take(8192).any { it == '\u0000' }
++        val ending = detectEnding(raw)
++        val text = raw.replace("\r\n", "\n").replace('\r', '\n')
++        return Decoded(text, encoding, ending, binary)
++    }
++
++    /** [text] (with "\n" breaks, as the editor holds it) back to bytes in the file's own encoding and line endings. */
++    fun encode(text: String, encoding: Encoding, ending: LineEnding): ByteArray {
++        val normal = text.replace("\r\n", "\n").replace('\r', '\n')
++        val out = if (ending == LineEnding.LF) normal else normal.replace("\n", ending.text)
++        return bomOf(encoding) + out.toByteArray(charsetOf(encoding))
++    }
++
++    /** Characters that a CP1252 (ISO-8859-1 here) file cannot hold, so saving would lose them. */
++    fun unencodable(text: String, encoding: Encoding): Int =
++        if (encoding == Encoding.CP1252) text.count { it.code > 0xFF } else 0
++
++    /** A file or folder name the owner typed: one path element that Windows would also accept. */
++    fun validName(name: String): Boolean {
++        if (name.isBlank() || name == "." || name == "..") return false
++        if (name.length > 255) return false
++        if (name.any { it == '/' || it == '\\' || it == '\u0000' || it == ':' || it == '*' || it == '?' || it == '"' || it == '<' || it == '>' || it == '|' }) return false
++        return !name.endsWith(' ') && !name.endsWith('.')
++    }
++
++    /** "name (2).ext", "name (3).ext"… the first that [exists] says is free; folders get the number at the end. */
++    fun freeName(name: String, isDir: Boolean, exists: (String) -> Boolean): String {
++        if (!exists(name)) return name
++        val dot = if (isDir) -1 else name.lastIndexOf('.')
++        val base = if (dot > 0) name.substring(0, dot) else name
++        val ext = if (dot > 0) name.substring(dot) else ""
++        var n = 2
++        while (true) {
++            val candidate = "$base ($n)$ext"
++            if (!exists(candidate)) return candidate
++            n++
++        }
++    }
++
++    /** True when [child] is [parent] or inside it (both canonical paths): a folder pasted into itself would never end. */
++    fun inside(parent: String, child: String): Boolean {
++        val p = parent.trimEnd('/')
++        return child == p || child.startsWith("$p/")
++    }
++
++    /** Bytes in words, for the list. */
++    fun size(bytes: Long): String = when {
++        bytes < 1024 -> "$bytes B"
++        bytes < 1024L * 1024 -> String.format(Locale.US, "%.1f KB", bytes / 1024.0)
++        bytes < 1024L * 1024 * 1024 -> String.format(Locale.US, "%.1f MB", bytes / 1048576.0)
++        else -> String.format(Locale.US, "%.2f GB", bytes / 1073741824.0)
++    }
++
++    /** A Linux path inside drive_c as Windows sees it, or null when it is not under [driveC]. */
++    fun windowsPath(driveC: String, path: String, letter: String = "C:"): String? {
++        if (!inside(driveC, path)) return null
++        val rest = path.removePrefix(driveC.trimEnd('/')).trimStart('/')
++        return "$letter\\" + rest.replace('/', '\\')
++    }
++
++    /** The first index where [query] occurs at or after [from] (case ignored), wrapping round; -1 when it does not occur. */
++    fun findNext(text: String, query: String, from: Int): Int {
++        if (query.isEmpty()) return -1
++        val start = from.coerceIn(0, text.length)
++        val hit = text.indexOf(query, start, ignoreCase = true)
++        return if (hit >= 0) hit else text.indexOf(query, 0, ignoreCase = true)
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt b/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
+index ef3d3399c..dfe3047c2 100644
+--- a/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
++++ b/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
+@@ -47,6 +47,7 @@ enum class AppOptionMenuType(@StringRes val title: Int) {
+     F7Setups(R.string.option_f7_setups),
+     F7Gt(R.string.option_f7_gt),
+     F7Installer(R.string.option_f7_installer),
++    F7Files(R.string.option_f7_files),
+     F7Diagnostics(R.string.option_f7_diagnostics),
+     ChangePreferredCopy(R.string.change_preferred_copy),
+     AddToFavorites(R.string.option_add_to_favorites),
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
+index 874a4f69a..7801be587 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
+@@ -1439,6 +1439,15 @@ abstract class BaseAppScreen {
+                     onClick = { app.gamenative.f7.F7Installer.show(context, libraryItem.appId) },
+                 ),
+             )
++            // Files…: a file manager for the container (patch 0092).
++            menuOptions.add(
++                AppMenuOption(
++                    optionType = AppOptionMenuType.F7Files,
++                    onClick = {
++                        app.gamenative.f7.F7Files.show(context, libraryItem.appId, libraryItem.name, getInstallPath(context, libraryItem))
++                    },
++                ),
++            )
+             menuOptions.add(
+                 AppMenuOption(
+                     optionType = AppOptionMenuType.F7Diagnostics,
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
+index db481c929..44327c4d7 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
+@@ -413,6 +413,7 @@ private fun getIconForOption(type: AppOptionMenuType): ImageVector {
+         AppOptionMenuType.F7Setups -> Icons.Default.Tune
+         AppOptionMenuType.F7Gt -> Icons.Default.Build
+         AppOptionMenuType.F7Installer -> Icons.Default.Build
++        AppOptionMenuType.F7Files -> Icons.Default.Storage
+         AppOptionMenuType.F7Diagnostics -> Icons.Default.Link
+         AppOptionMenuType.ChangePreferredCopy -> Icons.Filled.Face4
+         AppOptionMenuType.AddToFavorites -> Icons.Filled.StarOutline
+@@ -434,6 +435,7 @@ private fun groupOptions(options: List<AppMenuOption>): Map<OptionCategory, List
+             AppOptionMenuType.F7Setups,
+             AppOptionMenuType.F7Gt,
+             AppOptionMenuType.F7Installer,
++            AppOptionMenuType.F7Files,
+             AppOptionMenuType.F7Diagnostics,
+             AppOptionMenuType.EditContainer,
+             AppOptionMenuType.RunContainer,
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index b26b30c64..9d9a79c7b 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -2525,6 +2525,7 @@
+     <string name="option_f7_setups">Try a set-up (F7 tests)</string>
+     <string name="option_f7_gt">gt: run its setup.exe…</string>
+     <string name="option_f7_installer">Run Installer / Setup.exe…</string>
++    <string name="option_f7_files">Files… (edit, copy, paste, .ini editor)</string>
+     <string name="option_f7_diagnostics">Export AI Diagnostics…</string>
+     <string name="cd_key_title">CD key</string>
+     <string name="cd_key_asking">Asking Steam for the CD key</string>
+diff --git a/app/src/test/java/app/gamenative/f7/F7FilesTest.kt b/app/src/test/java/app/gamenative/f7/F7FilesTest.kt
+new file mode 100644
+index 000000000..ab37c9566
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7FilesTest.kt
+@@ -0,0 +1,152 @@
++package app.gamenative.f7
++
++import java.nio.file.Files
++import java.nio.file.Path
++import java.nio.file.attribute.PosixFilePermission
++import org.junit.Assert.assertArrayEquals
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7FilesTest {
++    private fun roundTrip(bytes: ByteArray) {
++        val d = F7FilesRules.decode(bytes)
++        assertArrayEquals(bytes, F7FilesRules.encode(d.text, d.encoding, d.ending))
++    }
++
++    @Test fun utf8CrlfIniRoundTrips() {
++        val b = "[Display]\r\nWidth=1280\r\nHeight=720\r\n".toByteArray()
++        val d = F7FilesRules.decode(b)
++        assertEquals(F7FilesRules.Encoding.UTF8, d.encoding)
++        assertEquals(F7FilesRules.LineEnding.CRLF, d.ending)
++        assertEquals("[Display]\nWidth=1280\nHeight=720\n", d.text)
++        roundTrip(b)
++    }
++
++    @Test fun utf16RegWithBomRoundTrips() {
++        val b = byteArrayOf(0xFF.toByte(), 0xFE.toByte()) + "Windows Registry Editor Version 5.00\r\n\r\n[HKEY_CURRENT_USER\\Software]\r\n".toByteArray(Charsets.UTF_16LE)
++        val d = F7FilesRules.decode(b)
++        assertEquals(F7FilesRules.Encoding.UTF16LE_BOM, d.encoding)
++        assertFalse(d.binary)
++        roundTrip(b)
++    }
++
++    @Test fun utf16WithoutBomIsFound() {
++        val b = "[Settings]\r\nVSync=0\r\n".toByteArray(Charsets.UTF_16LE)
++        assertEquals(F7FilesRules.Encoding.UTF16LE, F7FilesRules.detectEncoding(b))
++        roundTrip(b)
++    }
++
++    @Test fun utf8BomAndLfAndNoFinalBreakRoundTrip() {
++        roundTrip(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + "a=1\nb=2".toByteArray())
++        roundTrip("only one line".toByteArray())
++    }
++
++    @Test fun ansiBytesSurviveUnchanged() {
++        val b = byteArrayOf('n'.code.toByte(), 'a'.code.toByte(), 'm'.code.toByte(), 'e'.code.toByte(), '='.code.toByte(), 0xE9.toByte(), 0x0D, 0x0A)
++        assertEquals(F7FilesRules.Encoding.CP1252, F7FilesRules.detectEncoding(b))
++        roundTrip(b)
++        assertEquals(1, F7FilesRules.unencodable("a\u4e2d", F7FilesRules.Encoding.CP1252))
++    }
++
++    @Test fun binaryIsMarked() {
++        val b = byteArrayOf(0x4D, 0x5A, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x7F, 0x45)
++        assertTrue(F7FilesRules.decode(b).binary || F7FilesRules.detectEncoding(b) == F7FilesRules.Encoding.UTF16LE)
++        assertTrue(F7FilesRules.decode(byteArrayOf(0x7F, 0x45, 0x4C, 0x46, 0x02, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0xB7.toByte(), 0x00)).binary)
++    }
++
++    @Test fun namesAndPaths() {
++        assertTrue(F7FilesRules.validName("dxgi.dll"))
++        assertFalse(F7FilesRules.validName("a/b"))
++        assertFalse(F7FilesRules.validName(".."))
++        assertFalse(F7FilesRules.validName("con?"))
++        assertEquals("a (2).ini", F7FilesRules.freeName("a.ini", false) { it == "a.ini" })
++        assertEquals("bin (3)", F7FilesRules.freeName("bin", true) { it == "bin" || it == "bin (2)" })
++        assertTrue(F7FilesRules.inside("/x/y", "/x/y/z"))
++        assertFalse(F7FilesRules.inside("/x/y", "/x/yz"))
++        assertEquals("C:\\windows\\system32", F7FilesRules.windowsPath("/p/drive_c", "/p/drive_c/windows/system32"))
++        assertNull(F7FilesRules.windowsPath("/p/drive_c", "/p/other"))
++        assertTrue(F7FilesRules.isTextName("Settings.INI"))
++        assertFalse(F7FilesRules.isTextName("game.exe"))
++        assertEquals(4, F7FilesRules.findNext("a=1\nVSync=1", "vsync", 2))
++        assertEquals(0, F7FilesRules.findNext("abc abc", "abc", 5))
++    }
++
++    private fun tmp(): Path = Files.createTempDirectory("f7files")
++
++    @Test fun pastedFolderMergesAndReplaces() {
++        val root = tmp()
++        val src = Files.createDirectories(root.resolve("src/runner/bin"))
++        Files.write(src.resolve("tool"), byteArrayOf(0x7F, 'E'.code.toByte(), 'L'.code.toByte(), 'F'.code.toByte(), 1))
++        Files.write(root.resolve("src/runner/new.ini"), "a=2".toByteArray())
++        val dest = Files.createDirectories(root.resolve("dest/runner/bin"))
++        Files.write(dest.resolve("tool"), "old".toByteArray())
++        Files.setPosixFilePermissions(dest.resolve("tool"), setOf(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE, PosixFilePermission.OWNER_EXECUTE))
++        Files.write(root.resolve("dest/runner/keep.txt"), "x".toByteArray())
++
++        val r = F7FileOps.copy(listOf(root.resolve("src/runner")), root.resolve("dest"), F7FileOps.Conflict.REPLACE) { _, _ -> true }
++        assertEquals(2, r.copied)
++        assertEquals(1, r.replaced)
++        assertTrue(r.failed.isEmpty())
++        assertEquals(5, Files.size(dest.resolve("tool")))
++        assertTrue(PosixFilePermission.OWNER_EXECUTE in Files.getPosixFilePermissions(dest.resolve("tool")))
++        assertTrue(Files.exists(root.resolve("dest/runner/keep.txt")))
++        assertTrue(Files.exists(root.resolve("dest/runner/new.ini")))
++        assertFalse(Files.list(dest).anyMatch { it.fileName.toString().endsWith(".f7tmp") })
++    }
++
++    @Test fun skipKeepsWhatIsThereAndKeepBothRenames() {
++        val root = tmp()
++        Files.createDirectories(root.resolve("a"))
++        Files.write(root.resolve("a/x.ini"), "new".toByteArray())
++        Files.createDirectories(root.resolve("b"))
++        Files.write(root.resolve("b/x.ini"), "old".toByteArray())
++        val skip = F7FileOps.copy(listOf(root.resolve("a/x.ini")), root.resolve("b"), F7FileOps.Conflict.SKIP) { _, _ -> true }
++        assertEquals(1, skip.skipped)
++        assertEquals("old", String(Files.readAllBytes(root.resolve("b/x.ini"))))
++        F7FileOps.copy(listOf(root.resolve("a/x.ini")), root.resolve("b"), F7FileOps.Conflict.KEEP_BOTH) { _, _ -> true }
++        assertEquals("new", String(Files.readAllBytes(root.resolve("b/x (2).ini"))))
++    }
++
++    @Test fun linksAreCopiedAndDeletedAsLinks() {
++        val root = tmp()
++        val outside = Files.createDirectories(root.resolve("outside"))
++        Files.write(outside.resolve("precious"), "keep".toByteArray())
++        val prefix = Files.createDirectories(root.resolve("prefix/dosdevices"))
++        Files.createSymbolicLink(prefix.resolve("z:"), outside)
++        val r = F7FileOps.copy(listOf(root.resolve("prefix")), Files.createDirectories(root.resolve("copy")), F7FileOps.Conflict.REPLACE) { _, _ -> true }
++        assertTrue(r.failed.isEmpty())
++        assertTrue(Files.isSymbolicLink(root.resolve("copy/prefix/dosdevices/z:")))
++        F7FileOps.deleteTree(root.resolve("prefix"))
++        assertFalse(Files.exists(root.resolve("prefix")))
++        assertTrue(Files.exists(outside.resolve("precious")))
++    }
++
++    @Test fun folderIntoItselfIsRefused() {
++        val root = tmp()
++        val a = Files.createDirectories(root.resolve("a/b"))
++        val r = F7FileOps.copy(listOf(root.resolve("a")), a, F7FileOps.Conflict.REPLACE) { _, _ -> true }
++        assertEquals(1, r.failed.size)
++    }
++
++    @Test fun moveRenamesAndStopsCleanly() {
++        val root = tmp()
++        Files.createDirectories(root.resolve("s/d"))
++        Files.write(root.resolve("s/d/f"), "1".toByteArray())
++        Files.createDirectories(root.resolve("t"))
++        val r = F7FileOps.move(listOf(root.resolve("s/d")), root.resolve("t"), F7FileOps.Conflict.REPLACE) { _, _ -> true }
++        assertTrue(r.failed.isEmpty())
++        assertTrue(Files.exists(root.resolve("t/d/f")))
++        assertFalse(Files.exists(root.resolve("s/d")))
++        var threw = false
++        try {
++            F7FileOps.copy(listOf(root.resolve("t/d")), root.resolve("s"), F7FileOps.Conflict.REPLACE) { _, _ -> false }
++        } catch (_: F7FileOps.Stopped) {
++            threw = true
++        }
++        assertTrue(threw)
++        assertEquals(2 to 2L, run { Files.write(root.resolve("t/d/g"), "2".toByteArray()); F7FileOps.measure(root.resolve("t")) })
++    }
++}
+-- 
+2.43.0
+

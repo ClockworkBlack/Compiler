@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 20:01:00 +0000
+Subject: [PATCH] poolheap, pager: two opt-in memory switches (F7)
+
+LARP_F7_ALIAS_TILED_WINE=1 lets the alias pool take the tiled layout under
+Wine, where upstream keeps the placed one until it is tried. On a Galaxy
+Z Fold 7 (16 GB shared by the CPU and the GPU) a run's placed pool held
+1,094 MB of resources for 255 MB of the title's pages; tiles share the
+pages. The host must still report the second tiled-resources tier and one
+heap for any resource. Untested under Wine.
+
+LARP_STREAM_TOTAL_CAP=1 is v0.8.7's switch (upstream 0.7.2): the title's
+native streamed pool is lowered to the category target and the pause loans
+(already in 0.8.5, dormant) take over. Off by default, as upstream: a
+target too small for what the title must hold stalls a load.
+
+Neither changes anything unless set.
+---
+ crates/larp-gpu/src/pager.rs    | 11 +++++++++++
+ crates/larp-gpu/src/poolheap.rs | 26 +++++++++++++++++++++++++-
+ 2 files changed, 36 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-gpu/src/pager.rs b/crates/larp-gpu/src/pager.rs
+index 8371f77..fe0b75d 100644
+--- a/crates/larp-gpu/src/pager.rs
++++ b/crates/larp-gpu/src/pager.rs
+@@ -375,6 +375,17 @@ fn lower_categories() {
+     // SAFETY: init is paused in the pager's open, before any hand-out;
+     // the resolved counters and ten categories are live title memory.
+     let Some(categories) = (unsafe { scale_categories(t, asked) }) else { return };
++    // F7, from v0.8.7 (upstream 0.7.2): the native pool and its elastic
++    // policy stay by default; `LARP_STREAM_TOTAL_CAP=1` lowers the pool
++    // itself to the target and turns the pause loans on. It can stall a
++    // load when the target is too small for what the title must hold.
++    if std::env::var("LARP_STREAM_TOTAL_CAP").is_ok_and(|v| v.trim() == "1") {
++        // SAFETY: pager init is paused and owns the live native counter.
++        unsafe { (t.budget as *mut u64).write_volatile(asked) };
++        OWN.store(own, Relaxed);
++        LOWERED.store(asked, Relaxed);
++        tracing::info!(native_mb = own >> 20, cap_mb = asked >> 20, "streamed memory: opted into the total pool cap and pause loans (LARP_STREAM_TOTAL_CAP=1)");
++    }
+     let mb = |i: usize| categories.iter().map(|c| format!("{:.1}", c[i] as f64 / 1048576.0)).collect::<Vec<_>>().join(", ");
+     tracing::info!(
+         "streamed memory: the native total pool stays {} MB; category target {} MB ({}), category budgets from {} MB to {} MB",
+diff --git a/crates/larp-gpu/src/poolheap.rs b/crates/larp-gpu/src/poolheap.rs
+index 5aea13d..e5929d5 100644
+--- a/crates/larp-gpu/src/poolheap.rs
++++ b/crates/larp-gpu/src/poolheap.rs
+@@ -618,7 +618,13 @@ fn lay_out(members: &BTreeMap<usize, Member>, range: (usize, usize), placement:
+     let tier = options.TiledResourcesTier.0;
+     // (Measured on Windows NVIDIA only: AMD and Wine keep the placed layout
+     // until they are tried, CONTRIBUTING.md Rule 2.)
+-    let tiled = !crate::barriers::legacy::enabled() && alias_tiled() && one_heap && tier >= D3D12_TILED_RESOURCES_TIER_2.0 && !host.is_amd() && !crate::host::on_wine();
++    // F7: `LARP_F7_ALIAS_TILED_WINE=1` is how Wine gets tried ([`alias_tiled_on_wine`]).
++    let tiled = !crate::barriers::legacy::enabled()
++        && alias_tiled()
++        && one_heap
++        && tier >= D3D12_TILED_RESOURCES_TIER_2.0
++        && !host.is_amd()
++        && (!crate::host::on_wine() || alias_tiled_on_wine());
+     let mut ones: Vec<One> = Vec::new();
+     let mut by_page: HashMap<[usize; 2], Vec<usize>> = HashMap::new();
+     // Each member's pages, in address order, each once.
+@@ -1194,6 +1200,24 @@ fn alias_tiled() -> bool {
+     })
+ }
+ 
++/// F7: whether the tiled layout is allowed under Wine
++/// (`LARP_F7_ALIAS_TILED_WINE=1`; anything else, and unset, keeps upstream's
++/// placed layout there). On a phone with 16 GB for the CPU and the GPU
++/// together, one run's placed pool held 1,094 MB of resources for 255 MB of
++/// the title's pages; tiles share those pages, as on a console. Untested on
++/// Wine: the host still needs the second tiled-resources tier and one heap
++/// for any resource. Read once.
++fn alias_tiled_on_wine() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = std::env::var("LARP_F7_ALIAS_TILED_WINE").is_ok_and(|v| v.trim() == "1");
++        if on {
++            tracing::info!("alias pool: the tiled layout is allowed under Wine (LARP_F7_ALIAS_TILED_WINE=1, untested there)");
++        }
++        on
++    })
++}
++
+ /// Whether the alias pool's heaps are kept at `D3D12_RESIDENCY_PRIORITY_HIGH`
+ /// (`LARP_RESIDENCY_ALIAS_POOL`: unset or anything but `0` is on), on every card.
+ fn alias_pool_high() -> bool {
+-- 
+2.43.0
+

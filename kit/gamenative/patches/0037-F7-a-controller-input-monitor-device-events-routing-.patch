@@ -1,0 +1,519 @@
+From bfd196ed656e6ac580e8fd9b22309fd6c4e4920c Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 22:38:36 +0000
+Subject: [PATCH] F7: a controller input monitor: device events, routing, stick
+ shaping, shared memory and UDP every 30 s; a live pad panel; Wine's pad logs;
+ Controller check
+
+---
+ app/src/main/java/app/gamenative/f7/F7Aim.kt  |   2 +
+ .../main/java/app/gamenative/f7/F7Input.kt    | 252 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Session.kt  |   2 +
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  11 +-
+ .../ui/screen/xserver/XServerScreen.kt        |   5 +
+ .../inputcontrols/ExternalController.java     |   5 +-
+ .../com/winlator/winhandler/WinHandler.java   |  16 +-
+ .../java/app/gamenative/f7/F7InputTest.kt     |  21 ++
+ 8 files changed, 309 insertions(+), 5 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Input.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7InputTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Aim.kt b/app/src/main/java/app/gamenative/f7/F7Aim.kt
+index c5024fa..6024ef0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Aim.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Aim.kt
+@@ -43,6 +43,8 @@ object F7Aim {
+ 
+     @Volatile private var active: Preset? = null
+ 
++    @JvmStatic fun activeId(): String = active?.id ?: "off"
++
+     @JvmStatic
+     fun preset(container: Container): Preset =
+         presets.firstOrNull { it.id == container.getExtra(EXTRA, "") } ?: presets.first()
+diff --git a/app/src/main/java/app/gamenative/f7/F7Input.kt b/app/src/main/java/app/gamenative/f7/F7Input.kt
+new file mode 100644
+index 0000000..6b46fac
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Input.kt
+@@ -0,0 +1,252 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import android.content.ContextWrapper
++import android.graphics.Color
++import android.graphics.Typeface
++import android.graphics.drawable.GradientDrawable
++import android.hardware.input.InputManager
++import android.os.Handler
++import android.os.Looper
++import android.util.TypedValue
++import android.view.Gravity
++import android.view.InputDevice
++import android.view.KeyEvent
++import android.view.MotionEvent
++import android.view.ViewGroup
++import android.widget.FrameLayout
++import android.widget.TextView
++import com.winlator.container.Container
++import com.winlator.inputcontrols.GamepadState
++import java.util.Locale
++import java.util.concurrent.ConcurrentHashMap
++import java.util.concurrent.atomic.AtomicInteger
++import kotlin.math.abs
++import kotlin.math.hypot
++
++/**
++ * F7 build: where a controller's input goes, stage by stage, so a pad that "does nothing" can be traced.
++ *
++ *  1. Android: controllers added, removed or changed (name, vendor:product, controller number), and how many
++ *     key and motion events arrive from them.
++ *  2. GameNative's routing (WinHandler): which path each event took (a player slot, Player 1's fall-through,
++ *     dropped because the Steam Controller holds Player 1, or not handled).
++ *  3. The right stick's shaping: raw, after GameNative's tuning, after the F7 aim curve; how often a moved stick
++ *     came out as zero (swallowed by a dead zone), the largest deflection, and the share of time aiming.
++ *  4. The shared memory the game reads: writes that changed it, writes skipped while the pad is held back,
++ *     and every change of a player's connected flag.
++ *  5. The UDP path to winhandler.exe: sends, and sends skipped because no client asked.
++ *
++ * Every 30 s an `F7 input` line in the launch trace sums stages 1–5 and resets; device changes and
++ * connected-flag changes are traced at once. With f7Test.padHud a small live panel shows stages 1–4 over the game.
++ */
++object F7Input {
++    private val motion = AtomicInteger()
++    private val keys = AtomicInteger()
++    private val routes = ConcurrentHashMap<String, AtomicInteger>()
++    private val writes = AtomicInteger()
++    private val heldSkips = AtomicInteger()
++    private val udpSends = AtomicInteger()
++    private val udpSkips = AtomicInteger()
++    private val recentKeys = ArrayDeque<String>()
++
++    // right-stick shaping, since the last summary
++    @Volatile private var rsSamples = 0
++    @Volatile private var rsMoved = 0
++    @Volatile private var rsSwallowed = 0
++    @Volatile private var rsMaxRaw = 0f
++    @Volatile private var rsSumRaw = 0.0
++    @Volatile private var rsSumOut = 0.0
++    @Volatile private var aimSamples = 0
++
++    // live values for the panel
++    @Volatile private var rawR = floatArrayOf(0f, 0f)
++    @Volatile private var tunedR = floatArrayOf(0f, 0f)
++    @Volatile private var outR = floatArrayOf(0f, 0f)
++    @Volatile private var lastState: GamepadState? = null
++    @Volatile private var lastRoute = "-"
++    @Volatile private var held = false
++    private val connected = ConcurrentHashMap<Int, Boolean>()
++
++    private val main by lazy { Handler(Looper.getMainLooper()) }
++    @Volatile private var listener: InputManager.InputDeviceListener? = null
++    @Volatile private var hud: TextView? = null
++    @Volatile private var hudRun = 0
++
++    // ---- hooks (called from WinHandler and ExternalController; keep them cheap) ----
++
++    @JvmStatic fun motion(e: MotionEvent) { if (isPad(e.device)) motion.incrementAndGet() }
++
++    @JvmStatic fun key(e: KeyEvent) {
++        if (!isPad(e.device) || e.repeatCount > 0) return
++        keys.incrementAndGet()
++        val name = KeyEvent.keyCodeToString(e.keyCode).removePrefix("KEYCODE_") + if (e.action == KeyEvent.ACTION_DOWN) "↓" else "↑"
++        synchronized(recentKeys) { recentKeys.addLast(name); while (recentKeys.size > 6) recentKeys.removeFirst() }
++    }
++
++    /** Which path an event took in WinHandler. */
++    @JvmStatic fun route(path: String) {
++        lastRoute = path
++        routes.getOrPut(path) { AtomicInteger() }.incrementAndGet()
++    }
++
++    @JvmStatic fun rightStick(rawX: Float, rawY: Float, tunedX: Float, tunedY: Float, outX: Float, outY: Float, aiming: Boolean) {
++        rawR = floatArrayOf(rawX, rawY); tunedR = floatArrayOf(tunedX, tunedY); outR = floatArrayOf(outX, outY)
++        val raw = hypot(rawX, rawY)
++        val out = hypot(outX, outY)
++        rsSamples++
++        if (raw > 0.08f) { rsMoved++; if (out < 1e-4f) rsSwallowed++ }
++        if (raw > rsMaxRaw) rsMaxRaw = raw
++        rsSumRaw += raw; rsSumOut += out
++        if (aiming) aimSamples++
++    }
++
++    /** A write of a player's state to the game's shared memory; [skipped] while the pad is held back. */
++    @JvmStatic fun write(slot: Int, state: GamepadState, skipped: Boolean, changed: Boolean) {
++        held = skipped
++        if (slot == 0) lastState = state
++        if (skipped) heldSkips.incrementAndGet() else if (changed) writes.incrementAndGet()
++    }
++
++    @JvmStatic fun connectedFlag(slot: Int, on: Boolean) {
++        if (connected.put(slot, on) != on) F7Trace.step("F7 input", "player ${slot + 1} connected flag = $on (what the game's pad driver sees)")
++    }
++
++    @JvmStatic fun udp(sent: Boolean) { if (sent) udpSends.incrementAndGet() else udpSkips.incrementAndGet() }
++
++    // ---- session ----
++
++    @JvmStatic
++    fun start(context: Context, container: Container) {
++        reset()
++        connected.clear()
++        F7Trace.step("F7 input", "pads at start: " + pads().joinToString("; ").ifEmpty { "none" })
++        val im = context.getSystemService(Context.INPUT_SERVICE) as? InputManager ?: return
++        listener?.let { runCatching { im.unregisterInputDeviceListener(it) } }
++        val l = object : InputManager.InputDeviceListener {
++            override fun onInputDeviceAdded(id: Int) { device("added", InputDevice.getDevice(id), id) }
++            override fun onInputDeviceRemoved(id: Int) { F7Trace.step("F7 input", "device $id removed") }
++            override fun onInputDeviceChanged(id: Int) { device("changed", InputDevice.getDevice(id), id) }
++        }
++        im.registerInputDeviceListener(l, main)
++        listener = l
++        if (container.getExtra("f7Test.padHud", "") == "true") showHud(context)
++    }
++
++    private fun device(what: String, d: InputDevice?, id: Int) {
++        if (d == null) { F7Trace.step("F7 input", "device $id $what (gone)"); return }
++        if (isPad(d)) F7Trace.step("F7 input", "pad $what: ${describe(d)}")
++    }
++
++    /** One line for the 30 s perf loop. */
++    @JvmStatic
++    fun summary(): String {
++        val r = routes.entries.sortedByDescending { it.value.get() }.joinToString(", ") { "${it.key} ${it.value.get()}" }.ifEmpty { "none" }
++        val moved = rsMoved
++        val line = String.format(
++            Locale.US,
++            "android: %d key, %d motion events; routed: %s; shared memory: %d changes, %d held back; udp: %d sent, %d skipped (no client); " +
++                "right stick: max %.2f, mean raw %.2f -> sent %.2f, %d of %d moved samples came out zero, aiming %d%%; connected %s; aim %s",
++            keys.get(), motion.get(), r, writes.get(), heldSkips.get(), udpSends.get(), udpSkips.get(),
++            rsMaxRaw, if (rsSamples > 0) rsSumRaw / rsSamples else 0.0, if (rsSamples > 0) rsSumOut / rsSamples else 0.0,
++            rsSwallowed, moved, if (rsSamples > 0) aimSamples * 100 / rsSamples else 0,
++            connected.entries.sortedBy { it.key }.joinToString(",") { "P${it.key + 1}=${it.value}" }.ifEmpty { "unset" },
++            runCatching { F7Aim.activeId() }.getOrDefault("?"),
++        )
++        reset()
++        return line
++    }
++
++    private fun reset() {
++        motion.set(0); keys.set(0); routes.clear(); writes.set(0); heldSkips.set(0); udpSends.set(0); udpSkips.set(0)
++        rsSamples = 0; rsMoved = 0; rsSwallowed = 0; rsMaxRaw = 0f; rsSumRaw = 0.0; rsSumOut = 0.0; aimSamples = 0
++    }
++
++    // ---- pads ----
++
++    private fun isPad(d: InputDevice?): Boolean {
++        if (d == null) return false
++        val s = d.sources
++        return (s and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD || (s and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
++    }
++
++    private fun describe(d: InputDevice): String = String.format(
++        Locale.US, "\"%s\" id %d, vendor:product %04x:%04x, controller number %d, %s%s%s",
++        d.name, d.id, d.vendorId, d.productId, d.controllerNumber,
++        if (d.isExternal) "external" else "built-in",
++        if ((d.sources and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD) ", gamepad" else "",
++        if ((d.sources and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) ", joystick" else "",
++    )
++
++    @JvmStatic
++    fun pads(): List<String> = InputDevice.getDeviceIds().toList().mapNotNull { InputDevice.getDevice(it) }.filter { isPad(it) }.map { describe(it) }
++
++    // ---- the live panel ----
++
++    private fun panelText(): String {
++        val s = lastState
++        val buttons = if (s == null) "-" else listOf("A", "B", "X", "Y", "LB", "RB", "Sel", "Start", "L3", "R3")
++            .filterIndexed { i, _ -> s.isPressed(i) }.plus(listOf("Up", "Right", "Down", "Left").filterIndexed { i, _ -> s.dpad[i] })
++            .joinToString(" ").ifEmpty { "none" }
++        val recent = synchronized(recentKeys) { recentKeys.joinToString(" ") }
++        val r = rawR; val t = tunedR; val o = outR
++        return String.format(
++            Locale.US,
++            "PAD %s  route: %s\nR raw %+.2f %+.2f  tuned %+.2f %+.2f  sent %+.2f %+.2f\nL sent %+.2f %+.2f   LT %.2f RT %.2f\nbuttons: %s\nkeys: %s\naim: %s",
++            if (held) "HELD BACK" else if (connected[0] == true) "connected" else "not connected", lastRoute,
++            r[0], r[1], t[0], t[1], o[0], o[1],
++            s?.thumbLX ?: 0f, s?.thumbLY ?: 0f, s?.triggerL ?: 0f, s?.triggerR ?: 0f,
++            buttons, recent.ifEmpty { "-" }, runCatching { F7Aim.activeId() }.getOrDefault("?"),
++        )
++    }
++
++    private fun showHud(context: Context) {
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
++        main.post {
++            hud?.let { (it.parent as? ViewGroup)?.removeView(it) }
++            val root = activity.findViewById<ViewGroup>(android.R.id.content) ?: return@post
++            val dp = { v: Int -> TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), activity.resources.displayMetrics).toInt() }
++            val tv = TextView(activity).apply {
++                setTextColor(Color.WHITE)
++                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
++                typeface = Typeface.MONOSPACE
++                setPadding(dp(6), dp(4), dp(6), dp(4))
++                background = GradientDrawable().apply { setColor(Color.argb(0xB0, 0x10, 0x30, 0x60)); cornerRadius = dp(8).toFloat() }
++                isClickable = false; isFocusable = false; isFocusableInTouchMode = false
++            }
++            root.addView(tv, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.START or Gravity.BOTTOM).apply {
++                leftMargin = dp(8); bottomMargin = dp(8)
++            })
++            hud = tv
++            val mine = ++hudRun
++            F7Trace.step("F7 input", "live pad panel shown (bottom left)")
++            val tick = object : Runnable {
++                override fun run() {
++                    if (hudRun != mine || tv.parent == null) return
++                    tv.text = panelText()
++                    main.postDelayed(this, 100)
++                }
++            }
++            main.post(tick)
++        }
++    }
++
++    /** The test menu's Controller check: what Android sees now, and the last session's last input line. */
++    @JvmStatic
++    fun showCheck(activity: Activity, container: Container?) {
++        val pads = pads()
++        val text = buildString {
++            append("Controllers Android sees now:\n")
++            append(if (pads.isEmpty()) "  none: switch the pad on and try again\n" else pads.joinToString("\n") { "  $it" } + "\n")
++            append("\nAim curve for the next Play: ${container?.let { F7Aim.preset(it).id } ?: "?"}\n")
++            append("Pad held back until GTA5*.exe has run: ${container?.getExtra(F7PadHold.EXTRA_SECONDS, "")?.ifEmpty { "90" } ?: "90"} s\n")
++            append("Live pad panel: ${if (container?.getExtra("f7Test.padHud", "") == "true") "on" else "off (More tests)"}\n")
++            append("Wine's pad logs: ${if (container?.getExtra("f7Test.padDebug", "") == "true") "on" else "off (More tests)"}\n")
++            append("\nIn a game: hold Select + Start 2 s to plug the pad in again.\n")
++            append("The trace's F7 input lines show every stage; send it after a run.")
++        }
++        AlertDialog.Builder(activity).setTitle("Controller check").setMessage(text).setPositiveButton("OK", null).show()
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index c1f35f6..6ec97e7 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -36,6 +36,7 @@ object F7Session {
+         if (!context.packageName.endsWith(".f7")) return
+         runCatching { screen(context, container) }.onFailure { Timber.w(it, "F7 screen tests not applied") }
+         runCatching { F7Guide.startOverGame(context, container) }.onFailure { Timber.w(it, "F7 guide not shown") }
++        runCatching { F7Input.start(context, container) }.onFailure { Timber.w(it, "F7 input monitor not started") }
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
+         val heatStep = test(container, "heatStep")
+         val loadStep = container.getExtra(EXTRA_LOAD_STEP, "")
+@@ -133,6 +134,7 @@ object F7Session {
+                 val level = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+                 val batC = (battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10.0
+                 val plugged = (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
++                runCatching { F7Trace.step("F7 input", F7Input.summary()) }
+                 if (m != null) {
+                     steady = if (m.fps >= 28f) steady + 1 else 0
+                     if (!inGame && steady >= 2) { inGame = true; F7Trace.step("F7 perf", "steady play reached: the 5-minute summaries and the early warning's baseline start here") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index acb60a2..14c2002 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -73,6 +73,10 @@ object F7Tests {
+             "One refresh per frame, so the panel paces the game and the display does half the work. A late frame then shows as 15 fps: watch the slow count in the F7 perf lines."),
+         Test("wattLog", "Find my watt limit: watts and heat trend on screen every 5 minutes (untested idea)",
+             "Under some wattage the heat reading levels off, over it it keeps rising. Play 5 minutes per arm and compare watts and rising / level."),
++        Test("padHud", "Live pad panel over the game (bottom left)",
++            "Shows the right stick raw, after GameNative's tuning and as sent, the buttons the game gets, recent key presses, and whether the pad is held back or connected."),
++        Test("padDebug", "Wine's pad logs (xinput, hid, winebus, dinput warnings) in guest-output",
++            "Overrides quiet logs for those channels only; shows whether Wine's pad drivers found the virtual pad."),
+         Test("heatStep", "Heat step: at thermal status 2, dim to 30 % and hold 60 Hz (the cap stays 30)",
+             "Acts once per session, live, and writes an F7 heat step line. The GPU work per frame cannot change mid-game: that is the 960x540 test."),
+     )
+@@ -99,6 +103,7 @@ object F7Tests {
+                 "Cool 30 profile (Play + 960x540 FSR, 60 Hz, dim, heat step)",
+                 "Controller feel… (finer aiming)",
+                 "Early heat warning… (acts on rising GPU load)",
++                "Controller check… (what Android sees, the pad settings)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("GTA V tests · now: $now")
+@@ -118,6 +123,10 @@ object F7Tests {
+                         11 -> profile(context, appId, play = true, cool = true)
+                         12 -> showAim(context, activity, appId)
+                         13 -> showLoadStep(context, activity, appId)
++                        14 -> CoroutineScope(Dispatchers.Main).launch {
++                            val c = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
++                            F7Input.showCheck(activity, c)
++                        }
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -365,7 +374,7 @@ object F7Tests {
+                 }
+                 note += " Set the game's resolution to ${if (on) "960x540" else "1280x720"}."
+             }
+-            "hz60", "dim", "hz30", "wattLog", "heatStep" -> note += " Applies from the next Play."
++            "hz60", "dim", "hz30", "wattLog", "heatStep", "padHud", "padDebug" -> note += " Applies from the next Play."
+             "noPrime" -> updated = data.copy(
+                 cpuList = if (on) "0,1,2,3,4,5" else Container.getFallbackCPUList(),
+                 cpuListWoW64 = if (on) "3,4,5" else Container.getFallbackCPUListWoW64(),
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 74ed04f..fce14f7 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4613,6 +4613,11 @@ private fun setupXEnvironment(
+                 "-all",
+         )
+     }
++    // F7: Wine's pad drivers' warnings, on top of whatever was chosen above (f7Test.padDebug)
++    if (container.getExtra("f7Test.padDebug", "") == "true") {
++        val base = envVars.get("WINEDEBUG").orEmpty().ifEmpty { "-all" }
++        envVars.put("WINEDEBUG", "$base,err+xinput,warn+xinput,err+hid,warn+hid,err+winebus,warn+winebus,err+dinput,warn+dinput")
++    }
+     // capture debug output to file if either Wine or Box86/64 logging is enabled
+     var logFile: File? = null
+     val captureLogs = debugRun || enableWineDebug || enableBox86Logs
+diff --git a/app/src/main/java/com/winlator/inputcontrols/ExternalController.java b/app/src/main/java/com/winlator/inputcontrols/ExternalController.java
+index 4aa8a7a..d6bec6f 100644
+--- a/app/src/main/java/com/winlator/inputcontrols/ExternalController.java
++++ b/app/src/main/java/com/winlator/inputcontrols/ExternalController.java
+@@ -261,7 +261,10 @@ public class ExternalController {
+         left = applyDirectionSnapping(left, tuning.directionModeLeft, false);
+         right = applyDirectionSnapping(right, tuning.directionModeRight, true);
+         // F7: the aim curve (container extra f7Aim); the left trigger counts as aiming.
+-        right = app.gamenative.f7.F7Aim.right(right, this.state.triggerL > 0.25f || (this.state.triggerL == 0f && this.state.isPressed(IDX_BUTTON_L2)));
++        boolean f7Aiming = this.state.triggerL > 0.25f || (this.state.triggerL == 0f && this.state.isPressed(IDX_BUTTON_L2));
++        StickVectorProcessor.Vector f7Tuned = right;
++        right = app.gamenative.f7.F7Aim.right(right, f7Aiming);
++        app.gamenative.f7.F7Input.rightStick(rawThumbRX, rawThumbRY, f7Tuned.x, f7Tuned.y, right.x, right.y, f7Aiming);
+         this.state.thumbLX = left.x;
+         this.state.thumbLY = left.y;
+         this.state.thumbRX = right.x;
+diff --git a/app/src/main/java/com/winlator/winhandler/WinHandler.java b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+index 5cf720b..9b31dba 100644
+--- a/app/src/main/java/com/winlator/winhandler/WinHandler.java
++++ b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+@@ -455,6 +455,7 @@ public class WinHandler {
+             writeNeutralGamepadState(buffer);
+         }
+         buffer.putInt(OFF_CONNECTED, connected ? 1 : 0);
++        app.gamenative.f7.F7Input.connectedFlag(slot, connected);
+         notifyStateChanged(slot);
+         Log.i(TAG, "Player " + (slot + 1) + " connected=" + connected);
+     }
+@@ -1258,8 +1259,10 @@ public class WinHandler {
+ 
+     public void sendGamepadState() {
+         if (!this.initReceived || this.gamepadClients.isEmpty()) {
++            app.gamenative.f7.F7Input.udp(false);
+             return;
+         }
++        app.gamenative.f7.F7Input.udp(true);
+         final ControlsProfile profile = inputControlsView != null ? inputControlsView.getProfile() : null;
+         final boolean useVirtualGamepad = isVirtualGamepadActive();
+ 
+@@ -1298,6 +1301,7 @@ public class WinHandler {
+ 
+     public boolean onGenericMotionEvent(MotionEvent event) {
+         boolean handled = false;
++        app.gamenative.f7.F7Input.motion(event);
+         int slot = controllerManager.getSlotForDevice(event.getDeviceId());
+         if (slot >= 0) {
+             ExternalController controller = getControllerFromSlot(slot);
+@@ -1310,6 +1314,7 @@ public class WinHandler {
+             }
+             if (isEventFromController(controller, event.getDeviceId())) {
+                 handled = controller.updateStateFromMotionEvent(event);
++                app.gamenative.f7.F7Input.route("motion to player " + (slot + 1) + (handled ? "" : " (not used)"));
+                 if (handled) {
+                     sendMemoryFileState(controller, getGamepadBuffer(slot), slot);
+                     sendGamepadState();
+@@ -1320,7 +1325,7 @@ public class WinHandler {
+ 
+         // Below here events fall through to Player 1's buffer. A pad that has no slot yet (the assignment
+         // settles ~300 ms after it connects) would land on the Steam Controller's slot, so drop it instead.
+-        if (controllerManager.isSlotReserved(0)) return false;
++        if (controllerManager.isSlotReserved(0)) { app.gamenative.f7.F7Input.route("motion DROPPED: player 1 reserved"); return false; }
+ 
+         ExternalController externalController = this.currentController;
+         // Adopt newly connected controller if deviceId mismatches
+@@ -1349,10 +1354,12 @@ public class WinHandler {
+                 sendMemoryFileState();
+             }
+         }
++        app.gamenative.f7.F7Input.route(handled ? "motion to player 1 (fall-through)" : "motion not handled");
+         return handled;
+     }
+ 
+     public boolean onKeyEvent(KeyEvent event) {
++        app.gamenative.f7.F7Input.key(event);
+         MappedByteBuffer buffer = null;
+         boolean handled = false;
+         ExternalController externalController = this.currentController;
+@@ -1380,6 +1387,7 @@ public class WinHandler {
+                         + " -> P" + (slot + 1)
+                         + " handled=" + handled
+                         + " buffer=" + (getGamepadBuffer(slot) != null));
++                app.gamenative.f7.F7Input.route("key to player " + (slot + 1) + (handled ? "" : " (not used)"));
+                 sendMemoryFileState(controller, getGamepadBuffer(slot), slot);
+                 if (handled) sendGamepadState();
+                 return handled;
+@@ -1388,7 +1396,7 @@ public class WinHandler {
+ 
+         // Same fall-through as onGenericMotionEvent: don't let an unassigned pad write Player 1's buffer
+         // while the Steam Controller holds that slot.
+-        if (controllerManager.isSlotReserved(0)) return false;
++        if (controllerManager.isSlotReserved(0)) { app.gamenative.f7.F7Input.route("key DROPPED: player 1 reserved"); return false; }
+ 
+         if ((externalController == null || externalController.getDeviceId() != event.getDeviceId())
+                 && device != null && ExternalController.isGameController(device)
+@@ -1425,6 +1433,7 @@ public class WinHandler {
+                 sendGamepadState();
+             }
+         }
++        app.gamenative.f7.F7Input.route(handled ? "key to player 1 (fall-through)" : "key not handled");
+         return handled;
+     }
+ 
+@@ -1466,7 +1475,7 @@ public class WinHandler {
+             app.gamenative.f7.F7Guide.pad(state.isPressed(8) && state.isPressed(9));
+             app.gamenative.f7.F7PadHold.combo(state.isPressed(6) && state.isPressed(7));
+         }
+-        if (f7PadHeld) return;
++        if (f7PadHeld) { app.gamenative.f7.F7Input.write(slot, state, true, false); return; }
+         app.gamenative.f7.F7PadHold.input(slot, state);
+         boolean changed = putIntIfChanged(buffer, OFF_CONNECTED, 1);
+ 
+@@ -1507,6 +1516,7 @@ public class WinHandler {
+         changed |= putByteIfChanged(buffer, OFF_HAT, (byte)0);
+ 
+         // Notify native side that state changed
++        app.gamenative.f7.F7Input.write(slot, state, false, changed);
+         if (changed) notifyStateChanged(slot);
+     }
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7InputTest.kt b/app/src/test/java/app/gamenative/f7/F7InputTest.kt
+new file mode 100644
+index 0000000..c38c318
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7InputTest.kt
+@@ -0,0 +1,21 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7InputTest {
++    @Test fun countsSwallowedStickMovesAndRoutes() {
++        F7Input.summary() // start from zero
++        F7Input.rightStick(0.5f, 0f, 0f, 0f, 0f, 0f, false)   // moved, came out zero
++        F7Input.rightStick(0.9f, 0f, 0.9f, 0f, 0.8f, 0f, true) // moved, sent
++        F7Input.route("motion to player 1")
++        F7Input.route("motion DROPPED: player 1 reserved")
++        val line = F7Input.summary()
++        assertTrue(line, line.contains("1 of 2 moved samples came out zero"))
++        assertTrue(line, line.contains("max 0.90"))
++        assertTrue(line, line.contains("aiming 50%"))
++        assertTrue(line, line.contains("motion DROPPED: player 1 reserved 1"))
++        val next = F7Input.summary()
++        assertTrue(next, next.contains("routed: none"))
++    }
++}
+-- 
+2.43.0
+

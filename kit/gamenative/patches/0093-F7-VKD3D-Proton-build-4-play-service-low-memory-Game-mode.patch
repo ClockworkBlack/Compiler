@@ -1,0 +1,940 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 13:00:00 +0000
+Subject: [PATCH] F7: VKD3D-Proton build 4, a play service, low-memory Game
+ mode, refusal reasons in ai-summary, LARP presets (1.4.8)
+
+- Pins VKD3D-Proton F7 build 4 (3.2-f7relax4, 9323): mesh shaders without
+  barycentrics for vodka.exe and larp.exe, a reason at ERR before each
+  E_INVALIDARG. The launch trace gets each reason (F7 vkd3d refused), the
+  word on mesh shaders (F7 vkd3d mesh) and the build line's mesh fields;
+  the d3d12core.dll sync names build 4's marker.
+- F7PlayService: a special-use foreground service from Play to the
+  session's end, so the game is not a cached background app when the
+  owner switches away. The battery state is traced at Play, with a
+  notice when the app is Optimized and Game mode is off.
+- Game mode runs by itself for a session when less than 8,500 MB is
+  available at Play and Shizuku is ready (Memory... switch, on by
+  default); otherwise a warning.
+- ai-summary.md: how often Direct3D 12 work was refused (E_INVALIDARG,
+  0x80070057) with each reason, from wine-console.log and
+  guest-stdout.log, a verdict on mesh shaders, and the first 30 lines of
+  guest-stdout.log.
+- Variables and launch arguments...: four presets from LARP's own docs,
+  filled into the Add dialog, applied only on Apply.
+---
+ app/build.gradle.kts                          |   4 +-
+ app/src/main/AndroidManifest.xml              |  12 ++
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |  13 +-
+ .../java/app/gamenative/f7/F7DiagRules.kt     |  83 +++++++++++-
+ app/src/main/java/app/gamenative/f7/F7Env.kt  |  21 ++-
+ .../main/java/app/gamenative/f7/F7EnvRules.kt |  34 +++++
+ .../main/java/app/gamenative/f7/F7GameMode.kt |  59 ++++++++-
+ .../java/app/gamenative/f7/F7Gamescope.kt     |  13 +-
+ .../app/gamenative/f7/F7GamescopeRules.kt     |  30 ++++-
+ .../java/app/gamenative/f7/F7GraphicsRules.kt |  26 ++--
+ .../main/java/app/gamenative/f7/F7Memory.kt   |   9 ++
+ .../java/app/gamenative/f7/F7PlayService.kt   | 120 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Runner.kt   |   9 +-
+ .../main/java/app/gamenative/f7/F7Session.kt  |  10 ++
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt |  47 +++++++
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  |  11 ++
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt |  19 +++
+ .../app/gamenative/f7/F7GraphicsRulesTest.kt  |   7 +-
+ 18 files changed, 487 insertions(+), 40 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7PlayService.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index e532ef5a5..aa1e99647 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 36
+-        versionName = "1.4.7"
++        versionCode = 37
++        versionName = "1.4.8"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index fcec49231..c4c908229 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -273,6 +273,18 @@
+                 android:value="Keeps a Windows setup program the user started running until it has finished unpacking" />
+         </service>
+ 
++        <!-- F7 build: holds the app's place as a foreground service from Play to the session's end (F7PlayService.kt),
++             so the game is not the first thing Android ends when the owner switches to another app. -->
++        <service
++            android:name=".f7.F7PlayService"
++            android:enabled="true"
++            android:exported="false"
++            android:foregroundServiceType="specialUse">
++            <property
++                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
++                android:value="Keeps a game the user started running while the user is in another app, until the user ends the game" />
++        </service>
++
+         <!-- F7 build: gt's copies of disc images and folders, kept running in the background (F7CopyService.kt). -->
+         <service
+             android:name=".f7.F7CopyService"
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index 7f1194bee..b14e4a6a3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -788,11 +788,15 @@ object F7Diag {
+         val trace = runCatching { (File(d, "launch-trace.txt").takeIf { it.isFile } ?: F7Trace.traceFile())?.readLines().orEmpty() }.getOrDefault(emptyList())
+         val console = Ring(File(d, "wine-console.log"), RING_BYTES).tail(60)
+         // The whole log, not its tail: a VKD3D-Proton error at the start is buried by the time a game crashes.
++        val consoleFiles = listOf(File(d, "wine-console.log.1"), File(d, "wine-console.log")).filter { it.isFile }
+         val consoleKey = runCatching {
+-            listOf(File(d, "wine-console.log.1"), File(d, "wine-console.log")).filter { it.isFile }.let { files ->
+-                F7DiagRules.keyLines(files.asSequence().flatMap { f -> f.readLines().asSequence() })
+-            }
++            F7DiagRules.keyLines(consoleFiles.asSequence().flatMap { f -> f.readLines().asSequence() })
+         }.getOrDefault(emptyList())
++        val stdout = runCatching { guestStdout(d, env.containsKey(CONSOLE_VAR)) }.getOrNull()
++        // Why Direct3D 12 work was refused, from both logs: VKD3D-Proton writes to the console, LARP to its own output.
++        val refusals = runCatching {
++            F7DiagRules.refusals(consoleFiles.asSequence().flatMap { f -> f.readLines().asSequence() } + stdout?.lines.orEmpty().asSequence())
++        }.getOrNull()
+         val text = F7DiagRules.summary(F7DiagRules.Input(
+             sessionId = d.name,
+             app = runCatching { JSONObject(File(d, SNAPSHOT).readText()).optString("app") }.getOrDefault(""),
+@@ -812,7 +816,8 @@ object F7Diag {
+             notes = notes,
+             consoleKey = consoleKey,
+             runner = runCatching { runnerLogs(d) }.getOrDefault(emptyList()),
+-            guestStdout = runCatching { guestStdout(d, env.containsKey(CONSOLE_VAR)) }.getOrNull(),
++            guestStdout = stdout,
++            refusals = refusals,
+         ))
+         File(d, SUMMARY).writeText(text)
+         return text.lines().size
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index 7272e30a1..36ee64080 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -176,8 +176,67 @@ object F7DiagRules {
+         val runner: List<RunnerLog> = emptyList(),
+         /** What the session's console programs printed (guest-stdout.log, F7 Wine 7033 on); null when it was not asked for. */
+         val guestStdout: GuestStdout? = null,
++        /** [refusals] of wine-console.log and guest-stdout.log together; null when neither was read. */
++        val refusals: Refusals? = null,
+     )
+ 
++    /**
++     * Why Direct3D 12 work was refused: [count] lines with E_INVALIDARG or 0x80070057 (VKD3D-Proton F7 build 4 writes
++     * "F7 refused (E_INVALIDARG): <reason>" before each), [kinds] each reason once with its count, and [mesh] the lines
++     * that say whether mesh shaders were offered (VKD3D-Proton's build line and its word on the UE5 workaround, LARP's
++     * "mesh shaders supported=").
++     */
++    class Refusals(val count: Int, val kinds: List<String>, val mesh: List<String>)
++
++    private val REFUSAL = Regex("""F7 refused \(E_INVALIDARG\)|0x80070057|\bE_INVALIDARG\b|Requested rayquery but not exposed""", RegexOption.IGNORE_CASE)
++    private val MESH_LINE = Regex("""F7: build \S+, mesh shader tier|F7: mesh shaders|Disabling mesh shaders|mesh shaders supported=""")
++    private val THREAD = Regex("^[0-9a-fA-F]{4,8}:")
++
++    fun refusals(lines: Sequence<String>, max: Int = 16): Refusals {
++        val counts = LinkedHashMap<String, Int>()
++        val mesh = LinkedHashSet<String>()
++        var count = 0
++        for (raw in lines) {
++            val t = raw.replace(ANSI, "").trim()
++            if (t.isEmpty()) continue
++            val key = t.replace(THREAD, "").take(220)
++            if (REFUSAL.containsMatchIn(t)) { count++; counts[key] = (counts[key] ?: 0) + 1 }
++            if (MESH_LINE.containsMatchIn(t) && mesh.size < 8) mesh += key.take(260)
++        }
++        val kinds = counts.entries.take(max).map { (k, n) -> "- ×$n `${k.replace('`', '\'')}`" } +
++            (if (counts.size > max) listOf("- (${counts.size - max} more reasons)") else emptyList())
++        return Refusals(count, kinds, mesh.toList())
++    }
++
++    private val MESH_TIER = Regex("""mesh shader tier (\S+) \(mesh (\d), task (\d)\), barycentrics (\w+)""")
++
++    /** One verdict line on mesh shaders from [Refusals.mesh], or null when no line spoke of them. */
++    fun meshVerdict(mesh: List<String>): String? {
++        if (mesh.isEmpty()) return null
++        val larp = mesh.lastOrNull { it.contains("mesh shaders supported=") }
++        val larpSays = when { larp == null -> null; larp.contains("supported=true") -> true; else -> false }
++        val tier = mesh.firstNotNullOfOrNull { MESH_TIER.find(it) }?.groupValues
++        val disabled = mesh.any { it.contains("Disabling mesh shaders") }
++        val kept = mesh.any { it.contains("mesh shaders kept without barycentrics") }
++        val vk = when {
++            tier != null -> "VKD3D-Proton: mesh shader tier ${tier[1]} (mesh ${tier[2]}, task ${tier[3]}), barycentrics ${tier[4]}" +
++                (if (kept) ", kept without barycentrics" else "") + (if (disabled) ", turned off by the UE5 workaround" else "")
++            disabled -> "VKD3D-Proton turned mesh shaders off (the driver has no barycentrics; F7 build 4 keeps them for vodka.exe and larp.exe, or with VKD3D_CONFIG=force_mesh_shaders)"
++            kept -> "VKD3D-Proton kept mesh shaders without barycentrics"
++            else -> "no F7 VKD3D-Proton build 4 line (an older build, or VKD3D is not the F7 3.2)"
++        }
++        val why = when {
++            larpSays == true || tier == null -> ""
++            disabled -> ": add VKD3D_CONFIG=force_mesh_shaders, or use F7 VKD3D-Proton build 4 (the program is then known by name)"
++            tier[3] == "0" -> ": the driver offers no task shaders, and Direct3D 12 needs both for mesh shader tier 1; the driver is the limit"
++            tier[2] == "0" -> ": the driver offers no mesh shaders"
++            else -> ""
++        }
++        val head = when (larpSays) { true -> "**mesh shaders: the program saw them** (supported=true)"; false -> "**mesh shaders: the program saw none** (supported=false)"; null -> "mesh shaders" }
++        return "$head; $vk$why"
++    }
++
++
+     /**
+      * guest-stdout.log: [bytes] written in all (the file is cut back when it grows past its cap, so [lines] is its
+      * kept start followed by its end), [cut] whether that happened.
+@@ -346,6 +405,11 @@ object F7DiagRules {
+         val audio = audioSection(g)
+         if (codeEvents.isNotEmpty()) flags += "code bytes at the fault and its callers were recorded (section 4)"
+         audioFlag(g)?.let { flags += it }
++        input.refusals?.let { r ->
++            if (r.count > 0) flags += "**Direct3D 12 refused work ${r.count} time(s) (E_INVALIDARG, 0x80070057)**; " +
++                (r.kinds.firstOrNull()?.removePrefix("- ")?.let { "the first reason: $it; " } ?: "") + "every reason in section 4"
++            meshVerdict(r.mesh)?.let { flags += it }
++        }
+         if (starts.isEmpty()) flags += "no process.start record: Wine never started a program, or its event log is off or not this session's (older F7 Wine writes no session stamps)"
+         input.notes.forEach { flags += it }
+         if (flags.isEmpty()) out += "- **Nothing flagged:** no message box, no failed start, no missing file outside C:\\windows."
+@@ -393,7 +457,8 @@ object F7DiagRules {
+         // 4. dialogs, failed starts, exceptions
+         out += ""
+         out += "## 4. Message boxes, failed starts, exceptions"
+-        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && codeEvents.isEmpty() && input.consoleKey.isEmpty() && input.runner.isEmpty() && input.guestStdout == null && audio.isEmpty()) out += "None recorded."
++        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && codeEvents.isEmpty() && input.consoleKey.isEmpty() && input.runner.isEmpty() && input.guestStdout == null && audio.isEmpty() &&
++            (input.refusals == null || (input.refusals.count == 0 && input.refusals.mesh.isEmpty()))) out += "None recorded."
+         if (input.consoleKey.isNotEmpty()) {
+             out += "VKD3D-Proton, the Gamescope shim and the F7 vkcap layer (the whole wine-console.log, each line once with its count, errors first):"
+             out += input.consoleKey
+@@ -420,6 +485,13 @@ object F7DiagRules {
+             e.s("frames").takeIf { it.isNotBlank() }?.let { out += "  - frames: `${cell(it, 600)}`" }
+             e.s("stack").takeIf { it.isNotBlank() }?.let { out += "  - stack: `${cell(it, 600)}`" }
+         }
++        input.refusals?.takeIf { it.count > 0 || it.mesh.isNotEmpty() }?.let { r ->
++            if (r.count > 0) {
++                out += "Why Direct3D 12 work was refused (E_INVALIDARG, 0x80070057; wine-console.log and guest-stdout.log, each reason once with its count):"
++                out += r.kinds
++            }
++            if (r.mesh.isNotEmpty()) { out += "Mesh shader lines:"; r.mesh.forEach { out += "- `${it.replace('`', '\'')}`" } }
++        }
+         out += codeSection(codeEvents)
+         out += audio
+         if (input.runner.isNotEmpty()) out += runnerSection(input.runner)
+@@ -740,6 +812,8 @@ object F7DiagRules {
+         return out
+     }
+ 
++    private const val FIRST_LINES = 30
++
+     /**
+      * Section 4's part for guest-stdout.log: what the session's console programs printed (a runner writes its log and
+      * its crash reports only there). The sound set-up lines, the "host device" lines, refused work, warnings and
+@@ -772,6 +846,13 @@ object F7DiagRules {
+         // The report is shown once (above, or from crashes.log): the end is what came before and after it.
+         val reported = crash.toHashSet()
+         val rest = if (reported.isEmpty()) clean else clean.filterNot { it in reported }
++        // The start says how the program set itself up (its version, the device it found, its options): its first
++        // lines, when the last 60 do not already hold them.
++        val head = minOf(FIRST_LINES, rest.size - 60)
++        if (head > 0) {
++            out += "Its first $head lines:"
++            out += "```"; rest.take(head).forEach { out += plain(it) }; out += "```"
++        }
+         out += "Its last ${minOf(60, rest.size)} lines" + (if (reported.isEmpty()) ":" else ", the crash report left out:")
+         out += "```"; rest.takeLast(60).forEach { out += plain(it) }; out += "```"
+         return out
+diff --git a/app/src/main/java/app/gamenative/f7/F7Env.kt b/app/src/main/java/app/gamenative/f7/F7Env.kt
+index 962e00857..92f68d7c9 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Env.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Env.kt
+@@ -65,6 +65,7 @@ object F7Env {
+                 "Launch arguments… (now: ${args.ifBlank { "none" }.let { if (it.length > 60) it.take(60) + "…" else it }})",
+                 "Show everything the next Play gets",
+                 "Point S: paths at A:, the game's drive (now: ${sPaths(container)})",
++                "Presets for LARP runners (vodka.exe, larp.exe)…",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("Variables and launch arguments · ${now(container)}")
+@@ -74,6 +75,7 @@ object F7Env {
+                         1 -> showRemove(context, activity, appId, env)
+                         2 -> showArguments(context, activity, appId, container)
+                         4 -> change(context, appId) { c -> toGameDrive(context, c) }
++                        5 -> showPresets(context, activity, appId)
+                         else -> AlertDialog.Builder(activity).setTitle("The next Play gets").setMessage(details(container)).setPositiveButton("Close", null).show()
+                     }
+                 }
+@@ -118,11 +120,24 @@ object F7Env {
+             "process.env line of f7-wine.jsonl (Export AI Diagnostics)."
+     }
+ 
+-    private fun showAdd(context: Context, activity: Activity, appId: String) {
+-        val input = field(activity, "", "NAME=value, one per line\nNAME= (nothing after the sign) removes it", 5)
++    /** A preset opens the Add dialog with its lines filled in: nothing is set until Apply. */
++    private fun showPresets(context: Context, activity: Activity, appId: String) {
++        val presets = F7EnvRules.LARP_PRESETS
++        AlertDialog.Builder(activity)
++            .setTitle("Presets for LARP runners")
++            .setItems(presets.map { "${it.title}\n${it.text.replace("\n", "  ")}" }.toTypedArray()) { _, which ->
++                val p = presets[which]
++                showAdd(context, activity, appId, p.text, "${p.title}: ${p.note}\n\n")
++            }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++
++    private fun showAdd(context: Context, activity: Activity, appId: String, prefill: String = "", intro: String = "") {
++        val input = field(activity, prefill, "NAME=value, one per line\nNAME= (nothing after the sign) removes it", 5)
+         AlertDialog.Builder(activity)
+             .setTitle("Add or change variables")
+-            .setMessage("Type or paste. Several on one line are fine; bullets, code marks and a leading \"set\" or \"export\" are dropped; a Windows path keeps its backslashes. " +
++            .setMessage(intro + "Type or paste. Several on one line are fine; bullets, code marks and a leading \"set\" or \"export\" are dropped; a Windows path keeps its backslashes. " +
+                 "An S: path becomes A: (the game's own install folder) unless this container has an S: drive.")
+             .setView(input)
+             .setPositiveButton("Apply") { _, _ ->
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index 823f94f48..7c62ba7c8 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -68,6 +68,40 @@ object F7EnvRules {
+         else -> null
+     }
+ 
++    /** A set of variables offered whole: a title, what it does and costs, and the text the Add dialog opens with. */
++    class Preset(val title: String, val note: String, val text: String)
++
++    /**
++     * Presets for LARP's console-build runners (vodka.exe is a fork of it). Every name and value is from LARP's own
++     * docs/environment-variables.md (read 15 Dec 2026, commit d48a918f); whether the fork reads each one is not known.
++     * Nothing is set until the owner applies it, and each can be removed again (Remove variables…).
++     */
++    val LARP_PRESETS = listOf(
++        Preset(
++            "LARP: fewer shader hitches while moving",
++            "Waits up to 8 ms a frame for a pipeline still compiling instead of drawing without it (LARP's default: 0, off). " +
++                "Costs up to 8 ms on a frame that waits.",
++            "LARP_PIPELINE_WAIT_MS=8",
++        ),
++        Preset(
++            "LARP: low memory (this phone's 16 GB)",
++            "Two background compile workers instead of the memory-capped default (each adds about 0.5 GB while it compiles), and " +
++                "the pipelines that earlier runs drew are not all kept in memory at start (more first-use hitches, less RAM).",
++            "LARP_PRELOAD_THREADS=low\nLARP_KEEP_DRAWN_PIPELINES=0",
++        ),
++        Preset(
++            "LARP: an earlier stall report",
++            "Reports waits, locks and thread stacks after 5 s without a new frame (default 20 s), into its own output (ai-summary.md, section 4).",
++            "LARP_STALL_S=5",
++        ),
++        Preset(
++            "LARP: release freed buffers (experimental)",
++            "Lets go of buffers the game freed once they sat idle 8 frames. LARP's docs: experimental (#468), not yet checked in play: " +
++                "a shader may then read zeros. Only for a memory A/B.",
++            "LARP_MEMORY_ORPHANS=1",
++        ),
++    )
++
+     fun summary(count: Int, arguments: String): String =
+         (if (count == 0) "no variables" else if (count == 1) "1 variable" else "$count variables") +
+             ", " + (if (arguments.isBlank()) "no arguments" else "arguments set")
+diff --git a/app/src/main/java/app/gamenative/f7/F7GameMode.kt b/app/src/main/java/app/gamenative/f7/F7GameMode.kt
+index 9b4a97974..52e8171f3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GameMode.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GameMode.kt
+@@ -28,6 +28,7 @@ import java.util.Locale
+ object F7GameMode {
+     private const val PREFS = "f7_game_mode"
+     private const val KEY_ON = "on"
++    private const val KEY_AUTO = "auto_low_memory"
+     private const val KEY_KEEP = "keep"
+     private const val KEY_HELD = "held"
+     private const val KEY_WHITELISTED = "whitelisted"
+@@ -54,6 +55,32 @@ object F7GameMode {
+     @JvmStatic fun isOn(context: Context) = prefs(context).getBoolean(KEY_ON, false)
+     @JvmStatic fun keepList(context: Context) = set(context, KEY_KEEP)
+ 
++    /**
++     * Under this much available RAM at Play the session starts short (the 7036 run of 15 Dec began with 3,967 MB
++     * available and swap full, and fell to 1,577 MB within a minute). Game mode then runs for this session by itself
++     * when [isAuto] (on by default) and Shizuku is ready; otherwise the owner is warned.
++     */
++    const val LOW_MB = 8_500L
++
++    @JvmStatic fun isAuto(context: Context) = prefs(context).getBoolean(KEY_AUTO, true)
++
++    @JvmStatic
++    fun setAuto(context: Context, on: Boolean) {
++        prefs(context).edit().putBoolean(KEY_AUTO, on).apply()
++        F7Trace.step("F7 game mode", "automatic under ${LOW_MB} MB available: ${if (on) "on" else "off"}")
++    }
++
++    /** What to do at Play: run Game mode because it is on, run it because memory is low, or not. */
++    enum class AtPlay { ON, AUTO, NO }
++
++    /** [availableMb] at Play; 0 or less means unread, which never starts Game mode by itself. */
++    @JvmStatic
++    fun atPlay(on: Boolean, auto: Boolean, availableMb: Long): AtPlay = when {
++        on -> AtPlay.ON
++        auto && availableMb in 1 until LOW_MB -> AtPlay.AUTO
++        else -> AtPlay.NO
++    }
++
+     @JvmStatic
+     fun setOn(context: Context, on: Boolean) {
+         prefs(context).edit().putBoolean(KEY_ON, on).apply()
+@@ -100,13 +127,28 @@ object F7GameMode {
+         giveBack(context, "left from an earlier session")
+         active = false
+         stoppedAgain = 0
+-        if (!isOn(context)) return
++        val before = F7Memory.mem().availableMb
++        val low = before in 1 until LOW_MB
++        if (low) F7Trace.step("F7 mem guard", "WARNING: $before MB available at Play, under ${LOW_MB} MB: the game may be short of memory")
++        val mode = atPlay(isOn(context), isAuto(context), before)
++        if (mode == AtPlay.NO) {
++            if (low) runCatching {
++                SnackbarManager.show("Only $before MB of memory free. Close other apps, or turn on Game mode (the game's menu › Memory…).")
++            }
++            return
++        }
+         if (F7Memory.shell() != F7Memory.Shell.READY) {
+-            F7Trace.step("F7 game mode", "not applied: Shizuku is ${F7Memory.shell().name.lowercase(Locale.US)} (Memory… › How to set up Shizuku)")
+-            runCatching { SnackbarManager.show("Game mode not applied: Shizuku is not ready.") }
++            F7Trace.step("F7 game mode", "not applied${if (mode == AtPlay.AUTO) " (automatic, $before MB available)" else ""}: " +
++                "Shizuku is ${F7Memory.shell().name.lowercase(Locale.US)} (Memory… › How to set up Shizuku)")
++            runCatching {
++                SnackbarManager.show(
++                    if (mode == AtPlay.AUTO) "Only $before MB of memory free, and Game mode could not run: Shizuku is not ready. Close other apps."
++                    else "Game mode not applied: Shizuku is not ready.",
++                )
++            }
+             return
+         }
+-        val before = F7Memory.mem().availableMb
++        if (mode == AtPlay.AUTO) F7Trace.step("F7 game mode", "automatic for this session: $before MB available, under ${LOW_MB} MB")
+         val apps = targets(context)
+         // Background running first, so an app cannot restart between its stop and its restriction.
+         val held = ArrayList<String>()
+@@ -130,8 +172,13 @@ object F7GameMode {
+             Locale.US, "%d apps stopped and held back from the background (%d were already restricted), cached processes ended; available RAM %d -> %d MB (%+d)",
+             apps.size, apps.size - held.size, before, after, after - before,
+         )
+-        F7Trace.step("F7 game mode", "on: $text; kept: ${(essentials(context) + keepList(context)).sorted().take(12).joinToString(", ")}")
+-        runCatching { SnackbarManager.show("Game mode: ${apps.size} apps stopped, ${after - before} MB freed.") }
++        F7Trace.step("F7 game mode", "${if (mode == AtPlay.AUTO) "on (automatic)" else "on"}: $text; kept: ${(essentials(context) + keepList(context)).sorted().take(12).joinToString(", ")}")
++        runCatching {
++            SnackbarManager.show(
++                (if (mode == AtPlay.AUTO) "Memory was low ($before MB): Game mode ran by itself. " else "Game mode: ") +
++                    "${apps.size} apps stopped, ${after - before} MB freed.",
++            )
++        }
+     }
+ 
+     /** This app first: battery whitelist, active bucket, no child-process limit. What it changed is undone at the end. */
+diff --git a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+index 9310a144d..a28222058 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+@@ -49,6 +49,7 @@ object F7Gamescope {
+     @Volatile private var container: Container? = null
+     @Volatile private var checkThisStart = false
+     @Volatile private var shimLines = 0
++    @Volatile private var refusals = 0
+     private val decisions = mutableListOf<F7GamescopeRules.Decision>()
+     private val stops = mutableSetOf<String>()
+ 
+@@ -77,7 +78,7 @@ object F7Gamescope {
+         val check = container?.getExtra(EXTRA_CHECK, "") == "next"
+         if (check && !envVars.has("GNDRM_LOG_VKSHIM")) envVars.put("GNDRM_LOG_VKSHIM", "1")
+         if (check) runCatching { container?.putExtra(EXTRA_CHECK, null); container?.saveData() }
+-        this.container = container; checkThisStart = check; shimLines = 0
++        this.container = container; checkThisStart = check; shimLines = 0; refusals = 0
+         runCatching {
+             val ld = envVars.get("LD_LIBRARY_PATH").split(':').filter { it.isNotBlank() }
+             val adreno = ld.map { File(it, "libadrenotools.so") }.firstOrNull { it.isFile }?.path
+@@ -119,7 +120,7 @@ object F7Gamescope {
+         if (!context.packageName.endsWith(".f7")) return
+         app = context.applicationContext
+         synchronized(decisions) { decisions.clear(); stops.clear() }
+-        active = false; session = true
++        active = false; session = true; refusals = 0
+         F7DxFresh.endLeftovers(context)
+     }
+ 
+@@ -141,6 +142,14 @@ object F7Gamescope {
+                 app?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()?.putString("last_vkd3d", v)?.apply()
+             }
+         }
++        // VKD3D-Proton F7 build 4: each reason for an E_INVALIDARG (the first 12 different ones), and its word on mesh shaders.
++        F7GamescopeRules.vkd3dRefusal(line)?.let { v ->
++            val first = synchronized(decisions) { refusals < 12 && stops.add("refused:$v") }
++            if (first) { refusals++; F7Trace.step("F7 vkd3d refused", v) }
++        }
++        F7GamescopeRules.vkd3dMeshLine(line)?.let { v ->
++            if (synchronized(decisions) { stops.add("mesh:$v") }) F7Trace.step("F7 vkd3d mesh", v)
++        }
+         F7GamescopeRules.shimLine(line)?.let { v ->
+             // The shim's own reasons (always written) and, with its log on, every step: the first 24 different ones.
+             val first = synchronized(decisions) { shimLines < 24 && stops.add("shim:$v") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+index fedcedc7f..87e6e3422 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+@@ -131,8 +131,26 @@ object F7GamescopeRules {
+         return null
+     }
+ 
+-    /** VKD3D-Proton F7 build 3's line: "F7: build 3.2-f7relax3, ray_query=0, ray tracing tier 0, stub_rayquery on, relax_wave_size on, heap0 N MiB." */
+-    private val F7_BUILD = Regex("""F7: build (\S+), ray_query=(\d), ray tracing tier (\S+), stub_rayquery (on|off[^,]*), relax_wave_size (on|off), heap0 (\d+) MiB""")
++    /**
++     * VKD3D-Proton F7 build 3's line: "F7: build 3.2-f7relax3, ray_query=0, ray tracing tier 0, stub_rayquery on, relax_wave_size on, heap0 N MiB."
++     * Build 4 adds, after the build: "mesh shader tier 0x1 (mesh 1, task 1), barycentrics none|emulated|native,".
++     */
++    private val F7_BUILD = Regex("""F7: build (\S+),(?: mesh shader tier (\S+) \(mesh (\d), task (\d)\), barycentrics (\w+),)? ray_query=(\d), ray tracing tier (\S+), stub_rayquery (on|off[^,]*), relax_wave_size (on|off), heap0 (\d+) MiB""")
++
++    /** Build 4's reason before each E_INVALIDARG: "F7 refused (E_INVALIDARG): <reason>". */
++    private val F7_REFUSED = Regex("""F7 refused \(E_INVALIDARG\): (.+)""")
++
++    /** The reason VKD3D-Proton F7 build 4 gave for refusing a root signature or pipeline, or null. */
++    fun vkd3dRefusal(line: String): String? = F7_REFUSED.find(line)?.groupValues?.get(1)?.trim()?.take(200)
++
++    /** Build 4's word on mesh shaders: kept without barycentrics, or turned off by the Unreal Engine 5 workaround. */
++    fun vkd3dMeshLine(line: String): String? = when {
++        !line.contains("vkd3d") && !line.contains("F7: mesh") -> null
++        line.contains("F7: mesh shaders kept without barycentrics") -> "kept without barycentrics (application database or VKD3D_CONFIG=force_mesh_shaders)"
++        line.contains("Disabling mesh shaders as a global UE5 workaround") ->
++            "turned OFF: the driver has mesh shaders but no barycentrics (add VKD3D_CONFIG=force_mesh_shaders to keep them)"
++        else -> null
++    }
+ 
+     private val F7_DRIVER = Regex("""F7: driver ("[^"]*" \([^\n]*?\)), subgroup sizes \[(\d+), (\d+)\]""")
+ 
+@@ -142,8 +160,10 @@ object F7GamescopeRules {
+      */
+     fun vkd3dDriverLine(line: String): String? {
+         F7_BUILD.find(line)?.let { b ->
+-            return "build ${b.groupValues[1]}, ray_query=${b.groupValues[2]}, ray tracing tier ${b.groupValues[3]}, " +
+-                "stub_rayquery=${b.groupValues[4]}, relax_wave_size=${b.groupValues[5]}, heap0=${b.groupValues[6]}MiB"
++            val g = b.groupValues
++            val mesh = if (g[2].isEmpty()) "" else "mesh shader tier ${g[2]} (mesh ${g[3]}, task ${g[4]}), barycentrics ${g[5]}, "
++            return "build ${g[1]}, ${mesh}ray_query=${g[6]}, ray tracing tier ${g[7]}, " +
++                "stub_rayquery=${g[8]}, relax_wave_size=${g[9]}, heap0=${g[10]}MiB"
+         }
+         val m = F7_DRIVER.find(line) ?: return null
+         val min = m.groupValues[2].toIntOrNull() ?: return null
+@@ -162,7 +182,7 @@ object F7GamescopeRules {
+                 "(tests › Gamescope and the driver)."
+         line.contains("Requested rayquery but not exposed by device") ->
+             "A shader uses inline ray queries (DirectX Raytracing 1.1), which no driver on this phone can run, so VKD3D-Proton " +
+-                "refused the pipeline (the game then crashes). The F7 VKD3D-Proton 3.2 build 3 runs them as a ray that never hits: " +
++                "refused the pipeline (the game then crashes). The F7 VKD3D-Proton 3.2 build 3 and later run them as a ray that never hits: " +
+                 "check that tests › Graphics parts has relax_wave_size on and VKD3D is 3.2."
+         line.contains("Lacking support for single texel alignment") ->
+             "VKD3D-Proton 3.2 needs single-texel buffer alignment, which this driver path does not report. Use a Turnip " +
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index 456169bd3..1a237d048 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -61,24 +61,26 @@ object F7GraphicsRules {
+         ),
+     )
+ 
+-    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax3-9322-run18"
++    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax4-9323-run21"
+ 
+     /**
+-     * VKD3D-Proton 3.2 with relax_wave_size (kit/vkd3d/patches-3.2, built by f7-vkd3d.yml run 18 on 15 Dec 2026:
++     * VKD3D-Proton 3.2 with relax_wave_size (kit/vkd3d/patches-3.2, built by f7-vkd3d.yml run 21 on 15 Dec 2026:
+      * build 2 also gives every game upstream's wave32 quirk and names the driver and its subgroup sizes in the log;
+-     * build 3 runs inline ray queries as a ray that never hits on a device below ray tracing tier 1.1, stub_rayquery).
++     * build 3 runs inline ray queries as a ray that never hits on a device below ray tracing tier 1.1, stub_rayquery;
++     * build 4 keeps mesh shaders without barycentrics for vodka.exe and larp.exe (VKD3D_CONFIG=force_mesh_shaders for
++     * any program) and writes a reason at ERR before each E_INVALIDARG).
+      * F7Runner.syncVkd3d puts the one that matches the container's 3.2 over it on every start; the menu can also pick it.
+      */
+     val relaxParts = listOf(
+         Part(
+-            "vkd3d32relax", VKD3D, "3.2-f7relax3", "VKD3D-Proton 3.2 F7 build 3 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64) and stub_rayquery (an inline ray query never hits instead of failing)",
+-            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax3-x64-9322.wcp",
+-            "f7b2493edb9b2035616b16ae92861473d87dc2839d83465bc7635063fb40e212", false,
++            "vkd3d32relax", VKD3D, "3.2-f7relax4", "VKD3D-Proton 3.2 F7 build 4 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64), stub_rayquery (an inline ray query never hits instead of failing), mesh shaders for LARP without barycentrics, a reason before each refusal",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax4-x64-9323.wcp",
++            "71bb5cc3f9e7165707d2c47ea46af0265796b4db699838fd437b14d995a02002", false,
+         ),
+         Part(
+-            "vkd3d32relaxec", VKD3D, "3.2-f7relax3-arm64x", "VKD3D-Proton 3.2 F7 build 3 · ARM64X, relax_wave_size and stub_rayquery. Untested here",
+-            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax3-arm64x-9322.wcp",
+-            "68f351ca8b96ededa99972df47118ccd99b1ae8aff32eb565d82eb82d0d53e5f", true,
++            "vkd3d32relaxec", VKD3D, "3.2-f7relax4-arm64x", "VKD3D-Proton 3.2 F7 build 4 · ARM64X, relax_wave_size, stub_rayquery, mesh shaders for LARP. Untested here",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax4-arm64x-9323.wcp",
++            "940409d77ac9e7a19b655d3823a7356e6185b0110567f4182ce3240db5a35e5a", true,
+         ),
+     )
+ 
+@@ -89,7 +91,7 @@ object F7GraphicsRules {
+ 
+     /**
+      * How a container's picked VKD3D reads in the menu, the trace and ai-summary.md. The picked name alone
+-     * misled: a container that still names an older F7 build (3.2-f7relax2-9321) runs build 3 all the same,
++     * misled: a container that still names an older F7 build (3.2-f7relax2-9321) runs build 4 all the same,
+      * since every start puts it over any 3.2 unless relax_wave_size is off for the game.
+      */
+     fun vkd3dLabel(picked: String, dxWrapper: String, relaxOff: Boolean): String {
+@@ -97,8 +99,8 @@ object F7GraphicsRules {
+         val synced = dxWrapper.contains(VKD3D, ignoreCase = true) && picked.startsWith("3.2") && !relaxOff
+         return when {
+             !synced -> name
+-            picked.startsWith(relaxBuild) -> "$name (F7 build 3)"
+-            else -> "$name as picked, run as $relaxBuild (F7 build 3, put over any 3.2 at every start)"
++            picked.startsWith(relaxBuild) -> "$name (F7 build 4)"
++            else -> "$name as picked, run as $relaxBuild (F7 build 4, put over any 3.2 at every start)"
+         }
+     }
+ 
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index 633d8e33c..045b932cf 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -588,6 +588,7 @@ object F7Memory {
+                 "Game mode: apps to keep running… (${F7GameMode.keepList(context).size} chosen)",
+                 "Game mode: what it would stop now",
+                 "Game mode: give back now (background running, battery whitelist)",
++                "Game mode by itself when under ${String.format(Locale.US, "%,d", F7GameMode.LOW_MB)} MB is free at Play: ${if (F7GameMode.isAuto(context)) "ON" else "off"}",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("Memory · ${m.availableMb} of ${m.totalMb} MB available, swap ${m.swapTotalMb - m.swapFreeMb} of ${m.swapTotalMb} MB · Shizuku $shizuku")
+@@ -653,6 +654,14 @@ object F7Memory {
+                             ""
+                         }
+                         12 -> background { F7GameMode.giveBack(context, "by hand") }
++                        13 -> {
++                            val on = !F7GameMode.isAuto(context)
++                            F7GameMode.setAuto(context, on)
++                            SnackbarManager.show(
++                                if (on) "When less than ${String.format(Locale.US, "%,d", F7GameMode.LOW_MB)} MB is free at Play, Game mode runs for that session by itself (needs Shizuku)."
++                                else "Game mode runs only when you turn it on. A low-memory warning still shows at Play.",
++                            )
++                        }
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+diff --git a/app/src/main/java/app/gamenative/f7/F7PlayService.kt b/app/src/main/java/app/gamenative/f7/F7PlayService.kt
+new file mode 100644
+index 000000000..94f9a8087
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7PlayService.kt
+@@ -0,0 +1,120 @@
++package app.gamenative.f7
++
++import android.app.Notification
++import android.app.NotificationChannel
++import android.app.NotificationManager
++import android.app.PendingIntent
++import android.app.Service
++import android.content.Context
++import android.content.Intent
++import android.content.pm.ServiceInfo
++import android.os.Build
++import android.os.IBinder
++import android.os.PowerManager
++import androidx.core.app.NotificationCompat
++import androidx.core.content.ContextCompat
++import app.gamenative.MainActivity
++import app.gamenative.R
++import timber.log.Timber
++
++/**
++ * F7 build: a foreground service for the whole of a game session, from Play to the session's end.
++ *
++ * While the game is on screen the app is in the top process class anyway. The service matters when it is not: the
++ * owner switches to another app, pulls the notification shade for long or turns the screen off with the game
++ * paused. Without it the app, and every Wine process under it, is then a cached background app that the low-memory
++ * killer and Samsung's own app sleeping may end first. With it the app ranks as a foreground service.
++ *
++ * Special use, not data sync: Android 15 and later end a data-sync service six hours after the app was last on
++ * screen. The service holds no wake lock (the game keeps the screen on while it is in front; nothing should keep
++ * the CPU up behind a paused game) and does no work: it only holds the app's place.
++ */
++class F7PlayService : Service() {
++
++    override fun onBind(intent: Intent?): IBinder? = null
++
++    override fun onCreate() {
++        super.onCreate()
++        (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
++            .createNotificationChannel(NotificationChannel(CHANNEL, "F7 game session", NotificationManager.IMPORTANCE_LOW))
++    }
++
++    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
++        val ok = runCatching {
++            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
++                startForeground(ONGOING, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
++            } else {
++                startForeground(ONGOING, notification())
++            }
++        }.onFailure {
++            F7Trace.step(TAG, "could not go to the foreground: ${it.message ?: it.javaClass.simpleName}")
++        }.isSuccess
++        if (!ok || intent?.action == ACTION_STOP) {
++            runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
++            stopSelf()
++            return START_NOT_STICKY
++        }
++        running = true
++        F7Trace.step(TAG, "foreground service on (special use) for the session: \"$game\"")
++        return START_NOT_STICKY
++    }
++
++    override fun onDestroy() {
++        if (running) F7Trace.step(TAG, "foreground service off")
++        running = false
++        super.onDestroy()
++    }
++
++    private fun notification(): Notification =
++        NotificationCompat.Builder(this, CHANNEL)
++            .setSmallIcon(R.drawable.ic_notification)
++            .setContentTitle("Playing: $game")
++            .setContentText("Keeps the game running while you are in another app.")
++            .setPriority(NotificationCompat.PRIORITY_LOW)
++            .setOnlyAlertOnce(true)
++            .setOngoing(true)
++            .setContentIntent(PendingIntent.getActivity(
++                this, 1, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
++                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
++            ))
++            .build()
++
++    companion object {
++        private const val TAG = "F7 play service"
++        private const val CHANNEL = "f7_session"
++        private const val ONGOING = 0xF7E1
++        private const val ACTION_STOP = "app.gamenative.f7.PLAY_STOP"
++        @Volatile private var running = false
++        @Volatile private var game = "a game"
++
++        /** At Play (F7Session.start), with the app on screen, as Android 12 and later ask of a foreground service's start. */
++        @JvmStatic
++        fun start(context: Context, name: String) {
++            game = name.ifBlank { "a game" }.take(60)
++            runCatching { ContextCompat.startForegroundService(context, Intent(context, F7PlayService::class.java)) }
++                .onFailure {
++                    Timber.w(it, "F7 play service not started")
++                    F7Trace.step(TAG, "not started: ${it.message ?: it.javaClass.simpleName}")
++                }
++        }
++
++        /** The session is over (F7Session.end). */
++        @JvmStatic
++        fun stop(context: Context) {
++            runCatching { context.stopService(Intent(context, F7PlayService::class.java)) }
++        }
++
++        /**
++         * Whether Android may hold this app back to save battery (Settings › Apps › the app › Battery: Optimized or
++         * Restricted). Returns a line for the trace and, when it may, what the owner can change.
++         */
++        @JvmStatic
++        fun battery(context: Context): Pair<String, String?> {
++            val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
++            val free = runCatching { pm.isIgnoringBatteryOptimizations(context.packageName) }.getOrDefault(false)
++            return if (free) "unrestricted (battery optimisation ignored for this app)" to null
++            else "optimised: Android may slow or stop the game in the background" to
++                "Battery is Optimized for this app. For long sessions: Settings › Apps › GameNative F7 › Battery › Unrestricted (Game mode does it for the session through Shizuku)."
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index 092ef605e..7283ef064 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -308,9 +308,11 @@ object F7Runner {
+             val core = File(sys32, "d3d12core.dll")
+             val marker = hasMarker(core, "no_relax_wave_size")
+             val stub = hasMarker(core, "hw_rayquery")
++            val mesh = hasMarker(core, "mesh shaders kept without barycentrics")
+             F7Trace.step(TAG, "synced d3d12core.dll (${core.length()} B, sha256=${sha(core)?.take(12) ?: "unread"}, " +
+                 "relax_wave_size=${if (marker) "default_on" else "MISSING: not the F7 build"}, " +
+-                "stub_rayquery=${if (stub) "default_on" else "MISSING: build 2 or older"}) from ${part.verName} over VKD3D $version " +
++                "stub_rayquery=${if (stub) "default_on" else "MISSING: build 2 or older"}, " +
++                "mesh_without_barycentrics=${if (mesh) "vodka.exe, larp.exe, or VKD3D_CONFIG=force_mesh_shaders" else "MISSING: build 3 or older"}) from ${part.verName} over VKD3D $version " +
+                 "(${if (arm) "ARM64X" else "x64"}; ${if (copied > 0) "$copied file(s) copied" else "already current"})")
+         }.onFailure { F7Trace.step(TAG, "relax_wave_size build not put in place: ${it.message ?: it.javaClass.simpleName}") }
+     }
+@@ -319,7 +321,10 @@ object F7Runner {
+         (ContentsManager(context).apply { syncContents() }.getProfiles(ContentProfile.ContentType.CONTENT_TYPE_VKD3D) ?: emptyList())
+             .filter { it.verName == verName }.maxByOrNull { it.verCode }
+ 
+-    /** The patched build names its switches in its option table: "no_relax_wave_size" (builds 1-3), "hw_rayquery" (build 3). */
++    /**
++     * The patched build names its switches in its option table: "no_relax_wave_size" (builds 1-4), "hw_rayquery" (build 3 on);
++     * build 4's text "mesh shaders kept without barycentrics" marks it.
++     */
+     private fun hasMarker(file: File, word: String): Boolean = runCatching {
+         val needle = word.toByteArray()
+         val b = file.readBytes()
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 1a996b446..130cf7853 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -36,6 +36,7 @@ object F7Session {
+     fun start(context: Context, container: Container) {
+         val mine = ++session
+         if (!context.packageName.endsWith(".f7")) return
++        appContext = context.applicationContext
+         if (F7Installer.session) {
+             // An installer session: no frame meter, no game settings, no tap stretching, no 30 s perf line.
+             runCatching { F7Input.start(context, container) }.onFailure { Timber.w(it, "F7 input monitor not started") }
+@@ -43,6 +44,13 @@ object F7Session {
+             runCatching { F7Trace.step("F7 tap", F7Tap.off("installer session")) }
+             return
+         }
++        runCatching { F7PlayService.start(context, container.name.orEmpty()) }
++        runCatching {
++            val (line, advice) = F7PlayService.battery(context)
++            F7Trace.step("F7 battery", line)
++            // Game mode puts the app on the battery whitelist itself when it runs; the advice is for the sessions without it.
++            if (advice != null && !F7GameMode.isOn(context)) app.gamenative.ui.util.SnackbarManager.show(advice)
++        }
+         runCatching { screen(context, container) }.onFailure { Timber.w(it, "F7 screen tests not applied") }
+         runCatching { F7Guide.startOverGame(context, container) }.onFailure { Timber.w(it, "F7 guide not shown") }
+         runCatching { F7Input.start(context, container) }.onFailure { Timber.w(it, "F7 input monitor not started") }
+@@ -69,9 +77,11 @@ object F7Session {
+         perfThread = null
+         runCatching { F7Run.stop() }
+         runCatching { F7GameMode.end(why) }
++        appContext?.let { c -> runCatching { F7PlayService.stop(c) } }
+     }
+ 
+     @Volatile private var perfThread: Thread? = null
++    @Volatile private var appContext: Context? = null
+ 
+     private fun test(container: Container, id: String) = container.getExtra("f7Test.$id", "") == "true"
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index a0d5fa45c..963981f29 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -536,4 +536,51 @@ class F7DiagRulesTest {
+         assertEquals(1 + 24 + 1, many.size)
+         assertTrue(many.last(), many.last().contains("6 more"))
+     }
++
++    @Test
++    fun refusalsAndTheMeshVerdictReachTheSummary() {
++        val console = sequenceOf(
++            "0024:err:vkd3d-proton:x: F7: build 3.2-f7relax4, mesh shader tier 0 (mesh 1, task 0), barycentrics none, ray_query=0, ray tracing tier 0, stub_rayquery on, relax_wave_size on, heap0 11327 MiB.",
++            "0110:err:vkd3d-proton:a: F7 refused (E_INVALIDARG): Root signature cost 70 exceeds maximum allowed cost.",
++            "0118:err:vkd3d-proton:a: F7 refused (E_INVALIDARG): Root signature cost 70 exceeds maximum allowed cost.",
++            "fixme:ntdll: unrelated",
++        )
++        val stdout = sequenceOf(
++            "\u001B[33mWARN\u001B[0m host device: mesh shaders supported=false",
++            "pipeline 12 failed: hr=0x80070057",
++        )
++        val r = F7DiagRules.refusals(console + stdout)
++        assertEquals(3, r.count)
++        assertEquals(2, r.kinds.size)
++        assertTrue(r.kinds[0], r.kinds[0].startsWith("- ×2 `err:vkd3d-proton:a: F7 refused (E_INVALIDARG): Root signature cost 70"))
++        assertEquals(2, r.mesh.size)
++        val verdict = F7DiagRules.meshVerdict(r.mesh)!!
++        assertTrue(verdict, verdict.startsWith("**mesh shaders: the program saw none**"))
++        assertTrue(verdict, verdict.contains("no task shaders"))
++        val text = F7DiagRules.summary(input(emptyList()).let {
++            F7DiagRules.Input(it.sessionId, it.app, it.what, it.endReason, it.durationMs, it.installer, it.env, it.fexConfig, it.drives, it.storage,
++                it.guest, it.host, it.consoleTail, it.traceFails, it.shimTail, refusals = r)
++        })
++        assertTrue(text, text.contains("**Direct3D 12 refused work 3 time(s) (E_INVALIDARG, 0x80070057)**"))
++        assertTrue(text, text.contains("Why Direct3D 12 work was refused"))
++        assertTrue(text, text.contains("Mesh shader lines:"))
++        // Build 4 with the program's own word: seen, so nothing to explain.
++        val seen = F7DiagRules.meshVerdict(listOf("F7: build 3.2-f7relax4, mesh shader tier 0x1 (mesh 1, task 1), barycentrics none, ray_query=0", "host device: mesh shaders supported=true"))!!
++        assertTrue(seen, seen.startsWith("**mesh shaders: the program saw them**") && seen.endsWith("barycentrics none"))
++        val off = F7DiagRules.meshVerdict(listOf("err:vkd3d-proton:x: F7: mesh shaders are supported, but not barycentrics. Disabling mesh shaders as a global UE5 workaround"))!!
++        assertTrue(off, off.contains("turned mesh shaders off"))
++        assertNull(F7DiagRules.meshVerdict(emptyList()))
++    }
++
++    @Test
++    fun theGuestOutputsFirstLinesShowWhenTheLastSixtyDoNotHoldThem() {
++        val lines = List(200) { "line $it" }
++        val out = F7DiagRules.guestStdoutSection(F7DiagRules.GuestStdout(9_000, false, lines), false)
++        val i = out.indexOf("Its first 30 lines:")
++        assertTrue(out.toString(), i >= 0)
++        assertEquals("line 0", out[i + 2])
++        val short = F7DiagRules.guestStdoutSection(F7DiagRules.GuestStdout(500, false, List(70) { "l$it" }), false)
++        assertTrue(short.toString(), short.contains("Its first 10 lines:"))
++        assertFalse(F7DiagRules.guestStdoutSection(F7DiagRules.GuestStdout(100, false, List(50) { "l$it" }), false).any { it.startsWith("Its first") })
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index 2d131c99b..fa80abd87 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -108,4 +108,15 @@ class F7EnvRulesTest {
+         assertEquals("-a -b", F7EnvRules.oneLine("-a \n -b\n"))
+         assertEquals("  -keep  spaces ", F7EnvRules.oneLine("  -keep  spaces "))
+     }
++
++    @Test
++    fun everyLarpPresetReadsAsVariablesOnly() {
++        assertEquals(4, F7EnvRules.LARP_PRESETS.size)
++        for (p in F7EnvRules.LARP_PRESETS) {
++            val parsed = F7EnvRules.parse(p.text)
++            assertTrue(p.title, parsed.rejected.isEmpty() && parsed.remove.isEmpty() && parsed.set.isNotEmpty())
++            assertTrue(p.title, parsed.set.all { it.first.startsWith("LARP_") })
++        }
++        assertEquals(listOf("LARP_PRELOAD_THREADS" to "low", "LARP_KEEP_DRAWN_PIPELINES" to "0"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[1].text).set)
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+index a21a90b45..2d2333a85 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+@@ -285,4 +285,23 @@ class F7GamescopeRulesTest {
+         assertEquals("gn-vkshim: adrenotools failed", F7GamescopeRules.shimLine("[gamescope] gn-vkshim: adrenotools failed"))
+         assertNull(F7GamescopeRules.shimLine("err:vkd3d-proton: other"))
+     }
++
++    @Test
++    fun build4LineRefusalsAndMesh() {
++        val l = "0024:err:vkd3d-proton:d3d12_device_f7_ray_query_policy: F7: build 3.2-f7relax4, mesh shader tier 0x1 (mesh 1, task 1), " +
++            "barycentrics emulated, ray_query=0, ray tracing tier 0, stub_rayquery on, relax_wave_size on, heap0 11327 MiB."
++        assertEquals(
++            "build 3.2-f7relax4, mesh shader tier 0x1 (mesh 1, task 1), barycentrics emulated, ray_query=0, ray tracing tier 0, " +
++                "stub_rayquery=on, relax_wave_size=on, heap0=11327MiB",
++            F7GamescopeRules.vkd3dDriverLine(l),
++        )
++        assertEquals(
++            "Root signature cost 70 exceeds maximum allowed cost.",
++            F7GamescopeRules.vkd3dRefusal("0110:err:vkd3d-proton:d3d12_root_signature_init: F7 refused (E_INVALIDARG): Root signature cost 70 exceeds maximum allowed cost."),
++        )
++        assertNull(F7GamescopeRules.vkd3dRefusal("0110:err:vkd3d-proton:x: Root signature cost 70 exceeds maximum allowed cost."))
++        assertTrue(F7GamescopeRules.vkd3dMeshLine("0024:err:vkd3d-proton:vkd3d_physical_device_info_apply_workarounds: F7: mesh shaders kept without barycentrics (application database or VKD3D_CONFIG=force_mesh_shaders).")!!.startsWith("kept"))
++        assertTrue(F7GamescopeRules.vkd3dMeshLine("0024:err:vkd3d-proton:x: F7: mesh shaders are supported, but not barycentrics. Disabling mesh shaders as a global UE5 workaround (VKD3D_CONFIG=force_mesh_shaders keeps them).")!!.contains("OFF"))
++        assertNull(F7GamescopeRules.vkd3dMeshLine("host device: mesh shaders supported=false"))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+index e38c6e2db..68957654f 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+@@ -103,9 +103,10 @@ class F7GraphicsRulesTest {
+     fun theVkd3dLabelSaysWhichBuildRuns() {
+         // The trace of 15 Dec said "VKD3D 3.2-f7relax2-9321" while build 3 ran: the picked name alone.
+         val stale = F7GraphicsRules.vkd3dLabel("3.2-f7relax2-9321", "vkd3d", false)
+-        assertTrue(stale, stale.startsWith("3.2-f7relax2-9321 as picked, run as 3.2-f7relax3"))
+-        assertEquals("3.2-f7relax3-9322 (F7 build 3)", F7GraphicsRules.vkd3dLabel("3.2-f7relax3-9322", "vkd3d", false))
+-        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-0", "vkd3d", false).contains("run as 3.2-f7relax3"))
++        assertTrue(stale, stale.startsWith("3.2-f7relax2-9321 as picked, run as 3.2-f7relax4"))
++        assertEquals("3.2-f7relax4-9323 (F7 build 4)", F7GraphicsRules.vkd3dLabel("3.2-f7relax4-9323", "vkd3d", false))
++        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-f7relax3-9322", "vkd3d", false).contains("run as 3.2-f7relax4"))
++        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-0", "vkd3d", false).contains("run as 3.2-f7relax4"))
+         // Not synced: relax_wave_size off, an older VKD3D, or another DX wrapper.
+         assertEquals("3.2-0", F7GraphicsRules.vkd3dLabel("3.2-0", "vkd3d", true))
+         assertEquals("3.1-gn1-0", F7GraphicsRules.vkd3dLabel("3.1-gn1-0", "vkd3d", false))
+-- 
+2.43.0
+
