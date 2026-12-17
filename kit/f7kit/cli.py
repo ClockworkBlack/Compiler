@@ -687,14 +687,19 @@ def cmd_coord(args) -> int:
         print(f"note: {n}")
     allit = coord.items(boards)
     if args.action == "check":
-        errs = coord.check(boards, coord.known_chain_ids())
+        refs = tuple(b["_from"] for b in boards.values() if b["_from"].startswith("origin/"))
+        errs = coord.check(boards, coord.known_chain_ids(refs=refs))
         for e in errs:
             print(f"FAIL {e}")
         print(f"coord: {len(boards)} boards, {len(allit)} items, {len(errs)} problems")
         return 1 if errs else 0
     if args.action == "msg":
+        sender = args.sender or coord.this_session()
+        if not sender:
+            print("say who sends it: --sender NAME (this branch is no session's in coord/sessions.json)")
+            return 1
         try:
-            print(coord.message(allit, args.terms, args.sender, args.says, args.asks))
+            print(coord.message(allit, args.terms, sender, args.says, args.asks))
         except KeyError as e:
             print(f"no such item: {e}")
             return 1
@@ -1168,7 +1173,8 @@ def build_parser() -> argparse.ArgumentParser:
     co.add_argument("terms", nargs="*", help="msg: item IDs")
     co.add_argument("--topic", default="", help="only this topic (speckle, gpu, memory, other)")
     co.add_argument("--fetch", action="store_true", help="fetch the other sessions' branches first")
-    co.add_argument("--sender", default="driver", help="msg: who sends it")
+    co.add_argument("--sender", default="", help="msg: who sends it (default: the session whose branch is checked "
+                                                 "out, by coord/sessions.json)")
     co.add_argument("--says", default="", help="msg: one line of news")
     co.add_argument("--asks", default="", help="msg: one line of request")
     co.set_defaults(func=cmd_coord)

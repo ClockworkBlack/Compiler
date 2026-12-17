@@ -1,13 +1,13 @@
 {
  "session": "runner",
- "updated": "2026-12-17T23:12Z",
+ "updated": "2026-12-17T23:24Z",
  "items": [
   {
    "id": "speckle.vt-threads",
    "kind": "hypothesis",
-   "status": "testing",
-   "owner": "owner",
-   "title": "The two virtual-table updates' indirect records count threads (type-105 signature, flag 0x20), read as groups, then clamped: about 7 % of the irradiance cache's page table updated each frame",
+   "status": "out",
+   "owner": "runner",
+   "title": "The two virtual-table updates' records count threads in full: converted to 29 million threads (f7.13, 23:10 run) the picture filled with coloured noise and each cost 40 to 66 ms; the signature's 0x20 was bit 5 of 60,000",
    "switch": {
     "name": "LARP_F7_INDIRECT_THREADS",
     "value": "5ff1c28eb25904c0,715da27a0501263f",
@@ -19,11 +19,12 @@
     "MRL61",
     "MRD92",
     "MRD93",
-    "WLD153"
+    "WLD153",
+    "MRD95",
+    "MRL62"
    ],
-   "expect": "The f7.13 signature line reads 'counts threads by its fields: true' for the two programs, and with the switch the dots near lights and windows in dark rooms fade. Wrong if the line reads false and the picture is the same (then speckle.vt-writer). Cost: about 13 times the two programs' clamped work",
    "next": "speckle.run-indirect-threads",
-   "updated": "2026-12-17T23:12Z"
+   "updated": "2026-12-17T23:24Z"
   },
   {
    "id": "speckle.vt-record-offset",
@@ -261,6 +262,26 @@
    ],
    "next": "speckle.vt-threads",
    "updated": "2026-12-17T23:12Z"
+  },
+  {
+   "id": "speckle.vt-cap-build",
+   "kind": "fix",
+   "status": "open",
+   "owner": "runner",
+   "title": "The record's x cut to the type-105 signature's middle field (60,000) on the card, as threads (1,875 groups of 32) or as groups (60,000, a control near the clamp's 65,535)",
+   "switch": {
+    "name": "LARP_F7_INDIRECT_CAP",
+    "value": "threads:5ff1c28eb25904c0,715da27a0501263f",
+    "build": "f7.14 (building, run 54)"
+   },
+   "evidence": [
+    "MRD95",
+    "MRL62",
+    "WLD154"
+   ],
+   "expect": "As threads, the dots near lights fade and the two cost under 1 ms each; as groups, the same as the clamp. Wrong if threads leaves the dots too (then the count is neither, and speckle.vt-writer is next)",
+   "next": "speckle.vt-cap",
+   "updated": "2026-12-17T23:24Z"
   }
  ],
  "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
