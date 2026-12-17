@@ -182,3 +182,5 @@ The first build, `F7mem9cache` (run 37), lacks the thread and the wording above;
 
 **Checks at the desk.** Applies after 0001–0008 on Banners-AIO r2's tree; `libvulkan_freedreno.so` builds for a Linux host with no warning. Not run on a device.
 
+
+**Published (run 39, 17 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mem9b-run39`, zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mem9b.zip`, 2,682,576 bytes, SHA-256 `677238927a53334f65b9cd2dbe2d176b5e17e03db10250bd23096091f04bc197`. Downloaded and checked: `meta.json` declares `"tuBuildId": "477940b5621f205cd36cd817f3dc54ee13242f69"`, and the library holds 0009's lines with the thread. Install by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mem9b**. **Not run on the phone.**
