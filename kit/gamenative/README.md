@@ -136,6 +136,17 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## VKD3D-Proton build 7, each shader named, version 1.4.27: patch 0112 (17 Dec 2026)
+
+**Why.** To tie each shader that spills to the program it belongs to (kit/turnip patch 0008, kit/vkd3d build 7). VKD3D-Proton build 7 (run 36) prints one line per shader module, `F7 shader: <stage> hash <16 hex> module <16 hex>`, in the Wine console log; Turnip F7mem7names prints the same module bytes on its census line in `turnip-memory.log`. Without this patch the app keeps reinstalling build 6 at every launch.
+
+**What changes.**
+- The app's VKD3D-Proton for the F7 runner set-ups is now `3.2-f7host7` (`f7-vkd3d-v3.2-f7host7-9327-run36`: x64 SHA-256 `eec3f894…12a1`, ARM64X `21022c76…aaac`), labelled **F7 build 7**. It carries build 5's `vkd3d_build`, as build 6 does, and its `d3d12core.dll` (x64 `6a937933…`, ARM64X `3896b68b…`) is keyed as build 5's, so the pipelines stay.
+- F7mem6census's own driver ID (`a5f78ea1…`, which no app mapped) now stands for F7spill1's (`477940b5…`), and the pipeline guard compares a stored mark through the same maps. The 08:26 UTC run's mark names `a5f78ea1…`; on 1.4.26 a switch to F7mem7names (which declares `477940b5…` in its `meta.json`) would have removed `pipelines/` unless `F7_KEEP_PIPELINES=1` was set. On 1.4.27 it is kept either way.
+- The environment editor describes `VKD3D_F7_SHADER_NAMES` (0 turns build 7's lines off) and `TU_F7_SHADER_CENSUS` (0 off, 2 every shader).
+
+**Checked.** 0112 sits on 0111 (1.4.26); 64 of 64 tests pass in F7GraphicsRulesTest, F7GamescopeRulesTest and F7GameModeRulesTest (new: `build7AndF7mem6censusMarksKeepThePipelines`); F7EnvRules compiles. Build 7's two packages were downloaded and checked against the release's SHA256SUMS; both `d3d12core.dll` files hold `F7: build 3.2-f7host7` and the shader-name line, and the x64 one carries build 5's number as builds 5 and 6 do (seven `movabs $0x103f65795a857990`); the run log shows both pins. Nothing has run on the phone.
+
 ## VKD3D-Proton build 6, keeping build 5's pipelines, version 1.4.26: patch 0111 (17 Dec 2026)
 
 **Why.** The `cs` creep in GTA VI's world is command buffers made and never freed (793 to 5,464 alive in the 05:21 run, `cs` 22 to 599 MB; chain-inbox MRL35). VKD3D-Proton build 6 (kit/vkd3d, run 31) adds `VKD3D_F7_CMD_RECYCLE=<n>`, a limit on the reset command buffers each command allocator keeps (256 unless set), and a log line that counts the allocators alive. Without this patch the app keeps reinstalling build 5 at every launch.
