@@ -1,0 +1,185 @@
+{
+ "session": "driver",
+ "updated": "2026-12-17T23:10Z",
+ "items": [
+  {
+   "id": "speckle.symptom",
+   "kind": "rule",
+   "status": "open",
+   "owner": "any",
+   "title": "Coloured dots in dark rooms around lights and windows, a magenta tint; in every run since 16 Dec, on every switch tried",
+   "evidence": [
+    "MRD88",
+    "MRD90"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.gi-toggle",
+   "kind": "learn",
+   "status": "open",
+   "owner": "owner",
+   "title": "Do the dots vanish for a moment after changing Global illumination quality, then come back?",
+   "evidence": [
+    "MRO22"
+   ],
+   "expect": "Yes if they build up in the frame history (as on AMD cards, MRD89); no if something writes them wrong each frame",
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.wave32",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "driver",
+   "title": "Turnip's emulated 32-lane subgroups (Banners' half-wave patch) give wrong results in some program",
+   "evidence": [
+    "MRD89",
+    "MRL59"
+   ],
+   "expect": "Ranked low: AMD cards with native 32-lane waves show the speckle too",
+   "next": "Only if the runner's fixes fail: a VKD3D-Proton switch reporting a minimum wave of 64, so the runner partitions waves itself",
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.symptom",
+   "kind": "rule",
+   "status": "open",
+   "owner": "any",
+   "title": "In the world 2.4 to 4.1 fps: 150 to 240 ms a frame on the GPU, 70 to 430 ms a frame with the next submission not yet sent",
+   "evidence": [
+    "MRD88",
+    "MRD90"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.mesh-emulation",
+   "kind": "hypothesis",
+   "status": "open",
+   "owner": "any",
+   "title": "Mesh emulation is the GPU's largest single cost: 50 to 95 ms a frame",
+   "evidence": [
+    "MRD88",
+    "MRD90",
+    "MRL59"
+   ],
+   "next": "The runs gpu.run-compact and gpu.run-cull",
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.prune-outputs",
+   "kind": "fix",
+   "status": "out",
+   "owner": "any",
+   "title": "LARP_MESH_PRUNE_OUTPUTS does nothing on the phone: it needs a DXIL validator the phone lacks",
+   "switch": {
+    "name": "LARP_MESH_PRUNE_OUTPUTS"
+   },
+   "evidence": [
+    "MRD91"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "memory.cmd-recycle",
+   "kind": "fix",
+   "status": "done",
+   "owner": "driver",
+   "title": "VKD3D_F7_CMD_RECYCLE=8 cut command-stream growth from about 260 to 50 MB a minute; leased allocators hold the rest",
+   "switch": {
+    "name": "VKD3D_F7_CMD_RECYCLE",
+    "value": "8",
+    "build": "VKD3D 3.2-f7host7"
+   },
+   "evidence": [
+    "MRD86",
+    "MRD87",
+    "MRL58"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "memory.symptom",
+   "kind": "rule",
+   "status": "open",
+   "owner": "any",
+   "title": "Swap-in 100 to 320 MB/s in the world, about 1 GB available, Android's low-memory kills",
+   "evidence": [
+    "MRD87",
+    "MRD90"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.run-indirect-threads",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "title": "f7.13, LARP_F7_INDIRECT_THREADS on the two programs, LARP_F7_MISS_WALKS out; cool, unplugged; a minute in a dark room near lights",
+   "switch": {
+    "name": "LARP_F7_INDIRECT_THREADS",
+    "value": "5ff1c28eb25904c0,715da27a0501263f",
+    "build": "f7.13"
+   },
+   "evidence": [
+    "MRO27"
+   ],
+   "expect": "The signature lines read counts threads: true, the dots near lights fade, at some GPU cost",
+   "order": 1,
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.run-alias-clear",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "title": "If the dots stay: f7.13, LARP_F7_ALIAS_CLEAR=1 alone",
+   "switch": {
+    "name": "LARP_F7_ALIAS_CLEAR",
+    "value": "1",
+    "build": "f7.13"
+   },
+   "evidence": [
+    "MRO28"
+   ],
+   "expect": "Blocks from reused pool textures go; wrong if new holes appear",
+   "order": 2,
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.run-compact",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "title": "f7.13, LARP_F7_MESH_COMPACT=1 alone, LARP_MESH_EMU_MB=4 kept",
+   "switch": {
+    "name": "LARP_F7_MESH_COMPACT",
+    "value": "1",
+    "build": "f7.8+"
+   },
+   "evidence": [
+    "MRO25"
+   ],
+   "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
+   "order": 3,
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.run-cull",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "title": "Then LARP_F7_MESH_CULL=1 on top of COMPACT",
+   "switch": {
+    "name": "LARP_F7_MESH_CULL",
+    "value": "1",
+    "build": "f7.8+"
+   },
+   "evidence": [
+    "MRO25"
+   ],
+   "order": 4,
+   "updated": "2026-12-17T23:10Z"
+  }
+ ]
+}

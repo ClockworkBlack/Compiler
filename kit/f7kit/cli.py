@@ -679,6 +679,33 @@ def cmd_winediag(args) -> int:
     return EXIT_OK
 
 
+def cmd_coord(args) -> int:
+    """The sessions' shared board (coord/): what each session knows, tests and still has to learn."""
+    from . import coord
+    boards, notes = coord.load(fetch=args.fetch)
+    for n in notes:
+        print(f"note: {n}")
+    allit = coord.items(boards)
+    if args.action == "check":
+        errs = coord.check(boards, coord.known_chain_ids())
+        for e in errs:
+            print(f"FAIL {e}")
+        print(f"coord: {len(boards)} boards, {len(allit)} items, {len(errs)} problems")
+        return 1 if errs else 0
+    if args.action == "msg":
+        try:
+            print(coord.message(allit, args.terms, args.sender, args.says, args.asks))
+        except KeyError as e:
+            print(f"no such item: {e}")
+            return 1
+        return 0
+    only = {"learn": ("learn",), "runs": ("run",)}.get(args.action, ())
+    for name, b in boards.items():
+        print(f"{name}: updated {b.get('updated')} ({b['_from']})")
+    print(coord.render(allit, args.topic, only))
+    return 0
+
+
 def cmd_chain(args) -> int:
     """The chain of thought (chain/): look lines up, trace a conclusion to its evidence, see what rests on a line."""
     c = chain.Chain(args.dir) if args.dir else chain.Chain()
@@ -1132,6 +1159,19 @@ def build_parser() -> argparse.ArgumentParser:
                     help="check, wait: the battery temperature that counts as cool (default %(default)s)")
     ht.set_defaults(func=cmd_heat)
 
+    co = sub.add_parser("coord", help="the sessions' shared board (coord/): what each session knows, tests and "
+                                      "still has to learn")
+    co.add_argument("action", nargs="?", default="show", choices=["show", "learn", "runs", "check", "msg"],
+                    help="show: every item by topic, live work first. learn: what we still have to learn. runs: "
+                         "the owner's runs in order. check: the boards are sound. msg ID...: a JSON message of "
+                         "those items for send_message")
+    co.add_argument("terms", nargs="*", help="msg: item IDs")
+    co.add_argument("--topic", default="", help="only this topic (speckle, gpu, memory, other)")
+    co.add_argument("--fetch", action="store_true", help="fetch the other sessions' branches first")
+    co.add_argument("--sender", default="driver", help="msg: who sends it")
+    co.add_argument("--says", default="", help="msg: one line of news")
+    co.add_argument("--asks", default="", help="msg: one line of request")
+    co.set_defaults(func=cmd_coord)
     ch = sub.add_parser("chain", help="the chain of thought (chain/): look a line up, trace a conclusion to its "
                                       "evidence, see what rests on a line, search, check")
     ch.add_argument("action", nargs="?", default="list",

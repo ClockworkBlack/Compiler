@@ -1,0 +1,248 @@
+{
+ "session": "runner",
+ "updated": "2026-12-17T23:10Z",
+ "items": [
+  {
+   "id": "speckle.vt-threads",
+   "kind": "hypothesis",
+   "status": "testing",
+   "owner": "runner",
+   "title": "The two virtual-table updates' indirect records count threads (type-105 signature, flag 0x20), read as groups, then clamped: about 7 % of the irradiance cache's page table updated each frame",
+   "switch": {
+    "name": "LARP_F7_INDIRECT_THREADS",
+    "value": "5ff1c28eb25904c0,715da27a0501263f",
+    "build": "f7.12, f7.13"
+   },
+   "evidence": [
+    "MRD90",
+    "MRL60",
+    "MRL61",
+    "MRD92",
+    "MRD93"
+   ],
+   "expect": "Signature lines read counts threads: true; dots near lights fade",
+   "next": "speckle.run-indirect-threads",
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.vt-record-offset",
+   "kind": "hypothesis",
+   "status": "out",
+   "owner": "runner",
+   "title": "The dispatch arguments are read at the wrong offset of a larger record",
+   "evidence": [
+    "MRD92"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.vt-writer",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "If the signature does not count threads: which pass writes the two records (a dropped args pass?)",
+   "switch": {
+    "name": "LARP_F7_WHO_WRITES",
+    "value": "0x9a2dcfdd0+12,0x9a2dcfe30+12",
+    "build": "f7.8+"
+   },
+   "evidence": [
+    "MRO26",
+    "MRD92"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.discard-clear",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "runner",
+   "title": "LumeGX's discard clear (vodka #4307): pooled render targets cleared before a read after a discard",
+   "switch": {
+    "name": "LARP_F7_ALIAS_CLEAR",
+    "value": "1",
+    "build": "f7.13"
+   },
+   "evidence": [
+    "MRD89",
+    "MRD94"
+   ],
+   "next": "speckle.run-alias-clear",
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.spatial-filter-clear",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "title": "LumeGX's clear behind CS_SpatialFilter",
+   "evidence": [
+    "MRD93"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.reflection-nan-guard",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "title": "Old Wolf's NaN-and-magenta guard on the reflections' temporal resolve output",
+   "evidence": [
+    "MRD93"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.rt-miss-scale",
+   "kind": "fix",
+   "status": "out",
+   "owner": "runner",
+   "title": "LumeGX's miss scaling and Inf/NaN guard: the runner's no-ray-tracing miss stand-in already writes a finite neutral level, and both at 0 showed the same fault",
+   "evidence": [
+    "MRD93"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.miss-walks",
+   "kind": "fix",
+   "status": "out",
+   "owner": "runner",
+   "title": "The six ray programs run as misses: took effect, no change; set at the 17:02 menu crash, keep out",
+   "switch": {
+    "name": "LARP_F7_MISS_WALKS",
+    "value": "1",
+    "build": "f7.8+"
+   },
+   "evidence": [
+    "MRD88",
+    "MRD94"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.ambient-stand-in",
+   "kind": "hypothesis",
+   "status": "out",
+   "owner": "runner",
+   "title": "The runner's stand-in lighting: off, the speckle stays",
+   "switch": {
+    "name": "LARP_AMBIENT",
+    "value": "0"
+   },
+   "evidence": [
+    "WLD150",
+    "WLL52"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.water-f64",
+   "kind": "hypothesis",
+   "status": "out",
+   "owner": "runner",
+   "title": "The two water programs refused for doubles: built with F64_AS_F32, no change",
+   "switch": {
+    "name": "LARP_F7_F64_AS_F32",
+    "value": "1",
+    "build": "f7.8+"
+   },
+   "evidence": [
+    "MRD88"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "speckle.alias-share",
+   "kind": "hypothesis",
+   "status": "out",
+   "owner": "runner",
+   "title": "Shared alias pool pages: LARP_ALIAS_SHARE=0, no change",
+   "switch": {
+    "name": "LARP_ALIAS_SHARE",
+    "value": "0"
+   },
+   "evidence": [
+    "MRD69",
+    "MRD88"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.vt-guard",
+   "kind": "fix",
+   "status": "done",
+   "owner": "runner",
+   "title": "The two virtual-table updates clamped by default: about 1.8 s of GPU time a frame gone",
+   "switch": {
+    "name": "LARP_F7_GUARD_DISPATCH",
+    "build": "f7.8+, default"
+   },
+   "evidence": [
+    "MRD69",
+    "MRL44",
+    "WLD152"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.mesh-compact",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "runner",
+   "title": "The runner's own mesh compaction: three compute passes, then ExecuteIndirect; takes the place of LARP_MESH_EMU_COMPACT=1",
+   "switch": {
+    "name": "LARP_F7_MESH_COMPACT",
+    "value": "1",
+    "build": "f7.8+"
+   },
+   "evidence": [
+    "MRD91",
+    "WLD152"
+   ],
+   "next": "gpu.run-compact",
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.mesh-cull",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "runner",
+   "title": "Culling on top of the mesh compaction",
+   "switch": {
+    "name": "LARP_F7_MESH_CULL",
+    "value": "1",
+    "build": "f7.8+"
+   },
+   "evidence": [
+    "MRD91"
+   ],
+   "next": "gpu.run-cull",
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "gpu.not-yet-sent",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "What holds the 70 to 430 ms a frame before a submission is sent: 87 % of stall time is translation or locks, not blob reads or creates",
+   "evidence": [
+    "MRD90"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  },
+  {
+   "id": "memory.leased-allocators",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "Four command allocators leased since the load never return; opened from an unnamed thread, most likely the title's",
+   "evidence": [
+    "MRD90",
+    "MRD92"
+   ],
+   "updated": "2026-12-17T23:10Z"
+  }
+ ],
+ "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
+}
