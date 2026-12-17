@@ -136,6 +136,14 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The swap pressure for the runner and how the kernel pages, version 1.4.21: patch 0106 (17 Dec 2026)
+
+**Why.** The 22:37 UTC run of 16 Dec was paging-bound: about 280 MB a second read back from swap in the world, a median 0.7 fps, then the kill [F7]. The memory report's P6 slows the runner's streaming when swap read-back rises; its runner half is runner build f7.5's `LARP_F7_BACKPRESSURE=1` (the runner session's), this is the app's half. And the report's Measure 1 needed adb for the kernel's paging settings.
+
+**What it does.** For a LARP runner (`vodka*.exe`, `larp*.exe`) the app sets `LARP_F7_PRESSURE_FILE` to `f7-pressure.txt` in `LARP_DATA_DIR` (here `A:\vodka-data\f7-pressure.txt`) and writes one line to it once a second, renamed into place: `v1 seq=… age_ms=0 level=0..3 swapin_mbs=… swapout_mbs=… refault_file_mbs=… avail_mb=…`. Level 1, 2 and 3 start at 30, 100 and 200 MB/s read back from swap, or under 1,500, 900 and 600 MB available, over the last 3 s; it rises at once and falls one step after 5 s calm. The trace gets `F7 mem pressure` at each change of level. A runner without the reader ignores the file. The container's own `LARP_F7_PRESSURE_FILE` wins; `0` turns it off. At the start the trace also gets `F7 mem paging`: lru_gen and its `min_ttl_ms`, `swappiness`, zram's `mm_stat` and `bd_stat`, and whether KSM exists, read by the app or through Shizuku (the shell can read these, not change them).
+
+**Version:** `versionName` 1.4.21, `versionCode` 50, the same signing key, on top of 0105 (1.4.20, the runner session's: the F7mem1k driver entry and the direct-memory presets; its section is on that session's branch). Checked: 0104–0106 apply on 0103 with the same tree as the patch branch; `F7MemoryRules.kt` with its tests, compiled alone with Kotlin 2.1.21, passes 27 tests (four new). `F7Memory.kt` and `F7Runner.kt` need the app's classes and are checked by the workflow's unit-test run.
+
 ## Direct memory one tap each, and the F7mem1k driver, version 1.4.20: patch 0105 (17 Dec 2026)
 
 **What it is for.** The runner keeps a second copy, for the GPU, of much of the game's own memory, and on this phone GPU memory is RAM that cannot be swapped. The F7 runner f7.5 (the single-copy work, [HANDOFF-runner-direct.md](../../HANDOFF-runner-direct.md)) is to let the GPU use the game's own pages instead, behind three switches. This version puts those switches in the menu, one change per tap, and the driver the game's container needs for them. No f7.5 runner was released when this was written (17 Dec, 00:25 UTC); until one is installed, the switches do nothing.
@@ -166,7 +174,7 @@ The savings are what each copy held at minute 5 of the 22:03 UTC run of 16 Dec (
 
 **For a driver build that pins an ID** (Mesa's `-Dtu-build-id`): write the same ID into the zip's `meta.json` as `"tuBuildId"`, so the app needs no new pin.
 
-**Version:** `versionName` 1.4.19, `versionCode` 48, the same signing key. Checked: 0001–0104 apply on `c1dc119` with the same tree as the patch branch; `F7GamescopeRules.kt` and its tests, compiled alone with Kotlin 2.1.21, pass 26 tests (four new), and its reader gives on the three prerelease drivers F7spill1 `477940b5…`, F7mem1k `477940b5…` (the pin) and F7host1 `dfe40331…`. The caller in `F7Runner.kt` needs the app's classes and was not compiled outside Gradle.
+**Version:** `versionName` 1.4.19, `versionCode` 48, the same signing key. Checked: 0001–0104 apply on `c1dc119` with the same tree as the patch branch; `F7GamescopeRules.kt` and its tests, compiled alone with Kotlin 2.1.21, pass 26 tests (four new), and its reader gives on the three prerelease drivers F7spill1 `477940b5…`, F7mem1k `477940b5…` (the pin) and F7host1 `dfe40331…`. The caller in `F7Runner.kt` needs the app's classes and was not compiled outside Gradle. **Built (run 126, 17 Dec):** `GameNative-F7-8bb80fb-app-modern-release.apk` (in two parts on `refs/builds/gamenative-f7`, `c5cf42e4`), SHA-256 `1439549810210166aea692d575c9850377791f87612a71907bc23e22dec7c825`; the unit tests, the signing check and the install check beside the official app on an Android 15 emulator passed. Not run on the phone.
 
 ## Driver… makes a glibc container bionic, version 1.4.18: patch 0103 (16 Dec 2026)
 
