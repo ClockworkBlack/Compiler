@@ -1,6 +1,6 @@
 {
  "session": "runner",
- "updated": "2026-12-17T23:31Z",
+ "updated": "2026-12-17T23:38Z",
  "items": [
   {
    "id": "speckle.vt-threads",
@@ -254,25 +254,25 @@
   {
    "id": "other.build-f7-13",
    "kind": "build",
-   "status": "ready",
+   "status": "done",
    "owner": "owner",
    "title": "Runner f7.13 (patches 0001-0039): vodka-legacy.exe 30,002,176 bytes, SHA-256 8038ecdc1e9efc57dc7104428a9e869d5f170008009e64196198b93704fcd73e; both new switches off by default; sent 17 Dec about 23:08 UTC",
    "evidence": [
     "WLD153"
    ],
    "next": "speckle.vt-threads",
-   "updated": "2026-12-17T23:12Z"
+   "updated": "2026-12-17T23:38Z"
   },
   {
    "id": "speckle.vt-cap-build",
    "kind": "fix",
-   "status": "open",
-   "owner": "runner",
+   "status": "ready",
+   "owner": "owner",
    "title": "The record's x cut to the type-105 signature's middle field (60,000) on the card, as threads (1,875 groups of 32) or as groups (60,000, a control near the clamp's 65,535)",
    "switch": {
     "name": "LARP_F7_INDIRECT_CAP",
     "value": "threads:5ff1c28eb25904c0,715da27a0501263f",
-    "build": "f7.14 (building, run 54)"
+    "build": "f7.14"
    },
    "evidence": [
     "MRD95",
@@ -281,7 +281,7 @@
    ],
    "expect": "As threads, the dots near lights fade and the two cost under 1 ms each; as groups, the same as the clamp. Wrong if threads leaves the dots too (then the count is neither, and speckle.vt-writer is next)",
    "next": "speckle.vt-cap",
-   "updated": "2026-12-17T23:24Z"
+   "updated": "2026-12-17T23:38Z"
   },
   {
    "id": "speckle.discard-clear-uav",
@@ -293,6 +293,18 @@
     "MRD96"
    ],
    "updated": "2026-12-17T23:31Z"
+  },
+  {
+   "id": "other.build-f7-14",
+   "kind": "build",
+   "status": "ready",
+   "owner": "owner",
+   "title": "Runner f7.14 (patches 0001-0040): vodka-legacy.exe 30,027,776 bytes, SHA-256 0b0f1c82ade934349c510bcb018989ba5113782cb481fea72c15a9b1360cd933; LARP_F7_INDIRECT_CAP off by default; sent 17 Dec about 23:39 UTC",
+   "evidence": [
+    "WLD154"
+   ],
+   "next": "speckle.vt-cap-build",
+   "updated": "2026-12-17T23:38Z"
   }
  ],
  "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
