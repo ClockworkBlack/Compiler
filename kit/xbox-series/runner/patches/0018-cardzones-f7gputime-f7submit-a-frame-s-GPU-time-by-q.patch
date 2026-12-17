@@ -1,0 +1,828 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 05:30:29 +0000
+Subject: [PATCH 18/19] cardzones, f7gputime, f7submit: a frame's GPU time by
+ queue call (F7)
+
+With LARP_F7_GPU_TIMES=1 the line of every 5 s now also says the time
+between timestamps by ExecuteCommandLists call, so that one long kernel
+submit seen from the driver's side can be matched to the lists it
+carried. Unset, nothing changes: the read of the switch at a call is
+the one LARP_F7_SUBMIT_LISTS had there.
+
+Each call made where a submission's lists go to their queue
+(f7submit's execute: the lists of a submission, of a group a value
+write ends, and the helper lists sent ahead together) is numbered with
+the lists it names. A list of the layer's own takes its call's number
+as its submission is sent, a title list as it lands, and each is summed
+into its call: the lists the call carried, those of them read, the time
+from the first timestamp of its lists to the last, the sum of their
+stretches, their draws, dispatches and copies, and the title lists
+among them. With LARP_F7_SUBMIT_LISTS=N the calls are the split ones.
+
+Added to the line, behind the heaviest lists:
+"; ExecuteCommandLists calls with a list read: A a frame carrying B
+lists each, C at most; the heaviest from their first timestamp to their
+last: call K of frame F carrying N lists X ms (its stretches Y; R lists
+read: title lists I to J, D draws, E dispatches, G copies); ...; lists
+read with no call known: U, and of calls past 256 a frame: V".
+A heaviest list now ends ", in call K of N lists" where its call is
+known. Three figures more in the session watch's minute line: "GPU ms
+of the heaviest ExecuteCommandLists call, first timestamp to last",
+"host lists the heaviest ExecuteCommandLists call carried" and "host
+lists the largest ExecuteCommandLists call carried".
+
+Not numbered: the helper lists that go one to a call by themselves
+(they count as lists with no call known), the lists of a submission
+waited for at once, the copy queue's lists. A call's time is between
+timestamps of the lists read, as the rest of the line: a list that
+takes no timestamp at its ends is not in it.
+
+Untested: nothing here has run. It type-checks for Windows; the sums
+and the numbering were run on Linux against stand-ins.
+---
+ crates/larp-gpu/src/cardzones.rs |  15 +-
+ crates/larp-gpu/src/f7gputime.rs | 405 ++++++++++++++++++++++++++++---
+ crates/larp-gpu/src/f7submit.rs  |  51 ++--
+ 3 files changed, 426 insertions(+), 45 deletions(-)
+
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index af3ffbe..274b279 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -619,6 +619,15 @@ pub(crate) fn layers_sent(runs: usize, queue: usize) -> Vec<Layer> {
+     layers_before(runs, queue);
+     let mut layers = LAYERS.with(|l| std::mem::take(&mut *l.borrow_mut()));
+     layers.sort_by_key(|l| (l.at.unwrap_or(0), if l.ahead { 0u8 } else if l.prepended { 1 } else { 2 }));
++    // F7 (f7.6 gpu time): the `ExecuteCommandLists` call each of them went
++    // to its queue in, as this thread just sent them; the title lists'
++    // calls are kept for their landing.
++    if crate::f7gputime::on() {
++        for layer in &layers {
++            layer.zones.f7.set_call(crate::f7gputime::staged_call(layer.list));
++        }
++        crate::f7gputime::calls_sent();
++    }
+     layers
+ }
+ 
+@@ -693,6 +702,10 @@ pub(crate) fn landed(queue: usize, list: &HostList, sent: Sending) {
+     if !on() {
+         return;
+     }
++    // F7 (f7.6 gpu time): the `ExecuteCommandLists` call that carried it.
++    if crate::f7gputime::on() {
++        list.zones.f7.set_call(crate::f7gputime::call_of(list.list.as_raw() as usize));
++    }
+     landed_on(queue, &list.zones, sent);
+ }
+ 
+@@ -708,7 +721,7 @@ fn landed_on(queue: usize, zones: &OnList, sent: Sending) {
+     // F7 (f7.6 gpu time): the list's stretches to its frame's buckets.
+     if crate::f7gputime::on() {
+         let names: Vec<&str> = m.marks.iter().map(|mark| mark.name.as_ref()).collect();
+-        crate::f7gputime::landed(queue, m.f7_frame, &names, &t[..m.closed], zones.f7.get());
++        crate::f7gputime::landed(queue, m.f7_frame, &names, &t[..m.closed], zones.f7.get(), zones.f7.call());
+     }
+     if times() {
+         sum(queue, &m.marks, t);
+diff --git a/crates/larp-gpu/src/f7gputime.rs b/crates/larp-gpu/src/f7gputime.rs
+index e6f9f03..316e617 100644
+--- a/crates/larp-gpu/src/f7gputime.rs
++++ b/crates/larp-gpu/src/f7gputime.rs
+@@ -53,6 +53,16 @@
+ //! (a frame that asks for more is counted as truncated): what is recorded
+ //! past a mark not taken is in the stretch of the last one taken.
+ //!
++//! **By `ExecuteCommandLists` call.** A kernel submit of the card's
++//! driver holds what one call sent (vkd3d-proton makes one queue submit
++//! of a call unless it staggers the queue's submissions), so a long
++//! submit seen from the kernel's side is matched here by its lists: each
++//! call that goes through `crate::f7submit::execute` is numbered
++//! ([`call`]), a list that lands says which call carried it, and the line
++//! names the heaviest calls by the time from their first timestamp to
++//! their last, with the lists they carried and the title lists among
++//! them. The helper lists sent one to a call are not numbered.
++//!
+ //! **What takes no timestamps**: the copy queue's lists (`cardzones`
+ //! says why; counted), the lists of a submission waited for at once
+ //! (the submissions are counted), frame generation's lists and the
+@@ -62,6 +72,7 @@
+ //! that they can be tested (the crate builds only for Windows).
+ 
+ use crate::host::HostList;
++use std::cell::RefCell;
+ use std::collections::BTreeMap;
+ use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
+ use std::sync::{Mutex, OnceLock};
+@@ -87,6 +98,10 @@ const NAMES: usize = 64;
+ const FRAMES_KEPT: usize = 1024;
+ /// What the passes past [`NAMES`] go under.
+ const OTHER_PASSES: &str = "other passes";
++/// The calls of a frame kept apart; a frame's further calls are counted.
++const CALLS_KEPT: usize = 256;
++/// The frames looked through for a call some of whose lists have landed.
++const CALL_FRAMES: usize = 3;
+ 
+ /// The mark before the title's copies and resolves on the card. (A
+ /// static: `cardzones` tells kinds of work apart by the name's address.)
+@@ -139,26 +154,99 @@ fn on_init(on: &OnceLock<bool>) -> bool {
+ /// The draws, dispatches and copies recorded into a host list since its
+ /// reset (`cardzones::OnList`).
+ #[derive(Default)]
+-pub(crate) struct Counts([AtomicU32; 3]);
++pub(crate) struct Counts {
++    n: [AtomicU32; 3],
++    /// The `ExecuteCommandLists` call that carried the list (0: not
++    /// known) and the lists it carried ([`call`]).
++    call: AtomicU64,
++    carried: AtomicU32,
++}
+ 
+ impl Counts {
+     pub(crate) fn reset(&self) {
+-        for count in &self.0 {
++        for count in &self.n {
+             count.store(0, Ordering::Relaxed);
+         }
++        self.set_call(None);
+     }
+ 
+     /// Draws, dispatches, copies.
+     pub(crate) fn get(&self) -> [u32; 3] {
+-        [0, 1, 2].map(|i| self.0[i].load(Ordering::Relaxed))
++        [0, 1, 2].map(|i| self.n[i].load(Ordering::Relaxed))
++    }
++
++    /// The call that carried the list and the lists it carried, once known.
++    pub(crate) fn set_call(&self, call: Option<(u64, u32)>) {
++        let (id, carried) = call.unwrap_or((0, 0));
++        self.call.store(id, Ordering::Relaxed);
++        self.carried.store(carried, Ordering::Relaxed);
++    }
++
++    pub(crate) fn call(&self) -> Option<(u64, u32)> {
++        let id = self.call.load(Ordering::Relaxed);
++        (id != 0).then(|| (id, self.carried.load(Ordering::Relaxed)))
+     }
+ }
+ 
++/// `ExecuteCommandLists` calls numbered so far.
++static CALL: AtomicU64 = AtomicU64::new(0);
++
++thread_local! {
++    /// The lists of the calls this thread made for the submission it
++    /// sends: (list, call, lists the call carried).
++    static STAGED: RefCell<Vec<(usize, u64, u32)>> = const { RefCell::new(Vec::new()) };
++}
++
++/// The calls of lists sent and not landed, by list, for the thread that
++/// lands them ([`call_of`]). A list is a host list object: there are as
++/// many entries at most as the run has of those.
++static CALLS: Mutex<BTreeMap<usize, (u64, u32)>> = Mutex::new(BTreeMap::new());
++
++/// Before an `ExecuteCommandLists` call that carries `carried` lists,
++/// `lists` (their addresses), on the thread that sends a submission: the
++/// call is numbered and its lists remember it. From
++/// `crate::f7submit::execute`, with the variable set only.
++pub(crate) fn call(lists: impl Iterator<Item = usize>, carried: usize) {
++    let id = CALL.fetch_add(1, Ordering::Relaxed) + 1;
++    STAGED.with(|staged| staged.borrow_mut().extend(lists.map(|list| (list, id, carried as u32))));
++}
++
++/// The call this thread just sent `list` in, if it did: for a list of the
++/// layer's own, whose marks are not found by the list once it has landed.
++pub(crate) fn staged_call(list: usize) -> Option<(u64, u32)> {
++    STAGED.with(|staged| {
++        let mut staged = staged.borrow_mut();
++        let at = staged.iter().rposition(|&(sent, ..)| sent == list)?;
++        let (_, id, carried) = staged.swap_remove(at);
++        Some((id, carried))
++    })
++}
++
++/// Once this thread's submission is sent ahead: the calls of its other
++/// lists (the title's) are kept for their landing ([`call_of`]).
++pub(crate) fn calls_sent() {
++    STAGED.with(|staged| {
++        let mut staged = staged.borrow_mut();
++        if staged.is_empty() {
++            return;
++        }
++        let mut calls = CALLS.lock().unwrap_or_else(|e| e.into_inner());
++        for (list, id, carried) in staged.drain(..) {
++            calls.insert(list, (id, carried));
++        }
++    });
++}
++
++/// As `list` lands: the call that carried it, if it is known.
++pub(crate) fn call_of(list: usize) -> Option<(u64, u32)> {
++    CALLS.lock().unwrap_or_else(|e| e.into_inner()).remove(&list)
++}
++
+ /// A draw was recorded into `list` (any kind that runs on the host).
+ #[inline(always)]
+ pub(crate) fn drew(list: &HostList) {
+     if on() {
+-        list.zones.f7.0[0].fetch_add(1, Ordering::Relaxed);
++        list.zones.f7.n[0].fetch_add(1, Ordering::Relaxed);
+     }
+ }
+ 
+@@ -166,7 +254,7 @@ pub(crate) fn drew(list: &HostList) {
+ #[inline(always)]
+ pub(crate) fn dispatched(list: &HostList) {
+     if on() {
+-        list.zones.f7.0[1].fetch_add(1, Ordering::Relaxed);
++        list.zones.f7.n[1].fetch_add(1, Ordering::Relaxed);
+     }
+ }
+ 
+@@ -175,7 +263,7 @@ pub(crate) fn dispatched(list: &HostList) {
+ #[inline(always)]
+ pub(crate) fn title_copy(list: &HostList) {
+     if on() {
+-        list.zones.f7.0[2].fetch_add(1, Ordering::Relaxed);
++        list.zones.f7.n[2].fetch_add(1, Ordering::Relaxed);
+         crate::cardzones::own(list, COPIES);
+     }
+ }
+@@ -238,6 +326,8 @@ pub(crate) fn list_full() {
+ pub(crate) fn unread() {
+     if on() {
+         NOT_TAKEN[3].fetch_add(1, Ordering::Relaxed);
++        // (Nor do they say which call carried them.)
++        STAGED.with(|staged| staged.borrow_mut().clear());
+     }
+ }
+ 
+@@ -362,13 +452,17 @@ pub(crate) struct Heavy {
+     /// Its heaviest stretch: its mark's name and ticks. A list of the
+     /// layer's own is named by it.
+     top: (String, u64),
++    /// The `ExecuteCommandLists` call that carried it and the lists that
++    /// call carried, where known.
++    call: Option<(u64, u32)>,
+ }
+ 
+ impl Heavy {
+     fn said(&self, hz: u64) -> String {
++        let call = self.call.map_or(String::new(), |(id, carried)| format!(", in call {id} of {carried} lists"));
+         match self.index {
+             Some(index) => format!(
+-                "title list {index} of frame {} {:.1} ms ({} draws, {} dispatches, {} copies; {:.1} ms of it in \"{}\")",
++                "title list {index} of frame {} {:.1} ms ({} draws, {} dispatches, {} copies; {:.1} ms of it in \"{}\"{call})",
+                 self.frame,
+                 ms(self.ticks, hz),
+                 self.counts[0],
+@@ -377,11 +471,73 @@ impl Heavy {
+                 ms(self.top.1, hz),
+                 self.top.0,
+             ),
+-            None => format!("\"{}\" of frame {} {:.1} ms", self.top.0, self.frame, ms(self.ticks, hz)),
++            None => format!("\"{}\" of frame {} {:.1} ms{call}", self.top.0, self.frame, ms(self.ticks, hz)),
+         }
+     }
+ }
+ 
++/// One `ExecuteCommandLists` call, by its lists that were read.
++#[derive(Debug, Clone, PartialEq)]
++pub(crate) struct Call {
++    id: u64,
++    /// The frame its first list read was closed in.
++    frame: u64,
++    /// Lists the call carried, and those of them read.
++    carried: u32,
++    read: u32,
++    /// The first and the last timestamp kept of its lists, and the sum of
++    /// their stretches kept.
++    first: u64,
++    last: u64,
++    sum: u64,
++    /// Draws, dispatches, copies recorded into its lists read.
++    counts: [u32; 3],
++    /// The first and the last title list among them ([`Heavy::index`]).
++    titles: Option<(u32, u32)>,
++}
++
++impl Call {
++    /// From its first timestamp to its last.
++    fn span(&self) -> u64 {
++        self.last.saturating_sub(self.first)
++    }
++
++    fn said(&self, hz: u64) -> String {
++        let titles = match self.titles {
++            Some((first, last)) if first == last => format!("title list {first}"),
++            Some((first, last)) => format!("title lists {first} to {last}"),
++            None => "no title list".to_owned(),
++        };
++        format!(
++            "call {} of frame {} carrying {} lists {:.1} ms (its stretches {:.1}; {} lists read: {titles}, {} draws, {} \
++             dispatches, {} copies)",
++            self.id,
++            self.frame,
++            self.carried,
++            ms(self.span(), hz),
++            ms(self.sum, hz),
++            self.read,
++            self.counts[0],
++            self.counts[1],
++            self.counts[2],
++        )
++    }
++}
++
++/// Puts `call` among the [`HEAVIEST`] of `heavy`, the longest from first
++/// timestamp to last first. Of the calls that carried as many lists with
++/// the same title lists among them (the same call frame after frame) the
++/// heaviest is kept.
++fn keep_call(heavy: &mut Vec<Call>, call: Call) {
++    match heavy.iter_mut().find(|h| h.carried == call.carried && h.titles == call.titles) {
++        Some(same) if same.span() >= call.span() => {}
++        Some(same) => *same = call,
++        None => heavy.push(call),
++    }
++    heavy.sort_by_key(|h| std::cmp::Reverse(h.span()));
++    heavy.truncate(HEAVIEST);
++}
++
+ /// Puts `list` among the [`HEAVIEST`] of `heavy`, heaviest first. Of the
+ /// lists at one place with one heaviest stretch (the same list frame
+ /// after frame) the heaviest is kept, so the three are three lists.
+@@ -432,6 +588,12 @@ struct Frame {
+     /// Title lists and lists of the layer's own read.
+     lists: [u32; 2],
+     heavy: Vec<Heavy>,
++    /// Its `ExecuteCommandLists` calls with a list read ([`CALLS_KEPT`]
++    /// at most), the lists read of calls past those, and the lists read
++    /// whose call is not known.
++    calls: Vec<Call>,
++    calls_over: u32,
++    no_call: u32,
+ }
+ 
+ /// Frames summed up: what a line says.
+@@ -447,6 +609,15 @@ pub(crate) struct Totals {
+     sum: [u64; 2],
+     lists: [u64; 2],
+     heavy: Vec<Heavy>,
++    /// `ExecuteCommandLists` calls with a list read, the lists they
++    /// carried, the most one carried, the heaviest; lists read of calls
++    /// not kept apart, and lists read whose call is not known.
++    calls: u64,
++    carried: u64,
++    largest: u32,
++    heavy_calls: Vec<Call>,
++    calls_over: u64,
++    no_call: u64,
+     /// The frame line's count of frames presented, and its wait for the
+     /// card over them in ms.
+     presented: f64,
+@@ -473,6 +644,14 @@ impl Totals {
+         for list in f.heavy {
+             keep(&mut self.heavy, list);
+         }
++        self.calls += f.calls.len() as u64;
++        for call in f.calls {
++            self.carried += u64::from(call.carried);
++            self.largest = self.largest.max(call.carried);
++            keep_call(&mut self.heavy_calls, call);
++        }
++        self.calls_over += u64::from(f.calls_over);
++        self.no_call += u64::from(f.no_call);
+     }
+ 
+     fn add(&mut self, other: &Totals) {
+@@ -492,6 +671,14 @@ impl Totals {
+         for list in &other.heavy {
+             keep(&mut self.heavy, list.clone());
+         }
++        self.calls += other.calls;
++        self.carried += other.carried;
++        self.largest = self.largest.max(other.largest);
++        for call in &other.heavy_calls {
++            keep_call(&mut self.heavy_calls, call.clone());
++        }
++        self.calls_over += other.calls_over;
++        self.no_call += other.no_call;
+         self.presented += other.presented;
+         self.wait_ms += other.wait_ms;
+     }
+@@ -577,6 +764,21 @@ impl Totals {
+             self.lists[1],
+             heavy.join("; "),
+         ));
++        if self.calls != 0 {
++            let heavy: Vec<String> = self.heavy_calls.iter().map(|call| call.said(hz)).collect();
++            text.push_str(&format!(
++                "; ExecuteCommandLists calls with a list read: {:.1} a frame carrying {:.1} lists each, {} at most; the \
++                 heaviest from their first timestamp to their last: {}",
++                self.calls as f64 / self.frames as f64,
++                self.carried as f64 / self.calls as f64,
++                self.largest,
++                heavy.join("; "),
++            ));
++        }
++        text.push_str(&format!(
++            "; lists read with no call known: {}, and of calls past {CALLS_KEPT} a frame: {}",
++            self.no_call, self.calls_over,
++        ));
+         text
+     }
+ 
+@@ -611,6 +813,14 @@ impl Totals {
+             "GPU ms from a frame's first timestamp to its last",
+             (ms(self.span[0], hz) / self.spanned[0].max(1) as f64).round() as u64,
+         ));
++        if let Some(call) = self.heavy_calls.first() {
++            out.push((
++                "GPU ms of the heaviest ExecuteCommandLists call, first timestamp to last",
++                ms(call.span(), hz).round() as u64,
++            ));
++            out.push(("host lists the heaviest ExecuteCommandLists call carried", u64::from(call.carried)));
++            out.push(("host lists the largest ExecuteCommandLists call carried", u64::from(self.largest)));
++        }
+         out
+     }
+ }
+@@ -650,8 +860,19 @@ impl State {
+     /// A list has run on host queue `queue`: `names` are its marks' names
+     /// and `t` its timestamps, one for each mark and the close's. It was
+     /// closed in frame `frame`, with `counts` draws, dispatches and copies
+-    /// recorded into it. `hz`: the queue's ticks a second, if it gave them.
+-    pub(crate) fn land(&mut self, queue: usize, frame: u64, names: &[&str], t: &[u64], counts: [u32; 3], hz: Option<u64>) {
++    /// recorded into it. `call`: the `ExecuteCommandLists` call that
++    /// carried it and the lists that call carried, where known. `hz`: the
++    /// queue's ticks a second, if it gave them.
++    pub(crate) fn land(
++        &mut self,
++        queue: usize,
++        frame: u64,
++        names: &[&str],
++        t: &[u64],
++        counts: [u32; 3],
++        call: Option<(u64, u32)>,
++        hz: Option<u64>,
++    ) {
+         let Some(hz) = hz.filter(|&hz| hz != 0) else {
+             self.left[NO_CLOCK] += 1;
+             return;
+@@ -698,7 +919,45 @@ impl State {
+         if f.heavy.len() < HEAVIEST || f.heavy.last().is_some_and(|lightest| total > lightest.ticks) {
+             let name = if own { bucket(names[top.0]).1 } else { names[top.0] };
+             let index = (!own).then_some(f.lists[0]);
+-            keep(&mut f.heavy, Heavy { ticks: total, frame, index, counts, top: (name.to_owned(), top.1) });
++            keep(&mut f.heavy, Heavy { ticks: total, frame, index, counts, top: (name.to_owned(), top.1), call });
++        }
++        // Its call: one of this frame's or, where the call's lists were
++        // closed in more frames than one, of the frame its first was.
++        let title = (!own).then_some(f.lists[0]);
++        match call {
++            Some((id, carried)) => {
++                let known = self
++                    .frames
++                    .values_mut()
++                    .rev()
++                    .take(CALL_FRAMES)
++                    .find_map(|f| f.calls.iter_mut().rev().find(|call| call.id == id));
++                let of = match known {
++                    Some(of) => Some(of),
++                    None => {
++                        let f = self.frames.entry(frame).or_default();
++                        if f.calls.len() < CALLS_KEPT {
++                            f.calls.push(Call { id, frame, carried, read: 0, first, last, sum: 0, counts: [0; 3], titles: None });
++                            f.calls.last_mut()
++                        } else {
++                            f.calls_over += 1;
++                            None
++                        }
++                    }
++                };
++                if let Some(of) = of {
++                    of.read += 1;
++                    (of.first, of.last) = (of.first.min(first), of.last.max(last));
++                    of.sum += total;
++                    for (sum, count) in of.counts.iter_mut().zip(counts) {
++                        *sum += count;
++                    }
++                    if let Some(title) = title {
++                        of.titles = Some(of.titles.map_or((title, title), |(from, _)| (from, title)));
++                    }
++                }
++            }
++            None => self.frames.entry(frame).or_default().no_call += 1,
+         }
+         // With no line to sum them up the oldest frame goes to the period.
+         if self.frames.len() > FRAMES_KEPT
+@@ -746,10 +1005,10 @@ fn with_state<R>(f: impl FnOnce(&mut State) -> R) -> R {
+ /// From `cardzones::landed`, on the thread that lands flights: a list has
+ /// run ([`State::land`]). Both host queues count with the graphics
+ /// queue's frequency: they are queues of one device.
+-pub(crate) fn landed(queue: usize, frame: u64, names: &[&str], t: &[u64], counts: [u32; 3]) {
++pub(crate) fn landed(queue: usize, frame: u64, names: &[&str], t: &[u64], counts: [u32; 3], call: Option<(u64, u32)>) {
+     static HZ: OnceLock<Option<u64>> = OnceLock::new();
+     let hz = *HZ.get_or_init(|| crate::host::host_if_initialized().and_then(|host| host.graphics_timestamp_frequency()));
+-    with_state(|state| state.land(queue, frame, names, t, counts, hz));
++    with_state(|state| state.land(queue, frame, names, t, counts, call, hz));
+ }
+ 
+ /// Once a second, from the frame line: the second's `frames` and the ms
+@@ -895,12 +1154,13 @@ mod tests {
+             &[crate::cardzones::START, "draws 1280x720, 4 targets and depth", COPIES, "cs 01", "layer: upscaler (XeSS)"],
+             &[1000, 1002, 1602, 1610, 1700, 1710],
+             [4000, 7, 3],
++            None,
+             HZ,
+         );
+-        s.land(0, 1, &["layer: the present's copy"], &[1750, 1754], [0; 3], HZ);
++        s.land(0, 1, &["layer: the present's copy"], &[1750, 1754], [0; 3], None, HZ);
+         // Frame 2: two title lists, the second the heavier.
+-        s.land(0, 2, &[crate::cardzones::START, "draws 640x360, depth only"], &[2000, 2001, 2101], [900, 0, 0], HZ);
+-        s.land(0, 2, &[crate::cardzones::START, "cs 02"], &[2200, 2203, 2903], [0, 12, 0], HZ);
++        s.land(0, 2, &[crate::cardzones::START, "draws 640x360, depth only"], &[2000, 2001, 2101], [900, 0, 0], None, HZ);
++        s.land(0, 2, &[crate::cardzones::START, "cs 02"], &[2200, 2203, 2903], [0, 12, 0], None, HZ);
+         s
+     }
+ 
+@@ -950,7 +1210,7 @@ mod tests {
+         // Frame 2 may still have lists in the air.
+         assert_eq!(s.take(2).frames, 1);
+         // A list of frame 1 that lands late goes to the oldest frame open.
+-        s.land(0, 1, &["layer: texture uploads"], &[2950, 2960], [0; 3], HZ);
++        s.land(0, 1, &["layer: texture uploads"], &[2950, 2960], [0; 3], None, HZ);
+         let t = s.take(3);
+         assert_eq!(t.frames, 1);
+         assert_eq!(t.span, [960, 0]);
+@@ -961,12 +1221,12 @@ mod tests {
+     fn bad_lists_are_left_out_and_counted_and_nothing_divides_by_zero() {
+         let mut s = State::default();
+         // No frequency, a frequency of zero.
+-        s.land(0, 1, &["cs 01"], &[10, 20], [0; 3], None);
+-        s.land(0, 1, &["cs 01"], &[10, 20], [0; 3], Some(0));
++        s.land(0, 1, &["cs 01"], &[10, 20], [0; 3], None, None);
++        s.land(0, 1, &["cs 01"], &[10, 20], [0; 3], None, Some(0));
+         // Nothing written; timestamps that are not one more than the marks.
+-        s.land(0, 1, &["cs 01", "cs 02"], &[0, 0, 0], [0; 3], HZ);
+-        s.land(0, 1, &["cs 01"], &[10, 20, 30], [0; 3], HZ);
+-        s.land(0, 1, &[], &[], [0; 3], HZ);
++        s.land(0, 1, &["cs 01", "cs 02"], &[0, 0, 0], [0; 3], None, HZ);
++        s.land(0, 1, &["cs 01"], &[10, 20, 30], [0; 3], None, HZ);
++        s.land(0, 1, &[], &[], [0; 3], None, HZ);
+         assert_eq!(s.left, [2, 1, 2]);
+         assert_eq!(s.dropped, [2, 0, 0]);
+         let t = s.take(2);
+@@ -976,7 +1236,7 @@ mod tests {
+         assert!(t.figures(0, &mut Vec::new()).is_empty());
+         // A list on the compute queue alone gives the graphics queue no
+         // span, and the line still reckons.
+-        s.land(1, 5, &["cs 01"], &[10, 30], [0, 1, 0], HZ);
++        s.land(1, 5, &["cs 01"], &[10, 30], [0, 1, 0], None, HZ);
+         let t = s.take(6);
+         assert_eq!((t.spanned, t.span, t.unattributed()), ([0, 1], [0, 20], 0));
+         assert!(t.said(1000).contains("on the compute queue from first to last 20.0 ms"));
+@@ -986,7 +1246,7 @@ mod tests {
+     #[test]
+     fn a_list_of_passes_only_is_the_layers_own_and_named_by_its_heaviest() {
+         let mut s = State::default();
+-        s.land(0, 1, &["mesh emulation prepare", "mesh compute: a pipeline"], &[100, 110, 190], [3, 0, 0], HZ);
++        s.land(0, 1, &["mesh emulation prepare", "mesh compute: a pipeline"], &[100, 110, 190], [3, 0, 0], None, HZ);
+         let t = s.take(2);
+         assert_eq!(t.lists, [0, 1]);
+         assert_eq!(t.heavy[0].index, None);
+@@ -1000,9 +1260,9 @@ mod tests {
+         let mut s = State::default();
+         for frame in 1..=4 {
+             let at = frame * 10_000;
+-            s.land(0, frame, &[crate::cardzones::START, "cs 01"], &[at, at + 1, at + 500 + frame], [0, 9, 0], HZ);
+-            s.land(0, frame, &[crate::cardzones::START, "draws 64x64, 1 target"], &[at + 600, at + 601, at + 650], [5, 0, 0], HZ);
+-            s.land(0, frame, &["layer: the present's copy"], &[at + 700, at + 702], [0; 3], HZ);
++            s.land(0, frame, &[crate::cardzones::START, "cs 01"], &[at, at + 1, at + 500 + frame], [0, 9, 0], None, HZ);
++            s.land(0, frame, &[crate::cardzones::START, "draws 64x64, 1 target"], &[at + 600, at + 601, at + 650], [5, 0, 0], None, HZ);
++            s.land(0, frame, &["layer: the present's copy"], &[at + 700, at + 702], [0; 3], None, HZ);
+         }
+         let t = s.take(5);
+         let heavy: Vec<(u64, u64, Option<u32>)> = t.heavy.iter().map(|h| (h.ticks, h.frame, h.index)).collect();
+@@ -1025,10 +1285,99 @@ mod tests {
+     fn frames_no_line_summed_up_do_not_pile_up() {
+         let mut s = State::default();
+         for frame in 1..=(FRAMES_KEPT as u64 + 10) {
+-            s.land(0, frame, &["cs 01"], &[frame * 100, frame * 100 + 7], [0, 1, 0], HZ);
++            s.land(0, frame, &["cs 01"], &[frame * 100, frame * 100 + 7], [0, 1, 0], None, HZ);
+         }
+         assert_eq!(s.frames.len(), FRAMES_KEPT);
+         assert_eq!(s.period.frames, 10);
+         assert_eq!(s.take(u64::MAX).title[1], 7 * (FRAMES_KEPT as u64 + 10));
+     }
++
++    #[test]
++    fn a_call_is_summed_from_its_lists_and_the_heaviest_are_named() {
++        let mut s = State::default();
++        // Call 7 carried 39 lists; three of them are read: a prelude of
++        // the layer's own and two title lists.
++        s.land(0, 1, &["layer: preludes"], &[1000, 1002], [0; 3], Some((7, 39)), HZ);
++        s.land(0, 1, &[crate::cardzones::START, "draws 64x64, 1 target"], &[1010, 1011, 1500], [40, 0, 2], Some((7, 39)), HZ);
++        s.land(0, 1, &[crate::cardzones::START, "cs 01"], &[1500, 1501, 1760], [0, 3, 0], Some((7, 39)), HZ);
++        // Call 8 carried the present's copy alone; one list says no call.
++        s.land(0, 1, &["layer: the present's copy"], &[1800, 1804], [0; 3], Some((8, 1)), HZ);
++        s.land(0, 1, &["layer: texture uploads"], &[990, 995], [0; 3], None, HZ);
++        let t = s.take(2);
++        assert_eq!((t.calls, t.carried, t.largest, t.no_call, t.calls_over), (2, 40, 39, 1, 0));
++        let heaviest = &t.heavy_calls[0];
++        assert_eq!((heaviest.id, heaviest.frame, heaviest.carried, heaviest.read), (7, 1, 39, 3));
++        assert_eq!((heaviest.span(), heaviest.sum), (760, 2 + 490 + 260));
++        assert_eq!((heaviest.counts, heaviest.titles), ([40, 3, 2], Some((1, 2))));
++        assert_eq!((t.heavy_calls[1].id, t.heavy_calls[1].titles), (8, None));
++        let text = t.said(1000);
++        assert!(text.contains("ExecuteCommandLists calls with a list read: 2.0 a frame carrying 20.0 lists each, 39 at most"), "{text}");
++        assert!(
++            text.contains(
++                "call 7 of frame 1 carrying 39 lists 760.0 ms (its stretches 752.0; 3 lists read: title lists 1 to 2, 40 \
++                 draws, 3 dispatches, 2 copies)"
++            ),
++            "{text}"
++        );
++        assert!(text.contains("call 8 of frame 1 carrying 1 lists 4.0 ms (its stretches 4.0; 1 lists read: no title list"), "{text}");
++        assert!(text.contains("copies; 489.0 ms of it in \"draws 64x64, 1 target\", in call 7 of 39 lists)"), "{text}");
++        assert!(text.contains("lists read with no call known: 1, and of calls past 256 a frame: 0"), "{text}");
++        let mut names = Vec::new();
++        let figures = t.figures(1000, &mut names);
++        assert!(figures.contains(&("GPU ms of the heaviest ExecuteCommandLists call, first timestamp to last", 760)));
++        assert!(figures.contains(&("host lists the heaviest ExecuteCommandLists call carried", 39)));
++        assert!(figures.contains(&("host lists the largest ExecuteCommandLists call carried", 39)));
++    }
++
++    #[test]
++    fn a_call_is_one_where_its_lists_were_closed_in_two_frames() {
++        let mut s = State::default();
++        s.land(0, 1, &["cs 01"], &[100, 150], [0, 1, 0], Some((3, 2)), HZ);
++        s.land(0, 2, &["cs 02"], &[150, 400], [0, 1, 0], Some((3, 2)), HZ);
++        let t = s.take(3);
++        assert_eq!((t.frames, t.calls, t.carried), (2, 1, 2));
++        assert_eq!((t.heavy_calls[0].frame, t.heavy_calls[0].read, t.heavy_calls[0].span()), (1, 2, 300));
++    }
++
++    #[test]
++    fn a_frame_keeps_so_many_calls_apart_and_counts_the_lists_of_the_rest() {
++        let mut s = State::default();
++        for call in 1..=CALLS_KEPT as u64 + 2 {
++            s.land(0, 1, &["cs 01"], &[call * 10, call * 10 + 5], [0, 1, 0], Some((call, 1)), HZ);
++        }
++        let t = s.take(2);
++        assert_eq!((t.calls, t.calls_over, t.heavy_calls.len()), (CALLS_KEPT as u64, 2, HEAVIEST));
++    }
++
++    #[test]
++    fn a_list_knows_its_call_until_it_is_taken_into_use_again() {
++        let counts = Counts::default();
++        assert_eq!(counts.call(), None);
++        counts.set_call(Some((5, 12)));
++        assert_eq!(counts.call(), Some((5, 12)));
++        counts.reset();
++        assert_eq!(counts.call(), None);
++    }
++
++    #[test]
++    fn a_call_numbers_its_lists_for_the_thread_that_sent_them_and_for_their_landing() {
++        // (Addresses no other test names: the calls kept are the run's.)
++        let (a, b, c) = (0xF7_0001_usize, 0xF7_0002, 0xF7_0003);
++        call([a, b].into_iter(), 2);
++        let first = staged_call(a).expect("staged");
++        assert_eq!(first.1, 2);
++        assert_eq!(staged_call(a), None);
++        call([c].into_iter(), 1);
++        calls_sent();
++        assert_eq!(staged_call(b), None);
++        assert_eq!(call_of(b), Some(first));
++        assert_eq!(call_of(b), None);
++        let second = call_of(c).expect("kept");
++        assert!(second.0 > first.0 && second.1 == 1);
++        // A submission waited for at once keeps none.
++        call([a].into_iter(), 1);
++        STAGED.with(|staged| staged.borrow_mut().clear());
++        calls_sent();
++        assert_eq!(call_of(a), None);
++    }
+ }
+diff --git a/crates/larp-gpu/src/f7submit.rs b/crates/larp-gpu/src/f7submit.rs
+index 174370f..fd3019f 100644
+--- a/crates/larp-gpu/src/f7submit.rs
++++ b/crates/larp-gpu/src/f7submit.rs
+@@ -39,6 +39,10 @@
+ //! already (the groups a value write ends, `LARP_SEND_AS_PREPARED`), so
+ //! its lists do not lean on one call.
+ //!
++//! **For `LARP_F7_GPU_TIMES`**, set or not: each call made here is
++//! numbered with its lists (`crate::f7gputime::call`), so that the time
++//! between timestamps can be said by call.
++//!
+ //! **Counted** with the variable set: the calls asked for, their lists,
+ //! the most lists of one, the calls split and the calls made, in a line
+ //! every 5 s in which a call was made ([`said_of`]).
+@@ -46,6 +50,7 @@
+ use std::sync::atomic::{AtomicU64, Ordering};
+ use std::sync::{Mutex, OnceLock};
+ use windows::Win32::Graphics::Direct3D12::{ID3D12CommandList, ID3D12CommandQueue};
++use windows::core::Interface;
+ 
+ /// The most N may be.
+ pub(crate) const MOST: usize = 64;
+@@ -66,22 +71,23 @@ pub(crate) fn a_call(lists: usize, most: usize) -> usize {
+     if most == 0 || lists <= most { lists.max(1) } else { most }
+ }
+ 
+-/// The most lists a call names (0: no limit; read once, said once).
++/// The most lists a call names (0: no limit; read once, said once), and
++/// whether `LARP_F7_GPU_TIMES` is set: one read for both at a call.
+ #[inline(always)]
+-pub(crate) fn most() -> usize {
+-    static MOST: OnceLock<usize> = OnceLock::new();
+-    if let Some(&most) = MOST.get() {
+-        return most;
++pub(crate) fn switches() -> (usize, bool) {
++    static SWITCHES: OnceLock<(usize, bool)> = OnceLock::new();
++    if let Some(&switches) = SWITCHES.get() {
++        return switches;
+     }
+-    most_init(&MOST)
++    switches_init(&SWITCHES)
+ }
+ 
+ #[cold]
+ #[inline(never)]
+-fn most_init(most: &OnceLock<usize>) -> usize {
+-    *most.get_or_init(|| {
++fn switches_init(switches: &OnceLock<(usize, bool)>) -> (usize, bool) {
++    *switches.get_or_init(|| {
+         let value = std::env::var("LARP_F7_SUBMIT_LISTS").ok();
+-        match most_from(value.as_deref()) {
++        let most = match most_from(value.as_deref()) {
+             Some(0) => 0,
+             Some(most) => {
+                 tracing::info!(
+@@ -95,7 +101,8 @@ fn most_init(most: &OnceLock<usize>) -> usize {
+                 tracing::warn!(?value, "submit lists: LARP_F7_SUBMIT_LISTS takes a number from 1 to {MOST}; it stays off");
+                 0
+             }
+-        }
++        };
++        (most, crate::f7gputime::on())
+     })
+ }
+ 
+@@ -147,21 +154,28 @@ fn line(most: usize) {
+ /// As for `crate::residency::execute`.
+ #[inline(always)]
+ pub(crate) unsafe fn execute(queue: &ID3D12CommandQueue, lists: &[Option<ID3D12CommandList>], order: Option<&Mutex<u64>>) {
+-    let most = most();
+-    if most == 0 {
++    let (most, times) = switches();
++    if most == 0 && !times {
+         // SAFETY: the caller's.
+         return unsafe { crate::residency::execute(queue, lists) };
+     }
+     // SAFETY: the caller's.
+-    unsafe { execute_counted(most, queue, lists, order) }
++    unsafe { execute_counted(most, times, queue, lists, order) }
+ }
+ 
+-/// [`execute`] with the variable set.
++/// [`execute`] with a variable set: this one (`most` not 0), or
++/// `LARP_F7_GPU_TIMES` (`times`), for which each call is numbered.
+ ///
+ /// # Safety
+ /// As for `crate::residency::execute`.
+ #[inline(never)]
+-unsafe fn execute_counted(most: usize, queue: &ID3D12CommandQueue, lists: &[Option<ID3D12CommandList>], order: Option<&Mutex<u64>>) {
++unsafe fn execute_counted(
++    most: usize,
++    times: bool,
++    queue: &ID3D12CommandQueue,
++    lists: &[Option<ID3D12CommandList>],
++    order: Option<&Mutex<u64>>,
++) {
+     count(ASKED, 1);
+     count(LISTS, lists.len() as u64);
+     count(LARGEST, lists.len() as u64);
+@@ -176,11 +190,16 @@ unsafe fn execute_counted(most: usize, queue: &ID3D12CommandQueue, lists: &[Opti
+         // (No list: one call, as it was.)
+         for part in lists.chunks(each).chain(lists.is_empty().then_some(lists)) {
+             count(MADE, 1);
++            if times {
++                crate::f7gputime::call(part.iter().flatten().map(|list| list.as_raw() as usize), part.len());
++            }
+             // SAFETY: the caller's; a part of its lists, in their order.
+             unsafe { crate::residency::execute(queue, part) };
+         }
+     }
+-    line(most);
++    if most != 0 {
++        line(most);
++    }
+ }
+ 
+ /// The line's text for the counters `n`.
+-- 
+2.43.0
+

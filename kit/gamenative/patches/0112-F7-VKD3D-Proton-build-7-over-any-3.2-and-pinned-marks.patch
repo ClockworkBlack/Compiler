@@ -1,4 +1,4 @@
-From d7daa81c9a1bad664e1c7462f91d8e37efc6315d Mon Sep 17 00:00:00 2001
+From 8c34d964bdab5e0fa0ef34434936cc3d582bd0ae Mon Sep 17 00:00:00 2001
 From: f7-kit <f7-kit@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 08:46:23 +0000
 Subject: [PATCH] F7: VKD3D-Proton build 7 over any 3.2, and pinned marks keep
@@ -17,11 +17,11 @@ in the environment editor.
 ---
  app/build.gradle.kts                          |  4 +--
  .../main/java/app/gamenative/f7/F7EnvRules.kt |  2 ++
- .../app/gamenative/f7/F7GamescopeRules.kt     | 20 ++++++++++++++-
+ .../app/gamenative/f7/F7GamescopeRules.kt     | 18 ++++++++++++-
  .../java/app/gamenative/f7/F7GraphicsRules.kt | 25 +++++++++++--------
  .../app/gamenative/f7/F7GamescopeRulesTest.kt | 18 +++++++++++++
  .../app/gamenative/f7/F7GraphicsRulesTest.kt  | 19 +++++++-------
- 6 files changed, 65 insertions(+), 23 deletions(-)
+ 6 files changed, 63 insertions(+), 23 deletions(-)
 
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
 index e683796..28a5d9a 100644
@@ -52,7 +52,7 @@ index e4c7112..add7589 100644
          "LARP_F7_DIRECT" -> "read by the F7 runner f7.5 or newer: 1 lets the GPU use the game's loose memory in place of the runner's copies, 2 the game's buffers as well; with a driver that lacks the host-memory import (F7mem1k has it) the runner keeps its copies and says so in its log (untested)"
          "LARP_F7_DIRECT_HEAP" -> "read by the F7 runner f7.5 or newer, on its own (LARP_F7_DIRECT need not be set): 1 uses the fed graphics heap in place, what shaders write through it treated as today; 2 also tells every shader write to the runner when its submission lands, more exact but the GPU's queues may wait for each other: only if 1 shows wrong pictures (untested)"
 diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
-index b4859f2..80dd12d 100644
+index 03ce026..117aa6b 100644
 --- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
 @@ -339,7 +339,20 @@ object F7GamescopeRules {
@@ -77,16 +77,7 @@ index b4859f2..80dd12d 100644
      }
  
      /**
-@@ -363,6 +376,8 @@ object F7GamescopeRules {
-         "d06260a231cd0fbf8619f12575468a7ca5d8a9fd" to "477940b5621f205cd36cd817f3dc54ee13242f69",
-         "5bc20ca2195912c25ae7c1813f14479c429ba682" to "477940b5621f205cd36cd817f3dc54ee13242f69",
-         "81a0054b3b696613c70f1a02f38e1bc538e2485f" to "477940b5621f205cd36cd817f3dc54ee13242f69",
-+        // F7mem6census (run 29, 17 Dec): pinned, but its meta.json declares no ID; from F7mem7names on it does (1.4.27)
-+        "a5f78ea12faf7a9425ee09248bc01ff2f70f1d7a" to "477940b5621f205cd36cd817f3dc54ee13242f69",
-     )
- 
-     /**
-@@ -374,6 +389,9 @@ object F7GamescopeRules {
+@@ -376,6 +389,9 @@ object F7GamescopeRules {
      val PINNED_D3D12CORE = mapOf(
          "7aa1b0c61a3225e8" to "b25840518ce09356",
          "2d27dc206bd7b8f4" to "a4d1feb4bee5e11d",
@@ -160,10 +151,10 @@ index c0203d9..637b987 100644
      }
  
 diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
-index 1769f1a..b0e3fb3 100644
+index 9eebdd9..10d7488 100644
 --- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
 +++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
-@@ -205,6 +205,24 @@ class F7GamescopeRulesTest {
+@@ -207,6 +207,24 @@ class F7GamescopeRulesTest {
          assertNull(F7GamescopeRules.cacheBuildId(null, "{\"tuBuildId\": \"xyz\"}"))
      }
  

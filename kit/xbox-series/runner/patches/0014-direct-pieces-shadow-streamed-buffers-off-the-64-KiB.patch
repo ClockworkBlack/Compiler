@@ -1,0 +1,794 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 04:34:10 +0000
+Subject: [PATCH 14/19] direct, pieces, shadow: streamed buffers off the 64 KiB
+ line in place through their span, by variable (F7)
+
+LARP_F7_DIRECT_SPAN=1 (off unless set; it acts only with LARP_F7_DIRECT
+and LARP_F7_DIRECT_PIECES, and says so once if they are not set). With
+it unset nothing changes beyond one load of the switch where the title
+makes a buffer.
+
+With LARP_F7_DIRECT_PIECES a streamed buffer is title memory in place
+only if it starts on 64 KiB: a host heap, and the buffer placed in it,
+begin on that line. On the phone 4,458 buffers of 64 KiB or more kept
+their pieces for that reason alone. With the new switch such a buffer is
+served through its enclosing span: one heap and one buffer over the
+64 KiB lines that hold it, the start rounded down and the end rounded
+up. The span is registered as the buffer in place, and the title's
+buffer lies its start modulo 64 KiB into it. Every ask for its addresses
+finds the span by address and takes that offset, exactly as an ask for a
+buffer made inside one already in place does, so vertex and index
+views, root views and table views need no second path.
+
+The span's head and tail, less than 64 KiB each, are other title data
+of the same block of the pager's. What keeps them safe:
+
+Every test a heap's opening makes is made of the whole span: every page
+committed, readable and writable, of one kind, inside the pager's arena,
+none of it the GPU's, and no page of loaded textures given up in it. The
+two limits count the span's bytes.
+
+A buffer made for programs to write gets no span and keeps its piece.
+A buffer made later over bytes of the span uses the span's registration
+only inside the bytes of the buffer the span was made for (another
+object over the same bytes, the compute graph's buffer over its
+source's); one in the head or the tail keeps its piece, as before.
+
+The heap is registered over the span, so the hooks that already tell of
+a block given back, a decommit or pages given up mark it when any page
+of the span goes, before the pages do; the pager's note of a range taken
+back ends the span's registration, which begins in the same block.
+Loaded textures' pages under the head and the tail are spared while the
+span holds its heap, as those under a buffer's last line are, and
+counted with them.
+
+With the switch on no heap is opened over a page another live heap
+holds: a range that lies whole in a live heap is served from it, and one
+a live heap holds part of keeps its piece. This holds for buffers on
+the line too, and is why one making at a time looks at the heaps and
+opens. Two buffers one after the other, where the first ends in the
+line the second begins in, so share that line: the second keeps its
+piece. The session watch counts both cases, so a run shows how many
+bytes the rule costs.
+
+A spanned buffer has to start on 16 bytes, the longest element of a
+buffer format and the grid of a raw view: a typed view at its start is
+then on its elements in the span's buffer for every element of 16 bytes
+or less that is a power of two. Others keep their piece, counted.
+
+In the minute's line: "streamed buffers served through a span" and its
+bytes, "span bytes pinned beyond the buffers", the same three "now",
+"spans refused" and its bytes, then by reason ("spans refused: a heap
+open over part of the span", "... made for programs to write", "...
+start not on 16 bytes", "... loaded textures' pages given up there",
+"... outside the arena", and the heap opening's own reasons), and
+"streamed buffers on 64 KiB kept as pieces: a heap open over part of
+them". In the pieces' own counts a span refused for its start is under
+"not on 64 KiB" and one a live heap holds part of under "the GPU's
+memory".
+
+The variable is added to those that describe no pipeline.
+
+Untested: nothing here has run. The span's arithmetic, the rule for
+what a buffer itself refuses, the rule for a heap over part of a range
+and the table of buffers in place have unit tests.
+---
+ crates/larp-gpu/src/direct.rs            | 527 ++++++++++++++++++++++-
+ crates/larp-gpu/src/pieces.rs            |   3 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   2 +
+ crates/larp-gpu/src/shadow.rs            |  22 +-
+ 4 files changed, 551 insertions(+), 3 deletions(-)
+
+diff --git a/crates/larp-gpu/src/direct.rs b/crates/larp-gpu/src/direct.rs
+index 9917538..57db1a8 100644
+--- a/crates/larp-gpu/src/direct.rs
++++ b/crates/larp-gpu/src/direct.rs
+@@ -25,6 +25,10 @@
+ //! card's, 2: it is declared and told; any other value is off) and
+ //! `LARP_F7_DIRECT_PIECES=1` (memory in the pager's arena, streamed
+ //! geometry's, which needs `LARP_F7_DIRECT` too).
++//! `LARP_F7_DIRECT_SPAN=1` (opt-in, default off; it needs the two before
++//! it): a streamed buffer that does not start on 64 KiB is served through
++//! the 64 KiB lines that hold it, one heap and one buffer over them, the
++//! title's buffer some way into it ([`enclosing`], [`open_span`]).
+ //! The fed heap in place cannot follow a remap inside it: the first ends
+ //! the run with an error line, unless `LARP_F7_DIRECT_HEAP_REMAP=go` is
+ //! set ([`remap_ends`]).
+@@ -880,6 +884,11 @@ pub(crate) struct Streamed {
+     objects: std::collections::BTreeMap<usize, (u64, usize)>,
+     /// The longest registration there was.
+     longest: u64,
++    /// F7 (f7.6 span): of the registrations over an enclosing span
++    /// ([`Streamed::add_span`]), the bytes of the buffer each was made for,
++    /// as (start, end): the rest of the span, before and after them, is
++    /// other title data that the span only pins.
++    own: std::collections::BTreeMap<(u64, usize), (u64, u64)>,
+ }
+ 
+ impl Streamed {
+@@ -889,6 +898,7 @@ impl Streamed {
+             lost: std::collections::BTreeSet::new(),
+             objects: std::collections::BTreeMap::new(),
+             longest: 0,
++            own: std::collections::BTreeMap::new(),
+         }
+     }
+ 
+@@ -899,16 +909,53 @@ impl Streamed {
+ 
+     /// The innermost registration that holds `[start, end)`, among the 64
+     /// that begin at or below `start` (as `crate::shadow` finds a title
+-    /// buffer). Not one that lost its heap.
++    /// buffer). Not one that lost its heap. (F7, f7.6 span: and of one over
++    /// an enclosing span only where its own buffer's bytes hold the range,
++    /// [`Streamed::shares`].)
+     pub(crate) fn holder(&self, start: u64, end: u64) -> Option<(u64, usize)> {
+         self.entries
+             .range(..=(start, usize::MAX))
+             .rev()
+             .take(64)
+-            .find(|(key, e)| e.0 >= end && !self.lost.contains(key))
++            .find(|(key, e)| e.0 >= end && !self.lost.contains(key) && self.shares(key, start, end))
+             .map(|(key, _)| *key)
+     }
+ 
++    /// F7 (f7.6 span): whether the registration `key`, which holds
++    /// `[start, end)`, may be used by a buffer made over that range. One
++    /// over its buffer's own range on 64 KiB: always, as before. One over
++    /// an enclosing span: only inside the bytes of the buffer it was made
++    /// for. The head and the tail of a span belong to other title data; a
++    /// buffer made there keeps its piece, so that one made for programs to
++    /// write is never given those bytes through the span, and the span
++    /// does not live on for a neighbour's sake.
++    fn shares(&self, key: &(u64, usize), start: u64, end: u64) -> bool {
++        self.own.get(key).is_none_or(|own| own.0 <= start && end <= own.1)
++    }
++
++    /// F7 (f7.6 span): [`Streamed::add`] for a buffer served through its
++    /// enclosing span `[start, end)`, on 64 KiB at both ends; `own`: the
++    /// buffer's own bytes in it, as (start, end).
++    pub(crate) fn add_span(&mut self, object: usize, start: u64, end: u64, own: (u64, u64)) {
++        self.add(object, start, end);
++        self.own.insert((start, object), own);
++    }
++
++    /// F7 (f7.6 span): the registrations over an enclosing span that hold
++    /// their heap: how many, the bytes of their own buffers, and the bytes
++    /// of their spans beyond those (head and tail).
++    pub(crate) fn spanned(&self) -> [u64; 3] {
++        let mut out = [0; 3];
++        for (key, own) in &self.own {
++            let Some(entry) = self.entries.get(key).filter(|_| !self.lost.contains(key)) else { continue };
++            let bytes = own.1.saturating_sub(own.0);
++            out[0] += 1;
++            out[1] += bytes;
++            out[2] += entry.0.saturating_sub(key.0).saturating_sub(bytes);
++        }
++        out
++    }
++
+     /// Whether a registration holds `[start, end)`, one that lost its heap
+     /// or not: its title buffer answers for those addresses either way.
+     pub(crate) fn registered(&self, start: u64, end: u64) -> bool {
+@@ -934,6 +981,8 @@ impl Streamed {
+         let users = self.entries.get(&(start, object)).map_or(0, |e| e.1);
+         self.entries.insert((start, object), (end, users + 1));
+         self.lost.remove(&(start, object));
++        // (F7, f7.6 span: over its own range, unless [`Streamed::add_span`] says otherwise next.)
++        self.own.remove(&(start, object));
+         self.objects.insert(object, (start, object));
+         self.longest = self.longest.max(end.saturating_sub(start));
+     }
+@@ -961,6 +1010,7 @@ impl Streamed {
+         }
+         self.entries.remove(&key);
+         self.lost.remove(&key);
++        self.own.remove(&key);
+         Some(key)
+     }
+ 
+@@ -974,6 +1024,7 @@ impl Streamed {
+         for key in &keys {
+             self.entries.remove(key);
+             self.lost.remove(key);
++            self.own.remove(key);
+         }
+         self.objects.retain(|_, key| !(from <= key.0 && key.0 < to));
+         keys.len()
+@@ -995,6 +1046,102 @@ impl Streamed {
+     }
+ }
+ 
++// F7 (f7.6 span): `LARP_F7_DIRECT_SPAN`, its rules; they call nothing of
++// the system, and the unit tests run them. A streamed buffer that does not
++// start on 64 KiB cannot have a heap over its own range ([`span`]). It is
++// served through its enclosing span instead: one heap, and one buffer, over
++// the 64 KiB lines that hold it, registered as the buffer in place
++// ([`Streamed::add_span`]); the title's buffer lies `start % 64 KiB` into
++// it, and is found there by address as a buffer made inside one already in
++// place is, so vertex and index views, root views and table views take the
++// offset the same way. The span's head and tail are other title data of
++// the same block of the pager's: the heap pins them, and no buffer made
++// there is given them through the span ([`Streamed::shares`]).
++
++/// A spanned buffer starts on this many bytes: its place in the host
++/// buffer is `start % 64 KiB`, and a typed view's first element has to be
++/// a whole number of elements into the buffer. 16 bytes is the longest
++/// element a buffer format has, and the grid a raw view begins on; a piece
++/// lies on 256 bytes, a buffer in place on its own range at byte 0.
++const SPAN_STEP: u64 = 16;
++
++/// The 64 KiB lines that hold `[start, start + len)`, as (start, bytes):
++/// the start rounded down, the end rounded up. `None` for an empty range
++/// and one that does not fit the address space. For a start on the line it
++/// is [`span`].
++pub(crate) fn enclosing(start: u64, len: u64) -> Option<(u64, u64)> {
++    if len == 0 {
++        return None;
++    }
++    let base = start - start % LINE;
++    let end = start.checked_add(len)?.checked_next_multiple_of(LINE)?;
++    Some((base, end - base))
++}
++
++/// Why a buffer of streamed memory that does not start on 64 KiB, and is
++/// not shorter than `LARP_F7_DIRECT_MIN_KB`, is not served through its
++/// enclosing span: it keeps its piece.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum NoSpan {
++    /// No heap was opened over the span: [`open`]'s reason, asked of the
++    /// whole span (every page committed, readable and writable, of one
++    /// kind, the limits with the span's bytes).
++    Refused(Refusal),
++    /// It is made for unordered access: programs would write through a
++    /// buffer that also shows the bytes before and after it.
++    Written,
++    /// It does not start on [`SPAN_STEP`] bytes.
++    OffStep,
++    /// Its span does not fit the address space, or leaves the pager's
++    /// arena.
++    Outside,
++    /// The span holds pages of loaded textures that were given up
++    /// ([`given_up`]), in the buffer or beside it.
++    GivenUp,
++    /// A live heap holds part of the span and not all of it
++    /// ([`meets_part`]): a second heap would pin those pages twice.
++    Partly,
++}
++
++/// How many reasons [`NoSpan`] counts: the refusals, then its own five.
++const NO_SPANS: usize = REFUSALS + 5;
++
++impl NoSpan {
++    fn index(self) -> usize {
++        match self {
++            NoSpan::Refused(refusal) => refusal.index().unwrap_or(REFUSALS - 1),
++            NoSpan::Written => REFUSALS,
++            NoSpan::OffStep => REFUSALS + 1,
++            NoSpan::Outside => REFUSALS + 2,
++            NoSpan::GivenUp => REFUSALS + 3,
++            NoSpan::Partly => REFUSALS + 4,
++        }
++    }
++}
++
++/// The enclosing span of the buffer `[start, start + len)`, `written`:
++/// made for unordered access; or why it gets none, as far as the buffer
++/// itself says. What the pages, the pager and the live heaps say comes
++/// after ([`open_span`]).
++pub(crate) fn span_for(start: u64, len: u64, written: bool) -> Result<(u64, u64), NoSpan> {
++    if written {
++        return Err(NoSpan::Written);
++    }
++    if !start.is_multiple_of(SPAN_STEP) {
++        return Err(NoSpan::OffStep);
++    }
++    enclosing(start, len).ok_or(NoSpan::Outside)
++}
++
++/// Whether the heap over `[heap, heap + bytes)` holds part of `[base, base
++/// + size)` and not all of it (both on 64 KiB). All of it: the range is
++/// served from that heap ([`within`], [`open`]). None of it: the two are
++/// apart. Part of it: a heap over the range would pin the shared pages a
++/// second time, and with `LARP_F7_DIRECT_SPAN` it is not opened.
++pub(crate) fn meets_part(base: u64, size: u64, heap: u64, bytes: u64) -> bool {
++    heap < base.saturating_add(size) && base < heap.saturating_add(bytes) && within(base, size, heap, bytes).is_none()
++}
++
+ // Stage 3's part of the system.
+ 
+ /// Why a buffer of streamed memory kept its piece with the switch on.
+@@ -1111,11 +1258,28 @@ pub(crate) fn open_streamed(start: u64, len: u64, flags: D3D12_RESOURCE_FLAGS) -
+         return Err(Kept::Refused(Refusal::TooSmall));
+     }
+     let Some((base, size)) = span(start, len) else {
++        // F7 (f7.6 span): off the line, through its enclosing span where
++        // `LARP_F7_DIRECT_SPAN` is set and the span can be opened.
++        if span_on() {
++            return open_span(start, len, flags);
++        }
+         return Err(Kept::Refused(Refusal::Misaligned));
+     };
+     if holds_given_up(base, base + size) {
+         return Err(Kept::GivenUp);
+     }
++    // F7 (f7.6 span): with `LARP_F7_DIRECT_SPAN` a heap is opened over no
++    // page another live heap holds, for a buffer on the line either
++    // ([`open_one`]; counted with the pieces kept as [`open_span`] does).
++    if span_on() {
++        return open_one(base, size, flags).map_err(|refusal| {
++            if refusal.is_none() {
++                ON_LINE_PARTLY[0].fetch_add(1, Relaxed);
++                ON_LINE_PARTLY[1].fetch_add(len, Relaxed);
++            }
++            Kept::Refused(refusal.unwrap_or(Refusal::Owned))
++        });
++    }
+     // (Pages given up while it is opened: the hook marks the heap, and the
+     // caller finds it so.)
+     open(base, size, flags, Use::Geometry).map_err(Kept::Refused)
+@@ -1395,6 +1559,207 @@ pub(crate) fn kept_bytes_figures() -> Vec<(&'static str, u64)> {
+     REASONS.iter().zip(&KEPT).map(|(name, kept)| (*name, kept[1].load(Relaxed))).collect()
+ }
+ 
++// F7 (f7.6 span): the system's part of `LARP_F7_DIRECT_SPAN`, up to
++// [`wanted`].
++
++/// Buffers served through their enclosing span since the start: how many,
++/// their bytes, and the bytes of their spans beyond them, head and tail
++/// ([`streamed_add_span`]).
++static SPANNED: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++/// Buffers that got no span, by [`NoSpan::index`]: how many, and their
++/// bytes ([`no_span`]).
++static NO_SPAN: [[AtomicU64; 2]; NO_SPANS] = [const { [const { AtomicU64::new(0) }; 2] }; NO_SPANS];
++/// Buffers that start on 64 KiB and kept their piece with the switch on
++/// because a live heap holds part of their range: how many, and their
++/// bytes ([`open_streamed`]).
++static ON_LINE_PARTLY: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++/// Held from the look at the live heaps to the heap's opening
++/// ([`open_one`]). Taken with no lock of ours held and by no hook; the
++/// registry's lock is taken under it, never the other way.
++static SPAN_MAKING: Mutex<()> = Mutex::new(());
++
++/// `LARP_F7_DIRECT_SPAN=1` (opt-in, default off): a buffer of streamed
++/// memory that does not start on 64 KiB, and is not shorter than
++/// `LARP_F7_DIRECT_MIN_KB`, is served in place through its enclosing span
++/// ([`open_span`]). It acts only with `LARP_F7_DIRECT` and
++/// `LARP_F7_DIRECT_PIECES` (said once if they are not set, and this is
++/// then off). Said once, at the first ask. One load while it is not set.
++pub fn span_on() -> bool {
++    static SET: OnceLock<bool> = OnceLock::new();
++    if !*SET.get_or_init(|| std::env::var("LARP_F7_DIRECT_SPAN").is_ok_and(|v| v.trim() == "1")) {
++        return false;
++    }
++    static SAID: std::sync::Once = std::sync::Once::new();
++    let (level, _, pieces) = switches();
++    if level == 0 || !pieces {
++        SAID.call_once(|| {
++            tracing::warn!(
++                "direct: LARP_F7_DIRECT_SPAN=1 needs LARP_F7_DIRECT=1 and LARP_F7_DIRECT_PIECES=1 too; streamed \
++                 buffers that do not start on 64 KiB keep their pieces"
++            )
++        });
++        return false;
++    }
++    SAID.call_once(|| {
++        tracing::info!(
++            "direct: the GPU uses streamed buffers that do not start on 64 KiB in place, through the 64 KiB lines \
++             that hold them (LARP_F7_DIRECT_SPAN=1, untested)"
++        )
++    });
++    true
++}
++
++/// A buffer of `len` bytes that does not start on 64 KiB got no span, for
++/// `why`. Counted.
++fn no_span(why: NoSpan, len: u64) {
++    NO_SPAN[why.index()][0].fetch_add(1, Relaxed);
++    NO_SPAN[why.index()][1].fetch_add(len, Relaxed);
++}
++
++/// `crate::shadow::streamed_make` keeps the piece of the buffer `[start,
++/// start + len)` because it is made for programs to write: counted for the
++/// spans where one would have been asked for (the switch on, the start off
++/// the line, not short).
++pub(crate) fn span_written(start: u64, len: u64) {
++    if !start.is_multiple_of(LINE) && len >= least() && span_on() {
++        no_span(NoSpan::Written, len);
++    }
++}
++
++/// Whether a live heap holds part of `[base, base + size)` and not all of
++/// it ([`meets_part`]). Not a heap whose pages went ([`gone`]): it is on
++/// its way out, and [`open`] passes it by too.
++fn held_in_part(base: u64, size: u64) -> bool {
++    let r = registry();
++    let (end, longest) = (base.saturating_add(size), r.longest);
++    r.live
++        .range(..(end, 0))
++        .rev()
++        .take_while(|(key, _)| key.0.saturating_add(longest) > base)
++        .any(|(key, live)| !live.gone.load(Relaxed) && meets_part(base, size, key.0, live.size))
++}
++
++/// [`open`] for streamed memory with `LARP_F7_DIRECT_SPAN`: a heap over
++/// `[base, base + size)` only where no live heap holds part of it
++/// (`Err(None)` where one does). Two buffers whose ranges on 64 KiB share
++/// a page (one ends in the line the next begins in) so share one heap,
++/// where the first holds all of the second, or the second keeps its piece:
++/// no page is pinned twice. One making at a time looks and opens
++/// ([`SPAN_MAKING`]): heaps are opened over the arena only from
++/// [`open_streamed`], so none appears between the look and the opening.
++fn open_one(base: u64, size: u64, flags: D3D12_RESOURCE_FLAGS) -> Result<Opened, Option<Refusal>> {
++    let _one = SPAN_MAKING.lock().unwrap_or_else(|e| e.into_inner());
++    if held_in_part(base, size) {
++        return Err(None);
++    }
++    open(base, size, flags, Use::Geometry).map_err(Some)
++}
++
++/// [`open_streamed`] for a buffer that does not start on 64 KiB, with
++/// `LARP_F7_DIRECT_SPAN`: a heap over its enclosing span and a buffer
++/// placed over all of the span, whose byte 0 is the span's first
++/// (`crate::shadow::streamed_make` registers it so). Everything [`open`]
++/// asks is asked of the whole span, the limits with the span's bytes. Else
++/// why the buffer keeps its piece, counted for the spans by [`NoSpan`] and
++/// given as the nearest of [`Kept`]'s reasons for the pieces' own counts:
++/// not on 64 KiB for a start off [`SPAN_STEP`], release not seen for a
++/// span outside the arena, the GPU's memory for a span a live heap holds
++/// part of (the pages are the GPU's already, under another heap).
++fn open_span(start: u64, len: u64, flags: D3D12_RESOURCE_FLAGS) -> Result<Opened, Kept> {
++    let no = |why: NoSpan, kept: Kept| -> Result<Opened, Kept> {
++        no_span(why, len);
++        Err(kept)
++    };
++    let (base, size) = match span_for(start, len, false) {
++        Ok(span) => span,
++        Err(why) => return no(why, Kept::Refused(Refusal::Misaligned)),
++    };
++    if !crate::pager::in_arena(base as usize, size as usize) {
++        return no(NoSpan::Outside, Kept::Refused(Refusal::UnseenRelease));
++    }
++    // (Before [`open`] writes each page, as for a buffer on the line: the
++    // head and the tail are asked about with the buffer.)
++    if holds_given_up(base, base + size) {
++        return no(NoSpan::GivenUp, Kept::GivenUp);
++    }
++    match open_one(base, size, flags) {
++        Ok(opened) => Ok(opened),
++        Err(None) => no(NoSpan::Partly, Kept::Refused(Refusal::Owned)),
++        Err(Some(refusal)) => no(NoSpan::Refused(refusal), Kept::Refused(refusal)),
++    }
++}
++
++/// [`Streamed::add_span`], when `crate::shadow::streamed_make` has
++/// registered the buffer of `len` bytes that `object` was made over under
++/// its enclosing span `[start, end)`; `own`: the buffer's bytes on 256, as
++/// (start, end). Counted.
++pub(crate) fn streamed_add_span(object: usize, start: u64, end: u64, own: (u64, u64), len: u64) {
++    {
++        let mut s = streamed();
++        s.add_span(object, start, end, own);
++        STREAMED_LIVE.store(s.len(), Relaxed);
++    }
++    SPANNED[0].fetch_add(1, Relaxed);
++    SPANNED[1].fetch_add(len, Relaxed);
++    SPANNED[2].fetch_add((end - start).saturating_sub(len), Relaxed);
++}
++
++/// For [`figures`]: the spans' figures as (name, value, whether bytes).
++/// Empty while `LARP_F7_DIRECT_SPAN` does not act.
++fn span_figures() -> Vec<(&'static str, u64, bool)> {
++    if !span_on() {
++        return Vec::new();
++    }
++    macro_rules! reasons {
++        ($($why:literal),* $(,)?) => {
++            [$((concat!("spans refused: ", $why), concat!("spans refused: ", $why, ", bytes"))),*]
++        };
++    }
++    const REASONS: [(&str, &str); NO_SPANS] = reasons![
++        "not on 64 KiB",
++        "short buffers",
++        "not committed",
++        "read-only or guarded",
++        "pages of two kinds",
++        "the GPU's memory",
++        "the heap or byte limit",
++        "no ID3D12Device13",
++        "no heap opened",
++        "no buffer placed",
++        "refused a moment ago",
++        "mapping changing",
++        "release not seen",
++        "made for programs to write",
++        "start not on 16 bytes",
++        "outside the arena",
++        "loaded textures' pages given up there",
++        "a heap open over part of the span",
++    ];
++    let load = |a: &AtomicU64| a.load(Relaxed);
++    let [now, own, beyond] = streamed().spanned();
++    let mut out = vec![
++        ("streamed buffers served through a span", load(&SPANNED[0]), false),
++        ("streamed buffers served through a span, bytes", load(&SPANNED[1]), true),
++        ("span bytes pinned beyond the buffers", load(&SPANNED[2]), true),
++        ("streamed buffers served through a span now", now, false),
++        ("streamed buffers served through a span now, bytes", own, true),
++        ("span bytes pinned beyond the buffers now", beyond, true),
++        ("spans refused", NO_SPAN.iter().map(|n| load(&n[0])).sum(), false),
++        ("spans refused, bytes", NO_SPAN.iter().map(|n| load(&n[1])).sum(), true),
++    ];
++    for (names, refused) in REASONS.iter().zip(&NO_SPAN) {
++        out.push((names.0, load(&refused[0]), false));
++        out.push((names.1, load(&refused[1]), true));
++    }
++    const ON_LINE: (&str, &str) = (
++        "streamed buffers on 64 KiB kept as pieces: a heap open over part of them",
++        "streamed buffers on 64 KiB kept as pieces: a heap open over part of them, bytes",
++    );
++    out.push((ON_LINE.0, load(&ON_LINE_PARTLY[0]), false));
++    out.push((ON_LINE.1, load(&ON_LINE_PARTLY[1]), true));
++    out
++}
++
+ /// Whether heaps are opened for `why`: a window at either level of
+ /// `LARP_F7_DIRECT`, a title buffer's copy at level 2, memory in the pager's
+ /// arena (a window or a title buffer there) with `LARP_F7_DIRECT_PIECES` at
+@@ -2392,6 +2757,11 @@ pub(crate) fn figures() -> Vec<(&'static str, u64, bool)> {
+         ("buffers placed in a heap already open", load(&SHARED[0]), false),
+         ("overlapping imports", load(&SHARED[1]), false),
+     ];
++    // F7 (f7.6 span): streamed buffers that do not start on 64 KiB served
++    // through their enclosing span, the bytes the spans pin beyond them,
++    // and the buffers that got no span, by reason (`LARP_F7_DIRECT_SPAN`;
++    // none while it does not act).
++    out.extend(span_figures());
+     const REASONS: [&str; REFUSALS] = [
+         "direct refusals: not on 64 KiB",
+         "direct refusals: short buffers",
+@@ -2993,6 +3363,159 @@ mod tests {
+         assert_eq!(s.end(3), Some((0x40_0000, 3)));
+     }
+ 
++    // F7 (f7.6 span): `LARP_F7_DIRECT_SPAN`.
++
++    #[test]
++    fn direct_an_enclosing_span_rounds_the_start_down_and_the_end_up() {
++        // On the line it is the range's own span.
++        assert_eq!(enclosing(0x10_0000, 0x1_0000), span(0x10_0000, 0x1_0000));
++        assert_eq!(enclosing(0x10_0000, 0x1_0001), span(0x10_0000, 0x1_0001));
++        // Off it: from the line at or below the start to the line at or
++        // past the end. A buffer of one line that starts 16 bytes in takes
++        // two; one that ends on a line takes no line more.
++        assert_eq!(enclosing(0x10_0010, 0x1_0000), Some((0x10_0000, 0x2_0000)));
++        assert_eq!(enclosing(0x10_8000, 0x1_8000), Some((0x10_0000, 0x2_0000)));
++        assert_eq!(enclosing(0x10_fff0, 0x2_0020), Some((0x10_0000, 0x4_0000)));
++        // The whole buffer lies in it, and less than a line before and
++        // after.
++        for (start, len) in [(0x10_0010u64, 0x1_0000u64), (0x12_3450, 0x12_3456), (0x1f_fff0, 0x10), (0x20_0000, 1)] {
++            let (base, size) = enclosing(start, len).unwrap();
++            assert!(base.is_multiple_of(LINE) && size.is_multiple_of(LINE), "{start:#x}+{len:#x}");
++            assert!(base <= start && start + len <= base + size);
++            assert!(start - base < LINE && base + size - (start + len) < LINE);
++        }
++        // Nothing, and what does not fit.
++        assert_eq!(enclosing(0x10_0010, 0), None);
++        assert_eq!(enclosing(u64::MAX - 0x20, 0x100), None);
++        assert_eq!(enclosing(u64::MAX - 0x1_0010, 0x20), None);
++    }
++
++    #[test]
++    fn direct_a_span_is_refused_for_what_the_buffer_itself_says() {
++        // A buffer nobody writes, on 16 bytes: its span.
++        assert_eq!(span_for(0x10_0010, 0x1_0000, false), Ok((0x10_0000, 0x2_0000)));
++        assert_eq!(span_for(0x10_ff00, 0x4_0000, false), Ok((0x10_0000, 0x5_0000)));
++        // Made for programs to write: never, wherever it starts. The head
++        // and the tail of its span are other title data.
++        assert_eq!(span_for(0x10_0010, 0x1_0000, true), Err(NoSpan::Written));
++        assert_eq!(span_for(0x10_0004, 0x1_0000, true), Err(NoSpan::Written));
++        // Off 16 bytes: a typed view at its start would be off its
++        // elements in the span's buffer.
++        for start in [0x10_0001u64, 0x10_0004, 0x10_0008, 0x10_000c, 0x10_fff8] {
++            assert_eq!(span_for(start, 0x1_0000, false), Err(NoSpan::OffStep), "{start:#x}");
++        }
++        // No span that fits.
++        assert_eq!(span_for(0x10_0010, 0, false), Err(NoSpan::Outside));
++        assert_eq!(span_for(u64::MAX - 0x1_000f, 0x20, false), Err(NoSpan::Outside));
++    }
++
++    #[test]
++    fn direct_span_reasons_have_their_own_counts() {
++        let all = [
++            NoSpan::Refused(Refusal::NotCommitted),
++            NoSpan::Refused(Refusal::NotReadWrite),
++            NoSpan::Refused(Refusal::MixedKinds),
++            NoSpan::Refused(Refusal::Limit),
++            NoSpan::Refused(Refusal::HeapRefused(-1)),
++            NoSpan::Refused(Refusal::UnseenRelease),
++            NoSpan::Written,
++            NoSpan::OffStep,
++            NoSpan::Outside,
++            NoSpan::GivenUp,
++            NoSpan::Partly,
++        ];
++        let mut seen = [false; NO_SPANS];
++        for why in all {
++            assert!(!std::mem::replace(&mut seen[why.index()], true), "{why:?}");
++        }
++        // The host's refusals are counted where the pieces' are.
++        assert_eq!(NoSpan::Refused(Refusal::Limit).index(), Refusal::Limit.index().unwrap());
++        assert_eq!(NoSpan::Partly.index(), NO_SPANS - 1);
++    }
++
++    #[test]
++    fn direct_a_heap_over_part_of_a_range_is_told_from_one_over_all_or_none() {
++        // A heap over lines 0x10 to 0x13.
++        let (heap, bytes) = (0x10_0000u64, 0x4_0000u64);
++        // All of the range lies in it: served from it, no second heap.
++        assert!(!meets_part(0x10_0000, 0x4_0000, heap, bytes));
++        assert!(!meets_part(0x11_0000, 0x2_0000, heap, bytes));
++        assert!(!meets_part(0x13_0000, 0x1_0000, heap, bytes));
++        // Apart from it, touching or not: a heap of its own.
++        assert!(!meets_part(0x14_0000, 0x1_0000, heap, bytes));
++        assert!(!meets_part(0x0f_0000, 0x1_0000, heap, bytes));
++        assert!(!meets_part(0x40_0000, 0x4_0000, heap, bytes));
++        // One line shared, at either end, or the heap inside the range:
++        // the shared pages would be pinned twice.
++        assert!(meets_part(0x13_0000, 0x2_0000, heap, bytes));
++        assert!(meets_part(0x0f_0000, 0x2_0000, heap, bytes));
++        assert!(meets_part(0x0f_0000, 0x8_0000, heap, bytes));
++        assert!(meets_part(0x10_0000, 0x5_0000, heap, bytes));
++        // Two buffers one after the other, neither on the line: the first
++        // ends in the line the second begins in, and their spans share it.
++        let (a, b) = (enclosing(0x20_0100, 0x1_8000).unwrap(), enclosing(0x21_8100, 0x1_8000).unwrap());
++        assert_eq!((a, b), ((0x20_0000, 0x2_0000), (0x21_0000, 0x3_0000)));
++        assert!(meets_part(b.0, b.1, a.0, a.1) && meets_part(a.0, a.1, b.0, b.1));
++        // A buffer over the same bytes as the first: all in its heap.
++        let c = enclosing(0x20_0100, 0x1_0000).unwrap();
++        assert!(!meets_part(c.0, c.1, a.0, a.1));
++    }
++
++    #[test]
++    fn direct_a_spanned_buffer_shares_only_its_own_bytes() {
++        let mut s = Streamed::new();
++        // Object 1 is made over 0x10_8000..0x12_8000 and served through
++        // its span, lines 0x10 to 0x12.
++        s.add_span(1, 0x10_0000, 0x13_0000, (0x10_8000, 0x12_8000));
++        assert_eq!(s.len(), 1);
++        assert_eq!(s.spanned(), [1, 0x2_0000, 0x1_0000]);
++        // Its title buffer answers for the whole span, and loaded
++        // textures' pages anywhere under the span are kept.
++        assert!(s.registered(0x10_0000, 0x13_0000));
++        assert_eq!(s.spans(0x10_0000, 0x10_1000), vec![(0x10_0000, 0x13_0000)]);
++        // A buffer made over its own bytes, or inside them, uses it.
++        assert_eq!(s.holder(0x10_8000, 0x12_8000), Some((0x10_0000, 1)));
++        assert!(s.share(2, 0x10_8000, 0x11_0000));
++        assert!(s.share(3, 0x12_0000, 0x12_8000));
++        // One in the head or the tail, or that reaches into either, does
++        // not: it keeps its piece.
++        assert_eq!(s.holder(0x10_0000, 0x10_4000), None);
++        assert_eq!(s.holder(0x12_8000, 0x12_c000), None);
++        assert_eq!(s.holder(0x10_7f00, 0x10_9000), None);
++        assert_eq!(s.holder(0x12_0000, 0x12_8100), None);
++        assert!(!s.share(4, 0x10_0000, 0x10_4000));
++        // A buffer in place on its own range around the span holds what
++        // the span does not share.
++        s.add(5, 0x0e_0000, 0x20_0000);
++        assert_eq!(s.holder(0x10_0000, 0x10_4000), Some((0x0e_0000, 5)));
++        assert_eq!(s.holder(0x10_8000, 0x11_0000), Some((0x10_0000, 1)));
++        assert_eq!(s.end(5), Some((0x0e_0000, 5)));
++        // Its heap goes: it pins nothing and shares nothing.
++        assert!(s.lost((0x10_0000, 1)));
++        assert_eq!(s.spanned(), [0, 0, 0]);
++        assert_eq!(s.holder(0x10_8000, 0x11_0000), None);
++        // It ends with the last object that uses it, and its own range
++        // with it: the same object made on the line there shares all of
++        // its range again.
++        assert_eq!(s.end(1), None);
++        assert_eq!(s.end(2), None);
++        assert_eq!(s.end(3), Some((0x10_0000, 1)));
++        s.add(1, 0x10_0000, 0x13_0000);
++        assert_eq!(s.spanned(), [0, 0, 0]);
++        assert_eq!(s.holder(0x10_0000, 0x10_4000), Some((0x10_0000, 1)));
++        // Made again through a span while object 6 uses it: the own range
++        // is the new one. Taken back by the pager: nothing is left.
++        assert!(s.share(6, 0x10_0000, 0x10_4000));
++        assert_eq!(s.end(1), None);
++        s.add_span(1, 0x10_0000, 0x13_0000, (0x10_0100, 0x12_0100));
++        assert_eq!(s.holder(0x10_0000, 0x10_4000), None);
++        assert_eq!(s.spanned(), [1, 0x2_0000, 0x1_0000]);
++        assert_eq!(s.taken_back(0x10_0000, 0x20_0000), 1);
++        assert_eq!(s.spanned(), [0, 0, 0]);
++        s.add(7, 0x10_0000, 0x11_0000);
++        assert_eq!(s.holder(0x10_0000, 0x10_4000), Some((0x10_0000, 7)));
++    }
++
+     #[test]
+     fn direct_kept_out_ranges_stay_out_and_join() {
+         let mut out = KeptOut::new();
+diff --git a/crates/larp-gpu/src/pieces.rs b/crates/larp-gpu/src/pieces.rs
+index c3dbc78..897cae8 100644
+--- a/crates/larp-gpu/src/pieces.rs
++++ b/crates/larp-gpu/src/pieces.rs
+@@ -693,6 +693,9 @@ pub fn make(object: usize, vtable: usize, system: usize, len: usize, bind: u16)
+     // is, so that what the switch does, or that it does nothing alone, is
+     // said then).
+     let none = crate::direct::pieces_on();
++    // F7 (f7.6 span): `LARP_F7_DIRECT_SPAN` is said here too, or what it
++    // needs (one load while it is not set).
++    let _ = crate::direct::span_on();
+     if RANGE[1].load(Relaxed) == 0 {
+         return None;
+     }
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 3b4142b..8eb80df 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -89,6 +89,7 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_DIRECT_HEAP",
+     "LARP_F7_DIRECT_HEAP_REMAP",
+     "LARP_F7_DIRECT_PIECES",
++    "LARP_F7_DIRECT_SPAN",
+     "LARP_F7_DIRECT_MIN_KB",
+     "LARP_F7_DIRECT_MAX_MB",
+     "LARP_F7_DIRECT_MAX_HEAPS",
+@@ -769,6 +770,7 @@ mod tests {
+             decode(&bytes, &changed.identity())
+         };
+         for key in [
++            "LARP_F7_DIRECT_SPAN",
+             "LARP_F7_DIRECT", "LARP_F7_DIRECT_HEAP", "LARP_F7_DIRECT_HEAP_REMAP", "LARP_F7_DIRECT_PIECES",
+             "LARP_F7_DIRECT_MIN_KB", "LARP_F7_DIRECT_MAX_MB", "LARP_F7_DIRECT_MAX_HEAPS",
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index 42f69d3..271340d 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -6848,6 +6848,9 @@ pub(crate) fn streamed_make(object: usize, start: u64, len: u64, written: bool)
+     }
+     if written {
+         crate::direct::piece_kept(Kept::Written, len);
++        // F7 (f7.6 span): and counted for the spans, where one would have
++        // been asked for.
++        crate::direct::span_written(start, len);
+         return false;
+     }
+     // The flags a mirrored copy's buffer has ([`mirrored`]).
+@@ -6859,6 +6862,17 @@ pub(crate) fn streamed_make(object: usize, start: u64, len: u64, written: bool)
+         }
+     };
+     let bytes = opened.size;
++    // F7 (f7.6 span): a buffer that does not start on 64 KiB was opened
++    // through its enclosing span (`LARP_F7_DIRECT_SPAN`,
++    // `crate::direct::open_span`): the heap, and the buffer placed in it,
++    // begin on the 64 KiB line at or below it. The copy and the title
++    // buffer registered from here on are the span's, and the buffer the
++    // title made lies `own.0 - start` into them: every ask for its
++    // addresses finds the span and takes that offset, as it does for a
++    // buffer made inside one already in place. (On the line: the same
++    // start, and nothing changes.)
++    let own = (start, inside);
++    let start = start - start % (1 << 16);
+     let copy = Arc::new(Shadow::direct_copy(opened, start, bytes, false));
+     // Its pages went while it was opened: not stored (its drop takes back
+     // what its making counted).
+@@ -6884,7 +6898,13 @@ pub(crate) fn streamed_make(object: usize, start: u64, len: u64, written: bool)
+     for shadow in stale {
+         crate::host::retire(shadow);
+     }
+-    crate::direct::streamed_add(object, start, end);
++    if own.0 == start {
++        crate::direct::streamed_add(object, start, end);
++    } else {
++        // F7 (f7.6 span): with the buffer's own bytes, the only ones of
++        // the span another buffer may share.
++        crate::direct::streamed_add_span(object, start, end, own, len);
++    }
+     crate::direct::no_piece(len, false);
+     true
+ }
+-- 
+2.43.0
+

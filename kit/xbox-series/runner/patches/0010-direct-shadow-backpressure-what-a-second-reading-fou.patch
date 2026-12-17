@@ -1,0 +1,1035 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 02:13:00 +0000
+Subject: [PATCH] direct, shadow, backpressure: what a second reading found
+ (F7)
+
+Six changes to the memory used in place and the back-pressure, from a
+reading of patches 0005 to 0007 by someone who did not write them. None
+changes anything with the switches unset beyond one atomic load in the
+once-a-second sweep.
+
+A heap let go while a descriptor slot still keeps a buffer in it stays
+pinned by the host kernel. Its bytes left the count LARP_F7_DIRECT_MAX_MB
+bounds when its last copy ended, so the limit bounded less than was
+pinned. Such a heap now stays in the count, and in
+LARP_F7_DIRECT_MAX_HEAPS, until the host says only we hold it; a sweep
+once a second (where idle windows are let go) releases it then. The
+session watch shows "in place: let go, still held". The slot itself is
+not cleared: nothing maps a buffer to its slots, and a recorded list
+may still read it.
+
+A window in place that shaders write with no size known (a root
+unordered view, the directory's whole-copy declaration, a length cut at
+the window's end) was told as written to its end at every landing: up to
+4 MiB of final ranges, buffer classes, texture entries and other copies
+made to start over, each frame. Such a window is now taken back: marked,
+dropped at the next find, and its range kept out of in-place use for the
+run (1,024 joined ranges; when full, new windows stay mirrored, said
+once), so the ordinary window, which compares and tells only what
+changed, serves it. Counted. Windows only read, or written with a size,
+and title buffers are as before.
+
+The hand-backs no longer tell the range of a copy whose pages went.
+
+XMemFreeDefault asked once, before the free, whether a heap was open; an
+opening begun in between was told nothing. It now asks the reservation's
+size whenever a switch is set and tells after the free without the test.
+
+A private range the host refuses is touched and tried once more before
+it cools: another thread's reset of the write watch between our touch
+and the host's pin write-protects the pages again under Wine. Counted.
+
+A copy that lost the race for a window is dropped after the windows'
+lock is let go.
+
+The back-pressure's cap on waits in one second kept the second's start
+and its tally in two atomics; threads at the turn of a second could each
+add a wait over the cap. Both are one word now, changed in one step.
+
+Untested: nothing here has run.
+---
+ crates/larp-gpu/src/backpressure.rs | 113 ++++++++-
+ crates/larp-gpu/src/direct.rs       | 340 +++++++++++++++++++++++++---
+ crates/larp-gpu/src/draw.rs         |   4 +-
+ crates/larp-gpu/src/host.rs         |  12 +-
+ crates/larp-gpu/src/memory.rs       |   3 +-
+ crates/larp-gpu/src/shadow.rs       | 125 ++++++++--
+ crates/larp-hle/src/modules/xmem.rs |  10 +-
+ 7 files changed, 541 insertions(+), 66 deletions(-)
+
+diff --git a/crates/larp-gpu/src/backpressure.rs b/crates/larp-gpu/src/backpressure.rs
+index 221d072..2ccb4e0 100644
+--- a/crates/larp-gpu/src/backpressure.rs
++++ b/crates/larp-gpu/src/backpressure.rs
+@@ -271,6 +271,50 @@ pub(crate) fn pace_wait_ms(action: Action, bytes: u64, waited_ms: u64) -> u64 {
+         .min(action.pace_ms_a_second.saturating_sub(waited_ms))
+ }
+ 
++/// The bits of [`Second`]'s word that hold the milliseconds waited: far
++/// more than a second's share ([`Action::pace_ms_a_second`], 500 at most).
++const WAITED_BITS: u32 = 16;
++
++/// The second the waits are counted in: when it began (ms since the
++/// start) and the milliseconds the hand-outs begun in it have waited. The
++/// two are one word (the start above, the wait in the low [`WAITED_BITS`]
++/// bits), so that one exchange begins a new second and counts a wait in
++/// it: with a word each, a thread that added its wait to a second just as
++/// another began the next one had that wait erased, and the second's share
++/// could be passed.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct Second {
++    pub(crate) began_ms: u64,
++    pub(crate) waited_ms: u64,
++}
++
++impl Second {
++    pub(crate) fn pack(self) -> u64 {
++        const MOST: u64 = (1 << WAITED_BITS) - 1;
++        (self.began_ms << WAITED_BITS) | self.waited_ms.min(MOST)
++    }
++
++    pub(crate) fn unpack(word: u64) -> Second {
++        Second { began_ms: word >> WAITED_BITS, waited_ms: word & ((1 << WAITED_BITS) - 1) }
++    }
++}
++
++/// One hand-out of `bytes` at `now_ms` against the second in `word`
++/// ([`Second::pack`]): the word after it and how long it waits, in ms. A
++/// second that began 1 s ago or more is over: the next begins at `now_ms`
++/// with nothing waited. The wait is [`pace_wait_ms`] of what that second
++/// has waited, so the waits of one second never pass its share, whatever
++/// the order of the hand-outs.
++pub(crate) fn pace_step(word: u64, now_ms: u64, action: Action, bytes: u64) -> (u64, u64) {
++    let mut second = Second::unpack(word);
++    if now_ms.saturating_sub(second.began_ms) >= 1_000 {
++        second = Second { began_ms: now_ms, waited_ms: 0 };
++    }
++    let wait = pace_wait_ms(action, bytes, second.waited_ms);
++    second.waited_ms += wait;
++    (second.pack(), wait)
++}
++
+ /// What a level holds back, in words, for the line of a change.
+ pub(crate) fn held_back(level: u32, most_ms: u64) -> String {
+     let a = action(level, most_ms);
+@@ -345,9 +389,10 @@ struct Shared {
+     /// frames the pool's budget was kept from rising.
+     floor_frames: AtomicU64,
+     growth_frames: AtomicU64,
+-    /// The second the waits are counted in: its start (ms since `epoch`)
+-    /// and the milliseconds waited by the hand-outs begun in it.
+-    second: [AtomicU64; 2],
++    /// The second the waits are counted in, as one word ([`Second`]): its
++    /// start (ms since `epoch`) and the milliseconds waited by the
++    /// hand-outs begun in it.
++    second: AtomicU64,
+     epoch: Instant,
+ }
+ 
+@@ -397,7 +442,7 @@ fn shared() -> Option<&'static Shared> {
+                 pause_passed: AtomicU64::new(0),
+                 floor_frames: AtomicU64::new(0),
+                 growth_frames: AtomicU64::new(0),
+-                second: [const { AtomicU64::new(0) }; 2],
++                second: AtomicU64::new(0),
+                 epoch: Instant::now(),
+             })
+         })
+@@ -493,14 +538,13 @@ pub(crate) fn pace(bytes: u64, in_pause: bool) {
+         return;
+     }
+     let now = shared.epoch.elapsed().as_millis() as u64;
+-    let began = shared.second[0].load(Relaxed);
+-    if now.saturating_sub(began) >= 1_000 && shared.second[0].compare_exchange(began, now, Relaxed, Relaxed).is_ok() {
+-        shared.second[1].store(0, Relaxed);
+-    }
++    // The second's turn and this wait in one exchange ([`pace_step`]): a
++    // thread that loses it works both out again from the word that won.
+     let mut wait = 0;
+-    let taken = shared.second[1].fetch_update(Relaxed, Relaxed, |waited| {
+-        wait = pace_wait_ms(action, bytes, waited);
+-        (wait != 0).then_some(waited + wait)
++    let taken = shared.second.fetch_update(Relaxed, Relaxed, |word| {
++        let (next, waits) = pace_step(word, now, action, bytes);
++        wait = waits;
++        (waits != 0).then_some(next)
+     });
+     if taken.is_err() || wait == 0 {
+         return;
+@@ -745,6 +789,51 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f7_backpressure_a_seconds_start_and_its_waits_are_one_word() {
++        // Both halves come back as they went in, far past a run's length.
++        for (began_ms, waited_ms) in [(0, 0), (1, 1), (999, 500), (86_400_000, 20), (1 << 40, 65_535)] {
++            let second = Second { began_ms, waited_ms };
++            assert_eq!(Second::unpack(second.pack()), second);
++        }
++        // A wait that does not fit the low bits never reaches the start.
++        let long = Second { began_ms: 7, waited_ms: u64::MAX };
++        assert_eq!(Second::unpack(long.pack()), Second { began_ms: 7, waited_ms: 65_535 });
++        let l3 = action(3, PACE_MOST_MS);
++        // The first second begins at 0: hand-outs in it wait up to its
++        // share and no more, however many come.
++        let (mut word, mut waited) = (0, 0);
++        for now in 0..1_000 {
++            let (next, wait) = pace_step(word, now, l3, 16 << 20);
++            (word, waited) = (next, waited + wait);
++        }
++        assert_eq!(waited, 500);
++        assert_eq!(Second::unpack(word), Second { began_ms: 0, waited_ms: 500 });
++        // A second later the next begins, with this wait as its first.
++        let (next, wait) = pace_step(word, 1_000, l3, 16 << 20);
++        assert_eq!((Second::unpack(next), wait), (Second { began_ms: 1_000, waited_ms: 20 }, 20));
++        // Two threads at the turn, both having read the old word: the one
++        // that loses the exchange steps from the winner's word, so its
++        // wait is counted in the new second and not erased.
++        let (won, first) = pace_step(word, 1_000, l3, 16 << 20);
++        let (after, second) = pace_step(won, 1_001, l3, 16 << 20);
++        assert_eq!((first, second), (20, 20));
++        assert_eq!(Second::unpack(after), Second { began_ms: 1_000, waited_ms: 40 });
++        // In any order of arrival within the second the share holds.
++        let (mut word, mut waited) = (after, 40);
++        for now in (1_000..2_000).rev() {
++            let (next, wait) = pace_step(word, now, l3, 16 << 20);
++            (word, waited) = (next, waited + wait);
++        }
++        assert_eq!(waited, 500);
++        // A hand-out too small to wait changes nothing of the count, and
++        // no level below 2 ever waits.
++        assert_eq!(pace_step(after, 1_500, l3, 4 << 10), (after, 0));
++        assert_eq!(pace_step(0, 5, action(1, PACE_MOST_MS), 1 << 30).1, 0);
++        // A clock that reads earlier than the second's start begins none.
++        assert_eq!(pace_step(after, 10, l3, 16 << 20).0, Second { began_ms: 1_000, waited_ms: 60 }.pack());
++    }
++
+     #[test]
+     fn f7_backpressure_says_each_change_in_one_line() {
+         let l = parse_line(LINE).unwrap();
+@@ -813,7 +902,7 @@ mod tests {
+             pause_passed: AtomicU64::new(0),
+             floor_frames: AtomicU64::new(0),
+             growth_frames: AtomicU64::new(0),
+-            second: [const { AtomicU64::new(0) }; 2],
++            second: AtomicU64::new(0),
+             epoch: Instant::now(),
+         }
+     }
+diff --git a/crates/larp-gpu/src/direct.rs b/crates/larp-gpu/src/direct.rs
+index bd6cfca..b0b3915 100644
+--- a/crates/larp-gpu/src/direct.rs
++++ b/crates/larp-gpu/src/direct.rs
+@@ -28,9 +28,13 @@
+ //! keep their copy. `LARP_F7_DIRECT_MAX_HEAPS` (default 4096) and
+ //! `LARP_F7_DIRECT_MAX_MB` (default 1024; 0 for no limit): no more heaps,
+ //! and no more bytes under them, than this are open at once (an open heap's
+-//! pages stay in memory, and cannot be swapped out, while it lives). With
+-//! every switch off nothing here runs beyond one load of the switch where a
+-//! copy is made, and one load of a counter in [`gone`].
++//! pages stay in memory, and cannot be swapped out, while it lives). A heap
++//! whose copies are all let go lives on while a descriptor slot or a list
++//! keeps a buffer placed in it: it stays counted against both limits, and
++//! is shown as "let go, still held", until the host has really freed it
++//! ([`sweep_held`]). With every switch off nothing here runs beyond one load
++//! of the switch where a copy is made, one load of a counter in [`gone`],
++//! and one a second in [`sweep_held`].
+ //!
+ //! What shaders write through such a buffer is in title memory when the
+ //! card has written it, where neither the write watch nor a guard sees it.
+@@ -40,7 +44,11 @@
+ //! (`Shadow::landed_in_place`): other copies of the same bytes, textures,
+ //! buffer objects and final ranges there take title memory again. The
+ //! whole declared range is told, written or not: what the card changed in
+-//! it is not known without the copy this module spares.
++//! it is not known without the copy this module spares. A window that
++//! shaders write with no size of their own (a root view) would so be told
++//! whole at every landing: it is taken back to a mirrored copy, which
++//! compares and tells only what changed, and its range stays out of in
++//! place use for the run ([`taken_back`], [`KeptOut`]).
+ //!
+ //! Private pages are opened only where the layer sees their end: in the
+ //! title's heaps committed at their reservation and in the pager's arena
+@@ -410,6 +418,64 @@ impl Cooling {
+     }
+ }
+ 
++/// The ranges of title memory whose windows keep a mirrored copy for the
++/// rest of the run: shaders wrote such a window with no size of their own
++/// while it was title memory in place ([`taken_back`]). Unlike [`Cooling`]
++/// nothing here ends: a window that came back in place would be written,
++/// and taken back, again. Ranges in order of start, none meeting or
++/// touching the next (those that do are joined), [`KeptOut::MOST`] at most;
++/// one more than that and every window is kept out from then on.
++pub(crate) struct KeptOut {
++    /// (start, end), in order, apart.
++    ranges: Vec<(u64, u64)>,
++    /// The set was full when another range came: all windows are out.
++    all: bool,
++}
++
++impl KeptOut {
++    pub(crate) const MOST: usize = 1024;
++
++    pub(crate) const fn new() -> Self {
++        KeptOut { ranges: Vec::new(), all: false }
++    }
++
++    /// Keeps `[start, start + size)` out. True the one time this finds the
++    /// set full, from which on every window is kept out.
++    pub(crate) fn add(&mut self, start: u64, size: u64) -> bool {
++        let end = start.saturating_add(size);
++        if size == 0 || self.all {
++            return false;
++        }
++        // The ranges it meets or touches: from the first that ends at or
++        // after its start up to, not with, the first that begins past its
++        // end.
++        let from = self.ranges.partition_point(|r| r.1 < start);
++        let to = self.ranges.partition_point(|r| r.0 <= end);
++        if from < to {
++            let joined = (start.min(self.ranges[from].0), end.max(self.ranges[to - 1].1));
++            self.ranges.drain(from + 1..to);
++            self.ranges[from] = joined;
++            return false;
++        }
++        if self.ranges.len() < KeptOut::MOST {
++            self.ranges.insert(from, (start, end));
++            return false;
++        }
++        self.all = true;
++        true
++    }
++
++    /// Whether any byte of `[start, start + size)` is kept out.
++    pub(crate) fn meets(&self, start: u64, size: u64) -> bool {
++        if self.all {
++            return size != 0;
++        }
++        let end = start.saturating_add(size);
++        let i = self.ranges.partition_point(|r| r.1 <= start);
++        self.ranges.get(i).is_some_and(|r| r.0 < end)
++    }
++}
++
+ // The system's part.
+ 
+ /// The three switches as the environment has them, read once (nothing
+@@ -430,8 +496,9 @@ fn switches() -> (u8, bool, bool) {
+ }
+ 
+ /// Whether any of the three switches is set: the session watch's figures
+-/// are given then ([`figures`]).
+-pub(crate) fn any_set() -> bool {
++/// are given then ([`figures`]), and the runtime's free of a reservation
++/// asks its size for [`gone`].
++pub fn any_set() -> bool {
+     let (level, heap, pieces) = switches();
+     level != 0 || heap || pieces
+ }
+@@ -1216,16 +1283,17 @@ fn least() -> u64 {
+ }
+ 
+ /// `LARP_F7_DIRECT_MAX_HEAPS` (default 4096): how many heaps may be open at
+-/// once, those being opened among them.
++/// once, those being opened and those let go but still held among them.
+ fn most() -> usize {
+     static MOST: OnceLock<usize> = OnceLock::new();
+     *MOST.get_or_init(|| number("LARP_F7_DIRECT_MAX_HEAPS", 4096) as usize)
+ }
+ 
+ /// `LARP_F7_DIRECT_MAX_MB` in bytes (default 1024 MB; 0: no limit): how much
+-/// title memory may lie under open heaps at once, those being opened among
+-/// them. Opening a heap makes its pages resident and pins them: they cannot
+-/// be swapped out while it lives [inferred], so this is memory the phone
++/// title memory may lie under open heaps at once, those being opened and
++/// those let go that the host has not freed yet ([`Held`]) among them.
++/// Opening a heap makes its pages resident and pins them: they cannot be
++/// swapped out while it lives [inferred], so this is memory the phone
+ /// cannot take back.
+ fn most_bytes() -> u64 {
+     static MOST: OnceLock<u64> = OnceLock::new();
+@@ -1290,10 +1358,28 @@ impl Import {
+ 
+ impl Drop for Import {
+     fn drop(&mut self) {
++        // The last copy over the heap is let go. The heap itself lives on
++        // while anything else keeps a buffer placed in it (each holds the
++        // heap, [`placed`]): a descriptor slot that shows the buffer until
++        // the title writes the slot again, a list not yet reset, a release
++        // put off behind a running submission. Its pages stay pinned for as
++        // long, so its bytes stay counted until [`sweep_held`] finds it
++        // free. Nothing can take a new reference meanwhile: buffers are
++        // placed in a heap only through its entry, which ends here. (Asked
++        // with no lock held.)
++        let held = (crate::host::references(&self.heap) > 1).then(|| self.heap.clone());
+         {
+             let mut r = registry();
+             r.live.remove(&(self.base, self.id));
+-            r.bytes -= self.size;
++            match held {
++                Some(heap) => {
++                    r.held.push(Held { size: self.size, heap });
++                    HELD[0].fetch_add(self.size, Relaxed);
++                    HELD[1].fetch_add(1, Relaxed);
++                    HELD[2].fetch_add(1, Relaxed);
++                }
++                None => r.bytes -= self.size,
++            }
+         }
+         BUSY.fetch_sub(1, SeqCst);
+         LIVE[0][self.why as usize].fetch_sub(self.size, Relaxed);
+@@ -1325,6 +1411,15 @@ struct Live {
+     import: Weak<Import>,
+ }
+ 
++/// A heap whose copies are all let go and that something still keeps a
++/// buffer of ([`Import`]'s `Drop`): our reference to it, kept to ask the
++/// host whether it is the last ([`sweep_held`]), and its bytes, which stay
++/// in the registry's count until then.
++struct Held {
++    size: u64,
++    heap: ID3D12Heap,
++}
++
+ /// A heap being opened: what a hook that comes meanwhile marks.
+ struct Opening {
+     id: u64,
+@@ -1342,26 +1437,35 @@ struct Registry {
+     /// The bytes of the longest heap ever opened: no live heap that begins
+     /// further below an address than this holds it.
+     longest: u64,
+-    /// The bytes under the live heaps and those being opened (a page under
+-    /// two heaps counted for each: each pins it).
++    /// The bytes under the live heaps, those being opened and those let
++    /// go but still held (a page under two heaps counted for each: each
++    /// pins it).
+     bytes: u64,
+-    /// The heaps [`gone`] met, as (start, bytes), until the copies over
+-    /// them are let go ([`take_pending`]).
++    /// The heaps let go that the host has not freed yet.
++    held: Vec<Held>,
++    /// The heaps [`gone`] met and the windows taken back ([`taken_back`]),
++    /// as (start, bytes), until the copies over them are let go
++    /// ([`take_pending`]).
+     pending: Vec<(u64, u64)>,
+     cooling: Cooling,
++    /// The windows' ranges taken back for the run ([`taken_back`]).
++    kept_out: KeptOut,
+     next: u64,
+ }
+ 
+ /// The registry. Its lock is the last taken everywhere: nothing is called
+-/// with it held, so [`gone`] may be called under any lock of the layer's or
+-/// the runtime's.
++/// with it held (but the host's count of a heap's references, which takes
++/// no lock: [`sweep_held`]), so [`gone`] may be called under any lock of
++/// the layer's or the runtime's.
+ static REGISTRY: Mutex<Registry> = Mutex::new(Registry {
+     live: BTreeMap::new(),
+     opening: Vec::new(),
+     longest: 0,
+     bytes: 0,
++    held: Vec::new(),
+     pending: Vec::new(),
+     cooling: Cooling::new(),
++    kept_out: KeptOut::new(),
+     next: 0,
+ });
+ 
+@@ -1402,17 +1506,22 @@ static WRITES: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
+ /// Buffers placed in a heap that was already open over their range
+ /// ([`open`]), and heaps opened over pages another live heap holds in part.
+ static SHARED: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++/// Heaps let go that the host has not freed yet ([`Held`]): their bytes,
++/// how many, and how many were ever so.
++static HELD: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++/// Windows in place taken back to a mirrored copy because shaders wrote
++/// them with no size ([`taken_back`]): how many, their bytes, and the
++/// windows made mirrored since because their range is kept out
++/// ([`kept_out`]).
++static BACK: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++/// Openings of a heap over private pages the host refused and that were
++/// tried once more ([`make`]), and those that then succeeded.
++static AGAIN: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
+ /// How many refusals of the host's (no heap opened, no buffer placed) were
+ /// said: the first [`HOST_SAID_MOST`] are, each with its result.
+ static HOST_SAID: AtomicU64 = AtomicU64::new(0);
+ const HOST_SAID_MOST: u64 = 8;
+ 
+-/// Whether a heap is open or being opened: what a caller of [`gone`] with
+-/// something to work out first (a reservation's size) asks before it does.
+-pub fn live() -> bool {
+-    BUSY.load(SeqCst) != 0
+-}
+-
+ /// Counts a refusal and says the first of its kind, with its range; of the
+ /// host's own refusals the first eight, each with the host's result (they
+ /// are what a run on a new driver has to show).
+@@ -1510,7 +1619,11 @@ fn open_wanted(start: u64, len: u64, flags: D3D12_RESOURCE_FLAGS, why: Use) -> R
+         if shared.is_some() {
+             0
+         } else {
+-            if r.live.len() + r.opening.len() >= most() || r.bytes.saturating_add(size) > most_bytes() {
++            // (Heaps let go but still held are open at the host all the
++            // same, and their bytes are in the count.)
++            if r.live.len() + r.opening.len() + r.held.len() >= most()
++                || r.bytes.saturating_add(size) > most_bytes()
++            {
+                 return Err(Refusal::Limit);
+             }
+             if r.cooling.cold(base, size, now_ms()) {
+@@ -1642,8 +1755,26 @@ fn make(
+         return Err(Refusal::NotCommitted);
+     }
+     // SAFETY: a plain call; the range is committed title memory on 64 KiB.
+-    let heap: ID3D12Heap = unsafe { device.OpenExistingHeapFromAddress1(base as *const std::ffi::c_void, size as usize) }
+-        .map_err(|e| Refusal::HeapRefused(e.code().0))?;
++    let open = || unsafe { device.OpenExistingHeapFromAddress1(base as *const std::ffi::c_void, size as usize) };
++    let heap: ID3D12Heap = match open() {
++        Ok(heap) => heap,
++        // Private pages, once more: the touch and the opening are not one
++        // step, and another thread that asks the write watch between the
++        // two (a submission's asking, another copy's refresh) leaves the
++        // pages read-only to the kernel again, which the host then refuses
++        // [inferred]. Touched again and opened again, once; counted, so a
++        // run tells this from a host that opens no such heap.
++        Err(_) if kind == Kind::Private => {
++            AGAIN[0].fetch_add(1, Relaxed);
++            if !touch(base as usize, size as usize) {
++                return Err(Refusal::NotCommitted);
++            }
++            let heap = open().map_err(|e| Refusal::HeapRefused(e.code().0))?;
++            AGAIN[1].fetch_add(1, Relaxed);
++            heap
++        }
++        Err(e) => return Err(Refusal::HeapRefused(e.code().0)),
++    };
+     // Never tried again without the flag: the host that opens such heaps
+     // takes a buffer without it as an error, and anywhere else success
+     // would be a copy of the host's own, made silently.
+@@ -1843,7 +1974,10 @@ fn touch(_at: usize, _len: usize) -> bool {
+ /// next ask for a copy (`crate::shadow::direct_drain`). A heap being opened
+ /// is dropped when its opening ends. Called before the change where the
+ /// caller can, and after it where no span of `crate::watch` keeps an
+-/// opening apart from the change.
++/// opening apart from the change. A caller with something to work out
++/// first (a reservation's size, before it frees it) does so whenever a
++/// switch is set ([`any_set`]), never only while a heap is open: whether
++/// one is, is read here, after the change.
+ ///
+ /// It takes the registry's lock alone, which nothing is called under, and
+ /// waits for nothing else: not the copies' table, not the card. So it may
+@@ -1915,13 +2049,98 @@ pub(crate) fn pending() -> bool {
+     PENDING.load(Relaxed)
+ }
+ 
+-/// The heaps [`gone`] met since the last call, as (start, bytes).
++/// The heaps [`gone`] met and the windows taken back ([`taken_back`])
++/// since the last call, as (start, bytes).
+ pub(crate) fn take_pending() -> Vec<(u64, u64)> {
+     let mut r = registry();
+     PENDING.store(false, Relaxed);
+     std::mem::take(&mut r.pending)
+ }
+ 
++/// Frees the heaps let go earlier that nothing holds any more ([`Held`]):
++/// each is ours alone once every buffer placed in it is destroyed, and its
++/// bytes then leave the count `LARP_F7_DIRECT_MAX_MB` bounds. Called about
++/// once a second by the thread that submits
++/// (`crate::shadow::let_go_idle`), with no lock held. One load while none
++/// is held.
++pub(crate) fn sweep_held() {
++    if HELD[1].load(Relaxed) == 0 {
++        return;
++    }
++    let free: Vec<Held> = {
++        let mut r = registry();
++        // The host's count of a heap we hold a reference to: two calls on
++        // the object, no lock of anyone's.
++        let (free, held): (Vec<Held>, Vec<Held>) =
++            std::mem::take(&mut r.held).into_iter().partition(|h| crate::host::references(&h.heap) == 1);
++        r.held = held;
++        for h in &free {
++            r.bytes -= h.size;
++        }
++        free
++    };
++    for h in &free {
++        HELD[0].fetch_sub(h.size, Relaxed);
++        HELD[1].fetch_sub(1, Relaxed);
++    }
++    // The heaps go here, the lock let go: the host frees them, and the
++    // kernel lets their pages go.
++    drop(free);
++}
++
++/// The window in place over `[start, start + size)` is declared written
++/// by shaders with no size of their own (a root view, a store by address):
++/// each landing would tell all of it from the view's address on as written
++/// (`crate::shadow::Shadow::landed_in_place`), every frame. Its range is
++/// kept out of in place use for the rest of the run ([`KeptOut`]; not
++/// [`Cooling`], which would let it back to be written again), and the
++/// window is queued to leave its table as one whose pages went
++/// ([`take_pending`]): the next ask makes the mirrored window, which
++/// compares what shaders wrote and tells only what changed. The lists that
++/// hold the window in place keep it, and what they write through it is
++/// told as before. The caller marks the copy first, and calls this once
++/// for it (`crate::shadow::Shadow::gpu_writes_to_end`). Counted, and the
++/// first said.
++pub(crate) fn taken_back(start: u64, size: u64) {
++    let full = {
++        let mut r = registry();
++        let full = r.kept_out.add(start, size);
++        r.pending.push((start, size));
++        PENDING.store(true, Relaxed);
++        full
++    };
++    BACK[1].fetch_add(size, Relaxed);
++    if BACK[0].fetch_add(1, Relaxed) == 0 {
++        tracing::info!(
++            start = format_args!("{start:#x}"),
++            size = format_args!("{size:#x}"),
++            "direct: a window of title memory in place is written by shaders with no size; it and its range keep a \
++             mirrored copy from now on (the first; counted)"
++        );
++    }
++    if full {
++        tracing::warn!(
++            "direct: {} ranges of windows written by shaders with no size are kept out; every window keeps its \
++             mirrored copy from now on",
++            KeptOut::MOST
++        );
++    }
++}
++
++/// Whether a window over `[start, start + size)` keeps its mirrored copy
++/// because shaders wrote a window in place there with no size
++/// ([`taken_back`]). Counted. One load while no window was taken back.
++pub(crate) fn kept_out(start: u64, size: u64) -> bool {
++    if BACK[0].load(Relaxed) == 0 {
++        return false;
++    }
++    let out = registry().kept_out.meets(start, size);
++    if out {
++        BACK[2].fetch_add(1, Relaxed);
++    }
++    out
++}
++
+ /// The runtime takes a view over `[at, at + len)` away and maps the same
+ /// pages again at the same addresses (`crate::watch::title_memory_view_again`):
+ /// a heap over them keeps showing the right pages [inferred: the section's
+@@ -1979,6 +2198,9 @@ pub(crate) fn figures() -> Vec<(&'static str, u64, bool)> {
+         ("in place: windows of title memory", bytes[Use::Window as usize], true),
+         ("in place: the fed heap", bytes[Use::FedHeap as usize], true),
+         ("in place: streamed geometry", bytes[Use::Geometry as usize], true),
++        ("in place: let go, still held", load(&HELD[0]), true),
++        ("heaps let go, still held", load(&HELD[1]), false),
++        ("heaps let go while still held, in all", load(&HELD[2]), false),
+         ("heaps opened over title memory in all", load(&OPENED), false),
+         ("buffers placed in a heap already open", load(&SHARED[0]), false),
+         ("overlapping imports", load(&SHARED[1]), false),
+@@ -2027,6 +2249,11 @@ pub(crate) fn figures() -> Vec<(&'static str, u64, bool)> {
+     out.push(("shader writes declared in place, bytes", load(&WRITES[1]), true));
+     out.push(("ranges written in place told after their submission", load(&WRITES[2]), false));
+     out.push(("ranges written in place told after their submission, bytes", load(&WRITES[3]), true));
++    out.push(("windows taken back for unsized shader writes", load(&BACK[0]), false));
++    out.push(("windows taken back for unsized shader writes, bytes", load(&BACK[1]), true));
++    out.push(("windows made mirrored, their range taken back", load(&BACK[2]), false));
++    out.push(("heap openings tried once more", load(&AGAIN[0]), false));
++    out.push(("heap openings that succeeded at the second try", load(&AGAIN[1]), false));
+     out
+ }
+ 
+@@ -2434,4 +2661,61 @@ mod tests {
+         assert_eq!(s.taken_back(0x10_0000, 0x20_0000), 0);
+         assert_eq!(s.end(3), Some((0x40_0000, 3)));
+     }
++
++    #[test]
++    fn direct_kept_out_ranges_stay_out_and_join() {
++        let mut out = KeptOut::new();
++        assert!(!out.meets(0x1000_0000, 4 * MB));
++        assert!(!out.add(0x1000_0000, 4 * MB));
++        // The range, any part of it, and a longer window over it.
++        assert!(out.meets(0x1000_0000, 4 * MB));
++        assert!(out.meets(0x1000_0000 + MB, LINE));
++        assert!(out.meets(0x1000_0000 - 4 * MB, 12 * MB));
++        assert!(out.meets(0x1000_0000 + 4 * MB - 1, 2));
++        // Not its neighbours, and nothing is no range.
++        assert!(!out.meets(0x1000_0000 - 4 * MB, 4 * MB));
++        assert!(!out.meets(0x1000_0000 + 4 * MB, 4 * MB));
++        assert!(!out.meets(0x1000_0000, 0));
++        assert!(!out.add(0x3000_0000, 0));
++        assert_eq!(out.ranges, [(0x1000_0000, 0x1000_0000 + 4 * MB)]);
++        // A range that touches joins; so does one that fills a gap between
++        // two, and one inside changes nothing.
++        assert!(!out.add(0x1000_0000 + 4 * MB, 4 * MB));
++        assert_eq!(out.ranges, [(0x1000_0000, 0x1000_0000 + 8 * MB)]);
++        assert!(!out.add(0x1000_0000 + 12 * MB, 4 * MB));
++        assert!(!out.add(0x0800_0000, 4 * MB));
++        assert_eq!(out.ranges.len(), 3);
++        assert!(!out.add(0x1000_0000 + 8 * MB - LINE, 4 * MB + 2 * LINE));
++        assert_eq!(out.ranges, [(0x0800_0000, 0x0800_0000 + 4 * MB), (0x1000_0000, 0x1000_0000 + 16 * MB)]);
++        assert!(!out.add(0x1000_0000 + MB, MB));
++        assert_eq!(out.ranges.len(), 2);
++        // One over all of them.
++        assert!(!out.add(0, 0x4000_0000));
++        assert_eq!(out.ranges, [(0, 0x4000_0000)]);
++        // A range that does not fit the address space ends at its top.
++        assert!(!out.add(u64::MAX - LINE, 4 * MB));
++        assert!(out.meets(u64::MAX - 1, 1));
++    }
++
++    #[test]
++    fn direct_kept_out_is_bounded_and_keeps_all_out_when_full() {
++        let mut out = KeptOut::new();
++        // Ranges apart from each other, in falling order of address.
++        for i in (0..KeptOut::MOST as u64).rev() {
++            assert!(!out.add(i * 8 * MB, 4 * MB), "{i}");
++        }
++        assert_eq!(out.ranges.len(), KeptOut::MOST);
++        assert!(out.ranges.windows(2).all(|w| w[0].1 < w[1].0));
++        assert!(out.meets(8 * MB, LINE) && !out.meets(4 * MB, 4 * MB));
++        // One that joins still fits; one more apart does not: said once,
++        // and every window is out from then on.
++        assert!(!out.add(4 * MB, 4 * MB));
++        assert_eq!(out.ranges.len(), KeptOut::MOST - 1);
++        assert!(!out.add(u64::MAX / 2, 4 * MB));
++        assert!(!out.meets(12 * MB, 4 * MB));
++        assert!(out.add(u64::MAX / 4, 4 * MB));
++        assert!(!out.add(u64::MAX / 8, 4 * MB));
++        assert_eq!(out.ranges.len(), KeptOut::MOST);
++        assert!(out.meets(12 * MB, 4 * MB) && out.meets(0xdead_0000, 1) && !out.meets(0xdead_0000, 0));
++    }
+ }
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 6e07210..857950b 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4738,7 +4738,9 @@ impl State {
+             crate::rootsize::used(true, a, 0, len, s.left(a));
+             s.refresh(list, a, len, Ask::sizeless(Who::RootUav));
+             if writes {
+-                s.gpu_writes(list, a, len);
++                // No size: all that is left of the copy (F7: a window in
++                // place is taken back to a mirrored one for it).
++                s.gpu_writes_to_end(list, a);
+             }
+         };
+         let heap = match self.heaps[0] {
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 320d6f2..2ca86f8 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -7403,9 +7403,13 @@ fn relay_hand_back(back: &[Declared]) {
+         }
+         // F7: title memory in place (`crate::direct`). What the shaders
+         // wrote is in title memory already: nothing to look through or
+-        // put back, the ranges are told as written.
++        // put back, the ranges are told as written. Not of a copy whose
++        // pages went since: the card wrote the pages from before, and the
++        // addresses show others now.
+         if shadow.in_place() {
+-            shadow.landed_in_place(declared);
++            if !shadow.direct_pages_went() {
++                shadow.landed_in_place(declared);
++            }
+             continue;
+         }
+         let mut spans: Vec<(usize, usize)> = Vec::new();
+@@ -7821,7 +7825,9 @@ fn hand_back(back: &[Declared]) {
+         }
+         // F7: title memory in place, as in [`relay_hand_back`].
+         if shadow.in_place() {
+-            shadow.landed_in_place(declared);
++            if !shadow.direct_pages_went() {
++                shadow.landed_in_place(declared);
++            }
+             continue;
+         }
+         let mut sorted = declared.clone();
+diff --git a/crates/larp-gpu/src/memory.rs b/crates/larp-gpu/src/memory.rs
+index 014608c..994e20c 100644
+--- a/crates/larp-gpu/src/memory.rs
++++ b/crates/larp-gpu/src/memory.rs
+@@ -708,7 +708,8 @@ pub(crate) fn ready(
+                 // (counted).
+                 crate::bufobj::directory_declared();
+             } else {
+-                c.shadow.gpu_writes(list, start, len);
++                // All of the copy: where the program stores is not known.
++                c.shadow.gpu_writes_to_end(list, start);
+             }
+         }
+     }
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index 1280ee5..2f67223 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -73,13 +73,6 @@ use crate::watch::PAGE;
+ /// A title buffer's host copy.
+ pub(crate) struct Shadow {
+     pub(crate) buffer: ID3D12Resource,
+-    /// F7 (`crate::direct`, [`Shadow::direct_copy`]): `buffer` is placed in
+-    /// a heap opened over title memory itself, and this is the heap's
+-    /// entry; `None` for every other copy. Shaped as the copy of memory the
+-    /// GPU owns (`owned`), so nothing is copied either way, but the bytes
+-    /// are the title's: its CPU reads and writes them as ever. Declared
+-    /// after `buffer`, which so goes first.
+-    direct: Option<Arc<crate::direct::Import>>,
+     /// `buffer`'s bytes and creation flags, asked of the host once
+     /// ([`Shadow::host_shape`]).
+     host_shape: std::sync::OnceLock<(u64, windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_FLAGS)>,
+@@ -175,6 +168,21 @@ pub(crate) struct Shadow {
+     /// Its place in a heap shared with other copies (`crate::ownedslab`).
+     slab: Option<crate::ownedslab::Placed>,
+     pub(crate) place: crate::cardmem::placeline::Mark,
++    /// F7: a window in place that shaders wrote with no size of their own
++    /// ([`Shadow::gpu_writes_to_end`]): it answers no new ask, as one whose
++    /// pages went, though its heap still shows the title's pages.
++    direct_back: AtomicBool,
++    /// F7 (`crate::direct`, [`Shadow::direct_copy`]): `buffer` is placed in
++    /// a heap opened over title memory itself, and this is the heap's
++    /// entry; `None` for every other copy. Shaped as the copy of memory the
++    /// GPU owns (`owned`), so nothing is copied either way, but the bytes
++    /// are the title's: its CPU reads and writes them as ever. Declared
++    /// last: `buffer`, and `lines` with its reference to the heap and the
++    /// buffers placed on its later lines, go first, so that the entry's end
++    /// finds the heap held only by what outlives the copy (a descriptor
++    /// slot, a list), which is what it then counts
++    /// (`crate::direct::sweep_held`).
++    direct: Option<Arc<crate::direct::Import>>,
+ }
+ 
+ /// The host heap a copy's buffer is placed over, whole, and the buffers
+@@ -2314,6 +2322,11 @@ pub(crate) fn window_use() -> [u64; 7] {
+ /// again. Called before a submission starts, by the thread that submits.
+ pub(crate) fn let_go_idle() {
+     const IDLE_FRAMES: u64 = 4;
++    // F7: the heaps over title memory whose copies went earlier and that a
++    // slot or a list kept a buffer of: freed, and no longer counted, once
++    // nothing holds them (`crate::direct::sweep_held`). One load while
++    // there is none.
++    crate::direct::sweep_held();
+     let gone: Vec<Arc<Shadow>> = {
+         // Held from the look to the removal: `loose` hands a copy out
+         // under the same lock, so none is handed out in between.
+@@ -2629,7 +2642,6 @@ impl Shadow {
+         LIVE[1].fetch_add(len, Ordering::Relaxed);
+         Shadow {
+             buffer,
+-            direct: None,
+             host_shape: std::sync::OnceLock::new(),
+             data,
+             gpu,
+@@ -2664,6 +2676,8 @@ impl Shadow {
+             held: Default::default(),
+             slab: None,
+             place: crate::cardmem::placeline::Mark::new(),
++            direct_back: AtomicBool::new(false),
++            direct: None,
+         }
+     }
+ 
+@@ -2828,12 +2842,23 @@ impl Shadow {
+         self.direct.is_some()
+     }
+ 
++    /// F7: whether this is title memory in place that answers no new ask:
++    /// its heap no longer shows what the title's addresses do
++    /// ([`Shadow::direct_pages_went`]), or it is a window taken back to a
++    /// mirrored copy ([`Shadow::gpu_writes_to_end`]). The lists that hold
++    /// it keep it. Two loads at most, and only for a copy in place.
++    pub(crate) fn direct_gone(&self) -> bool {
++        self.direct.as_ref().is_some_and(|d| d.is_gone() || self.direct_back.load(Ordering::Relaxed))
++    }
++
+     /// F7: whether this is title memory in place whose heap no longer
+     /// shows what the title's addresses do (`crate::direct::gone`: the
+-    /// pages were remapped, decommitted, freed or given up). Such a copy is
+-    /// given to no new ask; the lists that hold it keep it. One load, and
+-    /// only for a copy in place.
+-    pub(crate) fn direct_gone(&self) -> bool {
++    /// pages were remapped, decommitted, freed or given up). What the card
++    /// writes through it from then on lands in the pages from before, which
++    /// no address shows: nothing of it is told
++    /// ([`Shadow::landed_in_place`]'s callers). One load, and only for a
++    /// copy in place.
++    pub(crate) fn direct_pages_went(&self) -> bool {
+         self.direct.as_ref().is_some_and(|d| d.is_gone())
+     }
+ 
+@@ -2849,7 +2874,12 @@ impl Shadow {
+     /// (`crate::watch::card_wrote`), so that another copy of the same
+     /// bytes copies them at its next refresh. Nothing is compared or
+     /// copied here, and the whole of each range is told: more than the
+-    /// card may have written, never less.
++    /// card may have written, never less. Told once a landing for each
++    /// copy, the ranges that meet or touch joined. Not called for a copy
++    /// whose pages went ([`Shadow::direct_pages_went`]): its addresses show
++    /// other pages than the card wrote. A window taken back
++    /// ([`Shadow::gpu_writes_to_end`]) is still told: the lists that hold
++    /// it write the title's pages through it.
+     pub(crate) fn landed_in_place(&self, declared: &[(usize, usize)]) {
+         debug_assert!(self.direct.is_some());
+         let (start, end) = (self.start as usize, (self.start + self.len) as usize);
+@@ -3170,6 +3200,11 @@ impl Shadow {
+     #[track_caller]
+     pub(crate) fn gpu_writes(self: &Arc<Self>, list: &HostList, address: u64, len: u64) {
+         let _zone = larp_tracy::zone_fine!("mirror: shader writes declared");
++        // F7: a length that does not fit what is left of the copy is no
++        // size of the write's own ([`Shadow::direct_take_back`]).
++        if len > self.left(address) {
++            self.direct_take_back();
++        }
+         self.place.wrote();
+         // The fed heap: what shaders write stays in its card buffer, and
+         // nothing comes back (the title's CPU reads none of it). The list
+@@ -3234,6 +3269,40 @@ impl Shadow {
+         list.defer_gpu_write(self, address as usize, len as usize);
+     }
+ 
++    /// [`Shadow::gpu_writes`] for a write with no size of its own (a root
++    /// view, a store by address): shaders of `list` may write all that is
++    /// left of the copy from `address` on. F7: a window in place is taken
++    /// back first ([`Shadow::direct_take_back`]).
++    #[track_caller]
++    pub(crate) fn gpu_writes_to_end(self: &Arc<Self>, list: &HostList, address: u64) {
++        self.direct_take_back();
++        self.gpu_writes(list, address, self.left(address));
++    }
++
++    /// F7: shaders are declared to write this copy with no size of their
++    /// own. If it is a window of title memory in place, it is taken back:
++    /// each landing would tell all of it from the write's address on as
++    /// written ([`Shadow::landed_in_place`]), every frame, where a
++    /// mirrored window compares and tells only what changed. It answers no
++    /// new ask from here on ([`Shadow::direct_gone`]) and leaves its table
++    /// at the next ask for a copy ([`direct_drain`]); its range keeps
++    /// mirrored windows for the rest of the run
++    /// (`crate::direct::taken_back`, asked in [`direct_for`]). This list,
++    /// and any that holds it already, goes on through it: the heap shows
++    /// the title's pages as before, and what is written through it is
++    /// declared and told as before. A window that is only read, or written
++    /// with a size, stays in place; so does a title buffer's copy, where
++    /// "all that is left" is the buffer's own bytes. One load for any
++    /// other copy.
++    fn direct_take_back(&self) {
++        if self.direct.is_none() || !self.window || self.fed {
++            return;
++        }
++        if !self.direct_back.swap(true, Ordering::Relaxed) {
++            crate::direct::taken_back(self.start, self.len.next_multiple_of(1 << 16));
++        }
++    }
++
+     /// At submission: a card copy of a flight writes `[address, address +
+     /// len)` of this copy from another copy's bytes (`crate::host`'s
+     /// refreshes done on the card, its `Closed` ranges). As [`Shadow::writing`]
+@@ -6240,6 +6309,12 @@ static LOOSE: Mutex<BTreeMap<(u64, u64), Arc<Shadow>>> = Mutex::new(BTreeMap::ne
+ 
+ #[track_caller]
+ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
++    // F7: a window opened in place below whose pages went while it was
++    // made. Declared before the windows' lock, so it is dropped after it
++    // on every way out: its end releases a buffer and a heap at the host
++    // and takes the registry's lock (`crate::direct`), and every thread
++    // that asks for a window would wait for that.
++    let mut lost: Option<Shadow> = None;
+     let mut map = LOOSE.lock().unwrap_or_else(|e| e.into_inner());
+     let (start, len) = window_of(address, end, window());
+     // A window that would begin in the first 64 KiB, for an ask above it
+@@ -6333,9 +6408,12 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+     // F7: the window is title memory itself where `LARP_F7_DIRECT` has it
+     // so and all of it can be opened ([`direct_for`]; not if its pages went
+     // while it was made); else, and always with the switch off, its copy.
+-    let shadow = Arc::new(match direct_for(start, len, true).filter(|s| !s.direct_gone()) {
+-        Some(direct) => direct,
+-        None => window_mirror(start, len, false)?,
++    let shadow = Arc::new(match direct_for(start, len, true) {
++        Some(direct) if !direct.direct_gone() => direct,
++        gone => {
++            lost = gone;
++            window_mirror(start, len, false)?
++        }
+     });
+     #[cfg(feature = "diagnostics")]
+     if crate::bufobj::counts_miss(address as usize) {
+@@ -6345,6 +6423,7 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+     map.insert((start, len), shadow.clone());
+     crate::descriptor::stage::changed(start, start + len);
+     drop(map);
++    drop(lost);
+     crate::cardmem::placeline::note(&shadow);
+     Some(shadow)
+ }
+@@ -6461,6 +6540,9 @@ fn heap_window_buffer(start: u64, len: u64) -> Option<(ID3D12Resource, *mut u8,
+ /// as ever. A window is opened whole or not at all (no clipping to what is
+ /// committed).
+ ///
++/// A window is not opened where shaders wrote a window in place with no
++/// size before (`crate::direct::kept_out`, counted there).
++///
+ /// A range in the streaming allocator's arena (`crate::pager`) is opened
+ /// as streamed geometry, which has a switch of its own
+ /// (`LARP_F7_DIRECT_PIECES`): with `LARP_F7_DIRECT` alone the arena's
+@@ -6470,6 +6552,11 @@ fn direct_for(start: u64, len: u64, window: bool) -> Option<Shadow> {
+     if !crate::direct::any_set() {
+         return None;
+     }
++    // A window where shaders wrote one in place with no size keeps its
++    // mirrored copy for the run ([`Shadow::direct_take_back`]).
++    if window && crate::direct::kept_out(start, len.next_multiple_of(1 << 16)) {
++        return None;
++    }
+     let why = if crate::pager::meets_arena(start as usize, len.next_multiple_of(1 << 16) as usize) {
+         Use::Geometry
+     } else if window {
+@@ -6581,7 +6668,8 @@ pub(crate) fn streamed_ended(object: usize) {
+ }
+ 
+ /// F7: lets go of the copies in place whose pages went
+-/// (`crate::direct::gone`), before a copy is looked for. The hook itself
++/// (`crate::direct::gone`) and of the windows taken back
++/// ([`Shadow::direct_take_back`]), before a copy is looked for. The hook itself
+ /// only marks them: it runs with the runtime's mapping table held, or
+ /// under the pager's lock, and takes no lock of the copies' (a thread that
+ /// holds one may be waiting for the runtime to finish that very change).
+@@ -6661,7 +6749,8 @@ fn arena_gone(base: u64, size: u64) {
+ }
+ 
+ /// F7: the heap opened over `[base, base + size)` of title memory no longer
+-/// shows what the title's addresses do. The copies in place that begin in
++/// shows what the title's addresses do, or the window in place there was
++/// taken back. The copies in place that begin in
+ /// it and are marked so ([`Shadow::direct_gone`]) are taken out of the
+ /// tables: every copy whose buffer lies in the heap begins there (the
+ /// heap's own copy at `base`, one placed in it later anywhere up to its
+diff --git a/crates/larp-hle/src/modules/xmem.rs b/crates/larp-hle/src/modules/xmem.rs
+index 65e41fb..ada00df 100644
+--- a/crates/larp-hle/src/modules/xmem.rs
++++ b/crates/larp-hle/src/modules/xmem.rs
+@@ -375,9 +375,13 @@ pub extern "system" fn XMemFreeDefault(address: *mut c_void, attributes: u64) {
+         // F7: host heaps the GPU layer opened over the reservation's pages
+         // (`larp_gpu::direct`) would keep them past the release, and show
+         // them where the next reservation at these addresses has others.
+-        // Told before the pages go, and again after for one opened in
+-        // between; the size is asked only while such a heap is open.
+-        let direct = larp_gpu::direct::live().then(|| larp_gpu::direct::reservation(address as usize) as u64);
++        // The size is asked before the pages go, whenever a switch of that
++        // module is set: whether a heap is open is asked by `gone` itself,
++        // after the release, so that an opening begun meanwhile is seen
++        // (it counts itself, then looks at the pages; here the pages go,
++        // then the count is read). Told before the release too, so that
++        // no copy over them is handed out while they go.
++        let direct = larp_gpu::direct::any_set().then(|| larp_gpu::direct::reservation(address as usize) as u64);
+         if let Some(size) = direct {
+             larp_gpu::direct::gone(address as u64, size, larp_gpu::direct::Gone::Freed);
+         }
+-- 
+2.43.0
+

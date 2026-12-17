@@ -1,0 +1,657 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 02:06:00 +0000
+Subject: [PATCH] heapfeed, shadow: the fed graphics heap in place, by variable
+ (F7)
+
+Off unless LARP_F7_DIRECT_HEAP is set; it stands alone, LARP_F7_DIRECT
+need not be set. With it unset nothing changes beyond one load of the
+switch.
+
+Why: the layer feeds the title's graphics heap into a copy of its own on
+the card, page by page as the title writes. On a Galaxy Z Fold 7 that
+copy held 174 MB at the fifth minute of a run of 16 Dec, beside the
+title's own pages. With the switch the heap is opened once over the
+title's range (direct::open, Use::FedHeap), the copy's buffers are placed
+in it, and the feeding stops: the first fill is skipped and an
+announcement of written pages returns at once. LARP_HEAP_DIRECT is then
+ignored, and said so.
+
+  LARP_F7_DIRECT_HEAP=1  the heap in place; what shaders write through
+                         it stays the card's, as with the feed: nothing
+                         is declared to the flights and nothing told at
+                         landing. The bytes are in title memory by
+                         themselves
+  LARP_F7_DIRECT_HEAP=2  the same, and shader writes are declared to the
+                         flights and told as written at landing, as for
+                         the title buffers of LARP_F7_DIRECT=2. This can
+                         make the two queues wait for each other: the
+                         title's unordered views cover almost the whole
+                         heap
+
+A read through the heap is declared once a list, as a refresh that copies
+nothing, so a submission sent ahead waits for a flight that writes those
+bytes through another copy.
+
+Any refusal keeps today's feed, with one line that says why: a start off
+64 KiB, pages not committed or not read-write, the limit, the host. A
+mapping that is changing is tried eight times, 1 ms apart, as the heap is
+opened once for the run. A remap inside the range cannot be followed:
+the heap stays, an error line says once that pictures may be wrong and
+to take the variable out, and it is counted.
+
+The session watch's line gains whether the heap is in place and its
+bytes, the bytes of feeding left out, and the writes declared and told.
+
+Untested: nothing here has run.
+---
+ crates/larp-gpu/src/direct.rs       | 197 +++++++++++++++++++++++++++-
+ crates/larp-gpu/src/heapfeed.rs     | 105 ++++++++++++++-
+ crates/larp-gpu/src/host.rs         |   6 +-
+ crates/larp-gpu/src/sessionwatch.rs |   4 +-
+ crates/larp-gpu/src/shadow.rs       | 116 +++++++++++++++-
+ 5 files changed, 411 insertions(+), 17 deletions(-)
+
+diff --git a/crates/larp-gpu/src/direct.rs b/crates/larp-gpu/src/direct.rs
+index e206256..d8431b8 100644
+--- a/crates/larp-gpu/src/direct.rs
++++ b/crates/larp-gpu/src/direct.rs
+@@ -20,8 +20,9 @@
+ //!
+ //! Three switches, each read once and said once at its first use:
+ //! `LARP_F7_DIRECT` (1: the windows of title memory outside buffers; 2:
+-//! title buffers' copies too), `LARP_F7_DIRECT_HEAP=1` (the fed graphics
+-//! heap, `crate::heapfeed`) and `LARP_F7_DIRECT_PIECES=1` (memory in the
++//! title buffers' copies too), `LARP_F7_DIRECT_HEAP` (the fed graphics
++//! heap, `crate::heapfeed`; 1: what shaders write through it stays the
++//! card's, 2: it is declared and told) and `LARP_F7_DIRECT_PIECES=1` (memory in the
+ //! pager's arena, streamed geometry's, which needs `LARP_F7_DIRECT` too).
+ //! `LARP_F7_DIRECT_MIN_KB` (default 64): title buffers shorter than this
+ //! keep their copy. `LARP_F7_DIRECT_MAX_HEAPS` (default 4096) and
+@@ -413,7 +414,8 @@ impl Cooling {
+ 
+ /// The three switches as the environment has them, read once (nothing
+ /// said): the level of `LARP_F7_DIRECT` (0 off, 1, 2; anything else is
+-/// off), `LARP_F7_DIRECT_HEAP=1`, `LARP_F7_DIRECT_PIECES=1`.
++/// off), `LARP_F7_DIRECT_HEAP` at either of its levels ([`heap_level`]),
++/// `LARP_F7_DIRECT_PIECES=1`.
+ fn switches() -> (u8, bool, bool) {
+     static SET: OnceLock<(u8, bool, bool)> = OnceLock::new();
+     *SET.get_or_init(|| {
+@@ -423,7 +425,7 @@ fn switches() -> (u8, bool, bool) {
+             _ => 0,
+         };
+         let set = |name: &str| std::env::var(name).is_ok_and(|v| v.trim() == "1");
+-        (level, set("LARP_F7_DIRECT_HEAP"), set("LARP_F7_DIRECT_PIECES"))
++        (level, heap_level().0 != 0, set("LARP_F7_DIRECT_PIECES"))
+     })
+ }
+ 
+@@ -454,19 +456,200 @@ pub fn on() -> bool {
+     level() != 0
+ }
+ 
+-/// `LARP_F7_DIRECT_HEAP=1` (opt-in, default off): the fed graphics heap is
+-/// title memory itself and nothing is fed. Said once, at the first ask.
++/// `LARP_F7_DIRECT_HEAP` (opt-in, default off) at level 1 or 2
++/// ([`heap_level_of`]): the fed graphics heap is title memory itself and
++/// nothing is fed. Said once, at the first ask, with the level.
+ pub fn heap_on() -> bool {
+     let on = switches().1;
+     if on {
+         static SAID: std::sync::Once = std::sync::Once::new();
+         SAID.call_once(|| {
+-            tracing::info!("direct: the GPU uses the fed graphics heap in place (LARP_F7_DIRECT_HEAP=1, untested)")
++            let (level, unknown) = heap_level();
++            if unknown {
++                tracing::warn!("direct: LARP_F7_DIRECT_HEAP is neither 1 nor 2; taken as 1");
++            }
++            match level {
++                2 => tracing::info!(
++                    "direct: the GPU uses the fed graphics heap in place (LARP_F7_DIRECT_HEAP=2, shader writes told at \
++                     landing, untested)"
++                ),
++                _ => tracing::info!(
++                    "direct: the GPU uses the fed graphics heap in place (LARP_F7_DIRECT_HEAP=1, shader writes stay \
++                     the card's as with the feed, untested)"
++                ),
++            }
+         });
+     }
+     on
+ }
+ 
++// The fed graphics heap in place (`LARP_F7_DIRECT_HEAP`): its levels, what
++// `crate::shadow::Shadow::fed_copy` and `crate::heapfeed` note of it, and
++// the session watch's figures of it.
++
++/// What a value of `LARP_F7_DIRECT_HEAP` asks for (`None`: not set): the
++/// level, and whether the value is one we do not know.
++///
++/// 0: off (not set, empty or `0`). 1: the fed heap in place, and what
++/// shaders write through it stays the card's, as with the feed: nothing is
++/// declared to the flights and nothing told when a submission has run. 2:
++/// those writes are declared and told as through any copy in place
++/// (`crate::shadow::Shadow::landed_in_place`): right for every reader of
++/// title memory, and it can make submissions wait for each other, since
++/// the title's views of the heap each cover nearly all of it. Any other
++/// value is level 1, and said so once ([`heap_on`]).
++pub(crate) fn heap_level_of(value: Option<&str>) -> (u8, bool) {
++    match value.map(str::trim) {
++        None | Some("" | "0") => (0, false),
++        Some("1") => (1, false),
++        Some("2") => (2, false),
++        Some(_) => (1, true),
++    }
++}
++
++/// [`heap_level_of`] of the environment, read once (nothing said).
++fn heap_level() -> (u8, bool) {
++    static SET: OnceLock<(u8, bool)> = OnceLock::new();
++    *SET.get_or_init(|| heap_level_of(std::env::var("LARP_F7_DIRECT_HEAP").ok().as_deref()))
++}
++
++/// Whether what shaders write through the fed heap in place is declared to
++/// the flights and told after its submission (`LARP_F7_DIRECT_HEAP=2`);
++/// else it stays the card's, as with the feed.
++pub(crate) fn heap_writes_told() -> bool {
++    heap_level().0 == 2
++}
++
++#[cfg(test)]
++mod heap_level_tests {
++    use super::heap_level_of;
++
++    #[test]
++    fn direct_heap_level_is_one_unless_two_and_off_when_unset_empty_or_zero() {
++        // Off: what was off before the levels.
++        assert_eq!(heap_level_of(None), (0, false));
++        assert_eq!(heap_level_of(Some("")), (0, false));
++        assert_eq!(heap_level_of(Some("  ")), (0, false));
++        assert_eq!(heap_level_of(Some("0")), (0, false));
++        // The two levels, with blanks around them.
++        assert_eq!(heap_level_of(Some("1")), (1, false));
++        assert_eq!(heap_level_of(Some(" 1\n")), (1, false));
++        assert_eq!(heap_level_of(Some("2")), (2, false));
++        assert_eq!(heap_level_of(Some("2 ")), (2, false));
++        // Anything else: the cheap level, and said.
++        for other in ["3", "on", "true", "yes", "02", "1.0", "-1", "two"] {
++            assert_eq!(heap_level_of(Some(other)), (1, true), "{other}");
++        }
++    }
++}
++
++/// How often the opening of the fed heap is tried again while the runtime
++/// changes a mapping in its range ([`heap_open`]), and the wait between two
++/// tries (ms).
++const HEAP_TRIES: u32 = 8;
++const HEAP_TRY_MS: u64 = 1;
++
++/// The fed heap in place: whether it is (0 not asked yet, 1 in place, 2 it
++/// keeps its feed), then since the start the title's announcements that
++/// fed nothing and their bytes in the heap, the shader writes declared
++/// through it and their bytes, and the ranges told as written after their
++/// submission and their bytes.
++static HEAP: [AtomicU64; 7] = [const { AtomicU64::new(0) }; 7];
++
++/// [`open`] for the fed graphics heap `[start, start + len)`, asked once a
++/// run, when its copy is made. The heap is opened once and for the run,
++/// so a mapping that is changing at that moment is waited for a little
++/// (up to [`HEAP_TRIES`] tries) where a window or a title buffer is simply
++/// asked again later.
++pub(crate) fn heap_open(start: u64, len: u64, flags: D3D12_RESOURCE_FLAGS) -> Result<Opened, Refusal> {
++    let mut opened = open(start, len, flags, Use::FedHeap);
++    let mut tries = 1;
++    while matches!(opened, Err(Refusal::Changing)) && tries < HEAP_TRIES {
++        std::thread::sleep(std::time::Duration::from_millis(HEAP_TRY_MS));
++        opened = open(start, len, flags, Use::FedHeap);
++        tries += 1;
++    }
++    opened
++}
++
++/// The fed heap's copy is its title memory in place: nothing is fed from
++/// now on (`crate::heapfeed::fill` says so, with the range). `mapped`:
++/// `LARP_HEAP_DIRECT` was set too; it is not used, which is said once (the
++/// heap is made once a run).
++pub(crate) fn heap_in_place(mapped: bool) {
++    HEAP[0].store(1, Relaxed);
++    if mapped {
++        tracing::warn!(
++            "direct: LARP_HEAP_DIRECT=1 is ignored: the fed graphics heap is title memory in place \
++             (LARP_F7_DIRECT_HEAP)"
++        );
++    }
++}
++
++/// The fed heap `[start, start + len)` was not opened in place, for
++/// `refusal`: it is fed as before. Said once (it is asked once a run), with
++/// the host's result where the host refused: [`refused`] says only the
++/// first refusal of each reason, whatever it was for.
++pub(crate) fn heap_refused(refusal: Refusal, start: u64, len: u64) {
++    if refusal == Refusal::Off {
++        return;
++    }
++    HEAP[0].store(2, Relaxed);
++    match refusal.result() {
++        Some(code) => tracing::warn!(
++            result = format_args!("{code:#010x}"),
++            "direct: the title's graphics heap {start:#x}+{len:#x} is not used in place, it is fed as before: {}",
++            refusal.text()
++        ),
++        None => tracing::warn!(
++            "direct: the title's graphics heap {start:#x}+{len:#x} is not used in place, it is fed as before: {}",
++            refusal.text()
++        ),
++    }
++}
++
++/// An announcement of the title's over `len` bytes of the fed heap in
++/// place fed nothing (`crate::heapfeed::written`). Counted.
++pub(crate) fn heap_skipped(len: u64) {
++    HEAP[1].fetch_add(1, Relaxed);
++    HEAP[2].fetch_add(len, Relaxed);
++}
++
++/// Shaders of a list are declared to write `len` bytes through the fed
++/// heap in place ([`shader_writes`] counts them among all). Counted.
++pub(crate) fn heap_writes(len: u64) {
++    HEAP[3].fetch_add(1, Relaxed);
++    HEAP[4].fetch_add(len, Relaxed);
++}
++
++/// A range of `len` bytes shaders were declared to write through the fed
++/// heap in place was told as written ([`told`] counts it among all).
++/// Counted.
++pub(crate) fn heap_told(len: u64) {
++    HEAP[5].fetch_add(1, Relaxed);
++    HEAP[6].fetch_add(len, Relaxed);
++}
++
++/// For the session watch, behind [`figures`]: the fed heap in place, as
++/// (name, value, whether bytes). Empty while `LARP_F7_DIRECT_HEAP` is not
++/// set.
++pub(crate) fn heap_figures() -> Vec<(&'static str, u64, bool)> {
++    if !switches().1 {
++        return Vec::new();
++    }
++    let load = |i: usize| HEAP[i].load(Relaxed);
++    vec![
++        ("the fed heap is title memory in place", u64::from(load(0) == 1), false),
++        ("the fed heap keeps its feed, refused in place", u64::from(load(0) == 2), false),
++        ("fed heap in place: announcements that fed nothing", load(1), false),
++        ("fed heap in place: bytes not fed", load(2), true),
++        ("fed heap in place: shader writes declared", load(3), false),
++        ("fed heap in place: shader writes declared, bytes", load(4), true),
++        ("fed heap in place: ranges told after their submission", load(5), false),
++        ("fed heap in place: ranges told after their submission, bytes", load(6), true),
++    ]
++}
++
+ /// `LARP_F7_DIRECT_PIECES=1` (opt-in, default off): streamed geometry is
+ /// used where the pager put it, with no pieces. It is served by the copies
+ /// and windows of `LARP_F7_DIRECT`, so that has to be set too, at either
+diff --git a/crates/larp-gpu/src/heapfeed.rs b/crates/larp-gpu/src/heapfeed.rs
+index e42cca7..882ccfd 100644
+--- a/crates/larp-gpu/src/heapfeed.rs
++++ b/crates/larp-gpu/src/heapfeed.rs
+@@ -1594,7 +1594,7 @@ fn cards_own_mine<R>(f: impl FnOnce(Option<&[(usize, usize)]>) -> R) -> R {
+ 
+ /// [`written`] through this thread's shard, the heap made: false when the
+ /// shards are off (the caller goes the feed's way).
+-fn written_sharded(address: usize, end: usize, event: Event) -> bool {
++fn written_sharded(address: usize, end: usize, event: Event, unmade: bool) -> bool {
+     if !outside_lock() {
+         return false;
+     }
+@@ -1610,6 +1610,12 @@ fn written_sharded(address: usize, end: usize, event: Event) -> bool {
+     if stop == 0 {
+         return false;
+     }
++    // F7: the caller found no range (`unmade`) and there is one now. If the
++    // heap was made in place meanwhile ([`IN_PLACE`], set before the range
++    // is published), nothing is queued.
++    if unmade && IN_PLACE.load(Ordering::Relaxed) {
++        return true;
++    }
+     // `LARP_HEAP_DIRECT`: the feed's lock orders every mark; a fill that landed
+     // after the caller's check must not leave a shard-queued copy unmarked.
+     if direct::in_use() {
+@@ -1936,6 +1942,31 @@ pub(crate) fn fill(shadow: &Arc<Shadow>) -> bool {
+             drop(made);
+             return false;
+         }
++        // F7 (`LARP_F7_DIRECT_HEAP`, `crate::direct`): the copy is the
++        // heap's title memory itself. It is registered as any fed heap,
++        // so that every lookup, the heap view and the lists find it, and
++        // nothing goes up: no first fill, no upload memory, no model for
++        // the check (there is no second set of bytes to compare), and
++        // from here on no announcement queues anything ([`IN_PLACE`], set
++        // before the range is published: decided once, for the run).
++        if shadow.in_place() {
++            feed.heap = Some(Heap { start, end, shadow: shadow.clone() });
++            IN_PLACE.store(true, Ordering::Release);
++            let _ = FED.set(shadow.clone());
++            RANGE[0].store(start as u64, Ordering::Release);
++            RANGE[1].store(end as u64, Ordering::Release);
++            drop(feed);
++            let writes = if crate::direct::heap_writes_told() {
++                "what shaders write declared and told after their submission"
++            } else {
++                "what shaders write left the card's and told to nobody, as with the feed"
++            };
++            tracing::info!(
++                "the title's graphics heap {start:#x}+{len:#x}: title memory in place (LARP_F7_DIRECT_HEAP, untested), \
++                 one buffer over it; nothing fed, {writes}, nothing compared, nothing fetched back, no guards"
++            );
++            return true;
++        }
+         #[cfg(feature = "diagnostics")]
+         if check_on() {
+             feed.model = Some(vec![0; end - start]);
+@@ -2008,6 +2039,55 @@ pub(crate) fn holds(at: u64, len: u64) -> bool {
+ /// is made on its buffer or answers with it needs no count of its own.
+ static FED: OnceLock<Arc<Shadow>> = OnceLock::new();
+ 
++/// F7 (`LARP_F7_DIRECT_HEAP`): whether the fed heap's copy is the heap's
++/// title memory itself (`crate::shadow::Shadow`'s `fed_in_place`). Set
++/// once in [`fill`], before [`RANGE`] is published, and never cleared.
++/// Then nothing is fed: an announcement and a write of the layer's return
++/// at once ([`written`], and [`layer_wrote`] through it), nothing is ever
++/// queued, so [`send`] and the check find nothing to do.
++static IN_PLACE: AtomicBool = AtomicBool::new(false);
++
++/// F7: an announcement of the title's over `[address, end)` met the heap
++/// `[start, stop)` in place ([`IN_PLACE`]): the card reads those bytes
++/// where the title wrote them. What of it lies in the heap is counted, for
++/// the session watch.
++fn skipped(address: usize, end: usize, start: usize, stop: usize) {
++    let bytes = bytes_in_heap(address, end, start, stop);
++    if bytes != 0 {
++        crate::direct::heap_skipped(bytes);
++    }
++}
++
++/// The bytes of `[address, end)` that lie in the heap `[start, stop)`.
++fn bytes_in_heap(address: usize, end: usize, start: usize, stop: usize) -> u64 {
++    let (from, to) = (address.max(start), end.min(stop));
++    to.saturating_sub(from) as u64
++}
++
++#[cfg(test)]
++mod in_place_tests {
++    use super::bytes_in_heap;
++
++    #[test]
++    fn direct_heap_in_place_counts_an_announcements_bytes_inside_the_heap_only() {
++        let (start, stop) = (0x1000_0000usize, 0x1ae0_0000usize);
++        // Inside, whole.
++        assert_eq!(bytes_in_heap(start + 0x100, start + 0x300, start, stop), 0x200);
++        assert_eq!(bytes_in_heap(start, stop, start, stop), (stop - start) as u64);
++        // Across either end: only what lies inside.
++        assert_eq!(bytes_in_heap(start - 0x80, start + 0x80, start, stop), 0x80);
++        assert_eq!(bytes_in_heap(stop - 0x40, stop + 0x1000, start, stop), 0x40);
++        assert_eq!(bytes_in_heap(start - 1, stop + 1, start, stop), (stop - start) as u64);
++        // Beside it, touching or not: nothing.
++        assert_eq!(bytes_in_heap(start - 0x100, start, start, stop), 0);
++        assert_eq!(bytes_in_heap(stop, stop + 0x100, start, stop), 0);
++        assert_eq!(bytes_in_heap(0, 0x1000, start, stop), 0);
++        // An announcement whose end saturated, and an empty one.
++        assert_eq!(bytes_in_heap(stop - 8, usize::MAX, start, stop), 8);
++        assert_eq!(bytes_in_heap(start + 8, start + 8, start, stop), 0);
++    }
++}
++
+ /// [`FED`], if title memory `[at, at + len)` lies in the fed heap.
+ pub(crate) fn copy_holding(at: u64, len: u64) -> Option<&'static Arc<Shadow>> {
+     if !holds(at, len) {
+@@ -2155,8 +2235,22 @@ pub fn written(address: usize, len: usize, event: Event) {
+     if stop != 0 && (address >= stop || end <= start) {
+         return;
+     }
++    // F7: the heap is title memory in place ([`IN_PLACE`]): nothing to
++    // feed. Looked at behind the range, which is published after it: an
++    // announcement that found the range finds the flag. One that found no
++    // range yet looks again where it would queue (below, and in
++    // [`written_sharded`]): a copy queued for a heap made in place
++    // meanwhile would put the bytes as they were over title memory itself.
++    // A write of the layer's is not counted: a range the card wrote is
++    // told through here too (`crate::shadow::Shadow::landed_in_place`).
++    if IN_PLACE.load(Ordering::Relaxed) {
++        if !matches!(event, Event::Layer) {
++            skipped(address, end, start, stop);
++        }
++        return;
++    }
+     // `LARP_HEAP_DIRECT`: the feed's lock orders every mark (never the shard path).
+-    if !direct::in_use() && written_sharded(address, end, event) {
++    if !direct::in_use() && written_sharded(address, end, event, stop == 0) {
+         return;
+     }
+     // Where the bytes not yet queued begin, and upload memory made for the
+@@ -2177,6 +2271,13 @@ pub fn written(address: usize, len: usize, event: Event) {
+             count(DROPPED + 1, len as u64);
+             return;
+         };
++        // F7: made in place since this announcement looked ([`fill`] sets
++        // the heap under this lock): nothing is queued.
++        if stop == 0 && heap.shadow.in_place() {
++            drop(feed);
++            drop(made);
++            return;
++        }
+         let (start, from, to) = (heap.start, at.max(heap.start), end.min(heap.end));
+         // The range that wants upload memory, and where it begins.
+         let mut wanted: Option<(Want, usize)> = None;
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 085265e..320d6f2 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -6454,7 +6454,11 @@ fn plan_card_order(runs: &[&HostList]) {
+         FILL_LATE[3].fetch_add(met as u64, Ordering::Relaxed);
+     }
+ 
+-    // (Not the fed heap: the layer puts no copy of its own into it.)
++    // (Not the fed heap: the layer puts no copy of its own into it. F7:
++    // the fed heap in place whose shader writes are declared,
++    // `LARP_F7_DIRECT_HEAP=2`, is read as any copy in place, its buffer
++    // shows title memory in queue order; as a destination it is refused
++    // below, as every copy in place.)
+     let usable = |c: &crate::shadow::Shadow, from: usize, len: usize| {
+         !c.writes_stay() && c.offset_in(from as u64).is_some() && c.left(from as u64) >= len as u64
+     };
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 74430d9..ec899f9 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -442,7 +442,9 @@ fn figures() -> Vec<Figure> {
+         let [copies, _, windows] = crate::shadow::direct_copies();
+         out.push(Figure::count("host copies that are title memory in place", copies));
+         out.push(Figure::count("of them windows", windows));
+-        for (name, value, bytes) in crate::direct::figures() {
++        // (Then the fed heap in place, `LARP_F7_DIRECT_HEAP`: whether it
++        // is, what was not fed, what shaders wrote and was told.)
++        for (name, value, bytes) in crate::direct::figures().into_iter().chain(crate::direct::heap_figures()) {
+             out.push(if bytes { Figure::bytes(name, value) } else { Figure::count(name, value) });
+         }
+     }
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index bd898bd..f3f06fd 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -2494,6 +2494,25 @@ impl Shadow {
+         // The fed heap: its truth is title memory, not the GPU's. With the
+         // feed's check the list notes the read, for its submission.
+         if self.fed {
++            // F7: in place (`Shadow::fed_in_place`). The list's shaders
++            // read title memory there when the card runs it, as through
++            // any copy in place (below), so the read is declared as a
++            // refresh that copies nothing. Once per list and over the
++            // whole heap: its users ask once per list
++            // (`crate::draw`'s `hold_fed_once`) and read it through one
++            // view of all of it, at offsets no ask names. A submission
++            // that reads it so waits only where another copy, a card copy
++            // or a texture's read-back writes the heap's bytes in a
++            // submission still in the air, never for what shaders write
++            // through the heap's own buffer (`crate::host`'s flights). At
++            // either level of the switch: with nothing fed, this is what
++            // orders the read behind such a write.
++            if self.direct.is_some() {
++                if first {
++                    self.fed_read_in_place(list, ask);
++                }
++                return first;
++            }
+             #[cfg(feature = "diagnostics")]
+             if crate::heapfeed::check_on() {
+                 list.fed_read(address, len, ask);
+@@ -2791,6 +2810,9 @@ impl Shadow {
+             crate::watch::our_write(from, to - from, || ());
+             crate::watch::card_wrote(from, to - from);
+             crate::direct::told((to - from) as u64);
++            if self.fed {
++                crate::direct::heap_told((to - from) as u64);
++            }
+         }
+     }
+ 
+@@ -2816,6 +2838,19 @@ impl Shadow {
+     fn fed_copy(start: u64, len: u64) -> Option<Shadow> {
+         let size = len.next_multiple_of(1 << 16);
+         let host = host()?;
++        // F7 (`LARP_F7_DIRECT_HEAP`, opt-in, default off): the heap's
++        // title memory itself, a host heap opened over it and the buffer
++        // placed over all of it (`crate::direct`). Decided here, once a
++        // run, before the feed knows the copy (`crate::heapfeed::fill`):
++        // in place nothing is fed, and `LARP_HEAP_DIRECT` has nothing to
++        // map. Refused for any reason, the heap is fed as before.
++        match crate::direct::heap_open(start, len, D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS) {
++            Ok(opened) => {
++                crate::direct::heap_in_place(crate::heapfeed::direct_wanted());
++                return Some(Shadow::fed_in_place(opened, start, len));
++            }
++            Err(refusal) => crate::direct::heap_refused(refusal, start, len),
++        }
+         // `LARP_HEAP_DIRECT=1` (opt-in, default off): in card memory the CPU
+         // maps, announcements written in place (`crate::heapfeed`); else, or
+         // where that cannot be had, the card's own memory fed through the
+@@ -2840,6 +2875,45 @@ impl Shadow {
+         Some(shadow)
+     }
+ 
++    /// F7 (`LARP_F7_DIRECT_HEAP`, `crate::direct`): the fed heap's copy
++    /// that is the heap's title memory itself. `opened` is a host heap
++    /// opened over the title's pages from `start` on, its own and for the
++    /// run (the fed heap's is shared with no other copy and let go by no
++    /// hook), and a buffer placed over all of it: byte 0 of the buffer is
++    /// the title's `start`, and it is as long as the fed card buffer was
++    /// (the range on 64 KiB).
++    ///
++    /// Shaped as [`Shadow::fed_copy`]'s, so that the feed's range, the heap
++    /// view, the lookups and the buffers on another element grid
++    /// ([`Shadow::on_element`], placed in the opened heap) work on it
++    /// unchanged. Nothing is fed (`crate::heapfeed`'s `IN_PLACE`): the card
++    /// reads the title's bytes where the title wrote them. No CPU side
++    /// (`data` is null).
++    ///
++    /// What shaders write through it lands in title memory by itself. At
++    /// level 1 of the switch that is all: the writes stay the card's as the
++    /// fed card buffer's did ([`Shadow::writes_stay`]), nothing is declared
++    /// and nobody is told, so every other reader of title memory hears of
++    /// them as little as it does with the feed. At level 2 they are
++    /// declared and told after their submission as through any copy in
++    /// place ([`Shadow::gpu_writes`], [`Shadow::landed_in_place`]).
++    ///
++    /// Counted with neither the copies in place nor the card's memory: the
++    /// heap is the title's (`crate::direct`'s own figures have its bytes).
++    fn fed_in_place(opened: crate::direct::Opened, start: u64, len: u64) -> Shadow {
++        let crate::direct::Opened { buffer, gpu, size, import } = opened;
++        debug_assert!(import.base() == start && size == import.size());
++        debug_assert_eq!(size, len.next_multiple_of(1 << 16));
++        let mut shadow = Shadow::new(buffer, std::ptr::null_mut(), gpu, start, len);
++        *shadow.watched.get_mut() = NOT_WATCHED;
++        shadow.owned = true;
++        shadow.fed = true;
++        shadow.lines =
++            Some(Lines { heap: import.heap().clone(), bytes: size, made: Mutex::new(Vec::new()), mapped: 0 });
++        shadow.direct = Some(import);
++        shadow
++    }
++
+     /// The fed heap's bytes as the CPU maps them, when they are in card
+     /// memory the CPU maps ([`Shadow::fed_copy`], `LARP_HEAP_DIRECT`).
+     pub(crate) fn fed_mapping(&self) -> Option<*mut u8> {
+@@ -2937,9 +3011,24 @@ impl Shadow {
+ 
+     /// Whether what shaders write stays in the host buffer with nothing to
+     /// declare, compare or copy back: the fed heap (its card buffer holds
+-    /// the card's writes alone).
++    /// the card's writes alone). F7, the fed heap in place
++    /// ([`Shadow::fed_in_place`]): the same at level 1 of
++    /// `LARP_F7_DIRECT_HEAP` (the writes land in title memory, and are
++    /// treated as the feed treats them). Not at level 2
++    /// (`crate::direct::heap_writes_told`): what shaders write there is
++    /// declared as through any copy in place ([`Shadow::gpu_writes`]); a
++    /// card copy may then read it, and none is planned into it
++    /// (`crate::host`'s `plan_card_order` refuses a destination in place).
+     pub(crate) fn writes_stay(&self) -> bool {
+-        self.fed
++        self.fed && (self.direct.is_none() || !crate::direct::heap_writes_told())
++    }
++
++    /// F7: the fed heap in place is read by `list`: declared once per
++    /// list, over all of it, as a refresh that copies nothing
++    /// ([`Shadow::owned_use`]).
++    fn fed_read_in_place(self: &Arc<Self>, list: &HostList, ask: crate::askwhy::Ask) {
++        debug_assert!(self.fed && self.direct.is_some());
++        list.defer_refresh(self, self.start as usize, self.len as usize, ask);
+     }
+ 
+     /// The readback object this is the copy of (`crate::copyback`).
+@@ -3027,9 +3116,15 @@ impl Shadow {
+         self.place.wrote();
+         // The fed heap: what shaders write stays in its card buffer, and
+         // nothing comes back (the title's CPU reads none of it). The list
+-        // holds it, as any copy it uses.
+-        if self.fed {
+-            list.hold_copy(self);
++        // holds it, as any copy it uses. (F7: so too in place at level 1
++        // of `LARP_F7_DIRECT_HEAP`, where the card writes title memory
++        // itself and nobody is told; a list that holds it first here
++        // declares its read of it here, [`Shadow::owned_use`]. At level 2
++        // the writes are declared below, as through any copy in place.)
++        if self.writes_stay() {
++            if list.hold_copy(self) && self.direct.is_some() {
++                self.fed_read_in_place(list, crate::askwhy::Ask::sizeless(crate::askwhy::Who::TableUav));
++            }
+             return;
+         }
+         let len = len.min(self.left(address));
+@@ -3047,7 +3142,7 @@ impl Shadow {
+             if self.pieces {
+                 crate::pieces::gpu_written(address, len);
+             }
+-            list.hold_copy(self);
++            let first = list.hold_copy(self);
+             if self.readback.is_some() {
+                 list.note_readback(self, address as usize, len as usize);
+             }
+@@ -3063,6 +3158,15 @@ impl Shadow {
+             // [`Shadow::relay_merge`]).
+             if self.direct.is_some() {
+                 crate::direct::shader_writes(len);
++                // The fed heap in place (level 2): counted on its own
++                // too, and a list that holds it first here declares its
++                // read of it here ([`Shadow::owned_use`]).
++                if self.fed {
++                    crate::direct::heap_writes(len);
++                    if first {
++                        self.fed_read_in_place(list, crate::askwhy::Ask::sizeless(crate::askwhy::Who::TableUav));
++                    }
++                }
+                 list.defer_gpu_write(self, address as usize, len as usize);
+                 return;
+             }
+-- 
+2.43.0
+

@@ -1,0 +1,341 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 05:22:23 +0000
+Subject: [PATCH 19/19] rt, draw: dispatches that run with their walks dropped
+ where the host traces nothing, by variable (F7)
+
+LARP_F7_DROP_WALKS, off unless set. With it unset nothing changes: one
+read of a OnceLock where a program of the site table is bound.
+
+The programs meant are those the log names with "host ray tracing: a
+program with query sites runs with its walks (its translation says
+why)": programs of the site table (emit/sites/table.rs) whose
+translation binds no host structure. On a host below ray-tracing tier
+1.1 that line is said of every such program, and it says the wrong
+thing there: LARP_RT_MISS is on by default on such a host ("host ray
+query policy ... no_rt=true rt_miss=true"), so each query site is
+translated as a miss, or the program runs its no-ray replacement, and
+no walk is left in it. It is still dispatched, and runs everything else
+of the program for every ray.
+
+LARP_F7_DROP_WALKS=1: on a host that traces nothing
+(larp_shader::emit::sites::host_no_rt, the condition behind "needs tier
+1.1") every dispatch of such a program is dropped where its pipeline is
+bound, on the path that drops a dispatch over unbuilt structures
+(LARP_DROP_UNBUILT_RT), so a dispatch by record is counted with the
+indirect executions dropped. Said once per program:
+"host ray tracing: a dispatch of a program that runs with its walks is
+dropped (LARP_F7_DROP_WALKS) hash=...".
+
+LARP_F7_DROP_WALKS=<hash>[,<hash>...], 16 hex digits each: only the
+named programs, to find which one costs the card's time, a run each. A
+name that is no program of the site table is warned of and drops
+nothing (LARP_SKIP_PIPELINES skips any program, but it is part of the
+warm manifest's identity; this variable is not).
+
+0, off, false, no or empty is off; on, true, yes is 1. Anything else is
+warned of once and is off. On a host that traces rays the switch does
+nothing and says so once.
+
+What a dropped program writes stays as it was: nothing is cleared. The
+programs write the hit records, masks and counts their resolves and
+later dispatches read, so with the switch on indirect light, traced
+shadows and reflections may show old or never-written memory. The
+switch is for finding a cost, not for playing.
+
+The session watch's minute line gains, while the variable is set,
+"dispatches of programs with query sites dropped since the start" and
+"programs with query sites whose dispatches are dropped". The variable
+is added to those that describe no pipeline.
+
+Untested: nothing here has run. The pure rules have unit tests.
+---
+ crates/larp-gpu/src/draw.rs              |   9 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   3 +
+ crates/larp-gpu/src/rt.rs                | 205 +++++++++++++++++++++++
+ crates/larp-gpu/src/sessionwatch.rs      |   5 +
+ 4 files changed, 222 insertions(+)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 4550b08..738df05 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4446,6 +4446,11 @@ impl State {
+             if stage.walks_listed {
+                 crate::rt::walks_bound(&stage.shader.hash);
+             }
++            // F7 (`LARP_F7_DROP_WALKS`, off unless set): where the host traces nothing, the
++            // dispatch of such a program is dropped, as the one over unbuilt structures below.
++            if stage.walks_listed && crate::rt::walks_dropped(&stage.shader.hash) {
++                return false;
++            }
+             // Structures it picks from the view heap: kept for the list, or the dispatch is
+             // dropped before the host side is ready.
+             if stage.heap_structures && !crate::rt::heap_structures(list, &stage.shader.hash) {
+@@ -6678,6 +6683,10 @@ impl State {
+         if stage.walks_listed {
+             crate::rt::walks_bound(&stage.shader.hash);
+         }
++        // F7 (`LARP_F7_DROP_WALKS`): as in `bind_inner`.
++        if stage.walks_listed && crate::rt::walks_dropped(&stage.shader.hash) {
++            return None;
++        }
+         if stage.heap_structures && !crate::rt::heap_structures(list, &stage.shader.hash) {
+             return None;
+         }
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 2a4da2d..47c5a43 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -221,6 +221,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_MMCSS_RELAY",
+     "LARP_ALIAS_TILED",
+     "LARP_LATEWARP_PATH",
++    // F7: which dispatches are dropped at their bind; no pipeline is described by it.
++    "LARP_F7_DROP_WALKS",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -782,6 +784,7 @@ mod tests {
+             "LARP_F7_DIRECT", "LARP_F7_DIRECT_HEAP", "LARP_F7_DIRECT_HEAP_REMAP", "LARP_F7_DIRECT_PIECES",
+             "LARP_F7_DIRECT_MIN_KB", "LARP_F7_DIRECT_MAX_MB", "LARP_F7_DIRECT_MAX_HEAPS",
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
++            "LARP_F7_DROP_WALKS",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
+index b770a6d..c52b85a 100644
+--- a/crates/larp-gpu/src/rt.rs
++++ b/crates/larp-gpu/src/rt.rs
+@@ -2295,6 +2295,211 @@ pub(crate) fn walks_unbuilt(hash: &str) -> bool {
+ #[cfg(feature = "diagnostics")]
+ static UNBUILT: Mutex<Vec<(String, u64)>> = Mutex::new(Vec::new());
+ 
++// ---- F7: `LARP_F7_DROP_WALKS` ----
++
++/// F7. What `LARP_F7_DROP_WALKS` asks ([`parse_drop_walks`]).
++#[derive(Debug, Clone, PartialEq, Eq)]
++enum DropWalks {
++    Off,
++    /// `1`: every program [`walks_bound`] is told of.
++    All,
++    /// A list of hashes: those of them only, to find which one costs the card's time.
++    Only(Vec<u64>),
++}
++
++/// F7. `LARP_F7_DROP_WALKS` as it is written: unset, empty or `0`/`off`/`false`/`no` is
++/// off; `1`/`on`/`true`/`yes` is every program; else programs by hash, 16 hex digits each,
++/// with commas between. Anything else is an error (the caller warns, and it is off).
++fn parse_drop_walks(asked: Option<&str>) -> Result<DropWalks, String> {
++    let Some(said) = asked.map(str::trim).filter(|s| !s.is_empty()) else {
++        return Ok(DropWalks::Off);
++    };
++    match said.to_ascii_lowercase().as_str() {
++        "0" | "off" | "false" | "no" => return Ok(DropWalks::Off),
++        "1" | "on" | "true" | "yes" => return Ok(DropWalks::All),
++        _ => {}
++    }
++    let mut only: Vec<u64> = Vec::new();
++    for part in said.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++        if part.len() != 16 || !part.bytes().all(|b| b.is_ascii_hexdigit()) {
++            return Err(format!("{part:?} is not 1, 0 or a program's 16 hex digits"));
++        }
++        let hash = u64::from_str_radix(part, 16).map_err(|e| format!("{part:?}: {e}"))?;
++        if !only.contains(&hash) {
++            only.push(hash);
++        }
++    }
++    if only.is_empty() {
++        return Err(format!("{said:?} names no program"));
++    }
++    Ok(DropWalks::Only(only))
++}
++
++/// F7. Whether a dispatch of the program `hash`, one [`walks_bound`] is told of, is dropped:
++/// only on a host that traces nothing (`no_rt`, `larp_shader::emit::sites::host_no_rt`).
++fn drop_walks_for(mode: &DropWalks, no_rt: bool, hash: &str) -> bool {
++    if !no_rt {
++        return false;
++    }
++    match mode {
++        DropWalks::Off => false,
++        DropWalks::All => true,
++        DropWalks::Only(only) => u64::from_str_radix(hash, 16).is_ok_and(|h| only.contains(&h)),
++    }
++}
++
++/// F7. `LARP_F7_DROP_WALKS` (opt-in, default off), read once and said once.
++fn drop_walks() -> &'static DropWalks {
++    static MODE: OnceLock<DropWalks> = OnceLock::new();
++    MODE.get_or_init(|| {
++        let asked = std::env::var("LARP_F7_DROP_WALKS").ok();
++        match parse_drop_walks(asked.as_deref()) {
++            Ok(DropWalks::Off) => DropWalks::Off,
++            Ok(DropWalks::All) => {
++                tracing::info!(
++                    "host ray tracing: LARP_F7_DROP_WALKS=1 (untested): where the host traces nothing, every dispatch of \
++                     a program with query sites that binds no host structure is dropped; what it writes stays as it was"
++                );
++                DropWalks::All
++            }
++            Ok(DropWalks::Only(only)) => {
++                let names = |of: &[u64]| of.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(",");
++                let (listed, other): (Vec<u64>, Vec<u64>) =
++                    only.iter().copied().partition(|&h| larp_shader::emit::sites::listed(h));
++                tracing::info!(
++                    programs = %names(&listed),
++                    "host ray tracing: LARP_F7_DROP_WALKS names programs (untested): where the host traces nothing, the \
++                     dispatches of these programs with query sites are dropped; what they write stays as it was"
++                );
++                if !other.is_empty() {
++                    tracing::warn!(
++                        programs = %names(&other),
++                        "host ray tracing: LARP_F7_DROP_WALKS names programs without query sites: nothing of them is \
++                         dropped by it (LARP_SKIP_PIPELINES skips any program)"
++                    );
++                }
++                DropWalks::Only(only)
++            }
++            Err(why) => {
++                tracing::warn!(
++                    %why,
++                    "host ray tracing: LARP_F7_DROP_WALKS is not understood and is off (1, or programs' hashes of 16 hex \
++                     digits with commas between)"
++                );
++                DropWalks::Off
++            }
++        }
++    })
++}
++
++/// F7. Dispatches [`walks_dropped`] dropped since the start, and the programs they were of.
++static WALKS_DROPPED: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++
++/// F7 (`LARP_F7_DROP_WALKS`). A program [`walks_bound`] was told of is bound for a dispatch:
++/// one of the site table that binds no host structure. On a host that traces nothing its
++/// queries were translated as misses (`larp_shader::emit::sites::missed`), so it walks
++/// nothing, yet it still runs everything else of the program for every ray. True: the
++/// dispatch is dropped, as [`walks_unbuilt`] drops its kind; said once per program and
++/// counted. With the variable unset this is one read of a `OnceLock`.
++pub(crate) fn walks_dropped(hash: &str) -> bool {
++    let mode = drop_walks();
++    if matches!(mode, DropWalks::Off) {
++        return false;
++    }
++    let no_rt = larp_shader::emit::sites::host_no_rt();
++    if !drop_walks_for(mode, no_rt, hash) {
++        if !no_rt {
++            static ONCE: std::sync::Once = std::sync::Once::new();
++            ONCE.call_once(|| {
++                tracing::warn!(
++                    "host ray tracing: LARP_F7_DROP_WALKS does nothing on this host: it traces rays (tier 1.1 or \
++                     above), and the switch is for a host that traces nothing"
++                );
++            });
++        }
++        return false;
++    }
++    WALKS_DROPPED[0].fetch_add(1, Ordering::Relaxed);
++    static SAID: Mutex<Vec<String>> = Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if !said.iter().any(|h| h == hash) {
++        said.push(hash.to_owned());
++        WALKS_DROPPED[1].fetch_add(1, Ordering::Relaxed);
++        tracing::warn!(
++            hash,
++            "host ray tracing: a dispatch of a program that runs with its walks is dropped (LARP_F7_DROP_WALKS)"
++        );
++    }
++    true
++}
++
++/// F7. For the session watch's line, by name: the dispatches `LARP_F7_DROP_WALKS` dropped
++/// since the start and the programs they were of. Empty while it is not set.
++pub(crate) fn walks_dropped_counts() -> Vec<(&'static str, u64)> {
++    if matches!(drop_walks(), DropWalks::Off) {
++        return Vec::new();
++    }
++    vec![
++        ("dispatches of programs with query sites dropped since the start", WALKS_DROPPED[0].load(Ordering::Relaxed)),
++        ("programs with query sites whose dispatches are dropped", WALKS_DROPPED[1].load(Ordering::Relaxed)),
++    ]
++}
++
++#[cfg(test)]
++mod f7_drop_walks_tests {
++    use super::{DropWalks, drop_walks_for, parse_drop_walks};
++
++    #[test]
++    fn f7_drop_walks_is_off_unless_asked() {
++        for off in [None, Some(""), Some("  "), Some("0"), Some("off"), Some(" OFF "), Some("false"), Some("no")] {
++            assert_eq!(parse_drop_walks(off), Ok(DropWalks::Off), "{off:?}");
++        }
++        for on in ["1", " 1 ", "on", "TRUE", "yes"] {
++            assert_eq!(parse_drop_walks(Some(on)), Ok(DropWalks::All), "{on:?}");
++        }
++    }
++
++    #[test]
++    fn f7_drop_walks_takes_programs_by_hash() {
++        assert_eq!(
++            parse_drop_walks(Some("3592426e3e9142d8")),
++            Ok(DropWalks::Only(vec![0x3592_426e_3e91_42d8]))
++        );
++        // Any case, spaces, an empty place and a program named twice.
++        assert_eq!(
++            parse_drop_walks(Some(" 3592426E3E9142D8, f607780aa8e502d0,,3592426e3e9142d8 ")),
++            Ok(DropWalks::Only(vec![0x3592_426e_3e91_42d8, 0xf607_780a_a8e5_02d0]))
++        );
++        // A hash of sixteen digits that are all decimal is a hash, not a number to switch by.
++        assert_eq!(parse_drop_walks(Some("0000000000000001")), Ok(DropWalks::Only(vec![1])));
++    }
++
++    #[test]
++    fn f7_drop_walks_refuses_what_it_does_not_understand() {
++        for bad in ["2", "all", "3592426e3e9142d", "3592426e3e9142d8f", "3592426e3e9142dg", "+592426e3e9142d8",
++            "3592426e3e9142d8;f607780aa8e502d0", "3592426e3e9142d8,1", ",", "0x3592426e3e9142d8"]
++        {
++            assert!(parse_drop_walks(Some(bad)).is_err(), "{bad:?}");
++        }
++    }
++
++    #[test]
++    fn f7_drop_walks_drops_only_where_the_host_traces_nothing() {
++        let only = DropWalks::Only(vec![0x3592_426e_3e91_42d8]);
++        // Off, or a host that traces rays: nothing is dropped.
++        assert!(!drop_walks_for(&DropWalks::Off, true, "3592426e3e9142d8"));
++        assert!(!drop_walks_for(&DropWalks::All, false, "3592426e3e9142d8"));
++        assert!(!drop_walks_for(&only, false, "3592426e3e9142d8"));
++        // Every program, or the named ones.
++        assert!(drop_walks_for(&DropWalks::All, true, "3592426e3e9142d8"));
++        assert!(drop_walks_for(&DropWalks::All, true, "f607780aa8e502d0"));
++        assert!(drop_walks_for(&only, true, "3592426e3e9142d8"));
++        assert!(!drop_walks_for(&only, true, "f607780aa8e502d0"));
++        // A hash that is none (logs name programs by 16 hex digits) is not a named one.
++        assert!(!drop_walks_for(&only, true, "not a hash"));
++    }
++}
++
+ // ---- the hooks ----
+ 
+ /// Reads a `T` of title memory (VEH-guarded in-place copy first to avoid
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index cd9a6db..2e71a6d 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -509,6 +509,11 @@ fn figures() -> Vec<Figure> {
+         out.push(Figure::bytes("the system's commit", used));
+         out.push(Figure::bytes("system commit headroom", limit.saturating_sub(used)));
+     }
++    // F7 (f7.6 walks): `LARP_F7_DROP_WALKS`, the dispatches it dropped since the
++    // start and the programs they were of (none while it is not set).
++    for (name, count) in crate::rt::walks_dropped_counts() {
++        out.push(Figure::count(name, count));
++    }
+     // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
+     // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
+     // process's commit above), and the two figures of streamed memory that
+-- 
+2.43.0
+

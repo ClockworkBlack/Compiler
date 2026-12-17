@@ -1,4 +1,4 @@
-From 2d31a46a07b1abd2947498e3f00884b4a9c1fa4d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: f7-kit <f7-kit@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 05:37:47 +0000
 Subject: [PATCH] F7: VKD3D-Proton build 6 over any 3.2, keeping build 5's
@@ -36,11 +36,11 @@ index cf51252..e683796 100644
          buildConfigField("boolean", "GOLD", "false")
          fun secret(name: String) =
 diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
-index 9b0f21f..b4859f2 100644
+index a4442cb..03ce026 100644
 --- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
-@@ -365,6 +365,20 @@ object F7GamescopeRules {
-         "81a0054b3b696613c70f1a02f38e1bc538e2485f" to "477940b5621f205cd36cd817f3dc54ee13242f69",
+@@ -367,6 +367,20 @@ object F7GamescopeRules {
+         "a5f78ea12faf7a9425ee09248bc01ff2f70f1d7a" to "477940b5621f205cd36cd817f3dc54ee13242f69",
      )
  
 +    /**
@@ -139,10 +139,10 @@ index 128e715..7b48f0e 100644
          val payload = if (gs) app.gamenative.display.GamescopePayload.VERSION else null
          val now = F7GamescopeRules.fingerprint(display, payload, driver, core)
 diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
-index c91f085..1769f1a 100644
+index 462192c..9eebdd9 100644
 --- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
 +++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
-@@ -205,6 +205,20 @@ class F7GamescopeRulesTest {
+@@ -207,6 +207,20 @@ class F7GamescopeRulesTest {
          assertNull(F7GamescopeRules.cacheBuildId(null, "{\"tuBuildId\": \"xyz\"}"))
      }
  

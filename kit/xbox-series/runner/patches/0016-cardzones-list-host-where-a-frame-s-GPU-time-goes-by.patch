@@ -1,0 +1,1525 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 05:09:07 +0000
+Subject: [PATCH 16/19] cardzones, list, host: where a frame's GPU time goes,
+ by variable (F7)
+
+Off unless LARP_F7_GPU_TIMES=1. With it unset nothing changes: each hook
+reads one OnceLock and no query heap is made.
+
+Why: on the Fold 7 the world runs at about 1 fps and the frame line says
+750 to 850 ms of each frame is "on the GPU". That figure is no time of
+the card's. It is how long title threads stood waiting for it: the wait
+for flights to land (relay_wait) and the wait of a submission waited for
+at once, summed over the second and divided by its frames. It is the
+same with 740 draws a frame as with 5,100, so one heavy pass, or
+something that is no drawing, holds the frame, and the line cannot say
+which.
+
+The layer already takes timestamps of the card's clock for the profiler
+and for LARP_CARD_TIMES (cardzones): one at a host list's start, one
+wherever the work recorded into it becomes another kind, one at its
+close, all copied into a buffer of the list's that stays mapped and read
+when the list's flight has landed. With the variable set they are taken
+too, in the profiler's coarse form: draws by their set of targets,
+dispatches by their program, the layer's own passes by name, each list
+of the layer's own under its name. Two kinds are marked that had no
+mark: the title's copies and resolves on the card ("title copies and
+resolves") and the FidelityFX upscaler's passes ("layer: upscaler
+(FSR)"). Draws, dispatches and copies are counted per host list. Nothing
+waits for a result. Each stretch between two timestamps goes to a bucket
+of the frame its list was closed in, and a frame is summed up once the
+frame after it has been presented.
+
+Every 5 s, just before the frame line, one line says:
+
+  GPU time between timestamps (LARP_F7_GPU_TIMES), ms a frame over N
+  frames whose lists have landed: title draws, title compute, title
+  copies, title list starts, each pass of the layer's own by its mark's
+  name ("layer: ...", "mesh emulation ..."), unattributed; from a
+  frame's first timestamp to its last, with the sum of its stretches,
+  against the ms on the GPU by the frame line's measure over the frames
+  presented in the same seconds; the heaviest lists: "title list I of
+  frame F" with its ms, its draws, dispatches and copies and the name
+  and ms of its heaviest stretch, or a list of the layer's own by name;
+  then what was not taken, dropped or not timed.
+
+"unattributed" is a frame's span less the sum of its stretches: the time
+between lists (the queue with nothing sent to it, a list sent and not
+begun, lists that take no timestamps) and the samples dropped. Where the
+frame line's wait is far longer than the span, the frame waits for
+something that is not the card's work. The heaviest three are three
+lists: of one list frame after frame the heaviest is kept.
+
+The session watch's minute line gains, while the variable is set, the
+same buckets in whole ms a frame over the minute: "GPU ms a frame
+between timestamps: title draws" (and title compute, title copies, title
+list starts, each pass, unattributed) and "GPU ms from a frame's first
+timestamp to its last".
+
+What a time is: the ticks between two timestamps of one list, by the
+queue's GetTimestampFrequency. A tile-based card takes a timestamp where
+it processes the command and may put a render pass off, so the lines say
+"between timestamps". A stretch also holds what the title recorded
+behind the work it is named for (clears, barriers), and vkd3d-proton
+sends a copy to the card at the next barrier, dispatch or render pass, so
+a copy with none of those before the next timestamp counts with what
+follows it. A mark is taken where the work becomes another kind, which
+ends the host's render pass anyway or follows a call that did.
+
+Dropped and counted: a timestamp that reads zero (a list's buffer is
+zeroed at its close when the variable is set, so one the card did not
+write reads zero and not as the list's run before), one lower than the
+one before it, a stretch over 60 s, a list left with no stretch, and
+every list while the queue gives no frequency. A list keeps 1,023 marks
+and a frame takes 4,096; a frame that asks for more is counted as
+truncated, and what is recorded past a mark not taken is in the stretch
+of the last one taken. The heaps are the lists' own, as cardzones has
+them, not one ring.
+
+Not timed: the copy queue's lists (counted; cardzones says why they
+cannot take timestamps), the lists of a submission waited for at once
+(the submissions are counted), frame generation's lists and the relay's
+fetches, which are no flight's.
+
+LARP_F7_GPU_TIMES is added to the variables that describe no pipeline.
+When on it is said once: "GPU times: host lists take timestamps of the
+card's clock ...". Any value but 1 is off, with one warn line.
+
+Untested: nothing here has run. The reckoning (ticks to ms, the buckets,
+bad samples, the frame's marks, the heaviest lists) has unit tests.
+---
+ crates/larp-gpu/src/cardzones.rs         |   47 +-
+ crates/larp-gpu/src/draw.rs              |   12 +
+ crates/larp-gpu/src/f7gputime.rs         | 1034 ++++++++++++++++++++++
+ crates/larp-gpu/src/fsr.rs               |    1 +
+ crates/larp-gpu/src/host.rs              |    5 +
+ crates/larp-gpu/src/lib.rs               |    2 +
+ crates/larp-gpu/src/list.rs              |    6 +
+ crates/larp-gpu/src/pipeline/manifest.rs |    4 +
+ crates/larp-gpu/src/sessionwatch.rs      |    6 +
+ 9 files changed, 1113 insertions(+), 4 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7gputime.rs
+
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index 46caf5f..af3ffbe 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -122,7 +122,8 @@ fn times_init(on: &OnceLock<bool>) -> bool {
+ /// Whether lists take timestamps at all in this run.
+ #[inline(always)]
+ fn on() -> bool {
+-    larp_tracy::ON || times()
++    // F7 (f7.6 gpu time): or for the frame's GPU time by bucket.
++    larp_tracy::ON || times() || crate::f7gputime::on()
+ }
+ 
+ /// Whether a draw is marked by its pipeline and not by its targets.
+@@ -134,7 +135,8 @@ pub(crate) fn draws_by_pipeline() -> bool {
+ /// Marks a list keeps: one timestamp each and one at the close. By
+ /// pipeline a list marks far more often than for the profiler's zones.
+ fn limit() -> usize {
+-    if times() { 4095 } else { 255 }
++    // F7 (f7.6 gpu time): its own number of marks a list.
++    if times() { 4095 } else if crate::f7gputime::on() { crate::f7gputime::LIST_MARKS } else { 255 }
+ }
+ 
+ /// Marks not taken since the last report because their list was full.
+@@ -151,6 +153,8 @@ pub(crate) fn frame() {
+     if times() {
+         FRAMES.fetch_add(1, Ordering::Relaxed);
+     }
++    // F7 (f7.6 gpu time): its frames are counted here too.
++    crate::f7gputime::frame();
+ }
+ 
+ thread_local! {
+@@ -199,6 +203,9 @@ struct Marks {
+     /// The close measured its read-back ([`PROBE_EVERY`]): one more
+     /// timestamp is behind those, taken after a read-back.
+     probed: bool,
++    /// F7 (f7.6 gpu time): the frame the list was closed in
++    /// (`crate::f7gputime::frame_now`).
++    f7_frame: u64,
+ }
+ 
+ // SAFETY: the pointer is into a mapped buffer the struct owns.
+@@ -210,6 +217,9 @@ pub(crate) struct OnList {
+     /// What the last mark was for (0: none since the reset).
+     key: AtomicU64,
+     marks: Mutex<Marks>,
++    /// F7 (f7.6 gpu time): the draws, dispatches and copies recorded since
++    /// the reset.
++    pub(crate) f7: crate::f7gputime::Counts,
+ }
+ 
+ impl OnList {
+@@ -226,6 +236,8 @@ impl OnList {
+         let mut m = self.marks();
+         m.marks.clear();
+         (m.on, m.closed, m.probed) = (false, 0, false);
++        // F7 (f7.6 gpu time): its counts with them.
++        self.f7.reset();
+     }
+ }
+ 
+@@ -297,7 +309,8 @@ fn marked(
+     zones.key.store(key, Ordering::Relaxed);
+     let mut m = zones.marks();
+     if m.marks.is_empty() {
+-        m.on = times() || larp_tracy::connected();
++        // F7 (f7.6 gpu time): or with its variable set.
++        m.on = times() || larp_tracy::connected() || crate::f7gputime::on();
+         if m.on && m.stamps.is_none() {
+             m.stamps = stamps(limit() as u32 + 2);
+             m.on = m.stamps.is_some();
+@@ -308,6 +321,12 @@ fn marked(
+     }
+     if m.marks.len() == limit() {
+         FULL.fetch_add(1, Ordering::Relaxed);
++        // F7 (f7.6 gpu time): counted there too.
++        crate::f7gputime::list_full();
++        return;
++    }
++    // F7 (f7.6 gpu time): a frame takes so many marks and no more.
++    if !crate::f7gputime::take_mark() {
+         return;
+     }
+     let at = m.marks.len() as u32;
+@@ -341,6 +360,14 @@ fn close_on(list: &ID3D12GraphicsCommandList, zones: &OnList) {
+     // read-back first, into the buffer's second half, and a timestamp
+     // behind it. The read-back that counts then takes that timestamp too.
+     let probed = times() && PROBES.fetch_add(1, Ordering::Relaxed) % PROBE_EVERY == 0;
++    // F7 (f7.6 gpu time): the timestamps of the list's last run read as
++    // zero from here, so one the card does not write is told from one it did.
++    if crate::f7gputime::on() {
++        // SAFETY: the list's own mapped buffer, of more than `count + 1`
++        // timestamps; the card writes it only while the list runs, and no
++        // run of the list is in the air while it is recorded.
++        unsafe { std::ptr::write_bytes(stamps.at.cast_mut(), 0, count as usize + 1) };
++    }
+     // SAFETY: an open list, its own heap and read-back buffer.
+     unsafe {
+         list.EndQuery(&stamps.heap, D3D12_QUERY_TYPE_TIMESTAMP, count);
+@@ -352,6 +379,10 @@ fn close_on(list: &ID3D12GraphicsCommandList, zones: &OnList) {
+         list.ResolveQueryData(&stamps.heap, D3D12_QUERY_TYPE_TIMESTAMP, 0, count + 1 + u32::from(probed), &stamps.back, 0);
+     }
+     (m.closed, m.probed) = (count as usize + 1, probed);
++    // F7 (f7.6 gpu time): the frame the list belongs to.
++    if crate::f7gputime::on() {
++        m.f7_frame = crate::f7gputime::frame_now();
++    }
+ }
+ 
+ /// A list's read-back of its timestamps is on the card behind its last
+@@ -405,7 +436,8 @@ static SPARE: Mutex<Vec<Layer>> = Mutex::new(Vec::new());
+ /// goes to the graphics queue at once, ahead of the submission's lists;
+ /// else it runs among them. [`layer_close`] takes its last.
+ pub(crate) fn layer(list: &ID3D12GraphicsCommandList, ahead: bool, name: &'static str) {
+-    if !on() || !(times() || larp_tracy::connected()) {
++    // F7 (f7.6 gpu time): or with its variable set.
++    if !on() || !(times() || larp_tracy::connected() || crate::f7gputime::on()) {
+         return;
+     }
+     let spare = SPARE.lock().unwrap_or_else(|e| e.into_inner()).pop();
+@@ -597,6 +629,8 @@ pub(crate) fn layers_unread() {
+     if !on() {
+         return;
+     }
++    // F7 (f7.6 gpu time): a submission whose lists are not read, counted.
++    crate::f7gputime::unread();
+     SENT.take();
+     let layers = LAYERS.with(|l| std::mem::take(&mut *l.borrow_mut()));
+     SPARE.lock().unwrap_or_else(|e| e.into_inner()).extend(layers);
+@@ -671,6 +705,11 @@ fn landed_on(queue: usize, zones: &OnList, sent: Sending) {
+     // SAFETY: the mapped buffer the list's run copied `closed` timestamps
+     // into; the run is over.
+     let t = unsafe { std::slice::from_raw_parts(stamps.at, m.closed + usize::from(m.probed)) };
++    // F7 (f7.6 gpu time): the list's stretches to its frame's buckets.
++    if crate::f7gputime::on() {
++        let names: Vec<&str> = m.marks.iter().map(|mark| mark.name.as_ref()).collect();
++        crate::f7gputime::landed(queue, m.f7_frame, &names, &t[..m.closed], zones.f7.get());
++    }
+     if times() {
+         sum(queue, &m.marks, t);
+         // The list's end: its close, or behind the read-back a close that
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 857950b..4550b08 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5437,6 +5437,7 @@ impl State {
+         #[cfg(feature = "diagnostics")]
+         self.note_views(list, true, None);
+         inc_dispatched();
++        crate::f7gputime::dispatched(list); // F7 (f7.6 gpu time)
+         if ![x, y, z].contains(&0) {
+             self.ambient_after_dispatch(list, p);
+         }
+@@ -6521,6 +6522,7 @@ impl State {
+             #[cfg(feature = "diagnostics")]
+             self.note_views(list, false, None);
+             inc_drawn();
++            crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+         }
+         self.queried(list, ran);
+         if !ran {
+@@ -6962,6 +6964,7 @@ impl State {
+             crate::mesh_emu::STAT_DIRECT_VERTS
+                 .fetch_add(u64::from(total) * u64::from(emu.info.max_primitives) * 3, Ordering::Relaxed);
+             inc_drawn();
++            crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+             return true;
+         }
+ 
+@@ -7038,6 +7041,7 @@ impl State {
+             self.set_topology(list, t);
+         }
+         inc_drawn();
++        crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+         true
+     }
+ 
+@@ -7125,6 +7129,7 @@ impl State {
+             tracing::info!(pipeline = %p.name, indexed = fast.indexed, "mesh fast direct executed");
+         }
+         inc_drawn();
++        crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+         true
+     }
+ 
+@@ -7255,6 +7260,7 @@ impl State {
+             tracing::info!(pipeline = %p.name, indexed = fast.indexed, "mesh fast indirect executed");
+         }
+         inc_drawn();
++        crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+         true
+     }
+ 
+@@ -7396,6 +7402,7 @@ impl State {
+                 crate::mesh_emu::STAT_INDIRECT_IMM.fetch_add(1, Ordering::Relaxed);
+             }
+             inc_drawn();
++            crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+             return true;
+         }
+ 
+@@ -7572,6 +7579,7 @@ impl State {
+             self.set_topology(list, t);
+         }
+         inc_drawn();
++        crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+         true
+     }
+ 
+@@ -9359,6 +9367,7 @@ impl State {
+             #[cfg(feature = "diagnostics")]
+             self.note_views(list, false, None);
+             inc_drawn();
++            crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+         }
+         self.queried(list, ran);
+         if !ran {
+@@ -9558,6 +9567,7 @@ impl State {
+             #[cfg(feature = "diagnostics")]
+             self.note_views(list, false, None);
+             inc_drawn();
++            crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+         }
+         self.queried(list, ran);
+         if !ran {
+@@ -9925,11 +9935,13 @@ impl State {
+         self.note_views(list, kind == DISPATCH, Some(if parts.is_some() { None } else { Some((arguments, len)) }));
+         if kind == DISPATCH {
+             inc_dispatched();
++            crate::f7gputime::dispatched(list); // F7 (f7.6 gpu time)
+             if max != 0 && counter.is_none() {
+                 self.ambient_after_dispatch(list, p);
+             }
+         } else {
+             inc_drawn();
++            crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+         }
+         true
+     }
+diff --git a/crates/larp-gpu/src/f7gputime.rs b/crates/larp-gpu/src/f7gputime.rs
+new file mode 100644
+index 0000000..e6f9f03
+--- /dev/null
++++ b/crates/larp-gpu/src/f7gputime.rs
+@@ -0,0 +1,1034 @@
++//! F7: where a frame's GPU time goes, between timestamps
++//! (`LARP_F7_GPU_TIMES=1`; nothing unless set, no query is made).
++//!
++//! The frame line's "ms on the GPU" is no time of the card's: it is how
++//! long title threads stood waiting for it (`crate::host` `relay_wait`
++//! and the wait of a submission waited for at once). On a Galaxy Z Fold 7
++//! that wait is 750 to 850 ms a frame in the world and does not follow the
++//! draws, so one heavy pass or something that is no drawing holds the
++//! frame, and the line cannot say which. This module says it.
++//!
++//! **The timestamps** are `crate::cardzones`' marks, which a build that is
++//! a profiler's client and `LARP_CARD_TIMES` take already: a timestamp
++//! query of the card's clock at a host list's start and wherever the work
++//! recorded into it becomes another kind (draws into another set of
++//! targets, dispatches of another program, a pass of the layer's own
++//! under its name), one at its close, and all of them copied into a
++//! buffer of the list's that stays mapped. Each list of the layer's own
++//! (uploads, card copies, preludes, the present's copy) takes two. With
++//! this variable they are taken too, the draws by their set of targets
++//! (as for the profiler, not by pipeline as `LARP_CARD_TIMES` does), and
++//! two more kinds are marked: the title's copies and resolves on the card
++//! ([`title_copy`]) and the FidelityFX upscaler's passes ([`pass`]), which
++//! had no name of their own. Nothing waits for a result: a list's
++//! timestamps are read when its flight has landed (`cardzones::landed`,
++//! the thread that lands flights), and a frame is summed up once the
++//! frame after it has been presented ([`AIR`]).
++//!
++//! **What a time is.** The ticks between two timestamps of one list, by
++//! the queue's `GetTimestampFrequency`. A tile-based card takes a
++//! timestamp where it processes the command, and it may put a render pass
++//! off, so a stretch is "between timestamps" and not the cost of the work
++//! it is named for; it also holds what the title recorded behind that work
++//! (clears, barriers), and under vkd3d-proton a copy is sent to the card
++//! at the next barrier, dispatch or render pass, so a copy with none of
++//! those before the next timestamp counts with what follows it.
++//!
++//! **The buckets** ([`bucket`]): title draws, title compute, title copies,
++//! title list starts (what a list holds before its first draw or
++//! dispatch), each pass of the layer's own by its name, and unattributed:
++//! a frame's span from its first timestamp to its last less the sum of
++//! its stretches, which is the time between lists (the queue with nothing
++//! sent to it, a list sent and not begun, lists that take no timestamps)
++//! and the samples dropped. The span is said against the frame line's
++//! wait over the same seconds: where the wait is far longer than the span
++//! the frame waits for something that is not the card's work.
++//!
++//! **What is dropped, and counted**: a timestamp that reads zero (a
++//! list's buffer is zeroed at its close, so one the card did not write
++//! reads so and not as the list's run before), one lower than the one
++//! before it, a stretch over [`LONGEST_S`] seconds; a list left with no
++//! stretch; every list while the queue gives no frequency. A list keeps
++//! at most [`LIST_MARKS`] marks and a frame takes at most [`FRAME_MARKS`]
++//! (a frame that asks for more is counted as truncated): what is recorded
++//! past a mark not taken is in the stretch of the last one taken.
++//!
++//! **What takes no timestamps**: the copy queue's lists (`cardzones`
++//! says why; counted), the lists of a submission waited for at once
++//! (the submissions are counted), frame generation's lists and the
++//! relay's fetches, which are no flight's.
++//!
++//! The parts that reckon are apart from the parts that read the host so
++//! that they can be tested (the crate builds only for Windows).
++
++use crate::host::HostList;
++use std::collections::BTreeMap;
++use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
++use std::sync::{Mutex, OnceLock};
++
++/// Marks a list keeps with the variable set (`cardzones` `limit`).
++pub(crate) const LIST_MARKS: usize = 1023;
++/// Marks all the lists of a frame take together; a frame that asks for
++/// more is truncated.
++pub(crate) const FRAME_MARKS: u32 = 4096;
++/// A stretch longer than this many seconds is no time of a list's.
++const LONGEST_S: u64 = 60;
++/// A frame is summed up once the frame being recorded is this many
++/// past it, which is once the frame after it has been presented: its
++/// lists may still be in the air until then.
++const AIR: u64 = 2;
++/// The heaviest lists a line names.
++const HEAVIEST: usize = 3;
++/// The passes of the layer's own a line names; the lighter ones are summed.
++const PASSES_SAID: usize = 12;
++/// Names of passes kept; a run has some thirty.
++const NAMES: usize = 64;
++/// Frames kept unsummed at most (no line came to sum them up).
++const FRAMES_KEPT: usize = 1024;
++/// What the passes past [`NAMES`] go under.
++const OTHER_PASSES: &str = "other passes";
++
++/// The mark before the title's copies and resolves on the card. (A
++/// static: `cardzones` tells kinds of work apart by the name's address.)
++pub(crate) static COPIES: &str = "title copies and resolves";
++
++/// What `LARP_F7_GPU_TIMES` asks for: `1` is on; unset, empty and `0` are
++/// off; anything else is off too and worth a warning (`None`).
++pub(crate) fn switch_from(value: Option<&str>) -> Option<bool> {
++    match value.map(str::trim) {
++        Some("1") => Some(true),
++        None | Some("" | "0") => Some(false),
++        Some(_) => None,
++    }
++}
++
++/// Whether the variable is set (read once, said once).
++#[inline(always)]
++pub(crate) fn on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    if let Some(&on) = ON.get() {
++        return on;
++    }
++    on_init(&ON)
++}
++
++#[cold]
++#[inline(never)]
++fn on_init(on: &OnceLock<bool>) -> bool {
++    *on.get_or_init(|| {
++        let value = std::env::var("LARP_F7_GPU_TIMES").ok();
++        match switch_from(value.as_deref()) {
++            Some(true) => {
++                tracing::info!(
++                    "GPU times: host lists take timestamps of the card's clock where their work becomes another kind, at \
++                     most {LIST_MARKS} a list and {FRAME_MARKS} a frame, and nothing waits for them; every 5 s, before the \
++                     frame line, a line says where a frame's GPU time went between timestamps (LARP_F7_GPU_TIMES=1, \
++                     untested)"
++                );
++                true
++            }
++            Some(false) => false,
++            None => {
++                tracing::warn!(?value, "GPU times: LARP_F7_GPU_TIMES is on with 1 only; it stays off");
++                false
++            }
++        }
++    })
++}
++
++/// The draws, dispatches and copies recorded into a host list since its
++/// reset (`cardzones::OnList`).
++#[derive(Default)]
++pub(crate) struct Counts([AtomicU32; 3]);
++
++impl Counts {
++    pub(crate) fn reset(&self) {
++        for count in &self.0 {
++            count.store(0, Ordering::Relaxed);
++        }
++    }
++
++    /// Draws, dispatches, copies.
++    pub(crate) fn get(&self) -> [u32; 3] {
++        [0, 1, 2].map(|i| self.0[i].load(Ordering::Relaxed))
++    }
++}
++
++/// A draw was recorded into `list` (any kind that runs on the host).
++#[inline(always)]
++pub(crate) fn drew(list: &HostList) {
++    if on() {
++        list.zones.f7.0[0].fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++/// A compute dispatch was recorded into `list`.
++#[inline(always)]
++pub(crate) fn dispatched(list: &HostList) {
++    if on() {
++        list.zones.f7.0[1].fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++/// Before a copy or resolve of the title's is recorded into `list` on the
++/// card: counted, and a mark where the work before it was another kind.
++#[inline(always)]
++pub(crate) fn title_copy(list: &HostList) {
++    if on() {
++        list.zones.f7.0[2].fetch_add(1, Ordering::Relaxed);
++        crate::cardzones::own(list, COPIES);
++    }
++}
++
++/// Before a pass of the layer's own that takes no mark otherwise is
++/// recorded into `list` (the FidelityFX runtime's): a mark under `name`,
++/// with the variable set only, so that nothing changes for the profiler
++/// and `LARP_CARD_TIMES`.
++#[inline(always)]
++pub(crate) fn pass(list: &HostList, name: &'static str) {
++    if on() {
++        crate::cardzones::own(list, name);
++    }
++}
++
++/// The frame being recorded: one more than the frames presented.
++static FRAME: AtomicU64 = AtomicU64::new(1);
++/// Marks asked for in the frame being recorded, taken or not.
++static ASKED: AtomicU32 = AtomicU32::new(0);
++/// Since the last line: marks a full list did not take, marks a full
++/// frame did not take, frames that were full, submissions waited for at
++/// once (their lists are not read), lists sent to the copy queue (they
++/// take no timestamps).
++static NOT_TAKEN: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
++
++/// The frame a list closed now belongs to.
++pub(crate) fn frame_now() -> u64 {
++    FRAME.load(Ordering::Relaxed)
++}
++
++/// Whether a frame that asked for `asked` marks before has room for one more.
++pub(crate) fn frame_has_room(asked: u32) -> bool {
++    asked < FRAME_MARKS
++}
++
++/// Before a mark is taken: whether the frame has room for it. Always, with
++/// the variable unset.
++#[inline(always)]
++pub(crate) fn take_mark() -> bool {
++    if !on() {
++        return true;
++    }
++    if frame_has_room(ASKED.fetch_add(1, Ordering::Relaxed)) {
++        return true;
++    }
++    NOT_TAKEN[1].fetch_add(1, Ordering::Relaxed);
++    false
++}
++
++/// A mark a list did not take, as it was full.
++#[inline(always)]
++pub(crate) fn list_full() {
++    if on() {
++        NOT_TAKEN[0].fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++/// A submission was waited for at once: its lists' timestamps are not read.
++#[inline(always)]
++pub(crate) fn unread() {
++    if on() {
++        NOT_TAKEN[3].fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++/// A list went to the copy queue: it takes no timestamps (`cardzones`
++/// says why), so its time is in no bucket.
++#[inline(always)]
++pub(crate) fn copy_queue_list() {
++    if on() {
++        NOT_TAKEN[4].fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++/// At each frame presented.
++#[inline(always)]
++pub(crate) fn frame() {
++    if on() {
++        if !frame_has_room(ASKED.swap(0, Ordering::Relaxed).saturating_sub(1)) {
++            NOT_TAKEN[2].fetch_add(1, Ordering::Relaxed);
++        }
++        FRAME.fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++/// Ticks of a clock of `hz` ticks a second, in ms; 0 with no frequency.
++pub(crate) fn ms(ticks: u64, hz: u64) -> f64 {
++    if hz == 0 {
++        return 0.0;
++    }
++    ticks as f64 * 1e3 / hz as f64
++}
++
++/// The kinds of work a stretch goes under. The first four are the title's.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Kind {
++    Draws = 0,
++    Compute = 1,
++    Copies = 2,
++    Starts = 3,
++    /// A pass of the layer's own, by name.
++    Pass = 4,
++}
++
++/// What the title's buckets are called in the lines, in [`Kind`]'s order.
++const TITLE: [&str; 4] = ["title draws", "title compute", "title copies", "title list starts"];
++
++/// The bucket of a stretch by its mark's name (`crate::cardzones`' names),
++/// and for a pass of the layer's own the name it goes under. The layer's
++/// names all begin with "layer: " or "mesh "; the two of emulated mesh
++/// draws that end with a pipeline's label go under the name before it. A
++/// dispatch is named by its program, so what is none of the others is one.
++pub(crate) fn bucket(name: &str) -> (Kind, &str) {
++    if name == crate::cardzones::START {
++        (Kind::Starts, TITLE[3])
++    } else if name == COPIES {
++        (Kind::Copies, TITLE[2])
++    } else if name.starts_with("draws") {
++        (Kind::Draws, TITLE[0])
++    } else if name.starts_with("mesh compute: ") {
++        (Kind::Pass, "mesh emulation compute")
++    } else if name.starts_with("mesh raster: ") {
++        (Kind::Pass, "mesh emulation raster")
++    } else if name.starts_with("layer: ") || name.starts_with("mesh ") {
++        (Kind::Pass, name)
++    } else {
++        (Kind::Compute, TITLE[1])
++    }
++}
++
++/// Why a sample was dropped: [`Read::dropped`]'s places.
++const ZERO: usize = 0;
++const BACK: usize = 1;
++const LONG: usize = 2;
++
++/// What a list's timestamps give.
++#[derive(Debug, PartialEq)]
++pub(crate) struct Read {
++    /// Stretch `k` runs from timestamp `k` to `k + 1`: its ticks, or
++    /// `None` where it was dropped.
++    pub(crate) stretches: Vec<Option<u64>>,
++    /// The start of the first stretch kept and the end of the last.
++    pub(crate) span: Option<(u64, u64)>,
++    /// Stretches dropped: an end that read zero, an end lower than the
++    /// start, longer than `longest`.
++    pub(crate) dropped: [u64; 3],
++}
++
++/// The stretches between the timestamps `t` of one list, in ticks. One
++/// with an end that reads zero (not written), that goes back, or longer
++/// than `longest` ticks is dropped and counted.
++pub(crate) fn stretches(t: &[u64], longest: u64) -> Read {
++    let mut read = Read { stretches: Vec::with_capacity(t.len().saturating_sub(1)), span: None, dropped: [0; 3] };
++    for pair in t.windows(2) {
++        let (from, to) = (pair[0], pair[1]);
++        let why = if from == 0 || to == 0 {
++            ZERO
++        } else if to < from {
++            BACK
++        } else if to - from > longest {
++            LONG
++        } else {
++            read.span = Some((read.span.map_or(from, |(first, _)| first), to));
++            read.stretches.push(Some(to - from));
++            continue;
++        };
++        read.dropped[why] += 1;
++        read.stretches.push(None);
++    }
++    read
++}
++
++/// One list that ran, as the heaviest are named.
++#[derive(Debug, Clone, PartialEq)]
++pub(crate) struct Heavy {
++    /// The sum of its stretches kept.
++    ticks: u64,
++    frame: u64,
++    /// A title list's place among its frame's title lists as they landed
++    /// (from 1); `None` for a list of the layer's own.
++    index: Option<u32>,
++    /// Draws, dispatches, copies recorded into it.
++    counts: [u32; 3],
++    /// Its heaviest stretch: its mark's name and ticks. A list of the
++    /// layer's own is named by it.
++    top: (String, u64),
++}
++
++impl Heavy {
++    fn said(&self, hz: u64) -> String {
++        match self.index {
++            Some(index) => format!(
++                "title list {index} of frame {} {:.1} ms ({} draws, {} dispatches, {} copies; {:.1} ms of it in \"{}\")",
++                self.frame,
++                ms(self.ticks, hz),
++                self.counts[0],
++                self.counts[1],
++                self.counts[2],
++                ms(self.top.1, hz),
++                self.top.0,
++            ),
++            None => format!("\"{}\" of frame {} {:.1} ms", self.top.0, self.frame, ms(self.ticks, hz)),
++        }
++    }
++}
++
++/// Puts `list` among the [`HEAVIEST`] of `heavy`, heaviest first. Of the
++/// lists at one place with one heaviest stretch (the same list frame
++/// after frame) the heaviest is kept, so the three are three lists.
++fn keep(heavy: &mut Vec<Heavy>, list: Heavy) {
++    match heavy.iter_mut().find(|h| h.index == list.index && h.top.0 == list.top.0) {
++        Some(same) if same.ticks >= list.ticks => {}
++        Some(same) => *same = list,
++        None => heavy.push(list),
++    }
++    heavy.sort_by_key(|h| std::cmp::Reverse(h.ticks));
++    heavy.truncate(HEAVIEST);
++}
++
++/// Adds `ticks` to `name` in `passes`.
++fn add(passes: &mut Vec<(&'static str, u64)>, name: &'static str, ticks: u64) {
++    match passes.iter_mut().find(|(n, _)| *n == name) {
++        Some((_, sum)) => *sum += ticks,
++        None => passes.push((name, ticks)),
++    }
++}
++
++/// `name` as one of the names kept, for as long as the run lasts: at most
++/// [`NAMES`], the rest go under [`OTHER_PASSES`].
++fn kept_name(names: &mut Vec<&'static str>, name: &str) -> &'static str {
++    if let Some(&kept) = names.iter().find(|kept| **kept == name) {
++        return kept;
++    }
++    if names.len() >= NAMES {
++        return OTHER_PASSES;
++    }
++    let kept: &'static str = Box::leak(name.to_owned().into_boxed_str());
++    names.push(kept);
++    kept
++}
++
++/// What the lists of one frame gave, as they land.
++#[derive(Debug, Default)]
++struct Frame {
++    /// Ticks by the title's buckets ([`Kind`]'s first four).
++    title: [u64; 4],
++    /// Ticks by pass of the layer's own.
++    passes: Vec<(&'static str, u64)>,
++    /// Per host queue: the first and the last timestamp kept (0: none),
++    /// and the sum of the stretches kept.
++    first: [u64; 2],
++    last: [u64; 2],
++    sum: [u64; 2],
++    /// Title lists and lists of the layer's own read.
++    lists: [u32; 2],
++    heavy: Vec<Heavy>,
++}
++
++/// Frames summed up: what a line says.
++#[derive(Debug, Default, Clone)]
++pub(crate) struct Totals {
++    frames: u64,
++    title: [u64; 4],
++    passes: Vec<(&'static str, u64)>,
++    /// Per host queue: the frames with a span there, their spans and the
++    /// sums of their stretches.
++    spanned: [u64; 2],
++    span: [u64; 2],
++    sum: [u64; 2],
++    lists: [u64; 2],
++    heavy: Vec<Heavy>,
++    /// The frame line's count of frames presented, and its wait for the
++    /// card over them in ms.
++    presented: f64,
++    wait_ms: f64,
++}
++
++impl Totals {
++    fn frame(&mut self, f: Frame) {
++        self.frames += 1;
++        for i in 0..4 {
++            self.title[i] += f.title[i];
++        }
++        for (name, ticks) in f.passes {
++            add(&mut self.passes, name, ticks);
++        }
++        for q in 0..2 {
++            if f.first[q] != 0 {
++                self.spanned[q] += 1;
++                self.span[q] += f.last[q].saturating_sub(f.first[q]);
++            }
++            self.sum[q] += f.sum[q];
++            self.lists[q] += u64::from(f.lists[q]);
++        }
++        for list in f.heavy {
++            keep(&mut self.heavy, list);
++        }
++    }
++
++    fn add(&mut self, other: &Totals) {
++        self.frames += other.frames;
++        for i in 0..4 {
++            self.title[i] += other.title[i];
++        }
++        for &(name, ticks) in &other.passes {
++            add(&mut self.passes, name, ticks);
++        }
++        for q in 0..2 {
++            self.spanned[q] += other.spanned[q];
++            self.span[q] += other.span[q];
++            self.sum[q] += other.sum[q];
++            self.lists[q] += other.lists[q];
++        }
++        for list in &other.heavy {
++            keep(&mut self.heavy, list.clone());
++        }
++        self.presented += other.presented;
++        self.wait_ms += other.wait_ms;
++    }
++
++    /// Ticks as ms a frame summed up.
++    fn a_frame(&self, ticks: u64, hz: u64) -> f64 {
++        ms(ticks, hz) / self.frames.max(1) as f64
++    }
++
++    /// The passes of the layer's own, heaviest first.
++    fn passes_sorted(&self) -> Vec<(&'static str, u64)> {
++        let mut passes = self.passes.clone();
++        passes.sort_by_key(|&(_, ticks)| std::cmp::Reverse(ticks));
++        passes
++    }
++
++    /// A frame's span on the graphics queue less the sum of its stretches
++    /// there, in ticks over all frames: the time between lists.
++    fn unattributed(&self) -> u64 {
++        self.span[0].saturating_sub(self.sum[0])
++    }
++
++    /// The frame line's wait for the card of a frame, over its frames.
++    fn wait(&self) -> f64 {
++        if self.presented > 0.0 { self.wait_ms / self.presented } else { 0.0 }
++    }
++
++    /// The line: ms a frame by bucket, the span against the wait, the
++    /// heaviest lists. `hz`: the queue's ticks a second.
++    pub(crate) fn said(&self, hz: u64) -> String {
++        if self.frames == 0 {
++            return format!(
++                "GPU time between timestamps (LARP_F7_GPU_TIMES): no frame's lists were read since the last line; {:.1} \
++                 ms a frame on the GPU by the frame line's measure over {:.0} frames presented",
++                self.wait(),
++                self.presented,
++            );
++        }
++        let mut text = format!(
++            "GPU time between timestamps (LARP_F7_GPU_TIMES), ms a frame over {} frames whose lists have landed: {} {:.1}, \
++             {} {:.1}, {} {:.1}, {} {:.1}",
++            self.frames,
++            TITLE[0],
++            self.a_frame(self.title[0], hz),
++            TITLE[1],
++            self.a_frame(self.title[1], hz),
++            TITLE[2],
++            self.a_frame(self.title[2], hz),
++            TITLE[3],
++            self.a_frame(self.title[3], hz),
++        );
++        let passes = self.passes_sorted();
++        for (name, ticks) in passes.iter().take(PASSES_SAID) {
++            text.push_str(&format!(", {name} {:.1}", self.a_frame(*ticks, hz)));
++        }
++        if passes.len() > PASSES_SAID {
++            let rest: u64 = passes[PASSES_SAID..].iter().map(|&(_, ticks)| ticks).sum();
++            text.push_str(&format!(", {} lighter passes {:.1}", passes.len() - PASSES_SAID, self.a_frame(rest, hz)));
++        }
++        let spanned = self.spanned[0].max(1) as f64;
++        text.push_str(&format!(
++            ", unattributed {:.1}; from a frame's first timestamp to its last {:.1} ms (its stretches {:.1}) against {:.1} \
++             ms on the GPU by the frame line's measure over {:.0} frames presented",
++            self.a_frame(self.unattributed(), hz),
++            ms(self.span[0], hz) / spanned,
++            ms(self.sum[0], hz) / spanned,
++            self.wait(),
++            self.presented,
++        ));
++        if self.spanned[1] != 0 {
++            let spanned = self.spanned[1] as f64;
++            text.push_str(&format!(
++                "; on the compute queue from first to last {:.1} ms (its stretches {:.1}) in {} of the frames",
++                ms(self.span[1], hz) / spanned,
++                ms(self.sum[1], hz) / spanned,
++                self.spanned[1],
++            ));
++        }
++        let heavy: Vec<String> = self.heavy.iter().map(|h| h.said(hz)).collect();
++        text.push_str(&format!(
++            "; the heaviest lists of {} of the title's and {} of the layer's own: {}",
++            self.lists[0],
++            self.lists[1],
++            heavy.join("; "),
++        ));
++        text
++    }
++
++    /// For the session watch's minute line: whole ms a frame, by a name
++    /// that says what the figure is. `names`: the figures' names kept, by
++    /// bucket name.
++    fn figures(&self, hz: u64, names: &mut Vec<(&'static str, &'static str)>) -> Vec<(&'static str, u64)> {
++        if self.frames == 0 {
++            return Vec::new();
++        }
++        let whole = |ticks: u64| self.a_frame(ticks, hz).round() as u64;
++        let mut out = vec![
++            ("GPU ms a frame between timestamps: title draws", whole(self.title[0])),
++            ("GPU ms a frame between timestamps: title compute", whole(self.title[1])),
++            ("GPU ms a frame between timestamps: title copies", whole(self.title[2])),
++            ("GPU ms a frame between timestamps: title list starts", whole(self.title[3])),
++        ];
++        for (pass, ticks) in self.passes_sorted() {
++            let name = match names.iter().find(|(kept, _)| *kept == pass) {
++                Some(&(_, name)) => name,
++                None => {
++                    let name: &'static str =
++                        Box::leak(format!("GPU ms a frame between timestamps: {pass}").into_boxed_str());
++                    names.push((pass, name));
++                    name
++                }
++            };
++            out.push((name, whole(ticks)));
++        }
++        out.push(("GPU ms a frame between timestamps: unattributed", whole(self.unattributed())));
++        out.push((
++            "GPU ms from a frame's first timestamp to its last",
++            (ms(self.span[0], hz) / self.spanned[0].max(1) as f64).round() as u64,
++        ));
++        out
++    }
++}
++
++/// Lists left out, since the last line: [`State::left`]'s places.
++const NO_CLOCK: usize = 0;
++const NO_STRETCH: usize = 1;
++const ODD: usize = 2;
++
++/// What has landed and is not said yet.
++#[derive(Default)]
++pub(crate) struct State {
++    /// The frames not summed up yet, by number.
++    frames: BTreeMap<u64, Frame>,
++    /// Frames under this number are summed up: a list of one that lands
++    /// now goes to this frame.
++    summed: u64,
++    /// Since the last line, and since the minute's figures were last made.
++    period: Totals,
++    minute: Totals,
++    /// Samples dropped since the last line ([`Read::dropped`]).
++    dropped: [u64; 3],
++    /// Lists left out since the last line: the queue gave no frequency,
++    /// no stretch was kept, the timestamps were not one more than the marks.
++    left: [u64; 3],
++    /// The names of passes kept ([`kept_name`]), and of their figures.
++    names: Vec<&'static str>,
++    figure_names: Vec<(&'static str, &'static str)>,
++    /// The queue's ticks a second, once a list has landed with one.
++    hz: u64,
++    /// The minute's figures as last made, and when.
++    figures: Vec<(&'static str, u64)>,
++    made: Option<std::time::Instant>,
++}
++
++impl State {
++    /// A list has run on host queue `queue`: `names` are its marks' names
++    /// and `t` its timestamps, one for each mark and the close's. It was
++    /// closed in frame `frame`, with `counts` draws, dispatches and copies
++    /// recorded into it. `hz`: the queue's ticks a second, if it gave them.
++    pub(crate) fn land(&mut self, queue: usize, frame: u64, names: &[&str], t: &[u64], counts: [u32; 3], hz: Option<u64>) {
++        let Some(hz) = hz.filter(|&hz| hz != 0) else {
++            self.left[NO_CLOCK] += 1;
++            return;
++        };
++        self.hz = hz;
++        if names.is_empty() || t.len() != names.len() + 1 {
++            self.left[ODD] += 1;
++            return;
++        }
++        let read = stretches(t, hz.saturating_mul(LONGEST_S));
++        for (sum, dropped) in self.dropped.iter_mut().zip(read.dropped) {
++            *sum += dropped;
++        }
++        let Some((first, last)) = read.span else {
++            self.left[NO_STRETCH] += 1;
++            return;
++        };
++        let queue = queue.min(1);
++        let frame = frame.max(self.summed);
++        let State { frames, names: kept, .. } = self;
++        let f = frames.entry(frame).or_default();
++        // The layer's own if every mark is a pass of its own.
++        let mut own = true;
++        let (mut total, mut top) = (0, (0, 0));
++        for (k, ticks) in read.stretches.iter().enumerate() {
++            let (kind, name) = bucket(names[k]);
++            own &= kind == Kind::Pass;
++            let Some(ticks) = *ticks else {
++                continue;
++            };
++            total += ticks;
++            if ticks > top.1 || total == ticks {
++                top = (k, ticks);
++            }
++            match kind {
++                Kind::Pass => add(&mut f.passes, kept_name(kept, name), ticks),
++                title => f.title[title as usize] += ticks,
++            }
++        }
++        f.sum[queue] += total;
++        f.first[queue] = if f.first[queue] == 0 { first } else { f.first[queue].min(first) };
++        f.last[queue] = f.last[queue].max(last);
++        f.lists[usize::from(own)] += 1;
++        if f.heavy.len() < HEAVIEST || f.heavy.last().is_some_and(|lightest| total > lightest.ticks) {
++            let name = if own { bucket(names[top.0]).1 } else { names[top.0] };
++            let index = (!own).then_some(f.lists[0]);
++            keep(&mut f.heavy, Heavy { ticks: total, frame, index, counts, top: (name.to_owned(), top.1) });
++        }
++        // With no line to sum them up the oldest frame goes to the period.
++        if self.frames.len() > FRAMES_KEPT
++            && let Some((&oldest, _)) = self.frames.first_key_value()
++        {
++            self.sum_up(oldest + 1);
++        }
++    }
++
++    /// Sums up the frames under number `under` into the period.
++    pub(crate) fn sum_up(&mut self, under: u64) {
++        while let Some(entry) = self.frames.first_entry() {
++            if *entry.key() >= under {
++                break;
++            }
++            self.period.frame(entry.remove());
++        }
++        self.summed = self.summed.max(under);
++    }
++
++    /// The frame line's second: `frames` presented with `wait_ms` of each
++    /// waiting for the card.
++    pub(crate) fn second(&mut self, frames: f64, wait_ms: f64) {
++        self.period.presented += frames;
++        self.period.wait_ms += wait_ms * frames;
++    }
++
++    /// The period's totals, with the frames under number `under` summed
++    /// up; the period begins anew and its totals go to the minute's.
++    pub(crate) fn take(&mut self, under: u64) -> Totals {
++        self.sum_up(under);
++        let period = std::mem::take(&mut self.period);
++        self.minute.add(&period);
++        period
++    }
++}
++
++static STATE: Mutex<Option<State>> = Mutex::new(None);
++
++fn with_state<R>(f: impl FnOnce(&mut State) -> R) -> R {
++    let mut state = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    f(state.get_or_insert_with(State::default))
++}
++
++/// From `cardzones::landed`, on the thread that lands flights: a list has
++/// run ([`State::land`]). Both host queues count with the graphics
++/// queue's frequency: they are queues of one device.
++pub(crate) fn landed(queue: usize, frame: u64, names: &[&str], t: &[u64], counts: [u32; 3]) {
++    static HZ: OnceLock<Option<u64>> = OnceLock::new();
++    let hz = *HZ.get_or_init(|| crate::host::host_if_initialized().and_then(|host| host.graphics_timestamp_frequency()));
++    with_state(|state| state.land(queue, frame, names, t, counts, hz));
++}
++
++/// Once a second, from the frame line: the second's `frames` and the ms
++/// of each waiting for the card; with `line`, the line of the last 5 s
++/// (the frame line follows it).
++pub(crate) fn second(frames: f64, wait_ms: f64, line: bool) {
++    if !on() {
++        return;
++    }
++    let said = with_state(|state| {
++        state.second(frames, wait_ms);
++        if !line {
++            return None;
++        }
++        let period = state.take((frame_now() + 1).saturating_sub(AIR));
++        let (dropped, left) = (std::mem::take(&mut state.dropped), std::mem::take(&mut state.left));
++        Some((period.said(state.hz), dropped, left))
++    });
++    let Some((text, dropped, left)) = said else {
++        return;
++    };
++    let not = NOT_TAKEN.each_ref().map(|count| count.swap(0, Ordering::Relaxed));
++    tracing::info!(
++        "{text}; marks not taken: {} as their list was full ({LIST_MARKS} a list), {} as their frame was ({FRAME_MARKS} \
++         a frame; {} frames truncated); samples dropped: {} that read zero, {} that went back, {} over {LONGEST_S} s; lists left out: {} with no stretch \
++         kept, {} with no clock frequency, {} with timestamps amiss; no timestamps: {} submissions waited for at once \
++         (their lists are not read), {} lists on the copy queue",
++        not[0],
++        not[1],
++        not[2],
++        dropped[ZERO],
++        dropped[BACK],
++        dropped[LONG],
++        left[NO_STRETCH],
++        left[NO_CLOCK],
++        left[ODD],
++        not[3],
++        not[4],
++    );
++}
++
++/// For the session watch's minute line: where a frame's GPU time went
++/// over the frames summed up since the figures were last made, as (name,
++/// whole ms a frame). Made anew at most every half minute, so the other
++/// lines that read the figures get the minute's. None with the variable
++/// unset, or with no frame summed up.
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    if !on() {
++        return Vec::new();
++    }
++    with_state(|state| {
++        if state.made.is_none_or(|made| made.elapsed().as_secs() >= 30) {
++            let minute = std::mem::take(&mut state.minute);
++            state.figures = minute.figures(state.hz, &mut state.figure_names);
++            state.made = Some(std::time::Instant::now());
++        }
++        state.figures.clone()
++    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn the_switch_is_on_with_1_only() {
++        assert_eq!(switch_from(None), Some(false));
++        assert_eq!(switch_from(Some("")), Some(false));
++        assert_eq!(switch_from(Some("0")), Some(false));
++        assert_eq!(switch_from(Some(" 1 ")), Some(true));
++        assert_eq!(switch_from(Some("on")), None);
++        assert_eq!(switch_from(Some("2")), None);
++    }
++
++    #[test]
++    fn ticks_are_ms_by_the_frequency_and_nothing_without_one() {
++        assert_eq!(ms(19_200_000, 19_200_000), 1000.0);
++        assert_eq!(ms(9_600, 19_200_000), 0.5);
++        assert_eq!(ms(1, 1000), 1.0);
++        assert_eq!(ms(123, 0), 0.0);
++        assert!(ms(u64::MAX, 1).is_finite());
++    }
++
++    #[test]
++    fn a_mark_goes_to_its_bucket_by_name() {
++        assert_eq!(bucket(crate::cardzones::START).0, Kind::Starts);
++        assert_eq!(bucket(COPIES).0, Kind::Copies);
++        assert_eq!(bucket("draws 1280x720, 4 targets and depth").0, Kind::Draws);
++        assert_eq!(bucket("draws, no target").0, Kind::Draws);
++        assert_eq!(bucket("draws: vs 01 + ps 02").0, Kind::Draws);
++        assert_eq!(bucket("cs 6d7fe7745ab9c6d8").0, Kind::Compute);
++        assert_eq!(bucket("dispatches").0, Kind::Compute);
++        assert_eq!(bucket("layer: the present's copy"), (Kind::Pass, "layer: the present's copy"));
++        assert_eq!(bucket("layer: upscaler (FSR)"), (Kind::Pass, "layer: upscaler (FSR)"));
++        assert_eq!(bucket("mesh emulation raster"), (Kind::Pass, "mesh emulation raster"));
++        assert_eq!(bucket("mesh compute: some pipeline"), (Kind::Pass, "mesh emulation compute"));
++        assert_eq!(bucket("mesh raster: some pipeline"), (Kind::Pass, "mesh emulation raster"));
++    }
++
++    #[test]
++    fn stretches_with_a_bad_end_are_dropped_and_counted() {
++        // Good, good.
++        let read = stretches(&[100, 150, 400], 1000);
++        assert_eq!(read.stretches, [Some(50), Some(250)]);
++        assert_eq!(read.span, Some((100, 400)));
++        assert_eq!(read.dropped, [0; 3]);
++        // A zero in the middle drops both its stretches; the span is of
++        // the stretches kept.
++        let read = stretches(&[100, 150, 0, 300, 320], 1000);
++        assert_eq!(read.stretches, [Some(50), None, None, Some(20)]);
++        assert_eq!(read.span, Some((100, 320)));
++        assert_eq!(read.dropped, [2, 0, 0]);
++        // One that goes back, one too long.
++        let read = stretches(&[100, 90, 95, 5000], 1000);
++        assert_eq!(read.stretches, [None, Some(5), None]);
++        assert_eq!(read.span, Some((90, 95)));
++        assert_eq!(read.dropped, [0, 1, 1]);
++        // Nothing written, one timestamp, none.
++        assert_eq!(stretches(&[0, 0, 0], 1000).span, None);
++        assert_eq!(stretches(&[0, 0, 0], 1000).dropped, [2, 0, 0]);
++        assert_eq!(stretches(&[7], 1000).stretches, []);
++        assert_eq!(stretches(&[], 1000).span, None);
++    }
++
++    #[test]
++    fn a_frame_takes_so_many_marks() {
++        assert!(frame_has_room(0));
++        assert!(frame_has_room(FRAME_MARKS - 1));
++        assert!(!frame_has_room(FRAME_MARKS));
++        assert!(!frame_has_room(u32::MAX));
++    }
++
++    /// A clock of 1000 ticks a second: a tick is a ms.
++    const HZ: Option<u64> = Some(1000);
++
++    fn two_frames() -> State {
++        let mut s = State::default();
++        // Frame 1: a title list (start 2, draws 600, copies 8, a
++        // dispatch 90, a pass of the layer's own 10), then the present's.
++        s.land(
++            0,
++            1,
++            &[crate::cardzones::START, "draws 1280x720, 4 targets and depth", COPIES, "cs 01", "layer: upscaler (XeSS)"],
++            &[1000, 1002, 1602, 1610, 1700, 1710],
++            [4000, 7, 3],
++            HZ,
++        );
++        s.land(0, 1, &["layer: the present's copy"], &[1750, 1754], [0; 3], HZ);
++        // Frame 2: two title lists, the second the heavier.
++        s.land(0, 2, &[crate::cardzones::START, "draws 640x360, depth only"], &[2000, 2001, 2101], [900, 0, 0], HZ);
++        s.land(0, 2, &[crate::cardzones::START, "cs 02"], &[2200, 2203, 2903], [0, 12, 0], HZ);
++        s
++    }
++
++    #[test]
++    fn the_buckets_of_a_period_sum_to_its_stretches_and_the_rest_is_unattributed() {
++        let mut s = two_frames();
++        s.second(2.0, 800.0);
++        let t = s.take(3);
++        assert_eq!(t.frames, 2);
++        assert_eq!(t.title, [700, 790, 8, 6]);
++        assert_eq!(t.passes_sorted(), [("layer: upscaler (XeSS)", 10), ("layer: the present's copy", 4)]);
++        // Spans: 1000 to 1754, 2000 to 2903.
++        assert_eq!(t.span, [754 + 903, 0]);
++        assert_eq!(t.spanned, [2, 0]);
++        let sum: u64 = t.title.iter().sum::<u64>() + t.passes.iter().map(|p| p.1).sum::<u64>();
++        assert_eq!(t.sum, [sum, 0]);
++        assert_eq!(t.unattributed(), 754 + 903 - sum);
++        assert_eq!(t.lists, [3, 1]);
++        assert_eq!(t.wait(), 800.0);
++        // The heaviest three, heaviest first, with their counts and place.
++        let heavy: Vec<(u64, Option<u32>, [u32; 3])> = t.heavy.iter().map(|h| (h.ticks, h.index, h.counts)).collect();
++        assert_eq!(heavy, [(710, Some(1), [4000, 7, 3]), (703, Some(2), [0, 12, 0]), (101, Some(1), [900, 0, 0])]);
++        assert_eq!(t.heavy[0].top, ("draws 1280x720, 4 targets and depth".to_owned(), 600));
++        let text = t.said(1000);
++        assert!(text.contains("between timestamps"), "{text}");
++        assert!(text.contains("over 2 frames"), "{text}");
++        assert!(text.contains("title draws 350.0, title compute 395.0, title copies 4.0, title list starts 3.0"), "{text}");
++        assert!(text.contains("layer: upscaler (XeSS) 5.0"), "{text}");
++        assert!(text.contains("unattributed 69.5"), "{text}");
++        assert!(text.contains("to its last 828.5 ms"), "{text}");
++        assert!(text.contains("against 800.0 ms on the GPU"), "{text}");
++        assert!(text.contains("title list 1 of frame 1 710.0 ms (4000 draws, 7 dispatches, 3 copies; 600.0 ms of it in"), "{text}");
++        // The period begins anew; the minute holds it.
++        assert_eq!(s.take(3).frames, 0);
++        assert_eq!(s.minute.frames, 2);
++        let mut names = Vec::new();
++        let figures = s.minute.figures(1000, &mut names);
++        assert!(figures.contains(&("GPU ms a frame between timestamps: title draws", 350)));
++        assert!(figures.contains(&("GPU ms a frame between timestamps: unattributed", 70)));
++        assert!(figures.contains(&("GPU ms from a frame's first timestamp to its last", 829)));
++        assert!(figures.iter().any(|f| f.0 == "GPU ms a frame between timestamps: layer: upscaler (XeSS)" && f.1 == 5));
++    }
++
++    #[test]
++    fn a_frame_is_summed_up_only_once_frames_were_presented_behind_it() {
++        let mut s = two_frames();
++        // Frame 2 may still have lists in the air.
++        assert_eq!(s.take(2).frames, 1);
++        // A list of frame 1 that lands late goes to the oldest frame open.
++        s.land(0, 1, &["layer: texture uploads"], &[2950, 2960], [0; 3], HZ);
++        let t = s.take(3);
++        assert_eq!(t.frames, 1);
++        assert_eq!(t.span, [960, 0]);
++        assert_eq!(t.lists, [2, 1]);
++    }
++
++    #[test]
++    fn bad_lists_are_left_out_and_counted_and_nothing_divides_by_zero() {
++        let mut s = State::default();
++        // No frequency, a frequency of zero.
++        s.land(0, 1, &["cs 01"], &[10, 20], [0; 3], None);
++        s.land(0, 1, &["cs 01"], &[10, 20], [0; 3], Some(0));
++        // Nothing written; timestamps that are not one more than the marks.
++        s.land(0, 1, &["cs 01", "cs 02"], &[0, 0, 0], [0; 3], HZ);
++        s.land(0, 1, &["cs 01"], &[10, 20, 30], [0; 3], HZ);
++        s.land(0, 1, &[], &[], [0; 3], HZ);
++        assert_eq!(s.left, [2, 1, 2]);
++        assert_eq!(s.dropped, [2, 0, 0]);
++        let t = s.take(2);
++        assert_eq!(t.frames, 0);
++        assert!(t.said(0).contains("no frame's lists were read"));
++        assert_eq!(t.wait(), 0.0);
++        assert!(t.figures(0, &mut Vec::new()).is_empty());
++        // A list on the compute queue alone gives the graphics queue no
++        // span, and the line still reckons.
++        s.land(1, 5, &["cs 01"], &[10, 30], [0, 1, 0], HZ);
++        let t = s.take(6);
++        assert_eq!((t.spanned, t.span, t.unattributed()), ([0, 1], [0, 20], 0));
++        assert!(t.said(1000).contains("on the compute queue from first to last 20.0 ms"));
++        assert!(t.said(0).contains("title compute 0.0"));
++    }
++
++    #[test]
++    fn a_list_of_passes_only_is_the_layers_own_and_named_by_its_heaviest() {
++        let mut s = State::default();
++        s.land(0, 1, &["mesh emulation prepare", "mesh compute: a pipeline"], &[100, 110, 190], [3, 0, 0], HZ);
++        let t = s.take(2);
++        assert_eq!(t.lists, [0, 1]);
++        assert_eq!(t.heavy[0].index, None);
++        assert_eq!(t.heavy[0].top, ("mesh emulation compute".to_owned(), 80));
++        assert_eq!(t.passes_sorted(), [("mesh emulation compute", 80), ("mesh emulation prepare", 10)]);
++        assert!(t.said(1000).contains("\"mesh emulation compute\" of frame 1 90.0 ms"));
++    }
++
++    #[test]
++    fn the_heaviest_are_three_lists_and_not_one_list_of_three_frames() {
++        let mut s = State::default();
++        for frame in 1..=4 {
++            let at = frame * 10_000;
++            s.land(0, frame, &[crate::cardzones::START, "cs 01"], &[at, at + 1, at + 500 + frame], [0, 9, 0], HZ);
++            s.land(0, frame, &[crate::cardzones::START, "draws 64x64, 1 target"], &[at + 600, at + 601, at + 650], [5, 0, 0], HZ);
++            s.land(0, frame, &["layer: the present's copy"], &[at + 700, at + 702], [0; 3], HZ);
++        }
++        let t = s.take(5);
++        let heavy: Vec<(u64, u64, Option<u32>)> = t.heavy.iter().map(|h| (h.ticks, h.frame, h.index)).collect();
++        assert_eq!(heavy, [(504, 4, Some(1)), (50, 1, Some(2)), (2, 1, None)]);
++    }
++
++    #[test]
++    fn names_of_passes_are_kept_up_to_a_number() {
++        let mut names = Vec::new();
++        let first = kept_name(&mut names, "layer: one");
++        assert!(std::ptr::eq(first, kept_name(&mut names, "layer: one")));
++        for i in 0..NAMES * 2 {
++            kept_name(&mut names, &format!("layer: {i}"));
++        }
++        assert_eq!(names.len(), NAMES);
++        assert_eq!(kept_name(&mut names, "layer: one more"), OTHER_PASSES);
++    }
++
++    #[test]
++    fn frames_no_line_summed_up_do_not_pile_up() {
++        let mut s = State::default();
++        for frame in 1..=(FRAMES_KEPT as u64 + 10) {
++            s.land(0, frame, &["cs 01"], &[frame * 100, frame * 100 + 7], [0, 1, 0], HZ);
++        }
++        assert_eq!(s.frames.len(), FRAMES_KEPT);
++        assert_eq!(s.period.frames, 10);
++        assert_eq!(s.take(u64::MAX).title[1], 7 * (FRAMES_KEPT as u64 + 10));
++    }
++}
+diff --git a/crates/larp-gpu/src/fsr.rs b/crates/larp-gpu/src/fsr.rs
+index 38cbe0c..c7656d2 100644
+--- a/crates/larp-gpu/src/fsr.rs
++++ b/crates/larp-gpu/src/fsr.rs
+@@ -437,6 +437,7 @@ pub(crate) fn dispatch(ctx: &Context, ctx_flags: u32, desc: *const u8, title_lis
+             d.frame_ms = frame_ms;
+             temporal_reset = history.reset(title.render, output, frame, temporal_reset || invalid_time);
+             d.reset = u8::from(temporal_reset);
++            crate::f7gputime::pass(list, "layer: upscaler (FSR)"); // F7 (f7.6 gpu time): the runtime's passes under a name
+             // SAFETY: the runtime's context, an open host list and live
+             // host resources.
+             let dispatched = unsafe { (api.dispatch)(&mut *context, &d.header) };
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 70cc999..3229a05 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -8800,6 +8800,7 @@ impl Host {
+             }
+         }
+         COPY_COUNTS[COPY_LIST_COUNT].fetch_add(1, Ordering::Relaxed);
++        crate::f7gputime::copy_queue_list(); // F7 (f7.6 gpu time): a list that takes no timestamps, counted
+         COPIES_UNSIGNALLED.store(true, Ordering::Relaxed);
+     }
+ 
+@@ -16221,6 +16222,10 @@ impl Meter {
+         // Over the same frames as the counts above.
+         #[cfg(feature = "diagnostics")]
+         let drops = crate::pipeline::take_drops();
++        // F7 (f7.6 gpu time): the second's frames and their wait for the
++        // card, and ahead of the frame line where the frames' GPU time went
++        // between timestamps (`LARP_F7_GPU_TIMES`; nothing unless set).
++        crate::f7gputime::second(frames, gpu, self.logged.elapsed() >= std::time::Duration::from_secs(5));
+         if self.logged.elapsed() >= std::time::Duration::from_secs(5) {
+             self.logged = std::time::Instant::now();
+             self.intervals_line();
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index dd3e934..a92c901 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -96,6 +96,8 @@ pub mod frame;
+ pub mod hdr;
+ mod finals;
+ pub mod cardzones;
++/// F7: where a frame's GPU time goes, between timestamps, by variable.
++mod f7gputime;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
+index 8b88203..765de09 100644
+--- a/crates/larp-gpu/src/list.rs
++++ b/crates/larp-gpu/src/list.rs
+@@ -1289,6 +1289,7 @@ fn copy_owned(list: &crate::host::HostList, dst: u64, src: u64, len: u64) -> boo
+         list.note_op(|| format!("title copy {src:#x} -> {dst:#x} ({len:#x} bytes) on the card, from a buffer object's copy"));
+     }
+     crate::barriers::wait(list, crate::barriers::Wait::CopyBefore);
++    crate::f7gputime::title_copy(list); // F7 (f7.6 gpu time): counted, and marked as another kind of work
+     list.note_gpu_work();
+     list.bump_indirect_epoch();
+     // SAFETY: an open list; the ranges lie in the live buffers (checked
+@@ -1378,6 +1379,7 @@ extern "system" fn copy_resource(this: This, dst: This, src: This) {
+         crate::texture::host_written(dst);
+         #[cfg(feature = "diagnostics")]
+         list.note_op(|| format!("copy resource {src:?} to {dst:?}"));
++        crate::f7gputime::title_copy(list); // F7 (f7.6 gpu time): counted, and marked as another kind of work
+         list.note_gpu_work();
+         list.bump_indirect_epoch();
+         // SAFETY: an open list and live textures.
+@@ -1536,6 +1538,7 @@ extern "system" fn copy_texture_region(
+         }
+     }
+     const _: () = assert!(size_of::<CopyLocation>() == size_of::<D3D12_TEXTURE_COPY_LOCATION>());
++    crate::f7gputime::title_copy(list); // F7 (f7.6 gpu time): counted, and marked as another kind of work
+     list.note_gpu_work();
+     list.bump_indirect_epoch();
+     // SAFETY: an open list; both locations in the host's layout, naming
+@@ -1692,6 +1695,7 @@ fn read_back(
+             src.resource, src.footprint.offset as u32, dst.resource, dst.footprint.offset
+         )
+     });
++    crate::f7gputime::title_copy(list); // F7 (f7.6 gpu time): counted, and marked as another kind of work
+     list.note_gpu_work();
+     list.bump_indirect_epoch();
+     // SAFETY: an open list; both locations in the host's layout (asserted
+@@ -1780,6 +1784,7 @@ pub(crate) fn copy_into_block(
+     } else if copy.rest().is_none() {
+         crate::barriers::wait(list, crate::barriers::Wait::CopyBefore);
+     }
++    crate::f7gputime::title_copy(list); // F7 (f7.6 gpu time): counted, and marked as another kind of work
+     list.note_gpu_work();
+     list.bump_indirect_epoch();
+     // SAFETY: an open list; a live texture and our buffer, which the list
+@@ -1851,6 +1856,7 @@ extern "system" fn resolve(
+         crate::texture::host_written(dst);
+         #[cfg(feature = "diagnostics")]
+         list.note_op(|| format!("resolve {src:?} to {dst:?} format {format}"));
++        crate::f7gputime::title_copy(list); // F7 (f7.6 gpu time): counted, and marked as another kind of work
+         list.note_gpu_work();
+         list.bump_indirect_epoch();
+         // SAFETY: an open list and live textures; the region is inside both.
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 34cdc5b..25bf415 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -124,6 +124,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_WORKER_STACK_MB",
+     "LARP_LOG",
+     "LARP_CARD_TIMES",
++    // F7: timestamps of the card's clock and a line; no pipeline is
++    // described by it.
++    "LARP_F7_GPU_TIMES",
+     "LARP_TRACY_FINE",
+     "LARP_TRACY_WAIT",
+     "LARP_WARM_MANIFEST",
+@@ -779,6 +782,7 @@ mod tests {
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
++            "LARP_F7_GPU_TIMES",
+             "LARP_ASYNC_COMPUTE", "LARP_HOST_RAM_FLOOR_MB",
+             "LARP_DATA_DIR", "LARP_TILES_AFTER_COPIES", "LARP_COMPILER_GUARD",
+             "LARP_THIN_THREADS", "LARP_THIN_EARLY_PRIORITY", "LARP_THIN_LARGEST_FIRST", "LARP_THIN_TRACE_MS",
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index dac31c5..cd9a6db 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -470,6 +470,12 @@ fn figures() -> Vec<Figure> {
+     out.push(Figure::bytes("shader cache containers", shader_bytes));
+     out.push(Figure::bytes("shader cache translations", translation_bytes));
+     out.push(Figure::count("retirement queue objects", crate::host::retired_waiting() as u64));
++    // F7 (f7.6 gpu time): where a frame's GPU time went between timestamps,
++    // in whole ms a frame over the last minute's frames
++    // (`LARP_F7_GPU_TIMES`; none while it is not set).
++    for (name, ms) in crate::f7gputime::figures() {
++        out.push(Figure::count(name, ms));
++    }
+     // F7: title memory the GPU uses in place (`crate::direct`); none of
+     // these while none of its switches is set.
+     if crate::direct::any_set() {
+-- 
+2.43.0
+

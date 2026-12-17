@@ -1,0 +1,386 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 05:28:07 +0000
+Subject: [PATCH 17/19] host, f7submit: at most N host lists to a queue call,
+ by variable (F7)
+
+LARP_F7_SUBMIT_LISTS=N (1 to 64). Unset, empty or 0 nothing changes:
+one more read of a value kept for the run at each of the three places
+below. Anything else is off with a warning.
+
+On a Galaxy Z Fold 7 one kernel submit of a frame in the world held
+almost all of the frame's GPU time, about 750 ms on a cool phone and
+1,780 to 1,850 ms on a hot one, with every other submit under 2 ms. The
+kernel gives a submit 2 s; past that the device was lost. vkd3d-proton
+makes one queue submit of one ExecuteCommandLists call unless it
+staggers the queue's submissions by itself.
+
+With the variable set, where a submission's host lists go to their
+queue with one ExecuteCommandLists call that names more than N lists,
+they go in consecutive calls of at most N, in the same order: the
+lists of a submission and of each group a value write ends
+(send_lists, send_groups) and the helper lists sent ahead together
+(flush_prelude_sends). Each call goes behind pending paging work as the
+one did. The fence is signalled once, behind the last call, and what
+the queue was told to wait for stands before the first. The split is in
+a module of its own (f7submit.rs).
+
+One call kept its lists together against other threads. A submission
+is prepared and sent under the submission lock, so no other
+submission's lists come between the calls. The relay's fetch of card
+copies goes to the graphics queue under the queue's order alone: that
+lock is now held across the calls of a split on the graphics queue (the
+compute queue's sends hold it already). The helper lists sent ahead
+take no lock, as they go one to a call when sends are not coalesced.
+What takes neither lock can now fall inside what was one call, where
+before it fell between two: frame generation's list, a mip level read
+back, a signal of another fence, the swap chain's present.
+
+Said once when on:
+"submit lists: an ExecuteCommandLists call of more than N host lists
+goes to its queue as consecutive calls of at most N, in the same order,
+the fence signalled behind the last only and the graphics queue's order
+held across them (LARP_F7_SUBMIT_LISTS=N, untested)".
+Every 5 s in which a call was made:
+"submit lists (LARP_F7_SUBMIT_LISTS=N) since the last line (5 s or
+more): A ExecuteCommandLists calls asked for with B host lists in all,
+the largest of C; D of them split; E calls made".
+
+The variable is added to those that describe no pipeline.
+
+Untested: nothing here has run. It type-checks for Windows, and the
+split was run against a stand-in queue on Linux (39 lists at N = 8 go
+as 8, 8, 8, 8, 7 in order).
+---
+ crates/larp-gpu/src/f7submit.rs          | 242 +++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs              |  11 +-
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ 4 files changed, 256 insertions(+), 3 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7submit.rs
+
+diff --git a/crates/larp-gpu/src/f7submit.rs b/crates/larp-gpu/src/f7submit.rs
+new file mode 100644
+index 0000000..174370f
+--- /dev/null
++++ b/crates/larp-gpu/src/f7submit.rs
+@@ -0,0 +1,242 @@
++//! F7: host lists go to their queue at most N to a call
++//! (`LARP_F7_SUBMIT_LISTS=N`, N from 1 to 64; nothing changes unless set).
++//!
++//! On a Galaxy Z Fold 7 one kernel submit of a frame in the world held
++//! almost all of the frame's GPU time (about 750 ms on a cool phone, 1,780
++//! to 1,850 ms on a hot one), every other submit was under 2 ms, and the
++//! kernel gives a submit 2 s: past that the device was lost. vkd3d-proton
++//! makes one queue submit of one `ExecuteCommandLists` call unless it
++//! staggers the queue's submissions (it does that by itself only while two
++//! queues of different kinds share a Vulkan queue and both are in use).
++//!
++//! **What changes with the variable set.** Where a submission's host
++//! lists go to their queue with one `ExecuteCommandLists` call
++//! (`Host::send_lists`, each group of `Host::send_groups`, and the
++//! helper lists `Host::flush_prelude_sends` sends ahead) and the call
++//! names more than N lists, they go in consecutive calls of at most N, in
++//! the same order ([`execute`]). Nothing else is touched: each call goes
++//! behind pending paging work as the one did (`crate::residency::execute`),
++//! the fence is signalled once behind the last, and what the queue was
++//! told to wait for stands before the first.
++//!
++//! **What one call gave that several do not, and what holds it.** Every
++//! submission is prepared and sent under the host's submission lock, so no
++//! other submission's lists come between the calls. The relay's fetch of
++//! card copies goes to the graphics queue under the queue's order alone
++//! (`QUEUE_ORDER` in `crate::host`): the caller passes that lock and it
++//! is held across the calls of a split, so a fetch stays before or behind
++//! all of a call's lists as before. (The compute queue's sends hold it
++//! already; the helper lists sent ahead go one to a call with
++//! `LARP_COALESCE_SENDS=0` too and take no lock.) What takes neither lock
++//! and so can now fall inside what was one call, where before it fell
++//! between two: frame generation's list (`Host::run_own`), a mip level
++//! read back (`Host::read_now`), a signal of another fence, the swap
++//! chain's present. Each could run between a submission's groups and
++//! between the submissions of one frame before; with frame generation on,
++//! look at `run_own` before a split is trusted. On Direct3D 12 itself a
++//! buffer's or a simultaneous-access texture's state decays to common at
++//! the end of each call; the runner cuts submissions at list boundaries
++//! already (the groups a value write ends, `LARP_SEND_AS_PREPARED`), so
++//! its lists do not lean on one call.
++//!
++//! **Counted** with the variable set: the calls asked for, their lists,
++//! the most lists of one, the calls split and the calls made, in a line
++//! every 5 s in which a call was made ([`said_of`]).
++
++use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::{Mutex, OnceLock};
++use windows::Win32::Graphics::Direct3D12::{ID3D12CommandList, ID3D12CommandQueue};
++
++/// The most N may be.
++pub(crate) const MOST: usize = 64;
++
++/// What `LARP_F7_SUBMIT_LISTS` asks for: the most lists a call names
++/// (0: no limit, the variable unset, empty or `0`); `None` for anything
++/// that is no number from 1 to [`MOST`], which is off and worth a warning.
++pub(crate) fn most_from(value: Option<&str>) -> Option<usize> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Some(0),
++        Some(text) => text.parse().ok().filter(|most| (1..=MOST).contains(most)),
++    }
++}
++
++/// How many lists each call names where `lists` are asked for with at
++/// most `most` a call (0: no limit): all of them, or `most`.
++pub(crate) fn a_call(lists: usize, most: usize) -> usize {
++    if most == 0 || lists <= most { lists.max(1) } else { most }
++}
++
++/// The most lists a call names (0: no limit; read once, said once).
++#[inline(always)]
++pub(crate) fn most() -> usize {
++    static MOST: OnceLock<usize> = OnceLock::new();
++    if let Some(&most) = MOST.get() {
++        return most;
++    }
++    most_init(&MOST)
++}
++
++#[cold]
++#[inline(never)]
++fn most_init(most: &OnceLock<usize>) -> usize {
++    *most.get_or_init(|| {
++        let value = std::env::var("LARP_F7_SUBMIT_LISTS").ok();
++        match most_from(value.as_deref()) {
++            Some(0) => 0,
++            Some(most) => {
++                tracing::info!(
++                    "submit lists: an ExecuteCommandLists call of more than {most} host lists goes to its queue as \
++                     consecutive calls of at most {most}, in the same order, the fence signalled behind the last only \
++                     and the graphics queue's order held across them (LARP_F7_SUBMIT_LISTS={most}, untested)"
++                );
++                most
++            }
++            None => {
++                tracing::warn!(?value, "submit lists: LARP_F7_SUBMIT_LISTS takes a number from 1 to {MOST}; it stays off");
++                0
++            }
++        }
++    })
++}
++
++// The counters' places.
++const ASKED: usize = 0;
++const LISTS: usize = 1;
++const SPLIT: usize = 2;
++const MADE: usize = 3;
++const LARGEST: usize = 4;
++
++/// Calls asked for, their lists, calls split, calls made, and the most
++/// lists one call asked for named, since the last line.
++static PERIOD: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
++
++fn count(place: usize, n: u64) {
++    if place == LARGEST {
++        PERIOD[place].fetch_max(n, Ordering::Relaxed);
++    } else {
++        PERIOD[place].fetch_add(n, Ordering::Relaxed);
++    }
++}
++
++/// When the line was last said (the first call starts the 5 s).
++static SAID: Mutex<Option<std::time::Instant>> = Mutex::new(None);
++
++/// After a call asked for: the line, once 5 s have passed since the last.
++fn line(most: usize) {
++    {
++        let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++        match *said {
++            Some(at) if at.elapsed().as_secs() < 5 => return,
++            Some(_) => *said = Some(std::time::Instant::now()),
++            None => {
++                *said = Some(std::time::Instant::now());
++                return;
++            }
++        }
++    }
++    let n = PERIOD.each_ref().map(|count| count.swap(0, Ordering::Relaxed));
++    tracing::info!("{}", said_of(most, n));
++}
++
++/// `lists` go to `queue` as `crate::residency::execute` sends them, in
++/// calls of at most N with `LARP_F7_SUBMIT_LISTS=N`. `order`: a lock that
++/// keeps other threads' sends off the queue, held across the calls of a
++/// split (`None`: the caller holds it, or the lists need none).
++///
++/// # Safety
++/// As for `crate::residency::execute`.
++#[inline(always)]
++pub(crate) unsafe fn execute(queue: &ID3D12CommandQueue, lists: &[Option<ID3D12CommandList>], order: Option<&Mutex<u64>>) {
++    let most = most();
++    if most == 0 {
++        // SAFETY: the caller's.
++        return unsafe { crate::residency::execute(queue, lists) };
++    }
++    // SAFETY: the caller's.
++    unsafe { execute_counted(most, queue, lists, order) }
++}
++
++/// [`execute`] with the variable set.
++///
++/// # Safety
++/// As for `crate::residency::execute`.
++#[inline(never)]
++unsafe fn execute_counted(most: usize, queue: &ID3D12CommandQueue, lists: &[Option<ID3D12CommandList>], order: Option<&Mutex<u64>>) {
++    count(ASKED, 1);
++    count(LISTS, lists.len() as u64);
++    count(LARGEST, lists.len() as u64);
++    let each = a_call(lists.len(), most);
++    {
++        let _held = if lists.len() > each {
++            count(SPLIT, 1);
++            order.map(|order| order.lock().unwrap_or_else(|e| e.into_inner()))
++        } else {
++            None
++        };
++        // (No list: one call, as it was.)
++        for part in lists.chunks(each).chain(lists.is_empty().then_some(lists)) {
++            count(MADE, 1);
++            // SAFETY: the caller's; a part of its lists, in their order.
++            unsafe { crate::residency::execute(queue, part) };
++        }
++    }
++    line(most);
++}
++
++/// The line's text for the counters `n`.
++pub(crate) fn said_of(most: usize, n: [u64; 5]) -> String {
++    format!(
++        "submit lists (LARP_F7_SUBMIT_LISTS={most}) since the last line (5 s or more): {} ExecuteCommandLists calls asked for \
++         with {} host lists in all, the largest of {}; {} of them split; {} calls made",
++        n[ASKED], n[LISTS], n[LARGEST], n[SPLIT], n[MADE],
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn the_variable_is_a_number_from_1_to_64() {
++        assert_eq!(most_from(None), Some(0));
++        assert_eq!(most_from(Some("")), Some(0));
++        assert_eq!(most_from(Some("0")), Some(0));
++        assert_eq!(most_from(Some("1")), Some(1));
++        assert_eq!(most_from(Some(" 8 ")), Some(8));
++        assert_eq!(most_from(Some("64")), Some(64));
++        assert_eq!(most_from(Some("65")), None);
++        assert_eq!(most_from(Some("-1")), None);
++        assert_eq!(most_from(Some("on")), None);
++    }
++
++    #[test]
++    fn a_call_names_all_its_lists_or_the_most() {
++        assert_eq!(a_call(5, 0), 5);
++        assert_eq!(a_call(5, 8), 5);
++        assert_eq!(a_call(8, 8), 8);
++        assert_eq!(a_call(9, 8), 8);
++        assert_eq!(a_call(3, 1), 1);
++        // (No list: one call, as it was.)
++        assert_eq!(a_call(0, 4), 1);
++    }
++
++    #[test]
++    fn the_calls_of_a_split_are_the_lists_in_their_order() {
++        let lists: Vec<u32> = (0..39).collect();
++        for most in [1, 2, 7, 8, 38, 39, 64] {
++            let each = a_call(lists.len(), most);
++            let parts: Vec<&[u32]> = lists.chunks(each).collect();
++            assert!(parts.iter().all(|part| !part.is_empty() && part.len() <= most), "{most}");
++            assert_eq!(parts.len(), lists.len().div_ceil(most), "{most}");
++            assert_eq!(parts.concat(), lists, "{most}");
++        }
++    }
++
++    #[test]
++    fn the_line_says_the_calls_split_and_made() {
++        let text = said_of(8, [3, 44, 2, 8, 39]);
++        assert!(text.contains("LARP_F7_SUBMIT_LISTS=8"), "{text}");
++        assert!(text.contains("3 ExecuteCommandLists calls asked for with 44 host lists in all, the largest of 39"), "{text}");
++        assert!(text.contains("2 of them split; 8 calls made"), "{text}");
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 3229a05..c1e0360 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -9633,8 +9633,10 @@ impl Host {
+         }
+         crate::cardzones::layers_flush_prepended(self, crate::queues::GRAPHICS);
+         crate::submitzones::host(|| {
++            // F7 (f7.6 submit lists): in calls of at most N lists with `LARP_F7_SUBMIT_LISTS=N`; no lock for these (a
++            // caller may hold the queue's order, and they go one to a call where sends are not coalesced).
+             // SAFETY: closed lists and our graphics queue.
+-            unsafe { crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &prelude.lists) };
++            unsafe { crate::f7submit::execute(&self.queues[crate::queues::GRAPHICS], &prelude.lists, None) };
+         });
+         prelude.lists.clear();
+         self.card_sent(crate::queues::GRAPHICS);
+@@ -10860,8 +10862,10 @@ impl Host {
+         // the signal is sent.)
+         if !lists.is_empty() {
+             crate::cardzones::sending(self, queue);
++            // F7 (f7.6 submit lists): in calls of at most N lists with `LARP_F7_SUBMIT_LISTS=N`, the graphics
++            // queue's order held across them (the compute queue's sends hold it here); unset, the call as it was.
+             // SAFETY: closed lists and our queue.
+-            unsafe { crate::residency::execute(&self.queues[queue], lists) };
++            unsafe { crate::f7submit::execute(&self.queues[queue], lists, (queue == crate::queues::GRAPHICS).then_some(&QUEUE_ORDER)) };
+         }
+         #[cfg(feature = "diagnostics")]
+         {
+@@ -10898,8 +10902,9 @@ impl Host {
+             match action {
+                 GroupAction::ExecuteAndSignal(a, b) => {
+                     crate::cardzones::sending(self, queue);
++                    // F7 (f7.6 submit lists): as in `send_lists`.
+                     // SAFETY: closed lists and our queue.
+-                    unsafe { crate::residency::execute(&self.queues[queue], &lists[a..b]) };
++                    unsafe { crate::f7submit::execute(&self.queues[queue], &lists[a..b], (queue == crate::queues::GRAPHICS).then_some(&QUEUE_ORDER)) };
+                     marks.push(self.signal(submitted, queue)?);
+                     crate::queues::marked(queue);
+                     start = b;
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index a92c901..71aa698 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -94,6 +94,8 @@ pub mod dxgi;
+ pub mod fence;
+ pub mod frame;
+ pub mod hdr;
++/// F7: host lists go to their queue at most N to a call, by variable.
++mod f7submit;
+ mod finals;
+ pub mod cardzones;
+ /// F7: where a frame's GPU time goes, between timestamps, by variable.
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 25bf415..2a4da2d 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -115,6 +115,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_TILES_AFTER_COPIES", "LARP_COMPILER_GUARD",
+     "LARP_KEEP_DRAWN_PIPELINES",
+     "LARP_KEEP_WORLD_LOAD",
++    // F7: how many host lists one call to a queue names; no pipeline is
++    // described by it.
++    "LARP_F7_SUBMIT_LISTS",
+     "LARP_KEPT_MIPS_MB",
+     "LARP_QUAD_PREWARM",
+     "LARP_QUAD_VARIANT_WAIT",
+@@ -785,6 +788,7 @@ mod tests {
+             "LARP_F7_GPU_TIMES",
+             "LARP_ASYNC_COMPUTE", "LARP_HOST_RAM_FLOOR_MB",
+             "LARP_DATA_DIR", "LARP_TILES_AFTER_COPIES", "LARP_COMPILER_GUARD",
++            "LARP_F7_SUBMIT_LISTS",
+             "LARP_THIN_THREADS", "LARP_THIN_EARLY_PRIORITY", "LARP_THIN_LARGEST_FIRST", "LARP_THIN_TRACE_MS",
+             "LARP_DRIVER_CACHE_TRIM", "LARP_KEEP_MIN_FREE_MB", "LARP_INFLATE_CACHE_MB", "LARP_INFLATE_STATS", "LARP_ARENA_KEEP",
+             "LARP_RR_FRESH_FRAMES", "LARP_PSO_BIND_TRACE_US", "LARP_PSO_PREBIND",
+-- 
+2.43.0
+

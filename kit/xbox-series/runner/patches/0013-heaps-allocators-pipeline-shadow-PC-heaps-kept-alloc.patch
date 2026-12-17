@@ -1,0 +1,1482 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 04:45:36 +0000
+Subject: [PATCH 13/19] heaps, allocators, pipeline, shadow: PC heaps, kept
+ allocators, compute pipelines and copy sizes by variable (F7)
+
+Four switches for memory that is pinned whole on a Galaxy Z Fold 7,
+where the card and the PC are one memory. Each is off unless its
+variable is set, is read once, is said once in the log when on, and
+has its figures in the session watch's minute line only then. Unset,
+nothing changes beyond one load of each switch. All five names are
+runtime-only in the warm manifest.
+
+LARP_F7_PC_HEAP_MB (8 to 64, out of range goes to the nearest end; 0,
+empty or unset is off): the size of the heaps of placed buffers in the
+PC's memory (upload, read-back, shared), which stayed 64 MiB when
+LARP_CARD_HEAP_MB made the card's smaller. The three upload arenas of a
+fixed size follow it, none larger than a heap, so each is still cut
+from one: texture events' 32 MiB, streamed pieces' 32 MiB, staging's
+16 MiB, and the largest piece cut from each stays a quarter of it (a
+larger piece is a buffer of its own, as before). At 8 all three are
+8 MiB. A buffer larger than a heap is refused a place and committed by
+its taker, as one over 32 MiB always was. The room uploads make ahead
+is counted in the heap's size where that is under 32 MiB; counted in
+32 MiB, a small heap would never show room and a spare would be made at
+every take. Figures: a heap in the PC's memory (asked), heaps held in
+the PC's memory, their bytes, free in them, PC buffers larger than a
+heap that were committed since the start and their bytes.
+
+LARP_F7_ALLOC_KEEP (1 to 1024; 0, empty or unset is off): how many
+reset and free command allocators of each kind are kept. An
+allocator's memory grows with what is recorded and does not go back at
+a reset, and every allocator a burst ever needed was kept for good.
+Now, every five seconds, the free ones that no thread took since the
+last look are released beyond the number kept, the longest free first,
+at most 64 of a kind at a look. Only an allocator in the free list
+goes: it is reset, no list records from it and the card runs none from
+it, the rule a reset already follows. Idle host lists are left alone:
+their pool is bounded and holds no allocator. Figures: command
+allocators alive, reset and free, released since the start.
+
+LARP_F7_LAZY_COMPUTE=1 (any other value is off, and warned of): a
+compute pipeline is not handed to the workers at the start but made at
+its first dispatch, from its blob on disk when there is one, and kept
+from then as one made at the start is. That dispatch waits for it
+however long, as every draw does where the title's watchdog is fed; it
+is never dropped. Figures: compute pipelines not yet made, made at
+first dispatch, dispatches that waited for one, ms they waited in all,
+ms the longest waited.
+
+LARP_F7_COPY_GRAIN_KB (1, 2, 4, 8, 16 or 32; anything else is off, and
+warned of): the committed copy of a buffer object is its bytes and 4096
+more on that grid, not on 64 KiB. A smaller size alone saves nothing:
+VKD3D-Proton gives a committed buffer whole 64 KiB unless it carries
+D3D12_RESOURCE_FLAG_USE_TIGHT_ALIGNMENT (0x400), read in its source.
+So the host is asked once for D3D12_FEATURE_D3D12_TIGHT_ALIGNMENT (54)
+and the tier is said; from tier 1 the short copies are made with the
+flag, and without it every copy stays as before, said once and
+counted. The 4096 bytes are what a view may reach past its last
+element and hold the 256 bytes a constant view is rounded to, so what
+the layer binds is as before; a view that reaches further is cut at
+the buffer's end and reads zeros, as it read the rounding's. With
+LARP_F7_COPY_GRAIN_OWNED=1 the committed copies of memory the GPU owns
+are short too; they are apart because shaders write them. Copies
+placed in memory shared with others (the alias pool, packed copies,
+slabs, card memory the CPU maps), windows and mirrored copies stay on
+64 KiB. The account of the card's memory counts a short buffer on 256
+bytes. Figures: copies on the smaller grid, their buffers, rounding
+saved against 64 KiB, and the copies left on 64 KiB since the start by
+reason (placed in shared memory, the GPU's own, nothing to save, the
+host made none shorter) with what the smaller grid would save of each.
+
+Tests: the parsing and clamping of each variable, the arenas' sizes
+under a heap, which idle allocators go, and a short copy's size. Those
+of f7mem also pass in a stand-alone copy on Linux; the crate itself is
+type-checked for Windows only.
+---
+ crates/larp-gpu/src/allocators.rs        |  78 +++-
+ crates/larp-gpu/src/f7mem.rs             | 494 +++++++++++++++++++++++
+ crates/larp-gpu/src/heaps.rs             |  84 +++-
+ crates/larp-gpu/src/host.rs              |  45 ++-
+ crates/larp-gpu/src/hostmem.rs           |   5 +-
+ crates/larp-gpu/src/pieces.rs            |  19 +-
+ crates/larp-gpu/src/pipeline.rs          |   5 +
+ crates/larp-gpu/src/pipeline/make.rs     |  46 +++
+ crates/larp-gpu/src/pipeline/manifest.rs |  10 +
+ crates/larp-gpu/src/sessionwatch.rs      |  29 ++
+ crates/larp-gpu/src/shadow.rs            | 118 +++++-
+ crates/larp-gpu/src/staging.rs           |  24 +-
+ crates/larp-gpu/src/texevents.rs         |  21 +-
+ 13 files changed, 955 insertions(+), 23 deletions(-)
+
+diff --git a/crates/larp-gpu/src/allocators.rs b/crates/larp-gpu/src/allocators.rs
+index d1bf0c8..adff42d 100644
+--- a/crates/larp-gpu/src/allocators.rs
++++ b/crates/larp-gpu/src/allocators.rs
+@@ -124,6 +124,77 @@ fn free(pooled: Arc<Pooled>) {
+     F7_SINCE_START[1].fetch_add(1, Relaxed);
+     let kind = pooled.kind;
+     FREE.lock().unwrap_or_else(|e| e.into_inner())[kind].push(pooled);
++    f7_trim();
++}
++
++/// F7 (`LARP_F7_ALLOC_KEEP`, `crate::f7mem`): the fewest allocators of
++/// each kind that were in [`FREE`] at any moment since the last look
++/// (what it held then, and what each take left), when the next look is
++/// due (`crate::host::now_ms`; 0: none yet), and the allocators released
++/// since the start.
++///
++/// An allocator's memory grows with what is recorded and never goes back
++/// at a reset, and [`FREE`] kept every allocator a burst (a load, a
++/// compile storm) ever needed. One in [`FREE`] is reset, with no lease out
++/// and no thread's: no list records from it and the card runs none from it
++/// ([`free`]), so the host may destroy it; a list that was once opened on
++/// it is opened on another before it records again ([`open`]). [`FREE`] is
++/// taken from and added to at its end, so the allocators at its start that
++/// stayed under the fewest free are the ones no thread took all that time:
++/// those are released, beyond the number kept, a bounded number at a look.
++/// Nothing of this without the variable.
++static F7_LOW: [std::sync::atomic::AtomicUsize; 3] = [const { std::sync::atomic::AtomicUsize::new(usize::MAX) }; 3];
++static F7_NEXT: AtomicU64 = AtomicU64::new(0);
++static F7_RELEASED: AtomicU64 = AtomicU64::new(0);
++
++/// An allocator of `kind` was taken from [`FREE`], which has `left` more.
++fn f7_taken(kind: usize, left: usize) {
++    if crate::f7mem::alloc_keep().is_some() {
++        F7_LOW[kind].fetch_min(left, Relaxed);
++    }
++}
++
++/// Releases the free allocators no thread took since the last look,
++/// beyond those kept, if a look is due ([`F7_LOW`]). The host's calls are
++/// made with [`FREE`] let go.
++fn f7_trim() {
++    let Some(keep) = crate::f7mem::alloc_keep() else { return };
++    let (now, due) = (crate::host::now_ms(), F7_NEXT.load(Relaxed));
++    let next = now.max(1) + crate::f7mem::ALLOC_IDLE_MS;
++    // Of two threads at once, one looks.
++    if now < due || F7_NEXT.compare_exchange(due, next, Relaxed, Relaxed).is_err() {
++        return;
++    }
++    let mut gone = Vec::new();
++    {
++        let mut free = FREE.lock().unwrap_or_else(|e| e.into_inner());
++        for (kind, kept) in free.iter_mut().enumerate() {
++            // The first look only notes what is free: nothing is known to have lain there.
++            if due != 0 {
++                let idle = F7_LOW[kind].load(Relaxed).min(kept.len());
++                gone.extend(kept.drain(..crate::f7mem::alloc_surplus(idle, keep)));
++            }
++            // (Under the lock, as `f7_taken`'s: the two never cross.)
++            F7_LOW[kind].store(kept.len(), Relaxed);
++        }
++    }
++    if !gone.is_empty() {
++        F7_RELEASED.fetch_add(gone.len() as u64, Relaxed);
++        tracing::debug!(
++            released = gone.len(),
++            keep,
++            "command allocators: released, free and untaken (LARP_F7_ALLOC_KEEP)"
++        );
++    }
++}
++
++/// F7 (`LARP_F7_ALLOC_KEEP`), for the session watch: allocators alive,
++/// those of them reset and free, and those released since the start.
++/// `None` while the variable is not set.
++pub(crate) fn f7_figures() -> Option<[u64; 3]> {
++    crate::f7mem::alloc_keep()?;
++    let free = FREE.lock().unwrap_or_else(|e| e.into_inner()).iter().map(Vec::len).sum::<usize>();
++    Some([COUNTS[ALIVE].load(Relaxed), free as u64, F7_RELEASED.load(Relaxed)])
+ }
+ 
+ /// A thread's allocators for the frame, by kind.
+@@ -241,7 +312,12 @@ fn claim(pooled: &Pooled, frame: u64) -> bool {
+ /// A reset allocator of `kind`, kept or made, taken by a thread (`taken`)
+ /// or by one list alone.
+ fn take(kind: usize, taken: bool) -> windows::core::Result<Arc<Pooled>> {
+-    let kept = FREE.lock().unwrap_or_else(|e| e.into_inner())[kind].pop();
++    let kept = {
++        let mut free = FREE.lock().unwrap_or_else(|e| e.into_inner());
++        let kept = free[kind].pop();
++        f7_taken(kind, free[kind].len());
++        kept
++    };
+     let pooled = match kept {
+         Some(p) => p,
+         None => {
+diff --git a/crates/larp-gpu/src/f7mem.rs b/crates/larp-gpu/src/f7mem.rs
+index 2e532cb..3fff583 100644
+--- a/crates/larp-gpu/src/f7mem.rs
++++ b/crates/larp-gpu/src/f7mem.rs
+@@ -19,10 +19,29 @@
+ //! - **`LARP_F7_WINDOW_KB`** (1024, 2048 or 4096): the grid the windows of
+ //!   title memory outside buffers are cut on (`crate::shadow` `loose`).
+ //!
++//! Four more (f7.6), each off unless set, each said once when on and with
++//! its figures in the session watch's line:
++//!
++//! - **`LARP_F7_PC_HEAP_MB`** (8 to 64): the size of the heaps in the PC's
++//!   memory (upload, read-back, shared: `crate::heaps`), and with it the
++//!   upload arenas of a fixed size, none larger than a heap
++//!   ([`UPLOAD_ARENAS`]).
++//! - **`LARP_F7_ALLOC_KEEP`** (1 to 1024): how many free command
++//!   allocators of each kind are kept; those beyond it that no thread took
++//!   for five seconds are released (`crate::allocators`).
++//! - **`LARP_F7_LAZY_COMPUTE=1`**: a compute pipeline is made at its first
++//!   dispatch, not at the start (`crate::pipeline` `make`).
++//! - **`LARP_F7_COPY_GRAIN_KB`** (1, 2, 4, 8, 16 or 32): the committed
++//!   copies of buffer objects are their bytes on that grid, not on 64 KiB,
++//!   where the host offers buffers on its smallest grid ([`copy_grain`]);
++//!   with **`LARP_F7_COPY_GRAIN_OWNED=1`** the committed copies of memory
++//!   the GPU owns too (`crate::shadow`).
++//!
+ //! The parsing is apart from the reading so that it can be tested, here and
+ //! in a stand-alone copy (the crate builds only for Windows).
+ 
+ use std::sync::OnceLock;
++use std::sync::atomic::{AtomicU64, Ordering};
+ 
+ /// The least and the most `LARP_CARD_HEAP_MB` gives, in MiB. The least
+ /// holds two of the largest chunks taken with no buffer in them (streamed
+@@ -112,6 +131,358 @@ pub(crate) fn window() -> u64 {
+     })
+ }
+ 
++// F7 (f7.6): four more switches, each off unless its variable is set. The
++// rules are here, apart from the reading, as above; what each changes is
++// in the module it names.
++
++/// The least and the most `LARP_F7_PC_HEAP_MB` gives, in MiB: the card's
++/// own range ([`CARD_HEAP_LEAST_MB`], [`CARD_HEAP_MOST_MB`]).
++pub(crate) const PC_HEAP_LEAST_MB: u64 = 8;
++pub(crate) const PC_HEAP_MOST_MB: u64 = 64;
++
++/// The heap size `LARP_F7_PC_HEAP_MB` asks for, in bytes: a whole number
++/// of MiB, brought into [`PC_HEAP_LEAST_MB`] to [`PC_HEAP_MOST_MB`]. `None`
++/// (the heaps and the upload arenas keep their sizes) when it is unset,
++/// empty, `0` or no number.
++pub(crate) fn pc_heap_bytes_from(value: Option<&str>) -> Option<u64> {
++    let mb = value?.trim().parse::<u64>().ok().filter(|&mb| mb != 0)?;
++    Some(mb.clamp(PC_HEAP_LEAST_MB, PC_HEAP_MOST_MB) << 20)
++}
++
++/// Whether a value that should be a whole number is none (and is warned
++/// of): anything but unset, empty and a number (`0` is a number: off).
++pub(crate) fn number_is_wrong(value: Option<&str>) -> bool {
++    value.map(str::trim).is_some_and(|v| !v.is_empty() && v.parse::<u64>().is_err())
++}
++
++/// The upload arenas of a fixed size, each a buffer cut from a heap of
++/// upload memory: whose, its bytes, and the largest piece cut from one (a
++/// larger piece is a buffer of its own). `crate::texevents` `ARENA`,
++/// `crate::pieces` `UPLOAD` and `crate::staging` `ARENA` are these, which
++/// each of them asserts.
++pub(crate) const UPLOAD_ARENAS: [(&str, u64, u64); 3] =
++    [("texture events'", 32 << 20, 8 << 20), ("streamed pieces'", 32 << 20, 8 << 20), ("staging's", 16 << 20, 4 << 20)];
++
++/// An upload arena of `base` bytes under `LARP_F7_PC_HEAP_MB`: no larger
++/// than a heap, so that it is still cut from one (and a heap of one arena
++/// goes back when the arena does). `base` without the variable.
++pub(crate) fn arena_bytes(base: u64, pc_heap: Option<u64>) -> u64 {
++    pc_heap.map_or(base, |heap| base.min(heap))
++}
++
++/// The largest piece cut from an arena of `base` bytes that gave pieces up
++/// to `most`: the same share of the arena [`arena_bytes`] leaves (a
++/// quarter, for all three). A larger piece is a buffer of its own, as it
++/// was over `most`.
++pub(crate) fn arena_piece_most(base: u64, most: u64, pc_heap: Option<u64>) -> u64 {
++    most * arena_bytes(base, pc_heap) / base
++}
++
++/// `LARP_F7_PC_HEAP_MB`, read once and said once when set: the size of a
++/// heap of placed buffers in the PC's memory (upload, read-back, shared),
++/// or `None` for the layer's own choice.
++pub(crate) fn pc_heap_bytes() -> Option<u64> {
++    static ASKED: OnceLock<Option<u64>> = OnceLock::new();
++    *ASKED.get_or_init(|| {
++        let raw = std::env::var("LARP_F7_PC_HEAP_MB").ok();
++        let asked = pc_heap_bytes_from(raw.as_deref());
++        if let Some(bytes) = asked {
++            let [events, pieces, staging] = UPLOAD_ARENAS.map(|(_, base, _)| arena_bytes(base, asked) >> 20);
++            tracing::info!(
++                "PC memory: heaps of placed upload, read-back and shared buffers are {} MiB each \
++                 (LARP_F7_PC_HEAP_MB, {PC_HEAP_LEAST_MB} to {PC_HEAP_MOST_MB}; {} MiB without it); upload arenas: \
++                 texture events' {events} MiB, streamed pieces' {pieces} MiB, staging's {staging} MiB (32, 32 and 16 \
++                 without it), a piece over a quarter of an arena in a buffer of its own; a buffer larger than a \
++                 heap is committed, as one over 32 MiB always was",
++                bytes >> 20,
++                crate::heaps::automatic_size() >> 20,
++            );
++        } else if number_is_wrong(raw.as_deref()) {
++            tracing::warn!(
++                "LARP_F7_PC_HEAP_MB expects a whole number of MiB from {PC_HEAP_LEAST_MB} to {PC_HEAP_MOST_MB}; the \
++                 heaps in the PC's memory and the upload arenas keep their sizes"
++            );
++        }
++        asked
++    })
++}
++
++/// An upload arena of `base` bytes as the run has it ([`arena_bytes`]).
++pub(crate) fn upload_arena(base: u64) -> u64 {
++    arena_bytes(base, pc_heap_bytes())
++}
++
++/// The largest piece cut from it as the run has it ([`arena_piece_most`]).
++pub(crate) fn upload_piece_most(base: u64, most: u64) -> u64 {
++    arena_piece_most(base, most, pc_heap_bytes())
++}
++
++/// The most `LARP_F7_ALLOC_KEEP` keeps of a kind; how long a free
++/// allocator must have lain untaken to be released (ms, also the time
++/// between two looks); and the most released of a kind at one look, each a
++/// driver call on the thread that gave an allocator back.
++pub(crate) const ALLOC_KEEP_MOST: usize = 1024;
++pub(crate) const ALLOC_IDLE_MS: u64 = 5_000;
++pub(crate) const ALLOC_TRIM_MOST: usize = 64;
++
++/// How many free command allocators of each kind `LARP_F7_ALLOC_KEEP`
++/// keeps: a whole number from 1, at most [`ALLOC_KEEP_MOST`]. `None` (all
++/// are kept, as before) when it is unset, empty, `0` or no number.
++pub(crate) fn alloc_keep_from(value: Option<&str>) -> Option<usize> {
++    let n = value?.trim().parse::<u64>().ok().filter(|&n| n != 0)?;
++    Some(n.min(ALLOC_KEEP_MOST as u64) as usize)
++}
++
++/// How many free allocators of a kind go at one look: of the `idle` that
++/// lay free and untaken since the last look, those beyond `keep`, at most
++/// [`ALLOC_TRIM_MOST`]. `idle` is the fewest that were free at any moment
++/// since then; the kept are taken last in, first out, so those are the
++/// ones longest free.
++pub(crate) fn alloc_surplus(idle: usize, keep: usize) -> usize {
++    idle.saturating_sub(keep).min(ALLOC_TRIM_MOST)
++}
++
++/// `LARP_F7_ALLOC_KEEP`, read once and said once when set
++/// (`crate::allocators`).
++pub(crate) fn alloc_keep() -> Option<usize> {
++    static ASKED: OnceLock<Option<usize>> = OnceLock::new();
++    *ASKED.get_or_init(|| {
++        let raw = std::env::var("LARP_F7_ALLOC_KEEP").ok();
++        let asked = alloc_keep_from(raw.as_deref());
++        if let Some(keep) = asked {
++            tracing::info!(
++                "command allocators: of those reset and free, the ones no thread took for {} s are released \
++                 beyond {keep} of each kind (LARP_F7_ALLOC_KEEP, 1 to {ALLOC_KEEP_MOST}; all are kept without it), \
++                 at most {ALLOC_TRIM_MOST} of a kind at a time; idle host lists stay as they are (their pool is \
++                 bounded and holds no allocator)",
++                ALLOC_IDLE_MS / 1000,
++            );
++        } else if number_is_wrong(raw.as_deref()) {
++            tracing::warn!(
++                "LARP_F7_ALLOC_KEEP expects a whole number from 1 to {ALLOC_KEEP_MOST}; every command allocator is \
++                 kept, as before"
++            );
++        }
++        asked
++    })
++}
++
++/// What a value of `LARP_F7_LAZY_COMPUTE` or `LARP_F7_COPY_GRAIN_OWNED`
++/// asks for: on for `1` alone, and whether the value is one we do not know
++/// (anything but unset, empty, `0` and `1`: taken as off and warned of, as
++/// `crate::direct` `heap_level_of` does).
++pub(crate) fn one_from(value: Option<&str>) -> (bool, bool) {
++    match value.map(str::trim) {
++        None | Some("" | "0") => (false, false),
++        Some("1") => (true, false),
++        Some(_) => (false, true),
++    }
++}
++
++/// `LARP_F7_LAZY_COMPUTE=1`, read once and said once when set
++/// (`crate::pipeline` `make`).
++pub(crate) fn lazy_compute() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let (on, wrong) = one_from(std::env::var("LARP_F7_LAZY_COMPUTE").ok().as_deref());
++        if on {
++            tracing::info!(
++                "pipelines: a compute pipeline is made at its first dispatch, from its blob on disk when there is \
++                 one, and kept from then (LARP_F7_LAZY_COMPUTE=1; all are made at the start and kept without it); \
++                 the dispatch waits for it however long, and is never dropped"
++            );
++        } else if wrong {
++            tracing::warn!("LARP_F7_LAZY_COMPUTE is not 1; taken as off (compute pipelines are made at the start)");
++        }
++        on
++    })
++}
++
++/// A buffer's flag for memory on the host's smallest grid
++/// (`D3D12_RESOURCE_FLAG_USE_TIGHT_ALIGNMENT`) and the feature that says
++/// the host has it (`D3D12_FEATURE_D3D12_TIGHT_ALIGNMENT`, whose data is
++/// one `D3D12_TIGHT_ALIGNMENT_TIER`: 0 not supported, 1 tier 1). The
++/// values are those of VKD3D-Proton's `vkd3d_d3d12.idl` (3.0 and later),
++/// where such a buffer lies on 256 bytes (`VKD3D_MIN_BUFFER_ALIGNMENT`);
++/// the `windows` crate here does not name them.
++pub(crate) const TIGHT_FLAG: i32 = 0x400;
++pub(crate) const TIGHT_FEATURE: i32 = 54;
++
++/// What a copy keeps past the title's last byte when it is made short of
++/// 64 KiB: the bytes a typed view may reach past its last element
++/// (`crate::descriptor::host` `VIEW_SLACK`), which also hold the 256 bytes
++/// a constant view is rounded to (`crate::draw` `table_constants`).
++pub(crate) const COPY_SLACK: u64 = 4096;
++
++/// The grid `LARP_F7_COPY_GRAIN_KB` asks for, in bytes: `1`, `2`, `4`,
++/// `8`, `16` or `32` KiB. `None` for anything else (the copies stay on 64
++/// KiB).
++pub(crate) fn copy_grain_from(value: Option<&str>) -> Option<u64> {
++    match value?.trim() {
++        "1" => Some(1 << 10),
++        "2" => Some(2 << 10),
++        "4" => Some(4 << 10),
++        "8" => Some(8 << 10),
++        "16" => Some(16 << 10),
++        "32" => Some(32 << 10),
++        _ => None,
++    }
++}
++
++/// Whether a value of `LARP_F7_COPY_GRAIN_KB` that gave no grid was meant
++/// to give one (and is warned of): anything but unset, empty and `0`.
++pub(crate) fn copy_grain_value_is_wrong(value: Option<&str>) -> bool {
++    value.map(str::trim).is_some_and(|v| !v.is_empty() && v != "0") && copy_grain_from(value).is_none()
++}
++
++/// The bytes of the host buffer for a copy of `len` bytes of title memory
++/// on the grid `grain`: `len` and [`COPY_SLACK`] on the grid, and never
++/// more than the copy's size on 64 KiB, which it has without the variable.
++/// Equal to that: nothing is saved, and the copy is made as before.
++pub(crate) fn copy_bytes(len: u64, grain: u64) -> u64 {
++    let whole = len.next_multiple_of(1 << 16);
++    (len + COPY_SLACK).next_multiple_of(grain).min(whole)
++}
++
++/// `LARP_F7_COPY_GRAIN_KB` as the environment has it, read once (a value
++/// we do not know is said here, once), and whether
++/// `LARP_F7_COPY_GRAIN_OWNED=1` is set with it.
++fn copy_grain_asked() -> (Option<u64>, bool) {
++    static ASKED: OnceLock<(Option<u64>, bool)> = OnceLock::new();
++    *ASKED.get_or_init(|| {
++        let raw = std::env::var("LARP_F7_COPY_GRAIN_KB").ok();
++        let grain = copy_grain_from(raw.as_deref());
++        if copy_grain_value_is_wrong(raw.as_deref()) {
++            tracing::warn!(
++                "LARP_F7_COPY_GRAIN_KB expects 1, 2, 4, 8, 16 or 32; the copies of title memory stay on 64 KiB"
++            );
++        }
++        let (owned, wrong) = one_from(std::env::var("LARP_F7_COPY_GRAIN_OWNED").ok().as_deref());
++        if wrong {
++            tracing::warn!("LARP_F7_COPY_GRAIN_OWNED is not 1; taken as off (the GPU's own copies stay on 64 KiB)");
++        }
++        (grain, owned && grain.is_some())
++    })
++}
++
++/// Whether `LARP_F7_COPY_GRAIN_KB` is set to a grid, whatever the host
++/// then offers: the session watch gives its figures then.
++pub(crate) fn copy_grain_set() -> bool {
++    copy_grain_asked().0.is_some()
++}
++
++/// The grid of the committed copies of title memory, in bytes, and
++/// whether the copies of memory the GPU owns are on it too: `None` unless
++/// `LARP_F7_COPY_GRAIN_KB` is set and the host offers buffers on its
++/// smallest grid, which `tier` asks it once ([`TIGHT_FEATURE`]; an error
++/// is a host that does not know the feature). Said once, with the tier.
++///
++/// A smaller size alone saves nothing: VKD3D-Proton, as Microsoft's
++/// runtime, gives a committed buffer whole 64 KiB unless the buffer has
++/// [`TIGHT_FLAG`] (`d3d12_resource_create_committed`, read in its source as of 17 Dec
++/// 2026), and the flag is refused where the feature is not offered.
++pub(crate) fn copy_grain(tier: impl FnOnce() -> Result<i32, String>) -> Option<(u64, bool)> {
++    static GRAIN: OnceLock<Option<(u64, bool)>> = OnceLock::new();
++    *GRAIN.get_or_init(|| {
++        let (grain, owned) = copy_grain_asked();
++        let grain = grain?;
++        match tier() {
++            Ok(tier) if tier >= 1 => {
++                tracing::info!(
++                    "title memory copies: a buffer object's committed copy is its bytes and {COPY_SLACK} more on {} \
++                     KiB, made on the host's smallest grid (LARP_F7_COPY_GRAIN_KB: 1, 2, 4, 8, 16 or 32; 64 KiB \
++                     without it; the host offers tight alignment, tier {tier}); copies of memory the GPU owns {} \
++                     (LARP_F7_COPY_GRAIN_OWNED=1); copies placed in memory shared with others stay on 64 KiB",
++                    grain >> 10,
++                    if owned { "too" } else { "stay on 64 KiB" },
++                );
++                Some((grain, owned))
++            }
++            answer => {
++                tracing::warn!(
++                    "title memory copies: LARP_F7_COPY_GRAIN_KB is set, but the host does not offer buffers on a \
++                     smaller grid than 64 KiB (tight alignment: {}); every copy stays on 64 KiB, as before",
++                    match answer {
++                        Ok(tier) => format!("tier {tier}"),
++                        Err(error) => format!("not known to the host, {error}"),
++                    },
++                );
++                None
++            }
++        }
++    })
++}
++
++/// Why a copy of title memory stayed on 64 KiB with `LARP_F7_COPY_GRAIN_KB`
++/// set ([`COPY_LEFT`]'s rows, [`copy_figures`]'s names).
++#[derive(Clone, Copy)]
++pub(crate) enum CopyLeft {
++    /// Placed in memory shared with other copies or resources, on 64 KiB
++    /// slots (the alias pool, `crate::copyheaps`, `crate::ownedslab`), or
++    /// in card memory the CPU maps (`LARP_OBJECT_DIRECT`).
++    Placed,
++    /// Memory the GPU owns, without `LARP_F7_COPY_GRAIN_OWNED=1`.
++    Owned,
++    /// Its bytes and the slack fill its 64 KiB.
++    Full,
++    /// The host does not offer the smaller grid, or refused the buffer.
++    Host,
++}
++
++/// Copies alive on the smaller grid, their buffers' bytes, and what they
++/// would have been on 64 KiB.
++static COPY_SHORT: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++/// Since the start, by [`CopyLeft`]: copies left on 64 KiB, and the bytes
++/// the smaller grid would have saved of each.
++static COPY_LEFT: [[AtomicU64; 2]; 4] = [const { [const { AtomicU64::new(0) }; 2] }; 4];
++
++/// A copy of `len` bytes was made on the smaller grid, in a buffer of
++/// `bytes`.
++pub(crate) fn copy_made_short(len: u64, bytes: u64) {
++    COPY_SHORT[0].fetch_add(1, Ordering::Relaxed);
++    COPY_SHORT[1].fetch_add(bytes, Ordering::Relaxed);
++    COPY_SHORT[2].fetch_add(len.next_multiple_of(1 << 16), Ordering::Relaxed);
++}
++
++/// That copy is gone.
++pub(crate) fn copy_short_gone(len: u64, bytes: u64) {
++    COPY_SHORT[0].fetch_sub(1, Ordering::Relaxed);
++    COPY_SHORT[1].fetch_sub(bytes, Ordering::Relaxed);
++    COPY_SHORT[2].fetch_sub(len.next_multiple_of(1 << 16), Ordering::Relaxed);
++}
++
++/// A copy of `len` bytes stayed on 64 KiB, for `why`. Nothing unless
++/// `LARP_F7_COPY_GRAIN_KB` is set.
++pub(crate) fn copy_left(len: u64, why: CopyLeft) {
++    let Some(grain) = copy_grain_asked().0 else { return };
++    let whole = len.next_multiple_of(1 << 16);
++    COPY_LEFT[why as usize][0].fetch_add(1, Ordering::Relaxed);
++    COPY_LEFT[why as usize][1].fetch_add(whole - copy_bytes(len, grain), Ordering::Relaxed);
++}
++
++/// The session watch's figures of `LARP_F7_COPY_GRAIN_KB` (name, value,
++/// whether bytes); none unless it is set.
++pub(crate) fn copy_figures() -> Vec<(&'static str, u64, bool)> {
++    if !copy_grain_set() {
++        return Vec::new();
++    }
++    let [copies, bytes, whole] = [0, 1, 2].map(|i| COPY_SHORT[i].load(Ordering::Relaxed));
++    let left = |why: CopyLeft, i: usize| COPY_LEFT[why as usize][i].load(Ordering::Relaxed);
++    // (Each name once: the session watch finds a figure's last value by it.)
++    vec![
++        ("copies of title memory on the smaller grid", copies, false),
++        ("their buffers on the smaller grid", bytes, true),
++        ("rounding saved against 64 KiB", whole.saturating_sub(bytes), true),
++        ("copies left on 64 KiB since the start, placed in shared memory", left(CopyLeft::Placed, 0), false),
++        ("rounding the smaller grid would save of the placed", left(CopyLeft::Placed, 1), true),
++        ("copies left on 64 KiB since the start, the GPU's own", left(CopyLeft::Owned, 0), false),
++        ("rounding the smaller grid would save of the GPU's own", left(CopyLeft::Owned, 1), true),
++        ("copies left on 64 KiB since the start, nothing to save", left(CopyLeft::Full, 0), false),
++        ("copies left on 64 KiB since the start, the host made none shorter", left(CopyLeft::Host, 0), false),
++        ("rounding the smaller grid would save where the host made none", left(CopyLeft::Host, 1), true),
++    ]
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -177,4 +548,127 @@ mod tests {
+             assert!(address - start < grid && start + len - end < grid);
+         }
+     }
++
++    #[test]
++    fn f7_6_pc_heap_is_unset_unless_a_number_is_given_and_is_brought_into_8_to_64_mib() {
++        for v in [None, Some(""), Some("  "), Some("0"), Some("off"), Some("16MB"), Some("-16"), Some("1.5")] {
++            assert_eq!(pc_heap_bytes_from(v), None, "{v:?}");
++        }
++        assert_eq!(pc_heap_bytes_from(Some("8")), Some(8 << 20));
++        assert_eq!(pc_heap_bytes_from(Some(" 16\r\n")), Some(16 << 20));
++        assert_eq!(pc_heap_bytes_from(Some("64")), Some(64 << 20));
++        assert_eq!(pc_heap_bytes_from(Some("1")), Some(8 << 20));
++        assert_eq!(pc_heap_bytes_from(Some("128")), Some(64 << 20));
++        // A number is never warned of, a word is; unset, empty and 0 are off and quiet.
++        for quiet in [None, Some(""), Some(" "), Some("0"), Some("16"), Some("128")] {
++            assert!(!number_is_wrong(quiet), "{quiet:?}");
++        }
++        for wrong in [Some("off"), Some("16MB"), Some("-1"), Some("1.5")] {
++            assert!(number_is_wrong(wrong), "{wrong:?}");
++        }
++    }
++
++    #[test]
++    fn f7_6_upload_arenas_keep_their_sizes_unset_and_fit_a_heap_when_set() {
++        for (_, base, most) in UPLOAD_ARENAS {
++            // Without the variable: the constants themselves.
++            assert_eq!(arena_bytes(base, None), base);
++            assert_eq!(arena_piece_most(base, most, None), most);
++            assert_eq!(most * 4, base);
++            for mb in 1..=200u64 {
++                let heap = pc_heap_bytes_from(Some(&mb.to_string()));
++                let (arena, piece) = (arena_bytes(base, heap), arena_piece_most(base, most, heap));
++                // Cut from a heap (`crate::heaps` `most_piece`: 32 MiB or the heap), never larger than it was.
++                assert!(arena <= heap.unwrap() && arena <= base && arena <= 32 << 20, "{mb}");
++                // On the heaps' 64 KiB, and several of the largest pieces to an arena, as before.
++                assert!(arena.is_multiple_of(64 << 10) && piece * 4 == arena && piece >= 2 << 20, "{mb}");
++            }
++        }
++        assert_eq!(arena_bytes(32 << 20, Some(8 << 20)), 8 << 20);
++        assert_eq!(arena_bytes(16 << 20, Some(8 << 20)), 8 << 20);
++        assert_eq!(arena_bytes(16 << 20, Some(24 << 20)), 16 << 20);
++        assert_eq!(arena_piece_most(32 << 20, 8 << 20, Some(8 << 20)), 2 << 20);
++        assert_eq!(arena_piece_most(16 << 20, 4 << 20, Some(64 << 20)), 4 << 20);
++    }
++
++    #[test]
++    fn f7_6_alloc_keep_is_a_number_from_1_and_only_the_idle_beyond_it_go() {
++        for v in [None, Some(""), Some(" "), Some("0"), Some("off"), Some("-1"), Some("2.5")] {
++            assert_eq!(alloc_keep_from(v), None, "{v:?}");
++        }
++        assert_eq!(alloc_keep_from(Some("1")), Some(1));
++        assert_eq!(alloc_keep_from(Some(" 8\n")), Some(8));
++        assert_eq!(alloc_keep_from(Some("1024")), Some(ALLOC_KEEP_MOST));
++        assert_eq!(alloc_keep_from(Some("99999999999")), Some(ALLOC_KEEP_MOST));
++        // None while no more lay idle than are kept.
++        assert_eq!(alloc_surplus(0, 8), 0);
++        assert_eq!(alloc_surplus(8, 8), 0);
++        // Those beyond it, a bounded number at a time.
++        assert_eq!(alloc_surplus(9, 8), 1);
++        assert_eq!(alloc_surplus(40, 8), 32);
++        assert_eq!(alloc_surplus(1000, 8), ALLOC_TRIM_MOST);
++        assert_eq!(alloc_surplus(usize::MAX, 1), ALLOC_TRIM_MOST);
++        // Never more than lay idle, so never one a thread took since the last look.
++        for (idle, keep) in [(0usize, 1usize), (3, 1), (70, 2), (5, 1024)] {
++            assert!(alloc_surplus(idle, keep) <= idle.saturating_sub(keep));
++        }
++    }
++
++    #[test]
++    fn f7_6_a_switch_is_on_for_1_alone() {
++        for off in [None, Some(""), Some(" "), Some("0")] {
++            assert_eq!(one_from(off), (false, false), "{off:?}");
++        }
++        assert_eq!(one_from(Some("1")), (true, false));
++        assert_eq!(one_from(Some(" 1\r\n")), (true, false));
++        for wrong in [Some("2"), Some("on"), Some("true"), Some("off"), Some("yes")] {
++            assert_eq!(one_from(wrong), (false, true), "{wrong:?}");
++        }
++    }
++
++    #[test]
++    fn f7_6_copy_grain_takes_six_sizes_and_nothing_else() {
++        for (v, kb) in [("1", 1u64), ("2", 2), ("4", 4), (" 8 ", 8), ("16", 16), ("32\r\n", 32)] {
++            assert_eq!(copy_grain_from(Some(v)), Some(kb << 10));
++            assert!(!copy_grain_value_is_wrong(Some(v)));
++        }
++        for other in [None, Some(""), Some("0")] {
++            assert_eq!(copy_grain_from(other), None);
++            assert!(!copy_grain_value_is_wrong(other), "{other:?}");
++        }
++        for wrong in [Some("3"), Some("64"), Some("128"), Some("4K"), Some("4096"), Some("off")] {
++            assert_eq!(copy_grain_from(wrong), None);
++            assert!(copy_grain_value_is_wrong(wrong), "{wrong:?}");
++        }
++    }
++
++    #[test]
++    fn f7_6_a_short_copy_holds_its_bytes_and_the_slack_and_is_never_larger_than_before() {
++        for kb in ["1", "2", "4", "8", "16", "32"] {
++            let grain = copy_grain_from(Some(kb)).unwrap();
++            let lens = [0u64, 1, 255, 256, 2048, 4096, 5000, 61_439, 61_440, 61_441, 65_535, 65_536, 65_537];
++            for len in lens.into_iter().chain([100_000, 1 << 20, (1 << 20) + 1, 250 << 20]) {
++                let (bytes, whole) = (copy_bytes(len, grain), len.next_multiple_of(1 << 16));
++                // Never more than the copy on 64 KiB, and the title's bytes are all in it.
++                assert!(bytes <= whole && bytes >= len, "{len} {grain}");
++                // On the host's smallest grid (256 bytes) and the asked one, unless it is the whole as before.
++                assert!(bytes == whole || bytes.is_multiple_of(grain), "{len} {grain}");
++                assert!(bytes.is_multiple_of(256));
++                // Shorter than before only with the whole slack behind the title's last byte:
++                // a view may reach that far, and a constant view its 256 bytes.
++                if bytes < whole {
++                    assert!(bytes >= len + COPY_SLACK && bytes >= len.next_multiple_of(256), "{len} {grain}");
++                    assert!(bytes - len < COPY_SLACK + grain);
++                }
++            }
++        }
++        // Most copies are small: 2 KiB on 4 KiB takes 8 KiB of the 64.
++        assert_eq!(copy_bytes(2048, 4 << 10), 8 << 10);
++        assert_eq!(copy_bytes(1, 1 << 10), 5 << 10);
++        // Nothing to save once the bytes and the slack reach the 64 KiB line.
++        assert_eq!(copy_bytes(61_441, 4 << 10), 1 << 16);
++        assert_eq!(copy_bytes(1 << 16, 4 << 10), 1 << 16);
++        assert_eq!(copy_bytes(0, 4 << 10), 0);
++        assert_eq!(copy_bytes((1 << 16) + 1, 4 << 10), (1 << 16) + (8 << 10));
++    }
+ }
+diff --git a/crates/larp-gpu/src/heaps.rs b/crates/larp-gpu/src/heaps.rs
+index 5ccc150..0830a50 100644
+--- a/crates/larp-gpu/src/heaps.rs
++++ b/crates/larp-gpu/src/heaps.rs
+@@ -132,8 +132,13 @@ fn heap_size() -> u64 {
+ /// never move, else [`heap_size`] (smaller on a card under [`SMALL_CARD`]).
+ /// F7: `LARP_CARD_HEAP_MB` names the size of the card's ([`Kind::Card`]),
+ /// as upstream's 0.7.6 does (`crate::f7mem`); the heaps in the PC's memory
+-/// keep theirs, with the room uploads make ahead ([`needs_room`]).
++/// keep theirs, with the room uploads make ahead ([`needs_room`]), unless
++/// `LARP_F7_PC_HEAP_MB` names it ([`pc_heap_size`]).
+ fn heap_size_of(kind: Kind) -> u64 {
++    // F7: `LARP_F7_PC_HEAP_MB` names the size of those in the PC's memory.
++    if !kind.on_card() && let Some(asked) = crate::f7mem::pc_heap_bytes() {
++        return pc_heap_size(heap_size(), asked);
++    }
+     let card = if kind == Kind::Card { crate::f7mem::card_heap_bytes(heap_size) } else { None };
+     selected_heap_size(kind, heap_size, card)
+ }
+@@ -160,6 +165,52 @@ fn most_piece_in(heap: u64) -> u64 {
+     MOST.min(heap)
+ }
+ 
++/// F7: the size of a heap in the PC's memory (upload, read-back, shared)
++/// where `LARP_F7_PC_HEAP_MB` asks for `asked` bytes: that, and never more
++/// than the layer's own choice. A buffer larger than such a heap is
++/// refused a place ([`buffer`]) and committed by its taker
++/// (`Host::upload_buffer`, `Host::read_back_buffer`, `Host::shared_scratch`),
++/// as one over [`MOST`] always was.
++fn pc_heap_size(automatic: u64, asked: u64) -> u64 {
++    asked.min(automatic)
++}
++
++/// F7: the layer's own choice of a heap's size, for the line that says
++/// what `LARP_F7_PC_HEAP_MB` replaces (`crate::f7mem`).
++pub(crate) fn automatic_size() -> u64 {
++    heap_size()
++}
++
++/// F7: the piece the uploads' room ahead is counted in ([`needs_room`],
++/// [`take`]): [`MOST`], or the heap's size where `LARP_F7_PC_HEAP_MB` made
++/// the upload heaps smaller than that. Counted in [`MOST`], a heap under
++/// 32 MiB would never show room, and a spare would be made at every take.
++fn ahead_piece() -> u64 {
++    most_piece(Kind::Upload)
++}
++
++/// F7 (`LARP_F7_PC_HEAP_MB`): buffers that had a place in a heap in the
++/// PC's memory without the variable (64 KiB to [`MOST`]) and were sent to
++/// their takers to be committed, as larger than a heap; and their bytes.
++static PC_OVER: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++
++/// F7 (`LARP_F7_PC_HEAP_MB`), for the session watch: the size of a heap in
++/// the PC's memory, the heaps held there, their bytes, what is free in
++/// them, and [`PC_OVER`]. `None` while the variable is not set.
++pub(crate) fn pc_figures() -> Option<[u64; 6]> {
++    let size = pc_heap_size(heap_size(), crate::f7mem::pc_heap_bytes()?);
++    let (mut held, mut bytes, mut free) = (0, 0, 0);
++    let pools = pools();
++    for kind in [Kind::Upload, Kind::ReadBack, Kind::Shared] {
++        for heap in pools[kind as usize].heaps.iter().flatten() {
++            held += 1;
++            bytes += heap.size;
++            free += heap.free_bytes;
++        }
++    }
++    Some([size, held, bytes, free, PC_OVER[0].load(Ordering::Relaxed), PC_OVER[1].load(Ordering::Relaxed)])
++}
++
+ impl Kind {
+     /// Where its heaps lie, for `crate::hostmem`.
+     fn place(self) -> crate::hostmem::Place {
+@@ -248,8 +299,9 @@ const UPLOAD_IDLE_MS: u64 = 10_000;
+ static PRESSURE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+ 
+ fn needs_room(pool: &Pool) -> bool {
++    let piece = ahead_piece();
+     pool.growth == Growth::Ready && !PRESSURE.load(Ordering::Relaxed)
+-        && pool.heaps.iter().flatten().flat_map(|h| h.free.values()).map(|n| n / MOST).sum::<u64>() < 2
++        && pool.heaps.iter().flatten().flat_map(|h| h.free.values()).map(|n| n / piece).sum::<u64>() < 2
+ }
+ 
+ fn request_growth(device: &ID3D12Device) {
+@@ -373,14 +425,15 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
+             h.free_bytes -= len;
+             h.empty_since = None;
+             let result = (h.heap.clone(), i, at);
+-            let ahead = one && kind == Kind::Upload && len >= MOST / 2 && needs_room(pool);
++            let ahead = one && kind == Kind::Upload && len >= ahead_piece() / 2 && needs_room(pool);
+             return Some(Some((result, ahead)));
+         }
+         (pool.growth != Growth::Ready && !pool.growth.allowed(crate::host::now_ms())).then_some(None)
+     };
+     let make = || {
+         let made = grow(device, kind, len)?;
+-        let ahead = one && kind == Kind::Upload && len >= MOST / 2 && heap_size_of(kind) - len < 2 * MOST;
++        let ahead =
++            one && kind == Kind::Upload && len >= ahead_piece() / 2 && heap_size_of(kind) - len < 2 * ahead_piece();
+         Some((made, ahead))
+     };
+     let (piece, ahead) = take_or_grow(kind, one, available, make)?;
+@@ -654,6 +707,24 @@ mod tests {
+         // The fixed tiles' heaps hold every piece `fixed_kind` sends them.
+         assert_eq!(most_piece_in(FIXED_TILE_HEAP), FIXED_TILE_HEAP);
+     }
++
++    #[test]
++    fn f7_6_an_asked_pc_size_is_never_more_than_the_layers_own_and_holds_every_upload_arena() {
++        assert_eq!(pc_heap_size(SMALL_CARD_HEAP, 8 << 20), 8 << 20);
++        assert_eq!(pc_heap_size(HEAP, 64 << 20), 64 << 20);
++        assert_eq!(pc_heap_size(SMALL_CARD_HEAP, HEAP), SMALL_CARD_HEAP);
++        for mb in 1..=200u64 {
++            let asked = crate::f7mem::pc_heap_bytes_from(Some(&mb.to_string()));
++            let heap = pc_heap_size(SMALL_CARD_HEAP, asked.unwrap());
++            assert!(heap.is_multiple_of(STEP) && heap <= SMALL_CARD_HEAP && most_piece_in(heap) <= heap);
++            // Each fixed upload arena is one piece of a heap: placed, never committed.
++            for (_, base, most) in crate::f7mem::UPLOAD_ARENAS {
++                let arena = crate::f7mem::arena_bytes(base, asked);
++                assert!(arena <= most_piece_in(heap) && arena.is_multiple_of(STEP), "{mb}");
++                assert!(crate::f7mem::arena_piece_most(base, most, asked) <= most_piece_in(heap));
++            }
++        }
++    }
+ }
+ 
+ /// The piece a placed buffer lies in, given back when the host destroys the
+@@ -733,6 +804,11 @@ pub(crate) fn buffer(
+ ) -> Option<ID3D12Resource> {
+     let len = size.max(1).next_multiple_of(STEP);
+     if len > most_piece(kind) {
++        // F7: counted where `LARP_F7_PC_HEAP_MB` is why it has no place.
++        if len <= MOST && !kind.on_card() && crate::f7mem::pc_heap_bytes().is_some() {
++            PC_OVER[0].fetch_add(1, Ordering::Relaxed);
++            PC_OVER[1].fetch_add(len, Ordering::Relaxed);
++        }
+         return None;
+     }
+     let (heap, number, at) = take(device, kind, len)?;
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 9f0ce9b..70cc999 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -17331,6 +17331,32 @@ impl Host {
+     /// (`crate::hostmem`).
+     #[track_caller]
+     pub(crate) fn uav_buffer(&self, pool: Pool, size: u64) -> Option<ID3D12Resource> {
++        self.uav_buffer_with(pool, size, D3D12_RESOURCE_FLAG_NONE)
++    }
++
++    /// F7: the host's tier of buffers on its smallest grid
++    /// (`D3D12_FEATURE_D3D12_TIGHT_ALIGNMENT`: 0 none, 1 tier 1), or why
++    /// it gave none (a host that does not know the feature). Asked once,
++    /// for `LARP_F7_COPY_GRAIN_KB` (`crate::f7mem` `copy_grain`).
++    pub(crate) fn tight_alignment_tier(&self) -> Result<i32, String> {
++        // `D3D12_FEATURE_DATA_TIGHT_ALIGNMENT`: one `D3D12_TIGHT_ALIGNMENT_TIER`.
++        let mut tier = 0i32;
++        // SAFETY: writes `tier`, of the size given.
++        let asked = unsafe {
++            self.device.CheckFeatureSupport(
++                D3D12_FEATURE(crate::f7mem::TIGHT_FEATURE),
++                (&raw mut tier).cast(),
++                size_of::<i32>() as u32,
++            )
++        };
++        asked.map(|()| tier).map_err(|e| e.to_string())
++    }
++
++    /// F7: [`Host::uav_buffer`] with `more` flags beside unordered access:
++    /// none, or `crate::f7mem` `TIGHT_FLAG` for a copy of title memory
++    /// short of 64 KiB (`crate::shadow`).
++    #[track_caller]
++    pub(crate) fn uav_buffer_with(&self, pool: Pool, size: u64, more: D3D12_RESOURCE_FLAGS) -> Option<ID3D12Resource> {
+         crate::made::at("card buffer", size);
+         MADE[4].fetch_add(1, Ordering::Relaxed);
+         MADE[5].fetch_add(size, Ordering::Relaxed);
+@@ -17349,7 +17375,7 @@ impl Host {
+                 Quality: 0,
+             },
+             Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+-            Flags: D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++            Flags: D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS | more,
+             ..Default::default()
+         };
+         let mut buffer: Option<ID3D12Resource> = None;
+@@ -17413,13 +17439,26 @@ impl Host {
+         &self,
+         size: u64,
+         placement: Option<(&ID3D12Heap, u64)>,
++    ) -> Option<ID3D12Resource> {
++        self.owned_title_buffer_with(size, placement, D3D12_RESOURCE_FLAG_NONE)
++    }
++
++    /// F7: [`Host::owned_title_buffer`] with `more` flags beside unordered
++    /// access for a committed one (no `placement`): none, or
++    /// `crate::f7mem` `TIGHT_FLAG` ([`Host::uav_buffer_with`]).
++    pub(crate) fn owned_title_buffer_with(
++        &self,
++        size: u64,
++        placement: Option<(&ID3D12Heap, u64)>,
++        more: D3D12_RESOURCE_FLAGS,
+     ) -> Option<ID3D12Resource> {
+         if crate::barriers::legacy::enabled() {
+             return match placement {
+                 Some((heap, offset)) => self.uav_buffer_from(heap, offset, size),
+-                None => self.uav_buffer(Pool::Copies, size),
++                None => self.uav_buffer_with(Pool::Copies, size, more),
+             };
+         }
++        let more = if placement.is_some() { D3D12_RESOURCE_FLAG_NONE } else { more };
+         let device = self.device.cast::<ID3D12Device10>().ok()?;
+         let desc = D3D12_RESOURCE_DESC1 {
+             Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+@@ -17429,7 +17468,7 @@ impl Host {
+             MipLevels: 1,
+             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+             Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+-            Flags: D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++            Flags: D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS | more,
+             ..Default::default()
+         };
+         let mut buffer: Option<ID3D12Resource> = None;
+diff --git a/crates/larp-gpu/src/hostmem.rs b/crates/larp-gpu/src/hostmem.rs
+index f417a47..8efd506 100644
+--- a/crates/larp-gpu/src/hostmem.rs
++++ b/crates/larp-gpu/src/hostmem.rs
+@@ -185,7 +185,10 @@ pub(crate) fn committed(pool: Pool, heap: &D3D12_HEAP_PROPERTIES, resource: &ID3
+     // SAFETY: a plain query of a live resource.
+     let desc = unsafe { resource.GetDesc() };
+     let bytes = if desc.Dimension == D3D12_RESOURCE_DIMENSION_BUFFER {
+-        desc.Width.next_multiple_of(64 << 10)
++        // F7: one made on the host's smallest grid (`crate::f7mem` `TIGHT_FLAG`,
++        // a copy of title memory short of 64 KiB) takes its bytes on 256.
++        let grid = if desc.Flags.0 & crate::f7mem::TIGHT_FLAG != 0 { 256 } else { 64 << 10 };
++        desc.Width.next_multiple_of(grid)
+     } else {
+         let Some(host) = crate::host::host() else { return };
+         // SAFETY: a plain query on a live device.
+diff --git a/crates/larp-gpu/src/pieces.rs b/crates/larp-gpu/src/pieces.rs
+index 12ca4bc..c3dbc78 100644
+--- a/crates/larp-gpu/src/pieces.rs
++++ b/crates/larp-gpu/src/pieces.rs
+@@ -138,6 +138,19 @@ const CHUNK: u64 = 4 << 20;
+ /// [`OWN_UPLOAD`] gets a buffer of its own.
+ const UPLOAD: u64 = 32 << 20;
+ const OWN_UPLOAD: u64 = 8 << 20;
++const _: () = assert!(UPLOAD == crate::f7mem::UPLOAD_ARENAS[1].1 && OWN_UPLOAD == crate::f7mem::UPLOAD_ARENAS[1].2);
++
++/// F7: [`UPLOAD`] as the run has it: no larger than a heap of upload
++/// memory where `LARP_F7_PC_HEAP_MB` makes those smaller (`crate::f7mem`),
++/// so that it is still cut from one; the constant without the variable.
++fn upload_size() -> u64 {
++    crate::f7mem::upload_arena(UPLOAD)
++}
++
++/// F7: [`OWN_UPLOAD`] as the run has it: the same quarter of [`upload_size`].
++fn own_upload() -> u64 {
++    crate::f7mem::upload_piece_most(UPLOAD, OWN_UPLOAD)
++}
+ /// The most upload bytes that wait for a submission before a making waits.
+ const MOST: u64 = 256 << 20;
+ /// The arena's bytes one entry of the index by system copy stands for.
+@@ -553,14 +566,14 @@ impl State {
+     /// used any more (the made buffer, or the one it replaced) is handed
+     /// back, to be let go after the lock.
+     fn cut(&mut self, len: u64, made: Option<Made>) -> Result<(Cut, Option<Made>), Want> {
+-        if len > OWN_UPLOAD {
++        if len > own_upload() {
+             return match made {
+                 Some(Made::Own(buffer, data)) => Ok(((buffer, 0, data), None)),
+                 _ => Err(Want::Own(len)),
+             };
+         }
+         let len16 = len.next_multiple_of(16);
+-        let spare = if self.upload.as_ref().is_none_or(|a| a.used + len16 > UPLOAD) {
++        let spare = if self.upload.as_ref().is_none_or(|a| a.used + len16 > upload_size()) {
+             match made {
+                 Some(Made::Upload(a)) => self.upload.replace(a).map(Made::Upload),
+                 _ => return Err(Want::Upload),
+@@ -603,7 +616,7 @@ fn make_upload(want: Want) -> Option<Made> {
+             Made::Own(buffer, data)
+         }
+         Want::Upload => {
+-            let (buffer, data) = host.upload_buffer(crate::hostmem::Pool::Upload, UPLOAD)?;
++            let (buffer, data) = host.upload_buffer(crate::hostmem::Pool::Upload, upload_size())?;
+             crate::host::name(&buffer, || "the pieces' upload memory".into());
+             Made::Upload(Upload { buffer, data, used: 0 })
+         }
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index 77f04ed..1014324 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -222,6 +222,11 @@ pub(crate) fn made_counts(since: u64) -> [u64; 6] {
+     make::made_counts(since)
+ }
+ 
++/// F7 (`LARP_F7_LAZY_COMPUTE`), for the session watch: `make::f7_lazy_figures`.
++pub(crate) fn f7_lazy_figures() -> Option<[u64; 5]> {
++    make::f7_lazy_figures()
++}
++
+ /// Whether translated DXIL blobs are shed once warmup finishes (default on;
+ /// `LARP_SHED_DXIL=0` disables). Ported from DarlingLucia `03ad2d8`.
+ fn shed_dxil_enabled_from(val: Option<&str>) -> bool {
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 83b7714..b2cceca 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -831,9 +831,16 @@ fn ready_at(p: &Arc<Pending>, frame: u64) -> Option<&HostPipeline> {
+             super::created::note_quad(&base.key);
+         }
+     }
++    // F7 (`LARP_F7_LAZY_COMPUTE`): a compute pipeline left unmade at the
++    // start is made now and waited for however long, as where every
++    // pipeline is waited for: its dispatch is never dropped.
++    let lazy = (crate::f7mem::lazy_compute() && p.computes()).then(Instant::now);
+     start(p, REQUESTED);
+     if p.shaders.iter().any(|shader| shader.cull) {
+         wait_for(p, frame);
++    } else if let Some(began) = lazy {
++        wait_for(p, frame);
++        f7_lazy_made(p, began.elapsed());
+     } else if waits_for_all() {
+         // Non-lasting quad mask variants seamlessly fall back to their base
+         // pipeline (`draw::State::quad_pipeline`) while workers finish building
+@@ -1421,6 +1428,40 @@ pub(super) fn made_counts(since: u64) -> [u64; 6] {
+     out
+ }
+ 
++/// F7 (`LARP_F7_LAZY_COMPUTE`): dispatches that waited for their compute
++/// pipeline to be made (two threads may wait for one), the time they
++/// waited in all (µs), and the longest such wait (µs).
++static F7_LAZY: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++
++/// A dispatch waited `waited` for `p`, a compute pipeline left unmade at
++/// the start, to be made (kept from now, as one made at the start is).
++fn f7_lazy_made(p: &Pending, waited: Duration) {
++    let us = waited.as_micros() as u64;
++    F7_LAZY[0].fetch_add(1, Ordering::Relaxed);
++    F7_LAZY[1].fetch_add(us, Ordering::Relaxed);
++    F7_LAZY[2].fetch_max(us, Ordering::Relaxed);
++    if p.made.get().is_some_and(Option::is_none) {
++        tracing::warn!(shaders = ?p.shaders, "pipeline: a compute pipeline could not be made at its first dispatch");
++    }
++}
++
++/// F7 (`LARP_F7_LAZY_COMPUTE`), for the session watch: the compute
++/// pipelines known and not yet made, those made at their first dispatch
++/// and kept ([`KEPT_COMPUTE`]: with the switch nothing else makes one),
++/// the dispatches that waited for one, and what they waited, in all and
++/// at the longest (ms). `None` while the switch is not set.
++pub(super) fn f7_lazy_figures() -> Option<[u64; 5]> {
++    if !crate::f7mem::lazy_compute() {
++        return None;
++    }
++    let waiting = {
++        let shared = SHARED.lock().unwrap_or_else(|e| e.into_inner());
++        shared.as_ref().map_or(0, |map| map.values().filter(|p| p.computes() && p.made.get().is_none()).count())
++    };
++    let [waits, total, longest] = [0, 1, 2].map(|i| F7_LAZY[i].load(Ordering::Relaxed));
++    Some([waiting as u64, KEPT_COMPUTE.load(Ordering::Relaxed), waits, total / 1000, longest / 1000])
++}
++
+ /// The one pipeline with `p`'s key.
+ pub(crate) fn shared(p: Pending) -> Arc<Pending> {
+     let mut shared = SHARED.lock().unwrap_or_else(|e| e.into_inner());
+@@ -1434,6 +1475,11 @@ fn queue(p: &Arc<Pending>) {
+     if p.warmed.load(Ordering::Relaxed) {
+         return;
+     }
++    // F7 (`LARP_F7_LAZY_COMPUTE`): a compute pipeline waits for its first
++    // dispatch ([`ready_at`]).
++    if crate::f7mem::lazy_compute() && p.computes() {
++        return;
++    }
+     if super::skipped_shader(&p.shaders).is_none() && !p.shaders.is_empty() {
+         start(p, QUEUED);
+     }
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 5e366bb..3b4142b 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -67,6 +67,14 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7: sizes of the layer's own memory; no pipeline is described by them.
+     "LARP_CARD_HEAP_MB",
+     "LARP_F7_WINDOW_KB",
++    // F7 (f7.6): the PC's heaps and upload arenas, the command allocators
++    // kept, when a compute pipeline is made (its description and its blob
++    // are the same either way) and the grid of the copies of title memory.
++    "LARP_F7_PC_HEAP_MB",
++    "LARP_F7_ALLOC_KEEP",
++    "LARP_F7_LAZY_COMPUTE",
++    "LARP_F7_COPY_GRAIN_KB",
++    "LARP_F7_COPY_GRAIN_OWNED",
+     // F7: the phone's paging level and where the app writes it.
+     "LARP_F7_BACKPRESSURE",
+     "LARP_F7_PRESSURE_FILE",
+@@ -773,6 +781,8 @@ mod tests {
+             "LARP_DRIVER_CACHE_TRIM", "LARP_KEEP_MIN_FREE_MB", "LARP_INFLATE_CACHE_MB", "LARP_INFLATE_STATS", "LARP_ARENA_KEEP",
+             "LARP_RR_FRESH_FRAMES", "LARP_PSO_BIND_TRACE_US", "LARP_PSO_PREBIND",
+             "LARP_CARD_HEAP_MB", "LARP_F7_WINDOW_KB",
++            "LARP_F7_PC_HEAP_MB", "LARP_F7_ALLOC_KEEP", "LARP_F7_LAZY_COMPUTE",
++            "LARP_F7_COPY_GRAIN_KB", "LARP_F7_COPY_GRAIN_OWNED",
+             "LARP_F7_BACKPRESSURE", "LARP_F7_PRESSURE_FILE", "LARP_F7_BACKPRESSURE_PACE_MS",
+         ] {
+             let entries = with(key).unwrap_or_else(|| panic!("{key} invalidated the manifest"));
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index bc0937d..8b0bfd7 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -486,6 +486,35 @@ fn figures() -> Vec<Figure> {
+     }
+     out.push(Figure::bytes("the streamed arena committed", crate::pager::committed_bytes()));
+     out.push(Figure::bytes("loaded textures' pages given back since the start", crate::mips::given_up_bytes()));
++    // F7 (f7.6 switches): each one's figures, and none while its variable
++    // is not set. `LARP_F7_PC_HEAP_MB`: the heaps in the PC's memory at
++    // the asked size. `LARP_F7_ALLOC_KEEP`: the command allocators.
++    // `LARP_F7_LAZY_COMPUTE`: compute pipelines left for their first
++    // dispatch and what that cost. `LARP_F7_COPY_GRAIN_KB`: the copies of
++    // title memory short of 64 KiB, and those left on it, by reason.
++    if let Some([size, held, bytes, free, over, over_bytes]) = crate::heaps::pc_figures() {
++        out.push(Figure::bytes("a heap in the PC's memory (asked)", size));
++        out.push(Figure::count("heaps held in the PC's memory", held));
++        out.push(Figure::bytes("bytes of the heaps held in the PC's memory", bytes));
++        out.push(Figure::bytes("free in the heaps in the PC's memory", free));
++        out.push(Figure::count("PC buffers larger than a heap, committed since the start", over));
++        out.push(Figure::bytes("bytes of PC buffers larger than a heap, committed since the start", over_bytes));
++    }
++    if let Some([alive, free, released]) = crate::allocators::f7_figures() {
++        out.push(Figure::count("command allocators alive", alive));
++        out.push(Figure::count("command allocators reset and free", free));
++        out.push(Figure::count("command allocators released since the start", released));
++    }
++    if let Some([waiting, made, waits, total_ms, longest_ms]) = crate::pipeline::f7_lazy_figures() {
++        out.push(Figure::count("compute pipelines not yet made", waiting));
++        out.push(Figure::count("compute pipelines made at first dispatch", made));
++        out.push(Figure::count("dispatches that waited for a compute pipeline", waits));
++        out.push(Figure::count("ms dispatches waited for compute pipelines in all", total_ms));
++        out.push(Figure::count("ms the longest dispatch waited for a compute pipeline", longest_ms));
++    }
++    for (name, value, bytes) in crate::f7mem::copy_figures() {
++        out.push(if bytes { Figure::bytes(name, value) } else { Figure::count(name, value) });
++    }
+     // F7: the phone's level, the time at each and what was held back (none while it is off).
+     for (name, count) in crate::backpressure::counts() {
+         out.push(Figure::count(name, count));
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index 06dd263..42f69d3 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -167,6 +167,10 @@ pub(crate) struct Shadow {
+     held: crate::finals::Held,
+     /// Its place in a heap shared with other copies (`crate::ownedslab`).
+     slab: Option<crate::ownedslab::Placed>,
++    /// F7 (`LARP_F7_COPY_GRAIN_KB`): the bytes of `buffer` where it was
++    /// made short of the copy's 64 KiB ([`Shadow::short_buffer`]); 0 for
++    /// every other copy.
++    short: u64,
+     pub(crate) place: crate::cardmem::placeline::Mark,
+     /// F7: a window in place that shaders wrote with no size of their own
+     /// ([`Shadow::gpu_writes_to_end`]): it answers no new ask, as one whose
+@@ -2276,6 +2280,10 @@ impl Drop for Shadow {
+         LIVE[1].fetch_sub(self.len, Ordering::Relaxed);
+         // F7 (f7.6 counters): out of its kind's and its size's counts.
+         self.count_kind(false);
++        // F7 (`LARP_F7_COPY_GRAIN_KB`): one made short of its 64 KiB.
++        if self.short != 0 {
++            crate::f7mem::copy_short_gone(self.len, self.short);
++        }
+         let window = self.window;
+         if self.mapped {
+             MAPPED[0].fetch_sub(self.len, Ordering::Relaxed);
+@@ -2517,6 +2525,9 @@ impl Shadow {
+     /// memory too, committed as the rest.)
+     pub(crate) fn room(&self, address: u64) -> u64 {
+         let width = if self.owned { self.len.next_multiple_of(1 << 16) } else { self.len };
++        // F7 (`LARP_F7_COPY_GRAIN_KB`): one made short of its 64 KiB has
++        // what its buffer has, the title's bytes and 4096 more at least.
++        let width = if self.short != 0 { self.short } else { width };
+         (self.start + width).saturating_sub(address)
+     }
+ 
+@@ -2754,6 +2765,7 @@ impl Shadow {
+             readback: None,
+             held: Default::default(),
+             slab: None,
++            short: 0,
+             place: crate::cardmem::placeline::Mark::new(),
+             direct_back: AtomicBool::new(false),
+             direct: None,
+@@ -2823,7 +2835,25 @@ impl Shadow {
+             slab = Some(placed);
+             Some(buffer)
+         });
+-        let buffer = pooled.or_else(|| host()?.owned_title_buffer(size, None))?;
++        // F7 (`LARP_F7_COPY_GRAIN_KB` with `LARP_F7_COPY_GRAIN_OWNED=1`): a
++        // committed one that is no window is made short of its 64 KiB where
++        // the host has the grid; one placed in shared memory is as before.
++        let mut short = 0;
++        let buffer = match pooled {
++            Some(buffer) => {
++                if !window {
++                    crate::f7mem::copy_left(len, crate::f7mem::CopyLeft::Placed);
++                }
++                buffer
++            }
++            None => match if window { None } else { Shadow::short_buffer(len, true) } {
++                Some((buffer, bytes)) => {
++                    short = bytes;
++                    buffer
++                }
++                None => host()?.owned_title_buffer(size, None)?,
++            },
++        };
+         crate::host::name(&buffer, || format!("title memory {start:#x}+{len:#x}, the GPU's"));
+         // SAFETY: a live buffer.
+         let gpu = unsafe { buffer.GetGPUVirtualAddress() };
+@@ -2832,6 +2862,7 @@ impl Shadow {
+         shadow.window = window;
+         shadow.owned = true;
+         shadow.slab = slab;
++        shadow.short = short;
+         shadow.taken = !window && crate::regions::in_taken(start as usize, len as usize);
+         OWNED_LIVE[0].fetch_add(1, Ordering::Relaxed);
+         OWNED_LIVE[1].fetch_add(size, Ordering::Relaxed);
+@@ -2854,6 +2885,72 @@ impl Shadow {
+         Some(shadow)
+     }
+ 
++    /// F7 (`LARP_F7_COPY_GRAIN_KB`, `crate::f7mem`): the committed buffer of
++    /// a copy of `len` bytes made short of its 64 KiB, and its bytes: the
++    /// title's bytes and `crate::f7mem` `COPY_SLACK` more on the asked
++    /// grid, on the host's smallest grid (`TIGHT_FLAG`), zeroed and in the
++    /// state [`Host::uav_buffer`]'s (a buffer object's copy) or
++    /// [`Host::owned_title_buffer`]'s (`owned`: memory the GPU owns) is.
++    /// `None`, and the copy is made as before and counted as left: without
++    /// the variable; where the host offers no such grid or refused a
++    /// buffer on it (none is asked for again then); for memory the GPU
++    /// owns without `LARP_F7_COPY_GRAIN_OWNED=1`; where nothing is saved.
++    ///
++    /// What a shorter buffer changes is what lies past the title's last
++    /// byte and the slack: a view that reaches further is cut there
++    /// (`crate::descriptor::host` `elements_inside`, by the buffer's own
++    /// width) and reads zeros, as it read the zeros of the rounding
++    /// before; what a shader wrote that far out is dropped where it stayed
++    /// in the rounding before. Everything the layer itself copies, binds
++    /// or reads back is bounded by the title's bytes ([`Shadow::left`]) or
++    /// asks [`Shadow::room`].
++    fn short_buffer(len: u64, owned: bool) -> Option<(ID3D12Resource, u64)> {
++        use crate::f7mem::CopyLeft;
++        static REFUSED: AtomicBool = AtomicBool::new(false);
++        let host = host()?;
++        let Some((grain, owned_too)) = crate::f7mem::copy_grain(|| host.tight_alignment_tier()) else {
++            crate::f7mem::copy_left(len, CopyLeft::Host);
++            return None;
++        };
++        if owned && !owned_too {
++            crate::f7mem::copy_left(len, CopyLeft::Owned);
++            return None;
++        }
++        let bytes = crate::f7mem::copy_bytes(len, grain);
++        if bytes >= len.next_multiple_of(1 << 16) {
++            crate::f7mem::copy_left(len, CopyLeft::Full);
++            return None;
++        }
++        if REFUSED.load(Ordering::Relaxed) {
++            crate::f7mem::copy_left(len, CopyLeft::Host);
++            return None;
++        }
++        let tight = windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_FLAGS(crate::f7mem::TIGHT_FLAG);
++        let buffer = if owned {
++            host.owned_title_buffer_with(bytes, None, tight)
++        } else {
++            host.uav_buffer_with(crate::hostmem::Pool::Copies, bytes, tight)
++        };
++        match buffer {
++            Some(buffer) => {
++                crate::f7mem::copy_made_short(len, bytes);
++                Some((buffer, bytes))
++            }
++            None => {
++                if !REFUSED.swap(true, Ordering::Relaxed) {
++                    tracing::warn!(
++                        len,
++                        bytes,
++                        "title memory copies: the host refused a buffer on its smallest grid \
++                         (LARP_F7_COPY_GRAIN_KB); the copies stay on 64 KiB from here"
++                    );
++                }
++                crate::f7mem::copy_left(len, CopyLeft::Host);
++                None
++            }
++        }
++    }
++
+     /// Whether the memory is the GPU's (`crate::regions::owned`): the
+     /// copy is the only holder of its bytes, in the card's memory. Not a
+     /// buffer object's copy ([`Shadow::uploaded_copy`]) nor the fed heap
+@@ -3232,6 +3329,10 @@ impl Shadow {
+         } else {
+             None
+         };
++        // F7 (`LARP_F7_COPY_GRAIN_KB`): the bytes of a committed one made
++        // short of its 64 KiB ([`Shadow::short_buffer`]; 0: as before), and
++        // whether the copy is committed at all.
++        let (mut short, mut committed) = (0, false);
+         let (buffer, object_direct, slab) = match direct {
+             Some((buffer, map)) => (buffer, Some(Box::new(objdirect::Direct::new(map))), None),
+             None => {
+@@ -3243,11 +3344,23 @@ impl Shadow {
+                     }
+                     None => match crate::ownedslab::shadow_buffer(size, false) {
+                         Some((buffer, placed)) => (buffer, None, Some(placed)),
+-                        None => (host()?.uav_buffer(crate::hostmem::Pool::Copies, size)?, None, None),
++                        None => {
++                            committed = true;
++                            match Shadow::short_buffer(len, false) {
++                                Some((buffer, bytes)) => {
++                                    short = bytes;
++                                    (buffer, None, None)
++                                }
++                                None => (host()?.uav_buffer(crate::hostmem::Pool::Copies, size)?, None, None),
++                            }
++                        }
+                     },
+                 }
+             }
+         };
++        if !committed {
++            crate::f7mem::copy_left(len, crate::f7mem::CopyLeft::Placed);
++        }
+         crate::host::name(&buffer, || format!("buffer object {start:#x}+{len:#x}, uploaded"));
+         // SAFETY: a live buffer.
+         let gpu = unsafe { buffer.GetGPUVirtualAddress() };
+@@ -3257,6 +3370,7 @@ impl Shadow {
+         shadow.uploaded = Some(object);
+         shadow.object_direct = object_direct;
+         shadow.slab = slab;
++        shadow.short = short;
+         UPLOADED_LIVE[0].fetch_add(1, Ordering::Relaxed);
+         UPLOADED_LIVE[1].fetch_add(size, Ordering::Relaxed);
+         // F7 (f7.6 counters): by kind (a buffer object's) and size.
+diff --git a/crates/larp-gpu/src/staging.rs b/crates/larp-gpu/src/staging.rs
+index b88232e..dac6932 100644
+--- a/crates/larp-gpu/src/staging.rs
++++ b/crates/larp-gpu/src/staging.rs
+@@ -32,6 +32,20 @@ use crate::host::host;
+ const ARENA: u64 = 16 << 20;
+ /// An upload of more than this gets a buffer of its own.
+ const ARENA_PIECE_MOST: u64 = 4 << 20;
++const _: () =
++    assert!(ARENA == crate::f7mem::UPLOAD_ARENAS[2].1 && ARENA_PIECE_MOST == crate::f7mem::UPLOAD_ARENAS[2].2);
++
++/// F7: [`ARENA`] as the run has it: no larger than a heap of upload memory
++/// where `LARP_F7_PC_HEAP_MB` makes those smaller (`crate::f7mem`), so
++/// that it is still cut from one; the constant without the variable.
++fn arena() -> u64 {
++    crate::f7mem::upload_arena(ARENA)
++}
++
++/// F7: [`ARENA_PIECE_MOST`] as the run has it: the same quarter of [`arena`].
++fn arena_piece_most() -> u64 {
++    crate::f7mem::upload_piece_most(ARENA, ARENA_PIECE_MOST)
++}
+ /// Maximum number of idle spare arenas retained per [`Staging`] after each sweep (#1403).
+ const MAX_IDLE_ARENAS: usize = 4;
+ const IDLE_MS: u64 = 5_000;
+@@ -162,7 +176,7 @@ impl Staging {
+     pub(crate) fn cut(&mut self, len: u64) -> Result<Piece, Want> {
+         let (name, made) = (self.name, self.made);
+         let want = |own| Want { len, own, name, made };
+-        if len > ARENA_PIECE_MOST {
++        if len > arena_piece_most() {
+             return Err(want(true));
+         }
+         let piece = len.max(1).next_multiple_of(16);
+@@ -202,7 +216,7 @@ impl Staging {
+             }
+             return Ok(Piece { buffer: made.buffer, offset: 0, data: made.data, arena: None });
+         }
+-        if len > ARENA_PIECE_MOST {
++        if len > arena_piece_most() {
+             return Err(made);
+         }
+         let arena = Some(Arena { buffer: made.buffer, data: made.data, used: 0, usage: Usage::default() });
+@@ -240,7 +254,7 @@ impl Staging {
+     }
+ 
+     fn has_room(&self, piece: u64) -> bool {
+-        self.current.is_some_and(|i| self.arenas[i].as_ref().unwrap().used + piece <= ARENA)
++        self.current.is_some_and(|i| self.arenas[i].as_ref().unwrap().used + piece <= arena())
+     }
+ 
+     /// A piece of `piece` bytes (on 16) from the current arena, which has
+@@ -272,7 +286,7 @@ impl Staging {
+ 
+ fn best_tail(used: impl Iterator<Item = Option<u64>>, piece: u64) -> Option<usize> {
+     used.enumerate().filter_map(|(i, used)| {
+-        let tail = ARENA.saturating_sub(used?);
++        let tail = arena().saturating_sub(used?);
+         (tail >= piece).then_some((tail, i))
+     }).min().map(|(_, i)| i)
+ }
+@@ -328,7 +342,7 @@ impl Want {
+     /// call may wait). `None` if the host made no upload buffer.
+     pub(crate) fn make(self) -> Option<Made> {
+         let host = host()?;
+-        let bytes = if self.own { self.len } else { ARENA };
++        let bytes = if self.own { self.len } else { arena() };
+         let (buffer, data) = host.upload_buffer(crate::hostmem::Pool::Upload, bytes)?;
+         if !self.own {
+             let name = self.name;
+diff --git a/crates/larp-gpu/src/texevents.rs b/crates/larp-gpu/src/texevents.rs
+index a624eee..f025c6f 100644
+--- a/crates/larp-gpu/src/texevents.rs
++++ b/crates/larp-gpu/src/texevents.rs
+@@ -109,6 +109,19 @@ const BOUND: u64 = 256 << 20;
+ /// [`OWN_UPLOAD`] gets a buffer of its own.
+ const ARENA: u64 = 32 << 20;
+ const OWN_UPLOAD: u64 = 8 << 20;
++const _: () = assert!(ARENA == crate::f7mem::UPLOAD_ARENAS[0].1 && OWN_UPLOAD == crate::f7mem::UPLOAD_ARENAS[0].2);
++
++/// F7: [`ARENA`] as the run has it: no larger than a heap of upload memory
++/// where `LARP_F7_PC_HEAP_MB` makes those smaller (`crate::f7mem`), so
++/// that it is still cut from one; the constant without the variable.
++fn arena() -> u64 {
++    crate::f7mem::upload_arena(ARENA)
++}
++
++/// F7: [`OWN_UPLOAD`] as the run has it: the same quarter of [`arena`].
++fn own_upload() -> u64 {
++    crate::f7mem::upload_piece_most(ARENA, OWN_UPLOAD)
++}
+ /// `D3D12_TEXTURE_DATA_PLACEMENT_ALIGNMENT`.
+ const PLACEMENT: u64 = 512;
+ /// The host's shader-read state for textures.
+@@ -1341,7 +1354,7 @@ fn make_upload(want: Want) -> Option<Made> {
+             Made::Own(buffer, data)
+         }
+         Want::Arena => {
+-            let (buffer, data) = host.upload_buffer(crate::hostmem::Pool::Upload, ARENA)?;
++            let (buffer, data) = host.upload_buffer(crate::hostmem::Pool::Upload, arena())?;
+             crate::host::name(&buffer, || "texture events' upload memory".into());
+             Made::Arena(Arena { buffer, data, used: 0 })
+         }
+@@ -1356,14 +1369,14 @@ impl Queue {
+     /// (the made arena, or the one it replaced) is handed back, to be let go
+     /// after the lock.
+     fn cut(&mut self, len: u64, made: Option<Made>) -> Result<(Cut, Option<Made>), Want> {
+-        if len > OWN_UPLOAD {
++        if len > own_upload() {
+             return match made {
+                 Some(Made::Own(buffer, data)) => Ok(((buffer, 0, data), None)),
+                 _ => Err(Want::Own(len)),
+             };
+         }
+         let len = len.next_multiple_of(PLACEMENT);
+-        let spare = if self.arena.as_ref().is_none_or(|a| a.used + len > ARENA) {
++        let spare = if self.arena.as_ref().is_none_or(|a| a.used + len > arena()) {
+             match made {
+                 Some(Made::Arena(a)) => self.arena.replace(a).map(Made::Arena),
+                 _ => return Err(Want::Arena),
+@@ -1438,7 +1451,7 @@ fn ahead(used: Option<u64>, spares: usize, making: bool) -> bool {
+     if making || spares >= SPARES {
+         return false;
+     }
+-    used.is_some_and(|used| spares > 0 || used > ARENA / 4)
++    used.is_some_and(|used| spares > 0 || used > arena() / 4)
+ }
+ 
+ impl Queue {
+-- 
+2.43.0
+

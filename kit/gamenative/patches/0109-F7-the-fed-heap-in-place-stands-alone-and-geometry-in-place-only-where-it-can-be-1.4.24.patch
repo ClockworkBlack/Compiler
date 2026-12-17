@@ -1,0 +1,170 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 02:09:33 +0000
+Subject: [PATCH] F7: the fed heap in place stands alone, and geometry in place
+ only where it can be (1.4.24)
+
+The presets follow runner f7.5's final patches 0008 and 0009.
+LARP_F7_DIRECT_HEAP no longer needs LARP_F7_DIRECT and can be a run's only
+switch; 1 treats shader writes through the heap as today, 2 (by hand) also
+tells each one when its submission lands, only if 1 shows wrong pictures.
+LARP_F7_DIRECT_PIECES gives a streamed geometry buffer no copy only when it
+begins on a 64 KB line, is 64 KB or longer and lies on pages the runner can
+use; every other buffer keeps its copy. How much it frees is not known: 600
+to 770 MB is the most, and the log's first minute says. The pipeline guard's
+pin table gains Turnip F7mem3's own build ID (F7mem2 plus a log of slow GPU
+submits, imported by hand, no download entry), so it keeps the same cache.
+Not run on the phone.
+
+versionCode 53, 1.4.24.
+---
+ app/build.gradle.kts                          |  4 +--
+ .../main/java/app/gamenative/f7/F7EnvRules.kt | 28 +++++++++++--------
+ .../app/gamenative/f7/F7GamescopeRules.kt     |  4 ++-
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  | 17 ++++++++---
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt |  2 ++
+ 5 files changed, 37 insertions(+), 18 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index c28856a..fe41ee4 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 52
+-        versionName = "1.4.23"
++        versionCode = 53
++        versionName = "1.4.24"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index 439015c..e4c7112 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -74,8 +74,8 @@ object F7EnvRules {
+         "LARP_STREAM_TOTAL_CAP" -> "read by the F7 runner f7.4 or newer (and Vodka Legacy 0.8.7): 1 caps the game's streaming pool at --stream-budget N; a small N can stall a load"
+         "TU_F7_PVTMEM" -> "read by the F7mem2 driver: bytes a fiber of spill memory made at once, WAVE:FIBER (4096:2048 without it, at most 65536; one number sets both; 0: the stock growth)"
+         "LARP_F7_DIRECT" -> "read by the F7 runner f7.5 or newer: 1 lets the GPU use the game's loose memory in place of the runner's copies, 2 the game's buffers as well; with a driver that lacks the host-memory import (F7mem1k has it) the runner keeps its copies and says so in its log (untested)"
+-        "LARP_F7_DIRECT_HEAP" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT set (1 or 2): 1 uses the fed graphics heap in place (untested)"
+-        "LARP_F7_DIRECT_PIECES" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT set (1 or 2): 1 puts streamed geometry pieces on the game's own pages (untested)"
++        "LARP_F7_DIRECT_HEAP" -> "read by the F7 runner f7.5 or newer, on its own (LARP_F7_DIRECT need not be set): 1 uses the fed graphics heap in place, what shaders write through it treated as today; 2 also tells every shader write to the runner when its submission lands, more exact but the GPU's queues may wait for each other: only if 1 shows wrong pictures (untested)"
++        "LARP_F7_DIRECT_PIECES" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT set (1 or 2): 1 gives a streamed geometry buffer no copy when it begins on a 64 KB line, is 64 KB or longer and lies on pages the runner can use; every other buffer keeps its copy. The log's first minute says how much: streamed buffers given no piece against streamed pieces kept (untested)"
+         "LARP_F7_DIRECT_MAX_MB" -> "read by the F7 runner f7.5 or newer: the most megabytes of the game's memory it uses in place, which stay in RAM (1024 without it, 0: no cap); raise it only once a run's log shows the cap reached"
+         "LARP_F7_BACKPRESSURE" -> "read by the F7 runner f7.5 or newer: 1 slows its streaming while the phone swaps in, from the file this app writes by itself (${F7MemoryRules.PRESSURE_VAR}); without the file it stays off and says so (untested)"
+         "LARP_F7_BACKPRESSURE_PACE_MS" -> "read by the F7 runner f7.5 or newer with LARP_F7_BACKPRESSURE=1: the most milliseconds a newly streamed piece waits, 0 to 50 (20 without it); 0 takes the waits out and keeps the rest (far textures coarser sooner, the streaming pool not grown)"
+@@ -171,8 +171,9 @@ object F7EnvRules {
+                 "only after A to D. Needs the f7.4 runner.",
+             "LARP_STREAM_TOTAL_CAP=1",
+         ),
+-        // 1.4.20, corrected in 1.4.22 to the runner's final switches: LARP_F7_DIRECT=1 is the loose windows of title memory
+-        // alone, =2 the windows and title buffers; the heap and the pieces need either. The runner pins what it uses in
++        // 1.4.20, corrected in 1.4.22 and 1.4.24 to the runner's final switches (kit/xbox-series/runner 0005, 0008, 0009):
++        // LARP_F7_DIRECT=1 is the loose windows of title memory alone, =2 the windows and title buffers; the heap stands
++        // alone; the pieces need LARP_F7_DIRECT and take a copy away only where a buffer can be used in place. The runner pins what it uses in
+         // place, at most LARP_F7_DIRECT_MAX_MB (1024 by default). The savings are the 22:03 UTC run's minute-5 figures
+         // for what each copy holds (chain-inbox WLD120), not measured with a switch. None has run.
+         Preset(
+@@ -196,17 +197,22 @@ object F7EnvRules {
+         Preset(
+             "Vodka Legacy f7.5: direct memory · the fed graphics heap in place",
+             "The runner feeds one graphics heap from the game's memory into a copy of its own. With this the GPU uses the game's own " +
+-                "range and the feeding stops: about 174 MB less on paper, not measured. Needs LARP_F7_DIRECT set too (step 1 or 2); " +
+-                "with an older runner or driver nothing changes. Not yet run on the phone; removing it is the way back.",
++                "range and the feeding stops: about 174 MB less on paper, not measured. It works alone: LARP_F7_DIRECT need not be " +
++                "set, so it can be the only switch of a run. 1 (this entry) treats what shaders write through the heap as today, and " +
++                "nothing waits; 2, typed by hand, also tells the runner of each shader write when its submission lands: more exact, " +
++                "but the GPU's queues may wait for each other, so only if 1 shows wrong pictures. If the heap cannot be used in place, " +
++                "the feed stays and the log says why. Not yet run on the phone; removing it is the way back.",
+             "LARP_F7_DIRECT_HEAP=1",
+         ),
+         Preset(
+             "Vodka Legacy f7.5: direct memory · streamed geometry in place (last)",
+-            "Each geometry piece is a copy of streamed data. With this a piece sits on the game's own pages: 600 to 770 MB less on paper, " +
+-                "not measured. The game frees and reuses those pages as it streams, so try it after the others. Needs LARP_F7_DIRECT " +
+-                "set too (step 1 or 2). With every direct switch on, more than LARP_F7_DIRECT_MAX_MB (1024 by default) may be asked " +
+-                "for; past it the runner keeps copies. Not yet run on the phone: missing geometry or a crash means removing it, which " +
+-                "is the way back.",
++            "How much this frees is not known, and may be little. Each buffer the game streams geometry into gets a copy, a piece " +
++                "(600 to 770 MB in all on 16 Dec: the most it could free, not what to expect). With this a buffer gets no piece when it " +
++                "begins on a 64 KB line, is 64 KB or longer and lies on pages the runner can use; every other buffer keeps its piece as " +
++                "before, so it only takes copies away. The log's first minute decides: \"streamed buffers given no piece, bytes\" " +
++                "against \"streamed pieces kept with the switch on, bytes\". Needs LARP_F7_DIRECT set too (step 1 or 2). The game " +
++                "frees and reuses this memory as it streams, so try it last. Not yet run on the phone: missing geometry or a crash " +
++                "means removing it, which is the way back.",
+             "LARP_F7_DIRECT_PIECES=1",
+         ),
+         // 1.4.22: the runner's half of the memory report's P6 (the app's half, the pressure file, is 1.4.21's) and P2's
+diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+index c040a84..b673449 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+@@ -353,12 +353,14 @@ object F7GamescopeRules {
+     /**
+      * Builds whose pipeline cache UUID comes from an ID pinned with Mesa's -Dtu-build-id, not from their own
+      * ELF note, keyed by that note: F7mem1k (run 13, 16 Dec) carries F7spill1's (run 2), as its compiler is
+-     * F7spill1's; F7mem2 (run 16, 17 Dec, 1.4.23) the same. A newer pinned build says so in its meta.json's
++     * F7spill1's; F7mem2 (run 16, 17 Dec, 1.4.23) the same; F7mem3 (F7mem2 plus a log of slow GPU submits, 1.4.24;
++     * no download entry, it is imported by hand) the same. A newer pinned build says so in its meta.json's
+      * "tuBuildId" instead.
+      */
+     val PINNED_BUILD_IDS = mapOf(
+         "afe7f70d98cd7f6d88c2ef5ff2fc92b110bfdd78" to "477940b5621f205cd36cd817f3dc54ee13242f69",
+         "28ee792b413acc13c7f91d0de5028dc31253f59a" to "477940b5621f205cd36cd817f3dc54ee13242f69",
++        "d06260a231cd0fbf8619f12575468a7ca5d8a9fd" to "477940b5621f205cd36cd817f3dc54ee13242f69",
+     )
+ 
+     /** The "tuBuildId" a driver's meta.json declares (hex, 8 to 64 digits); null when it names none. */
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index f8c97d4..3c48039 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -178,9 +178,17 @@ class F7EnvRulesTest {
+             assertTrue(n, n.contains("LARP_F7_DIRECT_MAX_MB (1024 by default)") && n.contains("title memory used in place") && n.contains("refusal counts"))
+         }
+         assertTrue(F7EnvRules.LARP_PRESETS[12].note.contains("about 650 MB less on paper, not measured") && F7EnvRules.LARP_PRESETS[12].note.contains("replaces step 1"))
+-        assertTrue(F7EnvRules.LARP_PRESETS[13].note.contains("174 MB less on paper, not measured"))
+-        assertTrue(F7EnvRules.LARP_PRESETS[14].note.contains("600 to 770 MB less on paper, not measured"))
+-        assertTrue(F7EnvRules.LARP_PRESETS.subList(13, 15).all { it.note.contains("Needs LARP_F7_DIRECT") && it.note.contains("step 1 or 2") })
++        // 1.4.24: the heap stands alone, with two values; the pieces take a copy away only where a buffer can be used in place
++        val heap = F7EnvRules.LARP_PRESETS[13].note
++        assertTrue(heap, heap.contains("174 MB less on paper, not measured") && heap.contains("works alone") && heap.contains("need not be set"))
++        assertTrue(heap, heap.contains("only switch of a run") && heap.contains("2, typed by hand") && heap.contains("only if 1 shows wrong pictures"))
++        assertFalse(heap, heap.contains("Needs LARP_F7_DIRECT"))
++        val pieces = F7EnvRules.LARP_PRESETS[14].note
++        assertTrue(pieces, pieces.startsWith("How much this frees is not known") && pieces.contains("not what to expect"))
++        assertTrue(pieces, pieces.contains("64 KB line") && pieces.contains("keeps its piece") && pieces.contains("streamed buffers given no piece, bytes") &&
++            pieces.contains("streamed pieces kept with the switch on, bytes") && pieces.contains("try it last"))
++        assertFalse(pieces, pieces.contains("770 MB less"))
++        assertTrue(pieces, pieces.contains("Needs LARP_F7_DIRECT") && pieces.contains("step 1 or 2"))
+         assertTrue(F7EnvRules.LARP_PRESETS[15].note.contains("not a memory saver") && F7EnvRules.LARP_PRESETS[15].note.contains("1.4.21"))
+         assertTrue(F7EnvRules.LARP_PRESETS[16].note.contains("0.1 to 0.3 GB less on paper, not measured") && F7EnvRules.LARP_PRESETS[16].note.contains("8 to 64"))
+         assertTrue(F7EnvRules.LARP_PRESETS[17].note.contains("riskier") || F7EnvRules.LARP_PRESETS[17].title.contains("riskier"))
+@@ -188,7 +196,8 @@ class F7EnvRulesTest {
+         // the variables without a preset of their own still say what they do
+         for (name in listOf("LARP_F7_DIRECT_MAX_MB", "LARP_F7_BACKPRESSURE_PACE_MS", F7MemoryRules.PRESSURE_VAR)) assertNotNull(name, F7EnvRules.note(name))
+         assertTrue(F7EnvRules.note("LARP_F7_BACKPRESSURE_PACE_MS")!!.contains("0 to 50 (20 without it)"))
+-        assertTrue(F7EnvRules.note("LARP_F7_DIRECT_HEAP")!!.contains("1 or 2"))
++        assertTrue(F7EnvRules.note("LARP_F7_DIRECT_HEAP")!!.let { it.contains("1 uses") && it.contains("; 2 also") && it.contains("LARP_F7_DIRECT need not be set") })
++        assertTrue(F7EnvRules.note("LARP_F7_DIRECT_PIECES")!!.let { it.contains("with LARP_F7_DIRECT set (1 or 2)") && it.contains("64 KB line") && it.contains("keeps its copy") })
+         assertTrue(F7EnvRules.note("TU_F7_PVTMEM")!!.contains("F7mem2"))
+         assertNotNull(F7EnvRules.note("LARP_WINE_NO_SPARSE"))
+         assertNotNull(F7EnvRules.note("WINE_F7_WATCH_BLOCK_KB"))
+diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+index 8b740d7..59b9b45 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+@@ -194,6 +194,8 @@ class F7GamescopeRulesTest {
+         assertEquals(spill, F7GamescopeRules.cacheBuildId("AFE7F70D98CD7F6D88C2EF5FF2FC92B110BFDD78", "{\"name\": \"x\"}"))
+         // F7mem2 (run 16, 17 Dec): the same pin, so it keeps F7spill1's and F7mem1k's pipelines
+         assertEquals(spill, F7GamescopeRules.cacheBuildId("28ee792b413acc13c7f91d0de5028dc31253f59a", null))
++        // F7mem3 (F7mem2 plus a log of slow GPU submits, imported by hand, 1.4.24): the same pin again
++        assertEquals(spill, F7GamescopeRules.cacheBuildId("D06260A231CD0FBF8619F12575468A7CA5D8A9FD", null))
+         assertEquals("dfe40331ecc65008054c0191e8983465d53904cb", F7GamescopeRules.cacheBuildId("dfe40331ecc65008054c0191e8983465d53904cb", null))
+         assertEquals("0123abcd", F7GamescopeRules.cacheBuildId("dfe40331", "{ \"tuBuildId\" : \"0123ABCD\" }"))
+         assertNull(F7GamescopeRules.cacheBuildId(null, "{\"tuBuildId\": \"xyz\"}"))
+-- 
+2.43.0
+
