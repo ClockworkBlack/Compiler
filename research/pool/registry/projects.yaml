@@ -394,6 +394,16 @@ projects:
     keywords: [mesh, barycentrics, Vulkan, Proton, Wine, vkd3d, frame generation, FSR, Turnip, Adreno]
     why: "A fallback for GPUs without mesh shaders would change what the owner can try in GameNative F7 (staged AOL1)."
 
+  - id: kgsl-sm8650-mirror
+    name: Qualcomm KGSL graphics kernel module (LineageOS mirror for SM8650)
+    forge: github
+    repo: LineageOS/android_kernel_qcom_sm8650-modules
+    tier: c
+    learned:
+      - "qcom/opensource/graphics-kernel at branch lineage-22.2: adreno_dispatch.c sets adreno_drawobj_timeout = 2000 ms (ADRENO_TIMEOUT_FAULT with long_ib_detect); adreno_gen8_hwsched_hfi.c turns on the GMU's HFI_FEATURE_BAIL_OUT_TIMER and logs 'gpu timeout ctx' for GMU_GPU_SW_HANG; the firmware's value is not in the source (staged MRD30, 17 Dec 2026). android.googlesource.com is not reachable from these sessions; raw.githubusercontent.com is."
+    keywords: [KGSL, adreno, drawobj_timeout, long_ib_detect, hwsched, GMU, gpu timeout, device lost]
+    why: "Readable KGSL source for the Adreno 8xx family's hang and timeout handling, when the Fold 7's own kernel package is unread."
+
   - id: victory-rx580
     name: victory-rx580 ("Old Wolf", a VIctory fork for GPUs without mesh shaders and for shared-memory GPUs)
     forge: github
