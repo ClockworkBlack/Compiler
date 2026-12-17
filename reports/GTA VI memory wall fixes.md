@@ -4,6 +4,14 @@
 
 **How to read this.** Labels are the project's: [F7] the owner's Fold 7's own logs, [doc] source code or documentation read, [report] a user's report, [other] another device (named), [inferred] reasoning from labelled facts, [inferred from inferred] reasoning that rests on an inference. Nothing below has run on the phone unless it carries [F7]. The three kinds of source are named where they matter: **the chain and its inbox** (the staged lines WLD97–WLD123, WLL36–WLL41, WLO24–WLO32 and the exports of 16 Dec), **the pool** (last run 14 Dec; it holds nothing on this runner), and **the web** (GitHub source, issues and release notes; kernel and Android source). Reddit and Discord were reached by none of the six research notes, and Mesa's GitLab and Qualcomm's CodeLinaro were not reachable either, so "no report found" below never means "none exists". Three sessions worked on this in parallel on 16 Dec; the plan uses what they already built (Turnip F7mem1 and F7host1, VKD3D-Proton build 5, probe 3, runner f7.4) and rebuilds none of it.
 
+## Update, 17 Dec: the 02:37 UTC run, the first on F7mem3
+
+**What happened.** F7mem3, with every pipeline kept and the game drawing at 432x240, ran 615 s until the owner ended it. There was no GPU loss and no kill [F7]. Private memory fell to 240 MB from 396, the saving F7mem2's patch was built for [F7]. The world ran 0.8 to 1.2 fps, and the GPU took a median 734 ms a frame, against 464 ms at 640x368 [F7] (MRD42).
+
+**What the new log shows.** The long waits are the runner waiting on a frame's whole queue, up to 8 kernel submits deep. Each heavy submit holds 14 to 29 command buffers [F7]. Waits of 2.2 and 2.3 s did not lose the GPU: the 2 s limit times each kernel submit, not the wait [inferred]. A driver split per command buffer is therefore possible, but the log does not yet time each submit on the GPU, which is the next thing to read (MRL24).
+
+**Resolution.** A lower render size did not make the GPU faster, so the GPU's time is not in pixels [inferred] (MRL25). Go back to `upscaler_mode=performance`.
+
 ## Update, 17 Dec: the 02:16 UTC run, 9.5 minutes, ended by the kernel's memory killer
 
 **What happened.** The same set-up as 01:49 (F7mem1k, the quality keys, all pipelines from the cache) ran **568 s**, the longest so far, and kept its GPU: its one wait over a second was 1,770 ms [F7]. The world ran 1.1 to 1.3 fps all the way [F7]. It ended when the kernel's own out-of-memory killer ended the game; over the run about 128 GB were swapped out and 107 GB read back [F7] (MRD41).
