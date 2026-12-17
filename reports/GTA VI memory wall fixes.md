@@ -4,6 +4,36 @@
 
 **How to read this.** Labels are the project's: [F7] the owner's Fold 7's own logs, [doc] source code or documentation read, [report] a user's report, [other] another device (named), [inferred] reasoning from labelled facts, [inferred from inferred] reasoning that rests on an inference. Nothing below has run on the phone unless it carries [F7]. The three kinds of source are named where they matter: **the chain and its inbox** (the staged lines WLD97–WLD123, WLL36–WLL41, WLO24–WLO32 and the exports of 16 Dec), **the pool** (last run 14 Dec; it holds nothing on this runner), and **the web** (GitHub source, issues and release notes; kernel and Android source). Reddit and Discord were reached by none of the six research notes, and Mesa's GitLab and Qualcomm's CodeLinaro were not reachable either, so "no report found" below never means "none exists". Three sessions worked on this in parallel on 16 Dec; the plan uses what they already built (Turnip F7mem1 and F7host1, VKD3D-Proton build 5, probe 3, runner f7.4) and rebuilds none of it.
 
+## Update, 17 Dec: the 02:37 UTC run, the first on F7mem3
+
+**What happened.** F7mem3, with every pipeline kept and the game drawing at 432x240, ran 615 s until the owner ended it. There was no GPU loss and no kill [F7]. Private memory fell to 240 MB from 396, the saving F7mem2's patch was built for [F7]. The world ran 0.8 to 1.2 fps, and the GPU took a median 734 ms a frame, against 464 ms at 640x368 [F7] (MRD42).
+
+**What the new log shows.** The long waits are the runner waiting on a frame's whole queue, up to 8 kernel submits deep. Each heavy submit holds 14 to 29 command buffers [F7]. Waits of 2.2 and 2.3 s did not lose the GPU: the 2 s limit times each kernel submit, not the wait [inferred]. A driver split per command buffer is therefore possible, but the log does not yet time each submit on the GPU, which is the next thing to read (MRL24).
+
+**Resolution.** A lower render size did not make the GPU faster, so the GPU's time is not in pixels [inferred] (MRL25). Go back to `upscaler_mode=performance`.
+
+## Update, 17 Dec: the 02:16 UTC run, 9.5 minutes, ended by the kernel's memory killer
+
+**What happened.** The same set-up as 01:49 (F7mem1k, the quality keys, all pipelines from the cache) ran **568 s**, the longest so far, and kept its GPU: its one wait over a second was 1,770 ms [F7]. The world ran 1.1 to 1.3 fps all the way [F7]. It ended when the kernel's own out-of-memory killer ended the game; over the run about 128 GB were swapped out and 107 GB read back [F7] (MRD41).
+
+**What it means.** The 2 s GPU limit is not hit every run: it depends on what a frame has to page in [inferred] (MRL22). A run that gets past it still meets the memory wall. F7mem3's slow-submit log is still needed, and this run did not use it. `upscaler_mode=ultra performance` was set as a container variable, which the runner ignores: it belongs in `settings.ini`, or as `LARP_UPSCALER_SCALE`.
+
+## Update, 17 Dec: the 01:49 UTC run, with the quality keys, lost the GPU at a 2.0 s wait
+
+**What happened.** The same set-up as 01:35, now with the `[untested]` quality keys (45 options set) [F7]. The world ran **1.1 to 1.4 fps**, with 0.36 to 0.50 s a frame waiting for the GPU, against 0.9 to 1.0 fps and 0.67 to 0.75 s at 01:35 [F7]. The card's memory barely moved: texture objects about 0.75 GB against 0.78 to 0.85, everything else the same [F7] (MRD39). So the quality keys lower GPU work, not memory (MRL20).
+
+**How it ended.** At 280 s one GPU wait ended at **2,001 ms** and the device was lost 7 ms later (`0x887A0005`), with 12 submissions unfinished [F7]. With 00:58's 1,993 ms before its loss and 01:35's 1,460 ms without one, the 2-second GPU timeout is now the likely cause [inferred] (MRL19). It is one long submission, not a slow average: the fix is shorter submissions in the runner, alongside the memory work.
+
+## Update, 17 Dec: the 01:35 UTC run, cooler, ended by Android's low-memory killer
+
+**What happened.** App 1.4.19, Turnip F7mem1k, the same settings as at 00:58, but a cool start (thermal status 0, then 1) and unplugged from 32 s [F7]. The 1.4.19 guard kept the pipelines and none was compiled [F7]. The world came at about 210 s and ran **0.7 to 1.1 fps**, against 0.5 to 0.9 at 00:58 [F7]. The GPU's waits were shorter (median 1.1 s, longest 1.46 s, against 1.5 s and 1.99 s) and the device was not lost; **Android's low-memory killer ended the app at 356 s** instead [F7] (MRD35, MRD37).
+
+**What it shows.** Heat costs about a third of the frame rate, not the wall. The wall is paging. GPU memory (6.85 GB) and zram (3.7 GB) hold 10.5 of the 15.1 GB, so the game keeps 2.45 GB of an 8.7 GB working set in RAM and swaps in about 200 MB a second [F7, inferred] (MRL15). The device loss at 00:58 came after waits up to 1,993 ms, just under the GPU driver's 2,000 ms timeout; this run stayed under 1,500 ms and kept its device. That supports the timeout reading, still unproven [inferred] (MRL16).
+
+**A correction on textures.** The streamed textures are 147 MB at the title but **1.0 to 1.55 GB in the world**, the largest pool on the runner's card [F7] (MRD36). The top pressure level, reached within 30 s, already takes 3 mip levels off every streamed texture, the nearest included [F7] (MRD38). So no further thinning step is left to add. The 1.0 to 1.3 GB that stays is the coarsest parts plus heaps standing partly empty and textures not yet streamed again; runner f7.5's new figures will say which, and `LARP_CARD_HEAP_MB=32` aims at the empty space [inferred] (MRL18). A proxy DLL is still the wrong place.
+
+**Next run:** the combined release (app 1.4.23, runner f7.5, F7mem2), started cool and unplugged with `F7_KEEP_PIPELINES=1`, and the `[untested]` quality keys (Setting 4), which this run did not have. Send `Download/F7/gamenative-f7-logcat.txt` with the export.
+
 ## Update, 17 Dec: the 00:58 UTC run reached the world, then lost the GPU
 
 **What happened.** The run of 17 Dec, 00:58 UTC (app 1.4.18, Turnip F7mem1k, `F7_KEEP_PIPELINES=1`, plugged in, thermal status 2 then 3) reached the world in about 97 s, with the pipelines from the kept cache [F7]. It ran 0.5 to 0.9 fps for nearly five minutes, the same frame rate as the 22:37 run [F7]. It then ended in a **lost GPU device** (`0x887A0005`, `VK_ERROR_DEVICE_LOST`) at 348 s, with no kill by the kernel [F7] (staged MRD26–MRD28).
