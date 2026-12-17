@@ -109,7 +109,7 @@ jobs:
           # Patch 0003: the streaming pressure's table, the top level's three bands among it.
           cargo test --locked -p larp-gpu --lib -- far_bands_are_thinned_first f7_the_top_level_takes_three_bands
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # Patches 0005 to 0009: the rules of memory used in place, of the smaller heaps and windows and of the
+          # Patches 0005 to 0010: the rules of memory used in place, of the smaller heaps and windows and of the
           # back-pressure, and that none of their variables changes the warm manifest's identity. No device is needed.
           cargo test --locked -p larp-gpu --lib -- direct::tests::direct_ heapfeed::in_place_tests::direct_ f7_p2_ f7_backpressure_ runtime_changes_reuse_entries_but_description_inputs_do_not
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -134,6 +134,7 @@ jobs:
           grep -a -c "direct: the GPU uses title memory in place" out/vodka-legacy.exe
           grep -a -c "direct: the GPU uses the fed graphics heap in place" out/vodka-legacy.exe
           grep -a -c "streamed pieces kept with the switch on" out/vodka-legacy.exe
+          grep -a -c "in place: let go, still held" out/vodka-legacy.exe
           cp compiler/kit/xbox-series/runner/patches/*.patch out/
           cp vl/full070.json out/SOURCE-LEDGER.json
           {
