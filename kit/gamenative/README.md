@@ -136,6 +136,26 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Direct memory one tap each, and the F7mem1k driver, version 1.4.20: patch 0105 (17 Dec 2026)
+
+**What it is for.** The runner keeps a second copy, for the GPU, of much of the game's own memory, and on this phone GPU memory is RAM that cannot be swapped. The F7 runner f7.5 (the single-copy work, [HANDOFF-runner-direct.md](../../HANDOFF-runner-direct.md)) is to let the GPU use the game's own pages instead, behind three switches. This version puts those switches in the menu, one change per tap, and the driver the game's container needs for them. No f7.5 runner was released when this was written (17 Dec, 00:25 UTC); until one is installed, the switches do nothing.
+
+**The game's page › its ⋮ menu › Try a set-up (F7 tests) › Variables and launch arguments… › Presets: LARP runners (vodka*.exe, larp*.exe), and swap for any game…** has three new entries, titled `Vodka Legacy f7.5: direct memory · …`. Each opens the Add dialog with its line filled in; nothing is set until **Apply**, and **Remove variables…** takes it out again, which is the way back. None has run on the phone:
+
+| Preset | Sets | Expected saving [inferred], not measured | Needs |
+|---|---|---|---|
+| direct memory · the GPU uses the game's own memory | `LARP_F7_DIRECT=1` | about 650 MB (the copies of the game's buffers and of its 4 MB windows) | runner f7.5, the F7mem1k driver (below), VKD3D-Proton 3.2 build 5 (every start puts it over a container's 3.2) |
+| direct memory · the fed graphics heap in place | `LARP_F7_DIRECT_HEAP=1` | about 174 MB | the first |
+| direct memory · streamed geometry in place (last) | `LARP_F7_DIRECT_PIECES=1` | 600 to 770 MB | the first; try it after the other two, as the game frees and reuses those pages while it streams |
+
+The savings are what each copy held at minute 5 of the 22:03 UTC run of 16 Dec (chain-inbox WLD120), not a run with the switches. With a runner older than f7.5 the switches do nothing. With a driver that lacks the host-memory import (F7spill1, for one), the f7.5 runner keeps its copies and says so in its log. What can go wrong: wrong pictures, missing geometry or a crash; then remove the switch.
+
+**The game's menu › Try a set-up (F7 tests) › Driver…** offers **Banners-AIO r2 F7mem1k**: F7host1's host-memory import (kit/turnip patches 0001 to 0003, with a count of the driver's own GPU memory in `turnip-memory.log`), built with F7spill1's build ID so that it shares F7spill1's pipeline cache. It downloads 2.7 MB from the prerelease `f7-turnip-v27.0.0-20261215-r2-F7mem1k-run13`, installs it only if its SHA-256 is the pinned one (`7e7c483c…5a2f`) and applies it to the game; once installed it is listed as **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mem1k · imported**. Unlike F7host1, it is meant for the game's own container. 1.4.19 already keeps one cache for F7spill1 and F7mem1k (its pin table maps F7mem1k's own build ID `afe7f70d…` to F7spill1's `477940b5…`); 1.4.20 adds no pin. The cache F7spill1 made was removed on 16 Dec at 23:47 UTC, so the first start on either driver compiles every pipeline once (about 53 minutes); `F7_KEEP_PIPELINES=1` keeps the cache through later driver changes.
+
+**For the owner, once runner f7.5 is out** (as the handoff says): install it as in the runner README, keeping the old one; in GTA VI's container pick **Driver…** › **Banners-AIO r2 F7mem1k**; add the first preset, keep memory savers A and B and `LARP_TEXTURE_DETAIL=2`; start cool, unplugged and well charged; play into the world; **Export AI Diagnostics…**. Add the second and third presets one run at a time.
+
+**Version:** `versionName` 1.4.20, `versionCode` 49, the same signing key. Checked here: 0001–0105 apply on `c1dc119` with the same tree as the commit the patch was made from; the release's asset is 2,676,417 bytes and its SHA-256 matches the release's own `SHA256SUMS`; the zip's `meta.json` names the driver as pinned and declares no `tuBuildId`; 1.4.19's reader, run on the zip's `libvulkan_freedreno.so`, gives the ELF ID `afe7f70d…` and the cache ID `477940b5…`. `F7GraphicsRulesTest` (14 tests, 1 new), `F7HeapRulesTest` (8) and `F7EnvRulesTest` (10, the preset test extended; with GameNative's `EnvVars.java` and a stand-in for one Android annotation), compiled alone with Kotlin 2.1.21, pass (32 tests). The menu change is in `F7Setups.kt`, which needs the app's classes and was not compiled outside Gradle. Not built; not run on the phone.
+
 ## The pipeline guard keys on the driver's build ID, version 1.4.19: patch 0104 (16 Dec 2026)
 
 **Why.** The run of 16 Dec 23:47 UTC on Turnip F7mem1k found the driver's folder name changed from F7spill1 and removed the runner's `pipelines/` (3,707 files) [F7, chain-inbox MRD17], though F7mem1k was built with F7spill1's build ID so that its pipeline cache UUID, and so its pipelines, are F7spill1's. Patch 0086's guard keyed the cache on the folder's name (MRD20).
