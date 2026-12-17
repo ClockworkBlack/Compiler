@@ -43,4 +43,3 @@ Reports, not facts: what users or developers say, unchecked.
 - [#367](https://github.com/alondero/automobililamborghini-recomp/issues/367) “\[BUG\] Adreno 750 system driver rejects RT64 shaders then crashes binding a null pipeline” · open 11 Dec 2026 · matches qualcomm-driver
 - [#419](https://github.com/alondero/automobililamborghini-recomp/issues/419) “Android: JP weather package startup SIGSEGV on SM-T720” · open 5 Dec 2026 · matches d3d12-arm
 - [#141](https://github.com/alondero/automobililamborghini-recomp/issues/141) “Optional steering smoothing mode (slew-rate limiter on stick\_x)” · open 29 Nov 2026 · matches heat
-- [#425](https://github.com/alondero/automobililamborghini-recomp/issues/425) “\[PERF\] Reduce RT64 send\_dl CPU cost on mobile (aligned TMEM copy, fullSync, XXH3)” · closed 14 Nov 2026 · matches frame-cap

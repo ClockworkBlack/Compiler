@@ -57,7 +57,6 @@
 - [#153](https://github.com/GameNative/proton-wine/pull/153) “android: x86-64 Linux Wine loads with the device's library set and finds its loader” · 27 Nov 2026
 - [#152](https://github.com/GameNative/proton-wine/pull/152) “android: write the build commit into the Wine packages” · 27 Nov 2026 · matches windows-arm, "arm64ec"
 - [#151](https://github.com/GameNative/proton-wine/pull/151) “android: x86-64 Linux Wine processes in an ARM64EC prefix” · 27 Nov 2026 · matches windows-arm, "arm64ec"
-- [#133](https://github.com/GameNative/proton-wine/pull/133) “ntdll: report system call writes into emulated code to the emulator” · 15 Nov 2026 · matches "arm64ec"
 
 ## Issues and pull requests that match our questions
 
@@ -72,13 +71,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#144](https://github.com/GameNative/proton-wine/pull/144) “ws2\_32: Clear canonical-name pointer when packing DNS results” · open 20 Nov 2026 · matches windows-arm, "arm64ec"
 - [#140](https://github.com/GameNative/proton-wine/pull/140) “xinput: diagnose returned controller state for Dead Island” · open 18 Nov 2026 · matches windows-arm, "arm64ec"
 - [#139](https://github.com/GameNative/proton-wine/pull/139) “wmic: Enable ARM64EC build for x64-launched CPU queries” · open 17 Nov 2026 · matches "arm64ec"
-- [#138](https://github.com/GameNative/proton-wine/pull/138) “ntsync: budgeted wakes after unlock, SIGUSR1 deferral through a lock flag (test build)” · open 16 Nov 2026 · matches "ntsync"
-- [#137](https://github.com/GameNative/proton-wine/pull/137) “dotAGE: bounded XInput state capture in normal debug runs” · open 15 Nov 2026 · matches windows-arm, "arm64ec"
-- [#136](https://github.com/GameNative/proton-wine/pull/136) “dotAGE: bound XInput return-state diagnostics” · open 15 Nov 2026 · matches windows-arm, "arm64ec", "FEX"
-- [#134](https://github.com/GameNative/proton-wine/pull/134) “xinput: diagnose returned controller state for Alice” · open 15 Nov 2026 · matches windows-arm, "arm64ec"
-- [#131](https://github.com/GameNative/proton-wine/pull/131) “ntdll: let system calls write into RWX pages the emulator write-protected” · open 15 Nov 2026 · matches windows-arm, "arm64ec", "FEX"
-- [#130](https://github.com/GameNative/proton-wine/pull/130) “ntdll: leave the caller's stack alone on x64 syscall instructions” · open 15 Nov 2026 · matches "arm64ec"
-- [#129](https://github.com/GameNative/proton-wine/pull/129) “ntdll: keep RtlIsEcCode inside the ARM64EC code bitmap” · open 15 Nov 2026 · matches "arm64ec"
 
 ## Commits that match our words (12 commits in the window)
 

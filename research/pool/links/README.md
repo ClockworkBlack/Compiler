@@ -2,21 +2,18 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-The research cites 3035 web addresses. Code-forge pages, pull requests, issues and quoted files are followed through the projects, and watched pages through pages/; the other 1386 pages are opened once a month to see whether they still work (1258 checked so far). Downloads, archived copies and addresses pinned to a commit are never re-read. 77 cited pages on dolphin-emu.org, www.reddit.com, www.sammobile.com are never checked: those sites refuse automated reading (registry/settings.yaml `refused_hosts`).
+The research cites 3303 web addresses. Code-forge pages, pull requests, issues and quoted files are followed through the projects, and watched pages through pages/; the other 1386 pages are opened once a month to see whether they still work (1262 checked so far). Downloads, archived copies and addresses pinned to a commit are never re-read. 77 cited pages on dolphin-emu.org, www.reddit.com, www.sammobile.com are never checked: those sites refuse automated reading (registry/settings.yaml `refused_hosts`).
 
-## No longer open (22)
+## No longer open (20)
 
 These answer 404 or 410. Find the page's new address, or an archived copy (web.archive.org), and fix the citation.
 
 - https://code.vance.land/vance/ryujinx/blame/commit/5a02433080f194407a891283c1b12275944a3d9f/README.md · cited in research/13-banana-native/design-patterns-and-engines/sources.md
 - https://developer.samsung.com/one-ui/foldable/flex-mode.html · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md
 - https://docs.clice.io/xclang/guide/comparisons · cited in research/10-gemini-fact-check-of-research-archive.md
-- https://docs.mesa3d.org/relnotes/26.3.2.html · cited in research/adreno-830/notes/verification/horizon.verify.md
-- https://en.androidayuda.com/news/Mobile/Snapdragon-8-Elite-Gen-5:-Qualcomm · cited in research/04-native-arm64-builds-vs-avx-translation.md
 - https://fauxvkdb.canonspike.com/compare/5143-44050001/d2a62324160c6858/ · cited in research/adreno-830/notes/verification/stock-driver.verify.md
 - https://forum.developer.samsung.com/t/samsung-performance-sdk-only-has-effect-on-the-most-powerful-cores/12621 · cited in research/fps/notes/device-samsung-software-levers.md
 - https://itch.io/post/15057287 · cited in research/01-windows-pc-games-on-galaxy-z-fold-7.md
-- https://lists.freedesktop.org/archives/mesa-announce/2026-December/date.html · cited in research/adreno-830/notes/verification/horizon.verify.md
 - https://mymobile.com.pk/qualcomm-directx-12-snapdragon-android-emulation · cited in research/adreno-830/notes/verification/stock-driver.verify.md
 - https://nflstreetreborn.com/how-to-play-online · cited in research/02-cutting-edge-fixes-build-vs-use-roadmap.md, research/13-banana-native/sources.md
 - https://r1.community.samsung.com/t5/galaxy-s/thermal-guardian-threshold-not-working/m-p/32552993 · cited in research/fps/notes/device-cooling-charging.md
@@ -29,9 +26,10 @@ These answer 404 or 410. Find the page's new address, or an archived copy (web.a
 - https://raw.githubusercontent.com/whitebelyash/mesa-tu8/master/ · cited in research/adreno-830/notes/verification/silicon-architecture.verify.md
 - https://retroarchemu.gitlab.io/home/ngl-gamehub-cooked-this-is-the-best-gta-v-experience-that-ive-had-amongst-all-x86-emulators/ · cited in research/13-wine-proton/01-deep-research-report.md
 - https://techpana.com/gadget/detail/samsung-galaxy-z-fold-7-8c798a2eac96494981ae6a17584c2e8d/ · cited in research/10-gemini-fact-check-of-research-archive.md
+- https://us.community.samsung.com/t5/Fold-Flip-Phones/Zfold-7-Heat-Fan/m-p/3591364 · cited in research/fps/08-claims-ledger.md, research/fps/notes/device-cooling-charging.md, research/fps/notes/verification/device-cooling-charging.verify.md
 - https://www.sourceforge.net/projects/renderdoc.mirror/files/v1.40/ · cited in research/vulkan/sources.md
 
-## Moved (43)
+## Moved (42)
 
 These open, but at another address. Cite the new one.
 
@@ -48,8 +46,8 @@ These open, but at another address. Cite the new one.
 - https://eu.community.samsung.com/t5/galaxy-s25-series/auto-charge-and-discharge-problem-while-quot-pause-usb-pd/td-p/11758505 → https://community.samsung.com/uk/conversations/galaxy-s25-series/auto-charge-and-discharge-problem-while-quot-pause-usb-pd/eu_11758505 · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md
 - https://eu.community.samsung.com/t5/galaxy-z-fold-z-flip/fold-7-extreme-3dmark-benchmarking-with-wildlife-extreme/td-p/13231813 → https://community.samsung.com/uk/conversations/galaxy-z-fold-z-flip/fold-7-extreme-3dmark-benchmarking-with-wildlife-extreme/eu_13231813 · cited in research/fps/notes/verification/device-cooling-charging.verify.md
 - https://forum.developer.samsung.com/t/s24-ultra-developer-option-usb-debugging-greyed-out/29526 → https://forum.developer.samsung.com/t/detail?id=6983 · cited in research/fps/notes/cross-android17-platform.md
-- https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41314134 → https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41314134&sig=a7fe2442b8bdfe930cb9ff3f4fd3fb0abfc71637e7d60b2d3afba9761148436a&aud=forums.anandtech.com&aid=b2812a72a83b7a44d5a449aa5f32744b · cited in research/adreno-830/notes/silicon-architecture.md
-- https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41321442 → https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41321442&sig=d6adab2afce3a5c53f51fd4087171420c422f0143eb79c71537bd25aa90d1d69&aud=forums.anandtech.com&aid=0389c60a774ef9fec627046d9fe344ef · cited in research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md
+- https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41314134 → https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41314134&sig=af5647126ce381fe1b94e15e4913a43a306348667cd3637f1f4b3bbd6c4a6a0a&aud=forums.anandtech.com&aid=9bb752445557019e814e0f4f83d8728b · cited in research/adreno-830/notes/silicon-architecture.md
+- https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41321442 → https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41321442&sig=14e903cb1cf17477005f1da1927af43423684a9a4ca91720615eba8bfc236d74&aud=forums.anandtech.com&aid=6e6ac7b593dec5d9cd71eee64f4b9d04 · cited in research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md
 - https://github.blog/security/vulnerability-research/the-code-that-wasnt-there-reading-memory-on-an-android-device-by-accident/ → https://blog.github.com/security/vulnerability-research/the-code-that-wasnt-there-reading-memory-on-an-android-device-by-accident/ · cited in research/09-gemini-fact-check-of-report-08.md
 - https://heise.de/-10672263 → https://www.heise.de/en/news/AMD-finally-abandons-its-Amdvlk-volcano-driver-10672263.html · cited in research/vulkan/sources.md
 - https://learn.microsoft.com/windows/arm/arm64ec → https://learn.microsoft.com/en-us/windows/arm/arm64ec · cited in research/02-cutting-edge-fixes-build-vs-use-roadmap.md, research/fps/notes/prior-gtav.md
@@ -65,7 +63,6 @@ These open, but at another address. Cite the new one.
 - https://r2.community.samsung.com/t5/Suggestions/Game-Booster-FPS-toggle-limits-games-to-60-FPS/td-p/18710898 → https://community.samsung.com/in-bp/conversations/suggestions/Game-Booster-FPS-toggle-limits-games-to-60-FPS/r2_18710898 · cited in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/verification/device-samsung-software-levers.verify.md
 - https://r2.community.samsung.com/t5/Tech-Talk/Galaxy-Z-Fold7-Gaming-Overview-Ultra-Performance/td-p/20750033/page/2 → https://community.samsung.com/in/conversations/tech-talk/Galaxy-Z-Fold7-Gaming-Overview-Ultra-Performance/r2_20750033 · cited in research/01-windows-pc-games-on-galaxy-z-fold-7.md
 - https://retrohandhelds.gg/?p=44495 → https://retrohandhelds.gg/gamenative-v1-4-is-here-bringing-gamescope-and-more-to-your-devices/ · cited in research/gamenative/sources.md
-- https://us.community.samsung.com/t5/Fold-Flip-Phones/Zfold-7-Heat-Fan/m-p/3591364 → https://community.samsung.com/us/conversations/galaxy-z-series/Zfold-7-Heat-Fan/us_3591364 · cited in research/fps/08-claims-ledger.md, research/fps/notes/device-cooling-charging.md, research/fps/notes/verification/device-cooling-charging.verify.md
 - https://us.community.samsung.com/t5/Gaming/Non-playstore-games-in-gaming-launcher/m-p/3298272 → https://community.samsung.com/us/conversations/gaming/Non-playstore-games-in-gaming-launcher/us_3298272 · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md
 - https://us.community.samsung.com/t5/Gaming/Non-playstore-games-in-gaming-launcher/td-p/3298272 → https://community.samsung.com/us/conversations/gaming/Non-playstore-games-in-gaming-launcher/us_3298272 · cited in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/notes/device-cooling-charging.md
 - https://us.community.samsung.com/t5/Samsung-Apps-and-Services/Pause-USB-PD-charging-when-gaming/m-p/3025291 → https://community.samsung.com/us/conversations/samsung-apps-and-services/Pause-USB-PD-charging-when-gaming/us_3025291 · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md
@@ -94,8 +91,10 @@ These sites refuse automated checks; the page may well still work in a browser.
 - https://doc.samsungmobile.com/SM-F966U/034390250731/roh.html · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md
 - https://docs.vulkan.org/guide/latest/tile_based_rendering_best_practices.html · cited in research/vulkan/sources.md
 - https://emulation.gametechwiki.com/index.php/Ryujinx · cited in research/13-banana-native/design-patterns-and-engines/sources.md
-- https://eprints.soton.ac.uk/439709/1/tus_accepted_paper.pdf · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md
+- https://en.androidayuda.com/news/Mobile/Snapdragon-8-Elite-Gen-5:-Qualcomm · cited in .pool-work/state/blocked.json, research/04-native-arm64-builds-vs-avx-translation.md
+- https://experts.illinois.edu/en/publications/quantifying-process-variations-and-its-impacts-on-smartphones/ · cited in research/13-measurement-gaps/notes/gap-error-bars.md
 - https://game8.co/articles/latest/30-subtle-changes-you-may-have-missed-in-the-ocarina-of-time-remake-trailer · cited in .pool-work/state/blocked.json, research/objects/sources.md
+- https://hothardware.com/news/qualcomm-snapdragon-8-elite-oryon-for-phones · cited in .pool-work/state/blocked.json, research/vulkan/sources.md
 - https://medium.com/@Jamesroha/the-state-of-emulation-hardware-in-2026-795e0793158c · cited in .pool-work/state/blocked.json, research/adreno-830/notes/emulator-ecosystem.md
 - https://nasilemaktech.com/samsung-galaxy-z-fold7-technical-review/ · cited in research/fps/notes/verification/device-fold7-thermal-envelope.verify.md
 - https://openbenchmarking.org/s/Snapdragon+X+Elite+X1E78100+Qualcomm+Oryon · cited in .pool-work/state/blocked.json, research/03-running-recompiled-ports-and-open-questions.md
@@ -115,11 +114,12 @@ These sites refuse automated checks; the page may well still work in a browser.
 - https://tech-insider.org/best-gamecube-emulator-dolphin-2609-pc-android-steam-deck-2026/ · cited in .pool-work/state/blocked.json, research/02-cutting-edge-fixes-build-vs-use-roadmap.md
 - https://vulkan.org/news/auto-23100-55d2813eb9a9b2d5f85f4941d861f544 · cited in research/vulkan/sources.md
 - https://www.androidauthority.com/android-15-override-game-fps-3429655 · cited in .pool-work/state/blocked.json, research/fps/notes/verification/cross-pacing-measurement.verify.md
+- https://www.androidheadlines.com/2026/06/samsung-galaxy-z-fold-8-ultra-fcc-certification-sm-f976u.html · cited in .pool-work/state/blocked.json, research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/notes/verification/device-samsung-software-levers.verify.md
 - https://www.forbes.com/sites/jasonevangelho/2025/03/18/valve-is-misleading-millions-of-steam-deck-users-with-strange-rating/ · cited in research/01-windows-pc-games-on-galaxy-z-fold-7.md
 - https://www.gamespot.com/articles/two-grand-theft-auto-games-are-leaving-netflixs-game-library-soon/1100-6527923/ · cited in .pool-work/state/blocked.json, research/01-windows-pc-games-on-galaxy-z-fold-7.md
+- https://www.igorslab.de/en/directx-12-agility-sdk-1-619-introduces-shader-model-6-9-microsoft-is-bringing-modern-gpu-features-out-of-preview-and-into-everyday-use/ · cited in research/vulkan/sources.md
 - https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-how-to-get-the-echo-gem/ · cited in research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md
 - https://www.linuxtoday.com/blog/wine-11-22-adds-avx-support-on-arm64-fixes-34-bugs/ · cited in .pool-work/state/blocked.json, research/09-gemini-fact-check-of-report-08.md
-- https://www.mi.com/global/support/faq/details/KA-257004/ · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md
 - https://www.mobygames.com/game/26246/nfl-street-2/ · cited in .pool-work/state/blocked.json, research/01-windows-pc-games-on-galaxy-z-fold-7.md
 - https://www.neogaf.com/threads/n64recomp-the-future-of-game-preservation.1670628/ · cited in .pool-work/state/blocked.json, research/04-native-arm64-builds-vs-avx-translation.md
 - https://www.newegg.com/p/232-015M-00044 · cited in .pool-work/state/blocked.json, research/fps/notes/device-cooling-charging.md
@@ -129,18 +129,17 @@ These sites refuse automated checks; the page may well still work in a browser.
 - https://www.softpedia.com/get/Gaming-Related/GTA-5-Graphics-Tweak.shtml · cited in .pool-work/state/blocked.json, research/fps/notes/gtav-settings.md
 - https://www.techarp.com/reviews/samsung-galaxy-z-fold-8-performance · cited in .pool-work/state/blocked.json, research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md
 - https://www.technetbooks.com/2025/10/samsung-galaxy-zfold-7-review-thinner.html · cited in research/13-banana-native/sources.md
-- https://www.techpowerup.com/346810/microsoft-intros-directx-12-shader-model-6-9-and-new-direct3d-12-improvements · cited in research/vulkan/sources.md
-- https://www.techpowerup.com/354704/nintendo-dmca-notice-takes-down-144-switch-modchip-firmware-repos-on-github · cited in research/05-day-one-system-for-new-recompilations.md
-- https://www.techpowerup.com/download/qualcomm-snapdragon-x-graphics-drivers · cited in research/adreno-830/notes/verification/stock-driver.verify.md
 - https://www.techrepublic.com/article/news-android-17-qpr2-pixel-customization-update/ · cited in .pool-work/state/blocked.json, research/adreno-830/notes/horizon.md
-- https://www.trustedreviews.com/reviews/asus-rog-phone-9-pro-edition · cited in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/08-claims-ledger.md, research/fps/notes/device-cooling-charging.md, research/fps/notes/verification/device-cooling-charging.verify.md
+- https://www.trustedreviews.com/reviews/asus-rog-phone-9-pro-edition · cited in .pool-work/state/blocked.json, research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/08-claims-ledger.md, research/fps/notes/device-cooling-charging.md
 - https://www.winehq.org/?announce=latest+ · cited in .pool-work/state/blocked.json, research/13-wine-proton/01-deep-research-report.md
 - https://zelda.fandom.com/wiki/Navi · cited in research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md
 
-## Not checked: robots.txt asks crawlers not to (49)
+## Not checked: robots.txt asks crawlers not to (51)
 
 - http://www.allaboutcookies.org · cited in .pool-work/snapshots/samsung-security-bulletin.txt
+- https://bugs.dolphin-emu.org/projects/emulator · cited in expert/dolphin/09-testing-debugging-tools.md
 - https://electronics.alibaba.com/question/samsung-bootloader-unlock-reality-check-step-by-step-guide · cited in research/13-banana-native/sources.md
+- https://eprints.soton.ac.uk/439709/1/tus_accepted_paper.pdf · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md
 - https://g2a.com/news/upcoming-game-releases/ea-sports-madden-nfl-27-guide · cited in research/01-windows-pc-games-on-galaxy-z-fold-7.md
 - https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/graphics-kernel/-/raw/gfx-kernel.lnx.15.0.r1-rel/adreno_ringbuffer.c · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/L2-the-runners-gpu-clock-floor.md
 - https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/graphics-kernel/-/raw/gfx-kernel.lnx.15.0.r1-rel/kgsl_pwrctrl.c · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/L2-the-runners-gpu-clock-floor.md
@@ -162,12 +161,12 @@ These sites refuse automated checks; the page may well still work in a browser.
 - https://phonedb.net/index.php?m=device&id=25070&c=samsung_sm-f966u1_galaxy_z_fold7_5g_uw_dual_sim_td-lte_us_512gb__samsung_q7 · cited in research/10-gemini-fact-check-of-research-archive.md
 - https://recomphub.com/games/the-legend-of-zelda-majora-s-mask · cited in research/03-running-recompiled-ports-and-open-questions.md
 - https://researchrepository.ul.ie/server/api/core/bitstreams/3cd61860-5003-47f0-aea4-22f614007923/content · cited in research/fps/notes/gap-power-budget.md
-- https://shattered.io/zelda-ocarina-of-time-remake-android-25-30-fps-bananative-2026/ · cited in research/fps/notes/ocarina-measurements.md
 - https://support.rockstargames.com/articles/5IxfVX33w3X8fKooGKswfj/gtav-title-update-1-71-notes-ps5-ps4-xbox-series-x-or-s-xbox-one-pc-enhanced · cited in research/fps/notes/cross-framegen-upscaling.md
 - https://tweakers.net/downloads/79172/proton-110-3.html · cited in research/09-gemini-fact-check-of-report-08.md
 - https://vulkan.gpuinfo.org/displayreport.php?id=40499 · cited in research/05-day-one-system-for-new-recompilations.md
 - https://vulkan.gpuinfo.org/vulkansupport.php · cited in research/05-day-one-system-for-new-recompilations.md
 - https://www.facebook.com/groups/1538411606995698/posts/2181046756065510 · cited in research/adreno-830/notes/emulator-ecosystem.md
+- https://www.samflux.com/2026/04/samsung-galaxy-z-fold-7-review-2026.html · cited in research/01-windows-pc-games-on-galaxy-z-fold-7.md
 - https://www.sciencedirect.com/science/article/abs/pii/S1359431110002498 · cited in research/12-fold7-heat-fix/sources.md, research/12-fold7-heat-fix/evidence/W11-hidden-heat-sources-and-cooling-down.md
 - https://www.sogi.com.tw/articles/reviews-samsung-galaxy-z-fold7/6265872 · cited in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/notes/device-fold7-thermal-envelope.md, research/fps/notes/verification/device-fold7-thermal-envelope.verify.md
 - https://www.threads.com/@meta.ai/post/DerVvlrgNwR · cited in research/13-banana-native/design-patterns-and-engines/sources.md
@@ -189,13 +188,14 @@ These sites refuse automated checks; the page may well still work in a browser.
 - https://xdaforums.com/t/unlocked-firmware-available.4765869/ · cited in research/13-banana-native/sources.md
 - https://zhuanlan.zhihu.com/p/25395475643 · cited in research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md
 
-## Errors (4)
+## Errors (5)
 
 The server did not answer properly this time; checked again next month.
 
 - https://blog.csdn.net/gitblog_01003/article/details/168135619 · cited in research/10-gemini-fact-check-of-research-archive.md
 - https://bugs.winehq.org/rest/bug · cited in research/13-wine-proton/sources.md
 - https://fauxvkdb.canonspike.com/report/N.json · cited in research/adreno-830/notes/verification/stock-driver.verify.md
+- https://nostr.com/npub1cppa6rw8av0n2zjc6yarum7k0nmtkka4d7qas3ndy0sqpjfz9u0sx9e7uy · cited in research/09-gemini-fact-check-of-report-08.md
 - https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDEO_ID&format=json · cited in research/fps/notes/gtav-measurements.md
 
 ## Cites a copy, not the project (2)
@@ -261,4 +261,4 @@ The file was moved, renamed or deleted since the research quoted it.
 - whitebelyash/mesa-tu8: `src/util/00-mesa-defaults.conf` on master · quoted in research/adreno-830/notes/verification/silicon-architecture.verify.md
 - whitebelyash/mesa-unified: `gen8/src/freedreno/common/freedreno_devices.py` on turnip · quoted in research/adreno-830/notes/verification/silicon-architecture.verify.md
 
-1087 checked pages open normally.
+1091 checked pages open normally.

@@ -8,6 +8,10 @@
 
 ## Releases
 
+- [**v27.0.0-R4-patch**](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v27.0.0-R4-patch) “Turnip v27.0.0-R4-patched” · 13 Dec 2026 · 1 file
+  - A7xx — RE Engine & A7xx gen1 RE Engine workarounds (A7xx gen1) by (Hugo and Nandinho): \\- experimental AtomicInt64 emulation and compute fixes for Resident Evil Requiem, PRAGMATA, and Monster Hunter Stories 3. \\- Mesa MR !45752 (A7xx gen1 / A725) by Danylo Piliaiev: fixes hangs/rendering issues in …
+- [**v27-r4**](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v27-r4) “Turnip Gen8 V41 / Turnip v27.0.0-R4” · 13 Dec 2026 · 5 files
+  - V41 / v27-R4 build from upstream mesa https://gitlab.freedesktop.org/mesa/mesa Vulkan Version 1.4.370
 - [**v886.6**](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v886.6) “Qualcomm driver v886.6” · 24 Nov 2026 · 1 file
   - Qualcomm Driver v886.6 for Adreno A7xx (android 13 or newer) Credits to OnickerMeow and Hugo
 - [**v891.17**](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v891.17) “Qualcomm driver v891.17” · 24 Nov 2026 · 1 file
@@ -22,12 +26,8 @@
   - Qualcomm Driver v891.11 for Adreno A8xx extracted from Xiaomi sources Credits to OnickerMeow
 - [**v27.0.0-R1**](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v27.0.0-R1) “Turnip Gen8 V38 / Turnip v27.0.0-R1” · 19 Oct 2026 · 4 files
   - V38 build from: https://github.com/whitebelyash/mesa-unified/tree/turnip/gen8 + mesa Upstream for A8xx GPUs ( a840, a830, a829, a825, 810) V38 patched with Winnative patchs/hacks https://github.com/WinNative-Emu/Drivers/tree/main/patches https://github.com/Vauzi-17/710/tree/experiment/patches mesa …
-- [**gamesir**](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/gamesir) “Gamesir Turnip Drivers (Rutabaga)” · 14 Oct 2026 · 1 file
-  - Turnip drivers extracted from Gamehub, compatible with a6xx / a7xx / a8xx (and with 8Gen6 support) It seems to have fixes for some PC games like Uncharted / Cyberpunk / Spiderman.
 - [**v891.7**](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v891.7) “Qualcomm Driver v891.7” · 5 Oct 2026 · 1 file
   - Qualcomm Driver v891.7 for Adreno A8xx extracted from Honor Firmware.
-- [**v863.1\_a7xx**](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v863.1_a7xx) “Qualcomm Driver v863.1” · 23 May 2026 · 1 file
-  - Qualcomm Driver v863.1 for Adreno A7xx, And A6xx extracted from Quest Ray-Ban Display
 
 ## Pull requests and issues the research follows
 
@@ -47,4 +47,4 @@ Reports, not facts: what users or developers say, unchecked.
 
 The latest commit that touched each file on its branch.
 
-- [`CREDITS.md` on A8xx](https://github.com/StevenMXZ/Adreno-Tools-Drivers/blob/A8xx/CREDITS.md): 12 Dec 2026 “turnip: build A7xx, A7xx OneUI, A8xx, A8xx Patched and Unified” · quoted in research/fps/notes/ocarina-adreno830-driver-mesh.md, research/turnip-adreno830/sources.md
+- [`CREDITS.md` on A8xx](https://github.com/StevenMXZ/Adreno-Tools-Drivers/blob/A8xx/CREDITS.md): 13 Dec 2026 “turnip: add A7xx gen1 MR !45752 and RE Engine A6xx/A7xx workarounds” · quoted in research/fps/notes/ocarina-adreno830-driver-mesh.md, research/turnip-adreno830/sources.md

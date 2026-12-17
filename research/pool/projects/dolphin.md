@@ -44,6 +44,8 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#15117](https://github.com/dolphin-emu/dolphin/pull/15117) “Increase fast forward speed limit range to 400%” · open 15 Dec 2026 · matches "Android"
+- [#15107](https://github.com/dolphin-emu/dolphin/pull/15107) “Android: Adjust custom RTC date picker end year to 2099 to match GameCube and Qt UI.” · open 13 Dec 2026 · matches "Android"
 - [#14721](https://github.com/dolphin-emu/dolphin/pull/14721) “Android: Set refresh rate to match the game” · open 8 Dec 2026 · matches "Android"
 - [#14561](https://github.com/dolphin-emu/dolphin/pull/14561) “Android: Improve NAND import progress dialog” · open 8 Dec 2026 · matches "Android"
 - [#15100](https://github.com/dolphin-emu/dolphin/pull/15100) “Nextgen/android ci baseline” · closed 7 Dec 2026 · matches "Android"
