@@ -136,6 +136,18 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The fed heap in place stands alone, and geometry in place only where it can be, version 1.4.24: patch 0109 (17 Dec 2026)
+
+**Why.** Runner f7.5's final patches 0008 and 0009 ([kit/xbox-series/runner/README.md](../xbox-series/runner/README.md)) changed two of the switches 1.4.22 describes. This version corrects two preset texts and two notes; steps 1 and 2 of direct memory, back-pressure, the card heaps and the windows stay as they were.
+
+**What changes,** in the game's page › its ⋮ menu › Try a set-up (F7 tests) › Variables and launch arguments… › Presets: LARP runners (vodka*.exe, larp*.exe), and swap for any game…:
+
+- **direct memory · the fed graphics heap in place** (`LARP_F7_DIRECT_HEAP=1`) now works alone: `LARP_F7_DIRECT` need not be set, so it can be the only switch of a run. About 174 MB less on paper, not measured. 1 (the preset's) treats what shaders write through the heap as today, and nothing waits. 2, typed by hand under **Add or change variables…**, also tells the runner of each shader write when its submission lands: more exact, but the GPU's queues may wait for each other, so only if 1 shows wrong pictures.
+- **direct memory · streamed geometry in place (last)** (`LARP_F7_DIRECT_PIECES=1`): how much it frees is not known, and may be little. A streamed geometry buffer gets no copy only when it begins on a 64 KB line, is 64 KB or longer and lies on pages the runner can use; every other buffer keeps its copy as before, so the switch only takes copies away. 600 to 770 MB is what all the copies held on 16 Dec, the most it could free, not what to expect. The log's first minute decides: `streamed buffers given no piece, bytes` against `streamed pieces kept with the switch on, bytes`. It still needs `LARP_F7_DIRECT` (1 or 2) and is still the last to try.
+- **The pipeline guard** also knows Turnip F7mem3's own build ID (`d06260a2…`, F7mem2 plus a log of slow GPU submits, imported by hand, with no Driver… entry) stands for F7spill1's, so it keeps `pipelines/`.
+
+**Version:** `versionName` 1.4.24, `versionCode` 53, the same signing key, on top of 0108. Checked: 0001–0109 apply on `c1dc119` with the same tree as the commit the patch was made from. Compiled alone with Kotlin 2.1.21 these pass: `F7EnvRulesTest` (11 tests, the heap and pieces assertions rewritten), `F7GamescopeRulesTest` (26, one more assertion), `F7MemoryRulesTest` (27), `F7GraphicsRulesTest` (15) and `F7HeapRulesTest` (8): 87 tests. Not built; not run on the phone.
+
 ## The F7mem2 driver in the driver menu, version 1.4.23: patch 0108 (17 Dec 2026)
 
 **Why.** Turnip F7mem2 (kit/turnip patch 0004, f7-turnip.yml run 16) is F7mem1k with the driver's spill memory made once at its largest, about 150 MB less in GTA VI's world (kit/turnip/README.md, patch 0004). It must keep the pipelines the game made on F7spill1 and F7mem1k.
@@ -156,6 +168,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 | direct memory, step 2 · loose memory and the game's buffers in place | `LARP_F7_DIRECT=2` | about 650 MB | as step 1; it sets the same variable, so applying it replaces step 1 |
 | direct memory · the fed graphics heap in place | `LARP_F7_DIRECT_HEAP=1` | about 174 MB | `LARP_F7_DIRECT` set too (1 or 2) |
 | direct memory · streamed geometry in place (last) | `LARP_F7_DIRECT_PIECES=1` | 600 to 770 MB | `LARP_F7_DIRECT` set too (1 or 2); missing geometry or a crash |
+
+*Corrected 17 Dec 2026 (1.4.24, above):* the fed heap does not need `LARP_F7_DIRECT`; it works alone. The geometry's 600 to 770 MB is the most it could free, not the expected saving: only buffers that begin on a 64 KB line lose their copy, and how much that frees is not known.
 | slower streaming while the phone swaps (back-pressure) | `LARP_F7_BACKPRESSURE=1` | none: not a memory saver | runner f7.5; slower loading, or no effect at all |
 | card heaps of 32 MB (less empty space) | `LARP_CARD_HEAP_MB=32` | 0.1 to 0.3 GB | runner f7.5; more heaps (allowed 8 to 64) |
 | copies of loose memory cut on 1 MB (the riskier one) | `LARP_F7_WINDOW_KB=1024` | not estimated: smaller copies of memory the game touches in small pieces | runner f7.5; up to four times as many windows and mappings, and this game has hit the phone's mapping limit before; 2048 is the milder step (type it by hand) |
