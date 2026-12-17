@@ -1,0 +1,238 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 06:12:32 +0000
+Subject: [PATCH] tu: a census of each shader's registers, waves and private
+ memory
+
+On the Fold 7 (Adreno 830, Banners-AIO v27.0.0-20261215-r2, a Direct3D 12
+game under VKD3D-Proton) two compute programs took about 700 of the
+800-950 ms of each frame, one dispatch each, and the game's shaders held
+240-396 MB of private memory with layouts up to 4,096 B a fiber. What the
+driver made of those shaders is in ir3's records but nowhere in a log.
+
+Write it to turnip-memory.log (patch 0003's file):
+- at upload (also for shaders loaded from the pipeline cache, whose ir3
+  records are cached with them), each shader that has private-memory
+  stores or loads, uses private memory, gets 4 waves a core or fewer, or
+  has 4,096 instructions or more: stage, the first 8 bytes of its cache
+  key, instructions, loops, full and half registers, waves a core,
+  private stores and loads (components), private memory a fiber and its
+  layout, sync waits and their stall estimates, constlen, branch stack,
+  and for compute the workgroup size and shared memory;
+- at compute pipeline creation, the same once per shader when the
+  module carries a debug name (VKD3D-Proton names its modules with the
+  shader's 16-digit hash under VKD3D_CONFIG=debug_utils), so a program
+  named by its hash elsewhere can be found;
+- a totals line every 500 shaders.
+
+TU_F7_SHADER_CENSUS=0 turns it off and 2 logs every shader;
+TU_F7_SHADER_CENSUS_MAX caps the lines (default 4000). Nothing else
+changes: no compile option, cache key or binary.
+---
+ src/freedreno/vulkan/tu_pipeline.cc |  24 ++++++
+ src/freedreno/vulkan/tu_shader.cc   | 118 ++++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_shader.h    |   7 ++
+ 3 files changed, 149 insertions(+)
+
+diff --git a/src/freedreno/vulkan/tu_pipeline.cc b/src/freedreno/vulkan/tu_pipeline.cc
+index 86a446b..046097a 100644
+--- a/src/freedreno/vulkan/tu_pipeline.cc
++++ b/src/freedreno/vulkan/tu_pipeline.cc
+@@ -15,9 +15,12 @@
+ #include "spirv/nir_spirv.h"
+ #include "util/mesa-blake3.h"
+ #include "util/shader_stats.h"
++#include "util/set.h"
++#include "util/simple_mtx.h"
+ #include "util/u_debug.h"
+ #include "vk_nir.h"
+ #include "vk_pipeline.h"
++#include "vk_shader_module.h"
+ #include "vk_render_pass.h"
+ #include "vk_util.h"
+ #include "vk_nir_lower_descriptor_heaps.h"
+@@ -5227,6 +5230,27 @@ tu_compute_pipeline_create(VkDevice device,
+ 
+    v = shader->variant;
+ 
++   /* F7 (kit/turnip patch 0007): name the compute shader by its module's
++    * debug name (VKD3D-Proton's shader hash under VKD3D_CONFIG=debug_utils),
++    * once per shader.
++    */
++   if (stage_info->module != VK_NULL_HANDLE) {
++      VK_FROM_HANDLE(vk_shader_module, f7_module, stage_info->module);
++      if (f7_module->base.object_name) {
++         static simple_mtx_t f7_mtx = SIMPLE_MTX_INITIALIZER;
++         static struct set *f7_named = NULL;
++         simple_mtx_lock(&f7_mtx);
++         if (!f7_named)
++            f7_named = _mesa_pointer_set_create(NULL);
++         bool f7_new = f7_named && !_mesa_set_search(f7_named, shader);
++         if (f7_new)
++            _mesa_set_add(f7_named, shader);
++         simple_mtx_unlock(&f7_mtx);
++         if (f7_new)
++            tu_f7_shader_census(shader, f7_module->base.object_name);
++      }
++   }
++
+    tu_pipeline_set_linkage(&pipeline->base.program.link[MESA_SHADER_COMPUTE],
+                            &shader->const_state, v);
+ 
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 4b454f7..f6a86ae 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -3702,6 +3702,122 @@ tu_upload_embedded_samplers(struct tu_cs *cs,
+    return entry.bo->iova + entry.offset;
+ }
+ 
++/* F7 (kit/turnip patch 0007): a census of what each shader asks of the GPU,
++ * from ir3's own records (also kept in the pipeline cache, so pipelines loaded
++ * from it show too): instructions, registers, the waves a core can keep for it,
++ * private-memory stores and loads (spills, and arrays kept in private memory)
++ * and the private memory it needs a fiber. Few waves leave the GPU little to
++ * switch to while it waits on memory, and every private-memory access is a
++ * round trip through memory. On the Fold 7 (Adreno 830, 17 Dec, 05:42 UTC run)
++ * two compute programs took about 700 of the 800-950 ms of each frame on one
++ * dispatch each; this names what the driver made of them.
++ *
++ * Written to turnip-memory.log (patch 0003's file): at upload, every shader
++ * that spills, uses private memory, gets 4 waves or fewer, or has 4,096
++ * instructions or more; at compute pipeline creation, every shader whose
++ * module carries a name, once (VKD3D-Proton names modules with the shader's
++ * 16-digit hash under VKD3D_CONFIG=debug_utils). A totals line every 500
++ * shaders. TU_F7_SHADER_CENSUS=0 turns it off, 2 logs every shader;
++ * TU_F7_SHADER_CENSUS_MAX caps the lines (default 4000).
++ */
++static int
++tu_f7_census_env(const char *name, int dflt)
++{
++   const char *e = getenv(name);
++   return e && *e ? atoi(e) : dflt;
++}
++
++static uint32_t tu_f7_census_seen, tu_f7_census_spilled, tu_f7_census_pvt,
++   tu_f7_census_low_waves, tu_f7_census_lines;
++static uint64_t tu_f7_census_spill_ops;
++
++static bool
++tu_f7_shader_notable(const struct ir3_shader_variant *v)
++{
++   return v->info.stp_count || v->info.ldp_count || v->pvtmem_size ||
++          (v->info.max_waves > 0 && v->info.max_waves <= 4) ||
++          v->info.instrs_count >= 4096;
++}
++
++void
++tu_f7_shader_census(const struct tu_shader *shader, const char *name)
++{
++   static int mode = -1, cap = -1;
++   if (p_atomic_read(&mode) < 0) {
++      p_atomic_set(&cap, tu_f7_census_env("TU_F7_SHADER_CENSUS_MAX", 4000));
++      p_atomic_set(&mode, tu_f7_census_env("TU_F7_SHADER_CENSUS", 1));
++   }
++   const struct ir3_shader_variant *v = shader ? shader->variant : NULL;
++   if (!v || p_atomic_read(&mode) <= 0)
++      return;
++
++   const bool upload = name == NULL;
++   if (upload) {
++      const uint32_t seen = p_atomic_inc_return(&tu_f7_census_seen);
++      if (v->info.stp_count || v->info.ldp_count) {
++         p_atomic_inc(&tu_f7_census_spilled);
++         p_atomic_add(&tu_f7_census_spill_ops,
++                      (uint64_t) v->info.stp_count + v->info.ldp_count);
++      }
++      if (v->pvtmem_size)
++         p_atomic_inc(&tu_f7_census_pvt);
++      if (v->info.max_waves > 0 && v->info.max_waves <= 4)
++         p_atomic_inc(&tu_f7_census_low_waves);
++      if (seen == 1 || seen % 500 == 0)
++         tu_f7_mem_log("shader census: %u shaders so far, %u of them with "
++                       "private-memory stores or loads (%llu in all, in "
++                       "components), %u with private memory, %u with 4 waves "
++                       "a core or fewer (TU_F7_SHADER_CENSUS=%d)",
++                       seen, p_atomic_read(&tu_f7_census_spilled),
++                       (unsigned long long) p_atomic_read(&tu_f7_census_spill_ops),
++                       p_atomic_read(&tu_f7_census_pvt),
++                       p_atomic_read(&tu_f7_census_low_waves),
++                       p_atomic_read(&mode));
++      if (p_atomic_read(&mode) < 2 && !tu_f7_shader_notable(v))
++         return;
++   }
++
++   const uint32_t line = p_atomic_inc_return(&tu_f7_census_lines);
++   const int max_lines = p_atomic_read(&cap);
++   if (max_lines >= 0 && line > (uint32_t) max_lines) {
++      if (line == (uint32_t) max_lines + 1)
++         tu_f7_mem_log("shader census: the cap of %d lines is reached "
++                       "(TU_F7_SHADER_CENSUS_MAX); totals lines go on",
++                       max_lines);
++      return;
++   }
++
++   char key[17] = "-";
++   if (shader->base.key_data && shader->base.key_size >= 8) {
++      const uint8_t *k = (const uint8_t *) shader->base.key_data;
++      for (unsigned i = 0; i < 8; i++)
++         snprintf(key + 2 * i, 3, "%02x", k[i]);
++   }
++
++   char cs[96] = "";
++   if (v->type == MESA_SHADER_COMPUTE || v->type == MESA_SHADER_KERNEL)
++      snprintf(cs, sizeof(cs), ", workgroup %ux%ux%u%s, shared %u B",
++               v->local_size[0], v->local_size[1], v->local_size[2],
++               v->local_size_variable ? " (variable)" : "", v->shared_size);
++
++   tu_f7_mem_log("shader %s %s%s%.40s key %s: %u instructions (preamble %u, "
++                 "%u loops), registers %d full and %d half (vec4), %d waves a "
++                 "core%s, private stores %u and loads %u (components), private "
++                 "memory %u B a fiber (%s), sync waits ss %u sy %u (stall "
++                 "estimate %u and %u), constlen %u, branch stack %u%s",
++                 upload ? "uploaded" : "of compute pipeline",
++                 _mesa_shader_stage_to_abbrev(v->type),
++                 upload ? "" : " named ", upload ? "" : name, key,
++                 v->info.instrs_count, v->info.preamble_instrs_count,
++                 v->info.loops, v->info.max_reg + 1, v->info.max_half_reg + 1,
++                 v->info.max_waves,
++                 v->info.double_threadsize ? " (double size)" : "",
++                 v->info.stp_count, v->info.ldp_count, v->pvtmem_size,
++                 v->pvtmem_per_wave ? "per wave" : "per fiber", v->info.ss,
++                 v->info.sy, v->info.sstall, v->info.systall, v->constlen,
++                 v->branchstack, cs);
++}
++
+ static VkResult
+ tu_upload_shader(struct tu_device *dev,
+                  struct tu_shader *shader)
+@@ -3717,6 +3833,8 @@ tu_upload_shader(struct tu_device *dev,
+       safe_const_binning = safe_const;
+    }
+ 
++   tu_f7_shader_census(shader, NULL);
++
+    uint32_t size = 0;
+    if (v->type == MESA_SHADER_VERTEX)
+       size += TU6_EMIT_VFD_DEST_MAX_DWORDS;
+diff --git a/src/freedreno/vulkan/tu_shader.h b/src/freedreno/vulkan/tu_shader.h
+index a417dd3..4d2ecf9 100644
+--- a/src/freedreno/vulkan/tu_shader.h
++++ b/src/freedreno/vulkan/tu_shader.h
+@@ -137,6 +137,13 @@ struct tu_shader
+    };
+ };
+ 
++/* F7 (kit/turnip patch 0007): log what a shader asks of the GPU to
++ * turnip-memory.log; name is the module's debug name for a compute pipeline,
++ * NULL at upload.
++ */
++void
++tu_f7_shader_census(const struct tu_shader *shader, const char *name);
++
+ struct tu_shader_key {
+    unsigned multiview_mask;
+    uint16_t read_only_input_attachments;
+-- 
+2.43.0
+

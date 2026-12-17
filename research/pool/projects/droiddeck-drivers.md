@@ -8,6 +8,8 @@
 
 ## Releases
 
+- [**DD-Turnip-v1.6.0**](https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.6.0) “DD-Turnip v1.6.0” · 13 Dec 2026 · 5 files
+  - Mesa: 27.0.0-devel @ dbfb907dbf0dcc32f49434c7d4d1ba81876ad280 Recipe: 1b1de9b50f Previous release: DD-Turnip-v1.5.0 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.6.0.zip holds both drivers: \| Path \| Driver \| \|---\|---\| \| android/ …
 - [**DD-Turnip-v1.5.0**](https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.5.0) “DD-Turnip v1.5.0” · 12 Dec 2026 · 5 files
   - Mesa: 27.0.0-devel @ 34f66dd5a0da928427228f93a0c83e8d87718b98 Recipe: 708297def7 Previous release: DD-Turnip-v1.4.2 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.5.0.zip holds both drivers: \| Path \| Driver \| \|---\|---\| \| android/ …
 - [**DD-Turnip-v1.4.2**](https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.4.2) “DD-Turnip v1.4.2” · 9 Dec 2026 · 5 files
@@ -26,8 +28,6 @@
   - Mesa: 27.0.0-devel @ 15c6fd6181711ab13fe71fe711085287027f80df Recipe: 27d6917cf4 Previous release: DD-Turnip-v1.0.0 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.1.0.zip holds both drivers: \| Path \| Driver \| \|---\|---\| \| android/ …
 - [**DD-Turnip-v1.0.0**](https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.0.0) “DD-Turnip v1.0.0” · 26 Nov 2026 · 5 files
   - Mesa: 27.0.0-devel @ edce88a39ed49284ad18b2745eb1b592fd5d0440 Recipe: 87afeda858 Previous release: DD-Turnip-v0.9.1 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.0.0.zip holds both drivers: \| Path \| Driver \| \|---\|---\| \| android/ …
-- [**DD-Turnip-v0.9.1**](https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v0.9.1) “DD-Turnip v0.9.1” · 21 Nov 2026 · 3 files
-  - Mesa: 27.0.0-devel @ 0c418c5054a1223668c73614227c5f4cb67addaf Recipe: ac34abe140 Previous release: DD-Turnip-v0.9.0 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v0.9.1.zip holds both drivers: \| Path \| Driver \| \|---\|---\| \| android/ …
 
 ## Merged in the last 30 days that match our words
 

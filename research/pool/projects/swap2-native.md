@@ -8,6 +8,8 @@
 
 ## Releases
 
+- [**v0.2.5-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.5-beta) “Swap2-Native 0.2.5-beta” · 13 Dec 2026 · pre-release · 3 files
+  - Less memory and fewer stalls on Adreno, an Occlusion culling option, and a simpler overlay. Swap2-Turnip 0.1.2 is out alongside it. With that driver, Zelda: Ocarina of Time is no longer closed for memory when it enters Kokiri Forest. Install over 0.2.4.1-beta. Games, packs, mods and saves are kept. …
 - [**v0.2.4.1-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.4.1-beta) “Swap2-Native 0.2.4.1-beta” · 9 Dec 2026 · pre-release · 3 files
   - Swap2-Native 0.2.4.1-beta A fix for 0.2.4-beta's shader translator. In Pokémon Pokopia the scenery drew dark blue or black, and Hyrule Warriors: Age of Imprisonment was hit as well. Install over 0.2.4-beta. Games, packs, mods and saves are kept, and the games are not prepared again. Each game …
 - [**v0.2.4-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.4-beta) “Swap2-Native 0.2.4-beta” · 8 Dec 2026 · pre-release · 3 files
@@ -26,8 +28,6 @@
   - Swap2-Native 0.2.0-beta Five more Switch 2 games boot, Zelda: Ocarina of Time draws its grass and gets faster, and a new graphics menu offers four upscalers with a level, plus grass and fog options. Install over 0.1.9.3-beta. Games, packs, mods and saves are kept. The shaders change: each game …
 - [**v0.1.9.3-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.1.9.3-beta) “Swap2-Native 0.1.9.3-beta” · 17 Nov 2026 · pre-release · 3 files
   - Swap2-Native 0.1.9.3-beta Swap2-Native now speaks the Switch 2's 16 languages, works with a controller from the library to the in-game panel, has a redesigned in-game panel, and offers a frame rate cap in every game. Install over 0.1.9.1-beta (or any 0.1.5-beta and later). Games, packs, mods and …
-- [**v0.1.9.1-beta**](https://github.com/mamcjr/Swap2-Native/releases/tag/v0.1.9.1-beta) “Swap2-Native 0.1.9.1-beta” · 17 Nov 2026 · pre-release · 3 files
-  - Swap2-Native 0.1.9.1-beta Zelda: Ocarina of Time can run at 30 fps in its heaviest scenes, and every game can be played in your language. Install over 0.1.8.9-beta (or any 0.1.5-beta and later). Games, packs, mods and saves are kept. The shaders do not change. New · Mesh geometry (Game settings › …
 
 ## Issues and pull requests that match our questions
 
@@ -40,6 +40,6 @@ Reports, not facts: what users or developers say, unchecked.
 
 The latest commit that touched each file on its branch.
 
-- [`dm/games/0400486024DEC000/README.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md): 8 Dec 2026 “Swap2-Native 0.2.4-beta” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/ocarina-measurements.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/fps/notes/verification/ocarina-measurements.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md
-- [`docs/reference/memory.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md): 8 Dec 2026 “Swap2-Native 0.2.4-beta” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md
-- [`docs/reference/nvn-objects.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md): 8 Dec 2026 “Swap2-Native 0.2.4-beta” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md
+- [`dm/games/0400486024DEC000/README.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md): 13 Dec 2026 “Swap2-Native 0.2.5-beta: Asterwake memory and mesh ideas, Banana / peanuts texture and occlusion …” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/ocarina-measurements.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/fps/notes/verification/ocarina-measurements.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md
+- [`docs/reference/memory.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md): 13 Dec 2026 “Swap2-Native 0.2.5-beta: Asterwake memory and mesh ideas, Banana / peanuts texture and occlusion …” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md
+- [`docs/reference/nvn-objects.md` on main](https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md): 13 Dec 2026 “Swap2-Native 0.2.5-beta: Asterwake memory and mesh ideas, Banana / peanuts texture and occlusion …” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md

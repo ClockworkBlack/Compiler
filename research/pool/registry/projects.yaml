@@ -387,8 +387,20 @@ projects:
       - "crates/larp-loader/src/console_insn.rs: the title zeroes memory with clzero loops, patched into the runner's own thunks only on hosts without CLZERO; v0.8.5 never reads eight LARP_ variables the owner's container sets, and has no single-copy memory mode (staged WLD67, WLD69)."
       - "Memory switches in 0.8.5 the container had never set, read on 16 Dec 2026 (staged MRD6, MRD7): LARP_MEM_LOG, LARP_HOST_RAM_FLOOR_MB, LARP_HEAP_DIRECT, LARP_OBJECT_DIRECT, LARP_HEAP_GROW_ONE, LARP_UPLOAD_ARENA_AHEAD, LARP_MIPS_READ_POOL and the title's [untested] keys in settings.ini; issue 147 gives about 4.8 GB as the open world's floor on a GTX 1050 Ti 4 GB with everything low."
       - "crates/larp-gpu/src/cardmem.rs and pager.rs: it goes by Direct3D's video memory budget (or --card-budget where lower) as a target, thins far textures by a pressure level, and holds streamed memory twice, in the arena and on the card; on Turnip that budget is use plus 0.9 of free memory, so it never acts (staged WLD99, WLD100, 16 Dec 2026)."
+      - "Read on 17 Dec 2026 (staged MRD89): v0.8.5 already has the mesh switches LARP_MESH_EMU_COMPACT (off; =1 compacts the primitive stream to indexed draws), LARP_MESH_PRUNE_OUTPUTS (off; =1 drops outputs the pixel shader does not read), LARP_MESH_EMU_BATCH (on), LARP_MESH_SCOPED_BARRIERS; LARP_MESH_EMU_INDEXED and LARP_MESH_FAST are off under Wine. lower.rs trusts a host whose subgroups are [32, 64] to run WaveSize(32) and uses its own 32-in-64 partition only when the minimum is 64. Neither v0.8.5 nor v0.8.8 has LumeGX's no-ray-tracing lighting guards (LARP_RT_MISS_SCALE, LARP_RT_FINITE, LARP_ALIAS_CLEAR_UAV). Issue 128 (RX 5700 XT, no DXR): white speckles and grain; a reporter says it clears after a history reset and returns in seconds [report]."
     keywords: [vodka, legacy, nomesh, mesh emulation, clzero, LARP_MESH_EMU_MB, stream-budget, card-budget]
     why: "The runner on the phone. A new tag means a decision: move the F7 runner build to it, or stay (kit/xbox-series/runner/README.md)."
+
+  - id: lumegx-rdna1
+    name: LumeGX RDNA 1 (a larp fork for AMD cards without ray tracing or mesh shaders)
+    forge: github
+    repo: gabztoo/LumeGX-RDNA1
+    tier: b
+    known: {release: none, note: "History read to 2026-12-16 (404 commits) on 17 Dec 2026."}
+    learned:
+      - "Its fixes for hosts without ray queries (read 17 Dec 2026, staged MRD89): LARP_RT_MISS_SCALE (0.25: the reflection of rays that miss, which all do there and bring the sky), LARP_RT_FINITE (2c08d46: Inf and NaN texels written black before the spatial filter and temporal resolve spread them into blocks), LARP_SCREEN_PROBES_TRACE and LARP_RT_PROBE_SWEEP (the screen probes' images), the #4307 discard clear of pooled targets (2301dba) and LARP_ALIAS_CLEAR_UAV (5725c55, b161da8: on by default on a shared pool without ray tracing; dark blocks over water gone, seen on an RX 5700 XT). Its own claims, on AMD hardware [other]."
+    keywords: [LARP_RT_MISS_SCALE, LARP_RT_FINITE, LARP_ALIAS_CLEAR_UAV, screen probes, RayMiss, speckle, NaN]
+    why: "The fork with the most work on the phone's case (no ray tracing, emulated mesh shaders): a fix there is a candidate port for the F7 runner (kit/xbox-series/runner)."
 
   - id: larp
     name: LARP (runs a console build of a game on Windows)

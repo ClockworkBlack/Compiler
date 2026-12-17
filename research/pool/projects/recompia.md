@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v0.25.5**](https://github.com/Dittobyte/Recompia/releases/tag/v0.25.5) “Recompia 0.25.5 (build C: Caladrius Hotfix a5)” · 15 Dec 2026 · 6 files
+  - Update: press Update in the launcher. On game 2.0.1a, also press Set up again once (new hook sites; saves and shaders are kept, no shader is rebuilt). Fixed (Launcher) · Before The Copycat Challenge timed-event toggle used April 2, 2026, the event's end date, so the challenge did not start. · Now …
 - [**v0.25.4**](https://github.com/Dittobyte/Recompia/releases/tag/v0.25.4) “Recompia 0.25.4 (build C: Cyclops Hotfix a4)” · 12 Dec 2026 · 6 files
   - Update: press Update in the launcher, then Set up again once (new hook sites; saves and shaders are kept, no shader is rebuilt). Fixed · Mods on game 3.0.0: before, the launcher planned every Modtopia mod's hook points for game 2.0.1, so on 3.0.0 Set up refused them all (setup.log) and a mod made …
 - [**v0.25.3**](https://github.com/Dittobyte/Recompia/releases/tag/v0.25.3) “Recompia 0.25.3 (build C: Cerberus Hotfix a3)” · 11 Dec 2026 · 6 files
@@ -24,8 +26,6 @@
   - World server (co-op v3) tester build 4. For the tester team only; this is not a release. What this build is One world runs on a server program. Every player is a full player: there is no host and no visitor. The server keeps the world, every player's bag, money and position, and saves it all. How …
 - [**world-server-test-3**](https://github.com/Dittobyte/Recompia/releases/tag/world-server-test-3) “World server tester build 3” · 9 Dec 2026 · pre-release · 3 files
   - World server (co-op v3) tester build 3. For the tester team only; this is not a release. What this build is One world runs on a server program. Every player is a full player: there is no host and no visitor. The server keeps the world, every player's bag, money and position, and saves it all. How …
-- [**world-server-test-2**](https://github.com/Dittobyte/Recompia/releases/tag/world-server-test-2) “World server tester build 2” · 9 Dec 2026 · pre-release · 3 files
-  - World server (co-op v3) tester build 2. For the tester team only; this is not a release. What this build is One world runs on a server program. Every player is a full player: there is no host and no visitor. The server keeps the world, every player's bag, money and position, and saves it all. How …
 
 ## Pull requests and issues the research follows
 
@@ -41,6 +41,4 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
-- [#1289](https://github.com/Dittobyte/Recompia/issues/1289) “Android: game exits by itself about 2 s after start on 3.0.0 (no crash), OnePlus 15” · open 11 Dec 2026 · matches adreno-830, qualcomm-driver
-- [#1188](https://github.com/Dittobyte/Recompia/issues/1188) “Game crash after reaching below hyrule castle in the beginning and crash just looped.” · open 5 Dec 2026 · matches heat
-- [#965](https://github.com/Dittobyte/Recompia/issues/965) “\[Android\] Allow importing and selecting custom Vulkan drivers on Mali GPUs” · open 28 Nov 2026 · matches qualcomm-driver
+- [#1289](https://github.com/Dittobyte/Recompia/issues/1289) “Android: game exits by itself about 2 s after start on 3.0.0 (no crash), OnePlus 15” · open 15 Dec 2026 · matches adreno-830, qualcomm-driver

@@ -1,0 +1,246 @@
+From bd0af0dbc19525c38895dc26872a683cce395fa6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 18:07:49 +0000
+Subject: [PATCH] tu: say whether each compute pipeline's shader was loaded or
+ compiled
+
+---
+ src/freedreno/vulkan/tu_pipeline.cc |   6 +
+ src/freedreno/vulkan/tu_shader.cc   | 163 ++++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_shader.h    |  11 ++
+ 3 files changed, 180 insertions(+)
+
+diff --git a/src/freedreno/vulkan/tu_pipeline.cc b/src/freedreno/vulkan/tu_pipeline.cc
+index 3010de7479b..aede196f404 100644
+--- a/src/freedreno/vulkan/tu_pipeline.cc
++++ b/src/freedreno/vulkan/tu_pipeline.cc
+@@ -5172,6 +5172,8 @@ tu_compute_pipeline_create(VkDevice device,
+    }
+ 
+    char *nir_initial_disasm = NULL;
++   /* F7 (kit/turnip patch 0009): 0 memory, 1 disk cache, 2 compiled. */
++   const int f7_source = shader ? (application_cache_hit ? 0 : 1) : 2;
+ 
+    if (!shader) {
+       if (flags &
+@@ -5205,6 +5207,10 @@ tu_compute_pipeline_create(VkDevice device,
+ 
+    pipeline_feedback.duration = os_time_get_nano() - pipeline_start;
+ 
++   /* F7 (kit/turnip patch 0009): where the shader came from. */
++   tu_f7_pipeline_cache_verdict(dev, cache, shader, f7_source,
++                                pipeline_feedback.duration);
++
+    if (creation_feedback) {
+       *creation_feedback->pPipelineCreationFeedback = pipeline_feedback;
+       if (creation_feedback->pipelineStageCreationFeedbackCount > 0) {
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 894720de6f0..bfadd19f1fd 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -6,10 +6,18 @@
+ #include "tu_shader.h"
+ 
+ #include <initializer_list>
++#include <sys/stat.h>
++#include <sys/prctl.h>
++#include <sys/syscall.h>
++#include <unistd.h>
+ 
+ #include "nir/nir_xfb_info.h"
+ #include "spirv/nir_spirv.h"
+ #include "util/blob.h"
++#include "util/disk_cache.h"
++#ifdef ENABLE_SHADER_CACHE
++#include "util/disk_cache_os.h"
++#endif
+ #include "util/macros.h"
+ #include "util/mesa-blake3.h"
+ #include "util/set.h"
+@@ -3763,6 +3771,161 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+                  v->branchstack, cs);
+ }
+ 
++/* F7 (kit/turnip patch 0009): the pipeline cache verdict.
++ *
++ * On the Fold 7 the same 80,000-instruction compute shaders (the title's
++ * CS_RaytracingResolve_*_Wrapped) were compiled again in every run, 24 to 49 s
++ * each, while 3,527 other pipelines came back in 36 ms or less. VKD3D-Proton
++ * keeps no driver binary in its pipeline blobs while its global pipeline
++ * cache is on, so across runs a binary can only come from Mesa's disk cache,
++ * which Android builds turn off unless MESA_SHADER_CACHE_DISABLE=false, and
++ * which writes on a background thread at the lowest priority. These lines say
++ * which of the three a pipeline's shader came from:
++ *
++ *  - at the first compute pipeline, the disk cache's state: on or off, its
++ *    kind, its last two folders, and how much of its limit is used;
++ *  - every compute shader that was compiled, with its time from entering
++ *    vkCreateComputePipelines and the thread (so the runner's own create
++ *    times, by thread, show which call held the compile); for a compile of
++ *    TU_F7_CACHE_SYNC_MS (default 500) or more, the creating thread waits for
++ *    the disk cache's write queue to drain and then checks the file is there,
++ *    so a long compile is never lost to a quick exit, and the line says
++ *    whether it was written;
++ *  - every load from the disk cache that took 100 ms or more;
++ *  - a totals line every 500 compute pipelines.
++ *
++ * Logging only: nothing here takes part in a cache key. TU_F7_SHADER_CENSUS=0
++ * turns the lines off; TU_F7_CACHE_SYNC_MS=0 turns the wait off.
++ */
++void
++tu_f7_pipeline_cache_verdict(struct tu_device *dev,
++                             struct vk_pipeline_cache *cache,
++                             const struct tu_shader *shader,
++                             int source, int64_t ns)
++{
++   static int mode = -1, sync_ms = -1;
++   static uint32_t first = 0, count[3], total;
++   static uint64_t total_ns[3];
++   if (p_atomic_read(&mode) < 0) {
++      p_atomic_set(&sync_ms, tu_f7_census_env("TU_F7_CACHE_SYNC_MS", 500));
++      p_atomic_set(&mode, tu_f7_census_env("TU_F7_SHADER_CENSUS", 1));
++   }
++   if (p_atomic_read(&mode) <= 0 || source < 0 || source > 2)
++      return;
++
++   struct disk_cache *dc = NULL;
++   if (cache && !cache->skip_disk_cache)
++      dc = cache->disk_cache ? cache->disk_cache : dev->vk.physical->disk_cache;
++
++   if (p_atomic_cmpxchg(&first, 0, 1) == 0) {
++#ifdef ENABLE_SHADER_CACHE
++      if (dc && !dc->path_init_failed && dc->path) {
++         const char *kind = dc->type == DISK_CACHE_SINGLE_FILE ? "single file" :
++                            dc->type == DISK_CACHE_DATABASE ? "database" :
++                            "one file per entry";
++         /* Only the last two folders: the rest names the app's data folder. */
++         const char *tail = dc->path, *p;
++         int slashes = 0;
++         for (p = dc->path + strlen(dc->path); p > dc->path; p--) {
++            if (*p == '/' && ++slashes == 3) {
++               tail = p + 1;
++               break;
++            }
++         }
++         uint64_t used = dc->size ? p_atomic_read(&dc->size->value) : 0;
++         tu_f7_mem_log("pipeline cache: Mesa's disk cache is on (%s, .../%s), "
++                       "%llu of %llu MB used%s; a wait for the disk write "
++                       "after compiles of %d ms or more%s",
++                       kind, tail, (unsigned long long) (used >> 20),
++                       (unsigned long long) (dc->max_size >> 20),
++                       dc->size ? "" : " (size unknown)",
++                       p_atomic_read(&sync_ms),
++                       p_atomic_read(&sync_ms) > 0 ? "" : " is off");
++      } else
++#endif
++      {
++         tu_f7_mem_log("pipeline cache: Mesa's disk cache is OFF (%s): no "
++                       "compiled shader outlives this process unless the app "
++                       "keeps the driver's cache data itself; Android builds "
++                       "need MESA_SHADER_CACHE_DISABLE=false",
++                       !cache ? "no cache" :
++                       cache->skip_disk_cache ? "skipped for this cache" :
++                       "not created");
++      }
++   }
++
++   p_atomic_inc(&count[source]);
++   p_atomic_add(&total_ns[source], ns);
++   const uint32_t n = p_atomic_inc_return(&total);
++   const long long ms = (long long) (ns / 1000000);
++
++   char key[17] = "-";
++   if (shader && shader->base.key_data && shader->base.key_size >= 8) {
++      const uint8_t *k = (const uint8_t *) shader->base.key_data;
++      for (unsigned i = 0; i < 8; i++)
++         snprintf(key + 2 * i, 3, "%02x", k[i]);
++   }
++   const unsigned instrs = shader && shader->variant ?
++      shader->variant->info.instrs_count : 0;
++   /* The thread's Linux name: Wine writes a thread's description (Rust's
++    * thread names, SetThreadDescription) to /proc/<pid>/task/<tid>/comm, up
++    * to 15 bytes, so this names the runner's thread. */
++   char tname[17] = "?";
++   if (source == 2 || ms >= 100) {
++      if (prctl(PR_GET_NAME, tname, 0, 0, 0) != 0)
++         snprintf(tname, sizeof(tname), "?");
++      tname[16] = '\0';
++   }
++
++   if (source == 2) {
++      char disk[96] = "disk cache off";
++#ifdef ENABLE_SHADER_CACHE
++      if (dc && !dc->path_init_failed) {
++         snprintf(disk, sizeof(disk), "disk write queued");
++         if (p_atomic_read(&sync_ms) > 0 && ms >= p_atomic_read(&sync_ms) &&
++             dc->type == DISK_CACHE_MULTI_FILE && shader &&
++             shader->base.key_data) {
++            const int64_t w0 = os_time_get_nano();
++            disk_cache_wait_for_idle(dc);
++            const long long wait_ms =
++               (long long) ((os_time_get_nano() - w0) / 1000000);
++            cache_key ck;
++            disk_cache_compute_key(dc, shader->base.key_data,
++                                   shader->base.key_size, ck);
++            char *fname = disk_cache_get_cache_filename(dc, ck);
++            struct stat st;
++            if (fname && stat(fname, &st) == 0)
++               snprintf(disk, sizeof(disk),
++                        "written to disk (%lld KB) after a %lld ms wait",
++                        (long long) (st.st_size >> 10), wait_ms);
++            else
++               snprintf(disk, sizeof(disk),
++                        "NOT on disk after a %lld ms wait", wait_ms);
++            free(fname);
++         }
++      }
++#endif
++      tu_f7_mem_log("pipeline cache: CS key %s compiled in %lld ms from "
++                    "entering vkCreateComputePipelines, on thread %ld \"%s\" "
++                    "(%u instructions); %s", key, ms,
++                    (long) syscall(SYS_gettid), tname, instrs, disk);
++   } else if (source == 1 && ms >= 100) {
++      tu_f7_mem_log("pipeline cache: CS key %s loaded from the disk cache in "
++                    "%lld ms, on thread %ld \"%s\" (%u instructions)", key,
++                    ms, (long) syscall(SYS_gettid), tname, instrs);
++   }
++
++   if (n % 500 == 0) {
++      tu_f7_mem_log("pipeline cache: %u compute pipelines so far: %u from "
++                    "memory, %u from the disk cache (%llu ms), %u compiled "
++                    "(%llu ms)", n, p_atomic_read(&count[0]),
++                    p_atomic_read(&count[1]),
++                    (unsigned long long) (p_atomic_read(&total_ns[1]) / 1000000),
++                    p_atomic_read(&count[2]),
++                    (unsigned long long) (p_atomic_read(&total_ns[2]) / 1000000));
++   }
++}
++
+ /* F7 (kit/turnip patch 0008): the name line. Patch 0007's name line needed a
+  * debug name on the module, which never reached the driver on the Fold 7 (no
+  * named line in the runs of 17 Dec), and VKD3D-Proton often hands no module at
+diff --git a/src/freedreno/vulkan/tu_shader.h b/src/freedreno/vulkan/tu_shader.h
+index 8f9e42c840f..35b0056ece4 100644
+--- a/src/freedreno/vulkan/tu_shader.h
++++ b/src/freedreno/vulkan/tu_shader.h
+@@ -145,6 +145,17 @@ void
+ tu_f7_shader_name(const struct tu_shader *shader,
+                   const VkPipelineShaderStageCreateInfo *stage_info);
+ 
++/* F7 (kit/turnip patch 0009): say where a compute pipeline's shader came
++ * from (the pipeline cache in memory, Mesa's disk cache, or a compile), and
++ * for a long compile, wait for its disk write and check the file is there.
++ * source: 0 memory, 1 disk, 2 compiled.
++ */
++void
++tu_f7_pipeline_cache_verdict(struct tu_device *dev,
++                             struct vk_pipeline_cache *cache,
++                             const struct tu_shader *shader,
++                             int source, int64_t ns);
++
+ struct tu_shader_key {
+    unsigned multiview_mask;
+    uint16_t read_only_input_attachments;
+-- 
+2.43.0
+

@@ -43,6 +43,8 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#3577](https://github.com/HansKristian-Work/vkd3d-proton/issues/3577) “Navi 14 (RDNA1): compute pipeline creation fails with E\_INVALIDARG, barycentrics unsupported — UI presents but 3D scene never draws” · open 14 Dec 2026 · matches "GTA"
+- [#3575](https://github.com/HansKristian-Work/vkd3d-proton/issues/3575) “Navi 14 (RDNA1): compute pipeline creation fails with E\_INVALIDARG, barycentrics unsupported — UI presents but 3D scene never draws” · closed 14 Dec 2026 · matches "GTA"
 - [#3573](https://github.com/HansKristian-Work/vkd3d-proton/issues/3573) “Workaround meant for UE5 globally disables mesh shaders if there is no bary support ("Mesh shaders are supported, but not barycentrics. …” · open 11 Dec 2026 · matches "mesh"
 - [#1712](https://github.com/HansKristian-Work/vkd3d-proton/issues/1712) “Cyberpunk 2077 2.0 Stuttering performance” · closed 2 Dec 2026 · matches "mesh"
 - [#1298](https://github.com/HansKristian-Work/vkd3d-proton/issues/1298) “Warhammer Darktide Mesh Issues” · closed 30 Nov 2026 · matches "mesh"

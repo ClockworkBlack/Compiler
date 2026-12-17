@@ -39,4 +39,4 @@
 
 The latest commit that touched each file on its branch.
 
-- [`docs/SWITCHES.md` on main](https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md): 12 Dec 2026 “perf(vk): Windows' all-zero check skips the pages nothing touched (after Longshot de091ae29)” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md
+- [`docs/SWITCHES.md` on main](https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md): 14 Dec 2026 “docs: switch lists regenerated (vk\_texture.cpp's lines moved by the zero check's comment)” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md

@@ -6,34 +6,34 @@ Pages the research relies on, read on their tier's schedule. A change lists the 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-- **gn-gtav-legacy-fold7** “Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative” [report] · checked daily · opens, last change 13 Dec 2026
+- **gn-gtav-legacy-fold7** “Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative” [report] · checked daily · opens, last change 16 Dec 2026
   - GameNative's compatibility reports for GTA V Legacy on the Galaxy Z Fold 7
   - *Why:* Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04).
   - https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/
 
-- **gn-fold7** “Will GameNative run on the Samsung Galaxy Z Fold7? 1,251 games tested” [report] · checked daily · opens, last change 13 Dec 2026
+- **gn-fold7** “Will GameNative run on the Samsung Galaxy Z Fold7? 1,256 games tested” [report] · checked daily · opens, last change 16 Dec 2026
   - GameNative's compatibility reports for every game on the Galaxy Z Fold 7
   - https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
 
-- **gn-gtav-enhanced** “Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 167 devices” [report] · checked daily · opens, last change 13 Dec 2026
+- **gn-gtav-enhanced** “Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 167 devices” [report] · checked daily · opens, last change 16 Dec 2026
   - GameNative's compatibility reports for GTA V Enhanced, all devices
   - *Why:* Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3.
   - https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/
 
-- **gn-gtav-legacy** “Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 183 devices” [report] · checked weekly · opens, last change 13 Dec 2026
+- **gn-gtav-legacy** “Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 183 devices” [report] · checked weekly · opens, last change 16 Dec 2026
   - GameNative's compatibility reports for GTA V Legacy, all devices
   - https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/
 
-- **fex-wiki-gtav-enhanced** “Grand Theft Auto V Enhanced - FEX-Emu Wiki” [doc] · checked weekly · opens, last change 5 Dec 2026
+- **fex-wiki-gtav-enhanced** “Grand Theft Auto V Enhanced - FEX-Emu Wiki” [doc] · checked weekly · opens, last change 16 Dec 2026
   - The FEX wiki's page on GTA V Enhanced (rated Unplayable, last edited 18 May 2026)
   - *Why:* The blocker it describes was fixed in vkd3d-proton 3.1 (FPS 04). A new rating or note goes into kit/wine/ENHANCED.md.
   - https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced
 
-- **pcgw-gtav** “Grand Theft Auto V” [report] · checked monthly · opens, last change 5 Dec 2026
+- **pcgw-gtav** “Grand Theft Auto V” [report] · checked monthly · opens, last change 16 Dec 2026
   - PCGamingWiki, GTA V Legacy (community wiki)
   - https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V
 
-- **pcgw-gtav-enhanced** “Grand Theft Auto V Enhanced” [report] · checked monthly · opens, last change 6 Dec 2026
+- **pcgw-gtav-enhanced** “Grand Theft Auto V Enhanced” [report] · checked monthly · opens, last change 16 Dec 2026
   - PCGamingWiki, GTA V Enhanced (community wiki)
   - https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced
 
@@ -50,16 +50,16 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - Which platforms each Switch 2 recompile and runner supports
   - https://nxnative.org/platforms/
 
-- **recompendium-recomps** “Recomps — Recompendium” [report] · checked monthly · opens, last change 5 Dec 2026
+- **recompendium-recomps** “Recomps — Recompendium” [report] · checked monthly · opens, last change 16 Dec 2026
   - Community index of recompiled ports (report 05's day-one list)
   - https://recompendium.com/en/recomps/
 
-- **nfl-street-reborn** “NFL Street Reborn” [doc] · checked weekly · opens, no change seen
+- **nfl-street-reborn** “NFL Street Reborn” [doc] · checked weekly · opens, last change 16 Dec 2026
   - NFL Street Reborn's own site
   - *Why:* STATE: nothing run on the phone yet; `f7 nfl prepare` follows this project's instructions.
   - https://www.nflstreetreborn.com/
 
-- **nfl-street-reborn-blog** “Blog · NFL Street Reborn” [doc] · checked weekly · opens, no change seen
+- **nfl-street-reborn-blog** “Blog · NFL Street Reborn” [doc] · checked weekly · opens, last change 16 Dec 2026
   - NFL Street Reborn's updates and install guides (Windows, macOS, Steam Deck so far)
   - *Why:* A new post can be a new build or a new platform guide. The old how-to-play-online page answered 404 on 3 Dec 2026 (report 02 cites it).
   - https://www.nflstreetreborn.com/blog
@@ -76,7 +76,7 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - Samsung's Performance SDK FAQ
   - https://developer.samsung.com/galaxy-performance/faq.html
 
-- **android-memory-limiter** “Memory Limiter \| Android OS core topics \| Android Open Source Project” [doc] · checked monthly · opens, no change seen
+- **android-memory-limiter** “Memory Limiter \| Android OS core topics \| Android Open Source Project” [doc] · checked monthly · opens, last change 16 Dec 2026
   - Android 17's memory limiter (only after a firmware update, FPS 06)
   - https://source.android.com/docs/core/perf/memory-limiter
 

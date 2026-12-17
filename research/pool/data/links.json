@@ -1,12 +1,12 @@
 {
  "links": {
   "http://www.allaboutcookies.org": {
-   "since": "2026-12-06",
+   "since": "2026-12-16",
    "status": "robots"
   },
   "http://www.apache.org/licenses/LICENSE-2.0": {
    "http": 200,
-   "since": "2026-12-06",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://9to5google.com/2020/12/11/samsung-gamedriver-app-launches-to-boost-gaming-performance-on-select-galaxy-devices/": {
@@ -76,7 +76,7 @@
   },
   "https://allrecomps.com/consoles/xbox-360/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://android-developers.googleblog.com/2025/06/android-16-is-here.html": {
@@ -95,7 +95,7 @@
    "status": "ok"
   },
   "https://android.gadgethacks.com/news/android-linux-terminal-gpu-acceleration-lands-on-pixel-10-with-major-limits/": {
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "blocked"
   },
   "https://android.googlesource.com/kernel/common/+/refs/heads/android15-6.6/arch/arm64/configs/gki_defconfig": {
@@ -479,7 +479,7 @@
   },
   "https://apkpure.com/gamehub/com.xiaoji.egggame/download/6.3.2": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://ar5iv.labs.arxiv.org/html/2012.02328": {
@@ -732,9 +732,8 @@
    "status": "blocked"
   },
   "https://bugs.dolphin-emu.org/projects/emulator": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-16",
+   "status": "robots"
   },
   "https://bugs.winehq.org/rest/bug": {
    "http": 400,
@@ -1513,9 +1512,9 @@
    "status": "ok"
   },
   "https://docs.mesa3d.org/relnotes/26.3.2.html": {
-   "http": 404,
-   "since": "2026-12-04",
-   "status": "gone"
+   "http": 200,
+   "since": "2026-12-15",
+   "status": "ok"
   },
   "https://docs.qualcomm.com/bundle/publicresource/80-78185-2/topics/mobile_best_practices.md": {
    "http": 200,
@@ -1645,9 +1644,8 @@
    "status": "blocked"
   },
   "https://en.androidayuda.com/news/Mobile/Snapdragon-8-Elite-Gen-5:-Qualcomm": {
-   "http": 404,
-   "since": "2026-12-04",
-   "status": "gone"
+   "since": "2026-12-15",
+   "status": "blocked"
   },
   "https://en.gamegpu.com/news/igry/snapdragon-8-elite-zapustil-pc-versiyu-tomb-raider-2013-v-4k-pri-72-fps": {
    "http": 200,
@@ -1781,9 +1779,8 @@
    "status": "ok"
   },
   "https://eprints.soton.ac.uk/439709/1/tus_accepted_paper.pdf": {
-   "http": 401,
-   "since": "2026-12-04",
-   "status": "refused"
+   "since": "2026-12-16",
+   "status": "robots"
   },
   "https://eu.community.samsung.com/t5/galaxy-s25-series/auto-charge-and-discharge-problem-while-quot-pause-usb-pd/td-p/11758505": {
    "final_url": "https://community.samsung.com/uk/conversations/galaxy-s25-series/auto-charge-and-discharge-problem-while-quot-pause-usb-pd/eu_11758505",
@@ -1798,9 +1795,8 @@
    "status": "moved"
   },
   "https://experts.illinois.edu/en/publications/quantifying-process-variations-and-its-impacts-on-smartphones/": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-15",
+   "status": "blocked"
   },
   "https://f-droid.org/en/packages/com.rdevzph.fpsmeter/": {
    "http": 200,
@@ -2014,13 +2010,13 @@
    "status": "gone"
   },
   "https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41314134": {
-   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41314134&sig=a7fe2442b8bdfe930cb9ff3f4fd3fb0abfc71637e7d60b2d3afba9761148436a&aud=forums.anandtech.com&aid=b2812a72a83b7a44d5a449aa5f32744b",
+   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41314134&sig=af5647126ce381fe1b94e15e4913a43a306348667cd3637f1f4b3bbd6c4a6a0a&aud=forums.anandtech.com&aid=9bb752445557019e814e0f4f83d8728b",
    "http": 200,
    "since": "2026-12-04",
    "status": "moved"
   },
   "https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41321442": {
-   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41321442&sig=d6adab2afce3a5c53f51fd4087171420c422f0143eb79c71537bd25aa90d1d69&aud=forums.anandtech.com&aid=0389c60a774ef9fec627046d9fe344ef",
+   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41321442&sig=14e903cb1cf17477005f1da1927af43423684a9a4ca91720615eba8bfc236d74&aud=forums.anandtech.com&aid=6e6ac7b593dec5d9cd71eee64f4b9d04",
    "http": 200,
    "since": "2026-12-04",
    "status": "moved"
@@ -2071,7 +2067,7 @@
   },
   "https://game8.co/articles/latest/30-subtle-changes-you-may-have-missed-in-the-ocarina-of-time-remake-trailer": {
    "http": 202,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "blocked"
   },
   "https://gamebanana.com/mods/737662": {
@@ -2081,12 +2077,12 @@
   },
   "https://gamehelptech.com/enable-bypass-charging-on-samsung-phones/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://gamehelptech.com/snapdragon-8-elite-mesa-turnip-drivers-in-gamehub/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://gamenative.app/": {
@@ -2233,7 +2229,7 @@
   },
   "https://goldcall.co/product/black-shark-magnetic-cooler-6-pro/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://gpuopen.com/amd-fsr-sdk/": {
@@ -2294,62 +2290,62 @@
   },
   "https://heldgames.com/guides/anka-native-switch-2-android": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/eden-setup-guide": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/eden-vs-kenji-nx-vs-citron": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/gamenative-setup-guide": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/lost-odyssey-recompiled": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/recomp-launcher-android": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/recompiled-games-list": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/switch-games-native-apple-android": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/switch-recompiled-games-list": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/turnip-drivers-guide": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/xbox-360-recompilation-rexglue": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://heldgames.com/guides/xbox-360-recompiled-games-list": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://hmc-tech.com/gpus/qualcomm-adreno-830-vs-qualcomm-adreno-530": {
@@ -2373,9 +2369,8 @@
    "status": "ok"
   },
   "https://hothardware.com/news/qualcomm-snapdragon-8-elite-oryon-for-phones": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-16",
+   "status": "blocked"
   },
   "https://hothardware.com/news/snapdragon-8-elite-extreme-gen-6-release": {
    "http": 200,
@@ -2454,7 +2449,7 @@
   },
   "https://infozme.com/phone/samsung-galaxy-z-fold-7/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://innoreviews.com/soc/qualcomm-snapdragon-8-elite": {
@@ -2479,7 +2474,7 @@
   },
   "https://jacobg44.sg-host.com/blog/thanksgiving-roster-update": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://jqjo.com/2026-12-02/us/technology/en/Peanuts-Native-Expands-Android-Switch-Ports/1347107": {
@@ -2564,9 +2559,9 @@
    "status": "ok"
   },
   "https://lists.freedesktop.org/archives/mesa-announce/2026-December/date.html": {
-   "http": 404,
-   "since": "2026-12-04",
-   "status": "gone"
+   "http": 200,
+   "since": "2026-12-15",
+   "status": "ok"
   },
   "https://lists.freedesktop.org/archives/mesa-announce/2026-November/date.html": {
    "http": 200,
@@ -2742,12 +2737,12 @@
   },
   "https://my.biggo.com/news/202508040552_Galaxy_Z_Fold_7_Performance_and_Durability_Review": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://mymobile.com.pk/qualcomm-directx-12-snapdragon-android-emulation": {
    "http": 404,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "gone"
   },
   "https://mysupport.razer.com/app/answers/detail/a_id/14048": {
@@ -2887,7 +2882,7 @@
   },
   "https://nflstreetreborn.com/faq": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://nflstreetreborn.com/how-to-play-online": {
@@ -2914,7 +2909,7 @@
   },
   "https://nmsl.kaist.ac.kr/pdf/MobiCom19_Fire.pdf": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://nokiamob.net/2025/07/30/snapdragon-8-elite-2-everything-we-know-so-far-about-next-powerhouse-chip/": {
@@ -2943,9 +2938,8 @@
    "status": "ok"
   },
   "https://nostr.com/npub1cppa6rw8av0n2zjc6yarum7k0nmtkka4d7qas3ndy0sqpjfz9u0sx9e7uy": {
-   "http": 200,
-   "since": "2026-12-05",
-   "status": "ok"
+   "since": "2026-12-16",
+   "status": "error"
   },
   "https://nxnative.org/": {
    "http": 200,
@@ -3103,7 +3097,7 @@
   },
   "https://phoneverdict.com/samsung-galaxy-z-fold7-full-specs-and-features/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://phoronix.com/news/DXVK-3.0-Release": {
@@ -3358,7 +3352,7 @@
   },
   "https://retrobroker.com/en-US/us/blog/gta-6-pc-port-github-takedowns-status": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://retrohandhelds.gg/?p=44495": {
@@ -3470,7 +3464,7 @@
   },
   "https://sammyguru.com/android-17-linux-terminal-gets-better/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://sammyguru.com/galaxy-z-fold-7-doesnt-have-a-vapor-chamber-should-you-be-worried/": {
@@ -3514,7 +3508,7 @@
    "status": "ok"
   },
   "https://samsung.gadgethacks.com/news/galaxy-z-fold-7-one-ui-9-update-us-rollout-whats-new/": {
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "blocked"
   },
   "https://samsungmagazine.eu/en/2026/11/25/one-ui-9-battery-drain/": {
@@ -3543,15 +3537,16 @@
    "status": "ok"
   },
   "https://shattered.io/zelda-ocarina-of-time-remake-android-25-30-fps-bananative-2026/": {
-   "since": "2026-12-04",
-   "status": "robots"
+   "http": 200,
+   "since": "2026-12-15",
+   "status": "ok"
   },
   "https://shiftdelete.net/en/take-two-dmca-gta-6-pc-port-leonida-github": {
    "since": "2026-12-04",
    "status": "blocked"
   },
   "https://smartphones.gadgethacks.com/news/iphone-duo-vs-galaxy-z-fold-8-thermal-test-what-it-means/": {
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "blocked"
   },
   "https://source.android.com/docs/compatibility/16/android-16-cdd": {
@@ -3872,7 +3867,7 @@
   },
   "https://unfite.co.in/galaxy-z-fold-7-flip-7-november-update/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://us.amazon.com/VILCORN-Telescopic-Controller-Compatible-Streaming-Laptop/dp/B0H3ZM3RYY": {
@@ -3881,33 +3876,32 @@
    "status": "ok"
   },
   "https://us.community.samsung.com/t5/Fold-Flip-Phones/Zfold-7-Heat-Fan/m-p/3591364": {
-   "final_url": "https://community.samsung.com/us/conversations/galaxy-z-series/Zfold-7-Heat-Fan/us_3591364",
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "moved"
+   "http": 404,
+   "since": "2026-12-16",
+   "status": "gone"
   },
   "https://us.community.samsung.com/t5/Gaming/Non-playstore-games-in-gaming-launcher/m-p/3298272": {
    "final_url": "https://community.samsung.com/us/conversations/gaming/Non-playstore-games-in-gaming-launcher/us_3298272",
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "moved"
   },
   "https://us.community.samsung.com/t5/Gaming/Non-playstore-games-in-gaming-launcher/td-p/3298272": {
    "final_url": "https://community.samsung.com/us/conversations/gaming/Non-playstore-games-in-gaming-launcher/us_3298272",
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "moved"
   },
   "https://us.community.samsung.com/t5/Samsung-Apps-and-Services/Pause-USB-PD-charging-when-gaming/m-p/3025291": {
    "final_url": "https://community.samsung.com/us/conversations/samsung-apps-and-services/Pause-USB-PD-charging-when-gaming/us_3025291",
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "moved"
   },
   "https://us.community.samsung.com/t5/Samsung-Apps-and-Services/Why-cant-you-add-apps-to-game-booster/m-p/3236105": {
    "final_url": "https://community.samsung.com/us/conversations/samsung-apps-and-services/Why-cant-you-add-apps-to-game-booster/us_3235955?commentId=us_3236105",
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "moved"
   },
   "https://users.cs.northwestern.edu/~robby/courses/322-2013-spring/mytkowicz-wrong-data.pdf": {
@@ -3984,7 +3978,7 @@
   },
   "https://warwick.ac.uk/news/pressreleases/how_you_charge": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://wccftech.com/dual-cpu-cooler-snapdragon-hardware-mod-3dmark-stability/": {
@@ -4074,7 +4068,7 @@
   },
   "https://winlatorapp.pro/graphics-drivers/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://www.163.com/dy/article/K52MUL9G05168I5S.html": {
@@ -4147,9 +4141,8 @@
    "status": "ok"
   },
   "https://www.androidheadlines.com/2026/06/samsung-galaxy-z-fold-8-ultra-fcc-certification-sm-f976u.html": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-16",
+   "status": "blocked"
   },
   "https://www.androidheadlines.com/2026/06/samsungs-updates-seemingly-ruined-galaxy-z-fold-7s-battery-life.html": {
    "http": 200,
@@ -4288,7 +4281,7 @@
   },
   "https://www.chasms.com/blog/how-to-fix-samsung-one-ui-9-wifi-keeps-disconnecting/": {
    "http": 200,
-   "since": "2026-12-04",
+   "since": "2026-12-16",
    "status": "ok"
   },
   "https://www.citronneo.org/system-requirements": {
@@ -4524,6 +4517,21 @@
    "since": "2026-12-04",
    "status": "ok"
   },
+  "https://www.gamingonlinux.com/2026/12/epic-games-launcher-preview-for-linux-adds-in-ge-proton-11-14/": {
+   "http": 200,
+   "since": "2026-12-16",
+   "status": "ok"
+  },
+  "https://www.gamingonlinux.com/2026/12/ge-proton-11-17-brings-plenty-more-wayland-fixes/": {
+   "http": 200,
+   "since": "2026-12-16",
+   "status": "ok"
+  },
+  "https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/": {
+   "http": 200,
+   "since": "2026-12-16",
+   "status": "ok"
+  },
   "https://www.geekpark.net/news/350296": {
    "http": 200,
    "since": "2026-12-04",
@@ -4716,9 +4724,8 @@
    "status": "ok"
   },
   "https://www.igorslab.de/en/directx-12-agility-sdk-1-619-introduces-shader-model-6-9-microsoft-is-bringing-modern-gpu-features-out-of-preview-and-into-everyday-use/": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-16",
+   "status": "blocked"
   },
   "https://www.intel.com/content/www/us/en/support/articles/000098184/graphics.html": {
    "http": 200,
@@ -4977,8 +4984,9 @@
    "status": "ok"
   },
   "https://www.mi.com/global/support/faq/details/KA-257004/": {
-   "since": "2026-12-05",
-   "status": "blocked"
+   "http": 200,
+   "since": "2026-12-16",
+   "status": "ok"
   },
   "https://www.mjdousti.com/papers/thermal/therminator-islped14.pdf": {
    "http": 200,
@@ -5160,6 +5168,11 @@
    "since": "2026-12-04",
    "status": "ok"
   },
+  "https://www.phoronix.com/news/D7VK-2.5-Released": {
+   "http": 200,
+   "since": "2026-12-16",
+   "status": "ok"
+  },
   "https://www.phoronix.com/news/DX-Shader-Compiler-Better-VLK": {
    "http": 200,
    "since": "2026-12-04",
@@ -5307,9 +5320,8 @@
    "status": "ok"
   },
   "https://www.samflux.com/2026/04/samsung-galaxy-z-fold-7-review-2026.html": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-16",
+   "status": "robots"
   },
   "https://www.sammyfans.com/2024/11/02/one-ui-7-thermal-throttling-key-will-unleash-max-gaming-power/": {
    "http": 200,
@@ -5762,19 +5774,19 @@
    "status": "blocked"
   },
   "https://www.techpowerup.com/346810/microsoft-intros-directx-12-shader-model-6-9-and-new-direct3d-12-improvements": {
-   "http": 403,
-   "since": "2026-12-05",
-   "status": "refused"
+   "http": 200,
+   "since": "2026-12-16",
+   "status": "ok"
   },
   "https://www.techpowerup.com/354704/nintendo-dmca-notice-takes-down-144-switch-modchip-firmware-repos-on-github": {
-   "http": 403,
-   "since": "2026-12-05",
-   "status": "refused"
+   "http": 200,
+   "since": "2026-12-16",
+   "status": "ok"
   },
   "https://www.techpowerup.com/download/qualcomm-snapdragon-x-graphics-drivers": {
-   "http": 403,
-   "since": "2026-12-05",
-   "status": "refused"
+   "http": 200,
+   "since": "2026-12-16",
+   "status": "ok"
   },
   "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-z-fold-7-specs": {
    "http": 200,
