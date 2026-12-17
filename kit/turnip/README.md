@@ -166,13 +166,17 @@ What to read: a `slow-exec` or finished line over 2,000 ms on the GPU means a si
 **What it logs** (to `turnip-memory.log`, lines starting `pipeline cache:`):
 
 - at the first compute pipeline: the disk cache on or off, its kind, its last two folders, and how many MB of its limit are used;
-- each compute shader compiled, with its time; after a compile of `TU_F7_CACHE_SYNC_MS` (default 500) or more, the thread waits for the disk cache's queue and says "written to disk (N KB)" or "NOT on disk";
+- each compute shader compiled, with its time from entering `vkCreateComputePipelines` and the (Linux) thread that compiled it; after a compile of `TU_F7_CACHE_SYNC_MS` (default 500) or more, the thread waits for the disk cache's queue and says "written to disk (N KB)" or "NOT on disk";
 - each load from the disk cache of 100 ms or more;
 - totals every 500 compute pipelines: from memory, from the disk cache, compiled.
 
 `TU_F7_SHADER_CENSUS=0` turns the lines off; `TU_F7_CACHE_SYNC_MS=0` turns the wait off.
 
 **What we expect.** "disk cache is on" with the limit near 512 MB, and the resolve shaders "compiled" this run and "written to disk"; then, on the next start, "loaded from the disk cache". If the next start compiles them again although they were written, the disk cache dropped or refused them (its limit, or the eviction that keeps it under the limit); if this run says "NOT on disk", the write is lost. If it says "OFF", the fast pipelines came from somewhere else, and the runner's blobs need VKD3D-Proton's per-pipeline cache (`VKD3D_SHADER_CACHE_PATH=0`).
+
+**Inside the create, or outside it?** The runner session reads in its code (f7.9, 17 Dec, 17:55 UTC) that its create-with-blob timer wraps the one `CreateComputePipelineState` call, and the longest was 36 ms, while the long stalls end at the millisecond of a Turnip upload [report]. So the 24 to 49 s compile may sit outside that call (vkd3d finishing a pipeline later, or a create the runner does not time). This line's time is measured from Turnip's own entry, so its end time minus its milliseconds gives the compile's start: laid beside the runner's create windows (runner f7.10, if built), it shows which call held the compile. Wine's thread IDs are not Linux thread IDs, so match by time.
+
+The first build, `F7mem9cache` (run 37), lacks the thread and the wording above; use `F7mem9b`.
 
 **The pipelines stay.** Nothing here takes part in a cache key or changes compiled code, so it pins F7spill1's build ID like F7mem7names (`tu_build_id=477940b5621f205cd36cd817f3dc54ee13242f69`).
 

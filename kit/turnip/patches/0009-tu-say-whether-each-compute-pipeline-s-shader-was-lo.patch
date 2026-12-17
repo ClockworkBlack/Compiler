@@ -1,14 +1,14 @@
-From 1f3aaec19ade9ac47d6f29116b0e27028f6524a1 Mon Sep 17 00:00:00 2001
+From 33e4c1c15267c5a2d2521685c50030ae836b0a85 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Thu, 17 Dec 2026 17:53:14 +0000
+Date: Thu, 17 Dec 2026 18:00:26 +0000
 Subject: [PATCH] tu: say whether each compute pipeline's shader was loaded or
  compiled
 
 ---
  src/freedreno/vulkan/tu_pipeline.cc |   6 ++
- src/freedreno/vulkan/tu_shader.cc   | 146 ++++++++++++++++++++++++++++
- src/freedreno/vulkan/tu_shader.h    |  11 +++
- 3 files changed, 163 insertions(+)
+ src/freedreno/vulkan/tu_shader.cc   | 153 ++++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_shader.h    |  11 ++
+ 3 files changed, 170 insertions(+)
 
 diff --git a/src/freedreno/vulkan/tu_pipeline.cc b/src/freedreno/vulkan/tu_pipeline.cc
 index 3010de7479b..aede196f404 100644
@@ -35,14 +35,16 @@ index 3010de7479b..aede196f404 100644
        *creation_feedback->pPipelineCreationFeedback = pipeline_feedback;
        if (creation_feedback->pipelineStageCreationFeedbackCount > 0) {
 diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
-index 894720de6f0..df411a41ee8 100644
+index 894720de6f0..9bd0306ceb0 100644
 --- a/src/freedreno/vulkan/tu_shader.cc
 +++ b/src/freedreno/vulkan/tu_shader.cc
-@@ -6,10 +6,15 @@
+@@ -6,10 +6,17 @@
  #include "tu_shader.h"
  
  #include <initializer_list>
 +#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <unistd.h>
  
  #include "nir/nir_xfb_info.h"
  #include "spirv/nir_spirv.h"
@@ -54,7 +56,7 @@ index 894720de6f0..df411a41ee8 100644
  #include "util/macros.h"
  #include "util/mesa-blake3.h"
  #include "util/set.h"
-@@ -3763,6 +3768,147 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+@@ -3763,6 +3770,152 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
                   v->branchstack, cs);
  }
  
@@ -71,7 +73,9 @@ index 894720de6f0..df411a41ee8 100644
 + *
 + *  - at the first compute pipeline, the disk cache's state: on or off, its
 + *    kind, its last two folders, and how much of its limit is used;
-+ *  - every compute shader that was compiled, with its time; for a compile of
++ *  - every compute shader that was compiled, with its time from entering
++ *    vkCreateComputePipelines and the thread (so the runner's own create
++ *    times, by thread, show which call held the compile); for a compile of
 + *    TU_F7_CACHE_SYNC_MS (default 500) or more, the creating thread waits for
 + *    the disk cache's write queue to drain and then checks the file is there,
 + *    so a long compile is never lost to a quick exit, and the line says
@@ -181,11 +185,14 @@ index 894720de6f0..df411a41ee8 100644
 +         }
 +      }
 +#endif
-+      tu_f7_mem_log("pipeline cache: CS key %s compiled in %lld ms (%u "
-+                    "instructions); %s", key, ms, instrs, disk);
++      tu_f7_mem_log("pipeline cache: CS key %s compiled in %lld ms from "
++                    "entering vkCreateComputePipelines, on thread %ld (%u "
++                    "instructions); %s", key, ms, (long) syscall(SYS_gettid),
++                    instrs, disk);
 +   } else if (source == 1 && ms >= 100) {
 +      tu_f7_mem_log("pipeline cache: CS key %s loaded from the disk cache in "
-+                    "%lld ms (%u instructions)", key, ms, instrs);
++                    "%lld ms, on thread %ld (%u instructions)", key, ms,
++                    (long) syscall(SYS_gettid), instrs);
 +   }
 +
 +   if (n % 500 == 0) {
