@@ -354,6 +354,16 @@ projects:
     keywords: [unarc, accept_file, outfile_open, footer, CRC]
     why: "The base of the modified unarc.dll in FitGirl's repacks: read it before changing how F7 Wine wraps unarc.dll."
 
+  - id: port-gellhorn
+    name: Port Gellhorn (the larp runner tuned for an 8 GB Radeon RX 7600)
+    forge: github
+    repo: luannzin/port-gellhorn
+    tier: c
+    learned:
+      - "GPL-3.0. Its RESEARCH.md measures the same title on the same runner family on an RX 7600 PC: card time per kind of work, memory by holder, the world-entry hang and the world-detail keys (staged MRD47, MRL32, 17 Dec 2026)."
+    keywords: [larp, RX 7600, stream-budget, LARP_RT_HOLD_FRAMES, lod_scale]
+    why: "A measured notebook on the runner the owner uses, on a small card: read it before a runner memory or GPU-time change."
+
   - id: vodka
     name: Vodka (a public fork of LARP)
     forge: github
