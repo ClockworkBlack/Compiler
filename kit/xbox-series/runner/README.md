@@ -182,12 +182,13 @@ Always on, three figures on the minute line: how often the runner's stand-in for
 
 **Any change to the translator makes the first start of a new build translate every program again, once, whatever is set:** f7.8's first start is slow. Do not judge it.
 
-## Patch 0033: the world's compiles named, and the saved pipelines counted (f7.9)
+## Patches 0033 and 0034: the world's compiles named, saved at once, and counted (f7.9)
 
 The owner's 16:20 run of 17 Dec (f7.8, F7mem7names) reused the pipelines saved at 16:10 (stalls on the critical path fell from 433 to 146 and from 312 s to 53 s), but the first world frame still waited on about 80 very large compute programs, compiled one at a time (`background=1`).
 
 - **Every `pipeline: stall on draw/dispatch` line now gives `programs=`**: each program's hash, `vkd3d_hash=` (the hash VKD3D-Proton's build 7 and Turnip F7mem7names name it by, as the `shader replaced` lines give it; `-` before its host pipeline is made) and its name where one is found in its bytes. The driver session can then tie each slow compile to its shader without matching times.
 - **The blob counts line is said at info** (`pipeline blobs since the start: …`): after each save of the creation list (at most every 20 s) and at a clean end. `written`, `queue_now` and `not_kept_no_room` say how many compiled pipelines reached disk. A quick-menu exit kills the process, so the end line is missing there; the last 20 s line stands in for it.
+- **0034: a pipeline that took 500 ms or more to make is written to storage at once**, on the thread that made it, past the writers' queue. The driver session's reading of the 16:10, 16:20 and 16:36 runs: the same 18 compute pipelines were compiled in all three, among them the five that took 120 s of the 158 s at 16:36 (`8a13d3da7f64b8d1` 38.9 s, `077869cd9b1456ee` 35.0 s, `3a6594961b9247e7` 17.0 s, `61d7c3333b73892d` 14.8 s, `231d2daa66789312` 15.1 s; 79,000 to 85,000 instructions each). They were made on the title's own thread, whose blob is dropped when the writers' queue has no room, and the quick-menu exit kills what is queued. Each is now saved the moment it is made, with an info line `pipeline blobs: a pipeline that took long to make, written at once (f7.9)` (the first 64). The second start on f7.9 should then load them instead of compiling them.
 - **No new switch for the one-at-a-time compiles:** `LARP_IN_WORLD_PIPELINE_WORKERS` already sets how many pipelines compile at once in the world. With it unset the runner takes the phone's 8 cores over 6, that is 1. `3` compiles three at a time, with three times the compile memory: try it once a warm-up has saved what it can, and stop if memory runs out.
 
 The translator is unchanged, so f7.9's first start does not translate everything again.
