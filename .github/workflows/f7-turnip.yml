@@ -106,6 +106,16 @@ jobs:
             grep -q "TU_BUILD_ID_OVERRIDE=.*$TU_BUILD_ID" bt/turnip_workdir/mesa/build-android-aarch64/build.ninja \
               || { echo "the build ID was not pinned"; exit 1; }
             echo "build ID pinned to $TU_BUILD_ID"
+            # Declare it in meta.json: the F7 app (1.4.19 and later) keys its pipeline guard on a declared
+            # "tuBuildId" before the ELF note, so a pinned build keeps the saved pipelines with no app change.
+            python3 - "$TU_BUILD_ID" <<'PY'
+          import json, sys
+          m = json.load(open("meta.json"))
+          m["tuBuildId"] = sys.argv[1]
+          json.dump(m, open("meta.json", "w"), indent=2)
+          PY
+            zip -q "$zip" meta.json
+            unzip -p "$zip" meta.json | grep -q "\"tuBuildId\": \"$TU_BUILD_ID\"" || { echo "meta.json lacks tuBuildId"; exit 1; }
           fi
           rm drv.so
           sha256sum "$zip" | tee SHA256SUMS
