@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-17T23:20Z",
+ "updated": "2026-12-17T23:31Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -133,7 +133,7 @@
   {
    "id": "speckle.run-alias-clear",
    "kind": "run",
-   "status": "ready",
+   "status": "done",
    "owner": "owner",
    "title": "If the dots stay: f7.13, LARP_F7_ALIAS_CLEAR=1 alone",
    "switch": {
@@ -142,11 +142,13 @@
     "build": "f7.13"
    },
    "evidence": [
-    "MRO28"
+    "MRD96",
+    "MRL63"
    ],
    "expect": "Blocks from reused pool textures go; wrong if new holes appear",
    "order": 2,
-   "updated": "2026-12-17T23:20Z"
+   "updated": "2026-12-17T23:31Z",
+   "next": "Done 23:26 UTC: no texture cleared in about 50 s in the world; the run ended in the title's streaming deadlock check (+0x2279daa, WLD58)"
   },
   {
    "id": "gpu.run-compact",
@@ -203,12 +205,31 @@
    "status": "open",
    "owner": "owner",
    "order": 3,
-   "title": "After the alias-clear run, when the runner has built it: the two programs with their counts capped at the signature's 60,000 (threads, then groups as a second arm), INDIRECT_THREADS off",
+   "title": "After the alias-clear run: f7.14, LARP_F7_INDIRECT_CAP=threads on the two programs, INDIRECT_THREADS off; arm B (groups) only if A changes nothing",
    "evidence": [
-    "MRO29"
+    "MRO29",
+    "WLD154"
    ],
-   "expect": "Dots fade and the two programs cost a few ms; wrong if the picture is the guard's",
-   "updated": "2026-12-17T23:20Z"
+   "expect": "The dots near lights fade and the two cost under 1 ms each; wrong if the dots stay (then speckle.vt-writer)",
+   "updated": "2026-12-17T23:26Z",
+   "switch": {
+    "name": "LARP_F7_INDIRECT_CAP",
+    "value": "threads:5ff1c28eb25904c0,715da27a0501263f",
+    "build": "f7.14"
+   }
+  },
+  {
+   "id": "memory.stream-deadlock",
+   "kind": "rule",
+   "status": "open",
+   "owner": "any",
+   "title": "The title's crash at +0x2279daa is its streaming deadlock check: a scripted prestream waits on a full stream pool; --stream-budget 2500 sits below the automatic size (just under 4,000 MB on Series S)",
+   "evidence": [
+    "MRD96",
+    "WLD58"
+   ],
+   "next": "If it recurs in a play session, raise --stream-budget toward the automatic value as memory allows",
+   "updated": "2026-12-17T23:31Z"
   }
  ]
 }
