@@ -14,11 +14,11 @@ or more (default 250) is logged when a wait first covers it.
 TU_F7_SUBMIT_PROFILE=0 asks the kernel for no profile; a kernel that refuses
 the slot gets the submit again without it.
 ---
- src/freedreno/vulkan/tu_knl_kgsl.cc | 304 +++++++++++++++++++++++++++-
- 1 file changed, 297 insertions(+), 7 deletions(-)
+ src/freedreno/vulkan/tu_knl_kgsl.cc | 310 +++++++++++++++++++++++++++-
+ 1 file changed, 304 insertions(+), 6 deletions(-)
 
 diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
-index 85bbc364e99..d5d450ce798 100644
+index 85bbc364e99..edf96ebfe96 100644
 --- a/src/freedreno/vulkan/tu_knl_kgsl.cc
 +++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
 @@ -16,8 +16,12 @@
@@ -341,16 +341,18 @@ index 85bbc364e99..d5d450ce798 100644
     struct kgsl_cmd_syncpoint_timestamp ts;
     struct kgsl_cmd_syncpoint_fence fn;
     struct kgsl_command_syncpoint sync = { 0 };
-@@ -1835,7 +2090,7 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
-          .context_id = queue->msm_queue_id,
-       };
+@@ -1842,9 +2097,37 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+          req.numobjs = 1;
+       }
  
--      if (profiling_buffer) {
-+      if (profiling_buffer || f7_prof) {
-          req.flags |= KGSL_CMDBATCH_PROFILING;
-          req.objlist = reinterpret_cast<uintptr_t>(&profile_obj);
-          req.objsize = sizeof(profile_obj);
-@@ -1845,6 +2100,26 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
++      /* F7: the slow-submit log's own profile slot, when no u_trace one is used. */
++      if (!profiling_buffer && f7_prof) {
++         req.flags |= KGSL_CMDBATCH_PROFILING;
++         req.objlist = reinterpret_cast<uintptr_t>(&profile_obj);
++         req.objsize = sizeof(profile_obj);
++         req.numobjs = 1;
++      }
++
        ret = safe_ioctl(queue->device->physical_device->local_fd,
                         IOCTL_KGSL_GPU_COMMAND, &req);
  
@@ -377,7 +379,7 @@ index 85bbc364e99..d5d450ce798 100644
        const int error = errno;
        /* EPROTO - Device faulted since the last check. */
        profiling_submitted = profiling_buffer && (ret == 0 || error == EPROTO);
-@@ -1854,6 +2129,15 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+@@ -1854,6 +2137,15 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
           goto fail_submit;
        }
        timestamp = req.timestamp;
@@ -393,7 +395,7 @@ index 85bbc364e99..d5d450ce798 100644
     } else {
        /* kgsl doesn't support multiple bind commands at once */
        uint32_t i = 0;
-@@ -1894,6 +2178,12 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+@@ -1894,6 +2186,12 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
           timestamp = req.timestamp;
           i++;
        }
