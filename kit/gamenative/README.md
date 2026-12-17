@@ -146,7 +146,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **For a driver build that pins an ID** (Mesa's `-Dtu-build-id`): write the same ID into the zip's `meta.json` as `"tuBuildId"`, so the app needs no new pin.
 
-**Version:** `versionName` 1.4.19, `versionCode` 48, the same signing key. Checked: 0001–0104 apply on `c1dc119` with the same tree as the patch branch; `F7GamescopeRules.kt` and its tests, compiled alone with Kotlin 2.1.21, pass 26 tests (four new), and its reader gives on the three prerelease drivers F7spill1 `477940b5…`, F7mem1k `477940b5…` (the pin) and F7host1 `dfe40331…`. The caller in `F7Runner.kt` needs the app's classes and was not compiled outside Gradle.
+**Version:** `versionName` 1.4.19, `versionCode` 48, the same signing key. Checked: 0001–0104 apply on `c1dc119` with the same tree as the patch branch; `F7GamescopeRules.kt` and its tests, compiled alone with Kotlin 2.1.21, pass 26 tests (four new), and its reader gives on the three prerelease drivers F7spill1 `477940b5…`, F7mem1k `477940b5…` (the pin) and F7host1 `dfe40331…`. The caller in `F7Runner.kt` needs the app's classes and was not compiled outside Gradle. **Built (run 126, 17 Dec):** `GameNative-F7-8bb80fb-app-modern-release.apk` (in two parts on `refs/builds/gamenative-f7`, `c5cf42e4`), SHA-256 `1439549810210166aea692d575c9850377791f87612a71907bc23e22dec7c825`; the unit tests, the signing check and the install check beside the official app on an Android 15 emulator passed. Not run on the phone.
 
 ## Driver… makes a glibc container bionic, version 1.4.18: patch 0103 (16 Dec 2026)
 
