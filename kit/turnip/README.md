@@ -94,6 +94,14 @@ The next run, at 18:57 UTC, showed it: 3,281 pipelines loaded from their blobs a
 
 **What to expect.** `pvtmem` 240 MB in the world, not 396; no `pvtmem` growth lines after the floor lines. If a shader ever needs more than the floor, the stock growth goes on from there. `cs` flat after the load means the creep was slow retirement; still climbing with `freed` far below `made` means command streams are kept.
 
+## Patch 0005: which submission runs past the GPU's 2 s timer (17 Dec, not run on the phone)
+
+Runs of 17 Dec lost the GPU after a single wait of 1,993 and 2,001 ms (memory research, MRL19). KGSL times each kernel command on its own, and Turnip sends one `vkQueueSubmit` as one kernel command holding every command buffer's IBs. So whether a per-command-buffer split would help depends on what the long submission holds (MRL21, MRO15).
+
+0005 keeps the last 64 kernel submits in a ring: each one's timestamp, IB count, entry groups (about one a command buffer), IB bytes and largest IB. A wait on a timestamp that takes `TU_F7_SLOWSUBMIT_MS` or more, or fails, writes `slow-submit:` lines to the census log, one per submit still in flight and then a summary. The default is 1000 ms; `0` turns it off. The first wait writes `slow-submit log on`. Nothing else changes: the build ID stays pinned, and 0001–0004 are unchanged, so it keeps F7mem1k's pipelines.
+
+What to read: on the slow wait, many entry groups and IBs in one submit means a driver split is worth building; one group with a large IB means only less work per submit helps (the runner, the quality keys, a lower resolution).
+
 ## Build record
 
 - **Run 16 of `f7-turnip.yml` (17 Dec, patches 0001–0004, build ID pinned to F7spill1's)**, published as the prerelease [`f7-turnip-v27.0.0-20261215-r2-F7mem2-run16`](https://github.com/ClockworkBlack/Compiler/releases/tag/f7-turnip-v27.0.0-20261215-r2-F7mem2-run16): `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mem2.zip`, 2,676,777 bytes, SHA-256 `c21860cb46b00585b6fe5b801615b02d95a6a22eb9f1f351df823e3938162f6d`; `meta.json` names it **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mem2**. Checked in the download: the pinned ID's 20 bytes are in the driver as constants (16 at offset 724,432, 4 at 729,904), as in F7mem1k; its own ELF note is `28ee792b413acc13c7f91d0de5028dc31253f59a` (app 1.4.23 maps it to F7spill1's); it holds `pvtmem: one size`, `TU_F7_PVTMEM` and `cs BOs made`. Same Banners tag, Mesa commit and build ID input as run 13, and its patches 0001–0003 are byte for byte run 13's, so it keeps F7mem1k's pipelines. Run 15 stopped at 0004's first version, whose helper sat where the A8xx series changes `tu_shader.cc`. Not run on the phone.

@@ -1,0 +1,238 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 02:01:47 +0000
+Subject: [PATCH] tu/kgsl: log the submits in flight when a GPU wait takes a
+ second or more
+
+F7: every kernel submit is kept in a ring of 64 (timestamp, IBs, entry
+groups, about one a command buffer, IB bytes and the largest IB). A wait
+on a timestamp that takes TU_F7_SLOWSUBMIT_MS (default 1000; 0 off) or
+fails writes the submits still in flight to the census log, so one line
+says whether a submission that runs past KGSL's 2 s timer is many command
+buffers (a per-command-buffer kernel split would help) or one.
+---
+ src/freedreno/vulkan/tu_knl_kgsl.cc | 157 ++++++++++++++++++++++++++--
+ 1 file changed, 151 insertions(+), 6 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
+index 85bbc364e99..3b263ac56d1 100644
+--- a/src/freedreno/vulkan/tu_knl_kgsl.cc
++++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
+@@ -18,6 +18,9 @@
+ 
+ #include "util/libsync.h"
+ #include "util/os_file.h"
++#include "util/os_misc.h"
++#include "util/os_time.h"
++#include "util/simple_mtx.h"
+ #include "util/timespec.h"
+ #include "util/u_debug.h"
+ #include "util/u_vector.h"
+@@ -1023,6 +1026,122 @@ kgsl_poll_timestamp(struct tu_device *device, unsigned int context_id, unsigned
+    return timestamp_cmp(read.timestamp, timestamp) ? VK_SUCCESS : VK_TIMEOUT;
+ }
+ 
++/* F7: the slow-submit log. Every kernel submit is remembered in a small ring
++ * (its timestamp, IB count, entry groups, which is about one a command
++ * buffer, IB bytes); a wait on a timestamp that takes TU_F7_SLOWSUBMIT_MS or
++ * more (default 1000, 0 off), or fails, writes the submits that were still in
++ * flight to the census log. One line then says whether a long submission is
++ * many command buffers (a per-command-buffer kernel split would give each its
++ * own timer) or one (only less work per submit helps).
++ */
++#define F7_SUBMIT_RING 64
++struct f7_submit_rec {
++   uint32_t context_id, timestamp, ibs, groups, binds;
++   uint64_t ib_bytes, max_ib_bytes, submit_ns;
++};
++static struct {
++   simple_mtx_t lock;
++   struct f7_submit_rec ring[F7_SUBMIT_RING];
++   unsigned next;
++   uint32_t retired_ctx[4], retired_ts[4];
++   bool retired_known[4];
++} f7_sub = { SIMPLE_MTX_INITIALIZER };
++
++static int
++f7_slow_submit_ms(void)
++{
++   static int ms = -1;
++   if (ms < 0) {
++      const char *v = os_get_option("TU_F7_SLOWSUBMIT_MS");
++      int n = v ? atoi(v) : 1000;
++      ms = MAX2(n, 0);
++      if (ms)
++         tu_f7_mem_log("slow-submit log on: waits of %d ms or more, or failed, "
++                       "list the submits in flight (TU_F7_SLOWSUBMIT_MS)", ms);
++   }
++   return ms;
++}
++
++static void
++f7_submit_record(uint32_t context_id, uint32_t timestamp, uint32_t ibs,
++                 uint32_t groups, uint32_t binds, uint64_t ib_bytes,
++                 uint64_t max_ib_bytes)
++{
++   if (!f7_slow_submit_ms())
++      return;
++   simple_mtx_lock(&f7_sub.lock);
++   f7_sub.ring[f7_sub.next++ % F7_SUBMIT_RING] = (struct f7_submit_rec) {
++      context_id, timestamp, ibs, groups, binds, ib_bytes, max_ib_bytes,
++      os_time_get_nano(),
++   };
++   simple_mtx_unlock(&f7_sub.lock);
++}
++
++static int
++f7_ctx_slot(uint32_t context_id)
++{
++   for (int i = 0; i < 4; i++)
++      if (f7_sub.retired_known[i] && f7_sub.retired_ctx[i] == context_id)
++         return i;
++   for (int i = 0; i < 4; i++)
++      if (!f7_sub.retired_known[i])
++         return i;
++   return context_id % 4;
++}
++
++static void
++f7_wait_done(uint32_t context_id, uint32_t timestamp, uint64_t start_ns,
++             VkResult result)
++{
++   int limit = f7_slow_submit_ms();
++   if (!limit)
++      return;
++   uint64_t now = os_time_get_nano();
++   double waited_ms = (now - start_ns) / 1e6;
++
++   simple_mtx_lock(&f7_sub.lock);
++   int slot = f7_ctx_slot(context_id);
++   bool known = f7_sub.retired_known[slot] && f7_sub.retired_ctx[slot] == context_id;
++   uint32_t retired = f7_sub.retired_ts[slot];
++
++   if (waited_ms >= limit || result != VK_SUCCESS) {
++      unsigned n = 0, ibs = 0, groups = 0, oldest = 0;
++      uint64_t bytes = 0;
++      for (unsigned k = 0; k < F7_SUBMIT_RING; k++) {
++         const struct f7_submit_rec *r =
++            &f7_sub.ring[(f7_sub.next + k) % F7_SUBMIT_RING];
++         if (!r->submit_ns || r->context_id != context_id ||
++             (int32_t) (r->timestamp - timestamp) > 0 ||
++             (known && (int32_t) (r->timestamp - retired) <= 0))
++            continue;
++         if (n < 12)
++            tu_f7_mem_log("slow-submit: ts %u, %u IBs in %u entry groups "
++                          "(about one a command buffer), %u binds, IBs %llu KB "
++                          "(largest %llu KB), submitted %.1f ms before the wait ended",
++                          r->timestamp, r->ibs, r->groups, r->binds,
++                          (unsigned long long) (r->ib_bytes >> 10),
++                          (unsigned long long) (r->max_ib_bytes >> 10),
++                          (now - r->submit_ns) / 1e6);
++         if (!n)
++            oldest = r->timestamp;
++         n++; ibs += r->ibs; groups += r->groups; bytes += r->ib_bytes;
++      }
++      tu_f7_mem_log("slow-submit: wait on context %u ts %u took %.1f ms, result %d; "
++                    "%u submits in flight (from ts %u%s), %u IBs, %u entry groups, "
++                    "%llu KB of IBs",
++                    context_id, timestamp, waited_ms, (int) result, n, oldest,
++                    known ? "" : ", none retired seen before", ibs, groups,
++                    (unsigned long long) (bytes >> 10));
++   }
++   if (result == VK_SUCCESS &&
++       (!known || (int32_t) (timestamp - retired) > 0)) {
++      f7_sub.retired_ctx[slot] = context_id;
++      f7_sub.retired_ts[slot] = timestamp;
++      f7_sub.retired_known[slot] = true;
++   }
++   simple_mtx_unlock(&f7_sub.lock);
++}
++
+ /* safe_ioctl is not enough as restarted waits would not adjust the timeout
+  * which could lead to waiting substantially longer than requested
+  */
+@@ -1033,21 +1152,34 @@ wait_timestamp_safe(struct tu_device *device, unsigned int context_id, unsigned
+       .context_id = context_id,
+       .timestamp = timestamp,
+    };
++   const uint64_t f7_start_ns = os_time_get_nano();
++   VkResult result;
+ 
+    while (true) {
+       int timeout_ms = get_relative_ms(abs_timeout_ns);
+-      if (timeout_ms == 0)
+-         return kgsl_poll_timestamp(device, context_id, timestamp);
++      if (timeout_ms == 0) {
++         result = kgsl_poll_timestamp(device, context_id, timestamp);
++         break;
++      }
+ 
+       wait.timeout = timeout_ms;
+       int ret = ioctl(device->fd, IOCTL_KGSL_DEVICE_WAITTIMESTAMP_CTXTID, &wait);
+-      if (ret == 0)
+-         return VK_SUCCESS;
++      if (ret == 0) {
++         result = VK_SUCCESS;
++         break;
++      }
+ 
+       const int error = errno;
+-      if (error != EINTR && error != EAGAIN)
+-         return kgsl_timestamp_error(device, context_id, timestamp, "wait", error);
++      if (error != EINTR && error != EAGAIN) {
++         result = kgsl_timestamp_error(device, context_id, timestamp, "wait", error);
++         break;
++      }
+    }
++
++   /* A zero-timeout poll that is not yet done is not a slow wait. */
++   if (!(result == VK_TIMEOUT && os_time_get_nano() - f7_start_ns < 1000000))
++      f7_wait_done(context_id, timestamp, f7_start_ns, result);
++   return result;
+ }
+ 
+ static VkResult
+@@ -1533,6 +1665,8 @@ struct tu_kgsl_queue_submit {
+    struct util_dynarray bind_cmds;
+    struct tu_sparse_vma *cur_vma;
+    unsigned cur_vma_range_start;
++   /* F7: entry groups added (about one a command buffer), for the slow-submit log. */
++   unsigned f7_groups;
+ };
+ 
+ static void *
+@@ -1566,6 +1700,7 @@ kgsl_submit_add_entries(struct tu_device *device, void *_submit,
+       util_dynarray_grow(&submit->commands, struct kgsl_command_object,
+                       num_entries));
+ 
++   submit->f7_groups++;
+    for (unsigned i = 0; i < num_entries; i++) {
+       cmds[i] = (struct kgsl_command_object) {
+          .gpuaddr = entries[i].bo->iova + entries[i].offset,
+@@ -1854,6 +1989,15 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+          goto fail_submit;
+       }
+       timestamp = req.timestamp;
++      {
++         uint64_t f7_bytes = 0, f7_max = 0;
++         util_dynarray_foreach (&submit->commands, struct kgsl_command_object, c) {
++            f7_bytes += c->size;
++            f7_max = MAX2(f7_max, (uint64_t) c->size);
++         }
++         f7_submit_record(queue->msm_queue_id, timestamp, req.numcmds,
++                          submit->f7_groups, 0, f7_bytes, f7_max);
++      }
+    } else {
+       /* kgsl doesn't support multiple bind commands at once */
+       uint32_t i = 0;
+@@ -1894,6 +2038,7 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+          timestamp = req.timestamp;
+          i++;
+       }
++      f7_submit_record(queue->msm_queue_id, timestamp, 0, 0, i, 0, 0);
+    }
+ 
+ #if HAVE_PERFETTO
+-- 
+2.43.0
+
