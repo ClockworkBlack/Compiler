@@ -133,10 +133,10 @@ A second independent reading, of patches 0008 to 0010, again found no fault that
 
 One change per run, each from a cool start and unplugged, each ending with **Export AI Diagnostics…**. Keep VKD3D-Proton `3.2-f7host5`, `VKD3D_CONFIG` and the launch arguments as they are.
 
-1. **Run A: the new runner and driver, no new variable.** App 1.4.24; the game's menu › **Try a set-up (F7 tests)** › **Driver…** › **Banners-AIO r2 F7mem2** (or F7mem3 if you imported its zip); keep `F7_KEEP_PIPELINES=1` in **Environment…** for the first run on a new driver. It should play as f7.4 did, with more figures in the log. This is the baseline the next runs are read against.
+1. **Run A: the new runner and driver, no new variable.** App 1.4.24; the game's menu › **Try a set-up (F7 tests)** › **Driver…** › stay on the F7mem driver you ran last (F7mem3 or F7mem4 as imported; **Banners-AIO r2 F7mem2** from the list is the same for this purpose; all have the host-memory import); keep `F7_KEEP_PIPELINES=1` in **Environment…** through the first start on app 1.4.24 and on any new driver (chain-inbox MRL23). It should play as f7.4 did, with more figures in the log. This is the baseline the next runs are read against.
 2. **Run B: `LARP_F7_DIRECT=1`** (the game's menu › **Environment…**, or the app's preset). The loose windows of the game's memory in place.
 3. Then, one per run and only while the run before looked right: `LARP_F7_DIRECT=2`; `LARP_F7_DIRECT_HEAP=1`; `LARP_F7_BACKPRESSURE=1`; `LARP_CARD_HEAP_MB=32`; and last `LARP_F7_DIRECT_PIECES=1`.
-4. **If a run shows wrong pictures, missing geometry or a crash it did not have before:** take that run's variable out first. Only if that does not help, go back to the driver before (F7mem1k), then to `vodka-legacy-stock.exe`.
+4. **If a run shows wrong pictures, missing geometry or a crash it did not have before:** take that run's variable out first. Only if that does not help, go back to `vodka-legacy-stock.exe` (f7.4), on which the same driver ran before.
 
 What to look for is in each patch's section above ("How to read a run"). The saving does not show in the app's count of GPU memory; it shows on the `F7 mem` lines and in how long the run lasts.
 

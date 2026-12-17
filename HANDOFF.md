@@ -4,9 +4,9 @@ For the next session. Read `CLAUDE.md`, `research/STATE.md` and `chain/README.md
 
 ## Where it stands
 
-GTA VI (`game_scarlett_master.exe` under the LARP runner `vodka-legacy.exe`) reaches its world on the Fold 7 at 0.5 to 1.4 fps and ends within 4 to 6 minutes: by Android's memory killer, or with the GPU device lost after one submission waited about 2 s [F7, the three runs of 17 Dec on runner f7.4 and Turnip F7mem1k: chain-inbox MRD26–MRD29, MRD35–MRD40, MRL19].
+GTA VI (`game_scarlett_master.exe` under the LARP runner `vodka-legacy.exe`) reaches its world on the Fold 7 at 0.5 to 1.4 fps and ends within 4 to 10 minutes: by a memory kill (Android's or the kernel's), or with the GPU device lost after a wait of about 2 s [F7, the five runs of 17 Dec on runner f7.4: chain-inbox MRD26–MRD29, MRD35–MRD42, MRL19, MRL22, MRL24].
 
-**Built on 17 Dec, not run on the phone:** runner **f7.5**, which lets the GPU use the game's own memory in place of a second copy (the "direct memory" of the old `HANDOFF-runner-direct.md`, now done and deleted), with the memory report's P2 (smaller card heaps and windows) and P6 (back-pressure). Every part is behind a variable and off until set. App **1.4.24** has the presets; Turnip **F7mem2** (or F7mem3) is the driver to pair it with. What each switch does and how to read a run: `kit/xbox-series/runner/README.md` (patches 0005–0011, "The first runs on f7.5").
+**Built on 17 Dec, not run on the phone:** runner **f7.5**, which lets the GPU use the game's own memory in place of a second copy (the "direct memory" of the old `HANDOFF-runner-direct.md`, now done and deleted), with the memory report's P2 (smaller card heaps and windows) and P6 (back-pressure). Every part is behind a variable and off until set. App **1.4.24** has the presets; Any F7mem Turnip (F7mem1k to F7mem4, the other session's) has the host-memory import it needs. What each switch does and how to read a run: `kit/xbox-series/runner/README.md` (patches 0005–0011, "The first runs on f7.5").
 
 ## Built and checked
 
@@ -20,8 +20,8 @@ Two independent readings of the runner code (by agents that did not write it) fo
 
 ## Still to do, in order
 
-1. **The owner's runs, one change a run, cool and unplugged** (chain-inbox WLO33–WLO37 say what we expect): run A, f7.5 with F7mem2 and no new variable; run B, `LARP_F7_DIRECT=1`; then `=2`, `LARP_F7_DIRECT_HEAP=1`, `LARP_F7_BACKPRESSURE=1`, `LARP_CARD_HEAP_MB=32`, and `LARP_F7_DIRECT_PIECES=1` last. Read each export against the "How to read a run" lists and stage the figures.
-2. **The 2 s submission** (MRL19, MRL21, MRO15, the other session's): f7.5 does not split submissions. F7mem3's slow-submit log says how many command buffers a slow one carries; a split in Turnip's KGSL submit or in the runner follows from that.
+1. **The owner's runs, one change a run, cool and unplugged** (chain-inbox WLO33–WLO37 say what we expect): run A, f7.5 on the F7mem driver last run and no new variable; run B, `LARP_F7_DIRECT=1`; then `=2`, `LARP_F7_DIRECT_HEAP=1`, `LARP_F7_BACKPRESSURE=1`, `LARP_CARD_HEAP_MB=32`, and `LARP_F7_DIRECT_PIECES=1` last. Read each export against the "How to read a run" lists and stage the figures.
+2. **The 2 s GPU timer** (MRL19, MRL24, MRL27, the other session's): f7.5 does not split submissions. Turnip F7mem4 times each kernel submit on the GPU; a split in Turnip's KGSL submit or in the runner follows from its first run.
 3. **If geometry in place keeps most pieces** for starting off a 64 KiB line (WLO36): place streamed geometry inside larger blocks in place; a design of its own.
 4. **If `LARP_F7_DIRECT=1` keeps few windows in place** because shaders write them with no size (WLD130): give those writes a size, or tell only what changed.
 5. Fold the staged lines into the chain when the runs are in: WLD124–WLD132, WLL42–WLL44, WLO33–WLO37 here; the MRD, MRL and MRO lines in `chain-inbox/2026-12-16-memory-research/`.
