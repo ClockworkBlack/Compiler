@@ -6301,43 +6301,57 @@
    "notes": []
   },
   {
+   "id": "SCD4",
+   "where": "chain-inbox/2026-12-17-shader-census/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SCD5",
+   "where": "chain-inbox/2026-12-17-shader-census/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "SCL1",
-   "where": "chain-inbox/2026-12-17-shader-census/README.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SCL2",
-   "where": "chain-inbox/2026-12-17-shader-census/README.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SCL3",
    "where": "chain-inbox/2026-12-17-shader-census/README.md:25",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SCL4",
+   "id": "SCL2",
    "where": "chain-inbox/2026-12-17-shader-census/README.md:26",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
+   "id": "SCL3",
+   "where": "chain-inbox/2026-12-17-shader-census/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SCL4",
+   "where": "chain-inbox/2026-12-17-shader-census/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "SCO1",
-   "where": "chain-inbox/2026-12-17-shader-census/README.md:32",
+   "where": "chain-inbox/2026-12-17-shader-census/README.md:34",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "SCO2",
-   "where": "chain-inbox/2026-12-17-shader-census/README.md:33",
+   "where": "chain-inbox/2026-12-17-shader-census/README.md:35",
    "ok": true,
    "problems": [],
    "notes": []
