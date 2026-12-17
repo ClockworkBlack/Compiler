@@ -5,7 +5,7 @@ name: F7 Turnip build
 # Mesa patches in kit/turnip/patches, applied last. Patch 0001 makes ir3's register spiller keep next-use
 # distances only for the values that have one: the stock spiller took 8.9 GB for one shader of a Direct3D 12 game
 # on the Fold 7 (16 Dec naming run). 0002 adds VK_EXT_external_memory_host on KGSL; 0003 writes a census of the
-# driver's GPU memory by kind; 0004 makes private memory one size; 0005 logs the submits in flight when a GPU wait takes a second or more (kit/turnip/README.md). The zip is a driver for GameNative's Driver Manager (Import ZIP); it is never
+# driver's GPU memory by kind; 0004 makes private memory one size; 0005 logs the submits in flight, and what each ran on the GPU, when a wait takes a second or more (kit/turnip/README.md). The zip is a driver for GameNative's Driver Manager (Import ZIP); it is never
 # committed, only attached to a prerelease and to refs/builds/f7-turnip with the patches beside it.
 # Mesa is MIT-licensed; Banners-Turnip's scripts are its own (see its repository). A test build.
 

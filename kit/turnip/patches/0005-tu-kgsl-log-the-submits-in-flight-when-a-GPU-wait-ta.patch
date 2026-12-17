@@ -1,25 +1,31 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: f7-kit <f7-kit@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 02:01:47 +0000
-Subject: [PATCH] tu/kgsl: log the submits in flight when a GPU wait takes a
- second or more
+Subject: [PATCH] tu/kgsl: log the submits in flight, and what each ran on the
+ GPU, when a wait takes a second or more
 
 F7: every kernel submit is kept in a ring of 64 (timestamp, IBs, entry
-groups, about one a command buffer, IB bytes and the largest IB). A wait
-on a timestamp that takes TU_F7_SLOWSUBMIT_MS (default 1000; 0 off) or
-fails writes the submits still in flight to the census log, so one line
-says whether a submission that runs past KGSL's 2 s timer is many command
-buffers (a per-command-buffer kernel split would help) or one.
+groups, about one a command buffer, IB bytes and the largest IB) and
+carries a KGSL profiling slot, so the kernel records when the GPU took the
+submit up and when it finished it. A wait on a timestamp that takes
+TU_F7_SLOWSUBMIT_MS (default 1000; 0 off) or fails writes the submits still
+in flight with their queue and run times, and one that ran TU_F7_SLOWEXEC_MS
+or more (default 250) is logged when a wait first covers it.
+TU_F7_SUBMIT_PROFILE=0 asks the kernel for no profile; a kernel that refuses
+the slot gets the submit again without it.
 ---
- src/freedreno/vulkan/tu_knl_kgsl.cc | 157 ++++++++++++++++++++++++++--
- 1 file changed, 151 insertions(+), 6 deletions(-)
+ src/freedreno/vulkan/tu_knl_kgsl.cc | 304 +++++++++++++++++++++++++++-
+ 1 file changed, 297 insertions(+), 7 deletions(-)
 
 diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
-index 85bbc364e99..3b263ac56d1 100644
+index 85bbc364e99..d5d450ce798 100644
 --- a/src/freedreno/vulkan/tu_knl_kgsl.cc
 +++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
-@@ -18,6 +18,9 @@
+@@ -16,8 +16,12 @@
+ #include "ion/ion_4.19.h"
+ #include "msm_kgsl.h"
  
++#include "common/freedreno_common.h"
  #include "util/libsync.h"
  #include "util/os_file.h"
 +#include "util/os_misc.h"
@@ -28,22 +34,29 @@ index 85bbc364e99..3b263ac56d1 100644
  #include "util/timespec.h"
  #include "util/u_debug.h"
  #include "util/u_vector.h"
-@@ -1023,6 +1026,122 @@ kgsl_poll_timestamp(struct tu_device *device, unsigned int context_id, unsigned
+@@ -1023,6 +1027,235 @@ kgsl_poll_timestamp(struct tu_device *device, unsigned int context_id, unsigned
     return timestamp_cmp(read.timestamp, timestamp) ? VK_SUCCESS : VK_TIMEOUT;
  }
  
 +/* F7: the slow-submit log. Every kernel submit is remembered in a small ring
 + * (its timestamp, IB count, entry groups, which is about one a command
-+ * buffer, IB bytes); a wait on a timestamp that takes TU_F7_SLOWSUBMIT_MS or
-+ * more (default 1000, 0 off), or fails, writes the submits that were still in
-+ * flight to the census log. One line then says whether a long submission is
++ * buffer, IB bytes) and carries a KGSL profiling slot, so the kernel writes
++ * when the GPU took the submit up and when it finished it (19.2 MHz ticks).
++ * A wait on a timestamp that takes TU_F7_SLOWSUBMIT_MS or more (default 1000,
++ * 0 off) lists the submits in flight with what each one cost; any submit that
++ * ran TU_F7_SLOWEXEC_MS or more on the GPU (default 250) is logged the first
++ * time a wait covers it, as is one that a failed wait leaves unfinished.
++ * TU_F7_SUBMIT_PROFILE=0 keeps the ring but asks the kernel for no profile.
++ * One line then says whether a submission that runs past KGSL's 2 s timer is
 + * many command buffers (a per-command-buffer kernel split would give each its
-+ * own timer) or one (only less work per submit helps).
++ * own timer) or one command buffer that is itself too long.
 + */
 +#define F7_SUBMIT_RING 64
++#define F7_PROF_STRIDE 64
 +struct f7_submit_rec {
 +   uint32_t context_id, timestamp, ibs, groups, binds;
 +   uint64_t ib_bytes, max_ib_bytes, submit_ns;
++   bool prof, reported;
 +};
 +static struct {
 +   simple_mtx_t lock;
@@ -51,36 +64,115 @@ index 85bbc364e99..3b263ac56d1 100644
 +   unsigned next;
 +   uint32_t retired_ctx[4], retired_ts[4];
 +   bool retired_known[4];
++   struct tu_suballoc_bo prof_bo;
++   bool prof_ready, prof_failed;
 +} f7_sub = { SIMPLE_MTX_INITIALIZER };
++
++static int
++f7_env_ms(const char *name, int dflt)
++{
++   const char *v = os_get_option(name);
++   return MAX2(v ? atoi(v) : dflt, 0);
++}
 +
 +static int
 +f7_slow_submit_ms(void)
 +{
 +   static int ms = -1;
 +   if (ms < 0) {
-+      const char *v = os_get_option("TU_F7_SLOWSUBMIT_MS");
-+      int n = v ? atoi(v) : 1000;
-+      ms = MAX2(n, 0);
++      ms = f7_env_ms("TU_F7_SLOWSUBMIT_MS", 1000);
 +      if (ms)
 +         tu_f7_mem_log("slow-submit log on: waits of %d ms or more, or failed, "
-+                       "list the submits in flight (TU_F7_SLOWSUBMIT_MS)", ms);
++                       "list the submits in flight; a submit that ran %d ms or "
++                       "more on the GPU is logged (TU_F7_SLOWSUBMIT_MS, "
++                       "TU_F7_SLOWEXEC_MS, TU_F7_SUBMIT_PROFILE=0 for no "
++                       "kernel profile)", ms, f7_env_ms("TU_F7_SLOWEXEC_MS", 250));
 +   }
 +   return ms;
 +}
 +
-+static void
-+f7_submit_record(uint32_t context_id, uint32_t timestamp, uint32_t ibs,
-+                 uint32_t groups, uint32_t binds, uint64_t ib_bytes,
-+                 uint64_t max_ib_bytes)
++static struct kgsl_cmdbatch_profiling_buffer *
++f7_prof_slot_ptr(unsigned idx)
 +{
++   return reinterpret_cast<struct kgsl_cmdbatch_profiling_buffer *>(
++      static_cast<char *>(tu_suballoc_bo_map(&f7_sub.prof_bo)) +
++      (idx % F7_SUBMIT_RING) * F7_PROF_STRIDE);
++}
++
++/* Reserves a ring place for a submit that is about to go to the kernel, and
++ * its profiling slot when the kernel can fill one. Returns the place, or -1
++ * when the log is off. */
++static int
++f7_submit_begin(struct tu_device *device, struct kgsl_command_object *profile_obj,
++                bool *prof)
++{
++   *prof = false;
 +   if (!f7_slow_submit_ms())
++      return -1;
++   static const bool want_prof = f7_env_ms("TU_F7_SUBMIT_PROFILE", 1) != 0;
++
++   simple_mtx_lock(&f7_sub.lock);
++   unsigned idx = f7_sub.next++;
++   f7_sub.ring[idx % F7_SUBMIT_RING].submit_ns = 0;
++   if (want_prof && !f7_sub.prof_ready && !f7_sub.prof_failed) {
++      mtx_lock(&device->kgsl_profiling_mutex);
++      VkResult r = tu_suballoc_bo_alloc(&f7_sub.prof_bo, &device->kgsl_profiling_suballoc,
++                                        F7_SUBMIT_RING * F7_PROF_STRIDE, F7_PROF_STRIDE);
++      mtx_unlock(&device->kgsl_profiling_mutex);
++      f7_sub.prof_ready = r == VK_SUCCESS;
++      f7_sub.prof_failed = r != VK_SUCCESS;
++   }
++   if (f7_sub.prof_ready) {
++      memset(f7_prof_slot_ptr(idx), 0, sizeof(struct kgsl_cmdbatch_profiling_buffer));
++      *profile_obj = (struct kgsl_command_object) {
++         .offset = f7_sub.prof_bo.iova - f7_sub.prof_bo.bo->iova +
++                   (idx % F7_SUBMIT_RING) * F7_PROF_STRIDE,
++         .gpuaddr = f7_sub.prof_bo.bo->iova,
++         .size = sizeof(struct kgsl_cmdbatch_profiling_buffer),
++         .flags = KGSL_OBJLIST_MEMOBJ | KGSL_OBJLIST_PROFILE,
++         .id = f7_sub.prof_bo.bo->gem_handle,
++      };
++      *prof = true;
++   }
++   simple_mtx_unlock(&f7_sub.lock);
++   return (int) (idx % F7_SUBMIT_RING);
++}
++
++static void
++f7_submit_record(int place, uint32_t context_id, uint32_t timestamp, uint32_t ibs,
++                 uint32_t groups, uint32_t binds, uint64_t ib_bytes,
++                 uint64_t max_ib_bytes, bool prof)
++{
++   if (place < 0)
 +      return;
 +   simple_mtx_lock(&f7_sub.lock);
-+   f7_sub.ring[f7_sub.next++ % F7_SUBMIT_RING] = (struct f7_submit_rec) {
++   f7_sub.ring[place] = (struct f7_submit_rec) {
 +      context_id, timestamp, ibs, groups, binds, ib_bytes, max_ib_bytes,
-+      os_time_get_nano(),
++      os_time_get_nano(), prof, false,
 +   };
 +   simple_mtx_unlock(&f7_sub.lock);
++}
++
++/* What the kernel's profile of ring place [place] says, in ms: waited in the
++ * queue, ran on the GPU. state 0 no profile, 1 queued only, 2 started and not
++ * finished, 3 finished. */
++static int
++f7_prof_read(int place, double *queue_ms, double *run_ms)
++{
++   *queue_ms = *run_ms = 0;
++   if (!f7_sub.ring[place].prof || !f7_sub.prof_ready)
++      return 0;
++   const volatile struct kgsl_cmdbatch_profiling_buffer *b = f7_prof_slot_ptr(place);
++   uint64_t q = b->gpu_ticks_queued, st = b->gpu_ticks_submitted, rt = b->gpu_ticks_retired;
++   if (!q)
++      return 0;
++   if (!st)
++      return 1;
++   *queue_ms = fd_ticks_to_ns(st - MIN2(st, q)) / 1e6;
++   if (!rt)
++      return 2;
++   *run_ms = fd_ticks_to_ns(rt - MIN2(rt, st)) / 1e6;
++   return 3;
 +}
 +
 +static int
@@ -102,43 +194,70 @@ index 85bbc364e99..3b263ac56d1 100644
 +   int limit = f7_slow_submit_ms();
 +   if (!limit)
 +      return;
++   static const int slow_exec = f7_env_ms("TU_F7_SLOWEXEC_MS", 250);
 +   uint64_t now = os_time_get_nano();
 +   double waited_ms = (now - start_ns) / 1e6;
++   /* a zero-timeout poll that finds the submit not done is VK_TIMEOUT at once */
++   bool slow = waited_ms >= limit ||
++               (result != VK_SUCCESS && result != VK_TIMEOUT);
 +
 +   simple_mtx_lock(&f7_sub.lock);
 +   int slot = f7_ctx_slot(context_id);
 +   bool known = f7_sub.retired_known[slot] && f7_sub.retired_ctx[slot] == context_id;
 +   uint32_t retired = f7_sub.retired_ts[slot];
 +
-+   if (waited_ms >= limit || result != VK_SUCCESS) {
-+      unsigned n = 0, ibs = 0, groups = 0, oldest = 0;
-+      uint64_t bytes = 0;
-+      for (unsigned k = 0; k < F7_SUBMIT_RING; k++) {
-+         const struct f7_submit_rec *r =
-+            &f7_sub.ring[(f7_sub.next + k) % F7_SUBMIT_RING];
-+         if (!r->submit_ns || r->context_id != context_id ||
-+             (int32_t) (r->timestamp - timestamp) > 0 ||
-+             (known && (int32_t) (r->timestamp - retired) <= 0))
-+            continue;
++   unsigned n = 0, ibs = 0, groups = 0, oldest = 0, unfinished = 0;
++   uint64_t bytes = 0;
++   for (unsigned k = 0; k < F7_SUBMIT_RING; k++) {
++      unsigned place = (f7_sub.next + k) % F7_SUBMIT_RING;
++      struct f7_submit_rec *r = &f7_sub.ring[place];
++      if (!r->submit_ns || r->context_id != context_id ||
++          (int32_t) (r->timestamp - timestamp) > 0 ||
++          (known && (int32_t) (r->timestamp - retired) <= 0))
++         continue;
++      double q_ms, run_ms;
++      int st = f7_prof_read(place, &q_ms, &run_ms);
++      bool long_run = st == 3 && run_ms >= slow_exec;
++      if (st == 3 && !r->reported) {
++         r->reported = true;
++         if (long_run && !slow)
++            tu_f7_mem_log("slow-exec: ts %u ran %.1f ms on the GPU after %.1f ms in "
++                          "the kernel queue; %u IBs in %u entry groups, IBs %llu KB "
++                          "(largest %llu KB)",
++                          r->timestamp, run_ms, q_ms, r->ibs, r->groups,
++                          (unsigned long long) (r->ib_bytes >> 10),
++                          (unsigned long long) (r->max_ib_bytes >> 10));
++      }
++      if (slow) {
 +         if (n < 12)
 +            tu_f7_mem_log("slow-submit: ts %u, %u IBs in %u entry groups "
 +                          "(about one a command buffer), %u binds, IBs %llu KB "
-+                          "(largest %llu KB), submitted %.1f ms before the wait ended",
++                          "(largest %llu KB), submitted %.1f ms before the wait ended; "
++                          "%s",
 +                          r->timestamp, r->ibs, r->groups, r->binds,
 +                          (unsigned long long) (r->ib_bytes >> 10),
 +                          (unsigned long long) (r->max_ib_bytes >> 10),
-+                          (now - r->submit_ns) / 1e6);
++                          (now - r->submit_ns) / 1e6,
++                          st == 0 ? "no kernel profile" :
++                          st == 1 ? "queued, not started" :
++                          st == 2 ? "started on the GPU, NOT FINISHED" : "finished");
++         if (st >= 2 && n < 12)
++            tu_f7_mem_log("slow-submit:   ts %u: %.1f ms in the kernel queue, %s%.1f ms on the GPU",
++                          r->timestamp, q_ms, st == 2 ? "running for " : "ran ", run_ms);
++         if (st == 2)
++            unfinished++;
 +         if (!n)
 +            oldest = r->timestamp;
 +         n++; ibs += r->ibs; groups += r->groups; bytes += r->ib_bytes;
 +      }
++   }
++   if (slow)
 +      tu_f7_mem_log("slow-submit: wait on context %u ts %u took %.1f ms, result %d; "
 +                    "%u submits in flight (from ts %u%s), %u IBs, %u entry groups, "
-+                    "%llu KB of IBs",
++                    "%llu KB of IBs, %u started and not finished",
 +                    context_id, timestamp, waited_ms, (int) result, n, oldest,
 +                    known ? "" : ", none retired seen before", ibs, groups,
-+                    (unsigned long long) (bytes >> 10));
-+   }
++                    (unsigned long long) (bytes >> 10), unfinished);
 +   if (result == VK_SUCCESS &&
 +       (!known || (int32_t) (timestamp - retired) > 0)) {
 +      f7_sub.retired_ctx[slot] = context_id;
@@ -151,7 +270,7 @@ index 85bbc364e99..3b263ac56d1 100644
  /* safe_ioctl is not enough as restarted waits would not adjust the timeout
   * which could lead to waiting substantially longer than requested
   */
-@@ -1033,21 +1152,34 @@ wait_timestamp_safe(struct tu_device *device, unsigned int context_id, unsigned
+@@ -1033,21 +1266,34 @@ wait_timestamp_safe(struct tu_device *device, unsigned int context_id, unsigned
        .context_id = context_id,
        .timestamp = timestamp,
     };
@@ -192,7 +311,7 @@ index 85bbc364e99..3b263ac56d1 100644
  }
  
  static VkResult
-@@ -1533,6 +1665,8 @@ struct tu_kgsl_queue_submit {
+@@ -1533,6 +1779,8 @@ struct tu_kgsl_queue_submit {
     struct util_dynarray bind_cmds;
     struct tu_sparse_vma *cur_vma;
     unsigned cur_vma_range_start;
@@ -201,7 +320,7 @@ index 85bbc364e99..3b263ac56d1 100644
  };
  
  static void *
-@@ -1566,6 +1700,7 @@ kgsl_submit_add_entries(struct tu_device *device, void *_submit,
+@@ -1566,6 +1814,7 @@ kgsl_submit_add_entries(struct tu_device *device, void *_submit,
        util_dynarray_grow(&submit->commands, struct kgsl_command_object,
                        num_entries));
  
@@ -209,7 +328,56 @@ index 85bbc364e99..3b263ac56d1 100644
     for (unsigned i = 0; i < num_entries; i++) {
        cmds[i] = (struct kgsl_command_object) {
           .gpuaddr = entries[i].bo->iova + entries[i].offset,
-@@ -1854,6 +1989,15 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+@@ -1775,6 +2024,12 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+       memset(profiling_buffer, 0, sizeof(*profiling_buffer));
+    }
+ 
++   /* F7: a ring place and a kernel profile slot for the slow-submit log. */
++   int f7_place = -1;
++   bool f7_prof = false;
++   if (!profiling_buffer && submit->bind_cmds.size == 0)
++      f7_place = f7_submit_begin(queue->device, &profile_obj, &f7_prof);
++
+    struct kgsl_cmd_syncpoint_timestamp ts;
+    struct kgsl_cmd_syncpoint_fence fn;
+    struct kgsl_command_syncpoint sync = { 0 };
+@@ -1835,7 +2090,7 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+          .context_id = queue->msm_queue_id,
+       };
+ 
+-      if (profiling_buffer) {
++      if (profiling_buffer || f7_prof) {
+          req.flags |= KGSL_CMDBATCH_PROFILING;
+          req.objlist = reinterpret_cast<uintptr_t>(&profile_obj);
+          req.objsize = sizeof(profile_obj);
+@@ -1845,6 +2100,26 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+       ret = safe_ioctl(queue->device->physical_device->local_fd,
+                        IOCTL_KGSL_GPU_COMMAND, &req);
+ 
++      /* F7: a kernel that refuses the profile slot must not cost the device:
++       * send the submit again without it, and stop asking for profiles. */
++      if (ret && f7_prof && errno != EPROTO) {
++         const int f7_err = errno;
++         simple_mtx_lock(&f7_sub.lock);
++         f7_sub.prof_ready = false;
++         f7_sub.prof_failed = true;
++         simple_mtx_unlock(&f7_sub.lock);
++         tu_f7_mem_log("slow-submit: the kernel refused the profile slot (errno %d, %s); "
++                       "no more kernel profiles, the submit goes again without one",
++                       f7_err, strerror(f7_err));
++         f7_prof = false;
++         req.flags &= ~KGSL_CMDBATCH_PROFILING;
++         req.objlist = 0;
++         req.objsize = 0;
++         req.numobjs = 0;
++         ret = safe_ioctl(queue->device->physical_device->local_fd,
++                          IOCTL_KGSL_GPU_COMMAND, &req);
++      }
++
+       const int error = errno;
+       /* EPROTO - Device faulted since the last check. */
+       profiling_submitted = profiling_buffer && (ret == 0 || error == EPROTO);
+@@ -1854,6 +2129,15 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
           goto fail_submit;
        }
        timestamp = req.timestamp;
@@ -219,17 +387,22 @@ index 85bbc364e99..3b263ac56d1 100644
 +            f7_bytes += c->size;
 +            f7_max = MAX2(f7_max, (uint64_t) c->size);
 +         }
-+         f7_submit_record(queue->msm_queue_id, timestamp, req.numcmds,
-+                          submit->f7_groups, 0, f7_bytes, f7_max);
++         f7_submit_record(f7_place, queue->msm_queue_id, timestamp, req.numcmds,
++                          submit->f7_groups, 0, f7_bytes, f7_max, f7_prof);
 +      }
     } else {
        /* kgsl doesn't support multiple bind commands at once */
        uint32_t i = 0;
-@@ -1894,6 +2038,7 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
+@@ -1894,6 +2178,12 @@ kgsl_queue_submit(struct tu_queue *queue, void *_submit,
           timestamp = req.timestamp;
           i++;
        }
-+      f7_submit_record(queue->msm_queue_id, timestamp, 0, 0, i, 0, 0);
++      {
++         bool no_prof = false;
++         struct kgsl_command_object none = { 0 };
++         int place = f7_submit_begin(queue->device, &none, &no_prof);
++         f7_submit_record(place, queue->msm_queue_id, timestamp, 0, 0, i, 0, 0, false);
++      }
     }
  
  #if HAVE_PERFETTO

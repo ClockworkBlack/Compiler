@@ -94,13 +94,16 @@ The next run, at 18:57 UTC, showed it: 3,281 pipelines loaded from their blobs a
 
 **What to expect.** `pvtmem` 240 MB in the world, not 396; no `pvtmem` growth lines after the floor lines. If a shader ever needs more than the floor, the stock growth goes on from there. `cs` flat after the load means the creep was slow retirement; still climbing with `freed` far below `made` means command streams are kept.
 
-## Patch 0005: which submission runs past the GPU's 2 s timer (17 Dec, not run on the phone)
+## Patch 0005: which submission runs past the GPU's 2 s timer, and what each one cost (17 Dec, not run on the phone)
 
-Runs of 17 Dec lost the GPU after a single wait of 1,993 and 2,001 ms (memory research, MRL19). KGSL times each kernel command on its own, and Turnip sends one `vkQueueSubmit` as one kernel command holding every command buffer's IBs. So whether a per-command-buffer split would help depends on what the long submission holds (MRL21, MRO15).
+Runs of 17 Dec lost the GPU after a single wait of 1,993 and 2,001 ms (memory research, MRL19). KGSL times each kernel command on its own, and Turnip sends one `vkQueueSubmit` as one kernel command holding every command buffer's IBs. The first version of 0005 (F7mem3, run 20) showed on the 02:37 run that the long waits cover up to 8 such submits of 14 to 29 command buffers each (MRD42, MRL24), but not how long each ran on the GPU. This version adds that.
 
-0005 keeps the last 64 kernel submits in a ring: each one's timestamp, IB count, entry groups (about one a command buffer), IB bytes and largest IB. A wait on a timestamp that takes `TU_F7_SLOWSUBMIT_MS` or more, or fails, writes `slow-submit:` lines to the census log, one per submit still in flight and then a summary. The default is 1000 ms; `0` turns it off. The first wait writes `slow-submit log on`. Nothing else changes: the build ID stays pinned, and 0001–0004 are unchanged, so it keeps F7mem1k's pipelines.
+0005 keeps the last 64 kernel submits in a ring: each one's timestamp, IB count, entry groups (about one a command buffer), IB bytes and largest IB. Each submit also carries a KGSL profiling slot (the same one Turnip's Perfetto path uses), so the kernel writes the GPU's 19.2 MHz tick at queueing, at start and at finish. Output, in the census log (`turnip-memory.log`):
+- `slow-submit: wait on context … took … ms`: a wait of `TU_F7_SLOWSUBMIT_MS` (default 1000; 0 turns it all off) or more, or a failed one (a zero-timeout poll that finds the submit still running is no longer logged), then, per submit still in flight, one `slow-submit: ts …` line (IBs, entry groups, KB, how long before the wait ended it was sent, and `finished`, `queued, not started` or `started on the GPU, NOT FINISHED`) and a `ms in the kernel queue, ran … ms on the GPU` line. The summary ends with how many started and did not finish.
+- `slow-exec: ts … ran … ms on the GPU`: a submit that ran `TU_F7_SLOWEXEC_MS` (default 250) or more, written once, when a wait first covers it.
+- `TU_F7_SUBMIT_PROFILE=0` keeps the ring but asks the kernel for no profile. If the kernel refuses the profile slot, the submit is sent again without it, one line says so, and no more profiles are asked for.
 
-What to read: on the slow wait, many entry groups and IBs in one submit means a driver split is worth building; one group with a large IB means only less work per submit helps (the runner, the quality keys, a lower resolution).
+What to read: a `slow-exec` or finished line over 2,000 ms on the GPU means a single kernel command ran past the timer. Many entry groups in it mean a per-command-buffer split can cut it; one group with a large IB means only less work per submit helps. On a loss, the submit that `started on the GPU, NOT FINISHED` is the one that ran too long. The build ID stays pinned and 0001–0004 are unchanged, so it keeps F7mem1k's pipelines. Cost: the kernel writes a 40-byte profile per submit; the log does a short scan under a lock at each wait.
 
 ## Build record
 
