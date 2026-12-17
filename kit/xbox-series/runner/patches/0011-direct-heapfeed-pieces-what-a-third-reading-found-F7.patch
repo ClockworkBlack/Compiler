@@ -1,0 +1,857 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 02:50:00 +0000
+Subject: [PATCH] direct, heapfeed, pieces: what a third reading found (F7)
+
+Eight changes to the memory used in place, from a reading of patches
+0008 to 0010 by someone who did not write them. None changes anything
+with the switches unset beyond one more atomic load where a title
+buffer is registered.
+
+The fed heap in place (LARP_F7_DIRECT_HEAP) is opened once for the run
+and cannot follow a remap. When the title mapped or unmapped pages
+inside it afterwards, one error line was said and the run went on: the
+card then wrote, through the heap, the pages that were there before,
+which are still the title's and may be mapped at another address, and a
+save written later came from that memory. The first such remap now ends
+the run with an error line that says what happened and what to do. The
+process is terminated where the change is told, before the pages go,
+with no unwinding and no teardown, as the compiler guard ends a run: it
+is safe with the runtime's mapping table held. LARP_F7_DIRECT_HEAP_REMAP=go
+keeps the old behaviour (the line once, counted, the run goes on); it is
+added to the variables that describe no pipeline. A remap before the
+heap is opened in place or outside it, and a decommit, a free or a reset
+inside it, are as before.
+
+With LARP_F7_DIRECT_PIECES a buffer of streamed memory in place that a
+program can reach by address was declared written whole, by every list
+with a program that stores by address, and told whole at each landing;
+its CPU readers waited for the landing. Its piece had kept such writes
+on the card and told nobody. A shader write with no size of its own
+through such a buffer is now left to the card the same way: the list
+holds the copy, nothing is declared, nobody is told. Counted ("unsized
+shader writes left to the card, streamed buffers in place"). Writes with
+a size are declared as before.
+
+A buffer in place made again at its address, longer, reset the count of
+the objects that use its registration to one, so the first of them to
+end took the registration of a living buffer with it. The count is kept.
+
+A making shared the registration of a buffer in place without looking at
+it. It now shares only one whose title buffer holds a copy in place that
+is not marked, so not one whose block the pager has handed out again.
+And a title buffer's registration ends the ranges the pager took back
+first, as a making does, so that a range noted before it does not end
+it. A making between another thread's taking of those ranges and its
+ending of them can still be ended with them; it is then served by a
+window, as before.
+
+A buffer in place whose heap went while it lives kept its registration
+as if nothing had happened: buffers made over its bytes later got no
+piece and shared its mirrored copy, and loaded textures' pages under it
+were still spared. Its registration now holds nothing new from then on.
+It is not removed: its title buffer must still be ended with its last
+object, which a removal would have left registered.
+
+LARP_F7_DIRECT_HEAP set to anything but 1 or 2 turned the fed heap in
+place on at level 1, so "off" or "false" enabled an untested path. Such
+a value is off now, with one warn line when the variable is read.
+
+The record of loaded textures' pages given up forgot a whole range when
+part of it was taken back or given up again, a 4 KiB slot for one; a
+heap opened there later wrote the forgotten pages back in. Only the part
+taken back is forgotten.
+
+The test of the heap's levels moves into direct::tests, where the
+headless run's filter finds it.
+
+Untested: nothing here has run. The pure rules have unit tests.
+---
+ crates/larp-gpu/src/direct.rs            | 445 +++++++++++++++++++----
+ crates/larp-gpu/src/pipeline/manifest.rs |   3 +-
+ crates/larp-gpu/src/shadow.rs            |  62 +++-
+ 3 files changed, 429 insertions(+), 81 deletions(-)
+
+diff --git a/crates/larp-gpu/src/direct.rs b/crates/larp-gpu/src/direct.rs
+index b0b3915..6ba460b 100644
+--- a/crates/larp-gpu/src/direct.rs
++++ b/crates/larp-gpu/src/direct.rs
+@@ -22,8 +22,12 @@
+ //! `LARP_F7_DIRECT` (1: the windows of title memory outside buffers; 2:
+ //! title buffers' copies too), `LARP_F7_DIRECT_HEAP` (the fed graphics
+ //! heap, `crate::heapfeed`; 1: what shaders write through it stays the
+-//! card's, 2: it is declared and told) and `LARP_F7_DIRECT_PIECES=1` (memory in the
+-//! pager's arena, streamed geometry's, which needs `LARP_F7_DIRECT` too).
++//! card's, 2: it is declared and told; any other value is off) and
++//! `LARP_F7_DIRECT_PIECES=1` (memory in the pager's arena, streamed
++//! geometry's, which needs `LARP_F7_DIRECT` too).
++//! The fed heap in place cannot follow a remap inside it: the first ends
++//! the run with an error line, unless `LARP_F7_DIRECT_HEAP_REMAP=go` is
++//! set ([`remap_ends`]).
+ //! `LARP_F7_DIRECT_MIN_KB` (default 64): title buffers shorter than this
+ //! keep their copy. `LARP_F7_DIRECT_MAX_HEAPS` (default 4096) and
+ //! `LARP_F7_DIRECT_MAX_MB` (default 1024; 0 for no limit): no more heaps,
+@@ -130,6 +134,17 @@ pub enum Use {
+ const USES: usize = 4;
+ 
+ impl Use {
++    /// Whether what shaders write through a copy in place opened for this,
++    /// with no size of their own (a root view, a store by address), is left
++    /// to the card: nothing declared, nobody told when the submission has
++    /// run. So for a buffer of streamed memory in place, which had a piece
++    /// before: a piece kept such writes on the card and told nobody, and
++    /// the buffer has no piece to go back to. Every other copy in place
++    /// declares them (a window is taken back to a mirrored one first).
++    pub(crate) fn unsized_writes_stay(self) -> bool {
++        self == Use::Geometry
++    }
++
+     pub(crate) fn text(self) -> &'static str {
+         match self {
+             Use::Copy => "a title buffer",
+@@ -167,6 +182,26 @@ impl Gone {
+     }
+ }
+ 
++/// Whether a value of `LARP_F7_DIRECT_HEAP_REMAP` (`None`: not set) lets
++/// the run go on after the title remapped memory inside the fed heap in
++/// place: only `go`.
++pub(crate) fn heap_remap_goes(value: Option<&str>) -> bool {
++    value.map(str::trim) == Some("go")
++}
++
++/// Whether a change `why` of what title addresses show ends the run: the
++/// runtime maps or unmaps pages (`fed`:) inside the fed heap while it is
++/// open in place, and `go` ([`heap_remap_goes`]) does not let it pass. The
++/// heap is opened once for the run and cannot follow: from then on the
++/// card would write, through it, the pages that were there before, which
++/// are still the title's and may be mapped at another address. Not a
++/// decommit, a free or a reset there (no other pages take the place of the
++/// old ones under the title's addresses), and nothing before the heap is
++/// open in place or outside it.
++pub(crate) fn remap_ends(why: Gone, fed: bool, go: bool) -> bool {
++    fed && why == Gone::Remapped && !go
++}
++
+ /// Why title memory is not used in place.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub(crate) enum Refusal {
+@@ -479,8 +514,9 @@ impl KeptOut {
+ // The system's part.
+ 
+ /// The three switches as the environment has them, read once (nothing
+-/// said): the level of `LARP_F7_DIRECT` (0 off, 1, 2; anything else is
+-/// off), `LARP_F7_DIRECT_HEAP` at either of its levels ([`heap_level`]),
++/// said, but a value of `LARP_F7_DIRECT_HEAP` we do not know): the level of
++/// `LARP_F7_DIRECT` (0 off, 1, 2; anything else is off),
++/// `LARP_F7_DIRECT_HEAP` at either of its levels ([`heap_level`]),
+ /// `LARP_F7_DIRECT_PIECES=1`.
+ fn switches() -> (u8, bool, bool) {
+     static SET: OnceLock<(u8, bool, bool)> = OnceLock::new();
+@@ -530,21 +566,15 @@ pub fn heap_on() -> bool {
+     let on = switches().1;
+     if on {
+         static SAID: std::sync::Once = std::sync::Once::new();
+-        SAID.call_once(|| {
+-            let (level, unknown) = heap_level();
+-            if unknown {
+-                tracing::warn!("direct: LARP_F7_DIRECT_HEAP is neither 1 nor 2; taken as 1");
+-            }
+-            match level {
+-                2 => tracing::info!(
+-                    "direct: the GPU uses the fed graphics heap in place (LARP_F7_DIRECT_HEAP=2, shader writes told at \
+-                     landing, untested)"
+-                ),
+-                _ => tracing::info!(
+-                    "direct: the GPU uses the fed graphics heap in place (LARP_F7_DIRECT_HEAP=1, shader writes stay \
+-                     the card's as with the feed, untested)"
+-                ),
+-            }
++        SAID.call_once(|| match heap_level().0 {
++            2 => tracing::info!(
++                "direct: the GPU uses the fed graphics heap in place (LARP_F7_DIRECT_HEAP=2, shader writes told at \
++                 landing, untested)"
++            ),
++            _ => tracing::info!(
++                "direct: the GPU uses the fed graphics heap in place (LARP_F7_DIRECT_HEAP=1, shader writes stay \
++                 the card's as with the feed, untested)"
++            ),
+         });
+     }
+     on
+@@ -557,27 +587,38 @@ pub fn heap_on() -> bool {
+ /// What a value of `LARP_F7_DIRECT_HEAP` asks for (`None`: not set): the
+ /// level, and whether the value is one we do not know.
+ ///
+-/// 0: off (not set, empty or `0`). 1: the fed heap in place, and what
++/// 0: off (not set, empty, `0`, or any value we do not know: someone who
++/// writes `off` or `false` to turn an untested path off must not turn it
++/// on; said once, [`heap_level`]). 1: the fed heap in place, and what
+ /// shaders write through it stays the card's, as with the feed: nothing is
+ /// declared to the flights and nothing told when a submission has run. 2:
+ /// those writes are declared and told as through any copy in place
+ /// (`crate::shadow::Shadow::landed_in_place`): right for every reader of
+ /// title memory, and it can make submissions wait for each other, since
+-/// the title's views of the heap each cover nearly all of it. Any other
+-/// value is level 1, and said so once ([`heap_on`]).
++/// the title's views of the heap each cover nearly all of it.
+ pub(crate) fn heap_level_of(value: Option<&str>) -> (u8, bool) {
+     match value.map(str::trim) {
+         None | Some("" | "0") => (0, false),
+         Some("1") => (1, false),
+         Some("2") => (2, false),
+-        Some(_) => (1, true),
++        Some(_) => (0, true),
+     }
+ }
+ 
+-/// [`heap_level_of`] of the environment, read once (nothing said).
++/// [`heap_level_of`] of the environment, read once. A value we do not
++/// know is said here, once: the switch is off then, and nothing else of it
++/// is ever said.
+ fn heap_level() -> (u8, bool) {
+     static SET: OnceLock<(u8, bool)> = OnceLock::new();
+-    *SET.get_or_init(|| heap_level_of(std::env::var("LARP_F7_DIRECT_HEAP").ok().as_deref()))
++    *SET.get_or_init(|| {
++        let level = heap_level_of(std::env::var("LARP_F7_DIRECT_HEAP").ok().as_deref());
++        if level.1 {
++            tracing::warn!(
++                "direct: LARP_F7_DIRECT_HEAP is neither 1 nor 2; taken as off (the graphics heap is fed as before)"
++            );
++        }
++        level
++    })
+ }
+ 
+ /// Whether what shaders write through the fed heap in place is declared to
+@@ -587,29 +628,6 @@ pub(crate) fn heap_writes_told() -> bool {
+     heap_level().0 == 2
+ }
+ 
+-#[cfg(test)]
+-mod heap_level_tests {
+-    use super::heap_level_of;
+-
+-    #[test]
+-    fn direct_heap_level_is_one_unless_two_and_off_when_unset_empty_or_zero() {
+-        // Off: what was off before the levels.
+-        assert_eq!(heap_level_of(None), (0, false));
+-        assert_eq!(heap_level_of(Some("")), (0, false));
+-        assert_eq!(heap_level_of(Some("  ")), (0, false));
+-        assert_eq!(heap_level_of(Some("0")), (0, false));
+-        // The two levels, with blanks around them.
+-        assert_eq!(heap_level_of(Some("1")), (1, false));
+-        assert_eq!(heap_level_of(Some(" 1\n")), (1, false));
+-        assert_eq!(heap_level_of(Some("2")), (2, false));
+-        assert_eq!(heap_level_of(Some("2 ")), (2, false));
+-        // Anything else: the cheap level, and said.
+-        for other in ["3", "on", "true", "yes", "02", "1.0", "-1", "two"] {
+-            assert_eq!(heap_level_of(Some(other)), (1, true), "{other}");
+-        }
+-    }
+-}
+-
+ /// How often the opening of the fed heap is tried again while the runtime
+ /// changes a mapping in its range ([`heap_open`]), and the wait between two
+ /// tries (ms).
+@@ -803,7 +821,8 @@ fn pages_meeting(pages: &Pages, from: u64, to: u64) -> Vec<u64> {
+     pages.range(..to).rev().take_while(|&(_, &end)| end > from).map(|(&start, _)| start).collect()
+ }
+ 
+-/// `[from, to)` is among `pages` from now on, in place of what it meets.
++/// `[from, to)` is among `pages` from now on, in place of the parts of the
++/// others that it holds.
+ pub(crate) fn pages_note(pages: &mut Pages, from: u64, to: u64) {
+     if from >= to {
+         return;
+@@ -812,11 +831,21 @@ pub(crate) fn pages_note(pages: &mut Pages, from: u64, to: u64) {
+     pages.insert(from, to);
+ }
+ 
+-/// The ranges of `pages` that share a byte with `[from, to)` leave it, each
+-/// whole.
++/// `[from, to)` leaves `pages`: of each range that shares a byte with it,
++/// what lies outside it stays (a 4 KiB slot taken back takes only its own
++/// page out of a longer range).
+ pub(crate) fn pages_forget(pages: &mut Pages, from: u64, to: u64) {
++    if from >= to {
++        return;
++    }
+     for start in pages_meeting(pages, from, to) {
+-        pages.remove(&start);
++        let Some(end) = pages.remove(&start) else { continue };
++        if start < from {
++            pages.insert(start, from);
++        }
++        if to < end {
++            pages.insert(to, end);
++        }
+     }
+ }
+ 
+@@ -836,10 +865,17 @@ pub(crate) fn pages_meet(pages: &Pages, from: u64, to: u64) -> bool {
+ /// program writes through one is what the other reads. The registration
+ /// lasts until the last object that uses it ends, or the pager takes its
+ /// memory back.
++///
++/// A registration whose heap went while its buffer lives
++/// ([`Streamed::lost`]) holds nothing new from then on: its title buffer
++/// has a mirrored copy. It is kept until its last object ends, so that the
++/// title buffer is still ended with it.
+ pub(crate) struct Streamed {
+     /// By (start, the object it was made for): its end, and how many
+     /// objects use it.
+     entries: std::collections::BTreeMap<(u64, usize), (u64, u32)>,
++    /// Those of them that lost their heap ([`Streamed::lost`]).
++    lost: std::collections::BTreeSet<(u64, usize)>,
+     /// Per buffer object, the registration it uses.
+     objects: std::collections::BTreeMap<usize, (u64, usize)>,
+     /// The longest registration there was.
+@@ -848,7 +884,12 @@ pub(crate) struct Streamed {
+ 
+ impl Streamed {
+     pub(crate) const fn new() -> Self {
+-        Self { entries: std::collections::BTreeMap::new(), objects: std::collections::BTreeMap::new(), longest: 0 }
++        Self {
++            entries: std::collections::BTreeMap::new(),
++            lost: std::collections::BTreeSet::new(),
++            objects: std::collections::BTreeMap::new(),
++            longest: 0,
++        }
+     }
+ 
+     /// How many registrations there are.
+@@ -858,9 +899,20 @@ impl Streamed {
+ 
+     /// The innermost registration that holds `[start, end)`, among the 64
+     /// that begin at or below `start` (as `crate::shadow` finds a title
+-    /// buffer).
++    /// buffer). Not one that lost its heap.
+     pub(crate) fn holder(&self, start: u64, end: u64) -> Option<(u64, usize)> {
+-        self.entries.range(..=(start, usize::MAX)).rev().take(64).find(|(_, e)| e.0 >= end).map(|(key, _)| *key)
++        self.entries
++            .range(..=(start, usize::MAX))
++            .rev()
++            .take(64)
++            .find(|(key, e)| e.0 >= end && !self.lost.contains(key))
++            .map(|(key, _)| *key)
++    }
++
++    /// Whether a registration holds `[start, end)`, one that lost its heap
++    /// or not: its title buffer answers for those addresses either way.
++    pub(crate) fn registered(&self, start: u64, end: u64) -> bool {
++        self.entries.range(..=(start, usize::MAX)).rev().take(64).any(|(_, e)| e.0 >= end)
+     }
+ 
+     /// `object` is made over `[start, end)`: it uses the registration that
+@@ -874,13 +926,30 @@ impl Streamed {
+         true
+     }
+ 
+-    /// `[start, end)` is registered for `object`, which uses it.
++    /// `[start, end)` is registered for `object`, which uses it. If the
++    /// object had a registration at `start` that others still use (it was
++    /// made again, over a longer range or after its heap went), they use
++    /// this one from now on: it ends with the last of them, not the first.
+     pub(crate) fn add(&mut self, object: usize, start: u64, end: u64) {
+-        self.entries.insert((start, object), (end, 1));
++        let users = self.entries.get(&(start, object)).map_or(0, |e| e.1);
++        self.entries.insert((start, object), (end, users + 1));
++        self.lost.remove(&(start, object));
+         self.objects.insert(object, (start, object));
+         self.longest = self.longest.max(end.saturating_sub(start));
+     }
+ 
++    /// The registration `key` lost its heap while its buffer lives: it
++    /// holds nothing new from now on ([`Streamed::holder`],
++    /// [`Streamed::spans`]), so a buffer made over its bytes later is asked
++    /// about on its own, and loaded textures' pages under it are given up
++    /// again. The objects that use it keep it, and it ends with the last
++    /// of them ([`Streamed::end`]); until then it is registered
++    /// ([`Streamed::registered`]) and counts ([`Streamed::len`]). Whether
++    /// there was one to lose.
++    pub(crate) fn lost(&mut self, key: (u64, usize)) -> bool {
++        self.entries.contains_key(&key) && self.lost.insert(key)
++    }
++
+     /// `object` ends: the registration to end with it, if it was the last
+     /// object that used it. `None` for an object that uses none.
+     pub(crate) fn end(&mut self, object: usize) -> Option<(u64, usize)> {
+@@ -891,6 +960,7 @@ impl Streamed {
+             return None;
+         }
+         self.entries.remove(&key);
++        self.lost.remove(&key);
+         Some(key)
+     }
+ 
+@@ -903,20 +973,21 @@ impl Streamed {
+         }
+         for key in &keys {
+             self.entries.remove(key);
++            self.lost.remove(key);
+         }
+         self.objects.retain(|_, key| !(from <= key.0 && key.0 < to));
+         keys.len()
+     }
+ 
+     /// The registrations that share a byte with `[from, to)`, as (start,
+-    /// end), by start.
++    /// end), by start. Not those that lost their heap.
+     pub(crate) fn spans(&self, from: u64, to: u64) -> Vec<(u64, u64)> {
+         let mut spans: Vec<(u64, u64)> = self
+             .entries
+             .range(..(to, 0))
+             .rev()
+             .take_while(|(key, _)| key.0.saturating_add(self.longest) > from)
+-            .filter(|(_, e)| e.0 > from)
++            .filter(|(key, e)| e.0 > from && !self.lost.contains(key))
+             .map(|(key, e)| (key.0, e.0))
+             .collect();
+         spans.reverse();
+@@ -972,6 +1043,10 @@ static NOT_STORED: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
+ /// Bytes of loaded textures' pages left as they were because a buffer in
+ /// place holds them ([`not_in_place`]).
+ static SPARED: AtomicU64 = AtomicU64::new(0);
++/// Shader writes with no size of their own that were left to the card,
++/// through buffers of streamed memory in place ([`unsized_left`]): how
++/// often, and the bytes they could reach.
++static UNSIZED: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
+ /// The buffers in place ([`Streamed`]), and how many there are (read with
+ /// no lock: 0 while the switch is not set).
+ static STREAMED: Mutex<Streamed> = Mutex::new(Streamed::new());
+@@ -1046,16 +1121,32 @@ pub(crate) fn open_streamed(start: u64, len: u64, flags: D3D12_RESOURCE_FLAGS) -
+     open(base, size, flags, Use::Geometry).map_err(Kept::Refused)
+ }
+ 
+-/// Whether a buffer in place holds `[start, end)` ([`Streamed::holder`]).
+-/// One load while there is none.
++/// Whether a buffer made in place is registered over `[start, end)`
++/// ([`Streamed::registered`]: one that lost its heap since too). One load
++/// while there is none.
+ pub(crate) fn streamed_holds(start: u64, end: u64) -> bool {
+-    STREAMED_LIVE.load(Relaxed) != 0 && streamed().holder(start, end).is_some()
++    STREAMED_LIVE.load(Relaxed) != 0 && streamed().registered(start, end)
++}
++
++/// [`Streamed::holder`]: the buffer in place that holds `[start, end)`.
++/// One load while there is none.
++pub(crate) fn streamed_holder(start: u64, end: u64) -> Option<(u64, usize)> {
++    if STREAMED_LIVE.load(Relaxed) == 0 {
++        return None;
++    }
++    streamed().holder(start, end)
+ }
+ 
+ /// [`Streamed::share`], for the object `crate::pieces::make` is asked
+-/// about.
+-pub(crate) fn streamed_share(object: usize, start: u64, end: u64) -> bool {
+-    STREAMED_LIVE.load(Relaxed) != 0 && streamed().share(object, start, end)
++/// about, if the buffer in place that holds `[start, end)` is still `key`:
++/// the one [`streamed_holder`] named, which the caller has looked at since
++/// (`crate::shadow::streamed_make`).
++pub(crate) fn streamed_share(object: usize, key: (u64, usize), start: u64, end: u64) -> bool {
++    if STREAMED_LIVE.load(Relaxed) == 0 {
++        return false;
++    }
++    let mut s = streamed();
++    s.holder(start, end) == Some(key) && s.share(object, start, end)
+ }
+ 
+ /// [`Streamed::add`].
+@@ -1087,6 +1178,23 @@ pub(crate) fn streamed_taken_back(from: u64, to: u64) {
+     STREAMED_LIVE.store(s.len(), Relaxed);
+ }
+ 
++/// [`Streamed::lost`], when `crate::shadow` takes the copy in place of the
++/// title buffer `key` whose heap went. One load while no buffer is in
++/// place.
++pub(crate) fn streamed_lost(key: (u64, usize)) {
++    if STREAMED_LIVE.load(Relaxed) != 0 {
++        streamed().lost(key);
++    }
++}
++
++/// Shaders of a list may write the `len` bytes left of a buffer of
++/// streamed memory in place, with no size of their own
++/// ([`Use::unsized_writes_stay`]): nothing was declared. Counted.
++pub(crate) fn unsized_left(len: u64) {
++    UNSIZED[0].fetch_add(1, Relaxed);
++    UNSIZED[1].fetch_add(len, Relaxed);
++}
++
+ /// The content of the pages `[at, at + len)` of the arena, a loaded
+ /// texture's, went back to the system with the pages left committed
+ /// (`crate::streamed`). Noted with the switch on: a heap opened over them
+@@ -1248,6 +1356,8 @@ pub(crate) fn geometry_figures() -> Vec<(&'static str, u64, bool)> {
+     out.push(("windows of streamed memory made as copies, bytes", load(&COPIED[3]), true));
+     out.push(("shader writes to copies of streamed memory not put back", load(&NOT_STORED[0]), false));
+     out.push(("shader writes to copies of streamed memory not put back, bytes", load(&NOT_STORED[1]), true));
++    out.push(("unsized shader writes left to the card, streamed buffers in place", load(&UNSIZED[0]), false));
++    out.push(("unsized shader writes left to the card, streamed buffers in place, bytes", load(&UNSIZED[1]), true));
+     out.push(("loaded textures' pages kept under buffers in place", load(&SPARED), true));
+     out.push(("streamed ranges taken back by the pager", load(&ARENA_ENDED[0]), false));
+     out.push(("title buffers ended with their streamed memory", load(&ARENA_ENDED[1]), false));
+@@ -1986,7 +2096,11 @@ fn touch(_at: usize, _len: usize) -> bool {
+ /// already recorded reads the old bytes, as it would have from a copy.
+ ///
+ /// The fed heap's import cannot follow a change: its heap is opened once
+-/// for the run. It is not marked; the change is counted, and said once.
++/// for the run. It is not marked. A decommit, a free or a reset there is
++/// counted, and said once. A remap there ends the run at once
++/// ([`remap_ends`], [`end_run_remapped`]), unless
++/// `LARP_F7_DIRECT_HEAP_REMAP=go` is set: then it is counted and said once
++/// like the others, and the run goes on.
+ pub fn gone(at: u64, len: u64, why: Gone) {
+     if BUSY.load(SeqCst) == 0 {
+         return;
+@@ -2035,7 +2149,18 @@ fn gone_met(at: u64, len: u64, why: Gone) {
+             PENDING.store(true, Relaxed);
+         }
+     }
+-    if fed && FED_MET.fetch_add(1, Relaxed) == 0 {
++    if !fed {
++        return;
++    }
++    let first = FED_MET.fetch_add(1, Relaxed) == 0;
++    // (The variable is read only here, the first time a change meets the
++    // fed heap in place.)
++    static GO: OnceLock<bool> = OnceLock::new();
++    let go = *GO.get_or_init(|| heap_remap_goes(std::env::var("LARP_F7_DIRECT_HEAP_REMAP").ok().as_deref()));
++    if remap_ends(why, fed, go) {
++        end_run_remapped(at, len);
++    }
++    if first {
+         tracing::error!(
+             at = format_args!("{at:#x}"),
+             len = format_args!("{len:#x}"),
+@@ -2044,6 +2169,38 @@ fn gone_met(at: u64, len: u64, why: Gone) {
+     }
+ }
+ 
++/// The title remapped `[at, at + len)` inside the fed heap while the GPU
++/// uses it in place ([`remap_ends`]): the run ends here, said in one error
++/// line, before the card can write the pages that were there before.
++///
++/// As `crate::pipeline`'s compiler guard ends a run: the line, then
++/// `TerminateProcess` on our own process. No unwinding, no destructor and
++/// no DLL teardown run, and no lock is taken, so it is safe where this is
++/// called from: on the title's thread inside the runtime's mapping call,
++/// with the runtime's mapping table held (the registry's lock is let go by
++/// then, and the log's writer takes no lock of ours: the line said here
++/// before was said under the same table). Not `crate::host::fail`, which
++/// is for a failure of the host GPU (it asks the device, and reports as
++/// one); not the title's own ending (`crate::host`'s `window_gone`), which
++/// returns at once and lets the title run on, and save, while it
++/// suspends. The pipeline cache is not saved: nothing that takes a lock
++/// runs here. An unmap inside the heap ends the run the same way, the
++/// title's own at its exit among them.
++#[cold]
++fn end_run_remapped(at: u64, len: u64) -> ! {
++    tracing::error!(
++        at = format_args!("{at:#x}"),
++        len = format_args!("{len:#x}"),
++        "direct: the title remapped memory inside the fed heap while the GPU uses it in place; ending the run so the \
++         card cannot write stale title pages (take LARP_F7_DIRECT_HEAP out, or set LARP_F7_DIRECT_HEAP_REMAP=go to \
++         continue at your own risk)"
++    );
++    use windows::Win32::System::Threading::{GetCurrentProcess, TerminateProcess};
++    // SAFETY: ends our own process, with no DLL teardown.
++    let _ = unsafe { TerminateProcess(GetCurrentProcess(), 1) };
++    std::process::abort()
++}
++
+ /// Whether [`gone`] met heaps whose copies are not let go yet. One load.
+ pub(crate) fn pending() -> bool {
+     PENDING.load(Relaxed)
+@@ -2589,19 +2746,163 @@ mod tests {
+         assert!(!pages_meet(&pages, 0x10_5000, 0x10_8000));
+         assert!(!pages_meet(&pages, 0x10_9000, 0x11_0000));
+         assert!(pages_meet(&pages, 0x10_4fff, 0x10_5000));
+-        // Given up again over part of both: one range in their place.
++        // Given up again over part of both: what of the two lies outside
++        // the new range stays noted, so no page given up is forgotten.
++        let all = |pages: &Pages| pages.iter().map(|(&a, &b)| (a, b)).collect::<Vec<_>>();
+         pages_note(&mut pages, 0x10_4000, 0x10_8800);
+-        assert_eq!(pages.iter().map(|(&a, &b)| (a, b)).collect::<Vec<_>>(), vec![(0x10_4000, 0x10_8800)]);
++        assert_eq!(all(&pages), vec![(0x10_1000, 0x10_4000), (0x10_4000, 0x10_8800), (0x10_8800, 0x10_9000)]);
++        assert!(pages_meet(&pages, 0x10_1000, 0x10_2000));
++        assert!(pages_meet(&pages, 0x10_8fff, 0x10_9000));
+         // The pager takes the block back: forgotten, the others kept.
+-        pages_note(&mut pages, 0x30_0000, 0x30_2000);
++        pages_note(&mut pages, 0x30_0000, 0x30_4000);
+         pages_forget(&mut pages, 0x10_0000, 0x20_0000);
+         assert!(!pages_meet(&pages, 0x10_0000, 0x20_0000));
+-        assert!(pages_meet(&pages, 0x30_1000, 0x30_1001));
+-        // One 4 KiB slot of a small page taken back: what meets it goes.
++        assert_eq!(all(&pages), vec![(0x30_0000, 0x30_4000)]);
++        // One 4 KiB slot of a small page taken back: only its own page
++        // goes, and the pages on either side stay given up.
+         pages_forget(&mut pages, 0x30_1000, 0x30_2000);
++        assert_eq!(all(&pages), vec![(0x30_0000, 0x30_1000), (0x30_2000, 0x30_4000)]);
++        assert!(!pages_meet(&pages, 0x30_1000, 0x30_2000));
++        assert!(pages_meet(&pages, 0x30_0000, 0x31_0000));
++        // A range that ends where one begins, and an empty one, take
++        // nothing; one over the start of a range leaves its end.
++        pages_forget(&mut pages, 0x2f_f000, 0x30_0000);
++        pages_forget(&mut pages, 0x30_0800, 0x30_0800);
++        assert_eq!(all(&pages), vec![(0x30_0000, 0x30_1000), (0x30_2000, 0x30_4000)]);
++        pages_forget(&mut pages, 0x30_1800, 0x30_3000);
++        assert_eq!(all(&pages), vec![(0x30_0000, 0x30_1000), (0x30_3000, 0x30_4000)]);
++        pages_forget(&mut pages, 0, u64::MAX);
+         assert!(pages.is_empty());
+     }
+ 
++    #[test]
++    fn direct_heap_level_is_one_or_two_and_off_for_anything_else() {
++        // Off: not set, empty, or 0.
++        assert_eq!(heap_level_of(None), (0, false));
++        assert_eq!(heap_level_of(Some("")), (0, false));
++        assert_eq!(heap_level_of(Some("  ")), (0, false));
++        assert_eq!(heap_level_of(Some("0")), (0, false));
++        // The two levels, with blanks around them.
++        assert_eq!(heap_level_of(Some("1")), (1, false));
++        assert_eq!(heap_level_of(Some(" 1\n")), (1, false));
++        assert_eq!(heap_level_of(Some("2")), (2, false));
++        assert_eq!(heap_level_of(Some("2 ")), (2, false));
++        // Anything else is off too, and said: a word meant to turn it off
++        // must not turn it on.
++        for other in ["off", "false", "no", "-1", "3", "on", "true", "yes", "02", "1.0", "two"] {
++            assert_eq!(heap_level_of(Some(other)), (0, true), "{other}");
++        }
++    }
++
++    #[test]
++    fn direct_a_remap_inside_the_fed_heap_in_place_ends_the_run_unless_told_to_go() {
++        // Only `go` lets it pass.
++        assert!(heap_remap_goes(Some("go")));
++        assert!(heap_remap_goes(Some(" go\n")));
++        for other in [None, Some(""), Some("1"), Some("GO"), Some("yes"), Some("go on")] {
++            assert!(!heap_remap_goes(other), "{other:?}");
++        }
++        // A remap that meets the fed heap open in place ends the run.
++        assert!(remap_ends(Gone::Remapped, true, false));
++        // Not with the variable set to go on.
++        assert!(!remap_ends(Gone::Remapped, true, true));
++        // Not a remap that meets no fed heap in place: before it is
++        // opened, outside it, or with the switch off.
++        assert!(!remap_ends(Gone::Remapped, false, false));
++        // Not a decommit, a free, a reset or a block of the arena there.
++        for why in [Gone::Decommitted, Gone::Freed, Gone::Reset, Gone::ArenaGiven] {
++            assert!(!remap_ends(why, true, false), "{why:?}");
++            assert!(!remap_ends(why, false, false), "{why:?}");
++        }
++    }
++
++    #[test]
++    fn direct_unsized_shader_writes_stay_the_cards_for_streamed_buffers_only() {
++        assert!(Use::Geometry.unsized_writes_stay());
++        for why in [Use::Copy, Use::Window, Use::FedHeap] {
++            assert!(!why.unsized_writes_stay(), "{why:?}");
++        }
++    }
++
++    #[test]
++    fn direct_a_streamed_buffer_made_again_keeps_the_objects_that_use_it() {
++        let mut s = Streamed::new();
++        // Object 1 in place over one line; objects 2 and 3 use it.
++        s.add(1, 0x10_0000, 0x11_0000);
++        assert!(s.share(2, 0x10_0000, 0x10_8000));
++        assert!(s.share(3, 0x10_8000, 0x11_0000));
++        // The title makes object 1 again at the same address, longer: its
++        // old use ends, the old range does not hold the new one, and it is
++        // registered again over the longer range.
++        assert_eq!(s.end(1), None);
++        assert!(!s.share(1, 0x10_0000, 0x12_0000));
++        s.add(1, 0x10_0000, 0x12_0000);
++        assert_eq!(s.len(), 1);
++        assert_eq!(s.holder(0x11_0000, 0x12_0000), Some((0x10_0000, 1)));
++        // Objects 2 and 3 end: the registration stays, object 1 lives.
++        assert_eq!(s.end(2), None);
++        assert_eq!(s.end(3), None);
++        assert_eq!(s.holder(0x10_0000, 0x12_0000), Some((0x10_0000, 1)));
++        // It ends with object 1, the last.
++        assert_eq!(s.end(1), Some((0x10_0000, 1)));
++        assert_eq!(s.len(), 0);
++        // Made again with nobody else using it: one user, as at first.
++        s.add(4, 0x20_0000, 0x21_0000);
++        assert_eq!(s.end(4), Some((0x20_0000, 4)));
++        s.add(4, 0x20_0000, 0x22_0000);
++        assert_eq!(s.end(4), Some((0x20_0000, 4)));
++        assert_eq!(s.len(), 0);
++    }
++
++    #[test]
++    fn direct_a_streamed_buffer_that_lost_its_heap_holds_nothing_and_still_ends() {
++        let mut s = Streamed::new();
++        s.add(1, 0x10_0000, 0x12_0000);
++        s.add(5, 0x40_0000, 0x41_0000);
++        assert!(s.share(2, 0x10_4000, 0x10_8000));
++        // Nothing to lose under a key that is not registered.
++        assert!(!s.lost((0x10_0000, 9)));
++        assert!(!s.lost((0x11_0000, 1)));
++        // Its heap goes while the buffer lives: it holds nothing, so a
++        // buffer made over its bytes is not given its copy, and loaded
++        // textures' pages under it are not kept.
++        assert!(s.lost((0x10_0000, 1)));
++        assert!(!s.lost((0x10_0000, 1)));
++        assert_eq!(s.holder(0x10_0000, 0x10_0100), None);
++        assert!(!s.share(3, 0x10_4000, 0x10_8000));
++        // Its title buffer is registered all the same, over its range.
++        assert!(s.registered(0x10_0000, 0x12_0000));
++        assert!(s.registered(0x11_0000, 0x11_0100));
++        assert!(!s.registered(0x11_0000, 0x12_0001));
++        assert!(!s.registered(0x0f_ff00, 0x10_0100));
++        assert_eq!(s.spans(0x10_0000, 0x50_0000), vec![(0x40_0000, 0x41_0000)]);
++        // The other is as before.
++        assert_eq!(s.holder(0x40_0000, 0x41_0000), Some((0x40_0000, 5)));
++        // It is kept for its objects, and ends with the last of them.
++        assert_eq!(s.len(), 2);
++        assert_eq!(s.end(3), None);
++        assert_eq!(s.end(1), None);
++        assert_eq!(s.end(2), Some((0x10_0000, 1)));
++        assert_eq!(s.len(), 1);
++        assert!(!s.registered(0x10_0000, 0x12_0000));
++        // Made again in place after its heap went, while object 7 still
++        // uses it: it holds again, for both.
++        s.add(6, 0x60_0000, 0x61_0000);
++        assert!(s.share(7, 0x60_0000, 0x60_1000));
++        assert!(s.lost((0x60_0000, 6)));
++        assert_eq!(s.end(6), None);
++        s.add(6, 0x60_0000, 0x61_0000);
++        assert_eq!(s.holder(0x60_0000, 0x60_1000), Some((0x60_0000, 6)));
++        assert_eq!(s.end(7), None);
++        assert_eq!(s.end(6), Some((0x60_0000, 6)));
++        // Lost, then taken back by the pager: nothing is left of it.
++        s.add(8, 0x70_0000, 0x71_0000);
++        assert!(s.lost((0x70_0000, 8)));
++        assert_eq!(s.taken_back(0x70_0000, 0x80_0000), 1);
++        s.add(8, 0x70_0000, 0x71_0000);
++        assert_eq!(s.holder(0x70_0000, 0x70_0100), Some((0x70_0000, 8)));
++    }
++
+     #[test]
+     fn direct_streamed_buffers_are_shared_and_end_with_their_last_user() {
+         let mut s = Streamed::new();
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index f87d1a0..5e366bb 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -79,6 +79,7 @@ const RUNTIME_ONLY: &[&str] = &[
+     // described by them.
+     "LARP_F7_DIRECT",
+     "LARP_F7_DIRECT_HEAP",
++    "LARP_F7_DIRECT_HEAP_REMAP",
+     "LARP_F7_DIRECT_PIECES",
+     "LARP_F7_DIRECT_MIN_KB",
+     "LARP_F7_DIRECT_MAX_MB",
+@@ -760,7 +761,7 @@ mod tests {
+             decode(&bytes, &changed.identity())
+         };
+         for key in [
+-            "LARP_F7_DIRECT", "LARP_F7_DIRECT_HEAP", "LARP_F7_DIRECT_PIECES",
++            "LARP_F7_DIRECT", "LARP_F7_DIRECT_HEAP", "LARP_F7_DIRECT_HEAP_REMAP", "LARP_F7_DIRECT_PIECES",
+             "LARP_F7_DIRECT_MIN_KB", "LARP_F7_DIRECT_MAX_MB", "LARP_F7_DIRECT_MAX_HEAPS",
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index 2f67223..8c93238 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -3273,8 +3273,24 @@ impl Shadow {
+     /// view, a store by address): shaders of `list` may write all that is
+     /// left of the copy from `address` on. F7: a window in place is taken
+     /// back first ([`Shadow::direct_take_back`]).
++    ///
++    /// F7, with `LARP_F7_DIRECT_PIECES`: through a buffer of streamed
++    /// memory in place (`crate::direct::Use::unsized_writes_stay`) such a
++    /// write is left to the card, as it was with the buffer's piece: the
++    /// list holds the copy, nothing is declared, and nobody is told when
++    /// the submission has run. Declared, all of each such buffer the
++    /// directory numbers would be told at every landing, and block its CPU
++    /// readers until then, each frame a program that stores by address
++    /// runs; and the buffer has no piece to be taken back to. What the
++    /// card writes is in the arena where it wrote it. Counted.
+     #[track_caller]
+     pub(crate) fn gpu_writes_to_end(self: &Arc<Self>, list: &HostList, address: u64) {
++        if self.direct.as_ref().is_some_and(|d| d.why().unsized_writes_stay()) {
++            self.place.wrote();
++            list.hold_copy(self);
++            crate::direct::unsized_left(self.left(address));
++            return;
++        }
+         self.direct_take_back();
+         self.gpu_writes(list, address, self.left(address));
+     }
+@@ -4771,6 +4787,15 @@ pub(crate) enum Registered {
+ /// object's, and other title buffers still registered over its bytes are
+ /// let go the same way.
+ pub(crate) fn register(resource: usize, start: u64, len: u64) {
++    // F7, with `LARP_F7_DIRECT_PIECES`: the ranges of its arena the pager
++    // took back are ended first ([`direct_drain`]), as before a streamed
++    // buffer's making. Else one noted before this registration, and ended
++    // after it, would end this buffer too; and a buffer in place that the
++    // pager took back would still answer below. One load while nothing
++    // went; not with that switch off.
++    if crate::direct::pending() && crate::direct::pieces_on() {
++        direct_drain_now();
++    }
+     // F7, with `LARP_F7_DIRECT_PIECES`: a buffer of streamed memory that is
+     // title memory in place is registered already, under its buffer object
+     // ([`streamed_make`]), and answers for these addresses. A second
+@@ -6609,9 +6634,18 @@ pub(crate) fn streamed_make(object: usize, start: u64, len: u64, written: bool)
+     streamed_ended(object);
+     // (On 256 bytes, as a piece's length is: a read rounded up past its
+     // end, a constant view's, has to stay inside the buffer it uses.)
+-    if crate::direct::streamed_share(object, start, start + len.max(1).next_multiple_of(256)) {
+-        crate::direct::no_piece(len, true);
+-        return true;
++    // Only a buffer whose title buffer still holds its copy in place, not
++    // marked: one whose pages went (a block handed out again, whose
++    // registration another thread is about to end) would leave this buffer
++    // with no piece and a copy.
++    let inside = start + len.max(1).next_multiple_of(256);
++    if let Some(key) = crate::direct::streamed_holder(start, inside) {
++        let in_place =
++            buffers().get(&key).is_some_and(|e| e.shadow.as_ref().is_some_and(|s| s.in_place() && !s.direct_gone()));
++        if in_place && crate::direct::streamed_share(object, key, start, inside) {
++            crate::direct::no_piece(len, true);
++            return true;
++        }
+     }
+     if written {
+         crate::direct::piece_kept(Kept::Written, len);
+@@ -6772,13 +6806,25 @@ fn direct_gone(base: u64, size: u64) {
+         map.range(entries.clone()).any(|(_, e)| e.shadow.as_ref().is_some_and(|s| s.direct_gone()))
+     };
+     if any {
+-        let mut map = buffers_mut();
+-        for (key, entry) in map.range_mut(entries) {
+-            if entry.shadow.as_ref().is_some_and(|s| s.direct_gone()) {
+-                gone.extend(entry.shadow.take());
+-                crate::descriptor::stage::changed(key.0, entry.end);
++        let mut lost: Vec<(u64, usize)> = Vec::new();
++        {
++            let mut map = buffers_mut();
++            for (key, entry) in map.range_mut(entries) {
++                if entry.shadow.as_ref().is_some_and(|s| s.direct_gone()) {
++                    gone.extend(entry.shadow.take());
++                    crate::descriptor::stage::changed(key.0, entry.end);
++                    lost.push(*key);
++                }
+             }
+         }
++        // With `LARP_F7_DIRECT_PIECES`: a buffer of streamed memory in
++        // place among them holds nothing from now on
++        // (`crate::direct::Streamed::lost`); its title buffer stays, and
++        // gets a mirrored copy. With the table's lock let go. One load each
++        // while no buffer is in place.
++        for key in lost {
++            crate::direct::streamed_lost(key);
++        }
+     }
+     {
+         let mut loose = LOOSE.lock().unwrap_or_else(|e| e.into_inner());
+-- 
+2.43.0
+

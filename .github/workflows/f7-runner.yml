@@ -109,7 +109,7 @@ jobs:
           # Patch 0003: the streaming pressure's table, the top level's three bands among it.
           cargo test --locked -p larp-gpu --lib -- far_bands_are_thinned_first f7_the_top_level_takes_three_bands
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # Patches 0005 to 0010: the rules of memory used in place, of the smaller heaps and windows and of the
+          # Patches 0005 to 0011: the rules of memory used in place, of the smaller heaps and windows and of the
           # back-pressure, and that none of their variables changes the warm manifest's identity. No device is needed.
           cargo test --locked -p larp-gpu --lib -- direct::tests::direct_ heapfeed::in_place_tests::direct_ f7_p2_ f7_backpressure_ runtime_changes_reuse_entries_but_description_inputs_do_not
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -126,9 +126,10 @@ jobs:
           grep -a -c "LARP_F7_MOST_DROP" out/vodka-legacy.exe
           grep -a -c "LARP_F7_ALIAS_TILED_WINE" out/vodka-legacy.exe
           grep -a -c "LARP_STREAM_TOTAL_CAP" out/vodka-legacy.exe
-          # 0005 (memory in place), 0006 (smaller heaps and windows), 0007 (back-pressure), 0008 (the fed heap), 0009 (geometry)
+          # 0005 (memory in place), 0006 (smaller heaps and windows), 0007 (back-pressure), 0008 (the fed heap), 0009 (geometry), 0011 (the remap override)
           for name in LARP_F7_DIRECT LARP_F7_DIRECT_HEAP LARP_F7_DIRECT_PIECES LARP_F7_DIRECT_MAX_MB \
-                      LARP_CARD_HEAP_MB LARP_F7_WINDOW_KB LARP_F7_BACKPRESSURE LARP_F7_PRESSURE_FILE; do
+                      LARP_CARD_HEAP_MB LARP_F7_WINDOW_KB LARP_F7_BACKPRESSURE LARP_F7_PRESSURE_FILE \
+                      LARP_F7_DIRECT_HEAP_REMAP; do
             grep -a -c "$name" out/vodka-legacy.exe
           done
           grep -a -c "direct: the GPU uses title memory in place" out/vodka-legacy.exe
