@@ -136,6 +136,14 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The F7mem2 driver in the driver menu, version 1.4.23: patch 0108 (17 Dec 2026)
+
+**Why.** Turnip F7mem2 (kit/turnip patch 0004, f7-turnip.yml run 16) is F7mem1k with the driver's spill memory made once at its largest, about 150 MB less in GTA VI's world (kit/turnip/README.md, patch 0004). It must keep the pipelines the game made on F7spill1 and F7mem1k.
+
+**What changes.** The game's page › its ⋮ menu › Try a set-up (F7 tests) › **Driver…** lists **Banners-AIO r2 F7mem2** (downloads 2.7 MB on first use, checked against SHA-256 `c21860cb46b00585b6fe5b801615b02d95a6a22eb9f1f351df823e3938162f6d`). The pipeline guard (1.4.19) now knows F7mem2's own build ID (`28ee792b…`) stands for F7spill1's (`477940b5…`), so it keeps `pipelines/`; on 1.4.22 or older it would take F7mem2 for a new driver and remove them unless `F7_KEEP_PIPELINES=1` is set. Edit container › Environment takes `TU_F7_PVTMEM` (bytes a fiber, `WAVE:FIBER`, 4096:2048 without it). The direct-memory presets name F7mem2 or F7mem1k.
+
+**Why the pipelines stay** (read in the sources, 17 Dec): Turnip's pipeline cache UUID is a hash of the build ID, the chip and the compiler's options (`tu_device_get_cache_uuid`); F7mem2 pins F7spill1's build ID and was built from the same Banners tag, Mesa commit and byte-identical patches 0001 to 0003 as F7mem1k; 0004 changes only the size of a buffer chosen when a shader is uploaded, which happens for cached shaders too, and no cached shader holds that size (`tu_shader_cache_process_blob`). The runner names its blob folder from VKD3D-Proton's blob header (its build, its interface key, the cache UUID), and its warm manifest's driver part is NVIDIA's version only, so neither moves. Keep VKD3D-Proton at 3.2 build 5 and `VKD3D_CONFIG` as it is: either changes the folder. A new runner build (f7.5) changes the warm manifest, not the blobs, unless it changes how it describes a pipeline.
+
 ## Direct memory in two steps, back-pressure, and smaller card heaps and windows, version 1.4.22: patch 0107 (17 Dec 2026)
 
 **Why.** The runner's direct memory changed after a review against a sibling fork that already ships the idea: `LARP_F7_DIRECT` now takes two values, and the runner caps what it uses in place. The runner work also brought three more switches: back-pressure (the memory report's P6, whose app half is 1.4.21's pressure file) and two sizes from P2. 1.4.20's presets described the first design. This version corrects them and adds the new ones, one change per tap.
