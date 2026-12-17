@@ -1,6 +1,6 @@
 {
  "session": "runner",
- "updated": "2026-12-17T23:24Z",
+ "updated": "2026-12-17T23:31Z",
  "items": [
   {
    "id": "speckle.vt-threads",
@@ -58,9 +58,9 @@
   {
    "id": "speckle.discard-clear",
    "kind": "fix",
-   "status": "ready",
-   "owner": "owner",
-   "title": "LumeGX's discard clear (vodka #4307): pooled render targets cleared before a read after a discard",
+   "status": "out",
+   "owner": "runner",
+   "title": "LumeGX's discard clear, value 1 (typed render targets discarded into a read layout): on f7.13 at 23:26 it cleared no texture in about 50 s in the world, so no discard of the title's qualifies; value 2 (UAV and typeless, about 560 more lines) is not built",
    "switch": {
     "name": "LARP_F7_ALIAS_CLEAR",
     "value": "1",
@@ -69,11 +69,11 @@
    "evidence": [
     "MRD89",
     "MRD94",
-    "WLD153"
+    "WLD153",
+    "MRD96"
    ],
    "next": "speckle.run-alias-clear",
-   "updated": "2026-12-17T23:12Z",
-   "expect": "Green, yellow, white or dark blocks go, and the minute line counts cleared textures. Wrong if the count is 0 (nothing qualifies) or the blocks stay"
+   "updated": "2026-12-17T23:31Z"
   },
   {
    "id": "speckle.spatial-filter-clear",
@@ -282,6 +282,17 @@
    "expect": "As threads, the dots near lights fade and the two cost under 1 ms each; as groups, the same as the clamp. Wrong if threads leaves the dots too (then the count is neither, and speckle.vt-writer is next)",
    "next": "speckle.vt-cap",
    "updated": "2026-12-17T23:24Z"
+  },
+  {
+   "id": "speckle.discard-clear-uav",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "title": "LumeGX's wider discard clear (value 2: UAV, typeless and UAV-only pooled textures discarded); not built: value 1 found no typed render target to clear, so the title's discards, if any, are of other kinds",
+   "evidence": [
+    "MRD96"
+   ],
+   "updated": "2026-12-17T23:31Z"
   }
  ],
  "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
