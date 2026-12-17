@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1389; pass: 1389; fail: 0.
+- Staged lines: 1393; pass: 1393; fail: 0.
 - Lines that touch an existing chain line (compare them first): 42.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -55,7 +55,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
-RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`), ERD27 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:37`), ERD28 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:38`), ERD34 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:44`), ERD35 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:45`), ERD42 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:52`), WLD21 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:37`), WLD32 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:48`), WLD33 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:49`), WLD120 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:136`), WLD123 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:137`), MRD17 (`chain-inbox/2026-12-16-memory-research/README.md:32`), MRD26 (`chain-inbox/2026-12-16-memory-research/README.md:41`), MRD35 (`chain-inbox/2026-12-16-memory-research/README.md:50`), MRD39 (`chain-inbox/2026-12-16-memory-research/README.md:54`), MRD41 (`chain-inbox/2026-12-16-memory-research/README.md:56`), MRD42 (`chain-inbox/2026-12-16-memory-research/README.md:57`)
+RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`), ERD27 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:37`), ERD28 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:38`), ERD34 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:44`), ERD35 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:45`), ERD42 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:52`), WLD21 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:37`), WLD32 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:48`), WLD33 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:49`), WLD120 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:136`), WLD123 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:137`), WLD133 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:147`), MRD17 (`chain-inbox/2026-12-16-memory-research/README.md:32`), MRD26 (`chain-inbox/2026-12-16-memory-research/README.md:41`), MRD35 (`chain-inbox/2026-12-16-memory-research/README.md:50`), MRD39 (`chain-inbox/2026-12-16-memory-research/README.md:54`), MRD41 (`chain-inbox/2026-12-16-memory-research/README.md:56`), MRD42 (`chain-inbox/2026-12-16-memory-research/README.md:57`)
 
 ## The queue (sections no chain line cites yet)
 
