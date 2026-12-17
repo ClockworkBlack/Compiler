@@ -1,0 +1,84 @@
+From e325b298d7cca7c6e13b946df3ce56e7243af53c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 21:39:18 +0000
+Subject: [PATCH] allocators: the minute's line names the leased allocators by
+ age and the oldest few, with the thread that opened them (F7)
+
+---
+ crates/larp-gpu/src/allocators.rs | 35 ++++++++++++++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-gpu/src/allocators.rs b/crates/larp-gpu/src/allocators.rs
+index 0cada9b..0ac7fbb 100644
+--- a/crates/larp-gpu/src/allocators.rs
++++ b/crates/larp-gpu/src/allocators.rs
+@@ -66,6 +66,9 @@ struct State {
+     taken: bool,
+     /// The last frame a list was opened on it, for the counts.
+     frame: u64,
++    /// F7 (f7.11): the thread a list was last opened on it from, for the
++    /// minute's line of the oldest leases.
++    opener: String,
+ }
+ 
+ impl Drop for Pooled {
+@@ -305,6 +308,8 @@ fn claim(pooled: &Pooled, frame: u64) -> bool {
+     if state.frame != frame {
+         state.frame = frame;
+         COUNTS[USED].fetch_add(1, Relaxed);
++        // F7 (f7.11): once an allocator a frame, not a list.
++        state.opener = std::thread::current().name().map_or_else(|| "-".to_owned(), |n| n.chars().take(24).collect());
+     }
+     true
+ }
+@@ -412,6 +417,10 @@ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
+     static FREE_LAST: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
+     let frame = crate::queue::presented();
+     let (mut alive, mut leased, mut oldest) = ([0u64; 3], 0u64, 0u64);
++    // F7 (f7.11): the leased allocators' ages in frames, by bucket (1 or
++    // less, up to 30, up to 600, more), and the oldest few, named.
++    let mut ages = [0u64; 4];
++    let mut old_ones: Vec<(u64, usize, u32, bool, bool, String)> = Vec::new();
+     {
+         let mut all = F7_ALL.lock().unwrap_or_else(|e| e.into_inner());
+         all.retain(|weak| {
+@@ -421,11 +430,35 @@ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
+                 && state.leases != 0
+             {
+                 leased += 1;
+-                oldest = oldest.max(frame.saturating_sub(state.frame));
++                let age = frame.saturating_sub(state.frame);
++                oldest = oldest.max(age);
++                ages[match age { 0..=1 => 0, 2..=30 => 1, 31..=600 => 2, _ => 3 }] += 1;
++                old_ones.push((age, pooled.kind, state.leases, state.taken, pooled.recording.load(Relaxed), state.opener.clone()));
+             }
+             true
+         });
+     }
++    old_ones.sort_by(|a, b| b.0.cmp(&a.0));
++    if leased != 0 {
++        let kinds = ["direct", "copy", "compute"];
++        let named = old_ones
++            .iter()
++            .take(5)
++            .map(|(age, kind, leases, taken, recording, opener)| {
++                format!("{} {age} frames, {leases} leases, held by its thread: {taken}, recording: {recording}, opened from {opener}", kinds[(*kind).min(2)])
++            })
++            .collect::<Vec<_>>()
++            .join("; ");
++        tracing::info!(
++            leased,
++            frames_up_to_1 = ages[0],
++            frames_2_to_30 = ages[1],
++            frames_31_to_600 = ages[2],
++            frames_over_600 = ages[3],
++            oldest = %named,
++            "command allocators with a list's lease out, by age, and the oldest (f7.11)"
++        );
++    }
+     if let Ok(free) = FREE.try_lock() {
+         for (last, kind) in FREE_LAST.iter().zip(free.iter()) {
+             last.store(kind.len() as u64, Relaxed);
+-- 
+2.43.0
+
