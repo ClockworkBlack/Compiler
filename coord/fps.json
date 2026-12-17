@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-17T23:58Z",
+ "updated": "2026-12-18T00:02Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -96,7 +96,7 @@
   {
    "id": "pace.fex-stats",
    "kind": "learn",
-   "status": "testing",
+   "status": "lead",
    "owner": "fps",
    "title": "P5: FEX's live per-thread statistics (FEX_PROFILESTATS=1): JIT time, signal time, SMC and unaligned fix-ups, cache misses and lock time. Whether it can work on Android under GameNative's FEX",
    "switch": {
@@ -106,10 +106,13 @@
    },
    "evidence": [
     "PMD5",
+    "PMD10",
+    "PMD11",
     "MRD90"
    ],
-   "expect": "Unknown on Android: the fps session reads FEX's Unix side first",
-   "updated": "2026-12-17T23:58Z"
+   "expect": "Most likely no statistics file: FEX's Unix library uses shm_open, which Bionic lacks, and GameNative's bundled FEX archive ships no Unix library; wrong if a fex-<pid>-stats file appears",
+   "updated": "2026-12-18T00:02Z",
+   "next": "One run with FEX_PROFILESTATS=1, then list $PREFIX/lib/wine/*fex* (an app listing: driver session); if absent, a FEX patch writing to a file the run log reads"
   },
   {
    "id": "pace.frame-cap",
