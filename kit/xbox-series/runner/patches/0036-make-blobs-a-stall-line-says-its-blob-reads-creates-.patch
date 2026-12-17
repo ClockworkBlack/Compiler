@@ -1,0 +1,146 @@
+From 73575f379910ee7e88833755f3d3a441d7c38d35 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 21:33:04 +0000
+Subject: [PATCH] make, blobs: a stall line says its blob reads, creates and
+ this thread's major page faults (F7)
+
+---
+ crates/larp-gpu/src/pipeline/blobs.rs | 63 +++++++++++++++++++++++++++
+ crates/larp-gpu/src/pipeline/make.rs  | 11 +++++
+ 2 files changed, 74 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/blobs.rs b/crates/larp-gpu/src/pipeline/blobs.rs
+index 6a6cdf9..43aef4b 100644
+--- a/crates/larp-gpu/src/pipeline/blobs.rs
++++ b/crates/larp-gpu/src/pipeline/blobs.rs
+@@ -709,7 +709,9 @@ pub(super) fn pipeline(
+     note_create(name, kind);
+     let kind = KINDS.iter().position(|&k| k == kind).unwrap_or(KINDS.len() - 1);
+     let began = Instant::now();
++    let read_began = Instant::now();
+     let cached = if super::make::compiler_guard::active() && forgotten(name) { Found::Absent } else { read(name) };
++    split_add(0, read_began.elapsed());
+     let (found, replace) = match cached {
+         Found::Blob(blob) => {
+             let created = Instant::now();
+@@ -720,6 +722,7 @@ super::make::compiler_guard::driver_load(name, || create(Attempt { name, cached:
+             match made {
+                 Ok(pso) => {
+                     slow_create(name, KINDS[kind], "with its blob", created.elapsed());
++                    split_add(1, created.elapsed());
+                     COUNTS.with_blob[kind].add(created.elapsed());
+                     COUNTS.blob_bytes[kind].fetch_add(blob.len() as u64, Relaxed);
+                     LOADED.fetch_add(1, Relaxed);
+@@ -772,6 +775,7 @@ super::make::compiler_guard::driver_load(name, || create(Attempt { name, cached:
+ super::make::compiler_guard::driver_call(|| create(Attempt { name, cached: None }))?
+     };
+     slow_create(name, KINDS[kind], &found, created.elapsed());
++    split_add(1, created.elapsed());
+     COUNTS.without[kind].add(created.elapsed());
+     MADE.fetch_add(1, Relaxed);
+     crate::host::trail(|| {
+@@ -1087,6 +1091,46 @@ fn send(job: Job) -> bool {
+     writers[index].send(job).is_ok()
+ }
+ 
++/// F7 (f7.11): per thread, the time spent reading blobs and in creates since
++/// [`split_reset`], for a stall line to say how its wait divides: what is
++/// not read and not create is the build (translations, root signature,
++/// description) and the waits for locks.
++thread_local! {
++    static SPLIT: std::cell::Cell<[u64; 2]> = const { std::cell::Cell::new([0; 2]) };
++}
++
++pub(super) fn split_reset() {
++    SPLIT.set([0; 2]);
++}
++
++fn split_add(which: usize, took: Duration) {
++    let mut now = SPLIT.get();
++    now[which] = now[which].saturating_add(took.as_micros() as u64);
++    SPLIT.set(now);
++}
++
++/// Microseconds in blob reads and in creates on this thread since [`split_reset`].
++pub(super) fn split_take() -> (u64, u64) {
++    let [read, create] = SPLIT.get();
++    (read, create)
++}
++
++/// Field 12 (majflt) of a `/proc/<pid>/task/<tid>/stat` line: the fields
++/// after the command's closing parenthesis start at field 3, the state.
++pub(super) fn parse_major_faults(stat: &str) -> Option<u64> {
++    let after = &stat[stat.rfind(')')? + 1..];
++    after.split_whitespace().nth(9)?.parse().ok()
++}
++
++/// F7 (f7.11): this thread's major page faults so far, under Wine only
++/// (`Z:\proc\thread-self\stat` is the calling thread's own), else `None`.
++pub(super) fn major_faults() -> Option<u64> {
++    if !crate::host::on_wine() {
++        return None;
++    }
++    parse_major_faults(&std::fs::read_to_string("Z:\\proc\\thread-self\\stat").ok()?)
++}
++
+ /// F7 (f7.10): the pipeline names created so far, and how many second
+ /// creations of one were said (a retry, a variant, a second make).
+ static CREATED_NAMES: Mutex<Option<HashSet<String>>> = Mutex::new(None);
+@@ -1317,6 +1361,25 @@ pub(crate) fn report() {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn f711_major_faults_are_field_12_after_the_command() {
++        let line = "4242 (larp-pipelines- x) S 1 4242 4242 0 -1 4194560 100 0 7 0 12 3 0 0 20 0 9 0 1 2 3";
++        assert_eq!(parse_major_faults(line), Some(7));
++        assert_eq!(parse_major_faults("no parenthesis"), None);
++    }
++
++    #[test]
++    fn f711_the_split_adds_up_per_thread() {
++        split_reset();
++        split_add(0, Duration::from_micros(1500));
++        split_add(1, Duration::from_micros(40));
++        split_add(1, Duration::from_micros(2));
++        assert_eq!(split_take(), (1500, 42));
++        split_reset();
++        assert_eq!(split_take(), (0, 0));
++    }
++
++
+     #[test]
+     fn f710_a_second_create_is_found_and_a_fast_one_is_not_said() {
+         note_create("f710-a", "compute");
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 412fe5b..650393c 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -1054,6 +1054,9 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
+         }
+     }
+     let started = Instant::now();
++    // F7 (f7.11): what the wait divides into, for the stall line.
++    super::blobs::split_reset();
++    let faults_before = super::blobs::major_faults();
+     let made_here_flag = claim(p);
+     if made_here_flag {
+         let _noted = crate::stall::doing(crate::stall::Doing::PipelineMake, frame);
+@@ -1106,6 +1109,14 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
+             frame,
+             being_made = waiting(),
+             shaders = ?p.shaders,
++            // F7 (f7.11): the wait's blob reads and creates on this thread, in ms (the rest is the
++            // build and the waits for others), and this thread's major page faults across it.
++            read_ms = super::blobs::split_take().0 / 1000,
++            create_ms = super::blobs::split_take().1 / 1000,
++            major_faults = %match (faults_before, super::blobs::major_faults()) {
++                (Some(a), Some(b)) => b.saturating_sub(a).to_string(),
++                _ => "-".to_owned(),
++            },
+             // F7 (f7.9): the hash VKD3D-Proton and Turnip's census name each by, and its name.
+             programs = %crate::f7programs::stall_text(p.shaders.iter().map(|s| (s.stage, s.hash.as_str(), s.container()))),
+             "pipeline: stall on draw/dispatch"
+-- 
+2.43.0
+
