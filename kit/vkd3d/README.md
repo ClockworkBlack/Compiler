@@ -142,3 +142,12 @@ A new release under another tag needs a new patch to the app's pins.
 - **The saved pipelines stay.** VKD3D-Proton stamps every pipeline blob with `vkd3d_build` and refuses a blob from any other build (`D3D12_ERROR_DRIVER_VERSION_MISMATCH`, `cache.c`) [doc]. `vkd3d_build` is `git describe --always --abbrev=15 --dirty=0`: 15 hex digits of the patched commit, plus a `0` when the tree is dirty, which the patched dxil-spirv submodule always makes it. The kit's CI applies its patches with `git am`, so every rebuild gets a new value; a plain rebuild would make the runner compile every pipeline again. The workflow's `pin_build_x64` and `pin_build_arm64x` inputs (now the defaults) set it to build 5's: `103f65795a857990` for x64 (seven `movabs` of it in build 5's `d3d12core.dll`; run 24's log, `103f6579`) and `a2ef039064268740` for ARM64X (run 24's log, and ten matching instruction sequences in its `d3d12core.dll`). `none` turns a pin off. Nothing in 0006 changes a shader or a pipeline, so a pinned build 6 reads build 5's blobs as its own.
 - **What the app does with it.** App 1.4.17 and later (patch 0102) put build 5 over any 3.2 at every start, so build 6 runs only once an app ships it. The app's pipeline guard (0104) keys its cache mark on `d3d12core.dll`'s SHA-256 as well, so the first start on build 6 deletes `pipelines/` unless `F7_KEEP_PIPELINES=1` is set, or the app maps build 6's DLL to build 5's.
 
+**Published (run 31, 17 Dec):** prerelease `f7-vkd3d-v3.2-f7host6-9326-run31`. Both packages were downloaded and checked (`sha256sum -c`). The x64 `d3d12core.dll` holds `F7: build 3.2-f7host6` and `VKD3D_F7_CMD_RECYCLE`, and the pinned number the same way build 5's does (seven `movabs $0x103f65795a857990`); the ARM64X one has build 5's ten instruction sequences for `a2ef039064268740`. `d3d12core.dll`'s SHA-256: x64 `7aa1b0c61a3225e878610f37c54eff4971b4b295e50ff28ef95ead94fa8c9b0a`, ARM64X `2d27dc206bd7b8f47a8a023c992fe89ad39f5e2b8b9ca98a021f6ce0bbdf6229`. **Run 29's prerelease (`…-9325-run29`) is withdrawn:** it pinned the 15-digit form, so it would refuse build 5's blobs. Do not install it.
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7host6-x64-9326.wcp` (versionName `3.2-f7host6`) | 2,141,046 | `1d9e928b3213b86f798084cf6e8680e4eb6b415bad14a4eea7b11aedce32ca53` |
+| `vkd3d-proton-3.2-f7host6-arm64x-9326.wcp` (versionName `3.2-f7host6-arm64x`) | 4,322,808 | `41ac3e02d1472d9a967c56be50380388671484130a035bd377956ecba4a8ea34` |
+
+**Not run on the phone.**
+
