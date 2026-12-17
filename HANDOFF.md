@@ -24,11 +24,11 @@ Two independent readings of the runner code (by agents that did not write it) fo
 2. **The 2 s GPU timer** (MRL19, MRL24, MRL27, the other session's): f7.5 does not split submissions. Turnip F7mem4 times each kernel submit on the GPU; a split in Turnip's KGSL submit or in the runner follows from its first run.
 3. **If geometry in place keeps most pieces** for starting off a 64 KiB line (WLO36): place streamed geometry inside larger blocks in place; a design of its own.
 4. **If `LARP_F7_DIRECT=1` keeps few windows in place** because shaders write them with no size (WLD130): give those writes a size, or tell only what changed.
-5. Fold the staged lines into the chain when the runs are in: WLD124–WLD132, WLL42–WLL44, WLO33–WLO37 here; the MRD, MRL and MRO lines in `chain-inbox/2026-12-16-memory-research/`.
+5. Fold the staged lines into the chain when the runs are in: WLD124–WLD134, WLL42–WLL45, WLO33–WLO38 here; the MRD, MRL and MRO lines in `chain-inbox/2026-12-16-memory-research/`.
 
 ## Notes for the next session
 
-- Next free staged IDs in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`: **WLD133, WLL45, WLO38** (WLD121–122, WLL41 and WLO31–32 were taken on branch `claude/inspiring-fermat-ijre86`). `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in the inbox.
+- Next free staged IDs in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`: **WLD135, WLL46, WLO39** (WLD121–122, WLL41 and WLO31–32 were taken on branch `claude/inspiring-fermat-ijre86`). `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in the inbox.
 - The runner is Windows-only code. Here it can only be type-checked (`cargo check --target x86_64-pc-windows-msvc -p larp-gpu` with stand-in MSVC tools and `dxc`); its tests run on the Windows machine in `f7-runner.yml`. Rebuild a work tree from the recipe in that workflow and `git am` the kit's patches.
 - A push that touches `kit/turnip/patches/` or `f7-turnip.yml` starts a driver build on the pushing branch, and its hand-over step overwrites `refs/builds/f7-turnip` with the default label: cancel it, or dispatch with the label you mean.
 - Actions artifacts cannot be downloaded here (the proxy blocks the blob host); release assets can, through `gh api <asset url> -H "Accept: application/octet-stream"`.
