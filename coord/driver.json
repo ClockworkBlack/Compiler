@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-17T23:10Z",
+ "updated": "2026-12-17T23:09Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -31,14 +31,14 @@
    "kind": "hypothesis",
    "status": "lead",
    "owner": "driver",
-   "title": "Turnip's emulated 32-lane subgroups (Banners' half-wave patch) give wrong results in some program",
+   "title": "Turnip's 32-lane subgroups (Banners' half-wave patch) give wrong results in some program; the patch runs full 64-wide waves holding two 32-lane subgroups, so it costs no occupancy, only correctness is in question",
    "evidence": [
     "MRD89",
     "MRL59"
    ],
    "expect": "Ranked low: AMD cards with native 32-lane waves show the speckle too",
    "next": "Only if the runner's fixes fail: a VKD3D-Proton switch reporting a minimum wave of 64, so the runner partitions waves itself",
-   "updated": "2026-12-17T23:10Z"
+   "updated": "2026-12-17T23:09Z"
   },
   {
    "id": "gpu.symptom",
@@ -124,9 +124,9 @@
    "evidence": [
     "MRO27"
    ],
-   "expect": "The signature lines read counts threads: true, the dots near lights fade, at some GPU cost",
+   "expect": "Signature lines read counts threads: true; each program converts once; the dots near lights fade. Cost: the two programs ran 1.5 to 2.3 ms each a frame clamped (22:15 UTC run), so up to about 20 to 30 ms each converted; wrong if the dots stay",
    "order": 1,
-   "updated": "2026-12-17T23:10Z"
+   "updated": "2026-12-17T23:09Z"
   },
   {
    "id": "speckle.run-alias-clear",
