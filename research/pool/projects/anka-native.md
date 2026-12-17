@@ -46,8 +46,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#18](https://github.com/EddizEge/AnkaNative/pull/18) “Android (Vulkan): draw into block-compressed colour targets through an uncompressed shadow” · open 9 Dec 2026 · matches "Ocarina"
 - [#17](https://github.com/EddizEge/AnkaNative/pull/17) “Android (Vulkan): clear integer colour targets instead of dropping them” · open 9 Dec 2026 · matches "Ocarina"
 - [#5](https://github.com/EddizEge/AnkaNative/issues/5) “GPU hang (device lost) when gameplay starts on Adreno 840” · open 30 Nov 2026 · matches "Ocarina"
-- [#2](https://github.com/EddizEge/AnkaNative/issues/2) “Türkçe Dil Desteği” · closed 15 Nov 2026 · matches adreno-830, "8 Elite"
-- [#13](https://github.com/EddizEge/AnkaNative/issues/13) “Always failin at writing shader Library” · closed 11 Nov 2026 · matches "Samsung"
 
 ## Code the research quotes
 

@@ -38,7 +38,7 @@
 
 - [#4484](https://github.com/FEX-Emu/FEX/issues/4484) issue: **open** 8 May 2025 · “Track stack accesses through register moves to remove more TSO accesses” · cited in research/13-fold7-firmware-and-android/sources.md
 - [#5504](https://github.com/FEX-Emu/FEX/issues/5504) issue: **closed** 1 Jul 2026 · “\[arm64ec/proton\] dxgi.dll null dereference on start” · cited in research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md
-- [#5833](https://github.com/FEX-Emu/FEX/issues/5833) issue: **open** 19 Oct 2026 · “STATUS\_ILLEGAL\_INSTRUCTION in emulated x86-64 mod DLL (Monster Hunter Rise + REFramework, ARM64EC)” · cited in research/09-gemini-fact-check-of-report-08.md, research/10-gemini-fact-check-of-research-archive.md
+- [#5833](https://github.com/FEX-Emu/FEX/issues/5833) issue: **open** 17 Dec 2026 · “STATUS\_ILLEGAL\_INSTRUCTION in emulated x86-64 mod DLL (Monster Hunter Rise + REFramework, ARM64EC)” · cited in research/09-gemini-fact-check-of-report-08.md, research/10-gemini-fact-check-of-research-archive.md
 - [#6048](https://github.com/FEX-Emu/FEX/pull/6048) pull request: **merged** 21 Oct 2026 · “Implement support for AVX\_NE\_Convert” · cited in research/04-native-arm64-builds-vs-avx-translation.md
 - [#6118](https://github.com/FEX-Emu/FEX/issues/6118) issue: **open** 10 Nov 2026 · “\[gta v\]: \[scripthockvdotnet\]” · cited in research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-measurements.md
 - [#6150](https://github.com/FEX-Emu/FEX/pull/6150) pull request: **open** 22 Nov 2026 · “Windows: Make ExtendedVolatileMetadata ranges take effect without listed instructions” · cited in expert/fex/09-wine-arm64ec-and-wow64.md, expert/fex/11-bleeding-edge-2026.md
@@ -58,7 +58,6 @@
 - [#6148](https://github.com/FEX-Emu/FEX/pull/6148) “FEXMingwTests: Adds AVX fault test” · 21 Nov 2026 · matches windows-arm, "arm64ec", "AVX"
 - [#6147](https://github.com/FEX-Emu/FEX/pull/6147) “WOW64: Enable AVX support” · 21 Nov 2026 · matches "AVX"
 - [#6143](https://github.com/FEX-Emu/FEX/pull/6143) “FEXGetConfig: Use new LSE2Size field to see unaligned granulrity” · 20 Nov 2026 · matches adreno-830, "Oryon"
-- [#6139](https://github.com/FEX-Emu/FEX/pull/6139) “wow64/arm64ec: Stop tracking reserve only allocations” · 17 Nov 2026 · matches "arm64ec"
 
 ## Issues and pull requests that match our questions
 
@@ -75,8 +74,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#6164](https://github.com/FEX-Emu/FEX/issues/6164) “ARM64EC: x64 debug-register (hardware execute breakpoint) support is disabled — breaks PACE License Services (LDSvc.exe)” · open 25 Nov 2026 · matches windows-arm, "arm64ec"
 - [#6137](https://github.com/FEX-Emu/FEX/issues/6137) “FEX x86 WOW64 support and x64 ARM64EC startup on Windows 11 23H2 (Cortex-A57)” · closed 24 Nov 2026 · matches windows-arm, "arm64ec"
 - [#5901](https://github.com/FEX-Emu/FEX/issues/5901) “rt\_sigreturn leaves InSyscallInfo stale, causing later signal frames to overwrite the guest stack” · open 24 Nov 2026 · matches "Snapdragon"
-- [#6133](https://github.com/FEX-Emu/FEX/issues/6133) “ARM64EC/WOW64 builds with ENABLE\_FEXCORE\_PROFILER: CompileBlock's ProfilerBlock costs ~18% CPU under Wine, even with tracing off” · closed 16 Nov 2026 · matches windows-arm, "arm64ec"
-- [#6132](https://github.com/FEX-Emu/FEX/pull/6132) “Arm64EC: Process cross-process work inside a syscall callback” · closed 15 Nov 2026 · matches windows-arm, "arm64ec"
 
 ## Code the research quotes
 

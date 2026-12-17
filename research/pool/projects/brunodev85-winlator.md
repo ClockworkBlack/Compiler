@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v11.3.0**](https://github.com/brunodev85/winlator/releases/tag/v11.3.0) “Winlator 11.3” · 10 Dec 2026 · 1 file
+  - Fixed the Storage Info · Improved Shortcuts UI · Added an option to open the shortcut file location · Added option to install Box64 from file · Fixed pasting files into drive roots (File Manager) @jjr90 · Fixed large audio delay on Bluetooth (ALSA driver) @nicho-n · Added an option to hide mouse …
 - [**v11.2.0**](https://github.com/brunodev85/winlator/releases/tag/v11.2.0) “Winlator 11.2” · 19 Aug 2026 · 1 file
   - v11.2 (Latest) · Added an option to save memory on run games from Steam · Improved the presentation of rendered images · Implemented XInput extension for raw input · Implemented an option to run Winlator as foreground service (by @Juan-Antonio-Doe) · Updated Mesa Turnip (v26.2.0 from @whitebelyash …
 - [**v11.1.0**](https://github.com/brunodev85/winlator/releases/tag/v11.1.0) “Winlator 11.1 (Final)” · 12 Jun 2026 · 1 file
@@ -24,5 +26,3 @@
   - Updated audio plugin (ALSA) · Fixed audio in some applications · Updated Mesa Turnip · Updated Startup Selection on container settings · Updated Box86/Box64 · Other bug fixes and improvements
 - [**v7.0.0**](https://github.com/brunodev85/winlator/releases/tag/v7.0.0) “Winlator 7.0” · 10 Jun 2024 · 1 file
   - Updated Wine · Updated Box86/Box64 · Updated Mesa Turnip, Zink and VirGL drivers · Improved XInput stability · Improved Input Controls · Improved Task Manager · Improved Container settings (Processor Affinity, Show FPS, GPU Name, Win Components and Environment Variables) · Added experimental WoW64 …
-- [**v6.1.0**](https://github.com/brunodev85/winlator/releases/tag/v6.1.0) “Winlator 6.1” · 4 Apr 2024 · 1 file
-  - Updated Mesa Turnip driver · Added Turnip configuration · Updated Box86/Box64 · Implemented XR (Virtual Reality) by lvonasek · Improved Cursor sensitivity · Other bug fixes and improvements

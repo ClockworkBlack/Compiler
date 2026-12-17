@@ -1,14 +1,5 @@
 {
  "links": {
-  "http://www.allaboutcookies.org": {
-   "since": "2026-12-16",
-   "status": "robots"
-  },
-  "http://www.apache.org/licenses/LICENSE-2.0": {
-   "http": 200,
-   "since": "2026-12-16",
-   "status": "ok"
-  },
   "https://9to5google.com/2020/12/11/samsung-gamedriver-app-launches-to-boost-gaming-performance-on-select-galaxy-devices/": {
    "http": 200,
    "since": "2026-12-04",
@@ -732,8 +723,9 @@
    "status": "blocked"
   },
   "https://bugs.dolphin-emu.org/projects/emulator": {
-   "since": "2026-12-16",
-   "status": "robots"
+   "http": 200,
+   "since": "2026-12-17",
+   "status": "ok"
   },
   "https://bugs.winehq.org/rest/bug": {
    "http": 400,
@@ -2010,13 +2002,13 @@
    "status": "gone"
   },
   "https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41314134": {
-   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41314134&sig=af5647126ce381fe1b94e15e4913a43a306348667cd3637f1f4b3bbd6c4a6a0a&aud=forums.anandtech.com&aid=9bb752445557019e814e0f4f83d8728b",
+   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41314134&sig=65d01ad6b0237da123d85a0270ea2cfd7c662ff37b1f6e78b8ee9333346a2154&aud=forums.anandtech.com&aid=cefa66b5c81c0cbd3c033580e5b76922",
    "http": 200,
    "since": "2026-12-04",
    "status": "moved"
   },
   "https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41321442": {
-   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41321442&sig=14e903cb1cf17477005f1da1927af43423684a9a4ca91720615eba8bfc236d74&aud=forums.anandtech.com&aid=6e6ac7b593dec5d9cd71eee64f4b9d04",
+   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41321442&sig=2372d6ff1b8004429fb3a412bf999ca1c47ec2e1da000f03025eed85fed62a86&aud=forums.anandtech.com&aid=f9eeda66a28c88b8501c8d2fd3188364",
    "http": 200,
    "since": "2026-12-04",
    "status": "moved"
@@ -2423,9 +2415,9 @@
    "status": "ok"
   },
   "https://ieeexplore.ieee.org/document/11664069": {
-   "http": 200,
-   "since": "2026-12-05",
-   "status": "ok"
+   "http": 202,
+   "since": "2026-12-17",
+   "status": "blocked"
   },
   "https://igalia.com/2025/11/helpingvalve.html": {
    "http": 200,
@@ -2483,19 +2475,19 @@
    "status": "ok"
   },
   "https://junubgames.com/ayn-odin-3-review/": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "http": 522,
+   "since": "2026-12-17",
+   "status": "error"
   },
   "https://junubgames.com/ayn-thor-vs-odin-3/": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "http": 522,
+   "since": "2026-12-17",
+   "status": "error"
   },
   "https://junubgames.com/retroid-pocket-6-turnip-drivers/": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "http": 522,
+   "since": "2026-12-17",
+   "status": "error"
   },
   "https://k.sina.cn/article_7879996026_1d5af327a06801vio3.html": {
    "http": 200,
@@ -2736,9 +2728,9 @@
    "status": "ok"
   },
   "https://my.biggo.com/news/202508040552_Galaxy_Z_Fold_7_Performance_and_Durability_Review": {
-   "http": 200,
-   "since": "2026-12-16",
-   "status": "ok"
+   "http": 429,
+   "since": "2026-12-17",
+   "status": "refused"
   },
   "https://mymobile.com.pk/qualcomm-directx-12-snapdragon-android-emulation": {
    "http": 404,
@@ -2829,20 +2821,23 @@
    "status": "ok"
   },
   "https://news.samsung.com/global/behind-slim-how-samsung-engineered-the-galaxy-s25-edge-to-break-boundaries": {
-   "since": "2026-12-04",
-   "status": "robots"
+   "http": 200,
+   "since": "2026-12-17",
+   "status": "ok"
   },
   "https://news.samsung.com/global/meet-the-samsung-galaxy-s25-edge-an-engineering-marvel-of-new-slim-hardware-innovation": {
-   "since": "2026-12-04",
-   "status": "robots"
+   "http": 200,
+   "since": "2026-12-17",
+   "status": "ok"
   },
   "https://news.samsung.com/global/samsung-galaxy-z-flip5-and-galaxy-z-fold5-delivering-flexibility-and-versatility-without-compromise": {
-   "since": "2026-12-04",
-   "status": "robots"
+   "since": "2026-12-17",
+   "status": "error"
   },
   "https://news.samsung.com/global/samsung-galaxy-z-fold-6-and-z-flip-6-elevate-galaxy-ai-to-new-heights": {
-   "since": "2026-12-04",
-   "status": "robots"
+   "http": 200,
+   "since": "2026-12-17",
+   "status": "ok"
   },
   "https://news.samsung.com/global/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones": {
    "since": "2026-12-04",
@@ -2938,8 +2933,9 @@
    "status": "ok"
   },
   "https://nostr.com/npub1cppa6rw8av0n2zjc6yarum7k0nmtkka4d7qas3ndy0sqpjfz9u0sx9e7uy": {
-   "since": "2026-12-16",
-   "status": "error"
+   "http": 200,
+   "since": "2026-12-17",
+   "status": "ok"
   },
   "https://nxnative.org/": {
    "http": 200,
@@ -3412,9 +3408,10 @@
    "status": "ok"
   },
   "https://rog.asus.com/articles/rog-ally/grand-theft-auto-v-on-the-rog-ally-performance-guide--best-settings/": {
+   "final_url": "https://rog.asus.com/articles/grand-theft-auto-v-on-the-rog-ally-performance-guide--best-settings/",
    "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-17",
+   "status": "moved"
   },
   "https://rootfs.fex-emu.gg/RootFS_links.json": {
    "http": 200,
@@ -3841,9 +3838,8 @@
    "status": "robots"
   },
   "https://twistedvoxel.com/gta-v-enhanced-and-expanded-best-settings-guide-pc/": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-17",
+   "status": "blocked"
   },
   "https://twistedvoxel.com/ocarina-of-time-remake-performance-switch-2/": {
    "http": 200,
@@ -4141,8 +4137,9 @@
    "status": "ok"
   },
   "https://www.androidheadlines.com/2026/06/samsung-galaxy-z-fold-8-ultra-fcc-certification-sm-f976u.html": {
-   "since": "2026-12-16",
-   "status": "blocked"
+   "http": 200,
+   "since": "2026-12-17",
+   "status": "ok"
   },
   "https://www.androidheadlines.com/2026/06/samsungs-updates-seemingly-ruined-galaxy-z-fold-7s-battery-life.html": {
    "http": 200,
@@ -4315,9 +4312,8 @@
    "status": "ok"
   },
   "https://www.destructoid.com/best-settings-for-gta-5-enhanced-edition-pc/": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-17",
+   "status": "blocked"
   },
   "https://www.devicespecifications.com/en/model/43b46434": {
    "http": 200,
@@ -4984,9 +4980,8 @@
    "status": "ok"
   },
   "https://www.mi.com/global/support/faq/details/KA-257004/": {
-   "http": 200,
-   "since": "2026-12-16",
-   "status": "ok"
+   "since": "2026-12-17",
+   "status": "blocked"
   },
   "https://www.mjdousti.com/papers/thermal/therminator-islped14.pdf": {
    "http": 200,
@@ -4994,9 +4989,8 @@
    "status": "ok"
   },
   "https://www.mobilissimo.ro/articole-telefoane/samsung-galaxy-z-fold7-benchmarks": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-17",
+   "status": "blocked"
   },
   "https://www.mobygames.com/game/26246/nfl-street-2/": {
    "since": "2026-12-04",
@@ -5935,16 +5929,14 @@
    "status": "ok"
   },
   "https://www.xbox.com/en-us/play/games/bpj686w6s0nh": {
-   "final_url": "https://play.xbox.com/products/BPJ686W6S0NH/grand-theft-auto-v-xbox-one",
    "http": 200,
-   "since": "2026-12-05",
-   "status": "moved"
+   "since": "2026-12-17",
+   "status": "ok"
   },
   "https://www.xbox.com/en-us/play/games/grand-theft-auto-v-xbox-series-x%7Cs/9nxmbtb02zsf": {
-   "final_url": "https://play.xbox.com/products/9NXMBTB02ZSF/grand-theft-auto-v-xbox-series-xs",
    "http": 200,
-   "since": "2026-12-05",
-   "status": "moved"
+   "since": "2026-12-17",
+   "status": "ok"
   },
   "https://www.xda-developers.com/qualcomm-could-be-planning-to-supercharge-pc-game-emulation-on-android/": {
    "http": 200,

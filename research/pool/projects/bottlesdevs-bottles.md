@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**67.12**](https://github.com/bottlesdevs/Bottles/releases/tag/67.12) · 13 Dec 2026
+  - Build development Flatpaks for ARM64 alongside x86\_64. · Keep bottles with the same name visible and distinguish them by their paths. · Skip FVS2 initialization for bottles using legacy versioning. · Launch programs through drive mappings whose Unix paths contain a colon. · Link Proton's ICU DLLs …
 - [**67.11**](https://github.com/bottlesdevs/Bottles/releases/tag/67.11) · 6 Dec 2026
   - Choose Arabic as the language for programs in a bottle. · Hide gaming settings in Application bottles and choose which bottles show them. · Save and launch multiple programs in one UMU prefix from the interface or CLI. · Show why NTsync falls back to Fsync and how to enable the kernel module on …
 - [**67.10**](https://github.com/bottlesdevs/Bottles/releases/tag/67.10) · 5 Dec 2026
@@ -24,8 +26,6 @@
   - What's Changed · Updated the Cpak package to Bottles 67.4 with Soda 11.0-10. · Fixed Battle.net crashes and KiriKiri first-run video playback in Soda. · Updated the immutable Components catalog fallback. Bottles 67.3 on Flathub receives Soda 11.0-10 through the Components catalog and does not …
 - [**67.3**](https://github.com/bottlesdevs/Bottles/releases/tag/67.3) · 7 Sep 2026
   - What's Changed · fix: resolve Flatpak path regressions by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4782 · feat: add arm64 Cpak build by @mirkobrombin in https://github.com/bottlesdevs/Bottles/pull/4783 · fix: prepare Flatpak for Wine 26.08 by @mirkobrombin in …
-- [**67.2**](https://github.com/bottlesdevs/Bottles/releases/tag/67.2) · 3 Sep 2026
-  - What's Changed · fix\[closes #4773\]: link Proton fonts into the prefix by @mirkobrombin in https://github.com/bottlesdevs/Bottles/commit/3f01c8c7385c5feb70a283b7058625f8bcba5449 · fix\[closes #4775\]: stop exposing the host root to UMU sandboxes by @mirkobrombin in …
 
 ## Pull requests and issues the research follows
 

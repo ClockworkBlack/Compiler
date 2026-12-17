@@ -51,8 +51,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#480](https://github.com/enjoyerofslop/droidplay-core/issues/480) “The World Ends With You: Final Remix reportedly crashes after the opening cutscene on Android” · open 19 Nov 2026 · matches qualcomm-driver
 - [#457](https://github.com/enjoyerofslop/droidplay-core/issues/457) “Performance: Frame-time spikes, shader compilation stutters, texture streaming overhead, and inconsistent frame pacing in Tears of the …” · closed 18 Nov 2026 · matches frame-cap
 - [#510](https://github.com/enjoyerofslop/droidplay-core/issues/510) “Donkey Kong Bananza on Android reportedly corrupts the game image and drops frames on Mali-G715” · open 17 Nov 2026 · matches firmware, frame-cap
-- [#515](https://github.com/enjoyerofslop/droidplay-core/issues/515) “Outer Wilds gray shader bug” · open 16 Nov 2026 · matches adreno-830
-- [#487](https://github.com/enjoyerofslop/droidplay-core/issues/487) “Dragon Quest III HD-2D Remake on Poco F7 reportedly has unstable frame pacing and briefly black objects during shader loading” · open 15 Nov 2026 · matches frame-cap
 
 ## Code the research quotes
 

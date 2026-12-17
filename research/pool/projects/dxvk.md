@@ -40,8 +40,6 @@
 - [#6096](https://github.com/doitsujin/dxvk/pull/6096) “\[dxvk\] Do not link preraster-only pipelines on Turnip” · 3 Dec 2026 · matches "Turnip"
 - [#6057](https://github.com/doitsujin/dxvk/pull/6057) “Add ARM64 NEON support for bit utilities in util\_bit.h” · 21 Nov 2026 · matches "arm64ec", "ARM64"
 - [#6056](https://github.com/doitsujin/dxvk/pull/6056) “修复 DXVK 在 ARM64EC MinGW 环境下的架构识别问题” · 20 Nov 2026 · matches "arm64ec"
-- [#6049](https://github.com/doitsujin/dxvk/pull/6049) “\[dxgi\] Add DXVK\_HOTPATCHABLE to swapchain dispatcher (Round #2)” · 16 Nov 2026 · matches windows-arm, "arm64ec"
-- [#6040](https://github.com/doitsujin/dxvk/pull/6040) “\[dxgi\] Add DXVK\_HOTPATCHABLE to swapchain dispatcher” · 16 Nov 2026 · matches windows-arm, "arm64ec"
 
 ## Issues and pull requests that match our questions
 
@@ -52,7 +50,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#6077](https://github.com/doitsujin/dxvk/issues/6077) “Missing terrain & buildings in AC Syndicate (Adreno 730 / 7xx)” · closed 27 Nov 2026 · matches "Adreno"
 - [#6010](https://github.com/doitsujin/dxvk/issues/6010) “D3D9\]\[Windows\] GTA IV: Repeated "InitTexture: map failed" errors, DxvkError exceptions and NVIDIA shader-compiler crash” · closed 25 Nov 2026 · matches "GTA"
 - [#5552](https://github.com/doitsujin/dxvk/pull/5552) “add arm build” · closed 22 Nov 2026 · matches "ARM64"
-- [#2623](https://github.com/doitsujin/dxvk/issues/2623) “Bully scholarship edition Crash while loading the game” · closed 16 Jun 2026 · matches "Rockstar"
 
 ## Code the research quotes
 

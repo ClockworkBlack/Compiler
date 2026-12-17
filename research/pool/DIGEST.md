@@ -6,277 +6,136 @@ Newest first. The pool reads every source the research relies on and lists what 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-**Last change found:** 16 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1386 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
+**Last change found:** 17 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1364 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
 
 ## Sources that could not be read
 
-- **FEX** (github.com/FEX-Emu/FEX): robots.txt asks crawlers not to read it; never read yet
-- **vkd3d-proton** (github.com/HansKristian-Work/vkd3d-proton): robots.txt asks crawlers not to read it; never read yet
-- **DXVK** (github.com/doitsujin/dxvk): robots.txt asks crawlers not to read it; never read yet
-- **ntsync-android** (github.com/GameNative/ntsync-android): robots.txt asks crawlers not to read it; never read yet
-- **Wine** (github.com/wine-mirror/wine): robots.txt asks crawlers not to read it; never read yet
-- **Banners-Turnip** (github.com/The412Banner/Banners-Turnip): robots.txt asks crawlers not to read it; never read yet
-- **AdrenoToolsDrivers (Qualcomm driver packages)** (github.com/K11MCH1/AdrenoToolsDrivers): robots.txt asks crawlers not to read it; never read yet
-- **Dolphin** (github.com/dolphin-emu/dolphin): robots.txt asks crawlers not to read it; never read yet
-- **Anka Native** (github.com/EddizEge/AnkaNative): robots.txt asks crawlers not to read it; never read yet
-- **Hookshot (Ocarina PC recompile)** (github.com/ItsNotRexed/Hookshot): robots.txt asks crawlers not to read it; never read yet
-- **fex-k1r0h** (github.com/K1r0h/FEX): robots.txt asks crawlers not to read it; never read yet
-- **stevenmxz-drivers** (github.com/StevenMXZ/Adreno-Tools-Drivers): robots.txt asks crawlers not to read it; never read yet
-- **droiddeck-drivers** (github.com/Droid-Deck/Drivers): robots.txt asks crawlers not to read it; never read yet
-- **swap2-native** (github.com/mamcjr/Swap2-Native): robots.txt asks crawlers not to read it; never read yet
-- **oot-native** (github.com/P1R4N351/oot-android): robots.txt asks crawlers not to read it; never read yet
-- **droidplay-core** (github.com/enjoyerofslop/droidplay-core): robots.txt asks crawlers not to read it; never read yet
-- **hokkaido** (github.com/pavelgajdo/Hokkaido): robots.txt asks crawlers not to read it; never read yet
-- **recompia** (github.com/Dittobyte/Recompia): robots.txt asks crawlers not to read it; never read yet
-- **longshot** (github.com/longshot-hookshot/Longshot-Ocarina-Recomp): robots.txt asks crawlers not to read it; never read yet
-- **heylisten** (github.com/Sacrappy/HeyListen): robots.txt asks crawlers not to read it; never read yet
-- **zelda64recomp** (github.com/Zelda64Recomp/Zelda64Recomp): robots.txt asks crawlers not to read it; never read yet
-- **zelda64recomp-android** (github.com/linkzenic/Zelda64Recomp-Android): robots.txt asks crawlers not to read it; never read yet
-- **shipwright-ports** (github.com/linkzenic/Shipwright-Ports): robots.txt asks crawlers not to read it; never read yet
-- **oot-recompiled** (github.com/JonB-Dev/oot-recompiled): robots.txt asks crawlers not to read it; never read yet
-- **jfg-recompiled** (github.com/VibinToast/JetForceGemini-Recompiled): robots.txt asks crawlers not to read it; never read yet
-- **roadrash64** (github.com/linkssy2/RoadRash64Recompiled): robots.txt asks crawlers not to read it; never read yet
-- **wcw-nwo-world-tour** (github.com/jessetbh/WCWvsNWOWorldTourRecomp): robots.txt asks crawlers not to read it; never read yet
-- **lamborghini-recomp** (github.com/alondero/automobililamborghini-recomp): robots.txt asks crawlers not to read it; never read yet
-- **unleashed-recomp** (github.com/hedge-dev/UnleashedRecomp): robots.txt asks crawlers not to read it; never read yet
-- **unleashed-recomp-android** (github.com/SansNope/UnleashedRecomp-Android): robots.txt asks crawlers not to read it; never read yet
-- **rexglue-sdk** (github.com/rexglue/rexglue-sdk): robots.txt asks crawlers not to read it; never read yet
-- **n64recomp** (github.com/N64Recomp/N64Recomp): robots.txt asks crawlers not to read it; never read yet
-- **9klips/GTA-V** (github.com/9klips/GTA-V): robots.txt asks crawlers not to read it; never read yet
-- **aanze/wow-arm64-armada** (github.com/aanze/wow-arm64-armada): robots.txt asks crawlers not to read it; never read yet
-- **adesyaefull/WinlatorMaliPlus** (github.com/adesyaefull/WinlatorMaliPlus): robots.txt asks crawlers not to read it; never read yet
-- **agnostic-apollo/Android-Docs** (github.com/agnostic-apollo/Android-Docs): robots.txt asks crawlers not to read it; never read yet
-- **aidencantcode/SwitchUNative** (github.com/aidencantcode/SwitchUNative): robots.txt asks crawlers not to read it; never read yet
-- **airidosas252/turnip-patches** (github.com/airidosas252/turnip-patches): robots.txt asks crawlers not to read it; never read yet
-- **android/adpf-unreal-plugin** (github.com/android/adpf-unreal-plugin): robots.txt asks crawlers not to read it; never read yet
-- **android/games-samples** (github.com/android/games-samples): robots.txt asks crawlers not to read it; never read yet
-- **android/ndk** (github.com/android/ndk): robots.txt asks crawlers not to read it; never read yet
-- **ant0-blase/GekkoAOT** (github.com/ant0-blase/GekkoAOT): robots.txt asks crawlers not to read it; never read yet
-- **aosp-mirror/platform_build** (github.com/aosp-mirror/platform_build): robots.txt asks crawlers not to read it; never read yet
-- **aosp-mirror/platform_frameworks_base** (github.com/aosp-mirror/platform_frameworks_base): robots.txt asks crawlers not to read it; never read yet
-- **aosp-mirror/platform_packages_apps_Settings** (github.com/aosp-mirror/platform_packages_apps_Settings): robots.txt asks crawlers not to read it; never read yet
-- **aosp-mirror/platform_system_core** (github.com/aosp-mirror/platform_system_core): robots.txt asks crawlers not to read it; never read yet
-- **arcanite24/pinyon-shift** (github.com/arcanite24/pinyon-shift): robots.txt asks crawlers not to read it; never read yet
-- **Arihany/WinlatorWCPHub** (github.com/Arihany/WinlatorWCPHub): robots.txt asks crawlers not to read it; never read yet
-- **arm/accuracy-super-resolution-generic-library** (github.com/arm/accuracy-super-resolution-generic-library): robots.txt asks crawlers not to read it; never read yet
-- **ArtixForLiving/FrameGuard** (github.com/ArtixForLiving/FrameGuard): robots.txt asks crawlers not to read it; never read yet
-- **AsadSi/ocarina-of-time-recomp** (github.com/AsadSi/ocarina-of-time-recomp): robots.txt asks crawlers not to read it; never read yet
-- **athei/mach9** (github.com/athei/mach9): robots.txt asks crawlers not to read it; never read yet
-- **azahar-emu/azahar** (github.com/azahar-emu/azahar): robots.txt asks crawlers not to read it; never read yet
-- **Azkali/phosh-termux-gpu** (github.com/Azkali/phosh-termux-gpu): robots.txt asks crawlers not to read it; never read yet
-- **baldurk/renderdoc** (github.com/baldurk/renderdoc): robots.txt asks crawlers not to read it; never read yet
-- **beginor/nx-native** (github.com/beginor/nx-native): robots.txt asks crawlers not to read it; never read yet
-- **bevyengine/bevy** (github.com/bevyengine/bevy): robots.txt asks crawlers not to read it; never read yet
-- **bottlesdevs/Bottles** (github.com/bottlesdevs/Bottles): robots.txt asks crawlers not to read it; never read yet
-- **brunodev85/winlator** (github.com/brunodev85/winlator): robots.txt asks crawlers not to read it; never read yet
-- **bryanthaboi/gen1recomp** (github.com/bryanthaboi/gen1recomp): robots.txt asks crawlers not to read it; never read yet
-- **BuSung-dev/Root-My-Galaxy** (github.com/BuSung-dev/Root-My-Galaxy): robots.txt asks crawlers not to read it; never read yet
-- **bylaws/libadrenotools** (github.com/bylaws/libadrenotools): robots.txt asks crawlers not to read it; never read yet
-- **bylaws/liblinkernsbypass** (github.com/bylaws/liblinkernsbypass): robots.txt asks crawlers not to read it; never read yet
-- **C1nderC0ated/DCX-neo** (github.com/C1nderC0ated/DCX-neo): robots.txt asks crawlers not to read it; never read yet
-- **carsongoodwin32/rosetta2_avx_dive** (github.com/carsongoodwin32/rosetta2_avx_dive): robots.txt asks crawlers not to read it; never read yet
-- **catapult-project/catapult** (github.com/catapult-project/catapult): robots.txt asks crawlers not to read it; never read yet
-- **chaotic-cx/mesa-mirror** (github.com/chaotic-cx/mesa-mirror): robots.txt asks crawlers not to read it; never read yet
-- **CodebuffAI/freebuff** (github.com/CodebuffAI/freebuff): robots.txt asks crawlers not to read it; never read yet
-- **coop-deluxe/sm64coopdx** (github.com/coop-deluxe/sm64coopdx): robots.txt asks crawlers not to read it; never read yet
-- **cranebeaker/coop-anything** (github.com/cranebeaker/coop-anything): robots.txt asks crawlers not to read it; never read yet
-- **crueter/GameHub-8Elite-Drivers** (github.com/crueter/GameHub-8Elite-Drivers): robots.txt asks crawlers not to read it; never read yet
-- **Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge** (github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge): robots.txt asks crawlers not to read it; never read yet
-- **DeathKhan/nx2android** (github.com/DeathKhan/nx2android): robots.txt asks crawlers not to read it; never read yet
-- **DeathThoughts/OneOS-test** (github.com/DeathThoughts/OneOS-test): robots.txt asks crawlers not to read it; never read yet
-- **Digger1955/dxvk-gplall** (github.com/Digger1955/dxvk-gplall): robots.txt asks crawlers not to read it; never read yet
-- **dji-sdk/Mobile-SDK-Android-V5** (github.com/dji-sdk/Mobile-SDK-Android-V5): robots.txt asks crawlers not to read it; never read yet
-- **DoctorMcKay/node-steam-user** (github.com/DoctorMcKay/node-steam-user): robots.txt asks crawlers not to read it; never read yet
-- **doitsujin/dxbc-spirv** (github.com/doitsujin/dxbc-spirv): robots.txt asks crawlers not to read it; never read yet
-- **Dreamucxe/GameCore** (github.com/Dreamucxe/GameCore): robots.txt asks crawlers not to read it; never read yet
-- **Droid-Deck/DroidDeck** (github.com/Droid-Deck/DroidDeck): robots.txt asks crawlers not to read it; never read yet
-- **Droid-Deck/DroidDeck-Proton** (github.com/Droid-Deck/DroidDeck-Proton): robots.txt asks crawlers not to read it; never read yet
-- **dubrowgn/wattz** (github.com/dubrowgn/wattz): robots.txt asks crawlers not to read it; never read yet
-- **ducvd89/bloodframe** (github.com/ducvd89/bloodframe): robots.txt asks crawlers not to read it; never read yet
-- **edde746/plezy** (github.com/edde746/plezy): robots.txt asks crawlers not to read it; never read yet
-- **EddizEge/Anka** (github.com/EddizEge/Anka): robots.txt asks crawlers not to read it; never read yet
-- **eden-emulator/GameHub-8Elite-Drivers** (github.com/eden-emulator/GameHub-8Elite-Drivers): robots.txt asks crawlers not to read it; never read yet
-- **eden-emulator/Issue-Reports** (github.com/eden-emulator/Issue-Reports): robots.txt asks crawlers not to read it; never read yet
-- **eden-emulator/mirror** (github.com/eden-emulator/mirror): robots.txt asks crawlers not to read it; never read yet
-- **evilmfkr/Hookshot** (github.com/evilmfkr/Hookshot): robots.txt asks crawlers not to read it; never read yet
-- **faux123/turnip-faux123-driver** (github.com/faux123/turnip-faux123-driver): robots.txt asks crawlers not to read it; never read yet
-- **flightlessmango/MangoHud** (github.com/flightlessmango/MangoHud): robots.txt asks crawlers not to read it; never read yet
-- **fortifying/nfsmw-recompiled-mobile** (github.com/fortifying/nfsmw-recompiled-mobile): robots.txt asks crawlers not to read it; never read yet
-- **FrankBarretta/LSFG-Android** (github.com/FrankBarretta/LSFG-Android): robots.txt asks crawlers not to read it; never read yet
-- **frankea/Whisky** (github.com/frankea/Whisky): robots.txt asks crawlers not to read it; never read yet
-- **FrenklinFish/BananaNative** (github.com/FrenklinFish/BananaNative): robots.txt asks crawlers not to read it; never read yet
-- **gamehublite/gamehub-oss** (github.com/gamehublite/gamehub-oss): robots.txt asks crawlers not to read it; never read yet
-- **GameNative/FEX** (github.com/GameNative/FEX): robots.txt asks crawlers not to read it; never read yet
-- **GameNative/gamescope** (github.com/GameNative/gamescope): robots.txt asks crawlers not to read it; never read yet
-- **GameNative/lsfg-vk-android** (github.com/GameNative/lsfg-vk-android): robots.txt asks crawlers not to read it; never read yet
-- **GameNative/mesa** (github.com/GameNative/mesa): robots.txt asks crawlers not to read it; never read yet
-- **ggml-org/llama.cpp** (github.com/ggml-org/llama.cpp): robots.txt asks crawlers not to read it; never read yet
-- **ggml-org/whisper.cpp** (github.com/ggml-org/whisper.cpp): robots.txt asks crawlers not to read it; never read yet
-- **google-ai-edge/LiteRT** (github.com/google-ai-edge/LiteRT): robots.txt asks crawlers not to read it; never read yet
-- **google/agi** (github.com/google/agi): robots.txt asks crawlers not to read it; never read yet
-- **google/perfetto** (github.com/google/perfetto): robots.txt asks crawlers not to read it; never read yet
-- **GoRhanHee/android_kernel_samsung_sm8750_pa2q** (github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q): robots.txt asks crawlers not to read it; never read yet
-- **GPUOpen-Drivers/AMDVLK** (github.com/GPUOpen-Drivers/AMDVLK): robots.txt asks crawlers not to read it; never read yet
-- **GrapheneOS/platform_build_release** (github.com/GrapheneOS/platform_build_release): robots.txt asks crawlers not to read it; never read yet
-- **GrapheneOS/platform_frameworks_native** (github.com/GrapheneOS/platform_frameworks_native): robots.txt asks crawlers not to read it; never read yet
-- **hedge-dev/HedgeModManager** (github.com/hedge-dev/HedgeModManager): robots.txt asks crawlers not to read it; never read yet
-- **hedge-dev/XenonRecomp** (github.com/hedge-dev/XenonRecomp): robots.txt asks crawlers not to read it; never read yet
-- **helloklf/scheduler** (github.com/helloklf/scheduler): robots.txt asks crawlers not to read it; never read yet
-- **home-assistant/android** (github.com/home-assistant/android): robots.txt asks crawlers not to read it; never read yet
-- **hrydgard/ppsspp** (github.com/hrydgard/ppsspp): robots.txt asks crawlers not to read it; never read yet
-- **iannitram/ACNH-Universal** (github.com/iannitram/ACNH-Universal): robots.txt asks crawlers not to read it; never read yet
-- **iannitram/GameNative** (github.com/iannitram/GameNative): robots.txt asks crawlers not to read it; never read yet
-- **igawa6/peanuts-native** (github.com/igawa6/peanuts-native): robots.txt asks crawlers not to read it; never read yet
-- **igorcv88/DFReroot-S25U** (github.com/igorcv88/DFReroot-S25U): robots.txt asks crawlers not to read it; never read yet
-- **jhaizhou-ops/S2Arm** (github.com/jhaizhou-ops/S2Arm): robots.txt asks crawlers not to read it; never read yet
-- **JostinVaron/substrateos-s25** (github.com/JostinVaron/substrateos-s25): robots.txt asks crawlers not to read it; never read yet
-- **JuanFunkin/ShipwrightAndroid** (github.com/JuanFunkin/ShipwrightAndroid): robots.txt asks crawlers not to read it; never read yet
-- **JuliusPinsker/GameNative** (github.com/JuliusPinsker/GameNative): robots.txt asks crawlers not to read it; never read yet
-- **K1r0h/FEX-xla** (github.com/K1r0h/FEX-xla): robots.txt asks crawlers not to read it; never read yet
-- **kaminofilms/BananaNative** (github.com/kaminofilms/BananaNative): robots.txt asks crawlers not to read it; never read yet
-- **KhronosGroup/SPIRV-Registry** (github.com/KhronosGroup/SPIRV-Registry): robots.txt asks crawlers not to read it; never read yet
-- **KhronosGroup/Vulkan-Docs** (github.com/KhronosGroup/Vulkan-Docs): robots.txt asks crawlers not to read it; never read yet
-- **KhronosGroup/Vulkan-Headers** (github.com/KhronosGroup/Vulkan-Headers): robots.txt asks crawlers not to read it; never read yet
-- **KhronosGroup/Vulkan-Loader** (github.com/KhronosGroup/Vulkan-Loader): robots.txt asks crawlers not to read it; never read yet
-- **KingDariusStim/LSWTCS-360-to-Switch-Port** (github.com/KingDariusStim/LSWTCS-360-to-Switch-Port): robots.txt asks crawlers not to read it; never read yet
-- **Kite7928/nxnativecc** (github.com/Kite7928/nxnativecc): robots.txt asks crawlers not to read it; never read yet
-- **leggettc18/oot-recomp** (github.com/leggettc18/oot-recomp): robots.txt asks crawlers not to read it; never read yet
-- **Leodas-code/GTAV-Config** (github.com/Leodas-code/GTAV-Config): robots.txt asks crawlers not to read it; never read yet
-- **lfdevs/mesa-for-android-container** (github.com/lfdevs/mesa-for-android-container): robots.txt asks crawlers not to read it; never read yet
-- **lfdevs/termux-packages** (github.com/lfdevs/termux-packages): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_art** (github.com/LineageOS/android_art): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_build_release** (github.com/LineageOS/android_build_release): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_device_google_caimito** (github.com/LineageOS/android_device_google_caimito): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_device_oneplus_sm8750-common** (github.com/LineageOS/android_device_oneplus_sm8750-common): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_device_qcom_sepolicy_vndr** (github.com/LineageOS/android_device_qcom_sepolicy_vndr): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_frameworks_base** (github.com/LineageOS/android_frameworks_base): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_frameworks_native** (github.com/LineageOS/android_frameworks_native): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_hardware_interfaces** (github.com/LineageOS/android_hardware_interfaces): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_kernel_oneplus_sm8250** (github.com/LineageOS/android_kernel_oneplus_sm8250): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_kernel_oneplus_sm8750-devicetrees** (github.com/LineageOS/android_kernel_oneplus_sm8750-devicetrees): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_kernel_oneplus_sm8750-modules** (github.com/LineageOS/android_kernel_oneplus_sm8750-modules): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_kernel_qcom_sm8750-devicetrees** (github.com/LineageOS/android_kernel_qcom_sm8750-devicetrees): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_packages_apps_Settings** (github.com/LineageOS/android_packages_apps_Settings): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_packages_modules_adb** (github.com/LineageOS/android_packages_modules_adb): robots.txt asks crawlers not to read it; never read yet
-- **LineageOS/android_system_sepolicy** (github.com/LineageOS/android_system_sepolicy): robots.txt asks crawlers not to read it; never read yet
-- **llvm/llvm-project** (github.com/llvm/llvm-project): robots.txt asks crawlers not to read it; never read yet
-- **loopnull3/Hokkaido** (github.com/loopnull3/Hokkaido): robots.txt asks crawlers not to read it; never read yet
-- **loopnull3/loopnull2** (github.com/loopnull3/loopnull2): robots.txt asks crawlers not to read it; never read yet
-- **lz4/lz4** (github.com/lz4/lz4): robots.txt asks crawlers not to read it; never read yet
-- **mahmutaunal/Adaptive-Hz** (github.com/mahmutaunal/Adaptive-Hz): robots.txt asks crawlers not to read it; never read yet
-- **mamcjr/Swap2-Turnip** (github.com/mamcjr/Swap2-Turnip): robots.txt asks crawlers not to read it; never read yet
-- **ManIsCat2/sm64coopdx** (github.com/ManIsCat2/sm64coopdx): robots.txt asks crawlers not to read it; never read yet
-- **MastaG/linux-cachyos-bc250** (github.com/MastaG/linux-cachyos-bc250): robots.txt asks crawlers not to read it; never read yet
-- **maxjivi05/PS3Native** (github.com/maxjivi05/PS3Native): robots.txt asks crawlers not to read it; never read yet
-- **metalsharp/MetalSharp-Wine** (github.com/metalsharp/MetalSharp-Wine): robots.txt asks crawlers not to read it; never read yet
-- **MethanePowered/MethaneKit** (github.com/MethanePowered/MethaneKit): robots.txt asks crawlers not to read it; never read yet
-- **microsoft/DirectX-Headers** (github.com/microsoft/DirectX-Headers): robots.txt asks crawlers not to read it; never read yet
-- **MicrosoftDocs/sdk-api** (github.com/MicrosoftDocs/sdk-api): robots.txt asks crawlers not to read it; never read yet
-- **mihsian77/wine-proton-builder** (github.com/mihsian77/wine-proton-builder): robots.txt asks crawlers not to read it; never read yet
-- **misobadev/neostation-frontend** (github.com/misobadev/neostation-frontend): robots.txt asks crawlers not to read it; never read yet
-- **MisterAlex95/Xrecomp** (github.com/MisterAlex95/Xrecomp): robots.txt asks crawlers not to read it; never read yet
-- **mobdon/RustCube** (github.com/mobdon/RustCube): robots.txt asks crawlers not to read it; never read yet
-- **mohitkyadav/GTA-V-FPS-fix-Patch** (github.com/mohitkyadav/GTA-V-FPS-fix-Patch): robots.txt asks crawlers not to read it; never read yet
-- **MrPurple666/purple-turnip** (github.com/MrPurple666/purple-turnip): robots.txt asks crawlers not to read it; never read yet
-- **MythosOfs/Orchid** (github.com/MythosOfs/Orchid): robots.txt asks crawlers not to read it; never read yet
-- **n64hub/oot-recompiled-web** (github.com/n64hub/oot-recompiled-web): robots.txt asks crawlers not to read it; never read yet
-- **niceandeevee/GameNative** (github.com/niceandeevee/GameNative): robots.txt asks crawlers not to read it; never read yet
-- **NotRexed/Hookshot** (github.com/NotRexed/Hookshot): robots.txt asks crawlers not to read it; never read yet
-- **NovaOOT/OOT-PC** (github.com/NovaOOT/OOT-PC): robots.txt asks crawlers not to read it; never read yet
-- **official-stockfish/Stockfish** (github.com/official-stockfish/Stockfish): robots.txt asks crawlers not to read it; never read yet
-- **optiscaler/OptiScaler** (github.com/optiscaler/OptiScaler): robots.txt asks crawlers not to read it; never read yet
-- **OTPR26/Ocarina-ReTuned** (github.com/OTPR26/Ocarina-ReTuned): robots.txt asks crawlers not to read it; never read yet
-- **PancakeTAS/lsfg-vk** (github.com/PancakeTAS/lsfg-vk): robots.txt asks crawlers not to read it; never read yet
-- **pareshvpk/BhashaBridgeV4-ARM-AI-Optimization** (github.com/pareshvpk/BhashaBridgeV4-ARM-AI-Optimization): robots.txt asks crawlers not to read it; never read yet
-- **Pepelespooder/proton-arm64-nightlies** (github.com/Pepelespooder/proton-arm64-nightlies): robots.txt asks crawlers not to read it; never read yet
-- **PetarKirov/sparkles** (github.com/PetarKirov/sparkles): robots.txt asks crawlers not to read it; never read yet
-- **PeterKnecht93/SamsungSIOPCrypt** (github.com/PeterKnecht93/SamsungSIOPCrypt): robots.txt asks crawlers not to read it; never read yet
-- **phforner0/Xendroid-Plus** (github.com/phforner0/Xendroid-Plus): robots.txt asks crawlers not to read it; never read yet
-- **PickleHik3/tlstore** (github.com/PickleHik3/tlstore): robots.txt asks crawlers not to read it; never read yet
-- **Piperella/Piperella-Turnip** (github.com/Piperella/Piperella-Turnip): robots.txt asks crawlers not to read it; never read yet
-- **Pipetto-crypto/mesa** (github.com/Pipetto-crypto/mesa): robots.txt asks crawlers not to read it; never read yet
-- **pixl27/ProjectReLink** (github.com/pixl27/ProjectReLink): robots.txt asks crawlers not to read it; never read yet
-- **praydog/REFramework** (github.com/praydog/REFramework): robots.txt asks crawlers not to read it; never read yet
-- **ProDanTe69/GameNative67** (github.com/ProDanTe69/GameNative67): robots.txt asks crawlers not to read it; never read yet
-- **Producdevity/gamehub-lite** (github.com/Producdevity/gamehub-lite): robots.txt asks crawlers not to read it; never read yet
-- **ptitSeb/box64** (github.com/ptitSeb/box64): robots.txt asks crawlers not to read it; never read yet
-- **pythonlover02/DXVK-Sarek** (github.com/pythonlover02/DXVK-Sarek): robots.txt asks crawlers not to read it; never read yet
-- **qemu/qemu** (github.com/qemu/qemu): robots.txt asks crawlers not to read it; never read yet
-- **qualcomm-linux/kgsl** (github.com/qualcomm-linux/kgsl): robots.txt asks crawlers not to read it; never read yet
-- **ravindu644/-android_kernel_sm_s931b** (github.com/ravindu644/-android_kernel_sm_s931b): robots.txt asks crawlers not to read it; never read yet
-- **rdevz-ph/FPS-Meter-Android** (github.com/rdevz-ph/FPS-Meter-Android): robots.txt asks crawlers not to read it; never read yet
-- **RetroDECK/ES-DE** (github.com/RetroDECK/ES-DE): robots.txt asks crawlers not to read it; never read yet
-- **Rinto02/RE5-Android-Recomp** (github.com/Rinto02/RE5-Android-Recomp): robots.txt asks crawlers not to read it; never read yet
-- **robzombie91/gcn-recomp** (github.com/robzombie91/gcn-recomp): robots.txt asks crawlers not to read it; never read yet
-- **rt64/rt64** (github.com/rt64/rt64): robots.txt asks crawlers not to read it; never read yet
-- **ruban0/BananaNative** (github.com/ruban0/BananaNative): robots.txt asks crawlers not to read it; never read yet
-- **sabamdarif/termux-desktop** (github.com/sabamdarif/termux-desktop): robots.txt asks crawlers not to read it; never read yet
-- **sargunv/orbis** (github.com/sargunv/orbis): robots.txt asks crawlers not to read it; never read yet
-- **sebsth/FEX** (github.com/sebsth/FEX): robots.txt asks crawlers not to read it; never read yet
-- **seedds/nxnative** (github.com/seedds/nxnative): robots.txt asks crawlers not to read it; never read yet
-- **shader-slang/slang** (github.com/shader-slang/slang): robots.txt asks crawlers not to read it; never read yet
-- **shamonj03/BananaNative** (github.com/shamonj03/BananaNative): robots.txt asks crawlers not to read it; never read yet
-- **ShineeX1/A8xx-Mesa-Turnip** (github.com/ShineeX1/A8xx-Mesa-Turnip): robots.txt asks crawlers not to read it; never read yet
-- **shirai91/nx2android** (github.com/shirai91/nx2android): robots.txt asks crawlers not to read it; never read yet
-- **ShizCalev/quiver-launcher** (github.com/ShizCalev/quiver-launcher): robots.txt asks crawlers not to read it; never read yet
-- **Sikarugir-App/Sikarugir** (github.com/Sikarugir-App/Sikarugir): robots.txt asks crawlers not to read it; never read yet
-- **simdjson/simdjson** (github.com/simdjson/simdjson): robots.txt asks crawlers not to read it; never read yet
-- **slickdaddyy/gamehub-oss** (github.com/slickdaddyy/gamehub-oss): robots.txt asks crawlers not to read it; never read yet
-- **slopization/wine** (github.com/slopization/wine): robots.txt asks crawlers not to read it; never read yet
-- **SnapdragonGameStudios/adreno-neural-fusion** (github.com/SnapdragonGameStudios/adreno-neural-fusion): robots.txt asks crawlers not to read it; never read yet
-- **SnapdragonGameStudios/snapdragon-gsr** (github.com/SnapdragonGameStudios/snapdragon-gsr): robots.txt asks crawlers not to read it; never read yet
-- **sodrooome/debloat-samsung-and-genshin** (github.com/sodrooome/debloat-samsung-and-genshin): robots.txt asks crawlers not to read it; never read yet
-- **solarwolf07/Dualkinian** (github.com/solarwolf07/Dualkinian): robots.txt asks crawlers not to read it; never read yet
-- **sp00nznet/ikaruga** (github.com/sp00nznet/ikaruga): robots.txt asks crawlers not to read it; never read yet
-- **sp00nznet/rt64** (github.com/sp00nznet/rt64): robots.txt asks crawlers not to read it; never read yet
-- **sp00nznet/ww** (github.com/sp00nznet/ww): robots.txt asks crawlers not to read it; never read yet
-- **spacefarergames/RedTunic** (github.com/spacefarergames/RedTunic): robots.txt asks crawlers not to read it; never read yet
-- **Sporif/dxvk-async** (github.com/Sporif/dxvk-async): robots.txt asks crawlers not to read it; never read yet
-- **stenzek/duckstation** (github.com/stenzek/duckstation): robots.txt asks crawlers not to read it; never read yet
-- **StevenMXZ/Winlator-Ludashi** (github.com/StevenMXZ/Winlator-Ludashi): robots.txt asks crawlers not to read it; never read yet
-- **tangerineturtle1/NX2navi** (github.com/tangerineturtle1/NX2navi): robots.txt asks crawlers not to read it; never read yet
-- **TapiocaFox/Daijishou** (github.com/TapiocaFox/Daijishou): robots.txt asks crawlers not to read it; never read yet
-- **tarikbc/gtav-android** (github.com/tarikbc/gtav-android): robots.txt asks crawlers not to read it; never read yet
-- **termux/termux-packages** (github.com/termux/termux-packages): robots.txt asks crawlers not to read it; never read yet
-- **The-Gekko/gekko-adb** (github.com/The-Gekko/gekko-adb): robots.txt asks crawlers not to read it; never read yet
-- **The412Banner/Bannerlator** (github.com/The412Banner/Bannerlator): robots.txt asks crawlers not to read it; never read yet
-- **The412Banner/Nightlies** (github.com/The412Banner/Nightlies): robots.txt asks crawlers not to read it; never read yet
-- **The412Banner/proton-wine** (github.com/The412Banner/proton-wine): robots.txt asks crawlers not to read it; never read yet
-- **thebcd69/bcd-games** (github.com/thebcd69/bcd-games): robots.txt asks crawlers not to read it; never read yet
-- **torvalds/linux** (github.com/torvalds/linux): robots.txt asks crawlers not to read it; never read yet
-- **utkarshdalal/FEX** (github.com/utkarshdalal/FEX): robots.txt asks crawlers not to read it; never read yet
-- **utkarshdalal/gamenative-landing-page** (github.com/utkarshdalal/gamenative-landing-page): robots.txt asks crawlers not to read it; never read yet
-- **utkarshdalal/vkd3d-proton** (github.com/utkarshdalal/vkd3d-proton): robots.txt asks crawlers not to read it; never read yet
-- **ValveSoftware/dxvk** (github.com/ValveSoftware/dxvk): robots.txt asks crawlers not to read it; never read yet
-- **ValveSoftware/Proton** (github.com/ValveSoftware/Proton): robots.txt asks crawlers not to read it; never read yet
-- **ValveSoftware/wine** (github.com/ValveSoftware/wine): robots.txt asks crawlers not to read it; never read yet
-- **Vauzi-17/proton-wine** (github.com/Vauzi-17/proton-wine): robots.txt asks crawlers not to read it; never read yet
-- **Vita3K/Vita3K** (github.com/Vita3K/Vita3K): robots.txt asks crawlers not to read it; never read yet
-- **Waterdish/Shipwright-Android** (github.com/Waterdish/Shipwright-Android): robots.txt asks crawlers not to read it; never read yet
-- **wcandillon/react-native-skia** (github.com/wcandillon/react-native-skia): robots.txt asks crawlers not to read it; never read yet
-- **Weab-chan/freedreno_turnip-CI** (github.com/Weab-chan/freedreno_turnip-CI): robots.txt asks crawlers not to read it; never read yet
-- **whitebelyash/AdrenoToolsDrivers** (github.com/whitebelyash/AdrenoToolsDrivers): robots.txt asks crawlers not to read it; never read yet
-- **whitebelyash/freedreno_turnip-CI** (github.com/whitebelyash/freedreno_turnip-CI): robots.txt asks crawlers not to read it; never read yet
-- **whitebelyash/mesa-tu8** (github.com/whitebelyash/mesa-tu8): robots.txt asks crawlers not to read it; never read yet
-- **whitebelyash/mesa-unified** (github.com/whitebelyash/mesa-unified): robots.txt asks crawlers not to read it; never read yet
-- **wiki/doitsujin** (github.com/wiki/doitsujin): robots.txt asks crawlers not to read it; never read yet
-- **winebox64/winlator** (github.com/winebox64/winlator): robots.txt asks crawlers not to read it; never read yet
-- **WinNative-Emu/Components** (github.com/WinNative-Emu/Components): robots.txt asks crawlers not to read it; never read yet
-- **WinNative-Emu/Drivers** (github.com/WinNative-Emu/Drivers): robots.txt asks crawlers not to read it; never read yet
-- **WinNative-Emu/WinNative** (github.com/WinNative-Emu/WinNative): robots.txt asks crawlers not to read it; never read yet
-- **WinterSnowfall/d7vk** (github.com/WinterSnowfall/d7vk): robots.txt asks crawlers not to read it; never read yet
-- **XDanfr/RaymanOriginsRecomp** (github.com/XDanfr/RaymanOriginsRecomp): robots.txt asks crawlers not to read it; never read yet
-- **xlulx/DroidDeck-Proton** (github.com/xlulx/DroidDeck-Proton): robots.txt asks crawlers not to read it; never read yet
-- **YoshiRodriguez/Longshot** (github.com/YoshiRodriguez/Longshot): robots.txt asks crawlers not to read it; never read yet
-- **YurNayt/YurNLator** (github.com/YurNayt/YurNLator): robots.txt asks crawlers not to read it; never read yet
-- **ZeldaWWHDRecomp/ZeldaWWHDRecomp** (github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp): robots.txt asks crawlers not to read it; never read yet
-- **zFitness/gow3_android** (github.com/zFitness/gow3_android): robots.txt asks crawlers not to read it; never read yet
-- **zFitness/nixport** (github.com/zFitness/nixport): robots.txt asks crawlers not to read it; never read yet
-- **zFitness/nx2androidX** (github.com/zFitness/nx2androidX): robots.txt asks crawlers not to read it; never read yet
-- **zoerakk/qualcomm-adreno-driver** (github.com/zoerakk/qualcomm-adreno-driver): robots.txt asks crawlers not to read it; never read yet
-- **zorrobyte/razr-fold-2026-lindroid** (github.com/zorrobyte/razr-fold-2026-lindroid): robots.txt asks crawlers not to read it; never read yet
-- **zortos293/Lichii** (github.com/zortos293/Lichii): robots.txt asks crawlers not to read it; never read yet
 - **Ph42oN/dxvk-gplasync** (gitlab.com/Ph42oN/dxvk-gplasync): robots.txt asks crawlers not to read it; never read yet
+
+## 17 December 2026
+
+### Needs a look
+
+- **Banners-Turnip** released **v27.0.0-20261215-r2** “Turnip v27.0.0-20261215-r2” (15 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261215-r2
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261216** “Turnip v27.0.0-20261216” (16 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261216-r2** “Turnip v27.0.0-20261216-r2” (16 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216-r2
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261216-r3** “Turnip v27.0.0-20261216-r3” (16 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216-r3
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261217** “Turnip v27.0.0-20261217” (17 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261217
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261217-r2** “Turnip v27.0.0-20261217-r2” (17 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261217-r2
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **droiddeck-drivers** released **DD-Turnip-v1.7.0** “DD-Turnip v1.7.0” (16 Dec 2026) [doc] https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.7.0
+  - *Why it matters:* weekly DD-Turnip from Mesa main (GPL-3.0) with Android gralloc and A8xx patches; the DD-Turnip-Emu zip is the adrenotools package
+- **recompia** released **v0.25.6** “Recompia 0.25.6 (build C: Charybdis Hotfix a6)” (16 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/v0.25.6
+- **athei/mach9** #260 “GTA V Enhanced reports no DirectX 12 adapter at start (ERR\_GFX\_D3D\_NOD3D12)”: open → **closed** (7 Dec 2026) [report]. Cited in research/13-wine-proton/01-deep-research-report.md, research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/gtav-measurements.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/athei/mach9/issues/260
+  - *Why it matters:* Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md.
+
+### New releases and tags
+
+- **MagicBeanDev/Longshot** released **nightly-1628-bf188f41** (pre-release) “Longshot nightly-1628-bf188f41” (16 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1628-bf188f41
+- **MagicBeanDev/Longshot** released **nightly-1632-48d3a759** (pre-release) “Longshot nightly-1632-48d3a759” (16 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1632-48d3a759
+- **MagicBeanDev/Longshot** released **nightly-1636-6461cf69** (pre-release) “Longshot nightly-1636-6461cf69” (16 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1636-6461cf69
+- **MagicBeanDev/Longshot** released **nightly-1637-e94c4481** (pre-release) “Longshot nightly-1637-e94c4481” (16 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1637-e94c4481
+- **MagicBeanDev/Longshot** released **nightly-1639-0c2331c7** (pre-release) “Longshot nightly-1639-0c2331c7” (17 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1639-0c2331c7
+- **MagicBeanDev/Longshot** released **nightly-1642-6ab0675f** (pre-release) “Longshot nightly-1642-6ab0675f” (17 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1642-6ab0675f
+- **MagicBeanDev/Longshot** released **nightly-1644-14651b34** (pre-release) “Longshot nightly-1644-14651b34” (17 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1644-14651b34
+- **MagicBeanDev/Longshot** released **nightly-1647-bcf43b3d** (pre-release) “Longshot nightly-1647-bcf43b3d” (17 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1647-bcf43b3d
+- **MagicBeanDev/Longshot** released **nightly-1648-b0630a1b** (pre-release) “Longshot nightly-1648-b0630a1b” (17 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1648-b0630a1b
+- **MagicBeanDev/Longshot** released **nightly-1650-2fa0c8fb** (pre-release) “Longshot nightly-1650-2fa0c8fb” (17 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1650-2fa0c8fb
+- **aidencantcode/SwitchUNative** released **v0.1.0** “SwitchUNative v0.1.0 (Upstream Peanuts 0.1.10)” (8 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v0.1.0
+- **aidencantcode/SwitchUNative** released **v0.1.1** “SwitchUNative v0.1.1 (Upstream Peanuts 0.1.10)” (8 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v0.1.1
+- **aidencantcode/SwitchUNative** released **v1.0.0-pre1** (pre-release) “SwitchUNative 1.0.0 pre-release 1 (Welcome U to SwitchUNative preview)” (10 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre1
+- **aidencantcode/SwitchUNative** released **v1.0.0-pre2** (pre-release) “SwitchUNative v1.0.0 pre-release 2 (Upstream Peanuts 0.1.10)” (10 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre2
+- **aidencantcode/SwitchUNative** released **v1.0.0-pre3** (pre-release) “SwitchUNative v1.0.0 pre-release 3 (Upstream Peanuts 0.1.10)” (10 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre3
+- **aidencantcode/SwitchUNative** released **v1.0.0-pre4** (pre-release) “SwitchUNative v1.0.0 pre-release 4 (Upstream Peanuts 0.1.10)” (11 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre4
+- **aidencantcode/SwitchUNative** released **v1.0.1** “SwitchUNative v1.0.1 (Upstream Peanuts 0.1.10)” (15 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.1
+- **aidencantcode/SwitchUNative** released **v1.0.2** “SwitchUNative v1.0.2: Bug fix update – save states, better performance, Zelda …” (16 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.2
+- **aidencantcode/SwitchUNative** released **v1.0.25** “SwitchUNative v1.0.25: My Little Puppy at 120 fps, liquid glass game menus” (16 Dec 2026) [doc] https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.25
+- **athei/mach9** released **v0.7.0** (7 Dec 2026) [doc] https://github.com/athei/mach9/releases/tag/v0.7.0
+- **athei/mach9** released **v0.8.0** (14 Dec 2026) [doc] https://github.com/athei/mach9/releases/tag/v0.8.0
+- **athei/mach9** released **v0.8.1** (16 Dec 2026) [doc] https://github.com/athei/mach9/releases/tag/v0.8.1
+- **azahar-emu/azahar** released **2127.1.1** “Azahar 2127.1.1” (14 Dec 2026) [doc] https://github.com/azahar-emu/azahar/releases/tag/2127.1.1
+- **azahar-emu/azahar** released **2128.0-alpha1** (pre-release) “Azahar 2128.0 Alpha 1” (15 Dec 2026) [doc] https://github.com/azahar-emu/azahar/releases/tag/2128.0-alpha1
+- **bottlesdevs/Bottles** released **67.12** (13 Dec 2026) [doc] https://github.com/bottlesdevs/Bottles/releases/tag/67.12
+- **brunodev85/winlator** released **v11.3.0** “Winlator 11.3” (10 Dec 2026) [doc] https://github.com/brunodev85/winlator/releases/tag/v11.3.0
+- **bryanthaboi/gen1recomp** released **v0.4.10** “0.4.10” (7 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.10
+- **bryanthaboi/gen1recomp** released **v0.4.11** “0.4.11” (13 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.11
+- **bryanthaboi/gen1recomp** released **v0.4.12** “0.4.12” (13 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.12
+- **bryanthaboi/gen1recomp** released **v0.4.13** “0.4.13” (14 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.13
+- **bryanthaboi/gen1recomp** released **v0.4.14** “0.4.14” (16 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.14
+- **bryanthaboi/gen1recomp** released **v0.4.15** “0.4.15” (16 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.15
+- **bryanthaboi/gen1recomp** released **v0.4.16** “0.4.16” (16 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.16
+
+### Merged lately
+
+- **Banana Native** merged #973 “Grow submission command-buffer slots dynamically and retire idle slots” (16 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/973
+- **Banana Native** merged #1000 “Add Android bring-up for Overcooked! 2 Switch 2 Edition” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1000
+- **Banana Native** merged #1001 “Bring up Jamboree TV Switch 2 Edition on Android” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1001
+- **Banana Native** merged #1002 “Vulkan: honor RGB9E5 compression limits on mixed-format Turnip storage images” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1002
+- **Banana Native** merged #1004 “Bring #995 patch discovery reuse into Android” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1004
+- **Banana Native** merged #959 “Wire domain-shader c0 storage buffer slots for Vulkan tessellation” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/959
+- **Banana Native** merged #976 “Prepare: no shaders step for a game with no NVN shaders” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/976
+- **Banana Native** merged #978 “vk\_android: a guest\_vk profile key; the surface lists MAILBOX where a profile asks” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/978
+- **Banana Native** merged #983 “hid: let the touch screen drive an emulated mouse through Nmouse” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/983
+- **Banana Native** merged #989 “Signal writable OutputStreams, honor forced lookups and preserve fd zero” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/989
+- **Banana Native** merged #990 “Rewrite split ARM64 exclusive windows across unconditional branches” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/990
+- **Banana Native** merged #991 “Match SDK memory allocators structurally and pack small alias regions from below” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/991
+- **Banana Native** merged #992 “Read launch Smash archives, external Frostbite manifests and CryEngine and Saber shader caches” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/992
+- **Banana Native** merged #994 “Give guest AudioOut producers time to refill short blocks” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/994
+- **Banana Native** merged #995 “Reuse the unwind index and lazy executable text snapshot during patch discovery” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/995
+- **Banana Native** merged #998 “Share Vulkan raw load lookups across noncontiguous structure fields” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/998
+- **Banana Native** merged #999 “Skip NVN page scans when a texture pool has no newer writes” (17 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/999
+
+### Quoted code that changed
+
+- **Banana Native** `android` (android) changed: “Prepare: no shaders step for a game with no NVN shaders” (16 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/13-banana-native/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android
+- **Banana Native** `android/SHADERS.md` (android) changed: “Prepare: no shaders step for a game with no NVN shaders” (16 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/SHADERS.md
+- **Banana Native** `dm/games/0400486024DEC000` (android) changed: “Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game” (17 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000
+- **Banana Native** `dm/games/0400486024DEC000/README.md` (android) changed: “Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game” (17 Dec 2026) [doc]. Quoted in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-framegen-upscaling.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md
+- **Banana Native** `dm/games/README.md` (android) changed: “Merge pull request 'Bring up Jamboree TV Switch 2 Edition on Android' (#1001) from …” (17 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/README.md
+- **Banana Native** `dm/gfx/vk_android/vka_draw.c` (android) changed: “Grow submission command-buffer slots dynamically and retire idle slots” (16 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c
+- **Banana Native** `dm/gfx/vk_android/vka_exec.c` (android) changed: “Grow submission command-buffer slots dynamically and retire idle slots” (16 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c
+- **Banana Native** `dm/gfx/vk_android/vka_tex.c` (android) changed: “Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game” (17 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_tex.c
+- **Banana Native** `dm/host/hle_fs.c` (android) changed: “Initialize filesystem logging before exercising descriptor zero” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c
+- **Banana Native** `docs/advanced_settings.tsv` (android) changed: “Merge pull request 'hid: let the touch screen drive an emulated mouse through Nmouse' (#983) from …” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv
+- **Banana Native** `docs/agents/symptoms.md` (android) changed: “Merge pull request 'Vulkan: honor RGB9E5 compression limits on mixed-format Turnip storage images' …” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md
+- **Banana Native** `docs/env_switches.tsv` (android) changed: “Merge pull request 'hid: let the touch screen drive an emulated mouse through Nmouse' (#983) from …” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/06-memory-and-platform-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv
+- **Banana Native** `docs/reference/memory.md` (android) changed: “Keep deferred SDK placement fixups out of Apple packs” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md
+- **Banana Native** `docs/reference/nvn-objects.md` (android) changed: “Bring up Jamboree TV Switch 2 Edition on Android” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md
+- **Banana Native** `docs/reference/packing.md` (android) changed: “Read launch Smash archives, external Frostbite manifests and CryEngine and Saber shader caches” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md
+- **Banana Native** `docs/reference/rendering.md` (android) changed: “Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game” (17 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/08-claims-ledger.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md
+- **Banana Native** `docs/reference/services.md` (android) changed: “Merge pull request 'Signal writable OutputStreams, honor forced lookups and preserve fd zero' …” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md
+- **Banana Native** `docs/reference/shaders.md` (android) changed: “Merge pull request 'Read launch Smash archives, external Frostbite manifests and CryEngine and …” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md
+- **vkd3d-proton** `libs/vkd3d/device.c` (master) changed: “vkd3d: Assign hash\_fnv1\_iterate\_u32() return value for QA checks” (16 Dec 2026) [doc]. Quoted in research/adreno-830/notes/silicon-architecture.md, research/adreno-830/notes/translation-layers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/silicon-architecture.verify.md, research/adreno-830/notes/verification/translation-layers.verify.md. https://github.com/HansKristian-Work/vkd3d-proton/blob/master/libs/vkd3d/device.c
+- **airidosas252/turnip-patches** `README.md` (main) changed: “patches: rebase onto mesa 982133830f1 and add a preamble fix” (8 Dec 2026) [doc]. Quoted in research/adreno-830/notes/silicon-architecture.md. https://github.com/airidosas252/turnip-patches/blob/main/README.md
+- **airidosas252/turnip-patches** `patches/mesh_shader/0009-tu-Use-the-native-mesh-path-only-when-the-kernel-ena.patch` (main) changed: “patches: rebase onto mesa 982133830f1 and add a preamble fix” (8 Dec 2026) [doc]. Quoted in research/adreno-830/notes/silicon-architecture.md. https://github.com/airidosas252/turnip-patches/blob/main/patches/mesh_shader/0009-tu-Use-the-native-mesh-path-only-when-the-kernel-ena.patch
+
+### Pages that changed
+
+- **Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/
+- **Will GameNative run on the Samsung Galaxy Z Fold7? 1,262 games tested** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
+- **Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 167 devices** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/
+- **Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 184 devices** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/
+- **Grand Theft Auto V Enhanced - FEX-Emu Wiki** changed (the earlier text was not kept, so no line comparison) [doc] https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced
+- **Grand Theft Auto V** changed (the earlier text was not kept, so no line comparison) [report] https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V
+- **Grand Theft Auto V Enhanced** changed (the earlier text was not kept, so no line comparison) [report] https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced
+- **Recomps — Recompendium** changed (the earlier text was not kept, so no line comparison) [report] https://recompendium.com/en/recomps/
+- **Memory Limiter \| Android OS core topics \| Android Open Source Project** changed (the earlier text was not kept, so no line comparison) [doc] https://source.android.com/docs/core/perf/memory-limiter
+- **Thermal mitigation \| Android OS core topics \| Android Open Source Project** changed (the earlier text was not kept, so no line comparison) [doc] https://source.android.com/docs/core/power/thermal-mitigation
+- **Codenames, tags, and build numbers \| Android Open Source Project** changed (the earlier text was not kept, so no line comparison) [doc] https://source.android.com/docs/setup/reference/build-numbers
+- **Freedreno — The Mesa 3D Graphics Library latest documentation** changed (the earlier text was not kept, so no line comparison) [doc] https://docs.mesa3d.org/drivers/freedreno.html
+
+### Issues and pull requests that match our questions
+
+- **Banana Native** #981 “vk\_android: the host's pipeline cache for pipelines made without one, where a profile asks” (open, 17 Dec 2026) [report] · matches "pipeline cache" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/981
+- **vkd3d-proton** #3583 “GTA V Enhanced (3240220): Xid 13 MMU Fault / Xid 109 on NVIDIA (no\_descriptor\_heap) from OOB 0x00FFFFFF bindless fetch …” (open, 16 Dec 2026) [report] · matches gtav-enhanced, "GTA", "Rockstar" https://github.com/HansKristian-Work/vkd3d-proton/issues/3583
+- **vkd3d-proton** #3586 “For Turnip avoid disabling image compression and unnecessary adding VK\_IMAGE\_CREATE\_MUTABLE\_FORMAT\_BIT” (open, 17 Dec 2026) [report] · matches "Turnip" https://github.com/HansKristian-Work/vkd3d-proton/issues/3586
+- **Banners-Turnip** #10 “a8xx-winnative 0005: IB alias above 4 GB undoes Mesa's 32-bit rollover workaround (CP opcode errors after preemption)” (open, 17 Dec 2026) [report] · matches adreno-830, d3d12-arm, "Adreno 830" https://github.com/The412Banner/Banners-Turnip/pull/10
+- **Dolphin** #15127 “Android: Automatically assign Gaming Control Center gamepads” (closed, 16 Dec 2026) [report] · matches "Android" https://github.com/dolphin-emu/dolphin/pull/15127
 
 ## 16 December 2026
 

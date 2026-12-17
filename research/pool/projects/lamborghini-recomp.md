@@ -34,7 +34,6 @@
 ## Merged in the last 30 days that match our words
 
 - [#481](https://github.com/alondero/automobililamborghini-recomp/pull/481) “fix(android): stop with a message when the driver rejects RT64 pipelines” · 10 Dec 2026 · matches qualcomm-driver, d3d12-arm
-- [#442](https://github.com/alondero/automobililamborghini-recomp/pull/442) “feat(audio): model each car's engine physically instead of a tonal synth” · 15 Nov 2026 · matches heat
 
 ## Issues and pull requests that match our questions
 

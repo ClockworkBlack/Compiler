@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v0.25.6**](https://github.com/Dittobyte/Recompia/releases/tag/v0.25.6) “Recompia 0.25.6 (build C: Charybdis Hotfix a6)” · 16 Dec 2026 · 5 files
+  - Link Play now supports game update 3.0.0. Play together again, on the same network or over the internet. Update: press Update in the launcher (on Android, install the new APK). No Set up again: saves and shaders are kept, no shader is rebuilt. Added · Link Play on game update 3.0.0. The launcher's …
 - [**v0.25.5**](https://github.com/Dittobyte/Recompia/releases/tag/v0.25.5) “Recompia 0.25.5 (build C: Caladrius Hotfix a5)” · 15 Dec 2026 · 6 files
   - Update: press Update in the launcher. On game 2.0.1a, also press Set up again once (new hook sites; saves and shaders are kept, no shader is rebuilt). Fixed (Launcher) · Before The Copycat Challenge timed-event toggle used April 2, 2026, the event's end date, so the challenge did not start. · Now …
 - [**v0.25.4**](https://github.com/Dittobyte/Recompia/releases/tag/v0.25.4) “Recompia 0.25.4 (build C: Cyclops Hotfix a4)” · 12 Dec 2026 · 6 files
@@ -24,8 +26,6 @@
   - World server (co-op v3) tester build 5. For the tester team only; this is not a release. New in build 5 · Launcher: the Servers page opens again (it showed only an error, so nobody could host or join from the launcher) · The game itself is the same as build 4: a build 4 server and build 5 players …
 - [**world-server-test-4**](https://github.com/Dittobyte/Recompia/releases/tag/world-server-test-4) “World server tester build 4” · 9 Dec 2026 · pre-release · 3 files
   - World server (co-op v3) tester build 4. For the tester team only; this is not a release. What this build is One world runs on a server program. Every player is a full player: there is no host and no visitor. The server keeps the world, every player's bag, money and position, and saves it all. How …
-- [**world-server-test-3**](https://github.com/Dittobyte/Recompia/releases/tag/world-server-test-3) “World server tester build 3” · 9 Dec 2026 · pre-release · 3 files
-  - World server (co-op v3) tester build 3. For the tester team only; this is not a release. What this build is One world runs on a server program. Every player is a full player: there is no host and no visitor. The server keeps the world, every player's bag, money and position, and saves it all. How …
 
 ## Pull requests and issues the research follows
 
@@ -35,7 +35,6 @@
 ## Merged in the last 30 days that match our words
 
 - [#1125](https://github.com/Dittobyte/Recompia/pull/1125) “Perf report and core ranking: correct readings on phones” · 2 Dec 2026 · matches frame-cap
-- [#1068](https://github.com/Dittobyte/Recompia/pull/1068) “Counter: the screen's real refresh rate, vsync, and memory in swap” · 1 Dec 2026 · matches frame-cap
 
 ## Issues and pull requests that match our questions
 
