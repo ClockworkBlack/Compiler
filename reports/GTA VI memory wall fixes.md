@@ -4,6 +4,12 @@
 
 **How to read this.** Labels are the project's: [F7] the owner's Fold 7's own logs, [doc] source code or documentation read, [report] a user's report, [other] another device (named), [inferred] reasoning from labelled facts, [inferred from inferred] reasoning that rests on an inference. Nothing below has run on the phone unless it carries [F7]. The three kinds of source are named where they matter: **the chain and its inbox** (the staged lines WLD97–WLD123, WLL36–WLL41, WLO24–WLO32 and the exports of 16 Dec), **the pool** (last run 14 Dec; it holds nothing on this runner), and **the web** (GitHub source, issues and release notes; kernel and Android source). Reddit and Discord were reached by none of the six research notes, and Mesa's GitLab and Qualcomm's CodeLinaro were not reachable either, so "no report found" below never means "none exists". Three sessions worked on this in parallel on 16 Dec; the plan uses what they already built (Turnip F7mem1 and F7host1, VKD3D-Proton build 5, probe 3, runner f7.4) and rebuilds none of it.
 
+## Update, 17 Dec: the 01:49 UTC run, with the quality keys, lost the GPU at a 2.0 s wait
+
+**What happened.** The same set-up as 01:35, now with the `[untested]` quality keys (45 options set) [F7]. The world ran **1.1 to 1.4 fps**, with 0.36 to 0.50 s a frame waiting for the GPU, against 0.9 to 1.0 fps and 0.67 to 0.75 s at 01:35 [F7]. The card's memory barely moved: texture objects about 0.75 GB against 0.78 to 0.85, everything else the same [F7] (MRD39). So the quality keys lower GPU work, not memory (MRL20).
+
+**How it ended.** At 280 s one GPU wait ended at **2,001 ms** and the device was lost 7 ms later (`0x887A0005`), with 12 submissions unfinished [F7]. With 00:58's 1,993 ms before its loss and 01:35's 1,460 ms without one, the 2-second GPU timeout is now the likely cause [inferred] (MRL19). It is one long submission, not a slow average: the fix is shorter submissions in the runner, alongside the memory work.
+
 ## Update, 17 Dec: the 01:35 UTC run, cooler, ended by Android's low-memory killer
 
 **What happened.** App 1.4.19, Turnip F7mem1k, the same settings as at 00:58, but a cool start (thermal status 0, then 1) and unplugged from 32 s [F7]. The 1.4.19 guard kept the pipelines and none was compiled [F7]. The world came at about 210 s and ran **0.7 to 1.1 fps**, against 0.5 to 0.9 at 00:58 [F7]. The GPU's waits were shorter (median 1.1 s, longest 1.46 s, against 1.5 s and 1.99 s) and the device was not lost; **Android's low-memory killer ended the app at 356 s** instead [F7] (MRD35, MRD37).
