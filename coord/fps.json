@@ -1,31 +1,150 @@
 {
  "session": "fps",
- "updated": "2026-12-17T23:50Z",
+ "updated": "2026-12-17T23:58Z",
  "items": [
   {
    "id": "pace.monitor-survey",
    "kind": "learn",
-   "status": "testing",
+   "status": "done",
    "owner": "fps",
    "title": "Which monitors, logs and switches the stack still lacks for steady frame pacing: an inventory of what exists (about 140 switches), web checks of what Android, Perfetto, Mesa, VKD3D-Proton and FEX offer without root, and a ranked list; written to research/26 section 4",
    "evidence": [
     "MRD88",
-    "MRD90"
+    "MRD90",
+    "PMD1",
+    "PMD3",
+    "PMD5"
    ],
-   "updated": "2026-12-17T23:50Z"
+   "updated": "2026-12-17T23:58Z",
+   "next": "Done: research/26 section 4 (P1-P8) and chain-inbox/2026-12-18-pace-monitors (PMD1-PMD9, PML1-PML4, PMO1-PMO4); the pace items below"
   },
   {
    "id": "pace.frame-times",
    "kind": "learn",
    "status": "open",
    "owner": "fps",
-   "title": "Every frame's time in the GTA VI runs: no run of 17 Dec used the app's run log (F7_RUNLOG=1) or the frame meter, which give fps, 1 % low, 99th-percentile frame time and one bar per frame in a Gamescope session; check they work for the runner",
+   "title": "P1: every frame's time in the GTA VI runs. No run of 17 Dec used the app's run log (F7_RUNLOG=1) or the frame meter, which give fps, 1 % low, 99th-percentile frame time and one bar per frame in a Gamescope session; switch both on for every run from now on",
    "evidence": [
     "MRD88",
-    "MRD90"
+    "MRD90",
+    "PMD8",
+    "PMD9"
    ],
    "expect": "Both work under the runner's Gamescope session with no build; wrong if the meter shows only the app's own counter (then a present timestamp in the runner)",
-   "updated": "2026-12-17T23:50Z"
+   "updated": "2026-12-17T23:58Z",
+   "switch": {
+    "name": "F7_RUNLOG",
+    "value": "1",
+    "build": "GameNative F7 (patch 0076); plus the Frame meter's Panel over the game"
+   },
+   "next": "Ride on the owner's next run (speckle.run-vt-cap); it costs nothing to build"
+  },
+  {
+   "id": "pace.perfetto-sched",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "title": "P2: one adb Perfetto trace of a minute in the world, kit/tools/perfetto-pace.cfg, on the Chromebook: what each of the title's threads does in the 'not yet sent' gap (running, waiting for a core, blocked in I/O and where, asleep), plus CPU limits, GPU clock, direct reclaim, kills and temperatures. Never commit the trace",
+   "switch": {
+    "name": "perfetto",
+    "value": "kit/tools/perfetto-pace.cfg",
+    "build": "adb on the Chromebook, any build"
+   },
+   "evidence": [
+    "PMD3",
+    "PML1",
+    "MRD83",
+    "MRD90"
+   ],
+   "expect": "title-main mostly blocked in I/O on swap reads while swap-in is over 100 MB/s; wrong if mostly running (then FEX or the CPU cap) or runnable (then cores). Perfetto names any event Samsung's build will not enable",
+   "next": "Rides on any cool run after the driver's five (it changes no picture); feeds gpu.not-yet-sent",
+   "updated": "2026-12-17T23:58Z",
+   "order": 6
+  },
+  {
+   "id": "pace.utrace",
+   "kind": "learn",
+   "status": "open",
+   "owner": "driver",
+   "title": "P3: Turnip's own GPU timeline (Mesa u_trace): per render pass tiled or sysmem and why, LRZ on or off and why, draws, bins; per dispatch its GPU time. First check the Banners r2 F7mem tree (3ce7068f30) has u_trace with %p file names",
+   "switch": {
+    "name": "MESA_GPU_TRACES",
+    "value": "print_csv",
+    "build": "Turnip Banners r2 F7mem (with MESA_GPU_TRACEFILE=<folder>/utrace-%p.csv, TU_GPU_TRACEPOINT=-blit, TU_DEBUG=perf)"
+   },
+   "evidence": [
+    "PMD1",
+    "PMD2",
+    "PML2"
+   ],
+   "expect": "No build needed (Mesa builds u_trace by default); wrong if the F7mem tree lacks %p or the file never appears (then the variables do not reach the driver)",
+   "updated": "2026-12-17T23:58Z"
+  },
+  {
+   "id": "pace.thread-waits",
+   "kind": "fix",
+   "status": "open",
+   "owner": "driver",
+   "title": "P4: add to app patch 0076's run log, per busy thread, the wait for a core (2nd number of /proc/<tid>/schedstat), major faults (field 12 of /proc/<tid>/stat) and state (field 3); always log the runner's submitting thread",
+   "evidence": [
+    "PMD8",
+    "MRD90"
+   ],
+   "expect": "Answers gpu.not-yet-sent on every run with no adb; wrong if Android hides other processes' /proc/<tid>/stat from the app (it already reads schedstat, so most likely not)",
+   "updated": "2026-12-17T23:58Z"
+  },
+  {
+   "id": "pace.fex-stats",
+   "kind": "learn",
+   "status": "testing",
+   "owner": "fps",
+   "title": "P5: FEX's live per-thread statistics (FEX_PROFILESTATS=1): JIT time, signal time, SMC and unaligned fix-ups, cache misses and lock time. Whether it can work on Android under GameNative's FEX",
+   "switch": {
+    "name": "FEX_PROFILESTATS",
+    "value": "1",
+    "build": "GameNative's FEX (unverified)"
+   },
+   "evidence": [
+    "PMD5",
+    "MRD90"
+   ],
+   "expect": "Unknown on Android: the fps session reads FEX's Unix side first",
+   "updated": "2026-12-17T23:58Z"
+  },
+  {
+   "id": "pace.frame-cap",
+   "kind": "rule",
+   "status": "open",
+   "owner": "any",
+   "title": "P6: no frame cap or present-mode change while frames take 250 to 450 ms: a cap only adds waiting. VKD3D_FRAME_RATE and VKD3D_SWAPCHAIN_PRESENT_MODE wait until frames are short; which limiter acts under Gamescope is unchecked",
+   "evidence": [
+    "PMD6",
+    "PML4",
+    "MRD88"
+   ],
+   "updated": "2026-12-17T23:58Z"
+  },
+  {
+   "id": "pace.vkd3d-profile",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "driver",
+   "title": "P7: a VKD3D-Proton build with -Denable_profiling=true and VKD3D_PROFILE_PATH, for vkd3d-proton's own share of the CPU gap; only if P2, P4 and P5 leave the gap unexplained",
+   "evidence": [
+    "PMD6"
+   ],
+   "updated": "2026-12-17T23:58Z"
+  },
+  {
+   "id": "pace.simpleperf",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "driver",
+   "title": "P8: <profileable android:shell=\"true\"/> in the F7 APK's manifest, then the phone's own simpleperf, for which code the title's threads burn CPU in; only if P2, P4 and P5 leave the gap unexplained. Whether it reaches Wine's processes is unverified",
+   "evidence": [
+    "PMD7"
+   ],
+   "updated": "2026-12-17T23:58Z"
   }
  ]
 }

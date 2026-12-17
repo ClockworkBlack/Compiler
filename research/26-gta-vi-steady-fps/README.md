@@ -47,6 +47,7 @@ Each question gives why it matters, what we already know, how to learn it, and w
   - time blocked on locks.
 
   Read the app's run log of clocks, cores and threads (GameNative F7 patch 0076) beside it: which cores the title's threads run on, and at what clock. Samsung capped Banana Native's CPU at about 2.0 GHz on a cool phone (chain C5.13), and GameNative's cap is unread. This is a runner build, for the runner session.
+- **On the board (18 Dec):** the runner session holds this question as `gpu.not-yet-sent`. Section 4's P2, P4 and P5 are three ways to answer it without a runner build.
 - **What we expect:** while the phone swaps more than about 100 MB a second, most of the gap is page faults [inferred]. Wrong if the thread is running most of that time. Then the CPU is the limit: FEX and the CPU clock become the levers, not memory.
 
 ### Q2. How fast, and how even, is a minute in the world with no paging?
@@ -65,6 +66,7 @@ Each question gives why it matters, what we already know, how to learn it, and w
   1. Check whether the app's **Frame meter…** (GameNative F7 patch 0055) works for the runner. It was built for GTA V's test menu.
   2. If it does not, have the runner log a timestamp at each present.
 - **What we expect:** a small build. It is needed before any claim of a steady frame rate.
+- **Update, 18 Dec (section 4, P1):** no build may be needed. The frame meter measures every game frame in a Gamescope session, and the runner runs in one (chain-inbox WL lines name Gamescope for its sessions). But no 17 Dec run had the meter or the run log on. Board item `pace.frame-times`.
 
 ### Q4. Where does the speed settle after 15 minutes, with and without the cooler?
 
@@ -83,6 +85,7 @@ Each question gives why it matters, what we already know, how to learn it, and w
   - First the owner's f7.11 log run (MRO26), which the awesome-bohr session asked for.
   - Then, on f7.12 with the fix, `LARP_CARD_TIMES=1` on both programs.
 - **What we expect:** tens of milliseconds a frame, not hundreds, if the counts are threads [inferred]. Wrong if it costs over about 100 ms. Then the update needs splitting, a part of the table each frame, to keep frame times even.
+- **Answered in part, 17 Dec 23:10 UTC** [F7, warm start; the runner and driver sessions' board, `speckle.vt-threads`, MRD95]: with the counts read as threads, each program cost 40 to 66 ms a frame and the picture filled with coloured noise, so the thread reading is out. The next run caps the count at the signature's 60,000 (`speckle.run-vt-cap`, runner f7.14), where the two are expected to cost under 1 ms each.
 
 ### Q6. Does the mesh emulation's 50 to 95 ms come down?
 
@@ -144,3 +147,52 @@ Each question gives why it matters, what we already know, how to learn it, and w
 | "GTA 6 graphics issues" | Reads the same two branches for the colour faults |
 
 None of them is working on Q1, Q2, Q3 or Q7.
+
+## 4. Monitors, logs and switches to add (18 Dec)
+
+The stack already has about 140 named switches (runner, VKD3D-Proton F7, Turnip F7, F7 Wine, the app), and the runner already times the GPU per list (`LARP_CARD_TIMES`). Section 2's questions need four things it lacks:
+
+- each frame's time;
+- what the title's thread does while the GPU waits;
+- what Turnip does inside a render pass;
+- how much of the CPU time is FEX translating code.
+
+Below, each item says what it answers, how to switch it on, what it costs, and where it comes from: **chain** (this project's lines), **pool** (`research/pool/`) or **web** (upstream source read on 17–18 Dec).
+
+Two earlier reports already cover the adb side, and this section builds on them, not again:
+
+- [report 15](../15-gemini-platform-and-observability/), batch H: SurfaceFlinger's timestats, the heat sensors, and Perfetto's clock and heat events;
+- [report 14](../14-expert-measurement-gaps/README.md): the GPU clock through Perfetto.
+
+The source pool has nothing newer on any project named here: its digest lists no change to Mesa's tracing, FEX's statistics or vkd3d-proton's limiter.
+
+| # | What | Answers | How to switch it on | Cost | On the board | Source |
+|---|---|---|---|---|---|---|
+| P1 | **The app's run log and frame meter, on every GTA VI run** | Q3: each frame's time, in the meter's report as usual, 95 %, 99 % and longest every 30 s; and every second, the CPU clocks and caps plus the six busiest threads with their cores and share of a core | Edit container › Environment › **+** `F7_RUNLOG=1` (leave `F7_ADPF` unset so nothing changes); the game's menu › **Try a set-up (F7 tests)** › **Frame meter…** › **Panel over the game** | None to build. The meter leaves out a 30 s window with fewer than 30 frames (about 90 at 3 fps) | `pace.frame-times` | chain: GameNative F7 patches 0055, 0056, 0076 (`kit/gamenative/README.md`, `kit/f7fg/README.md`) |
+| P2 | **One adb Perfetto trace of a minute in the world**, `kit/tools/perfetto-pace.cfg` | Q1 and `gpu.not-yet-sent`, from the kernel's side: for each of the title's threads (the runner names them, e.g. `title-main`, `larp-list-1`, `dstorage 1`: MRD83), whether it was running, waiting for a core, blocked in I/O (and in which kernel function, so a swap read shows as such), or asleep on a lock. Also Samsung's CPU limits as they change, the GPU clock, direct-reclaim stalls, low-memory kills and temperatures. One run answers four of section 2's questions (Q1, Q2's paging, Q4's clock, Q10's cap) | On the Chromebook: `adb shell perfetto --txt -c - -o /data/misc/perfetto-traces/gta6-pace.pftrace < kit/tools/perfetto-pace.cfg`, then `adb pull` it; open it at ui.perfetto.dev | None to build. It writes to storage every 2.5 s with 34 MB of buffers, so it takes little RAM from the game. The trace holds every app's name: never commit it | `pace.perfetto-sched` | web [doc]: AOSP sepolicy `private/genfs_contexts` (main, read 18 Dec) labels `sched_switch`, `sched_waking`, `sched_blocked_reason`, `cpu_frequency`, `cpu_frequency_limits`, `gpu_frequency`, the `vmscan` direct-reclaim and kswapd events, `lowmemorykiller`, `oom` and `thermal` as usable on user builds; Perfetto's docs for the thread states. **Samsung's labels are unverified** (as in report 15, batch H): the first trace shows which events Perfetto could not enable |
+| P3 | **Turnip's own GPU timeline (Mesa u_trace)** | What research 25 left unanswered. For each render pass: drawn tiled or straight to memory and why, LRZ on or off and why, draws, bins. For each compute dispatch: its size and GPU time. For each command buffer: its passes and dispatches. The LRZ reasons also bear on the device losses (research 25, section 5) | Environment: `MESA_GPU_TRACES=print_csv` and `MESA_GPU_TRACEFILE=<a writable folder>/utrace-%p.csv`; optionally `TU_GPU_TRACEPOINT=-blit`. Also `TU_DEBUG=perf` (with GameNative's own flags), which logs the driver's performance warnings | No build if the F7 Turnip builds kept u_trace, which Mesa builds by default. A timestamp pair per render pass and dispatch; per-draw tracepoints are off by default | `pace.utrace` (driver) | web [doc]: Mesa `docs/u_trace.rst`, `src/freedreno/vulkan/tu_tracepoints.py` (main `180d224`, 17 Dec). `%p` and the per-context file are recent: the driver session checks the Banners r2 tree has them |
+| P4 | **Wait and fault counters per thread, in the run log** | Q1 on every run, with no adb: for the title's threads, time waiting for a core (the 2nd number of `/proc/<tid>/schedstat`), major page faults (field 12 of `/proc/<tid>/stat`) and state (field 3). Always log the runner's submitting thread, even when it is not among the six busiest | A small change to app patch 0076, which already reads each thread's run time from `/proc/<tid>/schedstat` | An app build | `pace.thread-waits` (driver) | chain: patch 0076's code; the rest [inferred] |
+| P5 | **FEX's live statistics** | Whether the 87 % of stall time that is "translation or locks" (MRD90) is FEX. Per thread: time translating x86 code, time in signals, self-modifying-code events, unaligned-access fix-ups, float fallbacks, code-cache misses and the time spent on its locks, disk-cache hits and misses | `FEX_PROFILESTATS=1`: FEX's ARM64EC module under Wine then keeps per-thread counters in shared memory through FEX's Unix library | **Unknown on Android** [lead]. It needs GameNative's FEX built with it and its Unix library; Android has no `/dev/shm`, and how the Unix side makes the shared file is not yet read; and something to read the counters out | `pace.fex-stats` (fps reads FEX's Unix side first) | web [doc]: FEX `FEXCore/include/FEXCore/Utils/SHMStats.h`, `Source/Windows/ARM64EC/Module.cpp` lines 803–808 (main `9e48af4`, 16 Dec) |
+| P6 | **The present-side switches, for later** | Holding a steady rate once frames are short | `VKD3D_FRAME_RATE=N` (vkd3d-proton's own limiter on Direct3D 12 presents) and `VKD3D_SWAPCHAIN_PRESENT_MODE` (`FIFO`, `MAILBOX`, …) | None to build. **Not now:** below about 10 fps a cap only adds waiting. Which limiter acts under Gamescope (this one or the app's frame cap, chain C14.5) is unchecked | `pace.frame-cap` (rule) | web [doc]: vkd3d-proton README (master, 18 Dec) |
+| P7 | **A profiled VKD3D-Proton build** | Whether vkd3d-proton's own command recording and submission take part of the CPU gap | Build with `-Denable_profiling=true`, then set `VKD3D_PROFILE_PATH`; read the output with its `programs/vkd3d-profile.py` | A VKD3D build. Ranked after P2, P4 and P5 | `pace.vkd3d-profile` (driver) | web [doc]: vkd3d-proton README |
+| P8 | **simpleperf over adb** | Which code (FEX, Wine, Turnip, the kernel) the title's threads spend their CPU time in | `<profileable android:shell="true"/>` in the F7 APK's manifest, then the phone's own simpleperf | An app build. Whether simpleperf reaches Wine's processes, which the app starts as programs, is unverified [lead] | `pace.simpleperf` (driver) | web [doc]: AOSP simpleperf `android_application_profiling.md` |
+
+**Closed or already planned (do not add again):**
+
+- **Hardware counters through Turnip** (`TU_DEBUG=perfc`) are closed: Turnip's KGSL back end sets `is_perf_cntr_selectable = false`, and any chip past gen 7 is left out too (Mesa main, `tu_knl_kgsl.cc`, `tu_device.cc`) [doc].
+- **Perfetto's `mm_event`** (per-process fault histograms) is closed: Pixel kernels only (Perfetto docs) [doc].
+- **FrameTimeline's per-frame jank** does not fit, as games draw on SurfaceViews (report 15, batch H).
+- **SurfaceFlinger's timestats** is already planned as the second frame source (FPS report 07, gap 8; report 15, batch H, rank 2, with its caveat that each pull clears it).
+
+**In order:**
+
+1. P1 on every run from now on.
+2. P2 once, during a minute in the world of the next cool run.
+3. P3 and P4 next, from the driver session.
+4. P5 as soon as FEX's Unix side is read.
+5. P7 and P8 only if P2, P4 and P5 leave the gap unexplained.
+6. P6 when frames are short.
+
+None of these changes the picture. The trace and the u_trace file cost a little CPU, so judge frame rate on the runs without them.
+
+The facts behind this section are staged for the chain in [chain-inbox/2026-12-18-pace-monitors](../../chain-inbox/2026-12-18-pace-monitors/README.md) (PMD1–PMD9, PML1–PML4, PMO1–PMO4). The items are on the sessions' board under the `pace` topic (`python3 kit/f7.py coord show --topic pace`).

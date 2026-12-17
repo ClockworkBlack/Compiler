@@ -1,0 +1,42 @@
+# 18 Dec: monitors, logs and switches for steady frame pacing (GTA VI)
+
+Facts behind [research 26](../../research/26-gta-vi-steady-fps/README.md), section 4, in the chain's form. Staged, not in the chain. IDs use a PM prefix (PMD data, PML logic, PMO open items), so they cannot collide with the MR, WL or SC lines other sessions are still adding to. Written by the fps session (`coord/fps.json`).
+
+**Result first.** Without root and with no new build, the stack can already record more than it does:
+- each frame's time, through the app's frame meter and run log;
+- what the title's threads wait on, through an adb Perfetto trace, if Samsung keeps AOSP's trace labels;
+- what Turnip does inside each render pass, through Mesa's u_trace, if the F7 Turnip builds kept it.
+
+FEX's per-thread statistics exist upstream, but they are unproven on Android. Hardware GPU counters are closed on this driver. Every outside line below was read at its source on 17–18 Dec. Nothing has run on the phone.
+
+## Data
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| PMD1 | Mesa's u_trace is switched on by `MESA_GPU_TRACES` (`print`, `print_json`, `print_csv`, `perfetto`, `markers`, `indirects`) and writes to `MESA_GPU_TRACEFILE` (`%p` gives the process ID; `%i` gives each context its own file; a `.gz` name compresses; flushed every batch, so a crash keeps what came before). `TU_GPU_TRACEPOINT=-name,+name` turns Turnip's tracepoints off or on. Turnip's `render_pass` tracepoint records `tiledRender`, `forceRenderModeReason`, `drawCount`, `lrz`, `lrzDisableReason`, `lrzWriteDisableReason`, `numberOfBins` and the bin size. Its `compute` and `compute_indirect` tracepoints time each dispatch, and `cmd_buffer` counts render passes and dispatches. The per-draw `draw` tracepoint is off by default. Read at Mesa main `180d224` (17 Dec) | [doc] | Mesa `docs/u_trace.rst`; `src/freedreno/vulkan/tu_tracepoints.py` | link 12 (adds to research 25's unanswered list: GMEM or sysmem, LRZ) |
+| PMD2 | `TU_DEBUG` at Mesa main lists `perf` (performance warnings through Mesa's log), `sysmem`, `gmem`, `nolrz`, `hiprio` (high global priority for the queue), `gmem_warmup`, `computeroundrobin`, `nocb` and `forcecb`, among others. `KHR_performance_query` (hardware counters) needs `perfc` or `perfcraw` and `is_perf_cntr_selectable`, which Turnip's KGSL back end sets false (`tu_knl_kgsl.cc`) and which is cleared for any chip past gen 7 (`tu_device.cc`) | [doc] | Mesa main `180d224`: `src/freedreno/vulkan/tu_util.cc`, `tu_device.cc`, `tu_knl_kgsl.cc` | link 12; research 25, finding 9 (counters need root): agrees, and closes them for KGSL whatever the rights |
+| PMD3 | AOSP's sepolicy labels these trace events `debugfs_tracing`, usable on user builds: `sched/sched_switch`, `sched_waking`, `sched_blocked_reason`, `power/cpu_frequency`, `cpu_frequency_limits`, `gpu_frequency`, `gpu_work_period`, `vmscan/mm_vmscan_direct_reclaim_begin` and `_end`, `mm_vmscan_kswapd_wake` and `_sleep`, `lowmemorykiller/`, `android_vendor_lmk/`, `oom/oom_score_adj_update`, `oom/mark_victim`, `thermal/thermal_temperature`, `thermal/cdev_update`, `kmem/rss_stat`, `dma_fence/`, `block/block_rq_issue` and `_complete`, `task/task_newtask` and `task_rename`. The tracefs root is `debugfs_tracing_debug` (debug builds only). Samsung's build is not read | [doc] | AOSP `system/sepolicy` `private/genfs_contexts` (main, read 18 Dec through the research fetcher) | link 10, link 11 (extends report 15 batch H's power and thermal events with the thread-state, reclaim and kill events) |
+| PMD4 | Perfetto's `mm_event` (per-process histograms of minor, major and swap faults and reclaim) "is available only on some Google Pixel kernels" | [doc] | Perfetto `docs/data-sources/memory-counters.md` (main, 18 Dec) | link 10 |
+| PMD5 | FEX keeps live per-thread statistics: time translating, time in signals, unaligned-access (SIGBUS) fix-ups, self-modifying-code events, float fallbacks, code-cache misses, cache read and write lock time, translations, disk-cache hits, misses and lookup time (`ThreadStats`, `STATS_VERSION` 2; app types include `WIN_ARM64EC`). In the ARM64EC module they are on when `ProfileStats` (`FEX_PROFILESTATS`) is set under Wine, kept in shared memory through FEX's Unix library. Read at FEX main `9e48af4` (16 Dec). Whether GameNative's FEX has it, and where the Unix side puts the file on Android, is not read | [doc] | FEX `FEXCore/include/FEXCore/Utils/SHMStats.h`; `Source/Windows/ARM64EC/Module.cpp` 803–808, 1296–1297; `Source/Windows/Common/FEXUnixLib.cpp` | link 13; MRD90 (87 % of stall time is translation or locks) |
+| PMD6 | vkd3d-proton: `VKD3D_FRAME_RATE` limits the frame rate (0 uncaps); `VKD3D_SWAPCHAIN_PRESENT_MODE` forces `IMMEDIATE`, `MAILBOX`, `FIFO`, `FIFO_RELAXED` or `FIFO_LATEST_READY`; a build with `-Denable_profiling=true` writes per-region counts and nanoseconds to `${VKD3D_PROFILE_PATH}.${pid}`, read with `programs/vkd3d-profile.py` | [doc] | vkd3d-proton `README.md` (master, 18 Dec) | link 15; chain C14.5 (the cap for GTA V is GameNative's limiter) |
+| PMD7 | A release app can be profiled by the phone's own simpleperf from Android 10 on if its manifest has `<profileable android:shell="true"/>` | [doc] | AOSP `system/extras` `simpleperf/doc/android_application_profiling.md` (main, read 18 Dec through the research fetcher) | link 16 |
+| PMD8 | GameNative F7 patch 0076's run log already reads each busy thread's run time from the first number of `/proc/<tid>/schedstat` (`F7Math.parseSchedstatRunNs`) | [doc] | `kit/gamenative/patches/0076-F7-a-run-log-of-clocks-cores-and-threads-and-a-hint-.patch` | link 16 |
+| PMD9 | The sources of the 17 Dec GTA VI runs, as the MR lines cite them, are the session's ai-summary, the runner log, `turnip-memory.log`, the launch trace, `host-events.jsonl` and the wine console log. None names `f7-run.jsonl` or `frame-report.txt`, so most likely no run had the run log or the frame meter on | [inferred] | `chain-inbox/2026-12-16-memory-research/README.md`, MRD26–MRD92 | link 7 |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| PML1 | One adb Perfetto trace with `sched_switch` and `sched_blocked_reason` splits each named title thread's time between running, waiting for a core, blocked in I/O (with the kernel function, so a swap read is told from a file read) and asleep. That is what `gpu.not-yet-sent` asks, with no runner build, if Samsung keeps AOSP's labels [inferred] | PMD3, MRD90, MRD83 | link 7, link 13 |
+| PML2 | u_trace answers research 25's open questions on Turnip's tiled or sysmem choice and on LRZ, per render pass, with no driver patch, if the F7 Turnip builds kept u_trace and the variables reach the driver's process [inferred] | PMD1 | link 12 |
+| PML3 | Hardware GPU counters stay closed on this stack whatever the rights, as Turnip's KGSL back end never offers them | PMD2 | link 12 |
+| PML4 | A frame cap cannot make frames steadier while the frame takes 250 to 450 ms and its largest part is the GPU waiting to be fed: it can only add waiting. The pacing switches (PMD6) wait until frame times are short [inferred] | PMD6, MRD88, MRD90 | link 7 |
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+| PMO1 | Each frame's time in a GTA VI run | `F7_RUNLOG=1` and the frame meter's panel on the next runs (research 26, P1) | The owner; no build | Whether steadiness can be judged now. Expect: the meter works, as the runner runs under Gamescope; wrong if it shows only the app's own counter |
+| PMO2 | What the title's threads wait on in the "not yet sent" gap | One run of `kit/tools/perfetto-pace.cfg` over adb during a minute in the world, cool start | The owner, the Chromebook | Where the CPU-side fix belongs. Expect: `title-main` mostly blocked in I/O on swap reads while swap-in is over 100 MB/s; wrong if it is mostly running (then FEX or the CPU cap) or runnable (then cores). Perfetto names the events it could not enable, which reads Samsung's labels |
+| PMO3 | Whether the F7 Turnip builds have u_trace with `%p` file names | Read the Banners r2 Mesa tree (`3ce7068f30`), then one run with `MESA_GPU_TRACES=print_csv` | The driver session | PML2 |
+| PMO4 | Whether FEX's statistics can work on Android | Read FEX's Unix library (how it makes the shared file), then GameNative's FEX version | The fps session | Whether FEX's share of the gap can be measured per thread |
