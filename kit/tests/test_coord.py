@@ -19,7 +19,7 @@ GOOD = {"id": "speckle.vt-threads", "kind": "hypothesis", "status": "testing", "
 
 class CoordTest(unittest.TestCase):
     def test_repository_boards_are_sound(self):
-        boards, _ = coord.load()
+        boards, _ = coord.load(branches=False)
         self.assertEqual(coord.check(boards, coord.known_chain_ids()), [])
 
     def test_check_finds_faults(self):

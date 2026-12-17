@@ -39,7 +39,21 @@ def sessions(coord_dir: str = COORD) -> Dict[str, dict]:
         return json.load(f)["sessions"]
 
 
-def load(coord_dir: str = COORD, fetch: bool = False) -> Tuple[Dict[str, dict], List[str]]:
+def this_session(coord_dir: str = COORD) -> Optional[str]:
+    """The session whose branch is checked out here, by coord/sessions.json; None if no session's."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True,
+                             text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    branch = out.stdout.strip()
+    for name, info in sessions(coord_dir).items():
+        if info.get("branch") == branch:
+            return name
+    return None
+
+
+def load(coord_dir: str = COORD, fetch: bool = False, branches: bool = True) -> Tuple[Dict[str, dict], List[str]]:
     """Every session's board: the local file, or the copy on that session's branch when it is newer."""
     boards: Dict[str, dict] = {}
     notes: List[str] = []
@@ -50,7 +64,7 @@ def load(coord_dir: str = COORD, fetch: bool = False) -> Tuple[Dict[str, dict], 
             with open(local, encoding="utf-8") as f:
                 cands.append(("this tree", json.load(f)))
         branch = info.get("branch")
-        if branch and coord_dir == COORD:
+        if branch and branches and coord_dir == COORD:
             if fetch:
                 subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", branch], capture_output=True, timeout=120)
             text = _git_show(f"origin/{branch}", f"coord/{name}.json")
@@ -115,8 +129,17 @@ def check(boards: Dict[str, dict], known_ids: Optional[set] = None) -> List[str]
     return errs
 
 
-def known_chain_ids(root: str = ROOT) -> set:
+def known_chain_ids(root: str = ROOT, refs: Tuple[str, ...] = ()) -> set:
+    """Every line ID defined in chain/ and chain-inbox/ here, and on the given git refs (a board read from
+    another session's branch may cite lines only that branch holds yet)."""
     found = set()
+    for ref in refs:
+        out = subprocess.run(["git", "-C", root, "grep", "-h", "-E", r"^\| (\*\*)?[A-Z]{1,4}[DLOCSBM][0-9]", ref,
+                              "--", "chain", "chain-inbox"], capture_output=True, text=True, timeout=60)
+        for line in out.stdout.splitlines():
+            m = re.match(r"^\| (?:\*\*)?([A-Z]{1,4}[DLOCSBM]\d+(?:\.\d+)?)(?:\*\*)? \|", line)
+            if m:
+                found.add(m.group(1))
     for base in ("chain", "chain-inbox"):
         for dirpath, _, files in os.walk(os.path.join(root, base)):
             for fn in files:
