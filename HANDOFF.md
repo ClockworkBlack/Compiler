@@ -28,7 +28,7 @@ Two independent readings of the runner code (by agents that did not write it) fo
 
 ## Notes for the next session
 
-- Next free staged IDs in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`: **WLD135, WLL46, WLO39** (WLD121–122, WLL41 and WLO31–32 were taken on branch `claude/inspiring-fermat-ijre86`). `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in the inbox.
+- Next free staged IDs in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`: **WLD137, WLL47, WLO40** (WLD121–122, WLL41 and WLO31–32 were taken on branch `claude/inspiring-fermat-ijre86`). `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in the inbox.
 - The runner is Windows-only code. Here it can only be type-checked (`cargo check --target x86_64-pc-windows-msvc -p larp-gpu` with stand-in MSVC tools and `dxc`); its tests run on the Windows machine in `f7-runner.yml`. Rebuild a work tree from the recipe in that workflow and `git am` the kit's patches.
 - A push that touches `kit/turnip/patches/` or `f7-turnip.yml` starts a driver build on the pushing branch, and its hand-over step overwrites `refs/builds/f7-turnip` with the default label: cancel it, or dispatch with the label you mean.
 - Actions artifacts cannot be downloaded here (the proxy blocks the blob host); release assets can, through `gh api <asset url> -H "Accept: application/octet-stream"`.
