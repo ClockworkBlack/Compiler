@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-17T23:09Z",
+ "updated": "2026-12-17T23:20Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -113,7 +113,7 @@
   {
    "id": "speckle.run-indirect-threads",
    "kind": "run",
-   "status": "ready",
+   "status": "done",
    "owner": "owner",
    "title": "f7.13, LARP_F7_INDIRECT_THREADS on the two programs, LARP_F7_MISS_WALKS out; cool, unplugged; a minute in a dark room near lights",
    "switch": {
@@ -122,11 +122,13 @@
     "build": "f7.13"
    },
    "evidence": [
-    "MRO27"
+    "MRD95",
+    "MRL62"
    ],
    "expect": "Signature lines read counts threads: true; each program converts once; the dots near lights fade. Cost: the two programs ran 1.5 to 2.3 ms each a frame clamped (22:15 UTC run), so up to about 20 to 30 ms each converted; wrong if the dots stay",
    "order": 1,
-   "updated": "2026-12-17T23:09Z"
+   "updated": "2026-12-17T23:20Z",
+   "next": "Done 23:10 UTC (warm, plugged at launch): signature true, both converted, picture much worse, 50 to 60 ms each a frame; take the switch off"
   },
   {
    "id": "speckle.run-alias-clear",
@@ -144,7 +146,7 @@
    ],
    "expect": "Blocks from reused pool textures go; wrong if new holes appear",
    "order": 2,
-   "updated": "2026-12-17T23:10Z"
+   "updated": "2026-12-17T23:20Z"
   },
   {
    "id": "gpu.run-compact",
@@ -161,8 +163,8 @@
     "MRO25"
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
-   "order": 3,
-   "updated": "2026-12-17T23:10Z"
+   "order": 4,
+   "updated": "2026-12-17T23:20Z"
   },
   {
    "id": "gpu.run-cull",
@@ -178,8 +180,35 @@
    "evidence": [
     "MRO25"
    ],
-   "order": 4,
-   "updated": "2026-12-17T23:10Z"
+   "order": 5,
+   "updated": "2026-12-17T23:20Z"
+  },
+  {
+   "id": "speckle.vt-cap",
+   "kind": "hypothesis",
+   "status": "open",
+   "owner": "runner",
+   "title": "The type-105 signature's middle field 0xea60 is 60,000, a round number, not a flag word: most likely a cap the console applies, so it runs at most 60,000 threads (1,875 groups of 32) or 60,000 groups of the record's count each frame; the runner's guard (65,535 groups, 2.1 million threads) and the conversion (29 million threads) both run far more, skipping runs none",
+   "evidence": [
+    "MRD95",
+    "MRL62"
+   ],
+   "expect": "With the record's count capped at the field, the dots near lights fade; wrong if they stay as with the guard",
+   "next": "speckle.run-vt-cap",
+   "updated": "2026-12-17T23:20Z"
+  },
+  {
+   "id": "speckle.run-vt-cap",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 3,
+   "title": "After the alias-clear run, when the runner has built it: the two programs with their counts capped at the signature's 60,000 (threads, then groups as a second arm), INDIRECT_THREADS off",
+   "evidence": [
+    "MRO29"
+   ],
+   "expect": "Dots fade and the two programs cost a few ms; wrong if the picture is the guard's",
+   "updated": "2026-12-17T23:20Z"
   }
  ]
 }
