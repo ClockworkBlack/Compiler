@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-17T23:20Z",
+ "updated": "2026-12-17T23:26Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -203,12 +203,18 @@
    "status": "open",
    "owner": "owner",
    "order": 3,
-   "title": "After the alias-clear run, when the runner has built it: the two programs with their counts capped at the signature's 60,000 (threads, then groups as a second arm), INDIRECT_THREADS off",
+   "title": "After the alias-clear run: f7.14, LARP_F7_INDIRECT_CAP=threads on the two programs, INDIRECT_THREADS off; arm B (groups) only if A changes nothing",
    "evidence": [
-    "MRO29"
+    "MRO29",
+    "WLD154"
    ],
-   "expect": "Dots fade and the two programs cost a few ms; wrong if the picture is the guard's",
-   "updated": "2026-12-17T23:20Z"
+   "expect": "The dots near lights fade and the two cost under 1 ms each; wrong if the dots stay (then speckle.vt-writer)",
+   "updated": "2026-12-17T23:26Z",
+   "switch": {
+    "name": "LARP_F7_INDIRECT_CAP",
+    "value": "threads:5ff1c28eb25904c0,715da27a0501263f",
+    "build": "f7.14"
+   }
   }
  ]
 }
