@@ -1,311 +1,372 @@
 {
- "session": "runner",
- "updated": "2026-12-17T23:38Z",
- "items": [
-  {
-   "id": "speckle.vt-threads",
-   "kind": "hypothesis",
-   "status": "out",
-   "owner": "runner",
-   "title": "The two virtual-table updates' records count threads in full: converted to 29 million threads (f7.13, 23:10 run) the picture filled with coloured noise and each cost 40 to 66 ms; the signature's 0x20 was bit 5 of 60,000",
-   "switch": {
-    "name": "LARP_F7_INDIRECT_THREADS",
-    "value": "5ff1c28eb25904c0,715da27a0501263f",
-    "build": "f7.13 (f7.12 not published)"
-   },
-   "evidence": [
-    "MRD90",
-    "MRL60",
-    "MRL61",
-    "MRD92",
-    "MRD93",
-    "WLD153",
-    "MRD95",
-    "MRL62"
-   ],
-   "next": "speckle.run-indirect-threads",
-   "updated": "2026-12-17T23:24Z"
-  },
-  {
-   "id": "speckle.vt-record-offset",
-   "kind": "hypothesis",
-   "status": "out",
-   "owner": "runner",
-   "title": "The dispatch arguments are read at the wrong offset of a larger record: out, the runner runs only one-argument signatures, from the record's first 12 bytes",
-   "evidence": [
-    "MRD92",
-    "WLD153"
-   ],
-   "updated": "2026-12-17T23:12Z"
-  },
-  {
-   "id": "speckle.vt-writer",
-   "kind": "learn",
-   "status": "open",
-   "owner": "runner",
-   "title": "If the signature does not count threads: which pass writes the two records (a dropped args pass?)",
-   "switch": {
-    "name": "LARP_F7_WHO_WRITES",
-    "value": "0x9a2dcfdd0+12,0x9a2dcfe30+12",
-    "build": "f7.8+"
-   },
-   "evidence": [
-    "MRO26",
-    "MRD92"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "speckle.discard-clear",
-   "kind": "fix",
-   "status": "out",
-   "owner": "runner",
-   "title": "LumeGX's discard clear, value 1 (typed render targets discarded into a read layout): on f7.13 at 23:26 it cleared no texture in about 50 s in the world, so no discard of the title's qualifies; value 2 (UAV and typeless, about 560 more lines) is not built",
-   "switch": {
-    "name": "LARP_F7_ALIAS_CLEAR",
-    "value": "1",
-    "build": "f7.13"
-   },
-   "evidence": [
-    "MRD89",
-    "MRD94",
-    "WLD153",
-    "MRD96"
-   ],
-   "next": "speckle.run-alias-clear",
-   "updated": "2026-12-17T23:31Z"
-  },
-  {
-   "id": "speckle.spatial-filter-clear",
-   "kind": "hypothesis",
-   "status": "lead",
-   "owner": "runner",
-   "title": "LumeGX's clear behind CS_SpatialFilter",
-   "evidence": [
-    "MRD93"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "speckle.reflection-nan-guard",
-   "kind": "hypothesis",
-   "status": "lead",
-   "owner": "runner",
-   "title": "Old Wolf's NaN-and-magenta guard on the reflections' temporal resolve output",
-   "evidence": [
-    "MRD93"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "speckle.rt-miss-scale",
-   "kind": "fix",
-   "status": "out",
-   "owner": "runner",
-   "title": "LumeGX's miss scaling and Inf/NaN guard: the runner's no-ray-tracing miss stand-in already writes a finite neutral level, and both at 0 showed the same fault",
-   "evidence": [
-    "MRD93",
-    "WLD153"
-   ],
-   "updated": "2026-12-17T23:12Z"
-  },
-  {
-   "id": "speckle.miss-walks",
-   "kind": "fix",
-   "status": "out",
-   "owner": "runner",
-   "title": "The six ray programs run as misses: took effect, no change; set at the 17:02 menu crash, keep out",
-   "switch": {
-    "name": "LARP_F7_MISS_WALKS",
-    "value": "1",
-    "build": "f7.8+"
-   },
-   "evidence": [
-    "MRD88",
-    "MRD94"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "speckle.ambient-stand-in",
-   "kind": "hypothesis",
-   "status": "out",
-   "owner": "runner",
-   "title": "The runner's stand-in lighting: off, the speckle stays",
-   "switch": {
-    "name": "LARP_AMBIENT",
-    "value": "0"
-   },
-   "evidence": [
-    "WLD150",
-    "WLL52"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "speckle.water-f64",
-   "kind": "hypothesis",
-   "status": "out",
-   "owner": "runner",
-   "title": "The two water programs refused for doubles: built with F64_AS_F32, no change",
-   "switch": {
-    "name": "LARP_F7_F64_AS_F32",
-    "value": "1",
-    "build": "f7.8+"
-   },
-   "evidence": [
-    "MRD88"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "speckle.alias-share",
-   "kind": "hypothesis",
-   "status": "out",
-   "owner": "runner",
-   "title": "Shared alias pool pages: LARP_ALIAS_SHARE=0, no change",
-   "switch": {
-    "name": "LARP_ALIAS_SHARE",
-    "value": "0"
-   },
-   "evidence": [
-    "MRD69",
-    "MRD88"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "gpu.vt-guard",
-   "kind": "fix",
-   "status": "done",
-   "owner": "runner",
-   "title": "The two virtual-table updates clamped by default: about 1.8 s of GPU time a frame gone",
-   "switch": {
-    "name": "LARP_F7_GUARD_DISPATCH",
-    "build": "f7.8+, default"
-   },
-   "evidence": [
-    "MRD69",
-    "MRL44",
-    "WLD152"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "gpu.mesh-compact",
-   "kind": "fix",
-   "status": "ready",
-   "owner": "owner",
-   "title": "The runner's own mesh compaction: three compute passes, then ExecuteIndirect; takes the place of LARP_MESH_EMU_COMPACT=1",
-   "switch": {
-    "name": "LARP_F7_MESH_COMPACT",
-    "value": "1",
-    "build": "f7.8+"
-   },
-   "evidence": [
-    "MRD91",
-    "WLD152"
-   ],
-   "next": "gpu.run-compact",
-   "updated": "2026-12-17T23:12Z",
-   "expect": "mesh emulation's share of the graphics queue (50 to 95 ms a frame at 22:15) falls; wrong if it does not or draws go missing"
-  },
-  {
-   "id": "gpu.mesh-cull",
-   "kind": "fix",
-   "status": "ready",
-   "owner": "owner",
-   "title": "Culling on top of the mesh compaction",
-   "switch": {
-    "name": "LARP_F7_MESH_CULL",
-    "value": "1",
-    "build": "f7.8+"
-   },
-   "evidence": [
-    "MRD91"
-   ],
-   "next": "gpu.run-cull",
-   "updated": "2026-12-17T23:12Z",
-   "expect": "a further fall in the raster half on top of gpu.mesh-compact; wrong if triangles that should show go missing"
-  },
-  {
-   "id": "gpu.not-yet-sent",
-   "kind": "learn",
-   "status": "open",
-   "owner": "runner",
-   "title": "What holds the 70 to 430 ms a frame before a submission is sent: 87 % of stall time is translation or locks, not blob reads or creates",
-   "evidence": [
-    "MRD90"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "memory.leased-allocators",
-   "kind": "learn",
-   "status": "open",
-   "owner": "runner",
-   "title": "Four command allocators leased since the load never return; opened from an unnamed thread, most likely the title's",
-   "evidence": [
-    "MRD90",
-    "MRD92"
-   ],
-   "updated": "2026-12-17T23:10Z"
-  },
-  {
-   "id": "other.build-f7-13",
-   "kind": "build",
-   "status": "done",
-   "owner": "owner",
-   "title": "Runner f7.13 (patches 0001-0039): vodka-legacy.exe 30,002,176 bytes, SHA-256 8038ecdc1e9efc57dc7104428a9e869d5f170008009e64196198b93704fcd73e; both new switches off by default; sent 17 Dec about 23:08 UTC",
-   "evidence": [
-    "WLD153"
-   ],
-   "next": "speckle.vt-threads",
-   "updated": "2026-12-17T23:38Z"
-  },
-  {
-   "id": "speckle.vt-cap-build",
-   "kind": "fix",
-   "status": "ready",
-   "owner": "owner",
-   "title": "The record's x cut to the type-105 signature's middle field (60,000) on the card, as threads (1,875 groups of 32) or as groups (60,000, a control near the clamp's 65,535)",
-   "switch": {
-    "name": "LARP_F7_INDIRECT_CAP",
-    "value": "threads:5ff1c28eb25904c0,715da27a0501263f",
-    "build": "f7.14"
-   },
-   "evidence": [
-    "MRD95",
-    "MRL62",
-    "WLD154"
-   ],
-   "expect": "As threads, the dots near lights fade and the two cost under 1 ms each; as groups, the same as the clamp. Wrong if threads leaves the dots too (then the count is neither, and speckle.vt-writer is next)",
-   "next": "speckle.vt-cap",
-   "updated": "2026-12-17T23:38Z"
-  },
-  {
-   "id": "speckle.discard-clear-uav",
-   "kind": "hypothesis",
-   "status": "lead",
-   "owner": "runner",
-   "title": "LumeGX's wider discard clear (value 2: UAV, typeless and UAV-only pooled textures discarded); not built: value 1 found no typed render target to clear, so the title's discards, if any, are of other kinds",
-   "evidence": [
-    "MRD96"
-   ],
-   "updated": "2026-12-17T23:31Z"
-  },
-  {
-   "id": "other.build-f7-14",
-   "kind": "build",
-   "status": "ready",
-   "owner": "owner",
-   "title": "Runner f7.14 (patches 0001-0040): vodka-legacy.exe 30,027,776 bytes, SHA-256 0b0f1c82ade934349c510bcb018989ba5113782cb481fea72c15a9b1360cd933; LARP_F7_INDIRECT_CAP off by default; sent 17 Dec about 23:39 UTC",
-   "evidence": [
-    "WLD154"
-   ],
-   "next": "speckle.vt-cap-build",
-   "updated": "2026-12-17T23:38Z"
-  }
- ],
- "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
+  "session": "runner",
+  "updated": "2026-12-18T00:26Z",
+  "items": [
+    {
+      "id": "speckle.vt-threads",
+      "kind": "hypothesis",
+      "status": "out",
+      "owner": "runner",
+      "title": "The two virtual-table updates' records count threads in full: converted to 29 million threads (f7.13, 23:10 run) the picture filled with coloured noise and each cost 40 to 66 ms; the signature's 0x20 was bit 5 of 60,000",
+      "switch": {
+        "name": "LARP_F7_INDIRECT_THREADS",
+        "value": "5ff1c28eb25904c0,715da27a0501263f",
+        "build": "f7.13 (f7.12 not published)"
+      },
+      "evidence": [
+        "MRD90",
+        "MRL60",
+        "MRL61",
+        "MRD92",
+        "MRD93",
+        "WLD153",
+        "MRD95",
+        "MRL62"
+      ],
+      "next": "speckle.run-indirect-threads",
+      "updated": "2026-12-17T23:24Z"
+    },
+    {
+      "id": "speckle.vt-record-offset",
+      "kind": "hypothesis",
+      "status": "out",
+      "owner": "runner",
+      "title": "The dispatch arguments are read at the wrong offset of a larger record: out, the runner runs only one-argument signatures, from the record's first 12 bytes",
+      "evidence": [
+        "MRD92",
+        "WLD153"
+      ],
+      "updated": "2026-12-17T23:12Z"
+    },
+    {
+      "id": "speckle.vt-writer",
+      "kind": "learn",
+      "status": "done",
+      "owner": "runner",
+      "title": "If the signature does not count threads: which pass writes the two records (a dropped args pass?). Answered on the 23:42 run (MRD98): four argument generators, FirstFrameClear and ResetVirtualTable write the records, every one of them run, none dropped",
+      "switch": {
+        "name": "LARP_F7_WHO_WRITES",
+        "value": "0x9a2dcfdd0+12,0x9a2dcfe30+12",
+        "build": "f7.8+"
+      },
+      "evidence": [
+        "MRO26",
+        "MRD92"
+      ],
+      "updated": "2026-12-18T00:11Z",
+      "next": "speckle.vt-generators"
+    },
+    {
+      "id": "speckle.discard-clear",
+      "kind": "fix",
+      "status": "out",
+      "owner": "runner",
+      "title": "LumeGX's discard clear, value 1 (typed render targets discarded into a read layout): on f7.13 at 23:26 it cleared no texture in about 50 s in the world, so no discard of the title's qualifies; value 2 (UAV and typeless, about 560 more lines) is not built",
+      "switch": {
+        "name": "LARP_F7_ALIAS_CLEAR",
+        "value": "1",
+        "build": "f7.13"
+      },
+      "evidence": [
+        "MRD89",
+        "MRD94",
+        "WLD153",
+        "MRD96"
+      ],
+      "next": "speckle.run-alias-clear",
+      "updated": "2026-12-17T23:31Z"
+    },
+    {
+      "id": "speckle.spatial-filter-clear",
+      "kind": "hypothesis",
+      "status": "lead",
+      "owner": "runner",
+      "title": "LumeGX's clear behind CS_SpatialFilter",
+      "evidence": [
+        "MRD93"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "speckle.reflection-nan-guard",
+      "kind": "hypothesis",
+      "status": "lead",
+      "owner": "runner",
+      "title": "Old Wolf's NaN-and-magenta guard on the reflections' temporal resolve output",
+      "evidence": [
+        "MRD93"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "speckle.rt-miss-scale",
+      "kind": "fix",
+      "status": "out",
+      "owner": "runner",
+      "title": "LumeGX's miss scaling and Inf/NaN guard: the runner's no-ray-tracing miss stand-in already writes a finite neutral level, and both at 0 showed the same fault",
+      "evidence": [
+        "MRD93",
+        "WLD153"
+      ],
+      "updated": "2026-12-17T23:12Z"
+    },
+    {
+      "id": "speckle.miss-walks",
+      "kind": "fix",
+      "status": "out",
+      "owner": "runner",
+      "title": "The six ray programs run as misses: took effect, no change; set at the 17:02 menu crash, keep out",
+      "switch": {
+        "name": "LARP_F7_MISS_WALKS",
+        "value": "1",
+        "build": "f7.8+"
+      },
+      "evidence": [
+        "MRD88",
+        "MRD94"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "speckle.ambient-stand-in",
+      "kind": "hypothesis",
+      "status": "out",
+      "owner": "runner",
+      "title": "The runner's stand-in lighting: off, the speckle stays",
+      "switch": {
+        "name": "LARP_AMBIENT",
+        "value": "0"
+      },
+      "evidence": [
+        "WLD150",
+        "WLL52"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "speckle.water-f64",
+      "kind": "hypothesis",
+      "status": "out",
+      "owner": "runner",
+      "title": "The two water programs refused for doubles: built with F64_AS_F32, no change",
+      "switch": {
+        "name": "LARP_F7_F64_AS_F32",
+        "value": "1",
+        "build": "f7.8+"
+      },
+      "evidence": [
+        "MRD88"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "speckle.alias-share",
+      "kind": "hypothesis",
+      "status": "out",
+      "owner": "runner",
+      "title": "Shared alias pool pages: LARP_ALIAS_SHARE=0, no change",
+      "switch": {
+        "name": "LARP_ALIAS_SHARE",
+        "value": "0"
+      },
+      "evidence": [
+        "MRD69",
+        "MRD88"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "gpu.vt-guard",
+      "kind": "fix",
+      "status": "done",
+      "owner": "runner",
+      "title": "The two virtual-table updates clamped by default: about 1.8 s of GPU time a frame gone",
+      "switch": {
+        "name": "LARP_F7_GUARD_DISPATCH",
+        "build": "f7.8+, default"
+      },
+      "evidence": [
+        "MRD69",
+        "MRL44",
+        "WLD152"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "gpu.mesh-compact",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "The runner's own mesh compaction: three compute passes, then ExecuteIndirect; takes the place of LARP_MESH_EMU_COMPACT=1",
+      "switch": {
+        "name": "LARP_F7_MESH_COMPACT",
+        "value": "1",
+        "build": "f7.8+"
+      },
+      "evidence": [
+        "MRD91",
+        "WLD152"
+      ],
+      "next": "gpu.run-compact",
+      "updated": "2026-12-17T23:12Z",
+      "expect": "mesh emulation's share of the graphics queue (50 to 95 ms a frame at 22:15) falls; wrong if it does not or draws go missing"
+    },
+    {
+      "id": "gpu.mesh-cull",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Culling on top of the mesh compaction",
+      "switch": {
+        "name": "LARP_F7_MESH_CULL",
+        "value": "1",
+        "build": "f7.8+"
+      },
+      "evidence": [
+        "MRD91"
+      ],
+      "next": "gpu.run-cull",
+      "updated": "2026-12-17T23:12Z",
+      "expect": "a further fall in the raster half on top of gpu.mesh-compact; wrong if triangles that should show go missing"
+    },
+    {
+      "id": "gpu.not-yet-sent",
+      "kind": "learn",
+      "status": "open",
+      "owner": "runner",
+      "title": "What holds the 70 to 430 ms a frame before a submission is sent: 87 % of stall time is translation or locks, not blob reads or creates",
+      "evidence": [
+        "MRD90"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "memory.leased-allocators",
+      "kind": "learn",
+      "status": "open",
+      "owner": "runner",
+      "title": "Four command allocators leased since the load never return; opened from an unnamed thread, most likely the title's",
+      "evidence": [
+        "MRD90",
+        "MRD92"
+      ],
+      "updated": "2026-12-17T23:10Z"
+    },
+    {
+      "id": "other.build-f7-13",
+      "kind": "build",
+      "status": "done",
+      "owner": "owner",
+      "title": "Runner f7.13 (patches 0001-0039): vodka-legacy.exe 30,002,176 bytes, SHA-256 8038ecdc1e9efc57dc7104428a9e869d5f170008009e64196198b93704fcd73e; both new switches off by default; sent 17 Dec about 23:08 UTC",
+      "evidence": [
+        "WLD153"
+      ],
+      "next": "speckle.vt-threads",
+      "updated": "2026-12-17T23:38Z"
+    },
+    {
+      "id": "speckle.vt-cap-build",
+      "kind": "fix",
+      "status": "out",
+      "owner": "owner",
+      "title": "The record's x cut to the type-105 signature's middle field (60,000) on the card, as threads (1,875 groups of 32) or as groups (60,000, a control near the clamp's 65,535). f7.14's cap took no dispatch on the 23:42 run (MRD97): the two programs' signature has a middle field of 0, most likely the plain type-2 one; superseded by speckle.vt-cut-build",
+      "switch": {
+        "name": "LARP_F7_INDIRECT_CAP",
+        "value": "threads:5ff1c28eb25904c0,715da27a0501263f",
+        "build": "f7.14"
+      },
+      "evidence": [
+        "MRD95",
+        "MRL62",
+        "WLD154"
+      ],
+      "expect": "As threads, the dots near lights fade and the two cost under 1 ms each; as groups, the same as the clamp. Wrong if threads leaves the dots too (then the count is neither, and speckle.vt-writer is next)",
+      "next": "speckle.vt-cut-build",
+      "updated": "2026-12-18T00:11Z"
+    },
+    {
+      "id": "speckle.discard-clear-uav",
+      "kind": "hypothesis",
+      "status": "lead",
+      "owner": "runner",
+      "title": "LumeGX's wider discard clear (value 2: UAV, typeless and UAV-only pooled textures discarded); not built: value 1 found no typed render target to clear, so the title's discards, if any, are of other kinds",
+      "evidence": [
+        "MRD96"
+      ],
+      "updated": "2026-12-17T23:31Z"
+    },
+    {
+      "id": "other.build-f7-14",
+      "kind": "build",
+      "status": "done",
+      "owner": "owner",
+      "title": "Runner f7.14 (patches 0001-0040): vodka-legacy.exe 30,027,776 bytes, SHA-256 0b0f1c82ade934349c510bcb018989ba5113782cb481fea72c15a9b1360cd933; LARP_F7_INDIRECT_CAP off by default; sent 17 Dec about 23:39 UTC",
+      "evidence": [
+        "WLD154"
+      ],
+      "next": "speckle.vt-cap-build",
+      "updated": "2026-12-18T00:11Z"
+    },
+    {
+      "id": "other.build-f7-15",
+      "kind": "build",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Runner f7.15 (patches 0001-0042): vodka-legacy.exe 30,086,144 bytes, SHA-256 d9e07178bee74d84e6c68826c28a28c918d079b5296f52c1b390393b4180144b, prerelease f7-runner-vodka-legacy-0.8.5-f7.15-run60; 0041 a written cut for named programs and the signature on the program-info line; 0042 named programs' views read back from the card; both off unless their variable is set; sent 18 Dec about 00:28 UTC",
+      "evidence": [
+        "WLD155"
+      ],
+      "next": "speckle.vt-views",
+      "updated": "2026-12-18T00:26Z"
+    },
+    {
+      "id": "speckle.vt-views",
+      "kind": "learn",
+      "status": "open",
+      "owner": "runner",
+      "title": "The generators' counters and sizes as the card holds them, read back after their dispatches; the two virtual-table programs' signature named on their line",
+      "switch": {
+        "name": "LARP_F7_PROGRAM_INFO",
+        "value": "dd300c5b7ad5fad2,00e6aef268b1ef81,75b2d419d73bf6e6,7f29f243f0128590,b0dacb40e18deaeb,da2fdff4709c3189,5ff1c28eb25904c0,715da27a0501263f",
+        "build": "f7.15"
+      },
+      "evidence": [
+        "MRD98",
+        "WLD155"
+      ],
+      "expect": "The generators' UAVs show a counter or a size that grows from frame to frame or reads bytes (2 KiB steps); the two programs' line reads signature [2: 0x0 0x0 0x0]. Wrong if every counter is small (then the generators' translation)",
+      "updated": "2026-12-18T00:26Z"
+    },
+    {
+      "id": "speckle.vt-cut-build",
+      "kind": "fix",
+      "status": "done",
+      "owner": "owner",
+      "title": "f7.14's arm A as meant: the two programs' records cut to 60,000 threads (1,875 groups of 32) whatever their signature — result: the 01:01 run of 18 Dec (f7.15, groups:2048 on both) converted both programs (cap=2048 divide=false parts=1) and the speckle stayed. With the drop (MRD95) and the clamp, every count was tried: the two virtual-table programs are not the colour cause",
+      "switch": {
+        "name": "LARP_F7_INDIRECT_CAP",
+        "value": "threads:60000:5ff1c28eb25904c0,715da27a0501263f",
+        "build": "f7.15"
+      },
+      "evidence": [
+        "MRD97",
+        "WLD155"
+      ],
+      "expect": "A conversion line for each program and the two cost under 1 ms; the dots near lights fade. Wrong if the dots stay (then the count is not 60,000-capped threads either, and speckle.vt-views decides)",
+      "updated": "2026-12-18T01:15Z"
+    },
+    {
+      "id": "speckle.fsr-input",
+      "kind": "hypothesis",
+      "status": "lead",
+      "owner": "runner",
+      "title": "The title's FSR upscaler (host FSR 3.1.6, Performance, HDR, auto exposure: flags 0x29) was on in every logged run, the 01:01 one included, and was never switched off: a non-finite colour or motion texel in its input would leave lasting coloured dots and tint the frame through its auto exposure. f7.18 adds LARP_F7_FSR_GUARD (count, 1 scrub, 2 also the output) and LARP_F7_FSR_VERSION (2.3.4 or 3.1.6)",
+      "evidence": [
+        "WLD156"
+      ],
+      "expect": "With the upscaler off (game default) the dots go if FSR spreads them; the guard's count shows non-finite texels if they reach FSR. Wrong if the dots stay with the upscaler off (then FSR is not it, and the reflection guard is next)",
+      "updated": "2026-12-18T01:15Z"
+    }
+  ],
+  "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
 }

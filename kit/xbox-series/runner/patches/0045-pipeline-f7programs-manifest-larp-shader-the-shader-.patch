@@ -1,0 +1,217 @@
+From 470d74a17bdf78181e7c27aa433bfee2ede84c52 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 00:58:55 +0000
+Subject: [PATCH] pipeline, f7programs, manifest, larp-shader: the shader save
+ takes programs by hash, keeps the warm manifest, and a disassembler of saved
+ containers runs on any host (F7)
+
+`LARP_F7_SHADER_SAVE_ONLY=<hash>,...` makes `LARP_SHADER_SAVE` write only
+those programs, as the title gave them (.cdxil) and as translated (.dxil);
+one not understood writes nothing. Both variables are runtime-only for the
+warm manifest: saving changes no translation, so a save run keeps the warm
+start. `examples/f7_sp3.rs` prints a saved container's console programs
+(stage, wave size, VGPRs, root parameters, descriptors read) and each
+instruction in SP3 syntax with its dwords; it builds on Linux.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7programs.rs        | 61 +++++++++++++++++++++++
+ crates/larp-gpu/src/pipeline.rs          |  6 ++-
+ crates/larp-gpu/src/pipeline/manifest.rs |  6 +++
+ crates/larp-shader/examples/f7_sp3.rs    | 63 ++++++++++++++++++++++++
+ 4 files changed, 135 insertions(+), 1 deletion(-)
+ create mode 100644 crates/larp-shader/examples/f7_sp3.rs
+
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 9044683..fe265cd 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -202,6 +202,55 @@ const _: () = assert!(VIEW_BYTES * WORDS_SAID as u64 <= BACK_BYTES);
+ const WHOLE_BYTES: u64 = 1024;
+ const VIEWS_BACK_BYTES: u64 = WHOLE_BYTES * WORDS_SAID as u64;
+ 
++/// F7 (f7.17 save): `LARP_F7_SHADER_SAVE_ONLY` as it is written: programs'
++/// hashes, 16 hex digits each with commas between. `Ok(None)`: unset or
++/// off, so `LARP_SHADER_SAVE` writes every shader as before.
++fn parse_save_only(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
++    let Some(said) = asked_value(asked) else { return Ok(None) };
++    let mut named = Vec::new();
++    for part in said.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++        let hash = parse_hash(part)?;
++        if !named.contains(&hash) {
++            named.push(hash);
++        }
++    }
++    if named.is_empty() {
++        return Err(format!("{said:?} names no program"));
++    }
++    Ok(Some(named))
++}
++
++/// F7 (f7.17 save): whether `LARP_SHADER_SAVE` writes the shader `hash`
++/// (`crate::pipeline`): every one unless `LARP_F7_SHADER_SAVE_ONLY` names
++/// some; none where that is not understood (said once), so a typo never
++/// writes thousands of files.
++pub(crate) fn save_wanted(hash: &str) -> bool {
++    static ONLY: OnceLock<Result<Option<Vec<u64>>, ()>> = OnceLock::new();
++    let only = ONLY.get_or_init(|| match parse_save_only(variable("LARP_F7_SHADER_SAVE_ONLY").as_deref()) {
++        Ok(None) => Ok(None),
++        Ok(Some(named)) => {
++            tracing::info!(
++                programs = named.len(),
++                "shader save: LARP_SHADER_SAVE writes only the programs LARP_F7_SHADER_SAVE_ONLY names, each as the \
++                 title gave it (.cdxil) and as translated (.dxil), at its first translation"
++            );
++            Ok(Some(named))
++        }
++        Err(why) => {
++            tracing::warn!(
++                "shader save: LARP_F7_SHADER_SAVE_ONLY is not understood, so LARP_SHADER_SAVE writes nothing ({why}; \
++                 programs' hashes of 16 hex digits with commas between)"
++            );
++            Err(())
++        }
++    });
++    match only {
++        Ok(None) => true,
++        Ok(Some(named)) => u64::from_str_radix(hash, 16).is_ok_and(|h| named.contains(&h)),
++        Err(()) => false,
++    }
++}
++
+ /// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
+ #[derive(Debug, Clone, PartialEq, Eq, Default)]
+ pub(crate) struct Info {
+@@ -2701,6 +2750,18 @@ mod tests {
+         assert!(WHOLE_BYTES * WORDS_SAID as u64 <= VIEWS_BACK_BYTES);
+     }
+ 
++    #[test]
++    fn f717_the_save_takes_programs_by_hash() {
++        assert_eq!(parse_save_only(None), Ok(None));
++        assert_eq!(parse_save_only(Some(" off ")), Ok(None));
++        assert_eq!(
++            parse_save_only(Some("5ff1c28eb25904c0, 715DA27A0501263F,5ff1c28eb25904c0")),
++            Ok(Some(vec![0x5ff1_c28e_b259_04c0, 0x715d_a27a_0501_263f]))
++        );
++        assert!(parse_save_only(Some("5ff1c28eb25904c")).is_err());
++        assert!(parse_save_only(Some(",,")).is_err());
++    }
++
+     #[test]
+     fn f717_a_view_is_read_whole_up_to_a_kib() {
+         // The allocators' constant view (560 bytes), their counters (88), a
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index e10ff51..2834a75 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -453,7 +453,11 @@ impl Shader {
+                 }
+                 // `LARP_SHADER_SAVE=<dir>`: each shader as the title gave it (`.cdxil`) and as
+                 // translated (`.dxil`), by the hash crash reports name it with
+-                if let Some(dir) = std::env::var_os("LARP_SHADER_SAVE") {
++                // F7 (f7.17 save): `LARP_F7_SHADER_SAVE_ONLY=<hash>,...` writes only those
++                // programs (`crate::f7programs::save_wanted`).
++                if let Some(dir) = std::env::var_os("LARP_SHADER_SAVE")
++                    && crate::f7programs::save_wanted(&self.hash)
++                {
+                     let dir = std::path::PathBuf::from(dir);
+                     let _ = std::fs::create_dir_all(&dir);
+                     let stem = format!("{}.{}", self.hash, self.stage);
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 66a9b39..7a11554 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -248,6 +248,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_ALIAS_CLEAR",
+     // F7 (f7.14): the indirect conversion with the record's x cut to its signature's field first.
+     "LARP_F7_INDIRECT_CAP",
++    // F7 (f7.17 save): shaders written to files as given and as translated; the translation is
++    // the same, so the manifest stays (an owner's save run must not cost the warm start).
++    "LARP_SHADER_SAVE",
++    "LARP_F7_SHADER_SAVE_ONLY",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -814,6 +818,8 @@ mod tests {
+             "LARP_F7_INDIRECT_THREADS",
+             // F7 (f7.13 alias clear): changes barriers and clears only.
+             "LARP_F7_ALIAS_CLEAR", "LARP_F7_INDIRECT_CAP",
++            // F7 (f7.17 save): writes files only.
++            "LARP_SHADER_SAVE", "LARP_F7_SHADER_SAVE_ONLY",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-shader/examples/f7_sp3.rs b/crates/larp-shader/examples/f7_sp3.rs
+new file mode 100644
+index 0000000..988a4ef
+--- /dev/null
++++ b/crates/larp-shader/examples/f7_sp3.rs
+@@ -0,0 +1,63 @@
++//! F7 (f7.17): the console programs in saved shader containers, as SP3
++//! text, on any host (Linux included): `cargo run -p larp-shader --example
++//! f7_sp3 -- <file.cdxil>...`. A file is one `LARP_SHADER_SAVE` writes as
++//! the title gave it (`<hash>.<stage>.cdxil`). For each program in its DXIL
++//! part: its stage, wave size, VGPRs, where its root parameters arrive (user
++//! SGPRs) and the descriptors it reads, then each instruction with its byte
++//! offset, its SP3 text and its dwords. It says facts of a file the owner
++//! saved; nothing it prints belongs in a public repository.
++
++use larp_shader::{Container, FourCC};
++
++fn main() {
++    let paths: Vec<String> = std::env::args().skip(1).collect();
++    if paths.is_empty() {
++        eprintln!("usage: f7_sp3 <file.cdxil>...");
++        std::process::exit(2);
++    }
++    let mut failed = false;
++    for path in &paths {
++        if let Err(why) = one(path) {
++            eprintln!("{path}: {why}");
++            failed = true;
++        }
++    }
++    if failed {
++        std::process::exit(1);
++    }
++}
++
++fn one(path: &str) -> Result<(), String> {
++    let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
++    let c = Container::parse(&bytes).map_err(|e| format!("not a container: {e}"))?;
++    let parts: Vec<String> = c.parts.iter().map(|p| format!("{} {}", p.fourcc, p.data.len())).collect();
++    println!("# {path}: {} bytes, parts {}", bytes.len(), parts.join(" "));
++    let part = c.part(FourCC::DXIL).ok_or("no DXIL part")?;
++    let programs = larp_shader::native_programs(part.data).map_err(|e| format!("its programs: {e}"))?;
++    for (n, p) in programs.iter().enumerate() {
++        println!(
++            "## program {n}: {:?}, wave{}, {} VGPRs, {} code bytes",
++            p.stage,
++            if p.wave64 { 64 } else { 32 },
++            p.vgprs,
++            p.code.len()
++        );
++        for param in &p.layout {
++            println!(";   root parameter: {param:?}");
++        }
++        for used in &p.used {
++            println!(";   reads: {used:?}");
++        }
++        let code = p.patched_code();
++        match larp_shader::gfx10::decode(&code) {
++            Ok(instructions) => {
++                for i in &instructions {
++                    let words: Vec<String> = i.words.iter().map(|w| format!("{w:08x}")).collect();
++                    println!("{:6x}:  {:<60} ; {}", i.offset, i.text(p.wave64), words.join(" "));
++                }
++            }
++            Err(e) => println!(";   not decoded: {e}"),
++        }
++    }
++    Ok(())
++}
+-- 
+2.43.0
+

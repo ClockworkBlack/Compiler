@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T01:14Z",
+ "updated": "2026-12-18T01:18Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -155,7 +155,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "title": "f7.15 (sha256 d9e07178…144b, checked), LARP_F7_MESH_COMPACT=1 alone (MESH_CULL off, INDIRECT_CAP removed), LARP_MESH_EMU_MB=4, --stream-budget 2500; the read-back (speckle.run-generators) rides on it",
+   "title": "f7.17 (sha256 36e9dbf0…272b, run 67, sent by the runner session), LARP_F7_MESH_COMPACT=1 alone (MESH_CULL off), after the upscaler-off run, with the upscaler as that run decides; --stream-budget 2500",
    "switch": {
     "name": "LARP_F7_MESH_COMPACT",
     "value": "1",
@@ -167,8 +167,8 @@
     "MRO25"
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
-   "order": 3,
-   "updated": "2026-12-18T00:51Z",
+   "order": 4,
+   "updated": "2026-12-18T01:18Z",
    "next": "00:39 UTC: LARP_F7_MESH_COMPACT was not in the launch environment (no mesh switch at all). Again, on f7.15, unplugged and charged first (00:39 charged during the run: status 3 at 121 s); the groups cut rides on it. GameNative F7 1.4.28 (fps session, run 133, 0113: thread waits, log only) may be installed over 1.4.27 first; check the LARP_F7_* variables are still in Edit container › Environment"
   },
   {
@@ -185,8 +185,8 @@
    "evidence": [
     "MRO25"
    ],
-   "order": 5,
-   "updated": "2026-12-17T23:20Z"
+   "order": 6,
+   "updated": "2026-12-18T01:18Z"
   },
   {
    "id": "speckle.vt-cap",
@@ -254,8 +254,8 @@
     "MRL67"
    ],
    "expect": "The translated code adds a base (root constant, buffer address or size) of 0x1C00000 and multiplies the counter by 256; wrong if x is computed from the counter alone (then the counter's own meaning)",
-   "updated": "2026-12-18T00:57Z",
-   "next": "f7.17 (runner's patch 0044, run 65, building with f7.16's run 63) reads each named program's buffer views whole after the dispatch, up to 1 KiB, one hex line per view: the allocators' 560-byte CBV and the 88-byte counter UAV come out whole at each look, with f7.16's root constants in the main line (MRO32). Same LARP_F7_PROGRAM_INFO value. If f7.17 is checked before the owner's run, it runs in place of f7.15"
+   "updated": "2026-12-18T01:18Z",
+   "next": "Not the picture fault (WLD156); still a GPU-time cost: the 28 MiB offsets ran as 65,535 groups under the guard. f7.17's whole views and the console code (f7_sp3) show where the base comes from"
   },
   {
    "id": "speckle.run-generators",
@@ -285,7 +285,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 6,
+   "order": 7,
    "title": "The fps session's adb Perfetto trace of a minute in the world (kit/tools/perfetto-pace.cfg, on the Chromebook), on any cool run after the mesh and generator runs; never commit the trace",
    "switch": {
     "name": "perfetto",
@@ -296,7 +296,7 @@
     "MRD97"
    ],
    "expect": "See the fps board's pace.perfetto-sched: what the title's threads do in the not-yet-sent gap",
-   "updated": "2026-12-18T00:05Z"
+   "updated": "2026-12-18T01:18Z"
   },
   {
    "id": "speckle.run-vt-cut",
@@ -321,7 +321,7 @@
   {
    "id": "speckle.run-vt-groups",
    "kind": "run",
-   "status": "ready",
+   "status": "done",
    "owner": "owner",
    "order": 3,
    "title": "Rides on gpu.run-compact: f7.15's cut of the two programs to 2,048 groups (just over the largest counter seen), the read-back kept",
@@ -336,8 +336,8 @@
     "MRD101"
    ],
    "expect": "The dots near lights thin out or go, the two cost well under 1 ms; wrong if the dots stay (then the table's contents, not the amount) or holes appear (too few groups). Judged apart from the compact: dots are the cut's, missing shapes the compact's",
-   "updated": "2026-12-18T01:14Z",
-   "next": "On f7.17 (runner patches 0044 whole views, 0045 filtered save): this run also carries LARP_SHADER_SAVE=D:\\F7\\shaders with LARP_F7_SHADER_SAVE_ONLY=the eight hashes (16 small files, zipped from Download/F7/shaders); runtime-only on f7.17, so the warm start stays. Never set the save on f7.15 or f7.16 (part of the warm manifest's identity there). groups:2048 is taken as written: look for the two 'converted' lines"
+   "updated": "2026-12-18T01:18Z",
+   "next": "01:01 UTC run (f7.15, analysed by the runner, WLD156): groups:2048 converted both programs and the speckle stayed: their counts are not its cause. Kept as a speed setting only if its card time beats the guard's (asked)"
   },
   {
    "id": "other.private-repo",
@@ -373,7 +373,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 4,
+   "order": 5,
    "title": "A capture run on runner f7.18: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (folder made first in Download/F7) plus LARP_SHADER_SAVE=D:\\F7\\shaders with no filter (manifest.tsv), LARP_CARD_TIMES=1 and LARP_F7_TARGET_WRITERS=1; load, a minute near lights, one menu, quit; zip both folders for the private workbench; then remove the four variables",
    "switch": {
     "name": "VKD3D_SHADER_DUMP_PATH",
@@ -387,8 +387,23 @@
     "MRD104"
    ],
    "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
-   "updated": "2026-12-18T01:14Z",
+   "updated": "2026-12-18T01:18Z",
    "next": "Waits for f7.18 and the runner's answer on whether a VKD3D_* variable enters its warm manifest's identity. D: is Download (GameNative Container.DEFAULT_DRIVES)"
+  },
+  {
+   "id": "speckle.run-fsr-off",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 3,
+   "title": "f7.17 (sha256 36e9dbf0…272b, run 67, sent by the runner session): the upscaler off (the runner's Picture › Upscaler: Game Default; exact steps from the runner), all else as the last run: no mesh switches, LARP_F7_PROGRAM_INFO and the eight-hash save (LARP_SHADER_SAVE=D:\\F7\\shaders, LARP_F7_SHADER_SAVE_ONLY=the eight) kept, --stream-budget 2500; screenshots near lights and of a wide view",
+   "evidence": [
+    "MRO34",
+    "MRL69",
+    "WLD156"
+   ],
+   "expect": "The dots go and the colours look normal if FSR spreads a non-finite input (MRL69); fps falls (more pixels), so only the picture is judged. Wrong if the dots stay: then the reflection guard is next",
+   "updated": "2026-12-18T01:18Z"
   }
  ]
 }

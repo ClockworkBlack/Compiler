@@ -1,0 +1,611 @@
+From a850cd36d2e9a2c93f3a00aeee8b047227cee19e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 00:08:57 +0000
+Subject: [PATCH 42/42] f7programs, draw, host: a named program's views read
+ back from the card after its dispatch, direct or indirect, four words each
+ (F7)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs       |  16 ++
+ crates/larp-gpu/src/f7programs.rs | 435 ++++++++++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs       |  18 ++
+ 3 files changed, 469 insertions(+)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index e85c0ae..4624109 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5511,6 +5511,15 @@ impl State {
+             // SAFETY: an open list with everything set.
+             _ => unsafe { list.list.Dispatch(x, y, z) },
+         }
++        // F7 (f7.15 views): where the bind took a look at a named program, the first words of its
++        // buffer views as the card holds them, copied into a read-back of the program's right after
++        // the dispatch (`LARP_F7_PROGRAM_INFO`'s alone; at most one in the air per program).
++        if crate::f7programs::on() && crate::f7programs::info_on()
++            && let Some(stage) = p.stages.first()
++        {
++            let roots = &self.compute;
++            crate::f7programs::views_back(list, stage, &|slot| f7_root(roots, slot), false);
++        }
+         #[cfg(feature = "diagnostics")]
+         crate::passrec::after(list, recorded);
+         #[cfg(feature = "diagnostics")]
+@@ -10143,6 +10152,13 @@ impl State {
+                 )
+             }
+         }
++        // F7 (f7.15 views): as in `dispatch`, right after the execution, whichever way it ran.
++        if exec_kind == DISPATCH && crate::f7programs::on() && crate::f7programs::info_on()
++            && let Some(stage) = p.stages.first()
++        {
++            let roots = &self.compute;
++            crate::f7programs::views_back(list, stage, &|slot| f7_root(roots, slot), true);
++        }
+         #[cfg(feature = "diagnostics")]
+         crate::passrec::after(list, recorded);
+         #[cfg(feature = "diagnostics")]
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index c4a7153..97680d0 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -72,6 +72,30 @@
+ //! card holds it, before any clamp the layer puts in front of the
+ //! execution.
+ //!
++//! **The card's views** (f7.15). The same holds for the views: the words
++//! the line says of a view are title memory's, and none where the card
++//! owns the buffer, which is where a program's counters and the records it
++//! writes live. So at each look at a named program, direct or indirect,
++//! the layer records, in the same list right after the dispatch, behind
++//! one global barrier (`crate::barriers::Wait::CopyBefore`, which waits
++//! for the dispatch's writes as a UAV barrier does), a copy of the first
++//! [`VIEW_BYTES`] bytes (four words) of each buffer view the program's
++//! used-resource list names (unordered access, shader resource and
++//! constant views, by root slot as the line lists them; at most
++//! [`WORDS_SAID`]; texture views are left out) from the host copy the card
++//! reads and writes for that title address, into a second read-back buffer
++//! of the program's ([`views_back`]); a second global barrier
++//! (`Wait::CopyAfter`) keeps later work from writing what is still being
++//! copied. When the list has run, one line says them ([`views_landed`],
++//! [`views_text`]): `<hash> views read back after the dispatch: r<slot>
++//! <kind> at <address>: w0 w1 w2 w3`, the words in hex, with `not read:`
++//! and why for a view with no host copy found. A table's entry is
++//! `r<slot>+<dword>`, a root view `r<slot> root`. The host copy is the one
++//! the bind uses: a table's buffer view's by its whole buffer
++//! (`crate::descriptor::host::buffer_copy`), else, as the draw state's
++//! memo finds it, the fed heap's or `crate::shadow::find`'s. At most one
++//! such read-back of a program is in the air, apart from its record's.
++//!
+ //! **`LARP_F7_DISPATCH_EVERY=<hash>:<n>[,<hash>:<n>...]`**, n from
+ //! [`EVERY_LEAST`] to [`EVERY_MOST`]: the named program's dispatches run
+ //! only in the frames whose number is a multiple of n, and in the others
+@@ -166,6 +190,10 @@ const ENTRIES_SAID: usize = 48;
+ const RECORDS_READ: u32 = 4;
+ const COUNT_AT: u64 = 12 * RECORDS_READ as u64;
+ const BACK_BYTES: u64 = 256;
++/// F7 (f7.15 views): the bytes a views read-back copies of each view, its
++/// first four words, each view at its place times these in the buffer.
++const VIEW_BYTES: u64 = 16;
++const _: () = assert!(VIEW_BYTES * WORDS_SAID as u64 <= BACK_BYTES);
+ 
+ /// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
+ #[derive(Debug, Clone, PartialEq, Eq, Default)]
+@@ -914,6 +942,12 @@ thread_local! {
+     /// an indirect dispatch with no read-back of it in the air: its record
+     /// is read back right before the execution ([`read_back`]).
+     static READ_DUE: Cell<Option<u64>> = const { Cell::new(None) };
++    /// F7 (f7.15 views): the named program whose look the bind on this
++    /// thread just took, direct or indirect, with no read-back of its views
++    /// in the air: they are read back right after the dispatch
++    /// ([`views_back`]). Apart from [`READ_DUE`], which the record's
++    /// read-back takes.
++    static VIEWS_DUE: Cell<Option<u64>> = const { Cell::new(None) };
+ }
+ 
+ /// Before the bind of a dispatch (`crate::draw`, with
+@@ -1503,6 +1537,10 @@ struct Seen {
+     reading: bool,
+     back: Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
+     back_said: String,
++    /// F7 (f7.15 views): a read-back of its views is in the air
++    /// ([`views_back`]), and the buffer those go to.
++    viewing: bool,
++    views: Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
+ }
+ 
+ static SEEN: Mutex<Vec<Seen>> = Mutex::new(Vec::new());
+@@ -1525,6 +1563,8 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
+                 reading: false,
+                 back: None,
+                 back_said: String::new(),
++                viewing: false,
++                views: None,
+             });
+             seen.len() - 1
+         }
+@@ -1545,6 +1585,7 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
+ pub(crate) fn bound(p: &HostPipeline, stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> bool {
+     let asked = ASKED.take();
+     READ_DUE.set(None);
++    VIEWS_DUE.set(None);
+     let Some(set) = set() else { return false };
+     let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return false };
+     let verdict = if set.every.is_empty() && set.drop.is_empty() {
+@@ -1595,6 +1636,10 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+         if matches!(asked, Some(Asked::Indirect { .. })) && !seen.reading {
+             READ_DUE.set(Some(hash));
+         }
++        // F7 (f7.15 views): its views as the card holds them, read back right after the dispatch.
++        if !seen.viewing {
++            VIEWS_DUE.set(Some(hash));
++        }
+         (seen.dispatches, seen.container.clone())
+     };
+     let first = made.is_none();
+@@ -1887,6 +1932,350 @@ pub(crate) fn records_landed(backs: Vec<RecordBack>) {
+     }
+ }
+ 
++// ---- F7 (f7.15 views): a named program's views read back from the card after its dispatch ----
++
++/// Why a view's words are not in a views read-back's line ([`views_text`]).
++const VIEW_SHORT: &str = "the view holds fewer than 16 bytes";
++const VIEW_OF_NOTHING: &str = "a view of no resource of the layer's";
++const VIEW_NO_TABLE: &str = "the title set no table";
++const VIEW_NOT_DESCRIBED: &str = "no view described there";
++const VIEW_NOT_SET: &str = "not set as a view";
++const VIEW_NULL: &str = "a null address, where the layer binds zeros";
++const VIEW_NO_COPY: &str = "no host copy found";
++const VIEW_PAST_END: &str = "fewer than 16 bytes of its host copy from there";
++
++/// A buffer view a views read-back takes ([`views_of`]): where it is bound
++/// and its kind, as the line says them (`r<slot>+<dword> <kind>` for a
++/// table's entry, `r<slot> root <kind>` for a root view), and its first
++/// word's title address with the bytes the bind asks the host copy for and
++/// the table's view, or why it has none.
++struct ToView {
++    label: String,
++    place: Result<(u64, u64, Option<View>), &'static str>,
++}
++
++/// Where a table's view `view` begins, as [`view_text`] reads it: `None`
++/// for a texture view or a sampler (not taken), else its first word's
++/// title address and the bytes it holds there, or why it has none.
++fn view_first(view: &View) -> Option<Result<(u64, u64), &'static str>> {
++    let enough = |(at, len): (u64, u64)| if len >= VIEW_BYTES { Ok((at, len)) } else { Err(VIEW_SHORT) };
++    match view {
++        View::Constant(at, size) => Some(enough((*at, u64::from(*size)))),
++        View::Shader(r, _) | View::Unordered(r, _, _) => match crate::resource::buffer_bytes(*r as This) {
++            Some((base, size)) => Some(enough(crate::descriptor::host::buffer_range(view).unwrap_or((base as u64, size)))),
++            None if crate::resource::is_resource(*r as This) => None,
++            None => Some(Err(VIEW_OF_NOTHING)),
++        },
++        View::Placed(_, resource, desc) if resource[0] == 1 => {
++            let at = u64::from(desc[10]) | u64::from(desc[11]) << 32;
++            let size = u64::from(resource[4]) | u64::from(resource[5]) << 32;
++            Some(enough(crate::descriptor::host::buffer_range(view).unwrap_or((at, size))))
++        }
++        View::Placed(..) | View::Sampler(_) | View::ConsoleSampler(_) => None,
++    }
++}
++
++/// The buffer views a views read-back takes, in the order of the line's
++/// listing ([`bound_text`]: by root slot, then by the entry's dword), the
++/// first [`WORDS_SAID`] of them; texture views and samplers are left out.
++fn views_of(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<ToView> {
++    use larp_shader::{ResourceType, RootType};
++    let t = stage.translated();
++    let mut used: Vec<&larp_shader::UsedResource> = t.used.iter().filter(|u| u.kind != ResourceType::Sampler).collect();
++    used.sort_by_key(|u| (u.slot, u.table_offset_dwords));
++    used.dedup_by_key(|u| (u.slot, u.table_offset_dwords, u.root));
++    let mut out = Vec::new();
++    for u in used {
++        if out.len() >= WORDS_SAID {
++            break;
++        }
++        let kind = match u.kind {
++            ResourceType::Srv => "SRV",
++            ResourceType::Uav => "UAV",
++            ResourceType::Cbv => "CBV",
++            _ => "view",
++        };
++        let (label, place) = match (u.root, root(u.slot)) {
++            (RootType::Table, RootArg::Table(table)) => {
++                let label = format!("r{}+{} {kind}", u.slot, u.table_offset_dwords);
++                match crate::descriptor::view(table + u64::from(u.table_offset_dwords) * 4) {
++                    Some(view) => match view_first(&view) {
++                        // A texture view: not read, and not said.
++                        None => continue,
++                        Some(first) => (label, first.map(|(at, len)| (at, len, Some(view)))),
++                    },
++                    None => (label, Err(VIEW_NOT_DESCRIBED)),
++                }
++            }
++            (RootType::Table, _) => (format!("r{}+{} {kind}", u.slot, u.table_offset_dwords), Err(VIEW_NO_TABLE)),
++            // A root view: the bind asks for its copy with no length (`crate::draw` `root_view`).
++            (_, RootArg::View(at, size)) => {
++                let label = format!("r{} root {kind}", u.slot);
++                (label, if size == 0 || size >= VIEW_BYTES { Ok((at, 1, None)) } else { Err(VIEW_SHORT) })
++            }
++            (_, _) => (format!("r{} {kind}", u.slot), Err(VIEW_NOT_SET)),
++        };
++        out.push(ToView { label, place });
++    }
++    out
++}
++
++/// The host copy the card reads and writes for the view at title address
++/// `at` (`len`: the bytes the bind asks for), and the offset of `at` in its
++/// buffer, as the bind finds it: a table's buffer view's copy by its whole
++/// buffer (`crate::descriptor::host::buffer_copy`), else what the draw
++/// state's memo answers (the fed heap's copy, else `crate::shadow::find`'s).
++fn view_copy(at: u64, len: u64, view: Option<&View>) -> Result<(std::sync::Arc<crate::shadow::Shadow>, u64), &'static str> {
++    if crate::shadow::in_null_page(at) {
++        return Err(VIEW_NULL);
++    }
++    let by_view = view
++        .and_then(crate::descriptor::host::buffer_copy)
++        .map(|(copy, _, _)| copy.shared())
++        .filter(|copy| copy.offset_in(at).is_some());
++    let copy = match by_view {
++        Some(copy) => copy,
++        None => crate::heapfeed::copy_holding(at, len)
++            .cloned()
++            .or_else(|| crate::shadow::find(at, len))
++            .ok_or(VIEW_NO_COPY)?,
++    };
++    let offset = copy.offset_in(at).ok_or(VIEW_NO_COPY)?;
++    // SAFETY: a plain query of a live buffer.
++    let width = unsafe { copy.buffer.GetDesc() }.Width;
++    if offset.checked_add(VIEW_BYTES).is_none_or(|end| end > width) {
++        return Err(VIEW_PAST_END);
++    }
++    Ok((copy, offset))
++}
++
++/// A view as a views read-back's line says it ([`views_text`]): where it
++/// is bound and its kind, its first word's title address where it has
++/// one, and its four words as the card held them, or why they are not
++/// read.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(crate) struct ViewSaid {
++    pub(crate) label: String,
++    pub(crate) at: Option<u64>,
++    pub(crate) words: Result<[u32; 4], &'static str>,
++}
++
++/// What a views read-back says, after "views read back after the
++/// dispatch: ": each view as `<label> at <address>: w0 w1 w2 w3`, the
++/// words in hex, or `<label> at <address>: not read: <why>`, with `; `
++/// between.
++pub(crate) fn views_text(views: &[ViewSaid]) -> String {
++    if views.is_empty() {
++        return "no buffer view".to_owned();
++    }
++    let said: Vec<String> = views
++        .iter()
++        .map(|v| {
++            let mut text = v.label.clone();
++            if let Some(at) = v.at {
++                let _ = write!(text, " at {at:#x}");
++            }
++            let _ = match v.words {
++                Ok([a, b, c, d]) => write!(text, ": {a:#x} {b:#x} {c:#x} {d:#x}"),
++                Err(why) => write!(text, ": not read: {why}"),
++            };
++            text
++        })
++        .collect();
++    said.join("; ")
++}
++
++/// The four little-endian words a views read-back copied into its place
++/// `place` of `bytes` ([`VIEW_BYTES`] each); 0 for any past the end.
++fn view_words(bytes: &[u8], place: usize) -> [u32; 4] {
++    let word = |at: usize| bytes.get(at..at + 4).map_or(0, |w| u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
++    std::array::from_fn(|i| word(place * VIEW_BYTES as usize + 4 * i))
++}
++
++/// A read-back of a named program's views recorded into a list
++/// ([`views_back`]): landed by `crate::host` `read_backs` once the list has
++/// run ([`views_landed`]). One dropped unlanded (its list reset or let go
++/// before it ran) frees the program's place for the next look.
++pub(crate) struct ViewsBack {
++    hash: u64,
++    buffer: windows::Win32::Graphics::Direct3D12::ID3D12Resource,
++    /// Each view in the line's order: its label, its title address, and its
++    /// place in the read-back buffer, or why it is not read.
++    views: Vec<(String, Option<u64>, Result<usize, &'static str>)>,
++    /// The host copies read from, held until the list has run or is let go.
++    _sources: Vec<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
++    /// The count of presents when it was recorded, and whether the dispatch
++    /// was indirect.
++    frame: u64,
++    indirect: bool,
++    landed: bool,
++}
++
++impl Drop for ViewsBack {
++    fn drop(&mut self) {
++        let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        if let Some(seen) = all.iter_mut().find(|s| s.hash == self.hash) {
++            seen.viewing = false;
++        }
++        drop(all);
++        if !self.landed {
++            static SAID: AtomicBool = AtomicBool::new(false);
++            if !SAID.swap(true, Ordering::Relaxed) {
++                tracing::info!(
++                    program = format_args!("{:016x}", self.hash),
++                    "program info: a read-back of a program's views did not land (its list was reset or let go before \
++                     it ran); the next look reads them again (LARP_F7_PROGRAM_INFO; said once)"
++                );
++            }
++        }
++    }
++}
++
++/// Says once that a views read-back could not be recorded or read, and why.
++fn views_not_read_back(why: &'static str) {
++    static SAID: AtomicBool = AtomicBool::new(false);
++    if !SAID.swap(true, Ordering::Relaxed) {
++        tracing::warn!(
++            %why,
++            "program info: a named program's views could not be read back from the card; its line says title \
++             memory's words alone (LARP_F7_PROGRAM_INFO; said once)"
++        );
++    }
++}
++
++/// Says a views read-back's line ([`views_text`]).
++fn say_views(hash: u64, views: &[ViewSaid], frame: u64, indirect: bool) {
++    tracing::info!(
++        "program info (LARP_F7_PROGRAM_INFO): {hash:016x} views read back after the dispatch: {} (frame {frame}; {} \
++         dispatch; the first four words of each buffer view, from the host copy the card used, copied on the card \
++         right after it)",
++        views_text(views),
++        if indirect { "an indirect" } else { "a direct" },
++    );
++}
++
++/// Right after a dispatch of the title's compute program whose stage is
++/// `stage` (`crate::draw` `dispatch` and `execute_indirect`, with
++/// `LARP_F7_PROGRAM_INFO` set; `root`: what the title set at a root slot;
++/// `indirect`: by a record): where the bind took a look at a named program
++/// ([`note`]) and no read-back of its views is in the air, records into
++/// `list` a copy of the first [`VIEW_BYTES`] bytes of each of its buffer
++/// views ([`views_of`]) from the host copy the card used ([`view_copy`])
++/// into the program's views read-back buffer, between two global barriers,
++/// to be said when the list has run ([`views_landed`]). The host copies are
++/// used as the record's read-back uses them (`HostList::legacy_buffer_use`
++/// under the layer's legacy barriers).
++pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn Fn(u8) -> RootArg, indirect: bool) {
++    let Some(due) = VIEWS_DUE.take() else { return };
++    if u64::from_str_radix(&stage.shader.hash, 16) != Ok(due) {
++        return;
++    }
++    let frame = crate::queue::presented();
++    let mut views = Vec::new();
++    let mut copies: Vec<(std::sync::Arc<crate::shadow::Shadow>, u64)> = Vec::new();
++    for v in views_of(stage, root) {
++        let at = v.place.as_ref().ok().map(|p| p.0);
++        let place = v.place.and_then(|(at, len, view)| view_copy(at, len, view.as_ref())).map(|copy| {
++            copies.push(copy);
++            copies.len() - 1
++        });
++        views.push((v.label, at, place));
++    }
++    if views.is_empty() {
++        return;
++    }
++    if copies.is_empty() {
++        // Nothing to copy: said now, with why each is not read.
++        let said: Vec<ViewSaid> = views
++            .into_iter()
++            .map(|(label, at, place)| ViewSaid { label, at, words: place.map(|_| [0; 4]) })
++            .collect();
++        say_views(due, &said, frame, indirect);
++        return;
++    }
++    let buffer = {
++        let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        let Some(seen) = all.iter_mut().find(|s| s.hash == due) else { return };
++        if seen.viewing {
++            return;
++        }
++        if seen.views.is_none() {
++            seen.views = back_buffer();
++        }
++        let Some(buffer) = seen.views.clone() else {
++            drop(all);
++            views_not_read_back("no read-back buffer could be made");
++            return;
++        };
++        seen.viewing = true;
++        buffer
++    };
++    // From here the place is held: a `ViewsBack` frees it, landed or not.
++    let back = ViewsBack {
++        hash: due,
++        buffer,
++        views,
++        _sources: copies.iter().map(|(copy, _)| copy.buffer.clone()).collect(),
++        frame,
++        indirect,
++        landed: false,
++    };
++    for (copy, _) in &copies {
++        list.legacy_buffer_use(&copy.buffer, crate::askwhy::Who::CopySource);
++    }
++    // The dispatch's writes (and what the list wrote before), then the copies, then what follows.
++    crate::barriers::wait(list, crate::barriers::Wait::CopyBefore);
++    list.note_gpu_work();
++    // SAFETY: an open list; the read-back buffer (held by `back`, which the
++    // list holds until it has run) and the host copies (held by `back` too)
++    // are live, and every range lies inside its buffer (`view_copy`, and
++    // [`WORDS_SAID`] places fit [`BACK_BYTES`]).
++    unsafe {
++        for (place, (copy, offset)) in copies.iter().enumerate() {
++            list.list.CopyBufferRegion(&back.buffer, place as u64 * VIEW_BYTES, &copy.buffer, *offset, VIEW_BYTES);
++        }
++    }
++    crate::barriers::wait(list, crate::barriers::Wait::CopyAfter);
++    list.defer_f7_views(back);
++}
++
++/// The views read-backs of a list that has run (`crate::host`
++/// `read_backs`): each said in one line.
++pub(crate) fn views_landed(backs: Vec<ViewsBack>) {
++    const BYTES: usize = (VIEW_BYTES as usize) * WORDS_SAID;
++    for mut back in backs {
++        back.landed = true;
++        let mut data = std::ptr::null_mut();
++        let range = windows::Win32::Graphics::Direct3D12::D3D12_RANGE { Begin: 0, End: BYTES };
++        // SAFETY: a read-back buffer of ours that the list's run wrote; the
++        // read stays inside the range mapped.
++        let bytes: Option<[u8; BYTES]> = unsafe {
++            if back.buffer.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
++                let mut bytes = [0u8; BYTES];
++                std::ptr::copy_nonoverlapping(data.cast::<u8>().cast_const(), bytes.as_mut_ptr(), bytes.len());
++                back.buffer.Unmap(0, Some(&windows::Win32::Graphics::Direct3D12::D3D12_RANGE::default()));
++                Some(bytes)
++            } else {
++                None
++            }
++        };
++        let Some(bytes) = bytes else {
++            views_not_read_back("its read-back buffer could not be mapped");
++            continue;
++        };
++        let said: Vec<ViewSaid> = back
++            .views
++            .iter()
++            .map(|(label, at, place)| ViewSaid {
++                label: label.clone(),
++                at: *at,
++                words: place.map(|place| view_words(&bytes, place)),
++            })
++            .collect();
++        say_views(back.hash, &said, back.frame, back.indirect);
++    }
++}
++
+ /// When the figures were last made, at which frame, and what they were.
+ type Made = (Option<Instant>, u64, Vec<(&'static str, u64)>);
+ static FIGURES: Mutex<Made> = Mutex::new((None, 0, Vec::new()));
+@@ -2169,6 +2558,52 @@ mod tests {
+         assert!(COUNT_AT + 4 <= BACK_BYTES && COUNT_AT == 12 * u64::from(RECORDS_READ));
+     }
+ 
++    #[test]
++    fn f715_a_views_read_back_says_each_view_s_four_words_in_hex() {
++        let views = [
++            // A table's UAV: a counter and an indirect record of about 28 million groups.
++            ViewSaid { label: "r2+0 UAV".to_owned(), at: Some(0x2_0000_1000), words: Ok([3, 0x1a8_0000, 1, 1]) },
++            // A root view.
++            ViewSaid { label: "r0 root CBV".to_owned(), at: Some(0x7ff0_0040), words: Ok([0, 0xffff_ffff, 0x10, 0]) },
++        ];
++        assert_eq!(
++            views_text(&views),
++            "r2+0 UAV at 0x200001000: 0x3 0x1a80000 0x1 0x1; r0 root CBV at 0x7ff00040: 0x0 0xffffffff 0x10 0x0"
++        );
++    }
++
++    #[test]
++    fn f715_a_view_with_no_host_copy_says_why_it_is_not_read() {
++        let views = [
++            ViewSaid { label: "r1+3 SRV".to_owned(), at: Some(0x10_0000), words: Err(VIEW_NO_COPY) },
++            ViewSaid { label: "r4+0 UAV".to_owned(), at: None, words: Err(VIEW_NO_TABLE) },
++            ViewSaid { label: "r5 root UAV".to_owned(), at: Some(0x100), words: Err(VIEW_NULL) },
++        ];
++        assert_eq!(
++            views_text(&views),
++            "r1+3 SRV at 0x100000: not read: no host copy found; r4+0 UAV: not read: the title set no table; r5 root \
++             UAV at 0x100: not read: a null address, where the layer binds zeros"
++        );
++        assert_eq!(views_text(&[]), "no buffer view");
++    }
++
++    #[test]
++    fn f715_a_views_read_back_is_read_as_four_words_a_view() {
++        let mut bytes = [0u8; VIEW_BYTES as usize * WORDS_SAID];
++        for (i, w) in [1u32, 2, 3, 4, 0x1a8_0000, 6, 7, 8].iter().enumerate() {
++            bytes[4 * i..4 * i + 4].copy_from_slice(&w.to_le_bytes());
++        }
++        let last = (WORDS_SAID - 1) * VIEW_BYTES as usize;
++        bytes[last..last + 4].copy_from_slice(&9u32.to_le_bytes());
++        assert_eq!(view_words(&bytes, 0), [1, 2, 3, 4]);
++        assert_eq!(view_words(&bytes, 1), [0x1a8_0000, 6, 7, 8]);
++        assert_eq!(view_words(&bytes, WORDS_SAID - 1), [9, 0, 0, 0]);
++        // Past the end: zeros, never a panic.
++        assert_eq!(view_words(&bytes, WORDS_SAID), [0; 4]);
++        // Every view's place fits the read-back buffer.
++        assert!(VIEW_BYTES * WORDS_SAID as u64 <= BACK_BYTES && VIEW_BYTES == 16);
++    }
++
+     #[test]
+     fn f78_a_program_runs_while_the_present_count_stands_still() {
+         // A load: the count of presents stands at 7, a frame program 0 of
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index f04c2fc..88de09d 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -4790,6 +4790,9 @@ struct Deferred {
+     /// F7 (f7.9, `LARP_F7_PROGRAM_INFO`): read-backs of indirect dispatches'
+     /// records recorded into the list, said once it has run.
+     f7_records: Vec<crate::f7programs::RecordBack>,
++    /// F7 (f7.15 views, `LARP_F7_PROGRAM_INFO`): read-backs of named
++    /// programs' views recorded into the list, said once it has run.
++    f7_views: Vec<crate::f7programs::ViewsBack>,
+     /// Whether the indirect-work budget is zeroed for this recording (a
+     /// step on the CPU, or in the list for the card's copy).
+     budget_zeroed: bool,
+@@ -4906,6 +4909,7 @@ impl Deferred {
+             readbacks,
+             readback_backs,
+             f7_records,
++            f7_views,
+             budget_zeroed,
+             indirect_used,
+             open_uses,
+@@ -4941,6 +4945,7 @@ impl Deferred {
+         readbacks.reuse();
+         readback_backs.reuse();
+         f7_records.reuse();
++        f7_views.reuse();
+         *budget_zeroed = false;
+         *indirect_used = 0;
+         open_uses.reuse();
+@@ -7801,6 +7806,11 @@ fn read_backs(list: &HostList) {
+     if !f7_records.is_empty() {
+         crate::f7programs::records_landed(f7_records);
+     }
++    // F7 (f7.15 views, `LARP_F7_PROGRAM_INFO`): the views read back for their line.
++    let f7_views = std::mem::take(&mut list.deferred().f7_views);
++    if !f7_views.is_empty() {
++        crate::f7programs::views_landed(f7_views);
++    }
+     for (buffer, at, [row, rows, pitch]) in &list.deferred().backs {
+         let mut data = std::ptr::null_mut();
+         // SAFETY: a read-back buffer of ours, written by the list that has
+@@ -14154,6 +14164,14 @@ impl HostList {
+         self.deferred().f7_records.push(back);
+     }
+ 
++    /// F7 (f7.15 views, `LARP_F7_PROGRAM_INFO`): a read-back of a named
++    /// program's views recorded into the list right after its dispatch,
++    /// said once it has run (`read_backs`); dropped with the list's reset
++    /// if it never ran.
++    pub(crate) fn defer_f7_views(&self, back: crate::f7programs::ViewsBack) {
++        self.deferred().f7_views.push(back);
++    }
++
+     #[cfg(test)]
+     pub(crate) fn land_readbacks_for_test(&self) {
+         read_backs(self);
+-- 
+2.43.0
+

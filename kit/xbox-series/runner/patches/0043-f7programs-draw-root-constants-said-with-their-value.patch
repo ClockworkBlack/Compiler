@@ -1,0 +1,126 @@
+From a9853bd9b041535f3078d16d94de2cf69e052680 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 00:51:40 +0000
+Subject: [PATCH] f7programs, draw: root constants said with their values on
+ the program-info line (F7)
+
+The 00:39 run of 18 Dec on f7.15: the Primary allocator generator
+(75b2d419d73bf6e6, eight dwords of root constants) writes a record whose x
+is 0x1C00000 plus 256 times a counter. The line said only how many dwords
+a root constant slot has; it now says the first eight values in hex, as
+the title set them, at each look (CPU-side; no new variable).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs       |  8 ++++--
+ crates/larp-gpu/src/f7programs.rs | 46 ++++++++++++++++++++++++++++---
+ 2 files changed, 48 insertions(+), 6 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 4624109..b427753 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4472,7 +4472,9 @@ impl State {
+                 let roots = &self.compute;
+                 let root = |slot: u8| match roots.get(usize::from(slot)) {
+                     Some(Root::Table(table)) => crate::f7programs::RootArg::Table(*table),
+-                    Some(Root::Constants(words)) => crate::f7programs::RootArg::Constants(words.len() as u32),
++                    Some(Root::Constants(words)) => {
++                        crate::f7programs::RootArg::Constants(words.len() as u32, crate::f7programs::constants_of(words))
++                    }
+                     Some(Root::View(at, size)) => crate::f7programs::RootArg::View(*at, *size),
+                     Some(Root::None) | None => crate::f7programs::RootArg::None,
+                 };
+@@ -10183,7 +10185,9 @@ impl State {
+ fn f7_root(roots: &[Root], slot: u8) -> crate::f7programs::RootArg {
+     match roots.get(usize::from(slot)) {
+         Some(Root::Table(table)) => crate::f7programs::RootArg::Table(*table),
+-        Some(Root::Constants(words)) => crate::f7programs::RootArg::Constants(words.len() as u32),
++        Some(Root::Constants(words)) => {
++                        crate::f7programs::RootArg::Constants(words.len() as u32, crate::f7programs::constants_of(words))
++                    }
+         Some(Root::View(at, size)) => crate::f7programs::RootArg::View(*at, *size),
+         Some(Root::None) | None => crate::f7programs::RootArg::None,
+     }
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 97680d0..4d26555 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -887,6 +887,30 @@ fn host_text(made: Option<(u64, usize)>) -> String {
+     }
+ }
+ 
++/// F7 (f7.16): root constants' values said at most, in hex, on a line.
++pub(crate) const CONSTANTS_SAID: usize = 8;
++
++/// F7 (f7.16): the root constants at `slot` as a line says them: their
++/// dwords, then the first [`CONSTANTS_SAID`] values in hex (the 00:39 run
++/// of 18 Dec: an argument generator with eight dwords of them writes a
++/// record whose x is 0x1C00000 plus 256 times a counter, and the base and
++/// the stride may sit in them).
++pub(crate) fn constants_text(slot: u8, dwords: u32, values: [u32; CONSTANTS_SAID]) -> String {
++    let shown = (dwords as usize).min(CONSTANTS_SAID);
++    if shown == 0 {
++        return format!("r{slot} constants of {dwords} dwords");
++    }
++    let words: Vec<String> = values[..shown].iter().map(|v| format!("{v:#x}")).collect();
++    let more = if dwords as usize > shown { " ..." } else { "" };
++    format!("r{slot} constants of {dwords} dwords: {}{more}", words.join(" "))
++}
++
++/// F7 (f7.16): the first [`CONSTANTS_SAID`] of root constants' values,
++/// zero past their end.
++pub(crate) fn constants_of(words: &[u32]) -> [u32; CONSTANTS_SAID] {
++    std::array::from_fn(|i| words.get(i).copied().unwrap_or(0))
++}
++
+ /// A root argument as the title set it, for [`bound`] (`crate::draw`'s own
+ /// kind is private to it).
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+@@ -894,8 +918,9 @@ pub(crate) enum RootArg {
+     None,
+     /// A descriptor table's first descriptor.
+     Table(u64),
+-    /// Root constants: their dwords.
+-    Constants(u32),
++    /// Root constants: their dwords, and (f7.16) the first
++    /// [`CONSTANTS_SAID`] of their values as the title set them.
++    Constants(u32, [u32; CONSTANTS_SAID]),
+     /// A root view's address and the size its setter stored (0: none).
+     View(u64, u64),
+ }
+@@ -1424,8 +1449,8 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+     for u in &t.host.user_data {
+         if u.root == RootType::Constants && !constants.contains(&u.slot) {
+             constants.push(u.slot);
+-            if let RootArg::Constants(dwords) = root(u.slot) {
+-                out.push(format!("r{} constants of {dwords} dwords", u.slot));
++            if let RootArg::Constants(dwords, values) = root(u.slot) {
++                out.push(constants_text(u.slot, dwords, values));
+             }
+         }
+     }
+@@ -2810,6 +2835,19 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f716_root_constants_are_said_with_their_values() {
++        let values = constants_of(&[0, 0x1c0_0000, 0x100, 0xc00, 5, 6, 7, 8, 9]);
++        assert_eq!(values, [0, 0x1c0_0000, 0x100, 0xc00, 5, 6, 7, 8]);
++        assert_eq!(
++            constants_text(2, 8, values),
++            "r2 constants of 8 dwords: 0x0 0x1c00000 0x100 0xc00 0x5 0x6 0x7 0x8"
++        );
++        assert_eq!(constants_text(0, 2, constants_of(&[1, 0x20])), "r0 constants of 2 dwords: 0x1 0x20");
++        assert_eq!(constants_text(3, 10, constants_of(&[1; 10])), "r3 constants of 10 dwords: 0x1 0x1 0x1 0x1 0x1 0x1 0x1 0x1 ...");
++        assert_eq!(constants_text(1, 0, constants_of(&[])), "r1 constants of 0 dwords");
++    }
++
+     #[test]
+     fn the_line_of_a_direct_dispatch() {
+         assert_eq!(
+-- 
+2.43.0
+
