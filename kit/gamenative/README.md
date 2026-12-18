@@ -547,7 +547,7 @@ What the 6.8 GB on the CPU's side is (the game's own heaps, the runner's copy of
 
 ## GameNative's rebuilt wrapper files by default, Max Device Memory under Gamescope, the runner's crash report and console output, version 1.4.4: patch 0089 (15 Dec 2026)
 
-**Why.** After the run on F7 Wine 7032 two task documents asked for an app 1.4.4. Checked at the sources ([report 24](../../research/24-wrapper-loader-and-console/README.md)): the picked driver never loaded because this fork's wrapper archives of 27 Nov hold a driver loader that needs `libandroid.so`, which fails inside a game on a Samsung phone (GameNative fixed it on 4 Dec, #2562); the crash at `larp-image-…dll+0x4dcbc9d` is LARP's known sound ending, not a graphics one; and what the runner printed was thrown away by Wine's console. **Nothing here has run on the phone.**
+**Why.** After the run on F7 Wine 7032 two task documents asked for an app 1.4.4. Checked at the sources ([report 24](../../research/24-wrapper-loader-and-console/README.md)): the picked driver never loaded because this fork's wrapper archives of 27 Nov hold a driver loader that needs `libandroid.so`, which fails inside a game on a Samsung phone (GameNative fixed it on 4 Dec, #2562); the crash at `[addr 1]` is LARP's known sound ending, not a graphics one; and what the runner printed was thrown away by Wine's console. **Nothing here has run on the phone.**
 
 **What changes:**
 
