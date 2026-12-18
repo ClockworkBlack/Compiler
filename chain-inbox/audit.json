@@ -7698,92 +7698,99 @@
    "notes": []
   },
   {
-   "id": "PML1",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:41",
+   "id": "PMD21",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:36",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML2",
+   "id": "PML1",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:42",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML3",
+   "id": "PML2",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:43",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML4",
+   "id": "PML3",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:44",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML5",
+   "id": "PML4",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:45",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML6",
+   "id": "PML5",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:46",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML7",
+   "id": "PML6",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:47",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PMO1",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:53",
+   "id": "PML7",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:48",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PMO2",
+   "id": "PMO1",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:54",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PMO3",
+   "id": "PMO2",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:55",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PMO4",
+   "id": "PMO3",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:56",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PMO5",
+   "id": "PMO4",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:57",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PMO6",
+   "id": "PMO5",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO6",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:59",
    "ok": true,
    "problems": [],
    "notes": [
