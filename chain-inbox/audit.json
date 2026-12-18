@@ -7634,43 +7634,60 @@
    ]
   },
   {
-   "id": "MCL1",
-   "where": "chain-inbox/2026-12-18-mod-community/README.md:24",
+   "id": "MCD11",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:19",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [
+    "possible local clock time",
+    "no link named"
+   ]
   },
   {
-   "id": "MCL2",
+   "id": "MCL1",
    "where": "chain-inbox/2026-12-18-mod-community/README.md:25",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MCL3",
+   "id": "MCL2",
    "where": "chain-inbox/2026-12-18-mod-community/README.md:26",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MCL4",
+   "id": "MCL3",
    "where": "chain-inbox/2026-12-18-mod-community/README.md:27",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
+   "id": "MCL4",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "MCO1",
-   "where": "chain-inbox/2026-12-18-mod-community/README.md:33",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:34",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "MCO2",
-   "where": "chain-inbox/2026-12-18-mod-community/README.md:34",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCO3",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:36",
    "ok": true,
    "problems": [],
    "notes": []
