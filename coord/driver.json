@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:17Z",
+ "updated": "2026-12-18T00:49Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -155,7 +155,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "title": "f7.14, LARP_F7_MESH_COMPACT=1 alone (LARP_F7_INDIRECT_CAP removed), LARP_MESH_EMU_MB=4 kept",
+   "title": "f7.15 (sha256 d9e07178…144b, checked), LARP_F7_MESH_COMPACT=1 alone (MESH_CULL off, INDIRECT_CAP removed), LARP_MESH_EMU_MB=4, --stream-budget 2500; the read-back (speckle.run-generators) rides on it",
    "switch": {
     "name": "LARP_F7_MESH_COMPACT",
     "value": "1",
@@ -168,8 +168,8 @@
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 3,
-   "updated": "2026-12-18T00:17Z",
-   "next": "00:09 UTC attempt void (MRD99): warm, battery 13 %, crashed in the load before the world (MRL65). Again: charged, cool, unplugged, COMPACT alone (CULL off), --stream-budget 2500 as at 23:42 so only one thing changes"
+   "updated": "2026-12-18T00:49Z",
+   "next": "00:39 UTC: LARP_F7_MESH_COMPACT was not in the launch environment (no mesh switch at all). Again, on f7.15, unplugged and charged first (00:39 charged during the run: status 3 at 121 s); the groups cut rides on it"
   },
   {
    "id": "gpu.run-cull",
@@ -244,18 +244,20 @@
    "kind": "hypothesis",
    "status": "lead",
    "owner": "runner",
-   "title": "The two records' 28 million (0x1A80000 and up) are written on the card by the title's argument generators (Primary and IrradianceCache GenerateSchedulerDispatchArgs and GenerateAllocatorDispatchArgs, FirstFrameClear, ResetVirtualTable): a counter not reset, a size in bytes read as elements, or a mistranslated atomic in them gives the counts",
+   "title": "The Primary allocator generator writes about 28 MiB (0x1C00000) plus 256 per entry of a small counter (31-1,955) into a type-2 dispatch record: an offset where the console yields a count, or a base the translation gets wrong. Its code shows which",
    "evidence": [
+    "MRD101",
     "MRD98",
-    "MRL64"
+    "MRL64",
+    "MRL66"
    ],
-   "expect": "Their program info shows an input that is a byte size or a growing counter; wrong if their inputs are small counts (then the generators' translation itself)",
-   "updated": "2026-12-17T23:55Z"
+   "expect": "The translated code adds a base (root constant, buffer address or size) of 0x1C00000 and multiplies the counter by 256; wrong if x is computed from the counter alone (then the counter's own meaning)",
+   "updated": "2026-12-18T00:49Z"
   },
   {
    "id": "speckle.run-generators",
    "kind": "run",
-   "status": "open",
+   "status": "done",
    "owner": "owner",
    "order": 3,
    "title": "f7.15: the read-back of the six writers' views and the two programs' records and signature (LARP_F7_PROGRAM_INFO on eight hashes, no picture change), riding on the mesh compact run if f7.15 is out by then; LARP_F7_INDIRECT_CAP removed",
@@ -265,12 +267,15 @@
     "build": "f7.15"
    },
    "evidence": [
-    "MRO30",
-    "MRD98"
+    "MRD100",
+    "MRD101",
+    "MRD98",
+    "MRL66",
+    "MRO30"
    ],
    "expect": "A generator view shows a counter growing frame to frame or a byte size (2 KiB steps); the two programs' indirect line reads signature type 2; wrong if every counter is small (then the generators' translation)",
-   "updated": "2026-12-18T00:14Z",
-   "next": "F7_RUNLOG=1 rides on it"
+   "updated": "2026-12-18T00:49Z",
+   "next": "Done 00:39 UTC on f7.15: signature type 2; Primary record = 0x1C00000 + 256 x counter (31-1,955) in 4 of 13 frames exactly (MRD101, MRL66)"
   },
   {
    "id": "gpu.run-perfetto",
@@ -293,7 +298,7 @@
   {
    "id": "speckle.run-vt-cut",
    "kind": "run",
-   "status": "open",
+   "status": "out",
    "owner": "owner",
    "order": 7,
    "title": "Only after the read-back: f7.15's cut of the two programs to 60,000 threads whatever their signature; arm B groups:60000 as a control",
@@ -307,7 +312,28 @@
     "MRD97"
    ],
    "expect": "A converted line for each and under 1 ms each; the 60,000 comes from a signature the two most likely do not use (MRL64), so ranked after the read-back, which may give the right count",
-   "updated": "2026-12-18T00:14Z"
+   "updated": "2026-12-18T00:49Z",
+   "next": "Replaced by speckle.run-vt-groups: 60,000 has no basis now (MRL66)"
+  },
+  {
+   "id": "speckle.run-vt-groups",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 3,
+   "title": "Rides on gpu.run-compact: f7.15's cut of the two programs to 2,048 groups (just over the largest counter seen), the read-back kept",
+   "switch": {
+    "name": "LARP_F7_INDIRECT_CAP",
+    "value": "groups:2048:5ff1c28eb25904c0,715da27a0501263f",
+    "build": "f7.15"
+   },
+   "evidence": [
+    "MRO31",
+    "MRL66",
+    "MRD101"
+   ],
+   "expect": "The dots near lights thin out or go, the two cost well under 1 ms; wrong if the dots stay (then the table's contents, not the amount) or holes appear (too few groups). Judged apart from the compact: dots are the cut's, missing shapes the compact's",
+   "updated": "2026-12-18T00:49Z"
   }
  ]
 }
