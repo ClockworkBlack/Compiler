@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T20:34Z",
+ "updated": "2026-12-18T20:37Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -586,13 +586,13 @@
     "MRD119"
    ],
    "expect": "The allocator's record x reads (c + 31) / 32, well under the 2,048 cap, and the word after the count reads c; the mismatch log (up to 64 lines) names every other program and fixed place that declares float over an integer view, colour passes included or not, which decides whether the runner's general fix is needed; the census names the first point with bad texels. The picture may not change from fixing the three generators alone (the cap already bounded them). Wrong if the records still read 0x1C00000 + 256 c with the places declared uint",
-   "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point Driver: F7fault1 (gpu.turnip-fault) once it is published and checked, else F7wake1; F7fault1 changes no picture and keeps the pipelines, and a GPU hang would then leave a fault report.",
-   "updated": "2026-12-18T20:34Z"
+   "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point Driver: F7fault1 (gpu.turnip-fault, published and checked); it changes no picture and keeps the pipelines, and a GPU hang then leaves a fault report.",
+   "updated": "2026-12-18T20:37Z"
   },
   {
    "id": "gpu.turnip-fault",
    "kind": "build",
-   "status": "testing",
+   "status": "ready",
    "owner": "driver",
    "title": "Turnip F7fault1: F7wake1 plus patch 0013: each GPU context asks KGSL for fault info, and at a device loss turnip-memory.log gets 'fault report:' lines (KGSL's reset status, each GPU page fault with address, read or write, kind and the buffer it falls in, or that none was recorded); plus a 'missed wake 5 s:' summary for the frame-pacing session; build ID pinned, so the pipelines stay",
    "evidence": [
@@ -601,8 +601,8 @@
     "MRD124"
    ],
    "expect": "No change to the picture or the frame rate. At the next GPU hang: either page faults with an address in or near a named buffer (a shader reads or writes out of range, or a freed buffer), or 'no GPU page fault recorded' (a hang: a shader that does not end, or a wait on the GPU). Wrong if KGSL answers EINVAL on a lost context (the flag is not kept on this kernel)",
-   "next": "Pinned build run 51 dispatched; check meta.json, the pinned ID and the strings, then give the owner the zip with the f7.20 run.",
-   "updated": "2026-12-18T20:34Z"
+   "next": "Published and checked (run 51, prerelease f7-turnip-v27.0.0-20261215-r2-F7fault1-run51, SHA-256 19a2c6c5…7ce1; 13 patches, pinned ID in the library). Rides on speckle.run-raw-views in place of F7wake1.",
+   "updated": "2026-12-18T20:37Z"
   }
  ]
 }

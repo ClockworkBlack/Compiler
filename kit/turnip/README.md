@@ -279,3 +279,11 @@ Install it by hand: GameNative **Settings › Emulation › Driver Manager › I
 **What it can tell.** A page fault at an address inside a buffer points at an out-of-range read or write in a shader; one outside every buffer points at a freed or never-made buffer; no fault points at a hang (a shader that does not end, or a wait on the GPU). It cannot say which shader.
 
 **The pipelines stay.** The compiler is untouched, so the build pins F7spill1's ID like the others. This build is F7wake1 plus the fault report.
+
+**Published (run 51, 18 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7fault1-run51`, zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7fault1.zip`, 2,688,089 bytes, SHA-256 `19a2c6c5d96bf733f13b14345a0e78b0beddc53e2b7f775368d4a8d2421d7ce1`. I downloaded it and checked:
+- `meta.json` declares `"tuBuildId": "477940b5621f205cd36cd817f3dc54ee13242f69"`;
+- the build log applied 13 patches;
+- the pinned ID's 20 bytes are in the driver (16 at offset 728,624, 4 at 734,096);
+- the library holds `fault report`, `TU_F7_FAULT_INFO`, the `missed wake` 5 s line and `TU_F7_WAIT_SLICE_MS`.
+
+Install it by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7fault1**. Leave `TU_F7_BARYCENTRIC` unset. It replaces F7wake1. **Not run on the phone.** Run 50, a push build without the pin, was cancelled.
