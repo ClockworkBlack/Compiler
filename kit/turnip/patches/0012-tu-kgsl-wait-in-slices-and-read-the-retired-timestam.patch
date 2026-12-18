@@ -1,0 +1,214 @@
+From 63140d2349e60db145974f0a7017bd1cb2f46a89 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 02:09:23 +0000
+Subject: [PATCH] tu/kgsl: wait in slices and read the retired timestamp
+ between them (F7 0012)
+
+KGSL wakes a timestamp waiter only when it processes its event groups, which
+on the A8xx GMU scheduler follows the GMU's TS_RETIRE message. On a Galaxy Z
+Fold 7 a wait on a submit that ran 77 ms on the GPU returned 410 s later, and
+many waits ended about 1 s late. The retired timestamp in the context's
+memstore is written by the GPU side at the end of the submit, so a wait is
+split into slices of TU_F7_WAIT_SLICE_MS (default 16, 0 = stock) and the
+retired timestamp is read after each slice that times out, and after the
+whole wait times out. The fence poll of wait_any is sliced the same way for
+fences made from timestamps. A retire found by the read is logged as a
+missed wake, with how long after the GPU finished it when the submit's
+kernel profile says.
+---
+ src/freedreno/vulkan/tu_knl_kgsl.cc | 143 +++++++++++++++++++++++++++-
+ 1 file changed, 141 insertions(+), 2 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
+index fec0f10..8386b08 100644
+--- a/src/freedreno/vulkan/tu_knl_kgsl.cc
++++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
+@@ -1123,6 +1123,70 @@ kgsl_poll_timestamp(struct tu_device *device, unsigned int context_id, unsigned
+    return timestamp_cmp(read.timestamp, timestamp) ? VK_SUCCESS : VK_TIMEOUT;
+ }
+ 
++/* F7: a guard for a wake-up the kernel misses. KGSL wakes a thread in
++ * IOCTL_KGSL_DEVICE_WAITTIMESTAMP_CTXTID only when it processes its event
++ * groups; on the Adreno 830's GMU scheduler that happens after the GMU's
++ * TS_RETIRE message (its message-queue interrupt) or when other GPU work makes
++ * the kernel drain that queue. The retired timestamp itself is written to the
++ * context's memstore by the GPU side at the end of the submit. On the phone a
++ * wait on a submit that ran 77 ms returned 410 s later, after a fold brought
++ * other GPU work, and many waits ended about 1 s late. So a long wait is split
++ * into slices of TU_F7_WAIT_SLICE_MS (default 16; 0 = the stock single wait),
++ * and after a slice that times out the retired timestamp is read, as a
++ * zero-timeout wait already does. A retire found that way is a missed wake-up
++ * and is logged with how late the kernel was, when the submit's profile says.
++ */
++static int
++f7_wait_slice_ms(void)
++{
++   static int ms = -1;
++   if (ms < 0) {
++      const char *v = os_get_option("TU_F7_WAIT_SLICE_MS");
++      ms = MAX2(v ? atoi(v) : 16, 0);
++      tu_f7_mem_log("wait slices: %s%d ms (TU_F7_WAIT_SLICE_MS; 0 = one kernel "
++                    "wait as stock)", ms ? "kernel waits end every " : "off, ",
++                    ms);
++   }
++   return ms;
++}
++
++static struct {
++   simple_mtx_t lock;
++   uint64_t found, logged;
++   double late_max_ms;
++} f7_wake = { SIMPLE_MTX_INITIALIZER };
++
++/* Defined with the slow-submit log below. */
++static double f7_late_ms(uint32_t context_id, uint32_t timestamp, uint64_t now);
++
++static void
++f7_missed_wake(uint32_t context_id, uint32_t timestamp, uint64_t start_ns,
++               int slice_ms, const char *how)
++{
++   uint64_t now = os_time_get_nano();
++   double late = f7_late_ms(context_id, timestamp, now);
++   simple_mtx_lock(&f7_wake.lock);
++   uint64_t n = ++f7_wake.found;
++   if (late > f7_wake.late_max_ms)
++      f7_wake.late_max_ms = late;
++   bool log = n <= 20 || n % 200 == 0 || late >= 500;
++   double late_max = f7_wake.late_max_ms;
++   if (log)
++      f7_wake.logged++;
++   simple_mtx_unlock(&f7_wake.lock);
++   if (!log)
++      return;
++   char late_txt[64] = "";
++   if (late >= 0)
++      snprintf(late_txt, sizeof(late_txt), ", about %.1f ms after the GPU finished it", late);
++   tu_f7_mem_log("missed wake: context %u ts %u had retired but the kernel had not "
++                 "woken the %s; found by reading the retired timestamp %.1f ms "
++                 "into the wait (slices of %d ms)%s; %llu so far, the latest-found "
++                 "%.1f ms late",
++                 context_id, timestamp, how, (now - start_ns) / 1e6, slice_ms,
++                 late_txt, (unsigned long long) n, late_max);
++}
++
+ /* F7: the slow-submit log. Every kernel submit is remembered in a small ring
+  * (its timestamp, IB count, entry groups, which is about one a command
+  * buffer, IB bytes) and carries a KGSL profiling slot, so the kernel writes
+@@ -1260,6 +1324,28 @@ f7_prof_read(int place, double *queue_ms, double *run_ms)
+    return 3;
+ }
+ 
++/* How long ago the GPU finished timestamp [timestamp] of [context_id], from
++ * its kernel profile (its CPU submit time plus queue and run time), or -1. */
++static double
++f7_late_ms(uint32_t context_id, uint32_t timestamp, uint64_t now)
++{
++   if (!f7_slow_submit_ms())
++      return -1;
++   double late = -1;
++   simple_mtx_lock(&f7_sub.lock);
++   for (unsigned place = 0; place < F7_SUBMIT_RING; place++) {
++      struct f7_submit_rec *r = &f7_sub.ring[place];
++      if (!r->submit_ns || r->context_id != context_id || r->timestamp != timestamp)
++         continue;
++      double q_ms, run_ms;
++      if (f7_prof_read(place, &q_ms, &run_ms) == 3)
++         late = (now - r->submit_ns) / 1e6 - q_ms - run_ms;
++      break;
++   }
++   simple_mtx_unlock(&f7_sub.lock);
++   return late;
++}
++
+ static int
+ f7_ctx_slot(uint32_t context_id)
+ {
+@@ -1363,6 +1449,7 @@ wait_timestamp_safe(struct tu_device *device, unsigned int context_id, unsigned
+       .timestamp = timestamp,
+    };
+    const uint64_t f7_start_ns = os_time_get_nano();
++   const int f7_slice = f7_wait_slice_ms();
+    VkResult result;
+ 
+    while (true) {
+@@ -1372,7 +1459,9 @@ wait_timestamp_safe(struct tu_device *device, unsigned int context_id, unsigned
+          break;
+       }
+ 
+-      wait.timeout = timeout_ms;
++      /* timeout_ms < 0 is a wait without end */
++      const bool f7_sliced = f7_slice && (timeout_ms < 0 || timeout_ms > f7_slice);
++      wait.timeout = f7_sliced ? f7_slice : timeout_ms;
+       int ret = ioctl(device->fd, IOCTL_KGSL_DEVICE_WAITTIMESTAMP_CTXTID, &wait);
+       if (ret == 0) {
+          result = VK_SUCCESS;
+@@ -1380,6 +1469,17 @@ wait_timestamp_safe(struct tu_device *device, unsigned int context_id, unsigned
+       }
+ 
+       const int error = errno;
++      if (f7_slice && error == ETIMEDOUT) {
++         /* A slice, or the whole wait, ended: has the GPU retired it without
++          * the kernel's wake-up? */
++         if (kgsl_poll_timestamp(device, context_id, timestamp) == VK_SUCCESS) {
++            f7_missed_wake(context_id, timestamp, f7_start_ns, f7_slice, "timestamp wait");
++            result = VK_SUCCESS;
++            break;
++         }
++         if (f7_sliced)
++            continue;
++      }
+       if (error != EINTR && error != EAGAIN) {
+          result = kgsl_timestamp_error(device, context_id, timestamp, "wait", error);
+          break;
+@@ -1568,8 +1668,47 @@ kgsl_syncobj_wait_any(struct tu_device* device, struct kgsl_syncobj **syncobjs,
+ 
+       struct pollfd *fds = static_cast<struct pollfd *>(poll_fds.data);
+       uint32_t fds_count = u_vector_length(&poll_fds);
++      /* F7: the fences made from timestamps are signalled by the same event
++       * processing as a timestamp wait, so the poll is sliced too and the
++       * timestamps' retire read between slices (f7_wait_slice_ms). */
++      const int f7_slice = owned_fds ? f7_wait_slice_ms() : 0;
++      const uint64_t f7_start_ns = os_time_get_nano();
+       do {
+-         ret = poll(fds, fds_count, get_relative_ms(abs_timeout_ns));
++         int f7_timeout = get_relative_ms(abs_timeout_ns);
++         const bool f7_sliced = f7_slice && (f7_timeout < 0 || f7_timeout > f7_slice);
++         ret = poll(fds, fds_count, f7_sliced ? f7_slice : f7_timeout);
++         if (ret == 0 && f7_slice) {
++            bool f7_done = false;
++            uint32_t f7_ctx = 0, f7_ts = 0;
++            if (convert_ts_to_fd) {
++               kgsl_syncobj_foreach_state(syncobjs, KGSL_SYNCOBJ_STATE_TS) {
++                  if (kgsl_poll_timestamp(device, sync->queue->msm_queue_id,
++                                          sync->timestamp) == VK_SUCCESS) {
++                     f7_done = true;
++                     f7_ctx = sync->queue->msm_queue_id;
++                     f7_ts = sync->timestamp;
++                     break;
++                  }
++               }
++            } else if (queue &&
++                       kgsl_poll_timestamp(device, queue->msm_queue_id,
++                                           lowest_timestamp) == VK_SUCCESS) {
++               f7_done = true;
++               f7_ctx = queue->msm_queue_id;
++               f7_ts = lowest_timestamp;
++            }
++            if (f7_done) {
++               f7_missed_wake(f7_ctx, f7_ts, f7_start_ns, f7_slice, "fence poll");
++               ret = 1;
++               errno = 0;
++               break;
++            }
++            if (f7_sliced) {
++               errno = EAGAIN;
++               ret = -1;
++               continue;
++            }
++         }
+          if (ret > 0) {
+             for (i = 0; i < fds_count; i++) {
+                if (fds[i].revents & (POLLERR | POLLNVAL)) {
+-- 
+2.43.0
+

@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T02:03Z",
+ "updated": "2026-12-18T02:10Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -472,6 +472,21 @@
    "expect": "The runner logs 'automatic GPU compatibility profile' with barycentrics Some(true), no_barycentrics false, mesh emulation on; the picture matches the emulation run's and the frame time is lower (no geometry stages). Wrong if attributes rotate on every other triangle (0011's corner choice failed) or the dots come back. Costs a full pipeline rebuild at its first start unless VKD3D-Proton build 8 ships first (MRO36)",
    "updated": "2026-12-18T01:57Z",
    "next": "Waits on speckle.run-barycentrics; the owner decides whether one rebuild is worth it before build 8"
+  },
+  {
+   "id": "gpu.turnip-wake",
+   "kind": "build",
+   "status": "testing",
+   "owner": "driver",
+   "title": "Turnip F7wake1: F7bary2 plus patch 0012, kernel waits in 16 ms slices that read the retired timestamp, so a wake-up the kernel misses (the 01:27 run's 410 s wait, the 1.1 s late waits) costs one slice; build ID pinned, so the pipelines stay",
+   "evidence": [
+    "MRD113",
+    "MRD114",
+    "MRL72"
+   ],
+   "expect": "missed wake: lines in turnip-memory.log, most 0.5 to 1.1 s late, no device loss from a wait without end, and the frame rate up by the late time where those waits were on the frame's path. Wrong if no line appears while slow waits still run past queue plus GPU time (then the retire itself is late)",
+   "next": "Building after this push (pinned, label F7wake1). Use it for the next run whatever else that run tests; TU_F7_BARYCENTRIC stays unset. TU_F7_WAIT_SLICE_MS=0 is the stock wait for an A/B",
+   "updated": "2026-12-18T02:10Z"
   }
  ]
 }

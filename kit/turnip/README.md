@@ -12,6 +12,7 @@
 | `patches/0007-tu-a-census-of-each-shader-s-registers-waves-and-pri.patch` | Mesa `src/freedreno/vulkan`: for each shader, its registers, waves a core, private-memory stores and loads, private memory and, for compute, the workgroup size, into `turnip-memory.log`; compute shaders also under their module's debug name (VKD3D-Proton's shader hash under `VKD3D_CONFIG=debug_utils`). Logging only; **not run on a device** (below) |
 | `patches/0008-tu-tie-each-shader-s-census-line-to-its-SPIR-V-module.patch` | Mesa `src/freedreno/vulkan`: patch 0007's name line for every stage and every way a pipeline gives its shader (a module, SPIR-V inline, or a module identifier), keyed by the first 8 bytes of the SPIR-V module's identifier, which VKD3D-Proton F7 build 7 prints beside its own shader hash. Logging only; **not run on a device** |
 | `patches/0009-tu-say-whether-each-compute-pipeline-s-shader-was-lo.patch` | Mesa `src/freedreno/vulkan`: for each compute pipeline, whether its shader came from memory, from Mesa's disk cache or from a compile (with the time); the disk cache's state at the first one; after a compile of 500 ms or more, waits for the disk write and checks the file is there. Logging, plus that wait; no cache key changes; **not run on a device** |
+| `patches/0012-tu-kgsl-wait-in-slices-and-read-the-retired-timestam.patch` | Mesa `src/freedreno/vulkan/tu_knl_kgsl.cc`: kernel waits on a timestamp in slices of `TU_F7_WAIT_SLICE_MS` (16 ms; 0 = stock), reading the retired timestamp after each, so a wake-up the kernel misses costs one slice, not seconds; each one found is a `missed wake:` line in `turnip-memory.log`. **Not run on a device** |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
 
@@ -229,3 +230,27 @@ The first builds lack parts of this: `F7mem9cache` (run 37) the thread, `F7mem9b
 - the library holds `TU_F7_BARYCENTRIC` and `VK_KHR_fragment_shader_barycentric`.
 
 Install it by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7bary2**. Without `TU_F7_BARYCENTRIC` it stands in for F7mem9c. It replaces F7bary1. **Not run on the phone.** Run 46, a push build without the pin, was cancelled.
+
+## Patch 0012: a wake-up the kernel misses (18 Dec, not run on the phone)
+
+**Why.** In the 01:27 UTC run of 18 Dec (F7mem9c), the frame-pacing session read `turnip-memory.log`. A wait on a submit that ran 76.6 ms on the GPU, after 6.5 ms in the kernel queue, returned 409,803 ms later with success. That was about 4 s after the phone was unfolded and turned, and 0.36 s before the runner's wait bound ended the game (`0x887A0005`). No submit was left unfinished, and the longest ran 1,061 ms. From about 540 s, 26 of 33 slow waits ended 500 ms or more after their queue and GPU time, most about 1.1 s late [F7].
+
+Both upstream wait fixes are in this tree: 8 Oct's zero-timeout fix (`e984ef29`) and 21 Nov's repair (`baa85bd`) are ancestors of Mesa `3ce7068f30`, and the wait code is upstream's except for 0005's log. The cause is in the kernel. In Samsung's Galaxy S25 KGSL source, a waiting thread is woken only when the kernel processes its event groups. On the Adreno 830's GMU scheduler that follows the GMU's "retired" message, or other GPU work that makes the kernel read the GMU's message queue. The retired timestamp itself is already in the context's memstore, and a read ioctl reads it directly [doc].
+
+**What it does.** Each kernel wait lasts at most `TU_F7_WAIT_SLICE_MS` (default 16 ms). After a slice times out, and after the whole wait times out, the driver reads the retired timestamp; if the submit has retired, the wait ends there. The fence poll for "wait for any of these" does the same for fences made from timestamps. Each retire found this way writes a `missed wake:` line to `turnip-memory.log`, with:
+- the context and timestamp;
+- how far into the wait it was found;
+- how long after the GPU finished it, from 0005's profile;
+- a running count.
+
+The first 20 are written, then every 200th and any 500 ms or later. `TU_F7_WAIT_SLICE_MS=0` gives the stock single wait. Cost: up to about 60 short ioctl pairs a second for each thread that is waiting.
+
+**Checked at the desk** [doc, host build]:
+- the file compiles with KGSL on and no new warning;
+- a simulation of the loop against a kernel that never wakes ends each wait within one slice of the retire (a wait without end on a submit retired at 77 ms ends at 80 ms);
+- the simulation still times out at the deadline when nothing retires.
+
+**Not proven.** That the memstore holds the retire when the wake is missed. If no `missed wake:` line appears while slow waits still run past queue plus GPU time, the retire itself is late, and this patch cannot help.
+
+**The pipelines stay.** The compiler is untouched, so the build pins F7spill1's ID like the others. With `TU_F7_BARYCENTRIC` unset, 0010 and 0011 change nothing, so this build is F7mem9c plus the wait guard.
+
