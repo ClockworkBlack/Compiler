@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:49Z",
+ "updated": "2026-12-18T00:51Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -168,8 +168,8 @@
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 3,
-   "updated": "2026-12-18T00:49Z",
-   "next": "00:39 UTC: LARP_F7_MESH_COMPACT was not in the launch environment (no mesh switch at all). Again, on f7.15, unplugged and charged first (00:39 charged during the run: status 3 at 121 s); the groups cut rides on it"
+   "updated": "2026-12-18T00:51Z",
+   "next": "00:39 UTC: LARP_F7_MESH_COMPACT was not in the launch environment (no mesh switch at all). Again, on f7.15, unplugged and charged first (00:39 charged during the run: status 3 at 121 s); the groups cut rides on it. GameNative F7 1.4.28 (fps session, run 133, 0113: thread waits, log only) may be installed over 1.4.27 first; check the LARP_F7_* variables are still in Edit container › Environment"
   },
   {
    "id": "gpu.run-cull",
@@ -252,7 +252,8 @@
     "MRL66"
    ],
    "expect": "The translated code adds a base (root constant, buffer address or size) of 0x1C00000 and multiplies the counter by 256; wrong if x is computed from the counter alone (then the counter's own meaning)",
-   "updated": "2026-12-18T00:49Z"
+   "updated": "2026-12-18T00:51Z",
+   "next": "Runner (00:50 UTC): the title's code is only on the phone, so it is not read here; f7.16 (being built) prints the root constants' first 8 dwords in hex at each PROGRAM_INFO look, CPU-side. That shows whether 0x1C00000 or the 256 stride comes from the constants. Asked also for the r1 UAV buffer's size and offset. LARP_SHADER_SAVE is off the list without the owner's word"
   },
   {
    "id": "speckle.run-generators",
@@ -333,7 +334,8 @@
     "MRD101"
    ],
    "expect": "The dots near lights thin out or go, the two cost well under 1 ms; wrong if the dots stay (then the table's contents, not the amount) or holes appear (too few groups). Judged apart from the compact: dots are the cut's, missing shapes the compact's",
-   "updated": "2026-12-18T00:49Z"
+   "updated": "2026-12-18T00:51Z",
+   "next": "Runner read f7.15's code (00:50 UTC): groups:2048 is taken as written for both programs, min(record x, 2048) on the card, one part, unseen by the guard; each program's first converted dispatch writes a 'converted' line with the cap (a 'not converted' warning names its reason). Use f7.16 in place of f7.15 if it is published and checked before the run (same arm)"
   }
  ]
 }
