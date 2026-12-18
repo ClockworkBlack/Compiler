@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T19:11Z",
+ "updated": "2026-12-18T20:34Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -506,7 +506,7 @@
   {
    "id": "speckle.run-leaveouts",
    "kind": "run",
-   "status": "testing",
+   "status": "failed",
    "owner": "owner",
    "order": 4,
    "title": "runner f7.18 (prerelease f7-runner-vodka-legacy-0.8.5-f7.18-run73) on F7wake1: add LARP_F7_RT_RESOLVES=0 and LARP_F7_SSR=0 to the 17:25 run's settings (keep LARP_EMULATE_BARYCENTRICS=1 and LARP_UPSCALER=off, so the start stays warm; LARP_F7_FSR_GUARD counts nothing while FSR is off); charge above half first, then unplugged and cool; screenshots in the yard and in a dark room near lights; the eight speckle programs saved on the side: LARP_SHADER_SAVE=D:\\F7\\shaders and LARP_F7_SHADER_SAVE_ONLY=5ff1c28eb25904c0,715da27a0501263f,dd300c5b7ad5fad2,00e6aef268b1ef81,75b2d419d73bf6e6,7f29f243f0128590,b0dacb40e18deaeb,da2fdff4709c3189 (runtime-only from f7.17, 16 small files, no change to the picture or the warm start); zip Download/F7/shaders with the logs; and LARP_F7_TARGET_WRITERS=1 (runtime-only, warm, one log line a minute naming every program that writes each render target; the runner's request, 18 Dec 17:38)",
@@ -516,15 +516,17 @@
     "build": "f7.18"
    },
    "evidence": [
-    "MRL75",
+    "MRD120",
+    "MRD123",
     "MRL73",
+    "MRL75",
+    "MRL79",
     "MRO40",
-    "WLD158",
-    "MRD120"
+    "WLD158"
    ],
    "expect": "The runner counts the dropped resolve and SSR dispatches; the yard and window-lit floors come out clean, as on LumeGX's RX 5700 XT with exact barycentrics and both leave-outs. Wrong if the speckle stays: then speckle.reflection-nan-guard, speckle.spatial-filter-clear and the capture run",
-   "next": "Ran 17:43 UTC (MRD120): warm, 12 % battery; GPU hang at 352 s (ts 28568 started, never finished; device removal 0x887A0005). 11 of 16 shader files saved. Waiting for the owner's picture verdict, screenshots, guest-stdout.log (the lists in the line) and gamenative-f7-logcat.txt (the KGSL hang line). Not repeated before f7.20's run (speckle.run-raw-views)",
-   "updated": "2026-12-18T18:26Z"
+   "next": "Ran 17:43 (MRD120): the owner says the speckle did not go away (MRD123), so the resolves and reflections are out as the cause (MRL79); the run also hung the GPU, with nothing in the app's log. Next: speckle.run-raw-views.",
+   "updated": "2026-12-18T20:34Z"
   },
   {
    "id": "speckle.run-fsr-guard",
@@ -584,8 +586,23 @@
     "MRD119"
    ],
    "expect": "The allocator's record x reads (c + 31) / 32, well under the 2,048 cap, and the word after the count reads c; the mismatch log (up to 64 lines) names every other program and fixed place that declares float over an integer view, colour passes included or not, which decides whether the runner's general fix is needed; the census names the first point with bad texels. The picture may not change from fixing the three generators alone (the cap already bounded them). Wrong if the records still read 0x1C00000 + 256 c with the places declared uint",
-   "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point",
-   "updated": "2026-12-18T19:11Z"
+   "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point Driver: F7fault1 (gpu.turnip-fault) once it is published and checked, else F7wake1; F7fault1 changes no picture and keeps the pipelines, and a GPU hang would then leave a fault report.",
+   "updated": "2026-12-18T20:34Z"
+  },
+  {
+   "id": "gpu.turnip-fault",
+   "kind": "build",
+   "status": "testing",
+   "owner": "driver",
+   "title": "Turnip F7fault1: F7wake1 plus patch 0013: each GPU context asks KGSL for fault info, and at a device loss turnip-memory.log gets 'fault report:' lines (KGSL's reset status, each GPU page fault with address, read or write, kind and the buffer it falls in, or that none was recorded); plus a 'missed wake 5 s:' summary for the frame-pacing session; build ID pinned, so the pipelines stay",
+   "evidence": [
+    "MRD120",
+    "MRD123",
+    "MRD124"
+   ],
+   "expect": "No change to the picture or the frame rate. At the next GPU hang: either page faults with an address in or near a named buffer (a shader reads or writes out of range, or a freed buffer), or 'no GPU page fault recorded' (a hang: a shader that does not end, or a wait on the GPU). Wrong if KGSL answers EINVAL on a lost context (the flag is not kept on this kernel)",
+   "next": "Pinned build run 51 dispatched; check meta.json, the pinned ID and the strings, then give the owner the zip with the f7.20 run.",
+   "updated": "2026-12-18T20:34Z"
   }
  ]
 }
