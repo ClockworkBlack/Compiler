@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-18T22:40Z",
+ "updated": "2026-12-18T23:10Z",
  "items": [
   {
    "id": "pace.repeatable-scene",
@@ -11,11 +11,12 @@
    "evidence": [
     "MCD1",
     "MCD2",
+    "MCD11",
     "MCL1"
    ],
-   "expect": "Two runs of one setting at the frozen scene differ by much less than today's minute-to-minute swing (2.7 to 4.1 fps, MRD88); wrong if VISE will not load under GameNative's Wine and FEX, refuses the phone's image, or its overlay or tracer costs more than a few ms a frame",
-   "next": "MCO1 first, and only with the owner's word on a third-party DLL (MCL4): VISE built from source, checked by hash",
-   "updated": "2026-12-18T22:40Z"
+   "expect": "Once cool starts hold, two runs of one setting at the frozen scene differ by much less than today's minute-to-minute swing (2.7 to 4.1 fps, MRD88); wrong if VISE will not load under GameNative's Wine (MCD11: only with WINEDLLOVERRIDES=xinput1_4=n,b), refuses the phone's image, or a no-script run raises card ms or the threads' waits for a core (MCO3)",
+   "next": "A later step (fps session, 18 Dec): stays a lead until the owner rules on a third-party DLL (MCL4) and cool starts hold. Then MCO1 (does it load), MCO3 (cost with no script), and only then frozen-scene A/Bs, for whole-frame arms such as compact and cull or the upscaler; per-program shader A/Bs (pace.shader-stack-fit) don't need it",
+   "updated": "2026-12-18T23:10Z"
   },
   {
    "id": "pace.native-names",
