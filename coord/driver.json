@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:05Z",
+ "updated": "2026-12-18T00:14Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -166,8 +166,8 @@
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 3,
-   "updated": "2026-12-18T00:02Z",
-   "next": "Now, on f7.14 with LARP_F7_INDIRECT_CAP removed, while f7.15 builds"
+   "updated": "2026-12-18T00:14Z",
+   "next": "Now: on f7.15 with speckle.run-generators' switch added if f7.15 is published, else on f7.14 alone"
   },
   {
    "id": "gpu.run-cull",
@@ -255,20 +255,20 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 4,
-   "title": "f7.15 as the 23:42 run, LARP_F7_INDIRECT_CAP removed, LARP_F7_PROGRAM_INFO on the four generators and ResetVirtualTable; cool, unplugged; a minute in the world",
+   "order": 3,
+   "title": "f7.15: the read-back of the six writers' views and the two programs' records and signature (LARP_F7_PROGRAM_INFO on eight hashes, no picture change), riding on the mesh compact run if f7.15 is out by then; LARP_F7_INDIRECT_CAP removed",
    "switch": {
     "name": "LARP_F7_PROGRAM_INFO",
-    "value": "dd300c5b7ad5fad2,00e6aef268b1ef81,75b2d419d73bf6e6,7f29f243f0128590,da2fdff4709c3189",
+    "value": "dd300c5b7ad5fad2,00e6aef268b1ef81,75b2d419d73bf6e6,7f29f243f0128590,b0dacb40e18deaeb,da2fdff4709c3189,5ff1c28eb25904c0,715da27a0501263f",
     "build": "f7.15"
    },
    "evidence": [
     "MRO30",
     "MRD98"
    ],
-   "expect": "Program-info lines name what each generator reads and its translation notes",
-   "updated": "2026-12-18T00:02Z",
-   "next": "Waits for f7.15 (the runner's read-back of named programs' views on direct dispatches); F7_RUNLOG=1 rides on it. All six writers ran in the 23:42 run (none dropped)"
+   "expect": "A generator view shows a counter growing frame to frame or a byte size (2 KiB steps); the two programs' indirect line reads signature type 2; wrong if every counter is small (then the generators' translation)",
+   "updated": "2026-12-18T00:14Z",
+   "next": "F7_RUNLOG=1 rides on it"
   },
   {
    "id": "gpu.run-perfetto",
@@ -287,6 +287,25 @@
    ],
    "expect": "See the fps board's pace.perfetto-sched: what the title's threads do in the not-yet-sent gap",
    "updated": "2026-12-18T00:05Z"
+  },
+  {
+   "id": "speckle.run-vt-cut",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 7,
+   "title": "Only after the read-back: f7.15's cut of the two programs to 60,000 threads whatever their signature; arm B groups:60000 as a control",
+   "switch": {
+    "name": "LARP_F7_INDIRECT_CAP",
+    "value": "threads:60000:5ff1c28eb25904c0,715da27a0501263f",
+    "build": "f7.15"
+   },
+   "evidence": [
+    "MRL64",
+    "MRD97"
+   ],
+   "expect": "A converted line for each and under 1 ms each; the 60,000 comes from a signature the two most likely do not use (MRL64), so ranked after the read-back, which may give the right count",
+   "updated": "2026-12-18T00:14Z"
   }
  ]
 }
