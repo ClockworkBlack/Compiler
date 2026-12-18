@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T21:51Z",
+ "updated": "2026-12-18T22:00Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -556,7 +556,7 @@
    "status": "ready",
    "owner": "owner",
    "order": 4,
-   "title": "runner f7.20 (prerelease f7-runner-vodka-legacy-0.8.5-f7.20-run78, vodka-legacy.exe SHA-256 7a9a5ece…ed70) on F7wake1: the 17:25 run's settings (LARP_EMULATE_BARYCENTRICS=1, LARP_UPSCALER=off, no leave-outs) plus LARP_F7_UINT_PLACES=75b2d419d73bf6e6:1+8,7f29f243f0128590:1+8,00e6aef268b1ef81:1+8 (the three generators' count, an R32_UINT view, declared uint; cold start once), with LARP_F7_VIEW_MISMATCH=1, LARP_F7_COLOUR_CENSUS=1 and LARP_F7_PROGRAM_INFO on the eight riding; charged above half, unplugged, cool; screenshots in the yard and near lights; from the 17:43 settings take out LARP_F7_RT_RESOLVES and LARP_F7_SSR, keep LARP_F7_TARGET_WRITERS=1 and the eight-program save (cold, so the save now writes every translation)",
+   "title": "runner f7.21 (prerelease f7-runner-vodka-legacy-0.8.5-f7.21-run83, vodka-legacy.exe SHA-256 72f5ff35…6138, downloaded and checked) on Turnip F7fault1: the 17:25 run's settings (LARP_EMULATE_BARYCENTRICS=1, LARP_UPSCALER=off) plus LARP_F7_UINT_PLACES=75b2d419d73bf6e6:1+8,7f29f243f0128590:1+8,00e6aef268b1ef81:1+8 (cold start once), LARP_F7_VIEW_MISMATCH=1, LARP_F7_COLOUR_CENSUS=1, LARP_F7_BIND_VA=1 with LARP_F7_PROGRAM_INFO on the eight, LARP_SHADER_SAVE=D:\\F7\\shaders with LARP_F7_SHADER_SAVE_ONLY removed (every program, about 190 MB from the cache at start), LARP_CARD_TIMES=1, LARP_F7_MESH_LIVE=1, LARP_F7_TARGET_WRITERS=1; LARP_F7_RT_RESOLVES and LARP_F7_SSR removed; charged above half, unplugged, cool; screenshots in the yard and near lights; upload guest-stdout.log, turnip-memory.log, the logcat and the shaders folder",
    "switch": {
     "name": "LARP_F7_UINT_PLACES",
     "value": "75b2d419d73bf6e6:1+8,7f29f243f0128590:1+8,00e6aef268b1ef81:1+8",
@@ -570,7 +570,7 @@
    ],
    "expect": "The allocator's record x reads (c + 31) / 32, well under the 2,048 cap, and the word after the count reads c; the mismatch log (up to 64 lines) names every other program and fixed place that declares float over an integer view, colour passes included or not, which decides whether the runner's general fix is needed; the census names the first point with bad texels. The picture may not change from fixing the three generators alone (the cap already bounded them). Wrong if the records still read 0x1C00000 + 256 c with the places declared uint",
    "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point Driver: F7fault1 (gpu.turnip-fault, published and checked); it changes no picture and keeps the pipelines, and a GPU hang then leaves a fault report. The owner asked (18 Dec ~20:40) for a build that logs the GPU addresses of the counter and record buffers: asked of the runner as f7.21 (f7.20 plus a runtime-only bind-address log, matched against F7fault1's fault addresses); if it comes, the run uses f7.21 in place of f7.20. 21:35: the owner wants all programs saved: the run becomes f7.21 (runner building: f7.20 plus LARP_F7_BIND_VA and a start-up export of programs from the runner's cache of every program the game created) with LARP_F7_SHADER_SAVE_ONLY removed and LARP_SHADER_SAVE, LARP_CARD_TIMES=1 and LARP_F7_MESH_LIVE=1 kept, on F7fault1. Plain DXIL for every exported program is made offline with the runner's own translator (private workbench). VKD3D_SHADER_DUMP_PATH stays for speckle.run-capture. Upload guest-stdout.log (LARP_CARD_TIMES' minute lines are only there; 17:43's never reached anyone).",
-   "updated": "2026-12-18T21:51Z"
+   "updated": "2026-12-18T22:00Z"
   },
   {
    "id": "gpu.turnip-fault",
