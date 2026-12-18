@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:14Z",
+ "updated": "2026-12-18T00:17Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -168,8 +168,8 @@
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 3,
-   "updated": "2026-12-18T00:14Z",
-   "next": "00:09 UTC attempt void (MRD99): warm, battery 13 %, crashed in the load before the world (MRL65). Again: charged, cool, unplugged, COMPACT alone (CULL off), --stream-budget 3500 kept (2500 met the deadlock check at 23:26)"
+   "updated": "2026-12-18T00:17Z",
+   "next": "00:09 UTC attempt void (MRD99): warm, battery 13 %, crashed in the load before the world (MRL65). Again: charged, cool, unplugged, COMPACT alone (CULL off), --stream-budget 2500 as at 23:42 so only one thing changes"
   },
   {
    "id": "gpu.run-cull",
