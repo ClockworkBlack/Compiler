@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T01:30Z",
+ "updated": "2026-12-18T01:31Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -153,7 +153,7 @@
   {
    "id": "gpu.run-compact",
    "kind": "run",
-   "status": "ready",
+   "status": "out",
    "owner": "owner",
    "title": "f7.17 (sha256 36e9dbf0…272b, run 67, sent by the runner session), LARP_F7_MESH_COMPACT=1 alone (MESH_CULL off), after the upscaler-off run, with the upscaler as that run decides; --stream-budget 2500",
    "switch": {
@@ -170,13 +170,13 @@
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 5,
-   "updated": "2026-12-18T01:30Z",
-   "next": "01:16 run (warm; the fps session's reading of its guest log): compaction compiled and ran (0 drawn the old way), but cost more than the raster in all lines but three (status 3: compact 15-53 ms, raster 5-47; status 4: 148-183 against 105-147), with 47-380 million primitives declared at most per frame and live counts not read back. Asked the runner whether the passes are sized by the declared maximum, and for an append-at-write design or passes over the real output counts. A cool run of the present compact is worth little until that is answered; it stays behind speckle.run-fsr-off"
+   "updated": "2026-12-18T01:31Z",
+   "next": "Out until reworked (runner's reading of mesh_emu.rs, 18 Dec 01:31): passes 1 and 3 dispatch over the DECLARED maximum (blocks(direct_groups * max_primitives) of 128), pass 2 one group of 256 per item, three dispatches and barriers per item; at 380 M declared slots a frame it costs about what the raster's slot test does. The runner is reading for per-group real counts (early exit, or dispatch sized from them); append-in-emulation changes primitive order and is to be written up first. f7.18's LARP_F7_MESH_LIVE=1 (log only) reads live of declared. Run compact OFF"
   },
   {
    "id": "gpu.run-cull",
    "kind": "run",
-   "status": "ready",
+   "status": "out",
    "owner": "owner",
    "title": "Then LARP_F7_MESH_CULL=1 on top of COMPACT",
    "switch": {
@@ -188,7 +188,8 @@
     "MRO25"
    ],
    "order": 7,
-   "updated": "2026-12-18T01:30Z"
+   "updated": "2026-12-18T01:31Z",
+   "next": "Out with gpu.run-compact (cull needs compact)"
   },
   {
    "id": "speckle.vt-cap",
@@ -376,7 +377,7 @@
    "status": "ready",
    "owner": "owner",
    "order": 6,
-   "title": "A capture run on runner f7.18: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (folder made first in Download/F7) plus LARP_SHADER_SAVE=D:\\F7\\shaders with no filter (manifest.tsv), LARP_CARD_TIMES=1 and LARP_F7_TARGET_WRITERS=1; load, a minute near lights, one menu, quit; zip both folders for the private workbench; then remove the four variables",
+   "title": "A capture run on runner f7.18: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (folder made first in Download/F7) plus LARP_SHADER_SAVE=D:\\F7\\shaders with no filter (manifest.tsv), LARP_CARD_TIMES=1, LARP_F7_TARGET_WRITERS=1 and LARP_F7_MESH_LIVE=1 (live of declared primitives, log only); load, a minute near lights, one menu, quit; zip both folders for the private workbench; then remove the four variables",
    "switch": {
     "name": "VKD3D_SHADER_DUMP_PATH",
     "value": "D:\\F7\\vkd3d-dump",
@@ -389,7 +390,7 @@
     "MRD104"
    ],
    "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
-   "updated": "2026-12-18T01:30Z",
+   "updated": "2026-12-18T01:31Z",
    "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download"
   },
   {
