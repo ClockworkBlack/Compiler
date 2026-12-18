@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T18:26Z",
+ "updated": "2026-12-18T18:41Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -571,10 +571,10 @@
    "status": "open",
    "owner": "owner",
    "order": 4,
-   "title": "runner f7.20 (building) on F7wake1: the 17:25 run's settings (LARP_EMULATE_BARYCENTRICS=1, LARP_UPSCALER=off, no leave-outs) plus LARP_F7_RAW_VIEWS=1 (every 32-bit typed buffer view declared UINT with a bitcast, views made in the UINT form; cold start once), with LARP_F7_VIEW_MISMATCH=1 and LARP_F7_COLOUR_CENSUS=1 riding (runtime-only, count only); charged above half, unplugged, cool; screenshots in the yard and near lights",
+   "title": "runner f7.20 (building) on F7wake1: the 17:25 run's settings (LARP_EMULATE_BARYCENTRICS=1, LARP_UPSCALER=off, no leave-outs) plus LARP_F7_UINT_PLACES=75b2d419d73bf6e6:1+8,7f29f243f0128590:1+8,00e6aef268b1ef81:1+8 (the three generators' count, an R32_UINT view, declared uint; cold start once), with LARP_F7_VIEW_MISMATCH=1, LARP_F7_COLOUR_CENSUS=1 and LARP_F7_PROGRAM_INFO on the eight riding; charged above half, unplugged, cool; screenshots in the yard and near lights",
    "switch": {
-    "name": "LARP_F7_RAW_VIEWS",
-    "value": "1",
+    "name": "LARP_F7_UINT_PLACES",
+    "value": "75b2d419d73bf6e6:1+8,7f29f243f0128590:1+8,00e6aef268b1ef81:1+8",
     "build": "f7.20"
    },
    "evidence": [
@@ -583,9 +583,9 @@
     "MRD118",
     "MRD119"
    ],
-   "expect": "The allocator's records read (c + 31) / 32 groups and the word after the count reads c (PROGRAM_INFO, if kept); the mismatch log names the programs and slots that declared float over integer views; if colour passes are among them, the speckle and the wash go or thin, and the census finds no over-65504 texels at the first point. Wrong if the picture is unchanged with the records fixed: then the census's first point names the pass",
-   "next": "Waits on f7.20 (the runner, 18 Dec 18:26). One change from the 17:25 run, whose screenshots are the baseline; the leave-outs stay out until their 17:43 verdict and hang are read",
-   "updated": "2026-12-18T18:26Z"
+   "expect": "The allocator's record x reads (c + 31) / 32, well under the 2,048 cap, and the word after the count reads c; the mismatch log (up to 64 lines) names every other program and fixed place that declares float over an integer view, colour passes included or not, which decides whether the runner's general fix is needed; the census names the first point with bad texels. The picture may not change from fixing the three generators alone (the cap already bounded them). Wrong if the records still read 0x1C00000 + 256 c with the places declared uint",
+   "next": "The runner changed f7.20 (18 Dec 18:41): 'uint everywhere' is unsound, as console format loads take their format at run time; f7.20 carries the mismatch log and a list of places declared uint. The three generators share the count buffer at r1+8, format 42 (17:25's PROGRAM_INFO). Waits on f7.20's release",
+   "updated": "2026-12-18T18:41Z"
   }
  ]
 }
