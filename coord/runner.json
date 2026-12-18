@@ -464,7 +464,8 @@
       "owner": "runner",
       "title": "f7.21: LARP_F7_BIND_VA=1 logs the host GPU address, size, first element, count, stride and format of each buffer the named programs bind, the indirect arguments' and counts' addresses, and the last 32 at a device loss; named programs' .cdxil saved from created-shaders.bin on a warm start",
       "evidence": [
-        "WLD163"
+        "WLD163",
+        "WLD164"
       ],
       "expect": "A fault address in Turnip F7fault1's report lies inside a logged buffer range, naming the buffer; or no fault recurs and the lines only record the allocators' count and record addresses. Wrong if the logged addresses never match a fault address in the same run (then the logged address is not the one the GPU used)",
       "updated": "2026-12-18T21:40Z",
