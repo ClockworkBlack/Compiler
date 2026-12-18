@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T22:05Z",
+ "updated": "2026-12-18T22:06Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -592,15 +592,29 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 6,
+   "order": 7,
    "title": "After the f7.21 speckle run and the VKD3D-dump run (order 5): one run with VISE (MIT script extender, built from source or hash-checked by the mods session, in its own folder) freezing clock, weather and time-cycle at one spot, through WINEDLLOVERRIDES=xinput1_4=n,b; nothing else changed from the run before it",
    "evidence": [
     "MRD118",
     "MRD125"
    ],
    "expect": "VISE loads under GameNative's Wine and FEX and costs a few ms a frame at most; two runs at the frozen scene differ much less than today's 2.7 to 4.1 fps swing, and the speckle screenshots and colour census become comparable run to run. Wrong if it will not load, or its own cost hides the difference",
-   "next": "Owner's word on running a verified third-party DLL given 18 Dec (relayed by the runner session). Waits for the mods session's verified build and the two runs before it; kept out of the speckle runs, which test the count fix while a GPU hang is open.",
-   "updated": "2026-12-18T22:05Z"
+   "next": "Owner's word on running a verified third-party DLL given 18 Dec (relayed by the runner session). Waits for the mods session's verified build and the two runs before it; kept out of the speckle runs, which test the count fix while a GPU hang is open. 22:06: run 6 is VISE's load-and-cost check (pace.run-vise-load); this freeze run follows only if the cost is within noise. The mods session builds VISE once the owner confirms in its own session.",
+   "updated": "2026-12-18T22:06Z"
+  },
+  {
+   "id": "pace.run-vise-load",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 6,
+   "title": "VISE loaded with no script, overlay and tracer off, on the run-5 settings (WINEDLLOVERRIDES=xinput1_4=n,b, LARP_CARD_TIMES=1, F7_RUNLOG=1); nothing else changed",
+   "evidence": [
+    "MRD118"
+   ],
+   "expect": "vise.log shows the proxy loaded and the build matched; card ms a frame and per-thread waits within the run-to-run noise of run 5. Wrong if it will not load or costs more than a few ms a frame",
+   "next": "Waits for the mods session's verified build (after the owner confirms there) and runs 4 and 5.",
+   "updated": "2026-12-18T22:06Z"
   }
  ]
 }
