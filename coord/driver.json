@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:17Z",
+ "updated": "2026-12-18T00:28Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -155,7 +155,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "title": "f7.14, LARP_F7_MESH_COMPACT=1 alone (LARP_F7_INDIRECT_CAP removed), LARP_MESH_EMU_MB=4 kept",
+   "title": "f7.15 (sha256 d9e07178…144b, checked), LARP_F7_MESH_COMPACT=1 alone (MESH_CULL off, INDIRECT_CAP removed), LARP_MESH_EMU_MB=4, --stream-budget 2500; the read-back (speckle.run-generators) rides on it",
    "switch": {
     "name": "LARP_F7_MESH_COMPACT",
     "value": "1",
@@ -168,8 +168,8 @@
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 3,
-   "updated": "2026-12-18T00:17Z",
-   "next": "00:09 UTC attempt void (MRD99): warm, battery 13 %, crashed in the load before the world (MRL65). Again: charged, cool, unplugged, COMPACT alone (CULL off), --stream-budget 2500 as at 23:42 so only one thing changes"
+   "updated": "2026-12-18T00:28Z",
+   "next": "Charged over 40 %, cool, unplugged"
   },
   {
    "id": "gpu.run-cull",
@@ -269,8 +269,8 @@
     "MRD98"
    ],
    "expect": "A generator view shows a counter growing frame to frame or a byte size (2 KiB steps); the two programs' indirect line reads signature type 2; wrong if every counter is small (then the generators' translation)",
-   "updated": "2026-12-18T00:14Z",
-   "next": "F7_RUNLOG=1 rides on it"
+   "updated": "2026-12-18T00:28Z",
+   "next": "Rides on gpu.run-compact, f7.15 published 00:28 UTC; F7_RUNLOG=1 too"
   },
   {
    "id": "gpu.run-perfetto",
