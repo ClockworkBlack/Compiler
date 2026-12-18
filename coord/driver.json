@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T21:05Z",
+ "updated": "2026-12-18T21:35Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -390,8 +390,8 @@
     "MRD104"
    ],
    "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
-   "updated": "2026-12-18T17:37Z",
-   "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download. Runner, 18 Dec 02:10: f7.18 is out and the capture can ride on any of the f7.18 arms; kept apart from the barycentrics run, whose cold start is heavy already. 18 Dec 17:40: moved up to straight after the leave-outs run (barycentrics and FSR are out, MRL75); no game program is in the private workbench yet, the eight ride on the leave-outs run"
+   "updated": "2026-12-18T21:35Z",
+   "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download. Runner, 18 Dec 02:10: f7.18 is out and the capture can ride on any of the f7.18 arms; kept apart from the barycentrics run, whose cold start is heavy already. 18 Dec 17:40: moved up to straight after the leave-outs run (barycentrics and FSR are out, MRL75); no game program is in the private workbench yet, the eight ride on the leave-outs run 21:35: its program save rides on speckle.run-raw-views; this run keeps only VKD3D_SHADER_DUMP_PATH (VKD3D-Proton's SPIR-V of every program), after it."
   },
   {
    "id": "speckle.run-fsr-off",
@@ -586,8 +586,8 @@
     "MRD119"
    ],
    "expect": "The allocator's record x reads (c + 31) / 32, well under the 2,048 cap, and the word after the count reads c; the mismatch log (up to 64 lines) names every other program and fixed place that declares float over an integer view, colour passes included or not, which decides whether the runner's general fix is needed; the census names the first point with bad texels. The picture may not change from fixing the three generators alone (the cap already bounded them). Wrong if the records still read 0x1C00000 + 256 c with the places declared uint",
-   "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point Driver: F7fault1 (gpu.turnip-fault, published and checked); it changes no picture and keeps the pipelines, and a GPU hang then leaves a fault report. The owner asked (18 Dec ~20:40) for a build that logs the GPU addresses of the counter and record buffers: asked of the runner as f7.21 (f7.20 plus a runtime-only bind-address log, matched against F7fault1's fault addresses); if it comes, the run uses f7.21 in place of f7.20.",
-   "updated": "2026-12-18T21:05Z"
+   "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point Driver: F7fault1 (gpu.turnip-fault, published and checked); it changes no picture and keeps the pipelines, and a GPU hang then leaves a fault report. The owner asked (18 Dec ~20:40) for a build that logs the GPU addresses of the counter and record buffers: asked of the runner as f7.21 (f7.20 plus a runtime-only bind-address log, matched against F7fault1's fault addresses); if it comes, the run uses f7.21 in place of f7.20. 21:35: the owner wants all programs saved: the run becomes f7.21 (runner building: f7.20 plus LARP_F7_BIND_VA and a start-up export of programs from the runner's cache of every program the game created) with LARP_F7_SHADER_SAVE_ONLY removed and LARP_SHADER_SAVE, LARP_CARD_TIMES=1 and LARP_F7_MESH_LIVE=1 kept, on F7fault1. Plain DXIL for every exported program is made offline with the runner's own translator (private workbench). VKD3D_SHADER_DUMP_PATH stays for speckle.run-capture.",
+   "updated": "2026-12-18T21:35Z"
   },
   {
    "id": "gpu.turnip-fault",
