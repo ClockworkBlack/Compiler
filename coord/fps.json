@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T01:45Z",
+ "updated": "2026-12-18T02:05Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -29,16 +29,17 @@
     "MRD90",
     "PMD8",
     "PMD9",
-    "PMD16"
+    "PMD16",
+    "PMD19"
    ],
    "expect": "Both work under the runner's Gamescope session with no build; wrong if the meter shows only the app's own counter (then a present timestamp in the runner)",
-   "updated": "2026-12-18T01:45Z",
+   "updated": "2026-12-18T02:05Z",
    "switch": {
     "name": "F7_RUNLOG",
     "value": "1",
     "build": "GameNative F7 (patch 0076); plus the Frame meter's Panel over the game"
    },
-   "next": "The run log ran on the 01:16 UTC run: the world read 0-1.8 frames/s; its 23 fps windows were a menu (PMD16). The frame meter's panel is still untried. Keep F7_RUNLOG=1 on every run"
+   "next": "Run log on the 01:16 and 01:27 UTC runs (both warm, status 3-4): the world read about 1 fps both times; every 16-30 fps window was a menu or loading (PMD16, PMD19). The frame meter's panel is still untried. Keep F7_RUNLOG=1 on every run"
   },
   {
    "id": "pace.perfetto-sched",
