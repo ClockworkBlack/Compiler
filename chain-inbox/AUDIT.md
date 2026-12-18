@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1813; pass: 1813; fail: 0.
+- Staged lines: 1829; pass: 1829; fail: 0.
 - Lines that touch an existing chain line (compare them first): 43.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -89,6 +89,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/24-wrapper-loader-and-console | 5 | 4 | 1 |
 | research/25-gpu-time-on-turnip | 4 | 2 | 1 |
 | research/26-gta-vi-steady-fps | 6 | 7 | 1 |
+| research/27-modding-community | 2 | 3 | 0 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
@@ -119,6 +120,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-15-xstate-fault | 2 | 1 | 0 |
 | chain-inbox/2026-12-16-memory-research | 3 | 0 | 0 |
 | chain-inbox/2026-12-17-shader-census | 3 | 0 | 0 |
+| chain-inbox/2026-12-18-mod-community | 2 | 1 | 0 |
 | chain-inbox/2026-12-18-pace-monitors | 2 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1731 | 1036 | 248 |
+| all | 1735 | 1040 | 248 |
