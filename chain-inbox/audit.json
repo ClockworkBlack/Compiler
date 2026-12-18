@@ -7550,6 +7550,132 @@
    "notes": []
   },
   {
+   "id": "MCD1",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCD2",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MCD3",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCD4",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MCD5",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MCD6",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MCD7",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCD8",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MCD9",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MCD10",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MCL1",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCL2",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCL3",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCL4",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCO1",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCO2",
+   "where": "chain-inbox/2026-12-18-mod-community/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PMD1",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:16",
    "ok": true,
@@ -13289,6 +13415,11 @@
    "needs a label": 7,
    "nothing to fold in": 1
   },
+  "research/27-modding-community": {
+   "ready": 2,
+   "needs a label": 3,
+   "nothing to fold in": 0
+  },
   "research/adreno-830": {
    "ready": 39,
    "needs a label": 179,
@@ -13437,6 +13568,11 @@
   "chain-inbox/2026-12-17-shader-census": {
    "ready": 3,
    "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-18-mod-community": {
+   "ready": 2,
+   "needs a label": 1,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-18-pace-monitors": {
