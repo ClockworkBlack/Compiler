@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T00:12Z",
+ "updated": "2026-12-18T00:26Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -85,16 +85,22 @@
   {
    "id": "pace.thread-waits",
    "kind": "fix",
-   "status": "testing",
+   "status": "ready",
    "owner": "fps",
    "title": "P4: add to app patch 0076's run log, per busy thread, the wait for a core (2nd number of /proc/<tid>/schedstat), major faults (field 12 of /proc/<tid>/stat) and state (field 3); always log the runner's submitting thread",
    "evidence": [
     "PMD8",
+    "PMD15",
     "MRD90"
    ],
-   "expect": "Answers gpu.not-yet-sent on every run with no adb; wrong if Android hides other processes' /proc/<tid>/stat from the app (it already reads schedstat, so most likely not)",
-   "updated": "2026-12-18T00:12Z",
-   "next": "The fps session writes it as an app patch on its branch; the driver session reviews it before any build"
+   "expect": "On the phone the waits read numbers, as 0076 already reads /proc/<tid>/schedstat of Wine's threads; wrong if run and wait read null while top fills (PMO6)",
+   "updated": "2026-12-18T00:26Z",
+   "next": "Driver session: review kit/gamenative/patches/0113 (1.4.28) before any build; checked at the desk: 14 F7MathTest tests, a stand-in type check, a 40 s Linux run",
+   "switch": {
+    "name": "F7_RUNLOG_WATCH",
+    "value": "title-main,larp-list,larp-submit",
+    "build": "GameNative F7 1.4.28 (patch 0113), with F7_RUNLOG=1"
+   }
   },
   {
    "id": "pace.fex-stats",
