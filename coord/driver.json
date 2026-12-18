@@ -162,12 +162,14 @@
     "build": "f7.8+"
    },
    "evidence": [
+    "MRD99",
+    "MRL65",
     "MRO25"
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 3,
    "updated": "2026-12-18T00:14Z",
-   "next": "Now: on f7.15 with speckle.run-generators' switch added if f7.15 is published, else on f7.14 alone"
+   "next": "00:09 UTC attempt void (MRD99): warm, battery 13 %, crashed in the load before the world (MRL65). Again: charged, cool, unplugged, COMPACT alone (CULL off), --stream-budget 3500 kept (2500 met the deadlock check at 23:26)"
   },
   {
    "id": "gpu.run-cull",
