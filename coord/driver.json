@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T02:20Z",
+ "updated": "2026-12-18T02:21Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -436,8 +436,8 @@
     "MRO39",
     "WLD158"
    ],
-   "expect": "'host device: barycentrics emulation emulated=true' in the log; the dots near lights go and the colours settle, at a GPU cost from geometry stages. f7.18's minute line counts the geometry stages made and refused (dropped draws). The guard's count says whether non-finite values reach the end of the frame. Wrong if the dots stay: then speckle.run-leaveouts. F7wake1 is judged apart, from its 'missed wake:' lines (gpu.turnip-wake, the fps session's pace.missed-wake); this run's frame rate counts for neither",
-   "updated": "2026-12-18T02:20Z",
+   "expect": "'host device: barycentrics emulation emulated=true' in the log; the dots near lights go and the colours settle, at a GPU cost from geometry stages. f7.18's minute line counts the geometry stages made and refused (dropped draws). The guard's count says whether bad values reach FSR's colour input and motion vectors (not the final frame or the title's TAAU history); it counts NaN/Inf and also negative and over-65504 texels, so read the line's text, not just non-zero; about 0.1 ms a frame by the runner's estimate. Wrong if the dots stay: then speckle.run-leaveouts. F7wake1 is judged apart, from its 'missed wake:' lines (gpu.turnip-wake, the fps session's pace.missed-wake); this run's frame rate counts for neither",
+   "updated": "2026-12-18T02:21Z",
    "next": "The fps session agrees F7wake1 rides here (it changes waits only, not the picture). If the dots go: speckle.run-driver-bary; if they stay: speckle.run-leaveouts"
   },
   {
