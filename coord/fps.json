@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T00:02Z",
+ "updated": "2026-12-18T00:12Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -21,7 +21,7 @@
   {
    "id": "pace.frame-times",
    "kind": "learn",
-   "status": "open",
+   "status": "ready",
    "owner": "fps",
    "title": "P1: every frame's time in the GTA VI runs. No run of 17 Dec used the app's run log (F7_RUNLOG=1) or the frame meter, which give fps, 1 % low, 99th-percentile frame time and one bar per frame in a Gamescope session; switch both on for every run from now on",
    "evidence": [
@@ -31,17 +31,17 @@
     "PMD9"
    ],
    "expect": "Both work under the runner's Gamescope session with no build; wrong if the meter shows only the app's own counter (then a present timestamp in the runner)",
-   "updated": "2026-12-17T23:58Z",
+   "updated": "2026-12-18T00:12Z",
    "switch": {
     "name": "F7_RUNLOG",
     "value": "1",
     "build": "GameNative F7 (patch 0076); plus the Frame meter's Panel over the game"
    },
-   "next": "Ride on the owner's next run (speckle.run-vt-cap); it costs nothing to build"
+   "next": "F7_RUNLOG=1 rides on the driver's generators run (speckle.run-generators, order 3)"
   },
   {
    "id": "pace.perfetto-sched",
-   "kind": "run",
+   "kind": "learn",
    "status": "ready",
    "owner": "owner",
    "title": "P2: one adb Perfetto trace of a minute in the world, kit/tools/perfetto-pace.cfg, on the Chromebook: what each of the title's threads does in the 'not yet sent' gap (running, waiting for a core, blocked in I/O and where, asleep), plus CPU limits, GPU clock, direct reclaim, kills and temperatures. Never commit the trace",
@@ -53,18 +53,19 @@
    "evidence": [
     "PMD3",
     "PML1",
+    "PML5",
     "MRD83",
-    "MRD90"
+    "MRD90",
+    "MRD97"
    ],
    "expect": "title-main mostly blocked in I/O on swap reads while swap-in is over 100 MB/s; wrong if mostly running (then FEX or the CPU cap) or runnable (then cores). Perfetto names any event Samsung's build will not enable",
-   "next": "Rides on any cool run after the driver's five (it changes no picture); feeds gpu.not-yet-sent",
-   "updated": "2026-12-17T23:58Z",
-   "order": 6
+   "next": "A run of its own; the driver's board keeps the owner's run list (its run 6). Ranked after the GPU-side items since the 23:42 run (PML5)",
+   "updated": "2026-12-18T00:12Z"
   },
   {
    "id": "pace.utrace",
    "kind": "learn",
-   "status": "open",
+   "status": "lead",
    "owner": "driver",
    "title": "P3: Turnip's own GPU timeline (Mesa u_trace): per render pass tiled or sysmem and why, LRZ on or off and why, draws, bins; per dispatch its GPU time. First check the Banners r2 F7mem tree (3ce7068f30) has u_trace with %p file names",
    "switch": {
@@ -78,20 +79,22 @@
     "PML2"
    ],
    "expect": "No build needed (Mesa builds u_trace by default); wrong if the F7mem tree lacks %p or the file never appears (then the variables do not reach the driver)",
-   "updated": "2026-12-17T23:58Z"
+   "updated": "2026-12-18T00:12Z",
+   "next": "The driver session checks that the Banners r2 F7mem tree opens MESA_GPU_TRACEFILE with %p before anything reaches the owner"
   },
   {
    "id": "pace.thread-waits",
    "kind": "fix",
-   "status": "open",
-   "owner": "driver",
+   "status": "testing",
+   "owner": "fps",
    "title": "P4: add to app patch 0076's run log, per busy thread, the wait for a core (2nd number of /proc/<tid>/schedstat), major faults (field 12 of /proc/<tid>/stat) and state (field 3); always log the runner's submitting thread",
    "evidence": [
     "PMD8",
     "MRD90"
    ],
    "expect": "Answers gpu.not-yet-sent on every run with no adb; wrong if Android hides other processes' /proc/<tid>/stat from the app (it already reads schedstat, so most likely not)",
-   "updated": "2026-12-17T23:58Z"
+   "updated": "2026-12-18T00:12Z",
+   "next": "The fps session writes it as an app patch on its branch; the driver session reviews it before any build"
   },
   {
    "id": "pace.fex-stats",
@@ -111,8 +114,8 @@
     "MRD90"
    ],
    "expect": "Most likely no statistics file: FEX's Unix library uses shm_open, which Bionic lacks, and GameNative's bundled FEX archive ships no Unix library; wrong if a fex-<pid>-stats file appears",
-   "updated": "2026-12-18T00:02Z",
-   "next": "One run with FEX_PROFILESTATS=1, then list $PREFIX/lib/wine/*fex* (an app listing: driver session); if absent, a FEX patch writing to a file the run log reads"
+   "updated": "2026-12-18T00:12Z",
+   "next": "The $PREFIX/lib/wine/*fex* listing waits for a run that already needs the owner's hands (not a run of its own); if no Unix library, a FEX patch writing to a file the run log reads"
   },
   {
    "id": "pace.frame-cap",
@@ -148,6 +151,23 @@
     "PMD7"
    ],
    "updated": "2026-12-17T23:58Z"
+  },
+  {
+   "id": "pace.submit-timeline",
+   "kind": "learn",
+   "status": "open",
+   "owner": "driver",
+   "title": "P9: each kernel submit's send time against its start and finish on the GPU, for gpu.not-yet-sent. (a) Turnip 0005's KGSL profiling slots, today logged only around a slow wait, summed every 5 s: send to start, GPU run time, GPU idle between submits. (b) A Turnip with Mesa's perfetto option and MESA_GPU_TRACES=perfetto: vkQueueSubmit beside each render pass on the adb trace's timeline",
+   "evidence": [
+    "PMD12",
+    "PMD13",
+    "PMD14",
+    "PML6",
+    "MRD97"
+   ],
+   "expect": "Early minutes: GPU idle with no submit queued (the title or the runner not sending); after 320 s little idle at all (PML5); wrong if submits wait queued while the GPU idles (then the kernel or KGSL's scheduling)",
+   "next": "Driver session: take, decline or rank against pace.utrace; (a) needs no new kernel interface",
+   "updated": "2026-12-18T00:12Z"
   }
  ]
 }
