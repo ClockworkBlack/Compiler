@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T17:36Z",
+ "updated": "2026-12-18T17:37Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -376,7 +376,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 8,
+   "order": 5,
    "title": "A capture run on runner f7.18: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (folder made first in Download/F7) plus LARP_SHADER_SAVE=D:\\F7\\shaders with no filter (manifest.tsv), LARP_CARD_TIMES=1, LARP_F7_TARGET_WRITERS=1 and LARP_F7_MESH_LIVE=1 (live of declared primitives, log only); load, a minute near lights, one menu, quit; zip both folders for the private workbench; then remove the four variables",
    "switch": {
     "name": "VKD3D_SHADER_DUMP_PATH",
@@ -390,8 +390,8 @@
     "MRD104"
    ],
    "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
-   "updated": "2026-12-18T02:15Z",
-   "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download. Runner, 18 Dec 02:10: f7.18 is out and the capture can ride on any of the f7.18 arms; kept apart from the barycentrics run, whose cold start is heavy already"
+   "updated": "2026-12-18T17:37Z",
+   "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download. Runner, 18 Dec 02:10: f7.18 is out and the capture can ride on any of the f7.18 arms; kept apart from the barycentrics run, whose cold start is heavy already. 18 Dec 17:40: moved up to straight after the leave-outs run (barycentrics and FSR are out, MRL75); no game program is in the private workbench yet, the eight ride on the leave-outs run"
   },
   {
    "id": "speckle.run-fsr-off",
@@ -509,7 +509,7 @@
    "status": "ready",
    "owner": "owner",
    "order": 4,
-   "title": "runner f7.18 (prerelease f7-runner-vodka-legacy-0.8.5-f7.18-run73) on F7wake1: add LARP_F7_RT_RESOLVES=0 and LARP_F7_SSR=0 to the 17:25 run's settings (keep LARP_EMULATE_BARYCENTRICS=1 and LARP_UPSCALER=off, so the start stays warm; LARP_F7_FSR_GUARD counts nothing while FSR is off); charge above half first, then unplugged and cool; screenshots in the yard and in a dark room near lights",
+   "title": "runner f7.18 (prerelease f7-runner-vodka-legacy-0.8.5-f7.18-run73) on F7wake1: add LARP_F7_RT_RESOLVES=0 and LARP_F7_SSR=0 to the 17:25 run's settings (keep LARP_EMULATE_BARYCENTRICS=1 and LARP_UPSCALER=off, so the start stays warm; LARP_F7_FSR_GUARD counts nothing while FSR is off); charge above half first, then unplugged and cool; screenshots in the yard and in a dark room near lights; the eight speckle programs saved on the side: LARP_SHADER_SAVE=D:\\F7\\shaders and LARP_F7_SHADER_SAVE_ONLY=5ff1c28eb25904c0,715da27a0501263f,dd300c5b7ad5fad2,00e6aef268b1ef81,75b2d419d73bf6e6,7f29f243f0128590,b0dacb40e18deaeb,da2fdff4709c3189 (runtime-only from f7.17, 16 small files, no change to the picture or the warm start); zip Download/F7/shaders with the logs",
    "switch": {
     "name": "LARP_F7_RT_RESOLVES",
     "value": "0",
@@ -523,7 +523,7 @@
    ],
    "expect": "The runner counts the dropped resolve and SSR dispatches; the yard and window-lit floors come out clean, as on LumeGX's RX 5700 XT with exact barycentrics and both leave-outs. Wrong if the speckle stays: then speckle.reflection-nan-guard, speckle.spatial-filter-clear and the capture run",
    "next": "Next run (MRO40). The dots stayed with exact barycentrics (MRL75)",
-   "updated": "2026-12-18T17:36Z"
+   "updated": "2026-12-18T17:37Z"
   },
   {
    "id": "speckle.run-fsr-guard",
