@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T01:27Z",
+ "updated": "2026-12-18T01:29Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -170,8 +170,8 @@
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 4,
-   "updated": "2026-12-18T01:27Z",
-   "next": "01:16 UTC run (app 1.4.28, read by the fps session, PMD16-PMD18): compact on with groups:2048 and FSR on, but warm and back to back (status 2 at 30 s, 4 at 250 s, CPU ceilings ~1 GHz, 10.5 GB swap): a function check only, no speed verdict. Compaction's passes took 20-52 ms a frame at status 3 (148-162 at status 4), about the whole raster of 23:42 (28-48 ms): compact pays only if the raster falls by more. Asked the fps session for the raster times and the mesh_emu/f7 counts. Stays on the list for a cool start, after speckle.run-fsr-off"
+   "updated": "2026-12-18T01:29Z",
+   "next": "01:16 run (warm; the fps session's reading of its guest log): compaction compiled and ran (0 drawn the old way), but cost more than the raster in all lines but three (status 3: compact 15-53 ms, raster 5-47; status 4: 148-183 against 105-147), with 47-380 million primitives declared at most per frame and live counts not read back. Asked the runner whether the passes are sized by the declared maximum, and for an append-at-write design or passes over the real output counts. A cool run of the present compact is worth little until that is answered; it stays behind speckle.run-fsr-off"
   },
   {
    "id": "gpu.run-cull",
