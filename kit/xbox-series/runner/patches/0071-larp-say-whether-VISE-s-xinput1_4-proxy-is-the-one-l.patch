@@ -1,0 +1,250 @@
+From 616b41ea501fdc9b27b5512b0f32093e58a68c2d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 22:13:45 +0000
+Subject: [PATCH 71/71] larp: say whether VISE's xinput1_4 proxy is the one
+ loaded; LARP_F7_VISE_ORDER writes Wine's per-program native-first rule (F7,
+ f7.22)
+
+---
+ apps/larp/src/main.rs                    |   2 +
+ apps/larp/src/mods.rs                    | 184 +++++++++++++++++++++++
+ crates/larp-gpu/src/pipeline/manifest.rs |   3 +
+ 3 files changed, 189 insertions(+)
+
+diff --git a/apps/larp/src/main.rs b/apps/larp/src/main.rs
+index 4b41f53..6814f84 100644
+--- a/apps/larp/src/main.rs
++++ b/apps/larp/src/main.rs
+@@ -299,6 +299,8 @@ fn main() -> Result<()> {
+         } => {
+             // Mods load before the title is mapped and started, as LarpCity's do.
+             if execute {
++                // F7 (f7.22): whether VISE's xinput1_4 proxy is the one Wine loaded.
++                mods::report_vise();
+                 mods::start_ultrawide(exe.parent());
+                 mods::load_mods();
+             }
+diff --git a/apps/larp/src/mods.rs b/apps/larp/src/mods.rs
+index 78ce9e1..c075035 100644
+--- a/apps/larp/src/mods.rs
++++ b/apps/larp/src/mods.rs
+@@ -237,6 +237,172 @@ pub fn load_mods() {
+     });
+ }
+ 
++/// F7 (f7.22): what became of VISE's `xinput1_4.dll` proxy beside the
++/// executable. Wine prefers its own builtin `xinput1_4` to a file of that name
++/// in the program's folder unless a load-order rule says native first
++/// (Wine 9.0 `ntdll/unix/loader.c` `load_builtin`: the default order tries the
++/// builtin, and `xinput1_4` has no prefer-native flag), so under GameNative the
++/// proxy is skipped without a word. This says which copy the runner got.
++#[derive(Debug, PartialEq, Eq)]
++enum ViseVerdict {
++    /// No VISE files beside the executable: nothing to say.
++    Absent,
++    /// The proxy is the loaded `xinput1_4` and `vise_core.dll` is in the process.
++    Loaded,
++    /// The proxy is the loaded `xinput1_4` but `vise_core.dll` is not loaded (yet).
++    ProxyOnly,
++    /// The proxy is beside the executable but another `xinput1_4` was loaded.
++    Skipped { wine: bool },
++}
++
++fn vise_verdict(proxy_beside: bool, core_beside: bool, loaded_is_proxy: bool, core_loaded: bool, wine: bool) -> ViseVerdict {
++    if !proxy_beside && !core_beside {
++        ViseVerdict::Absent
++    } else if loaded_is_proxy && core_loaded {
++        ViseVerdict::Loaded
++    } else if loaded_is_proxy {
++        ViseVerdict::ProxyOnly
++    } else {
++        ViseVerdict::Skipped { wine }
++    }
++}
++
++/// Whether `bytes` are VISE's proxy: a PE naming the `vise_core_bootstrap`
++/// export it looks up (the launcher's own check, without running it).
++fn is_vise_proxy(bytes: &[u8]) -> bool {
++    let needle = b"vise_core_bootstrap\0";
++    bytes.starts_with(b"MZ") && bytes.windows(needle.len()).any(|w| w == needle)
++}
++
++#[cfg(windows)]
++mod win {
++    use std::ffi::c_void;
++    #[link(name = "kernel32")]
++    unsafe extern "system" {
++        fn GetModuleHandleW(name: *const u16) -> *mut c_void;
++        fn GetModuleFileNameW(module: *mut c_void, buf: *mut u16, len: u32) -> u32;
++        fn GetProcAddress(module: *mut c_void, name: *const u8) -> *mut c_void;
++    }
++    #[link(name = "advapi32")]
++    unsafe extern "system" {
++        fn RegCreateKeyExW(
++            key: isize, sub: *const u16, reserved: u32, class: *const u16, options: u32, sam: u32,
++            sec: *const c_void, out: *mut isize, disp: *mut u32,
++        ) -> i32;
++        fn RegSetValueExW(key: isize, name: *const u16, reserved: u32, kind: u32, data: *const u8, len: u32) -> i32;
++        fn RegCloseKey(key: isize) -> i32;
++    }
++    fn wide(s: &str) -> Vec<u16> {
++        s.encode_utf16().chain(std::iter::once(0)).collect()
++    }
++    /// The file a loaded module came from, if it is loaded.
++    pub fn module_path(name: &str) -> Option<std::path::PathBuf> {
++        let w = wide(name);
++        // SAFETY: NUL-terminated name; a query only.
++        let h = unsafe { GetModuleHandleW(w.as_ptr()) };
++        if h.is_null() {
++            return None;
++        }
++        let mut buf = vec![0u16; 1024];
++        // SAFETY: the buffer holds `buf.len()` u16s.
++        let n = unsafe { GetModuleFileNameW(h, buf.as_mut_ptr(), buf.len() as u32) } as usize;
++        (n > 0).then(|| std::path::PathBuf::from(String::from_utf16_lossy(&buf[..n.min(buf.len())])))
++    }
++    pub fn under_wine() -> bool {
++        let w = wide("ntdll.dll");
++        // SAFETY: queries only.
++        unsafe {
++            let ntdll = GetModuleHandleW(w.as_ptr());
++            !ntdll.is_null() && !GetProcAddress(ntdll, c"wine_get_version".as_ptr().cast()).is_null()
++        }
++    }
++    /// Writes Wine's per-program rule `HKCU\Software\Wine\AppDefaults\<exe>\DllOverrides`
++    /// `xinput1_4 = native,builtin`, read at the next start of `<exe>` only.
++    pub fn write_app_rule(exe: &str) -> Result<(), i32> {
++        const HKEY_CURRENT_USER: isize = 0x8000_0001u32 as i32 as isize;
++        const KEY_SET_VALUE: u32 = 0x0002;
++        const REG_SZ: u32 = 1;
++        let sub = wide(&format!("Software\\Wine\\AppDefaults\\{exe}\\DllOverrides"));
++        let mut key = 0isize;
++        // SAFETY: valid NUL-terminated strings and out pointers.
++        let r = unsafe {
++            RegCreateKeyExW(HKEY_CURRENT_USER, sub.as_ptr(), 0, std::ptr::null(), 0, KEY_SET_VALUE, std::ptr::null(), &mut key, std::ptr::null_mut())
++        };
++        if r != 0 {
++            return Err(r);
++        }
++        let name = wide("xinput1_4");
++        let value = wide("native,builtin");
++        // SAFETY: `value` is `value.len()` u16s, NUL included, as REG_SZ wants.
++        let r = unsafe { RegSetValueExW(key, name.as_ptr(), 0, REG_SZ, value.as_ptr().cast(), (value.len() * 2) as u32) };
++        // SAFETY: the key opened above.
++        unsafe { RegCloseKey(key) };
++        if r == 0 { Ok(()) } else { Err(r) }
++    }
++}
++
++/// F7 (f7.22): says once at start whether VISE's proxy beside the executable
++/// is the `xinput1_4` the runner got. `LARP_F7_VISE_ORDER=1` (under Wine, when
++/// it was skipped) writes Wine's per-program rule that loads it next time,
++/// for this executable's name only, so GameNative's own overrides and the
++/// container's other programs are untouched; then the runner must be started
++/// again, as `xinput1_4` is loaded before any code of ours runs.
++#[cfg(windows)]
++pub fn report_vise() {
++    let Some(exe) = std::env::current_exe().ok() else { return };
++    let Some(dir) = exe.parent() else { return };
++    let proxy = dir.join("xinput1_4.dll");
++    let proxy_beside = std::fs::read(&proxy).is_ok_and(|b| is_vise_proxy(&b));
++    let core_beside = dir.join("vise_core.dll").is_file();
++    let loaded = win::module_path("xinput1_4.dll");
++    let loaded_is_proxy = loaded.as_ref().is_some_and(|p| {
++        p.file_name().is_some_and(|n| n.eq_ignore_ascii_case("xinput1_4.dll"))
++            && p.parent().is_some_and(|d| d.to_string_lossy().eq_ignore_ascii_case(&dir.to_string_lossy()))
++    });
++    let core_loaded = win::module_path("vise_core.dll").is_some();
++    let wine = win::under_wine();
++    let got = loaded.as_ref().map_or("none".to_string(), |p| p.display().to_string());
++    match vise_verdict(proxy_beside, core_beside, loaded_is_proxy, core_loaded, wine) {
++        ViseVerdict::Absent => {}
++        ViseVerdict::Loaded => {
++            tracing::info!(xinput = %got, "vise: proxy loaded, vise_core.dll in the process");
++            eprintln!("VISE: loaded (xinput1_4 from {got}, vise_core.dll in the process).");
++        }
++        ViseVerdict::ProxyOnly => {
++            tracing::warn!(xinput = %got, core_beside, "vise: proxy loaded, vise_core.dll not loaded yet");
++            eprintln!("VISE: its xinput1_4 proxy loaded ({got}) but vise_core.dll is not in the process yet{}.",
++                if core_beside { "" } else { "; vise_core.dll is missing beside the executable" });
++        }
++        ViseVerdict::Skipped { wine } => {
++            tracing::warn!(xinput = %got, proxy_beside, core_beside, wine, "vise: proxy beside the executable was not loaded");
++            eprintln!("VISE: NOT loaded. The runner got xinput1_4 from {got}, not the proxy beside it{}.",
++                if proxy_beside { "" } else { " (the file there is not VISE's proxy)" });
++            if !(wine && proxy_beside) {
++                return;
++            }
++            let order = std::env::var("LARP_F7_VISE_ORDER").is_ok_and(|v| v.trim() == "1");
++            let name = exe.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
++            if !order {
++                eprintln!("VISE: Wine prefers its own xinput1_4. Set LARP_F7_VISE_ORDER=1 once to give {name} alone a native-first rule, then start it again.");
++                return;
++            }
++            match win::write_app_rule(&name) {
++                Ok(()) => {
++                    tracing::info!(exe = %name, "vise: Wine rule xinput1_4=native,builtin written for this program");
++                    eprintln!("VISE: wrote Wine's rule xinput1_4 = native,builtin for {name} only (AppDefaults). Close and start the runner again; this line should then say VISE: loaded. A WINEDLLOVERRIDES entry for xinput1_4 in the container would still win over it.");
++                }
++                Err(code) => {
++                    tracing::warn!(exe = %name, code, "vise: Wine rule could not be written");
++                    eprintln!("VISE: could not write Wine's rule (registry error {code}).");
++                }
++            }
++        }
++    }
++}
++
++#[cfg(not(windows))]
++pub fn report_vise() {}
++
+ #[cfg(test)]
+ mod tests {
+     use super::{ModEvent, load_folders};
+@@ -282,4 +448,22 @@ mod tests {
+             vec![ModEvent::Failed("m/ViceHook.dll".into(), 126), ModEvent::Loaded("m/x.asi".into())]
+         );
+     }
++
++    #[test]
++    fn f722_vise_verdicts() {
++        use super::{ViseVerdict, vise_verdict};
++        assert_eq!(vise_verdict(false, false, false, false, true), ViseVerdict::Absent);
++        assert_eq!(vise_verdict(true, true, true, true, true), ViseVerdict::Loaded);
++        assert_eq!(vise_verdict(true, true, true, false, true), ViseVerdict::ProxyOnly);
++        assert_eq!(vise_verdict(true, true, false, false, true), ViseVerdict::Skipped { wine: true });
++        assert_eq!(vise_verdict(false, true, false, false, false), ViseVerdict::Skipped { wine: false });
++    }
++
++    #[test]
++    fn f722_vise_proxy_is_known_by_its_bootstrap_name() {
++        use super::is_vise_proxy;
++        assert!(is_vise_proxy(b"MZ....vise_core_bootstrap\0..."));
++        assert!(!is_vise_proxy(b"MZ plain xinput"));
++        assert!(!is_vise_proxy(b"vise_core_bootstrap\0 without MZ"));
++    }
+ }
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index e5bc347..54f94dc 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -265,6 +265,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     // v3.2 (device_workarounds.c) enforces pipeline_library_ignore_spirv for it exactly as for the
+     // dump, so no cached pipeline is reused over the swap, and the override run keeps the warm start.
+     "VKD3D_SHADER_OVERRIDE",
++    // F7 (f7.22 VISE): a Wine load-order rule for xinput1_4, written once; no pipeline is described by it.
++    "LARP_F7_VISE_ORDER",
+     // F7 (f7.18c FSR guard): a pass of our own around FSR's dispatch, compiled at run time, and
+     // the FSR version the runtime is asked for; no translated pipeline is described by either.
+     "LARP_F7_FSR_GUARD",
+@@ -859,6 +861,7 @@ mod tests {
+             "LARP_SHADER_SAVE", "LARP_F7_SHADER_SAVE_ONLY",
+             "VKD3D_SHADER_DUMP_PATH", // F7 (f7.18 capture): VKD3D-Proton's dump, files only.
+             "VKD3D_SHADER_OVERRIDE", // F7 (f7.22 override): files only, ignore_spirv enforced as for the dump.
++            "LARP_F7_VISE_ORDER", // F7 (f7.22 VISE): a registry rule for xinput1_4 only.
+             // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
+             "LARP_F7_FSR_GUARD", "LARP_F7_FSR_VERSION",
+             "LARP_F7_RT_RESOLVES", "LARP_F7_SSR", // F7 (f7.18d left out): compute programs only.
+-- 
+2.43.0
+

@@ -1,0 +1,36 @@
+From 9e729e6f86bd1795ada4d12fef0f0b43dd3268ed Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 21:55:34 +0000
+Subject: [PATCH 70/71] manifest: VKD3D-Proton's shader override keeps the warm
+ start (F7, f7.22)
+
+---
+ crates/larp-gpu/src/pipeline/manifest.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 98e0b72..e5bc347 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -261,6 +261,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     // VKD3D-Proton compiles every program again from its DXIL whatever the manifest passes
+     // over, so the dump still holds every program, and a capture run keeps the warm start.
+     "VKD3D_SHADER_DUMP_PATH",
++    // F7 (f7.22 override): VKD3D_SHADER_OVERRIDE swaps one program's SPIR-V from files. VKD3D-Proton
++    // v3.2 (device_workarounds.c) enforces pipeline_library_ignore_spirv for it exactly as for the
++    // dump, so no cached pipeline is reused over the swap, and the override run keeps the warm start.
++    "VKD3D_SHADER_OVERRIDE",
+     // F7 (f7.18c FSR guard): a pass of our own around FSR's dispatch, compiled at run time, and
+     // the FSR version the runtime is asked for; no translated pipeline is described by either.
+     "LARP_F7_FSR_GUARD",
+@@ -854,6 +858,7 @@ mod tests {
+             // F7 (f7.17 save): writes files only.
+             "LARP_SHADER_SAVE", "LARP_F7_SHADER_SAVE_ONLY",
+             "VKD3D_SHADER_DUMP_PATH", // F7 (f7.18 capture): VKD3D-Proton's dump, files only.
++            "VKD3D_SHADER_OVERRIDE", // F7 (f7.22 override): files only, ignore_spirv enforced as for the dump.
+             // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
+             "LARP_F7_FSR_GUARD", "LARP_F7_FSR_VERSION",
+             "LARP_F7_RT_RESOLVES", "LARP_F7_SSR", // F7 (f7.18d left out): compute programs only.
+-- 
+2.43.0
+

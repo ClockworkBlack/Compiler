@@ -5309,211 +5309,220 @@
    ]
   },
   {
-   "id": "WLL1",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:186",
+   "id": "WLD165",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:181",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [
+    "no link named"
+   ]
   },
   {
-   "id": "WLL2",
+   "id": "WLL1",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:187",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL3",
+   "id": "WLL2",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:188",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL4",
+   "id": "WLL3",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:189",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL5",
+   "id": "WLL4",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:190",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL6",
+   "id": "WLL5",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:191",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL7",
+   "id": "WLL6",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:192",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL8",
+   "id": "WLL7",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:193",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL9",
+   "id": "WLL8",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:194",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL10",
+   "id": "WLL9",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:195",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL11",
+   "id": "WLL10",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:196",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL12",
+   "id": "WLL11",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:197",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL13",
+   "id": "WLL12",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:198",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL14",
+   "id": "WLL13",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:199",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL15",
+   "id": "WLL14",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:200",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL16",
+   "id": "WLL15",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:201",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL17",
+   "id": "WLL16",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:202",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL18",
+   "id": "WLL17",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:203",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL19",
+   "id": "WLL18",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:204",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL20",
+   "id": "WLL19",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:205",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL21",
+   "id": "WLL20",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:206",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL22",
+   "id": "WLL21",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:207",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL23",
+   "id": "WLL22",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:208",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL24",
+   "id": "WLL23",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:209",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL25",
+   "id": "WLL24",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:210",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL26",
+   "id": "WLL25",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:211",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL27",
+   "id": "WLL26",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:212",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL28",
+   "id": "WLL27",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:213",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL29",
+   "id": "WLL28",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:214",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL30",
+   "id": "WLL29",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:215",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WLL30",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:216",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5522,133 +5531,133 @@
   },
   {
    "id": "WLL31",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:216",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "WLL32",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:217",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL33",
+   "id": "WLL32",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:218",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL34",
+   "id": "WLL33",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:219",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL35",
+   "id": "WLL34",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:220",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL36",
+   "id": "WLL35",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:221",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL37",
+   "id": "WLL36",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:222",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL38",
+   "id": "WLL37",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:223",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL39",
+   "id": "WLL38",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:224",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL40",
+   "id": "WLL39",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:225",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL42",
+   "id": "WLL40",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:226",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL43",
+   "id": "WLL42",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:227",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL44",
+   "id": "WLL43",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:228",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL45",
+   "id": "WLL44",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:229",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL46",
+   "id": "WLL45",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:230",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL47",
+   "id": "WLL46",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:231",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL48",
+   "id": "WLL47",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:232",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL49",
+   "id": "WLL48",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:233",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL50",
+   "id": "WLL49",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:234",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WLL50",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:235",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5657,392 +5666,392 @@
   },
   {
    "id": "WLL51",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:235",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "WLL52",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:236",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLL53",
+   "id": "WLL52",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:237",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO1",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:243",
+   "id": "WLL53",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:238",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO2",
+   "id": "WLO1",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:244",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO3",
+   "id": "WLO2",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:245",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO4",
+   "id": "WLO3",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:246",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO5",
+   "id": "WLO4",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:247",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO6",
+   "id": "WLO5",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:248",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO7",
+   "id": "WLO6",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:249",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO8",
+   "id": "WLO7",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:250",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO9",
+   "id": "WLO8",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:251",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO10",
+   "id": "WLO9",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:252",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO11",
+   "id": "WLO10",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:253",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO12",
+   "id": "WLO11",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:254",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO13",
+   "id": "WLO12",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:255",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO14",
+   "id": "WLO13",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:256",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO15",
+   "id": "WLO14",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:257",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO16",
+   "id": "WLO15",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:258",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO17",
+   "id": "WLO16",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:259",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO18",
+   "id": "WLO17",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:260",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO19",
+   "id": "WLO18",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:261",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO20",
+   "id": "WLO19",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:262",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO21",
+   "id": "WLO20",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:263",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO22",
+   "id": "WLO21",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:264",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO23",
+   "id": "WLO22",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:265",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO24",
+   "id": "WLO23",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:266",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO25",
+   "id": "WLO24",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:267",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO26",
+   "id": "WLO25",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:268",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO27",
+   "id": "WLO26",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:269",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO28",
+   "id": "WLO27",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:270",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO29",
+   "id": "WLO28",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:271",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO30",
+   "id": "WLO29",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:272",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO33",
+   "id": "WLO30",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:273",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO34",
+   "id": "WLO33",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:274",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO35",
+   "id": "WLO34",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:275",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO36",
+   "id": "WLO35",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:276",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO37",
+   "id": "WLO36",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:277",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO38",
+   "id": "WLO37",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:278",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO39",
+   "id": "WLO38",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:279",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO40",
+   "id": "WLO39",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:280",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO41",
+   "id": "WLO40",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:281",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO42",
+   "id": "WLO41",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:282",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO43",
+   "id": "WLO42",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:283",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO44",
+   "id": "WLO43",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:284",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO45",
+   "id": "WLO44",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:285",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO46",
+   "id": "WLO45",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:286",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO47",
+   "id": "WLO46",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:287",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO48",
+   "id": "WLO47",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:288",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO49",
+   "id": "WLO48",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:289",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO50",
+   "id": "WLO49",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:290",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO51",
+   "id": "WLO50",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:291",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO52",
+   "id": "WLO51",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:292",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO53",
+   "id": "WLO52",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:293",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO54",
+   "id": "WLO53",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:294",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "WLO55",
+   "id": "WLO54",
    "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:295",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WLO55",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:296",
    "ok": true,
    "problems": [],
    "notes": []
