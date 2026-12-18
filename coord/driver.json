@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T02:15Z",
+ "updated": "2026-12-18T02:20Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -396,23 +396,25 @@
   {
    "id": "speckle.run-fsr-off",
    "kind": "run",
-   "status": "ready",
+   "status": "done",
    "owner": "owner",
    "order": 6,
    "title": "f7.17 (sha256 36e9dbf0…272b): the upscaler off by the line upscaler=off in A:\\vodka-data\\7952987A\\settings.ini (not the LARP_UPSCALER variable, which re-keys the warm manifest and costs two cold starts), all else as the 01:01 run: groups:2048 on the two virtual-table programs kept (a speed setting now), LARP_F7_PROGRAM_INFO and the eight-hash save kept, no mesh switches, --stream-budget 2500; screenshots near lights and of a wide view; take the line out again after",
    "evidence": [
-    "MRO34",
+    "MRD115",
     "MRL69",
+    "MRL73",
+    "MRO34",
     "WLD156"
    ],
    "expect": "The dots go and the colours look normal if FSR spreads a non-finite input (MRL69); fps falls (more pixels), so only the picture is judged. Wrong if the dots stay: then the reflection guard is next. Check: no 'FidelityFX upscaler context made' line in the guest log",
-   "updated": "2026-12-18T02:15Z",
+   "updated": "2026-12-18T02:20Z",
    "switch": {
     "name": "settings.ini upscaler",
     "value": "off",
     "build": "f7.17"
    },
-   "next": "After speckle.run-fsr-guard in the runner's order: FSR off altogether, if the scrub does not clear the dots. Runner, 18 Dec 01:31: settings.ini lines do not enter the warm-manifest identity, so this keeps the warm start. Run it on f7.18 and F7wake1 like the others"
+   "next": "Answered by the 01:27 UTC run of 18 Dec (f7.15, LARP_UPSCALER=off, no FidelityFX context made): the owner, 18 Dec: the same dots and colours (MRD115). FSR is not the cause (MRL73)"
   },
   {
    "id": "speckle.run-barycentrics",
@@ -420,21 +422,22 @@
    "status": "ready",
    "owner": "owner",
    "order": 3,
-   "title": "runner f7.18 (prerelease f7-runner-vodka-legacy-0.8.5-f7.18-run73, vodka-legacy.exe SHA-256 6d831e6e…3a09) and driver F7wake1: download Turnip-v27.0.0-20261215-r2-Banners-AIO-F7wake1.zip from prerelease f7-turnip-v27.0.0-20261215-r2-F7wake1-run49 (SHA-256 929d43f8…6083), GameNative Settings › Emulation › Driver Manager › Import ZIP, then the game's menu › Edit container › Graphics › Graphics Driver Version › Banners-AIO (all SoC) v27.0.0-20261215-r2-F7wake1 (keeps the pipelines; leave TU_F7_BARYCENTRIC unset); cool start: LARP_EMULATE_BARYCENTRICS=1 added, all else as the 01:01 run (FSR on, groups:2048, PROGRAM_INFO and the eight-hash save kept, no mesh switches, --stream-budget 2500); screenshots near lights and of a wide view. First start cold once (the warm manifest re-keys for the barycentrics switch)",
+   "title": "runner f7.18 (prerelease f7-runner-vodka-legacy-0.8.5-f7.18-run73, vodka-legacy.exe SHA-256 6d831e6e…3a09) and driver F7wake1: download Turnip-v27.0.0-20261215-r2-Banners-AIO-F7wake1.zip from prerelease f7-turnip-v27.0.0-20261215-r2-F7wake1-run49 (SHA-256 929d43f8…6083), GameNative Settings › Emulation › Driver Manager › Import ZIP, then the game's menu › Edit container › Graphics › Graphics Driver Version › Banners-AIO (all SoC) v27.0.0-20261215-r2-F7wake1 (keeps the pipelines; leave TU_F7_BARYCENTRIC unset); cool start: LARP_EMULATE_BARYCENTRICS=1 and LARP_F7_FSR_GUARD=count added (the guard only counts and keeps the warm start), all else as the 01:01 run (FSR on, groups:2048, PROGRAM_INFO and the eight-hash save kept, no mesh switches, --stream-budget 2500); screenshots near lights and of a wide view. First start cold once (the warm manifest re-keys for the barycentrics switch)",
    "switch": {
     "name": "LARP_EMULATE_BARYCENTRICS",
     "value": "1",
     "build": "f7.18"
    },
    "evidence": [
-    "MRO35",
-    "MRL70",
     "MRD106",
-    "WLD158",
-    "MRO39"
+    "MRL70",
+    "MRL73",
+    "MRO35",
+    "MRO39",
+    "WLD158"
    ],
-   "expect": "'host device: barycentrics emulation emulated=true' in the log; the dots near lights go and the colours settle, at a GPU cost from geometry stages. f7.18's minute line counts the geometry stages made and refused (dropped draws). Wrong if the dots stay: then speckle.run-leaveouts. F7wake1 is judged apart, from its 'missed wake:' lines (gpu.turnip-wake, the fps session's pace.missed-wake); this run's frame rate counts for neither",
-   "updated": "2026-12-18T02:15Z",
+   "expect": "'host device: barycentrics emulation emulated=true' in the log; the dots near lights go and the colours settle, at a GPU cost from geometry stages. f7.18's minute line counts the geometry stages made and refused (dropped draws). The guard's count says whether non-finite values reach the end of the frame. Wrong if the dots stay: then speckle.run-leaveouts. F7wake1 is judged apart, from its 'missed wake:' lines (gpu.turnip-wake, the fps session's pace.missed-wake); this run's frame rate counts for neither",
+   "updated": "2026-12-18T02:20Z",
    "next": "The fps session agrees F7wake1 rides here (it changes waits only, not the picture). If the dots go: speckle.run-driver-bary; if they stay: speckle.run-leaveouts"
   },
   {
@@ -503,17 +506,18 @@
     "build": "f7.18"
    },
    "evidence": [
-    "WLD158",
-    "MRL70"
+    "MRL70",
+    "MRL73",
+    "WLD158"
    ],
-   "expect": "Window-lit floors clean, as on LumeGX's RX 5700 XT with exact barycentrics and the two leave-outs; the runner counts the dropped resolve and SSR dispatches. The FSR guard line counts non-finite texels reaching FSR. Wrong if the dots stay with both left out: then the guard's count decides (speckle.run-fsr-guard)",
+   "expect": "Window-lit floors clean, as on LumeGX's RX 5700 XT with exact barycentrics and the two leave-outs; the runner counts the dropped resolve and SSR dispatches; the guard's count beside the barycentrics run's. Wrong if the dots stay with both left out: then the title's own passes are next (speckle.reflection-nan-guard, speckle.spatial-filter-clear), the guard's count saying whether to look for non-finite values (non-zero) or finite wrong values (zero)",
    "next": "Suggested by the runner session (18 Dec 02:10); waits on speckle.run-barycentrics",
-   "updated": "2026-12-18T02:15Z"
+   "updated": "2026-12-18T02:20Z"
   },
   {
    "id": "speckle.run-fsr-guard",
    "kind": "run",
-   "status": "open",
+   "status": "out",
    "owner": "owner",
    "order": 5,
    "title": "Only if speckle.run-leaveouts' guard counted non-finite texels: as that run with LARP_F7_FSR_GUARD=1 (scrub them before FSR); runner f7.18 (prerelease f7-runner-vodka-legacy-0.8.5-f7.18-run73, vodka-legacy.exe SHA-256 6d831e6e…3a09) on F7wake1",
@@ -523,12 +527,14 @@
     "build": "f7.18"
    },
    "evidence": [
-    "WLD156",
-    "MRL69"
+    "MRD115",
+    "MRL69",
+    "MRL73",
+    "WLD156"
    ],
    "expect": "The lasting dots and the magenta tint go if FSR spreads non-finite input. Wrong if they stay: then speckle.run-fsr-off (FSR out altogether)",
-   "next": "Waits on speckle.run-leaveouts",
-   "updated": "2026-12-18T02:15Z"
+   "next": "Dropped: with FSR out altogether the dots and the tint stayed (MRD115), so scrubbing FSR's input cannot remove them (MRL73)",
+   "updated": "2026-12-18T02:20Z"
   }
  ]
 }
