@@ -14,6 +14,7 @@
 | `patches/0009-tu-say-whether-each-compute-pipeline-s-shader-was-lo.patch` | Mesa `src/freedreno/vulkan`: for each compute pipeline, whether its shader came from memory, from Mesa's disk cache or from a compile (with the time); the disk cache's state at the first one; after a compile of 500 ms or more, waits for the disk write and checks the file is there. Logging, plus that wait; no cache key changes; **not run on a device** |
 | `patches/0012-tu-kgsl-wait-in-slices-and-read-the-retired-timestam.patch` | Mesa `src/freedreno/vulkan/tu_knl_kgsl.cc`: kernel waits on a timestamp in slices of `TU_F7_WAIT_SLICE_MS` (16 ms; 0 = stock), reading the retired timestamp after each, so a wake-up the kernel misses costs one slice, not seconds; each one found is a `missed wake:` line in `turnip-memory.log`. **Not run on a device** |
 | `patches/0013-tu-kgsl-read-KGSL-s-fault-report-at-a-device-loss-F7.patch` | Mesa `src/freedreno/vulkan/tu_knl_kgsl.cc`: creates each GPU context with KGSL's fault-info flag (`TU_F7_FAULT_INFO=0` leaves it out) and, at a device loss, writes `fault report:` lines to `turnip-memory.log`: each GPU page fault KGSL kept (address, read or write, kind, the buffer it falls in) or that there was none, and KGSL's reset status; also a `missed wake 5 s:` summary line. **Not run on a device** |
+| `patches/0014-tu-name-a-shader-made-at-a-freed-shader-s-address-F7.patch` | Mesa `src/freedreno/vulkan/tu_shader.cc`: patch 0008's name line no longer skips a shader made at the address of one already freed (a shader leaves the named set when it is freed). Logging only. **Not run on a device** |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
 
@@ -287,3 +288,8 @@ Install it by hand: GameNative **Settings › Emulation › Driver Manager › I
 - the library holds `fault report`, `TU_F7_FAULT_INFO`, the `missed wake` 5 s line and `TU_F7_WAIT_SLICE_MS`.
 
 Install it by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7fault1**. Leave `TU_F7_BARYCENTRIC` unset. It replaces F7wake1. **Not run on the phone.** Run 50, a push build without the pin, was cancelled.
+
+## Patch 0014: a shader made at a freed shader's address keeps its name line (18 Dec, not run on the phone)
+
+At 17:43 one pixel shader had an upload line and no name line. Patch 0008 kept a set of every shader it had named, by address, and never took a shader out when it was freed, so a new shader built at the same address was skipped (the frame-pacing session's guess, confirmed by reading the code). Each shader now leaves the set when Turnip frees it. Logging only: no change to the picture, and the build pins F7spill1's ID, so the pipelines stay. This build is F7fault1 plus this fix.
+
