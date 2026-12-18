@@ -1,0 +1,675 @@
+From ef7e211641e55b4396645d8f69d85e69ef3af9c4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:08:42 +0000
+Subject: [PATCH 46/54] pipeline, f7programs, root: the shader save writes
+ every program at its pipeline's creation, with a manifest beside the files
+ (F7)
+
+`LARP_SHADER_SAVE` wrote a program at its first translation, and the
+translation is lazy, so a program created and never used was never saved.
+Each program of a pipeline the title creates is now written as it gave it
+(`.cdxil`) at the creation, used or not; the `.dxil` is still written at
+the first translation, and each file once a run (a set of hashes per kind).
+`<dir>/manifest.tsv` is appended to, a line per program and event (hash,
+stage, debug name, the two files' bytes, VKD3D-Proton's fnv1 of the
+container the host is handed, the title's root signature by the BLAKE3 of
+its serialized form); a reader takes the last line of each hash. No new
+variable; no pipeline key or cache identity changes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7programs.rs        | 432 ++++++++++++++++++++++-
+ crates/larp-gpu/src/pipeline.rs          |  71 +++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   2 +
+ crates/larp-gpu/src/root.rs              |  18 +
+ 4 files changed, 498 insertions(+), 25 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index fe265cd..1f7ad39 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -161,6 +161,18 @@
+ //! Whether a record was in fact cut the layer cannot say (the clamp runs
+ //! on the card); `LARP_F7_PROGRAM_INFO` says what a record asks.
+ //!
++//! **`LARP_SHADER_SAVE=<dir>`** (f7.17, f7.18 save): the code of every
++//! program a pipeline the title creates has, for reading offline. Each is
++//! written as the title gave it (`<hash>.<stage>.cdxil`) when the first
++//! pipeline that has it is created, whether it is ever used or not, and as
++//! translated (`<hash>.<stage>.dxil`) at its first translation (translation
++//! is lazy: at first use, or at creation where the warm manifest misses).
++//! Each file is written once a run. `<dir>/manifest.tsv` gains a line per
++//! program and event, a program's last line saying all that is known of it
++//! ([`SAVE_HEADER`]). `LARP_F7_SHADER_SAVE_ONLY=<hash>[,<hash>...]` keeps
++//! the save to those programs ([`save_wanted`]). Neither variable is part
++//! of the warm manifest's identity: the save changes no translation.
++//!
+ //! The parts that reckon and format are apart from the parts that read the
+ //! host, so that they can be tested (the crate builds only for Windows).
+ 
+@@ -225,14 +237,25 @@ fn parse_save_only(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
+ /// some; none where that is not understood (said once), so a typo never
+ /// writes thousands of files.
+ pub(crate) fn save_wanted(hash: &str) -> bool {
++    match save_only() {
++        Ok(None) => true,
++        Ok(Some(named)) => u64::from_str_radix(hash, 16).is_ok_and(|h| named.contains(&h)),
++        Err(()) => false,
++    }
++}
++
++/// `LARP_F7_SHADER_SAVE_ONLY` as read once ([`parse_save_only`]); `Err`:
++/// not understood.
++fn save_only() -> &'static Result<Option<Vec<u64>>, ()> {
+     static ONLY: OnceLock<Result<Option<Vec<u64>>, ()>> = OnceLock::new();
+-    let only = ONLY.get_or_init(|| match parse_save_only(variable("LARP_F7_SHADER_SAVE_ONLY").as_deref()) {
++    ONLY.get_or_init(|| match parse_save_only(variable("LARP_F7_SHADER_SAVE_ONLY").as_deref()) {
+         Ok(None) => Ok(None),
+         Ok(Some(named)) => {
+             tracing::info!(
+                 programs = named.len(),
+                 "shader save: LARP_SHADER_SAVE writes only the programs LARP_F7_SHADER_SAVE_ONLY names, each as the \
+-                 title gave it (.cdxil) and as translated (.dxil), at its first translation"
++                 title gave it (.cdxil) when a pipeline that has it is created, and as translated (.dxil) at its \
++                 first translation"
+             );
+             Ok(Some(named))
+         }
+@@ -243,12 +266,332 @@ pub(crate) fn save_wanted(hash: &str) -> bool {
+             );
+             Err(())
+         }
++    })
++}
++
++/// F7 (f7.18 save): the folder `LARP_SHADER_SAVE` names, read once; `None`:
++/// unset, and nothing is saved (each hook is then this one read).
++pub(crate) fn save_dir() -> Option<&'static std::path::Path> {
++    static DIR: OnceLock<Option<std::path::PathBuf>> = OnceLock::new();
++    DIR.get_or_init(|| std::env::var_os("LARP_SHADER_SAVE").map(std::path::PathBuf::from)).as_deref()
++}
++
++/// F7 (f7.18 save): whether the program `hash` is saved: `LARP_SHADER_SAVE`
++/// is set and [`save_wanted`] takes it.
++pub(crate) fn saving(hash: &str) -> bool {
++    save_dir().is_some() && save_wanted(hash)
++}
++
++/// F7 (f7.18 save): a program's debug name for the manifest: the name its
++/// `ILDN` part carries ([`ildn_name`]), else the first one with its stage's
++/// prefix found in its bytes ([`name_in`], [`name_prefix`]), else `-`.
++pub(crate) fn debug_name(container: &[u8], stage: &str) -> String {
++    use larp_shader::{Container, FourCC};
++    Container::parse(container)
++        .ok()
++        .and_then(|c| c.part(FourCC::ILDN).and_then(|p| ildn_name(p.data)))
++        .or_else(|| name_in(container, name_prefix(stage)))
++        .unwrap_or_else(|| "-".to_owned())
++}
++
++/// F7 (f7.18 save): the first line of `<LARP_SHADER_SAVE>/manifest.tsv`,
++/// its columns separated by tabs. The file is only ever appended to: its
++/// first line where it is new, then a line for each thing a run learns of
++/// a program, every line saying all that is known of it then: when a
++/// pipeline that has it is first created (its name, the container's bytes,
++/// the root signature), when its root signature is first known if that
++/// came later, and when it is translated (the translation's bytes, the
++/// host's hash). So one program has several lines, in a run and across
++/// runs into the same folder, and **a reader takes the last line of each
++/// hash**. `-`: not known. The columns:
++/// - `hash`, `stage`: as the log names the program, and its files'
++///   names (`<hash>.<stage>.cdxil`, `<hash>.<stage>.dxil`);
++/// - `name`: its debug name ([`debug_name`]);
++/// - `cdxil_bytes`: the container as the title gave it, the `.cdxil`;
++/// - `dxil_bytes`: the translator's host DXIL, the `.dxil`, once
++///   translated (`-` until then, and where it does not translate);
++/// - `host_fnv1`: [`fnv1`] of the container the host is handed for the
++///   program, as `LARP_F7_PROGRAM_INFO` says it: the translation's, or the
++///   replacement's (`crate::shader_replace`) where one is used, whose bytes
++///   are then not the `.dxil`'s; the program's own, not a pixel program's
++///   quad mask variant;
++/// - `root_signature`: the root signature the title created the program's
++///   pipeline with: the first 16 hex digits of BLAKE3 of the serialized
++///   form it passed to `CreateRootSignature` (`crate::root::f7_hash`), from
++///   the first creation that names one; a program in pipelines of several
++///   root signatures says that first one. The host's own root signature is
++///   made later, per host pipeline, from the translations.
++pub(crate) const SAVE_HEADER: &str = "hash\tstage\tname\tcdxil_bytes\tdxil_bytes\thost_fnv1\troot_signature";
++
++/// F7 (f7.18 save): what the manifest knows of a program ([`SAVE_HEADER`]).
++#[derive(Debug, Clone, PartialEq, Eq)]
++struct SaveRow {
++    stage: &'static str,
++    name: String,
++    cdxil_bytes: usize,
++    dxil_bytes: Option<usize>,
++    host_fnv1: Option<u64>,
++    root: Option<u64>,
++}
++
++/// F7 (f7.18 save): a manifest line of the program `hash`, its newline
++/// included; a name is never empty and has no tab nor line break.
++fn save_line(hash: u64, row: &SaveRow) -> String {
++    let or_dash = |v: Option<String>| v.unwrap_or_else(|| "-".to_owned());
++    let mut name: String = row.name.chars().map(|c| if c.is_control() { '_' } else { c }).collect();
++    if name.is_empty() {
++        name.push('-');
++    }
++    format!(
++        "{hash:016x}\t{}\t{name}\t{}\t{}\t{}\t{}\n",
++        row.stage,
++        row.cdxil_bytes,
++        or_dash(row.dxil_bytes.map(|b| b.to_string())),
++        or_dash(row.host_fnv1.map(|h| format!("{h:016x}"))),
++        or_dash(row.root.map(|h| format!("{h:016x}"))),
++    )
++}
++
++/// F7 (f7.18 save): the files written of a program.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum SaveKind {
++    Cdxil,
++    Dxil,
++}
++
++/// F7 (f7.18 save): what a run has saved: by kind, the programs whose file
++/// is written (each file once a run, whatever becomes of the program's
++/// shader object: one the caches let go and make again is not written
++/// again), and each program's manifest row.
++#[derive(Debug, Default)]
++struct SaveBook {
++    cdxil: std::collections::HashSet<u64>,
++    dxil: std::collections::HashSet<u64>,
++    rows: std::collections::HashMap<u64, SaveRow>,
++}
++
++impl SaveBook {
++    /// Whether the `kind` file of `hash` is still to be written; from now
++    /// it counts as written.
++    fn first(&mut self, kind: SaveKind, hash: u64) -> bool {
++        match kind {
++            SaveKind::Cdxil => self.cdxil.insert(hash),
++            SaveKind::Dxil => self.dxil.insert(hash),
++        }
++    }
++
++    /// A pipeline that has the program `hash` is created: its row, where it
++    /// is new or its root signature is first known; `None`: nothing new.
++    fn created(
++        &mut self, hash: u64, stage: &'static str, cdxil_bytes: usize, root: Option<u64>, name: impl FnOnce() -> String,
++    ) -> Option<&SaveRow> {
++        use std::collections::hash_map::Entry;
++        match self.rows.entry(hash) {
++            Entry::Vacant(e) => {
++                Some(e.insert(SaveRow { stage, name: name(), cdxil_bytes, dxil_bytes: None, host_fnv1: None, root }))
++            }
++            Entry::Occupied(e) => {
++                let row = e.into_mut();
++                if row.root.is_some() || root.is_none() {
++                    return None;
++                }
++                row.root = root;
++                Some(row)
++            }
++        }
++    }
++
++    /// The program `hash` is translated: its row, where it is new or the
++    /// translation's bytes or the host's hash change; `None`: nothing new.
++    fn translated(
++        &mut self, hash: u64, stage: &'static str, cdxil_bytes: usize, dxil_bytes: Option<usize>, host_fnv1: Option<u64>,
++        name: impl FnOnce() -> String,
++    ) -> Option<&SaveRow> {
++        use std::collections::hash_map::Entry;
++        match self.rows.entry(hash) {
++            Entry::Vacant(e) => {
++                Some(e.insert(SaveRow { stage, name: name(), cdxil_bytes, dxil_bytes, host_fnv1, root: None }))
++            }
++            Entry::Occupied(e) => {
++                let row = e.into_mut();
++                let new = (dxil_bytes.is_some() && dxil_bytes != row.dxil_bytes)
++                    || (host_fnv1.is_some() && host_fnv1 != row.host_fnv1);
++                if !new {
++                    return None;
++                }
++                row.dxil_bytes = dxil_bytes.or(row.dxil_bytes);
++                row.host_fnv1 = host_fnv1.or(row.host_fnv1);
++                Some(row)
++            }
++        }
++    }
++}
++
++/// F7 (f7.18 save): a run's [`SaveBook`] and its manifest, opened to append
++/// at the first event (`None` in it: it could not be opened, said once).
++struct SaveState {
++    book: SaveBook,
++    manifest: Option<std::fs::File>,
++}
++
++static SAVE: Mutex<Option<SaveState>> = Mutex::new(None);
++
++/// F7 (f7.18 save): a file of the save not written, said once a run; the
++/// save goes on.
++fn save_failed(path: &std::path::Path, e: &std::io::Error) {
++    static SAID: AtomicBool = AtomicBool::new(false);
++    if !SAID.swap(true, Ordering::Relaxed) {
++        tracing::warn!(
++            path = %path.display(),
++            error = %e,
++            "shader save: a file could not be written; the save goes on, and later failures are not said (f7.18 save)"
++        );
++    }
++}
++
++/// F7 (f7.18 save): `f` with the run's save state, made at the first event:
++/// the folder made, the manifest opened to append, its header written where
++/// it is new, and the save said once.
++fn with_save<R>(dir: &std::path::Path, f: impl FnOnce(&mut SaveState) -> R) -> R {
++    use std::io::Write as _;
++    let mut state = SAVE.lock().unwrap_or_else(|e| e.into_inner());
++    let state = state.get_or_insert_with(|| {
++        let _ = std::fs::create_dir_all(dir);
++        let path = dir.join("manifest.tsv");
++        let manifest = std::fs::OpenOptions::new().create(true).append(true).open(&path).and_then(|mut file| {
++            let new = file.metadata()?.len() == 0;
++            if new {
++                file.write_all(format!("{SAVE_HEADER}\n").as_bytes())?;
++            }
++            Ok((file, new))
++        });
++        let which = match save_only() {
++            Ok(Some(named)) => format!("only the {} programs LARP_F7_SHADER_SAVE_ONLY names", named.len()),
++            _ => "every program".to_owned(),
++        };
++        let manifest = match manifest {
++            Ok((file, new)) => {
++                tracing::info!(
++                    folder = %dir.display(),
++                    saved = %which,
++                    manifest = %path.display(),
++                    "shader save (f7.18): each program of a pipeline the title creates is written as it gave it \
++                     (<hash>.<stage>.cdxil) at the creation, used or not, and as translated (<hash>.<stage>.dxil) at \
++                     its first translation, each file once a run; manifest.tsv {} a line per program and event (a \
++                     reader takes the last line of each hash)",
++                    if new { "is new and gets" } else { "is kept and gets" }
++                );
++                Some(file)
++            }
++            Err(e) => {
++                tracing::info!(
++                    folder = %dir.display(),
++                    saved = %which,
++                    "shader save (f7.18): programs are written as the title gave them (.cdxil) at their pipeline's \
++                     creation and as translated (.dxil) at their first translation; no manifest.tsv"
++                );
++                save_failed(&path, &e);
++                None
++            }
++        };
++        SaveState { book: SaveBook::default(), manifest }
+     });
+-    match only {
+-        Ok(None) => true,
+-        Ok(Some(named)) => u64::from_str_radix(hash, 16).is_ok_and(|h| named.contains(&h)),
+-        Err(()) => false,
++    f(state)
++}
++
++impl SaveState {
++    /// One manifest line, in one write.
++    fn append(&mut self, dir: &std::path::Path, line: &str) {
++        use std::io::Write as _;
++        if let Some(file) = &mut self.manifest
++            && let Err(e) = file.write_all(line.as_bytes())
++        {
++            save_failed(&dir.join("manifest.tsv"), &e);
++        }
++    }
++}
++
++/// F7 (f7.18 save): writes one of a program's files.
++fn save_file(dir: &std::path::Path, hash: &str, stage: &str, kind: SaveKind, bytes: &[u8]) {
++    let ext = match kind {
++        SaveKind::Cdxil => "cdxil",
++        SaveKind::Dxil => "dxil",
++    };
++    let path = dir.join(format!("{hash}.{stage}.{ext}"));
++    if let Err(e) = std::fs::write(&path, bytes) {
++        save_failed(&path, &e);
++    }
++}
++
++/// F7 (f7.18 save): a pipeline the title creates has the program `hash`
++/// (`crate::pipeline`, at every creation, whether the program is ever used
++/// or not); `root`: its root signature ([`SAVE_HEADER`]). Writes
++/// `<hash>.<stage>.cdxil` once a run, and a manifest line where the program
++/// is new or its root signature first known. Nothing unless [`saving`].
++pub(crate) fn save_created(stage: &'static str, hash: &str, container: &[u8], root: Option<u64>) {
++    let Some(dir) = save_dir() else { return };
++    let Ok(h) = u64::from_str_radix(hash, 16) else { return };
++    if !save_wanted(hash) {
++        return;
++    }
++    let write = with_save(dir, |state| {
++        let write = !container.is_empty() && state.book.first(SaveKind::Cdxil, h);
++        let line = state.book.created(h, stage, container.len(), root, || debug_name(container, stage)).map(|row| save_line(h, row));
++        if let Some(line) = line {
++            state.append(dir, &line);
++        }
++        write
++    });
++    if write {
++        save_file(dir, hash, stage, SaveKind::Cdxil, container);
++    }
++}
++
++/// F7 (f7.18 save): the program `hash` is translated (`crate::pipeline`, its
++/// first translation, before a replacement is put in): writes the
++/// translator's host DXIL `dxil` as `<hash>.<stage>.dxil` once a run, and
++/// the `.cdxil` where no creation wrote it. Returns the `.dxil`'s bytes for
++/// [`save_translated`]. Nothing unless [`saving`].
++pub(crate) fn save_translation(stage: &'static str, hash: &str, container: &[u8], dxil: Option<&[u8]>) -> Option<usize> {
++    let dir = save_dir()?;
++    let h = u64::from_str_radix(hash, 16).ok()?;
++    if !save_wanted(hash) {
++        return None;
++    }
++    let (cdxil, write) = with_save(dir, |state| {
++        (!container.is_empty() && state.book.first(SaveKind::Cdxil, h), dxil.is_some() && state.book.first(SaveKind::Dxil, h))
++    });
++    if cdxil {
++        save_file(dir, hash, stage, SaveKind::Cdxil, container);
++    }
++    if let (true, Some(dxil)) = (write, dxil) {
++        save_file(dir, hash, stage, SaveKind::Dxil, dxil);
++    }
++    dxil.map(<[u8]>::len)
++}
++
++/// F7 (f7.18 save): the program `hash` is translated, its replacement put
++/// in if one: a manifest line with the `.dxil`'s bytes (`dxil_bytes`, from
++/// [`save_translation`]) and [`fnv1`] of `host`, the container the host is
++/// handed. Nothing unless [`saving`].
++pub(crate) fn save_translated(
++    stage: &'static str, hash: &str, container: &[u8], dxil_bytes: Option<usize>, host: Option<&[u8]>,
++) {
++    let Some(dir) = save_dir() else { return };
++    let Ok(h) = u64::from_str_radix(hash, 16) else { return };
++    if !save_wanted(hash) {
++        return;
+     }
++    let host_fnv1 = host.map(fnv1);
++    with_save(dir, |state| {
++        let line = state
++            .book
++            .translated(h, stage, container.len(), dxil_bytes, host_fnv1, || debug_name(container, stage))
++            .map(|row| save_line(h, row));
++        if let Some(line) = line {
++            state.append(dir, &line);
++        }
++    });
+ }
+ 
+ /// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
+@@ -2750,6 +3093,83 @@ mod tests {
+         assert!(WHOLE_BYTES * WORDS_SAID as u64 <= VIEWS_BACK_BYTES);
+     }
+ 
++    fn f718_row(name: &str) -> SaveRow {
++        SaveRow { stage: "compute", name: name.to_owned(), cdxil_bytes: 9000, dxil_bytes: None, host_fnv1: None, root: None }
++    }
++
++    #[test]
++    fn f718_a_manifest_line_says_what_is_not_known_as_a_dash() {
++        assert_eq!(SAVE_HEADER.split('\t').count(), 7);
++        assert_eq!(
++            save_line(0x5ff1_c28e_b259_04c0, &f718_row("CS_Name.pdb")),
++            "5ff1c28eb25904c0\tcompute\tCS_Name.pdb\t9000\t-\t-\t-\n"
++        );
++        let row = SaveRow {
++            stage: "pixel",
++            name: "-".to_owned(),
++            cdxil_bytes: 812,
++            dxil_bytes: Some(20480),
++            host_fnv1: Some(0xaf63_bd4c_8601_b7be),
++            root: Some(0x0012_3456_789a_bcde),
++        };
++        assert_eq!(
++            save_line(0x0715_da27_a050_1263, &row),
++            "0715da27a0501263\tpixel\t-\t812\t20480\taf63bd4c8601b7be\t00123456789abcde\n"
++        );
++        // Every line has the header's columns; a name never breaks them, nor is it empty.
++        for name in ["a\tb", "a\nb", ""] {
++            let line = save_line(1, &f718_row(name));
++            assert_eq!(line.trim_end_matches('\n').split('\t').count(), 7, "{line:?}");
++            assert_eq!(line.matches('\n').count(), 1);
++        }
++        assert!(save_line(1, &f718_row("")).contains("\tcompute\t-\t"));
++    }
++
++    #[test]
++    fn f718_a_debug_name_is_found_in_the_bytes_where_no_container_reads() {
++        assert_eq!(debug_name(b"\x00CS_RayMiss_1a2b3c4d\x00", "compute"), "CS_RayMiss_1a2b3c4d");
++        assert_eq!(debug_name(b"\x00PS_Composite_A\x00", "pixel"), "PS_Composite_A");
++        assert_eq!(debug_name(b"\x00PS_Composite_A\x00", "compute"), "-");
++        assert_eq!(debug_name(b"", "vertex"), "-");
++    }
++
++    #[test]
++    fn f718_each_file_is_written_once_a_run() {
++        let mut book = SaveBook::default();
++        assert!(book.first(SaveKind::Cdxil, 7));
++        assert!(!book.first(SaveKind::Cdxil, 7));
++        // The kinds are apart, and so are the programs.
++        assert!(book.first(SaveKind::Dxil, 7));
++        assert!(!book.first(SaveKind::Dxil, 7));
++        assert!(book.first(SaveKind::Cdxil, 8));
++    }
++
++    #[test]
++    fn f718_the_manifest_gains_a_line_only_when_a_program_says_something_new() {
++        let mut book = SaveBook::default();
++        let named = || "CS_Name".to_owned();
++        // The first creation, with no root signature: a line.
++        let row = book.created(7, "compute", 9000, None, named).cloned();
++        assert_eq!(row, Some(f718_row("CS_Name")));
++        // Created again: nothing, the name not looked for again.
++        assert_eq!(book.created(7, "compute", 9000, None, || unreachable!()), None);
++        // The root signature first known: a line; a second one keeps the first.
++        assert_eq!(book.created(7, "compute", 9000, Some(3), named).map(|r| r.root), Some(Some(3)));
++        assert_eq!(book.created(7, "compute", 9000, Some(4), named), None);
++        // Translated: a line with everything known; again the same: nothing.
++        let row = book.translated(7, "compute", 9000, Some(20480), Some(0xaf), named).cloned();
++        assert_eq!(
++            row,
++            Some(SaveRow { dxil_bytes: Some(20480), host_fnv1: Some(0xaf), root: Some(3), ..f718_row("CS_Name") })
++        );
++        assert_eq!(book.translated(7, "compute", 9000, Some(20480), Some(0xaf), named), None);
++        // A translation that failed knows nothing more and forgets nothing.
++        assert_eq!(book.translated(7, "compute", 9000, None, None, named), None);
++        assert_eq!(book.rows[&7].dxil_bytes, Some(20480));
++        // A program first seen at its translation gets its line there.
++        assert_eq!(book.translated(8, "compute", 10, None, None, named).map(|r| r.dxil_bytes), Some(None));
++    }
++
+     #[test]
+     fn f717_the_save_takes_programs_by_hash() {
+         assert_eq!(parse_save_only(None), Ok(None));
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index 2834a75..f25fc99 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -455,17 +455,20 @@ impl Shader {
+                 // translated (`.dxil`), by the hash crash reports name it with
+                 // F7 (f7.17 save): `LARP_F7_SHADER_SAVE_ONLY=<hash>,...` writes only those
+                 // programs (`crate::f7programs::save_wanted`).
+-                if let Some(dir) = std::env::var_os("LARP_SHADER_SAVE")
+-                    && crate::f7programs::save_wanted(&self.hash)
+-                {
+-                    let dir = std::path::PathBuf::from(dir);
+-                    let _ = std::fs::create_dir_all(&dir);
+-                    let stem = format!("{}.{}", self.hash, self.stage);
+-                    let _ = std::fs::write(dir.join(format!("{stem}.cdxil")), &self.container);
+-                    if let Ok(t) = &done {
+-                        let _ = std::fs::write(dir.join(format!("{stem}.dxil")), &t.host.dxil);
+-                    }
+-                }
++                // F7 (f7.18 save): the `.cdxil` is written at the pipeline's creation already
++                // (`f7_save_created`); here the `.dxil`, each file once a run, then a manifest
++                // line once a replacement is put in (below).
++                let saving = crate::f7programs::saving(&self.hash);
++                let saved_dxil = if saving {
++                    crate::f7programs::save_translation(
++                        self.stage,
++                        &self.hash,
++                        &self.container,
++                        done.as_ref().ok().map(|t| t.host.dxil.as_slice()),
++                    )
++                } else {
++                    None
++                };
+                 // A program translated with screen effects left out (`shader_cache::postfx_strips`,
+                 // the screen effect options) keeps that translation: a replacement was written
+                 // from the translation with them (the composite's, 7c649c422f6208e4, has the
+@@ -499,6 +502,17 @@ impl Shader {
+                     }
+                     Err(_) => crate::shader_replace::untranslated(&self.hash, self.stage),
+                 }
++                // F7 (f7.18 save): the manifest's line of the translation: the `.dxil`'s bytes,
++                // and the hash VKD3D-Proton names the container the host is handed by.
++                if saving {
++                    crate::f7programs::save_translated(
++                        self.stage,
++                        &self.hash,
++                        &self.container,
++                        saved_dxil,
++                        done.as_ref().ok().map(|t| t.host.dxil.as_slice()),
++                    );
++                }
+                 if let Ok(t) = &mut done {
+                     crate::halves::translated(&self.hash, self.stage, &t.host);
+                     #[cfg(feature = "diagnostics")]
+@@ -1143,6 +1157,22 @@ fn copy(stage: &'static str, code: &Bytecode) -> Option<Arc<Shader>> {
+     }))
+ }
+ 
++/// F7 (f7.18 save): with `LARP_SHADER_SAVE` set, each program of a pipeline
++/// the title creates is saved as it gave it and named in the manifest
++/// (`crate::f7programs::save_created`), whether it is ever used or not;
++/// `root` is the root signature the description names. Nothing else is
++/// read or changed: the pipeline's key is made from the description as
++/// before.
++fn f7_save_created(shaders: &[Arc<Shader>], root: This) {
++    if crate::f7programs::save_dir().is_none() || shaders.is_empty() {
++        return;
++    }
++    let root = crate::root::f7_hash(root);
++    for s in shaders {
++        crate::f7programs::save_created(s.stage, &s.hash, &s.container, root);
++    }
++}
++
+ fn hand_out(
+     shaders: Vec<Arc<Shader>>,
+     graphics: Option<Arc<host::GraphicsState>>,
+@@ -1189,7 +1219,8 @@ pub(crate) extern "system" fn create_graphics(
+         return E_INVALIDARG;
+     };
+     let stages = GRAPHICS_STAGES.iter().zip(&desc.stages);
+-    let shaders = stages.filter_map(|(s, c)| copy(s, c)).collect();
++    let shaders: Vec<_> = stages.filter_map(|(s, c)| copy(s, c)).collect();
++    f7_save_created(&shaders, desc.root);
+     hand_out(shaders, None, created::Record::new(false), iid, out)
+ }
+ 
+@@ -1204,13 +1235,9 @@ pub(crate) extern "system" fn create_compute(
+     let Some(desc) = (unsafe { desc.as_ref() }) else {
+         return E_INVALIDARG;
+     };
+-    hand_out(
+-        copy("compute", &desc.stage).into_iter().collect(),
+-        None,
+-        created::Record::new(false),
+-        iid,
+-        out,
+-    )
++    let shaders: Vec<_> = copy("compute", &desc.stage).into_iter().collect();
++    f7_save_created(&shaders, desc.root);
++    hand_out(shaders, None, created::Record::new(false), iid, out)
+ }
+ 
+ /// Device method 0x1f0: the plain compute description plus console
+@@ -1282,6 +1309,8 @@ pub(crate) extern "system" fn create_stream(
+     let mut shaders = Vec::new();
+     let mut graphics = host::GraphicsState::default();
+     let mut record = created::Record::new(true);
++    // F7 (f7.18 save): the root signature subobject's (type 0), for the shader save.
++    let mut root: This = std::ptr::null();
+     let mut at = 0;
+     while at + 8 <= desc.size {
+         // SAFETY: inside the stream the title passes.
+@@ -1298,6 +1327,9 @@ pub(crate) extern "system" fn create_stream(
+             // SAFETY: a shader subobject has its bytecode at +8 (may be unaligned; larp #5473).
+             let code = unsafe { desc.stream.add(at + 8).cast::<Bytecode>().read_unaligned() };
+             shaders.extend(copy(stage, &code));
++        } else if kind == 0 && crate::f7programs::save_dir().is_some() {
++            // SAFETY: a root signature subobject has its pointer at +8, as a shader's bytecode.
++            root = unsafe { desc.stream.add(at + 8).cast::<This>().read_unaligned() };
+         }
+         // SAFETY: a whole subobject of this kind, `size` bytes, lies at `at`.
+         unsafe {
+@@ -1307,6 +1339,7 @@ pub(crate) extern "system" fn create_stream(
+         }
+         at += size;
+     }
++    f7_save_created(&shaders, root);
+     hand_out(shaders, Some(Arc::new(graphics)), record, iid, out)
+ }
+ 
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 7a11554..90e238a 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -250,6 +250,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_INDIRECT_CAP",
+     // F7 (f7.17 save): shaders written to files as given and as translated; the translation is
+     // the same, so the manifest stays (an owner's save run must not cost the warm start).
++    // F7 (f7.18 save): also at each pipeline's creation, with the save's own manifest.tsv;
++    // still files only.
+     "LARP_SHADER_SAVE",
+     "LARP_F7_SHADER_SAVE_ONLY",
+ ];
+diff --git a/crates/larp-gpu/src/root.rs b/crates/larp-gpu/src/root.rs
+index 342960b..8ca17d6 100644
+--- a/crates/larp-gpu/src/root.rs
++++ b/crates/larp-gpu/src/root.rs
+@@ -190,6 +190,24 @@ pub(crate) extern "system" fn create(
+     object::hand_out(ROOT_SIGNATURE, root, iid, &ROOT_SIGNATURE_IIDS, out)
+ }
+ 
++/// F7 (f7.18 save): what names the root signature `this` in the shader
++/// save's manifest (`crate::f7programs::SAVE_HEADER`): the first 8 bytes of
++/// BLAKE3 of the serialized form the title created it from, as kept here
++/// (16 hex digits, as programs' hashes are said); `None` for null or an
++/// object not ours.
++pub(crate) fn f7_hash(this: This) -> Option<u64> {
++    if this.is_null() {
++        return None;
++    }
++    // SAFETY: the title passes an object of ours; its table says which.
++    let ours = unsafe { &*this }.table() == FUNCTIONS.0.as_ptr();
++    // SAFETY: a root signature of ours.
++    let root = ours.then(|| unsafe { &*this.cast::<RootSignature>() })?;
++    let hash = blake3::hash(&root.blob);
++    let first: [u8; 8] = hash.as_bytes()[..8].try_into().ok()?;
++    Some(u64::from_be_bytes(first))
++}
++
+ extern "system" fn query(this: This, iid: *const Iid, out: *mut This) -> HRESULT {
+     let found = object::is(iid, &ROOT_SIGNATURE_IIDS).then_some(this);
+     object::answer(ROOT_SIGNATURE, iid, found, out)
+-- 
+2.43.0
+

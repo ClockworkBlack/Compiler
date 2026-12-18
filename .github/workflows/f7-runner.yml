@@ -204,6 +204,11 @@ jobs:
             grep -a -c "$name" out/vodka-legacy.exe
           done
           grep -a -c "dispatch guard: by default (f7.8)" out/vodka-legacy.exe
+          # f7.18: the colour fix's switches and the diagnosis run's
+          for name in LARP_F7_FSR_GUARD LARP_F7_FSR_VERSION LARP_F7_RT_RESOLVES LARP_F7_SSR LARP_F7_MESH_LIVE \
+                      LARP_F7_TARGET_WRITERS LARP_F7_SHADER_SAVE_ONLY; do
+            grep -a -c "$name" out/vodka-legacy.exe
+          done
           cp compiler/kit/xbox-series/runner/patches/*.patch out/
           cp vl/full070.json out/SOURCE-LEDGER.json
           {

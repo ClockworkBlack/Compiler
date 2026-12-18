@@ -1,0 +1,36 @@
+From 970f859c25f44983a03bf12d4515e2330a574111 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:17:43 +0000
+Subject: [PATCH 50/54] manifest: VKD3D-Proton's shader dump keeps the warm
+ start (F7)
+
+---
+ crates/larp-gpu/src/pipeline/manifest.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 68d1445..8ec3e6c 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -255,6 +255,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     // still files only.
+     "LARP_SHADER_SAVE",
+     "LARP_F7_SHADER_SAVE_ONLY",
++    // F7 (f7.18 capture): VKD3D-Proton's own shader dump writes files only; with it set,
++    // VKD3D-Proton compiles every program again from its DXIL whatever the manifest passes
++    // over, so the dump still holds every program, and a capture run keeps the warm start.
++    "VKD3D_SHADER_DUMP_PATH",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -824,6 +828,7 @@ mod tests {
+             "LARP_F7_TARGET_WRITERS", // F7 (f7.18 target writers): log lines only.
+             // F7 (f7.17 save): writes files only.
+             "LARP_SHADER_SAVE", "LARP_F7_SHADER_SAVE_ONLY",
++            "VKD3D_SHADER_DUMP_PATH", // F7 (f7.18 capture): VKD3D-Proton's dump, files only.
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+

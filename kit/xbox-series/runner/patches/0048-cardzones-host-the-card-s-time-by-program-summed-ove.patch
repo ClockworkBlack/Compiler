@@ -1,0 +1,393 @@
+From d0a34e89852f18a764bce3a699bf0bbb077b26d6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:12:41 +0000
+Subject: [PATCH 48/54] cardzones, host: the card's time by program summed over
+ the whole run, with its draws and dispatches, once a minute with
+ LARP_CARD_TIMES (F7)
+
+The frame line's forty are per frame since the last report, so a program
+is named only while it is heavy. With LARP_CARD_TIMES, each report now
+adds its stretches named for a program (a dispatch's program, a draw's
+pipeline's programs, by the names the sums already use: the stage and
+hash, after the names file's name) to sums since the start, with the
+draws and dispatches recorded under each mark (counted at each mark call;
+those past a full list's last mark count under it). Once a minute, and
+when the window is closed, one line: frames, calls, and the top 200 with
+their ms since the start, ms a frame and calls. At most 4,096 names are
+kept; later ones are summed as one figure. No new variable.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/cardzones.rs | 235 ++++++++++++++++++++++++++++++-
+ crates/larp-gpu/src/host.rs      |   2 +
+ 2 files changed, 233 insertions(+), 4 deletions(-)
+
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index 9946039..f542253 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -87,7 +87,7 @@
+ use crate::host::HostList;
+ use std::borrow::Cow;
+ use std::cell::{Cell, RefCell};
+-use std::sync::atomic::{AtomicU8, AtomicU64, Ordering};
++use std::sync::atomic::{AtomicU8, AtomicU32, AtomicU64, Ordering};
+ use std::sync::{Mutex, OnceLock};
+ use windows::Win32::Graphics::Direct3D12::{
+     D3D12_HEAP_FLAG_NONE, D3D12_HEAP_PROPERTIES, D3D12_HEAP_TYPE_READBACK, D3D12_QUERY_HEAP_DESC,
+@@ -187,6 +187,10 @@ struct Stamps {
+ struct Mark {
+     scope: Option<&'static str>,
+     name: Cow<'static, str>,
++    /// F7 (f7.18 card times): the draws and dispatches recorded under it,
++    /// with `LARP_CARD_TIMES` (set when the next mark is taken or the list
++    /// closes; those past a full list's last mark count under it).
++    calls: u32,
+ }
+ 
+ #[derive(Default)]
+@@ -217,6 +221,9 @@ pub(crate) struct OnList {
+     /// What the last mark was for (0: none since the reset).
+     key: AtomicU64,
+     marks: Mutex<Marks>,
++    /// F7 (f7.18 card times): the draws and dispatches recorded under the
++    /// open mark so far, with `LARP_CARD_TIMES` ([`Mark::calls`]).
++    f718_calls: AtomicU32,
+     /// F7 (f7.6 gpu time): the draws, dispatches and copies recorded since
+     /// the reset.
+     pub(crate) f7: crate::f7gputime::Counts,
+@@ -233,6 +240,8 @@ impl OnList {
+             return;
+         }
+         self.key.store(0, Ordering::Relaxed);
++        // F7 (f7.18 card times): no call is under a mark yet.
++        self.f718_calls.store(0, Ordering::Relaxed);
+         let mut m = self.marks();
+         m.marks.clear();
+         (m.on, m.closed, m.probed) = (false, 0, false);
+@@ -289,6 +298,9 @@ pub(crate) fn mark(list: &HostList, what: u64, name: impl FnOnce() -> Cow<'stati
+     let key = (what ^ scope.map_or(0, |s| (s.as_ptr() as u64).rotate_left(32))) | 1;
+     if list.zones.key.load(Ordering::Relaxed) != key {
+         marked(&list.list, &list.zones, key, scope, name());
++    } else if times() {
++        // F7 (f7.18 card times): one more call under the open mark.
++        list.zones.f718_calls.fetch_add(1, Ordering::Relaxed);
+     }
+ }
+ 
+@@ -323,18 +335,27 @@ fn marked(
+         FULL.fetch_add(1, Ordering::Relaxed);
+         // F7 (f7.6 gpu time): counted there too.
+         crate::f7gputime::list_full();
++        // F7 (f7.18 card times): its work is in the last mark's stretch, and so is the call.
++        zones.f718_calls.fetch_add(1, Ordering::Relaxed);
+         return;
+     }
+     // F7 (f7.6 gpu time): a frame takes so many marks and no more.
+     if !crate::f7gputime::take_mark() {
++        // F7 (f7.18 card times): as for a full list.
++        zones.f718_calls.fetch_add(1, Ordering::Relaxed);
+         return;
+     }
++    // F7 (f7.18 card times): the calls under the mark before are all counted; this one is the first of its own.
++    let before = zones.f718_calls.swap(1, Ordering::Relaxed);
++    if let Some(last) = m.marks.last_mut() {
++        last.calls = before;
++    }
+     let at = m.marks.len() as u32;
+     if let Some(stamps) = &m.stamps {
+         // SAFETY: an open list and its own heap.
+         unsafe { list.EndQuery(&stamps.heap, D3D12_QUERY_TYPE_TIMESTAMP, at) };
+     }
+-    m.marks.push(Mark { scope, name });
++    m.marks.push(Mark { scope, name, calls: 0 });
+ }
+ 
+ /// At the close of `list`, behind everything recorded into it: the last
+@@ -379,6 +400,11 @@ fn close_on(list: &ID3D12GraphicsCommandList, zones: &OnList) {
+         list.ResolveQueryData(&stamps.heap, D3D12_QUERY_TYPE_TIMESTAMP, 0, count + 1 + u32::from(probed), &stamps.back, 0);
+     }
+     (m.closed, m.probed) = (count as usize + 1, probed);
++    // F7 (f7.18 card times): the calls under the last mark.
++    let calls = zones.f718_calls.swap(0, Ordering::Relaxed);
++    if let Some(last) = m.marks.last_mut() {
++        last.calls = calls;
++    }
+     // F7 (f7.6 gpu time): the frame the list belongs to.
+     if crate::f7gputime::on() {
+         m.f7_frame = crate::f7gputime::frame_now();
+@@ -394,7 +420,7 @@ const PROBE_EVERY: u64 = 8;
+ static PROBES: AtomicU64 = AtomicU64::new(0);
+ 
+ /// What the measured read-backs took since the last report, per host queue.
+-static READ_BACKS: [Mutex<Sum>; 2] = [const { Mutex::new(Sum { stretches: 0, ticks: 0, longest: 0 }) }; 2];
++static READ_BACKS: [Mutex<Sum>; 2] = [const { Mutex::new(Sum { stretches: 0, ticks: 0, longest: 0, calls: 0 }) }; 2];
+ 
+ /// A list of the layer's own ([`layer`]), one recording of it: its one
+ /// mark, the host queue that runs it, and where among its submission's
+@@ -772,6 +798,9 @@ struct Sum {
+     stretches: u64,
+     ticks: u64,
+     longest: u64,
++    /// F7 (f7.18 card times): the draws and dispatches in the stretches
++    /// ([`Mark::calls`]); 0 for the time between lists.
++    calls: u64,
+ }
+ 
+ /// [`Sum`]s by mark name, per host queue.
+@@ -790,6 +819,7 @@ fn sum(queue: usize, marks: &[Mark], t: &[u64]) {
+         s.stretches += 1;
+         s.ticks += ticks;
+         s.longest = s.longest.max(ticks);
++        s.calls += u64::from(mark.calls);
+     }
+ }
+ 
+@@ -925,7 +955,12 @@ pub(crate) fn report() {
+     if !times() {
+         return;
+     }
+-    let frames = FRAMES.swap(0, Ordering::Relaxed).max(1) as f64;
++    let counted = FRAMES.swap(0, Ordering::Relaxed);
++    let frames = counted.max(1) as f64;
++    // F7 (f7.18 card times): the run's sums by program gain this report's.
++    let mut run = F718_RUN.lock().unwrap_or_else(|e| e.into_inner());
++    let run = run.get_or_insert_with(Default::default);
++    run.frames += counted;
+     let mut all: Vec<(f64, f64, f64, String)> = Vec::new();
+     let mut queues = [(0.0, 0); 2];
+     // The draws again by the program of their last stage: one pixel
+@@ -946,6 +981,10 @@ pub(crate) fn report() {
+         queues[queue] = (sums.values().map(|s| ms(s.ticks)).sum::<f64>() / frames, sums.len());
+         let tag = ["", " (compute queue)"][queue];
+         for (name, s) in &sums {
++            // F7 (f7.18 card times): a program's (or a pipeline's programs') stretches, to the run's sums.
++            if f718_is_program(name) {
++                f718_add(run, name, ms(s.ticks), s.calls);
++            }
+             if let Some(programs) = name.strip_prefix(DRAWS) {
+                 let last = programs.rsplit(" + ").next().unwrap_or(programs);
+                 *last_stage.entry(last.to_owned()).or_default() += ms(s.ticks) / frames;
+@@ -1019,6 +1058,20 @@ pub(crate) fn report() {
+         last_stage.len(),
+         draws.join("; ")
+     );
++    // F7 (f7.18 card times): the run's sums by program, once a minute.
++    let minute = {
++        let mut last = F718_SAID.lock().unwrap_or_else(|e| e.into_inner());
++        let now = std::time::Instant::now();
++        let since = last.get_or_insert(now);
++        let due = now.duration_since(*since) >= F718_EVERY;
++        if due {
++            *since = now;
++        }
++        due
++    };
++    if minute {
++        tracing::info!("{}", f718_line(run, F718_TOP));
++    }
+     crate::framewaits::report(frames);
+     crate::tablefill::report(frames);
+     crate::descriptor::stage::ways::report(frames);
+@@ -1031,6 +1084,128 @@ pub(crate) fn report() {
+     }
+ }
+ 
++/// F7 (f7.18 card times): the card's time by program over the whole run,
++/// with `LARP_CARD_TIMES`, beside [`report`]'s, which is per frame since its
++/// last line and so names a program only while it is heavy. Each report
++/// adds its stretches named for a program to these sums
++/// ([`f718_is_program`]): a dispatch's program, and a draw's pipeline's
++/// programs, under the name [`pipeline`] gives (the program's stage and
++/// hash, after the names file's name where it has one: [`program`]).
++/// Once a minute ([`F718_EVERY`]) and when the window is closed one line
++/// says them ([`f718_line`]).
++#[derive(Default)]
++struct F718Run {
++    /// Frames presented since the start.
++    frames: u64,
++    /// By name, at most [`F718_KEPT`].
++    programs: std::collections::HashMap<String, F718Total>,
++    /// Those of names past [`F718_KEPT`], as one.
++    past: F718Total,
++}
++
++/// F7 (f7.18 card times): one program's (or the overflow's) sums.
++#[derive(Default, Clone, Copy, Debug, PartialEq)]
++struct F718Total {
++    ms: f64,
++    calls: u64,
++}
++
++/// F7 (f7.18 card times): names the run's sums keep, so that memory stays
++/// bounded; the time of later ones is summed as one.
++const F718_KEPT: usize = 4096;
++/// F7 (f7.18 card times): programs the line says.
++const F718_TOP: usize = 200;
++/// F7 (f7.18 card times): how often the line comes, at the next report.
++const F718_EVERY: std::time::Duration = std::time::Duration::from_secs(60);
++
++/// F7 (f7.18 card times): the run's sums.
++static F718_RUN: Mutex<Option<F718Run>> = Mutex::new(None);
++/// F7 (f7.18 card times): when the line was last said (the first report's
++/// time until then).
++static F718_SAID: Mutex<Option<std::time::Instant>> = Mutex::new(None);
++
++/// F7 (f7.18 card times): the stages a program's name in a mark carries
++/// (`crate::pipeline::Shader::stage`).
++const F718_STAGES: [&str; 8] = ["vertex", "pixel", "domain", "hull", "geometry", "compute", "amplification", "mesh"];
++
++/// F7 (f7.18 card times): whether a kind of work is a program's: a draw's
++/// pipeline with programs (`draws: ...`), or a stage followed by a hash of
++/// 16 hex digits (`compute <hash>`, `<name> [compute <hash>]`). The layer's
++/// own work, draws of no program, the time between lists and mesh
++/// emulation's labelled passes are not.
++fn f718_is_program(name: &str) -> bool {
++    if name.starts_with(DRAWS) {
++        return true;
++    }
++    let mut words = name.split_whitespace().map(|w| w.trim_matches(|c| c == '[' || c == ']'));
++    let mut before = words.next();
++    for word in words {
++        if before.is_some_and(|b| F718_STAGES.contains(&b))
++            && word.len() == 16
++            && word.bytes().all(|b| b.is_ascii_hexdigit())
++        {
++            return true;
++        }
++        before = Some(word);
++    }
++    false
++}
++
++/// F7 (f7.18 card times): `ms` and `calls` of the program `name` added to
++/// the run's sums; past [`F718_KEPT`] names, a new one's go to the overflow.
++fn f718_add(run: &mut F718Run, name: &str, ms: f64, calls: u64) {
++    let total = if run.programs.contains_key(name) || run.programs.len() < F718_KEPT {
++        run.programs.entry(name.to_owned()).or_default()
++    } else {
++        &mut run.past
++    };
++    total.ms += ms;
++    total.calls += calls;
++}
++
++/// F7 (f7.18 card times): the run's line: frames, calls and programs, the
++/// overflow if any, then the `top` heaviest, each with its milliseconds
++/// since the start, those a frame and its calls; heaviest first, equal
++/// ones by name.
++fn f718_line(run: &F718Run, top: usize) -> String {
++    let frames = run.frames.max(1) as f64;
++    let calls: u64 = run.programs.values().map(|t| t.calls).sum::<u64>() + run.past.calls;
++    let mut ranked: Vec<(&str, F718Total)> = run.programs.iter().map(|(n, t)| (n.as_str(), *t)).collect();
++    ranked.sort_by(|a, b| b.1.ms.total_cmp(&a.1.ms).then_with(|| a.0.cmp(b.0)));
++    let past = if run.past.calls > 0 || run.past.ms > 0.0 {
++        format!(
++            ", and {:.1} ms in {} calls of programs past the {F718_KEPT} kept",
++            run.past.ms, run.past.calls
++        )
++    } else {
++        String::new()
++    };
++    let said: Vec<String> = ranked
++        .iter()
++        .take(top)
++        .map(|(name, t)| format!("{name} {:.1} ms ({:.3} a frame) {} calls", t.ms, t.ms / frames, t.calls))
++        .collect();
++    format!(
++        "card time by program since the start (LARP_CARD_TIMES, f7.18): {} frames, {calls} calls in {} programs{past}; \
++         top {}: {}",
++        run.frames,
++        ranked.len(),
++        said.len(),
++        said.join(", ")
++    )
++}
++
++/// F7 (f7.18 card times): the run's line now, with `LARP_CARD_TIMES` and a
++/// report made: for the run's end (`crate::host`, the window closed).
++pub(crate) fn f718_say_run() {
++    if !times() {
++        return;
++    }
++    if let Some(run) = F718_RUN.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
++        tracing::info!("{}", f718_line(run, F718_TOP));
++    }
++}
++
+ /// What the name of a graphics pipeline's work starts with ([`pipeline`];
+ /// [`report`] finds the draws by it).
+ const DRAWS: &str = "draws: ";
+@@ -1073,3 +1248,55 @@ pub(crate) fn program(stage: &str, hash: &str) -> Cow<'static, str> {
+         None => Cow::Owned(format!("{stage} {hash}")),
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f718_programs_are_told_from_other_work() {
++        assert!(f718_is_program("draws: vertex 0123456789abcdef + pixel fedcba9876543210"));
++        assert!(f718_is_program("compute 75b2d419d73bf6e6"));
++        assert!(f718_is_program("CS_Allocate [compute 75B2D419D73BF6E6]"));
++        assert!(!f718_is_program("draws"));
++        assert!(!f718_is_program("dispatches"));
++        assert!(!f718_is_program(START));
++        assert!(!f718_is_program("between lists: lists of one submission"));
++        assert!(!f718_is_program("mesh compute: grass"));
++        assert!(!f718_is_program("compute 75b2d419d73bf6e"));
++        assert!(!f718_is_program("draws 1920x1080, 1 target and depth"));
++    }
++
++    #[test]
++    fn f718_sums_stay_bounded() {
++        let mut run = F718Run::default();
++        for i in 0..F718_KEPT + 3 {
++            f718_add(&mut run, &format!("compute {i:016x}"), 1.0, 2);
++        }
++        f718_add(&mut run, "compute 0000000000000000", 0.5, 1);
++        assert_eq!(run.programs.len(), F718_KEPT);
++        assert_eq!(run.past, F718Total { ms: 3.0, calls: 6 });
++        assert_eq!(run.programs["compute 0000000000000000"], F718Total { ms: 1.5, calls: 3 });
++    }
++
++    #[test]
++    fn f718_line_ranks_and_divides_by_frames() {
++        let mut run = F718Run { frames: 100, ..Default::default() };
++        f718_add(&mut run, "compute aaaaaaaaaaaaaaaa", 50.0, 100);
++        f718_add(&mut run, "draws: vertex 1111111111111111 + pixel 2222222222222222", 350.0, 4000);
++        f718_add(&mut run, "compute bbbbbbbbbbbbbbbb", 50.0, 7);
++        assert_eq!(
++            f718_line(&run, 2),
++            "card time by program since the start (LARP_CARD_TIMES, f7.18): 100 frames, 4107 calls in 3 programs; top 2: \
++             draws: vertex 1111111111111111 + pixel 2222222222222222 350.0 ms (3.500 a frame) 4000 calls, compute \
++             aaaaaaaaaaaaaaaa 50.0 ms (0.500 a frame) 100 calls"
++        );
++        run.past = F718Total { ms: 2.3, calls: 9 };
++        run.frames = 0;
++        assert_eq!(
++            f718_line(&run, 0),
++            "card time by program since the start (LARP_CARD_TIMES, f7.18): 0 frames, 4116 calls in 3 programs, and 2.3 \
++             ms in 9 calls of programs past the 4096 kept; top 0: "
++        );
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 88de09d..ec53e05 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -17022,6 +17022,8 @@ pub fn on_window_gone(end: fn()) {
+ /// meanwhile show nothing.
+ fn window_gone(hwnd: HWND) {
+     tracing::error!(?hwnd, "present: game window handle is no longer valid; ending the title");
++    // F7 (f7.18 card times): the run's card time by program, before the end.
++    crate::cardzones::f718_say_run();
+     match ON_WINDOW_GONE.get() {
+         Some(end) => end(),
+         None => {
+-- 
+2.43.0
+

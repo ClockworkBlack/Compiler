@@ -1,0 +1,906 @@
+From d05ef1d004b2d90bb6439387b47be78fc78a022d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:38:27 +0000
+Subject: [PATCH 52/54] pipeline, f7leftout, draw, host, sessionwatch,
+ manifest: the reflections' hit shading and the opaque screen-space
+ reflections left out on a host without ray tracing, each by variable, and the
+ barycentrics stand-in's refusals counted (F7)
+
+`LARP_F7_RT_RESOLVES=0`: compute programs named `CS_RaytracingResolve_*`
+are left out. `LARP_F7_SSR=0`: those named `CS_RayPrePass_Opaque_SSR*` and
+`CS_ResolveScreenSpace_GBufferSSR*` (the water's `CS_RayPrePass_Water_SSR`
+is kept). Both act only where the host traces no rays
+(`larp_shader::emit::sites::host_no_rt`, the log's `no_rt=true`); with rays
+they do nothing and the start says so once. Off unless set to 0, off,
+false or no. From LumeGX-RDNA1's `rt_resolve_left_out` (8718941) and
+`ssr_left_out` (bea2f61), GPL-3.0-or-later, which are on by default there.
+
+A left-out program's pipeline stands as made with no host pipeline from
+where it would be queued, made or first dispatched: never translated nor
+compiled (on the phone the resolves took 210 of the 214 s of slow pipeline
+makes of one run). Its dispatches, direct and indirect, are dropped before
+the host pipeline is looked for, with the reason "left out (LARP_F7_...=0)"
+in the indirect drops' lines, `LARP_F7_WHO_WRITES` and the no-host-pipeline
+reason. Each program is named once (hash, name, switch); the minute line
+has, per asked switch, the programs left out, the dispatches dropped and
+of them the indirect ones.
+
+Runtime-only for the warm manifest: it never holds a compute pipeline and
+a left-out one is answered before it is asked, so an A/B keeps the warm
+start.
+
+Barycentrics (lines only): where `barycentrics_emulated()` is true, the
+minute line counts the geometry stages made and the pipelines refused
+("barycentric geometry stage refused", "emulated barycentrics require a
+triangle pipeline"; their draws are dropped), and the first 10 refused
+pipelines are named once each.
+
+Pure tests (`f718_*`, `f7leftout/pure.rs`) also run on Linux.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs              |  21 ++
+ crates/larp-gpu/src/f7leftout.rs         | 195 ++++++++++++
+ crates/larp-gpu/src/f7leftout/pure.rs    | 376 +++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs              |   1 +
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline.rs          |  12 +
+ crates/larp-gpu/src/pipeline/host.rs     |   9 +-
+ crates/larp-gpu/src/pipeline/make.rs     |  45 +++
+ crates/larp-gpu/src/pipeline/manifest.rs |   9 +
+ crates/larp-gpu/src/sessionwatch.rs      |   6 +
+ 10 files changed, 675 insertions(+), 1 deletion(-)
+ create mode 100644 crates/larp-gpu/src/f7leftout.rs
+ create mode 100644 crates/larp-gpu/src/f7leftout/pure.rs
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 0f02514..2d661f8 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5440,6 +5440,17 @@ impl State {
+             );
+             return;
+         }
++        // F7 (f7.18d left out): a program `LARP_F7_RT_RESOLVES=0` or `LARP_F7_SSR=0` leaves
++        // out on a host without ray tracing; its pipeline is never made, nor looked for here.
++        if let Some(left) = crate::pipeline::f7_left_out(self.pipeline as This) {
++            if let Some(w) = &mut who {
++                w.dropped(left.reason());
++            }
++            crate::f7leftout::dropped(left, false);
++            DROPPED.fetch_add(1, Ordering::Relaxed);
++            crate::benchmark::dropped_draw();
++            return;
++        }
+         let Some(p) = crate::pipeline::host_pipeline(self.pipeline as This) else {
+             if let Some(w) = &mut who {
+                 w.dropped(crate::pipeline::f7_compute(self.pipeline as This).and_then(|c| c.1).unwrap_or("no host pipeline"));
+@@ -9734,6 +9745,16 @@ impl State {
+             f7_refused("a stage of the console's structure builder, which never runs");
+             return false;
+         }
++        // F7 (f7.18d left out): as in `dispatch`; `crate::list` counts and names the drop
++        // with this reason.
++        if let Some(left) = crate::pipeline::f7_left_out(self.pipeline as This) {
++            if let Some(w) = &mut who {
++                w.dropped(left.reason());
++            }
++            crate::f7leftout::dropped(left, true);
++            f7_refused(left.reason());
++            return false;
++        }
+         const DRAW: u32 = 0;
+         const INDEXED: u32 = 1;
+         const DISPATCH: u32 = 2;
+diff --git a/crates/larp-gpu/src/f7leftout.rs b/crates/larp-gpu/src/f7leftout.rs
+new file mode 100644
+index 0000000..e66cdca
+--- /dev/null
++++ b/crates/larp-gpu/src/f7leftout.rs
+@@ -0,0 +1,195 @@
++//! F7 (f7.18d left out): two of LumeGX's reflection programs left out on a
++//! host without ray tracing, each by its own variable, and what the
++//! barycentrics stand-in refuses, counted. Nothing changes unless a
++//! variable below is set; the counts of the barycentrics are lines only.
++//!
++//! **`LARP_F7_RT_RESOLVES=0`**: the compute programs whose name begins with
++//! `CS_RaytracingResolve_` (the ray-traced reflections' hit shading, one
++//! for each kind of material its binning sorts hits into) are left out.
++//! **`LARP_F7_SSR=0`**: those beginning with `CS_RayPrePass_Opaque_SSR` or
++//! `CS_ResolveScreenSpace_GBufferSSR` (the opaque surfaces' screen-space
++//! reflections: the march and the resolve that adds its hits);
++//! `CS_RayPrePass_Water_SSR`, the water's, is kept. `1`, unset or empty
++//! keeps them ([`pure::f718_asked`]).
++//!
++//! Left out means: the program's pipeline stands as made with no host
++//! pipeline from where it would be queued, made or first dispatched
++//! (`crate::pipeline::make`, `Pending::f7_leave_out`), so it is neither
++//! translated nor compiled by the host (on the phone the resolves were 210
++//! of the 214 s of slow pipeline makes of one run); a dispatch of it,
++//! direct or indirect, is dropped before its host pipeline is looked for
++//! (`crate::draw`), counted per switch here and, for an indirect one, said
++//! with the reason "left out (...)" in the indirect drops' lines (and by
++//! `LARP_F7_WHO_WRITES`, where it names the program). The name
++//! is the one the container carries before `_Wrapped`, else its debug name
++//! (`crate::f7programs::debug_name`). The warm manifest never holds a
++//! compute pipeline, so the switches are runtime-only for it
++//! (`crate::pipeline::manifest`).
++//!
++//! Both act only where the host traces no rays
++//! (`larp_shader::emit::sites::host_no_rt`, set at the device's creation,
++//! the log's `host ray query policy ... no_rt=true`); with rays they do
++//! nothing and say so once ([`said`]).
++//!
++//! Where it is from: gabztoo/LumeGX-RDNA1 (GPL-3.0-or-later),
++//! `crates/larp-gpu/src/pipeline/make.rs` `rt_resolve_left_out` (8718941)
++//! and `ssr_left_out` (bea2f61), there on by default as `LARP_RT_RESOLVES`
++//! and `LARP_SSR` and gated on `!host_ray_queries()`. Why, there (RX 5700
++//! XT): on a host without ray queries no ray hits, so the resolves shaded
++//! the stale hits earlier frames' screen-space passes left (a car's
++//! interior in an office, a beach in glasses, sparkles in eyes); and the
++//! opaque SSR resolve added its raw hits, unfiltered: white specks along
++//! wooden floors and kitchen counters near bright windows (play58, 59; gone
++//! in play60 with both left out). LumeGX also clears the reflections'
++//! colour behind `CS_SpatialFilter` each frame; this build does not: its
++//! Miss stand-in (`crate::ambient`, `Role::Miss`) rewrites every texel of
++//! that image behind `CS_RayMiss` whenever it records.
++//!
++//! **Barycentrics**: where the stand-in for barycentrics runs
++//! (`larp_shader::emit::barycentrics_emulated`), a pipeline whose pixel
++//! program reads them gets a geometry stage (`crate::pipeline::host`); a
++//! pipeline it cannot give one has no host pipeline and its draws are
++//! dropped. The stages made and the two kinds of refusal are counted on the
++//! minute line, and the first [`pure::F718_BARY_NAMED`] refused pipelines
++//! are named once each.
++
++use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::{Mutex, OnceLock};
++
++mod pure;
++use pure::{Asked, SWITCHES};
++pub(crate) use pure::{BaryRefusal, Switch};
++
++/// Each switch's variable as read, once.
++fn values() -> &'static [Option<String>; 2] {
++    static VALUES: OnceLock<[Option<String>; 2]> = OnceLock::new();
++    VALUES.get_or_init(|| {
++        SWITCHES.map(|s| std::env::var_os(s.variable()).map(|v| v.to_string_lossy().into_owned()))
++    })
++}
++
++/// Whether `switch`'s variable asks to leave its programs out.
++fn asked(switch: Switch) -> bool {
++    pure::f718_asked(values()[switch.index()].as_deref()) == Asked::LeftOut
++}
++
++/// Whether `switch` leaves its programs out now: asked, on a host without
++/// ray tracing. Two loads.
++pub(crate) fn active(switch: Switch) -> bool {
++    asked(switch) && larp_shader::emit::sites::host_no_rt()
++}
++
++/// The switch asked that names the compute program with `container`, if
++/// one; `None` at once while no switch is asked. Whether the host traces
++/// rays is [`active`]'s, at the program's queueing.
++pub(crate) fn matched(container: &[u8]) -> Option<Switch> {
++    if !SWITCHES.into_iter().any(asked) {
++        return None;
++    }
++    let by_entry = pure::f718_entry_name(container).and_then(pure::f718_switch_of);
++    by_entry
++        .or_else(|| pure::f718_switch_of(&crate::f7programs::debug_name(container, "compute")))
++        .filter(|&s| asked(s))
++}
++
++/// The program's name for its line: the entry's, else its debug name.
++fn name_of(container: &[u8]) -> String {
++    pure::f718_entry_name(container).map_or_else(
++        || crate::f7programs::debug_name(container, "compute"),
++        str::to_owned,
++    )
++}
++
++/// Says once, at the host device's creation (`crate::host`), what each
++/// asked switch does on this host (`no_rt`), or that its value is not
++/// understood.
++pub(crate) fn said(no_rt: bool) {
++    static SAID: std::sync::Once = std::sync::Once::new();
++    SAID.call_once(|| {
++        for switch in SWITCHES {
++            match pure::f718_start_line(switch, values()[switch.index()].as_deref(), no_rt) {
++                Some(Ok(text)) => tracing::info!("{text}"),
++                Some(Err(text)) => tracing::warn!("{text}"),
++                None => {}
++            }
++        }
++    });
++}
++
++/// Per switch: programs left out, dispatches dropped, of them indirect.
++static COUNTS: [[AtomicU64; 3]; 2] = [const { [const { AtomicU64::new(0) }; 3] }; 2];
++
++/// The program `hash` with `container` was just left out by `switch`
++/// (once a run for each, `crate::pipeline::make`): counted and named.
++pub(crate) fn left_out(switch: Switch, hash: &str, container: &[u8]) {
++    COUNTS[switch.index()][0].fetch_add(1, Ordering::Relaxed);
++    tracing::info!(
++        "{}",
++        pure::f718_program_line(switch, hash, &name_of(container))
++    );
++}
++
++/// A dispatch of a program `switch` leaves out was dropped (`crate::draw`).
++pub(crate) fn dropped(switch: Switch, indirect: bool) {
++    let counts = &COUNTS[switch.index()];
++    counts[1].fetch_add(1, Ordering::Relaxed);
++    if indirect {
++        counts[2].fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++/// The geometry stages the barycentrics stand-in made, and the pipelines it
++/// refused, as [`pure::F718_BARY_FIGURES`] names them: for want of a
++/// stage ([`BaryRefusal::Stage`]), then of a triangle pipeline
++/// ([`BaryRefusal::Topology`]).
++static BARY: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++
++/// The pipelines named so far ([`bary_refused`]), by their shaders.
++static BARY_NAMED: Mutex<Vec<String>> = Mutex::new(Vec::new());
++
++/// The barycentrics stand-in made a geometry stage (`crate::pipeline::host`;
++/// a pipeline described twice, for its blob and then made, counts twice).
++pub(crate) fn bary_made() {
++    BARY[0].fetch_add(1, Ordering::Relaxed);
++}
++
++/// The barycentrics stand-in refused the pipeline of `shaders` (the log's
++/// form, `vertex <hash>, pixel <hash>`) for `why`: counted; named once if
++/// it is one of the first [`pure::F718_BARY_NAMED`].
++pub(crate) fn bary_refused(shaders: &dyn Fn() -> String, why: BaryRefusal) {
++    let at = match why {
++        BaryRefusal::Stage => 1,
++        BaryRefusal::Topology => 2,
++    };
++    BARY[at].fetch_add(1, Ordering::Relaxed);
++    let mut named = BARY_NAMED.lock().unwrap_or_else(|e| e.into_inner());
++    if named.len() >= pure::F718_BARY_NAMED {
++        return;
++    }
++    let shaders = shaders();
++    if named.contains(&shaders) {
++        return;
++    }
++    named.push(shaders);
++    let n = named.len();
++    tracing::info!("{}", pure::f718_bary_line(n, &named[n - 1], why));
++}
++
++/// For the session watch's minute line, by name, since the start: each
++/// asked switch's programs left out and dispatches dropped; and, where the
++/// barycentrics stand-in runs, its counts. (A figure that is 0 is left out
++/// there.)
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    let mut out = Vec::new();
++    for switch in SWITCHES.into_iter().filter(|&s| asked(s)) {
++        for (name, count) in switch.figures().into_iter().zip(&COUNTS[switch.index()]) {
++            out.push((name, count.load(Ordering::Relaxed)));
++        }
++    }
++    if larp_shader::emit::barycentrics_emulated() {
++        for (name, count) in pure::F718_BARY_FIGURES.into_iter().zip(&BARY) {
++            out.push((name, count.load(Ordering::Relaxed)));
++        }
++    }
++    out
++}
+diff --git a/crates/larp-gpu/src/f7leftout/pure.rs b/crates/larp-gpu/src/f7leftout/pure.rs
+new file mode 100644
+index 0000000..66d9ae2
+--- /dev/null
++++ b/crates/larp-gpu/src/f7leftout/pure.rs
+@@ -0,0 +1,376 @@
++//! F7 (f7.18d left out): the parts of `crate::f7leftout` that read no
++//! device, no environment and no clock: which programs each switch leaves
++//! out, how its variable is read, and the text of its lines and figures.
++//! Kept apart so that its tests also run on a machine without Windows.
++
++/// A switch that leaves programs out on a host without ray tracing
++/// (`larp_shader::emit::sites::host_no_rt`).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Switch {
++    /// `LARP_F7_RT_RESOLVES=0`: the hit shading of the ray-traced
++    /// reflections (`CS_RaytracingResolve_*`).
++    RtResolves,
++    /// `LARP_F7_SSR=0`: the opaque surfaces' screen-space reflections
++    /// (`CS_RayPrePass_Opaque_SSR*`, `CS_ResolveScreenSpace_GBufferSSR*`).
++    Ssr,
++}
++
++/// Every switch, in the order of [`Switch::index`].
++pub(crate) const SWITCHES: [Switch; 2] = [Switch::RtResolves, Switch::Ssr];
++
++impl Switch {
++    /// Its place in [`SWITCHES`] and in the counts.
++    pub(crate) const fn index(self) -> usize {
++        match self {
++            Switch::RtResolves => 0,
++            Switch::Ssr => 1,
++        }
++    }
++
++    pub(crate) const fn variable(self) -> &'static str {
++        match self {
++            Switch::RtResolves => "LARP_F7_RT_RESOLVES",
++            Switch::Ssr => "LARP_F7_SSR",
++        }
++    }
++
++    /// The names (as the title's containers carry them) of the programs it
++    /// leaves out begin with one of these. The water's own screen-space
++    /// pass (`CS_RayPrePass_Water_SSR`) begins with none, and is kept.
++    pub(crate) const fn prefixes(self) -> &'static [&'static str] {
++        match self {
++            Switch::RtResolves => &["CS_RaytracingResolve_"],
++            Switch::Ssr => &[
++                "CS_RayPrePass_Opaque_SSR",
++                "CS_ResolveScreenSpace_GBufferSSR",
++            ],
++        }
++    }
++
++    /// Why a dispatch of one of its programs is dropped (the indirect
++    /// drops' lines, `LARP_F7_WHO_WRITES`'s).
++    pub(crate) const fn reason(self) -> &'static str {
++        match self {
++            Switch::RtResolves => "left out (LARP_F7_RT_RESOLVES=0)",
++            Switch::Ssr => "left out (LARP_F7_SSR=0)",
++        }
++    }
++
++    /// Why one of its programs' pipelines has no host pipeline.
++    pub(crate) const fn no_host_pipeline(self) -> &'static str {
++        match self {
++            Switch::RtResolves => "no host pipeline: left out (LARP_F7_RT_RESOLVES=0)",
++            Switch::Ssr => "no host pipeline: left out (LARP_F7_SSR=0)",
++        }
++    }
++
++    /// The minute line's figures: the programs left out, the dispatches
++    /// dropped (direct and indirect), and of those the indirect ones; all
++    /// since the start.
++    pub(crate) const fn figures(self) -> [&'static str; 3] {
++        match self {
++            Switch::RtResolves => [
++                "programs left out (LARP_F7_RT_RESOLVES=0)",
++                "dispatches dropped, left out (LARP_F7_RT_RESOLVES=0)",
++                "of them indirect (LARP_F7_RT_RESOLVES=0)",
++            ],
++            Switch::Ssr => [
++                "programs left out (LARP_F7_SSR=0)",
++                "dispatches dropped, left out (LARP_F7_SSR=0)",
++                "of them indirect (LARP_F7_SSR=0)",
++            ],
++        }
++    }
++
++    /// What its programs are, for the start's line.
++    const fn what(self) -> &'static str {
++        match self {
++            Switch::RtResolves => {
++                "the ray-traced reflections' hit-shading programs (CS_RaytracingResolve_*)"
++            }
++            Switch::Ssr => {
++                "the opaque surfaces' screen-space reflection programs (CS_RayPrePass_Opaque_SSR*, \
++                 CS_ResolveScreenSpace_GBufferSSR*; the water's CS_RayPrePass_Water_SSR is kept)"
++            }
++        }
++    }
++}
++
++/// The switch that leaves out the program named `name`, if one: its name
++/// as the container carries it, with or without a group before a `:`
++/// (`billboard:CS_RaytracingResolve_a56bfb9c`), its hash and `_Wrapped`
++/// or `.pdb` after it. Whether the switch is asked and the host traces no
++/// rays is the caller's.
++pub(crate) fn f718_switch_of(name: &str) -> Option<Switch> {
++    let name = name.rsplit(':').next().unwrap_or(name);
++    SWITCHES
++        .into_iter()
++        .find(|s| s.prefixes().iter().any(|p| name.starts_with(p)))
++}
++
++/// The program's name a container carries before `_Wrapped` (the first
++/// such name: `CS_RaytracingResolve_b1139868_Wrapped` gives
++/// `CS_RaytracingResolve_b1139868`), without a group before it; letters,
++/// digits and `_`, at least four.
++pub(crate) fn f718_entry_name(container: &[u8]) -> Option<&str> {
++    const END: &[u8] = b"_Wrapped";
++    let at = container.windows(END.len()).position(|w| w == END)?;
++    let start = container[..at]
++        .iter()
++        .rposition(|&b| !(b.is_ascii_alphanumeric() || b == b'_'))
++        .map_or(0, |i| i + 1);
++    (at - start >= 4)
++        .then(|| std::str::from_utf8(&container[start..at]).ok())
++        .flatten()
++}
++
++/// What a switch's variable asks.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Asked {
++    /// Unset, empty, `1`, `on`, `true` or `yes`: the programs are made and run.
++    Kept,
++    /// `0`, `off`, `false` or `no` (any case, spaces around): left out.
++    LeftOut,
++    /// Anything else: kept, with a warning.
++    Unknown,
++}
++
++/// What the value of a switch's variable asks ([`Asked`]).
++pub(crate) fn f718_asked(value: Option<&str>) -> Asked {
++    let Some(value) = value.map(str::trim) else {
++        return Asked::Kept;
++    };
++    let is = |words: &[&str]| words.iter().any(|w| w.eq_ignore_ascii_case(value));
++    if value.is_empty() || is(&["1", "on", "true", "yes"]) {
++        Asked::Kept
++    } else if is(&["0", "off", "false", "no"]) {
++        Asked::LeftOut
++    } else {
++        Asked::Unknown
++    }
++}
++
++/// The start's line of a switch whose variable is `value`, on a host that
++/// traces no rays (`no_rt`) or does: `None` where it is not set to leave
++/// anything out; `Err` for a warning.
++pub(crate) fn f718_start_line(
++    switch: Switch,
++    value: Option<&str>,
++    no_rt: bool,
++) -> Option<Result<String, String>> {
++    let var = switch.variable();
++    match f718_asked(value) {
++        Asked::Kept => None,
++        Asked::Unknown => Some(Err(format!(
++            "{var}: {:?} is none of 0, off, false, no (leave out) or 1, on, true, yes (keep); nothing is left out (F7)",
++            value.unwrap_or_default()
++        ))),
++        Asked::LeftOut if !no_rt => Some(Ok(format!(
++            "{var}=0 (F7): the host traces rays (no_rt=false), so the switch does nothing: {} are made and run",
++            switch.what()
++        ))),
++        Asked::LeftOut => Some(Ok(format!(
++            "{var}=0 (F7): on this host without ray tracing (no_rt=true), {} are left out: their pipelines are \
++             not made, and their dispatches, direct and indirect, are dropped and counted on the minute line; each \
++             program is named once when it is left out",
++            switch.what()
++        ))),
++    }
++}
++
++/// The line that names a program as it is left out (once a run).
++pub(crate) fn f718_program_line(switch: Switch, hash: &str, name: &str) -> String {
++    format!(
++        "{} (F7): compute {hash} {name}: its pipeline is not made and its dispatches are dropped",
++        switch.reason()
++    )
++}
++
++/// Why the barycentrics stand-in refused a pipeline (`crate::pipeline::host`).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum BaryRefusal {
++    /// "emulated barycentrics require a triangle pipeline".
++    Topology,
++    /// "barycentric geometry stage refused".
++    Stage,
++}
++
++impl BaryRefusal {
++    pub(crate) const fn text(self) -> &'static str {
++        match self {
++            BaryRefusal::Topology => "emulated barycentrics require a triangle pipeline",
++            BaryRefusal::Stage => "barycentric geometry stage refused",
++        }
++    }
++}
++
++/// The barycentrics figures, since the start: the geometry stages made,
++/// and the pipelines refused for each [`BaryRefusal`] (made `None`: their
++/// draws are dropped).
++pub(crate) const F718_BARY_FIGURES: [&str; 3] = [
++    "barycentric geometry stages made",
++    "pipelines refused, barycentric geometry stage refused",
++    "pipelines refused, emulated barycentrics require a triangle pipeline",
++];
++
++/// How many refused pipelines are named, each once.
++pub(crate) const F718_BARY_NAMED: usize = 10;
++
++/// The line that names the `n`-th (from 1) refused pipeline, by its
++/// shaders as the log names them (`vertex <hash>, pixel <hash>`).
++pub(crate) fn f718_bary_line(n: usize, shaders: &str, why: BaryRefusal) -> String {
++    format!(
++        "barycentrics (F7): pipeline {n} of the first {F718_BARY_NAMED} refused, {shaders}: {}; it has no host \
++         pipeline, its draws are dropped",
++        why.text()
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f718_the_resolves_and_the_opaque_ssr_are_left_out_and_the_water_kept() {
++        for name in [
++            "CS_RaytracingResolve_b1139868",
++            "CS_RaytracingResolve_ae7b7f3c_Wrapped",
++            "billboard_nobump:CS_RaytracingResolve_a56bfb9c",
++            "CS_RaytracingResolve_c2566347.pdb",
++        ] {
++            assert_eq!(f718_switch_of(name), Some(Switch::RtResolves), "{name}");
++        }
++        for name in [
++            "CS_RayPrePass_Opaque_SSR",
++            "CS_RayPrePass_Opaque_SSR_1234abcd",
++            "CS_ResolveScreenSpace_GBufferSSR",
++            "g:CS_ResolveScreenSpace_GBufferSSR_deadbeef",
++        ] {
++            assert_eq!(f718_switch_of(name), Some(Switch::Ssr), "{name}");
++        }
++        for name in [
++            "CS_RayPrePass_Water_SSR",
++            "CS_RayPrePass_Water_SSR_5f27049d",
++            "CS_ResolveScreenSpace",
++            "CS_ResolveScreenSpace_1234abcd",
++            "CS_RayMiss_de6b91a6",
++            "CS_SpatialFilter_be0b86ce",
++            "CS_TemporalResolve2_Opaque_FrameStatistics",
++            "CS_RaytracingResolve",
++            "XCS_RaytracingResolve_b1139868",
++            "PS_RayPrePass_Opaque_SSR",
++            "",
++        ] {
++            assert_eq!(f718_switch_of(name), None, "{name}");
++        }
++    }
++
++    #[test]
++    fn f718_the_entry_name_is_read_from_the_container() {
++        assert_eq!(
++            f718_entry_name(b"\0\x01billboard_nobump:CS_RaytracingResolve_a56bfb9c_Wrapped\0"),
++            Some("CS_RaytracingResolve_a56bfb9c")
++        );
++        assert_eq!(
++            f718_entry_name(b"xx\0CS_RayPrePass_Water_SSR_5f27049d_Wrapped\0CS_X_Wrapped"),
++            Some("CS_RayPrePass_Water_SSR_5f27049d")
++        );
++        assert_eq!(f718_entry_name(b"nothing here"), None);
++        assert_eq!(f718_entry_name(b"\0ab_Wrapped"), None);
++        let name = f718_entry_name(b"..CS_ResolveScreenSpace_GBufferSSR_0badf00d_Wrapped").unwrap();
++        assert_eq!(f718_switch_of(name), Some(Switch::Ssr));
++    }
++
++    #[test]
++    fn f718_the_variables_read_0_as_left_out_and_anything_else_as_kept() {
++        for v in ["0", "off", "OFF", "false", "No", " 0 ", "0\r"] {
++            assert_eq!(f718_asked(Some(v)), Asked::LeftOut, "{v:?}");
++        }
++        for v in [
++            None,
++            Some(""),
++            Some("  "),
++            Some("1"),
++            Some("on"),
++            Some("TRUE"),
++            Some("yes"),
++        ] {
++            assert_eq!(f718_asked(v), Asked::Kept, "{v:?}");
++        }
++        for v in ["2", "00", "left out", "-1"] {
++            assert_eq!(f718_asked(Some(v)), Asked::Unknown, "{v:?}");
++        }
++    }
++
++    #[test]
++    fn f718_the_start_says_once_what_each_switch_does_on_this_host() {
++        assert_eq!(f718_start_line(Switch::Ssr, None, true), None);
++        assert_eq!(f718_start_line(Switch::Ssr, Some("1"), true), None);
++        let on = f718_start_line(Switch::RtResolves, Some("0"), true)
++            .unwrap()
++            .unwrap();
++        assert!(on.starts_with(
++            "LARP_F7_RT_RESOLVES=0 (F7): on this host without ray tracing (no_rt=true), "
++        ));
++        assert!(on.contains("are left out: their pipelines are not made"));
++        let rt = f718_start_line(Switch::Ssr, Some("off"), false)
++            .unwrap()
++            .unwrap();
++        assert!(rt.starts_with(
++            "LARP_F7_SSR=0 (F7): the host traces rays (no_rt=false), so the switch does nothing"
++        ));
++        assert!(rt.contains("CS_RayPrePass_Water_SSR is kept"));
++        let bad = f718_start_line(Switch::Ssr, Some("2"), true)
++            .unwrap()
++            .unwrap_err();
++        assert_eq!(
++            bad,
++            "LARP_F7_SSR: \"2\" is none of 0, off, false, no (leave out) or 1, on, true, yes (keep); nothing is left out (F7)"
++        );
++    }
++
++    #[test]
++    fn f718_the_lines_and_figures_name_the_switch() {
++        assert_eq!(
++            f718_program_line(
++                Switch::RtResolves,
++                "e5742545a3591526",
++                "CS_RaytracingResolve_b1139868"
++            ),
++            "left out (LARP_F7_RT_RESOLVES=0) (F7): compute e5742545a3591526 CS_RaytracingResolve_b1139868: its \
++             pipeline is not made and its dispatches are dropped"
++        );
++        assert_eq!(Switch::Ssr.reason(), "left out (LARP_F7_SSR=0)");
++        assert_eq!(
++            Switch::Ssr.no_host_pipeline(),
++            "no host pipeline: left out (LARP_F7_SSR=0)"
++        );
++        for (at, s) in SWITCHES.into_iter().enumerate() {
++            assert_eq!(s.index(), at);
++            assert!(s.reason().contains(s.variable()));
++            assert!(s.figures().iter().all(|f| f.contains(s.variable())));
++        }
++        // The minute line finds a figure by its name: no two alike.
++        let mut names: Vec<&str> = SWITCHES
++            .iter()
++            .flat_map(|s| s.figures())
++            .chain(F718_BARY_FIGURES)
++            .collect();
++        names.sort_unstable();
++        names.dedup();
++        assert_eq!(names.len(), 9);
++        assert_eq!(
++            f718_bary_line(
++                3,
++                "vertex 00000000000000a1, pixel 00000000000000a2",
++                BaryRefusal::Topology
++            ),
++            "barycentrics (F7): pipeline 3 of the first 10 refused, vertex 00000000000000a1, pixel 00000000000000a2: \
++             emulated barycentrics require a triangle pipeline; it has no host pipeline, its draws are dropped"
++        );
++        assert_eq!(
++            BaryRefusal::Stage.text(),
++            "barycentric geometry stage refused"
++        );
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 9bd8afd..46dc83b 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -2564,6 +2564,7 @@ fn require_ray_queries(device: &ID3D12Device) -> windows::core::Result<()> {
+     larp_shader::emit::sites::set_host_no_rt(no_rt);
+     tracing::info!(?tier, no_rt, rt_miss = larp_shader::emit::sites::missed(), "host ray query policy");
+     crate::rt::miss_walks_said();
++    crate::f7leftout::said(no_rt); // F7 (f7.18d left out)
+     crate::pipeline::host::f64_as_f32_start();
+     Ok(())
+ }
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 3d632cd..9e012bb 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -114,6 +114,8 @@ mod f7aliasclear;
+ mod f7targets;
+ /// F7 (f7.18c FSR guard): non-finite texels reaching FSR counted and scrubbed, and FSR's version asked for, by variable.
+ mod f7fsrguard;
++/// F7 (f7.18d left out): reflection programs left out on a host without ray tracing, by variable; barycentrics refusals counted.
++mod f7leftout;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index f25fc99..30e4463 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -987,6 +987,18 @@ pub(crate) fn f7_compute<'a>(this: This) -> Option<(&'a Arc<Shader>, Option<&'st
+     Some((shader, make::peek(&p.host).is_none().then(|| make::f7_why_none(&p.host))))
+ }
+ 
++/// F7 (f7.18d left out): the switch that leaves out the title pipeline
++/// `this`'s compute program on this host (`crate::f7leftout`), if one; its
++/// dispatches are then dropped without looking for a host pipeline, which
++/// it never has (`make::Pending::f7_leave_out`). For any other pipeline one
++/// read of a field.
++pub(crate) fn f7_left_out(this: This) -> Option<crate::f7leftout::Switch> {
++    if this.is_null() {
++        return None;
++    }
++    pipeline(this).host.f7_leave_out()
++}
++
+ /// Non-blocking peek of a title pipeline's host pipeline for read-only draw
+ /// probes so they never queue or trigger a pipeline wait before `prepare`.
+ pub(crate) fn peek_host_pipeline<'a>(this: This) -> Option<&'a host::HostPipeline> {
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index c06eba5..eaaab15 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -2288,15 +2288,22 @@ impl HostPipeline {
+         if let Some(ps) = dxils.get(1).and_then(Option::as_deref)
+             && larp_shader::emit::reads_emulated_barycentrics(ps)
+         {
++            // F7 (f7.18d): the stages made and the refusals counted, the first refused named.
++            let named = || shaders.iter().map(|s| format!("{s:?}")).collect::<Vec<_>>().join(", ");
+             if rect_gs.is_some() || !(g.topology == D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE || g.topology.0 == QUADS) {
+                 tracing::warn!(?shaders, "emulated barycentrics require a triangle pipeline");
++                crate::f7leftout::bary_refused(&named, crate::f7leftout::BaryRefusal::Topology);
+                 return None;
+             }
+             let vs = dxils[0].as_deref()?;
+             match larp_shader::emit::barycentric_gs(vs, ps) {
+-                Ok(gs) => bary_gs = Some(gs),
++                Ok(gs) => {
++                    bary_gs = Some(gs);
++                    crate::f7leftout::bary_made();
++                }
+                 Err(e) => {
+                     tracing::warn!(error = %e, ?shaders, "barycentric geometry stage refused");
++                    crate::f7leftout::bary_refused(&named, crate::f7leftout::BaryRefusal::Stage);
+                     return None;
+                 }
+             }
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 650393c..321ee01 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -301,6 +301,10 @@ pub(crate) struct Pending {
+     /// The quad mask variant of this one's pipeline ([`Pending::quad_of`]),
+     /// made with its graphics state.
+     base: Option<Arc<Pending>>,
++    /// F7 (f7.18d left out): the asked switch that names its compute
++    /// program (`crate::f7leftout::matched`), whether or not the host
++    /// traces rays ([`Pending::f7_left_out`]).
++    f7_left: Option<crate::f7leftout::Switch>,
+ }
+ 
+ // SAFETY: D3D12 objects are free-threaded; the graphics state (whose input
+@@ -319,6 +323,7 @@ impl Pending {
+     pub(crate) fn new(shaders: Vec<Arc<Shader>>, graphics: Option<Arc<GraphicsState>>) -> Pending {
+         let key = key_of(shaders.iter().map(|s| (s.stage, s.hash.as_str())), graphics.as_deref());
+         let is_compute = matches!(shaders.as_slice(), [only] if only.stage == "compute");
++        let f7_left = if is_compute { crate::f7leftout::matched(&shaders[0].container) } else { None };
+         let tier = if is_compute {
+             TIER_NONE
+         } else if shaders
+@@ -352,6 +357,7 @@ impl Pending {
+             #[cfg(feature = "diagnostics")]
+             dropped: Mutex::new(None),
+             base: None,
++            f7_left,
+         }
+     }
+ 
+@@ -372,6 +378,7 @@ impl Pending {
+             #[cfg(feature = "diagnostics")]
+             dropped: Mutex::new(None),
+             base: Some(base.clone()),
++            f7_left: None,
+         }
+     }
+ 
+@@ -399,6 +406,32 @@ impl Pending {
+         &self.key
+     }
+ 
++    /// F7 (f7.18d left out): the switch that leaves its compute program out
++    /// now (`crate::f7leftout::active`: asked, on a host without ray
++    /// tracing), if one. For any other pipeline one read of a field.
++    pub(crate) fn f7_left_out(&self) -> Option<crate::f7leftout::Switch> {
++        self.f7_left.filter(|&switch| crate::f7leftout::active(switch))
++    }
++
++    /// F7 (f7.18d left out): if a switch leaves its program out
++    /// ([`Pending::f7_left_out`]), it stands as made with no host pipeline,
++    /// neither translated nor compiled, and the program is counted and
++    /// named, once (the first to set it); the switch. Called where it would
++    /// be queued ([`queue`]) and made ([`Pending::make`]), and at each of
++    /// its dispatches (`crate::pipeline::f7_left_out`), which so drop it
++    /// even where it was never queued.
++    pub(crate) fn f7_leave_out(&self) -> Option<crate::f7leftout::Switch> {
++        let switch = self.f7_left_out()?;
++        if self.made.get().is_none() && self.made.set(None).is_ok() {
++            std::sync::atomic::fence(Ordering::SeqCst);
++            notify_done();
++            if let [only] = self.shaders.as_slice() {
++                crate::f7leftout::left_out(switch, &only.hash, &only.container);
++            }
++        }
++        Some(switch)
++    }
++
+     /// Makes the host pipeline, and keeps it if it is a compute pipeline,
+     /// if a draw has asked for it or if it cannot be made (which is kept
+     /// as the answer); a graphics pipeline nothing has asked for is
+@@ -410,6 +443,9 @@ impl Pending {
+         if self.made.get().is_some() {
+             return;
+         }
++        if self.f7_leave_out().is_some() {
++            return;
++        }
+         if compiler_guard::skip(&self.key) {
+             self.unavailable();
+             return;
+@@ -720,6 +756,10 @@ pub(crate) fn note_dropped(p: &Pending) {
+ /// every build: being made, a shader that does not translate, or refused
+ /// by the host.
+ pub(crate) fn f7_why_none(p: &Pending) -> &'static str {
++    // F7 (f7.18d left out): its own reason.
++    if let Some(switch) = p.f7_left_out() {
++        return switch.no_host_pipeline();
++    }
+     match p.made.get() {
+         Some(Some(_)) => "it has a host pipeline",
+         None => "no host pipeline yet: it is being made",
+@@ -1545,6 +1585,11 @@ fn queue(p: &Arc<Pending>) {
+     if p.warmed.load(Ordering::Relaxed) {
+         return;
+     }
++    // F7 (f7.18d left out): a program a switch leaves out is never queued;
++    // it stands as made with none at once.
++    if p.f7_leave_out().is_some() {
++        return;
++    }
+     // F7 (`LARP_F7_LAZY_COMPUTE`): a compute pipeline waits for its first
+     // dispatch ([`ready_at`]), where the switch acts ([`lazy_compute`]).
+     if lazy_compute() && p.computes() {
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 548c4f2..cb25123 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -263,6 +263,14 @@ const RUNTIME_ONLY: &[&str] = &[
+     // the FSR version the runtime is asked for; no translated pipeline is described by either.
+     "LARP_F7_FSR_GUARD",
+     "LARP_F7_FSR_VERSION",
++    // F7 (f7.18d left out): which compute programs are left out on a host without ray tracing
++    // (`crate::f7leftout`). They change which pipelines are made, not what any is described as,
++    // and the manifest never holds a compute pipeline (`super::make`, `Pending::make`: only
++    // graphics and mesh pipelines are passed over or noted), and a left-out one is answered
++    // before the manifest is asked; so no entry can be wrong either way, and an A/B of them keeps
++    // the warm start.
++    "LARP_F7_RT_RESOLVES",
++    "LARP_F7_SSR",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -835,6 +843,7 @@ mod tests {
+             "VKD3D_SHADER_DUMP_PATH", // F7 (f7.18 capture): VKD3D-Proton's dump, files only.
+             // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
+             "LARP_F7_FSR_GUARD", "LARP_F7_FSR_VERSION",
++            "LARP_F7_RT_RESOLVES", "LARP_F7_SSR", // F7 (f7.18d left out): compute programs only.
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 772c08e..b5399b0 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -530,6 +530,12 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::f7aliasclear::figures() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.18d left out): `LARP_F7_RT_RESOLVES=0`, `LARP_F7_SSR=0`: the programs left out and
++    // their dispatches dropped since the start (none while neither is set); and where the
++    // barycentrics stand-in runs, its geometry stages made and the pipelines it refused.
++    for (name, count) in crate::f7leftout::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
+     // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
+     // process's commit above), and the two figures of streamed memory that
+-- 
+2.43.0
+

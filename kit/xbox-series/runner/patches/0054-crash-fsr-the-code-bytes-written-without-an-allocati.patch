@@ -1,0 +1,87 @@
+From c37314d7463a12586f6a4809c6557f13f973e707 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:46:07 +0000
+Subject: [PATCH 54/54] crash, fsr: the code bytes written without an
+ allocation per byte and in at most 32 reports a run; a pinned FSR version the
+ runtime refuses made again without it (F7)
+
+---
+ crates/larp-gpu/src/fsr.rs      | 15 ++++++++++++++-
+ crates/larp-loader/src/crash.rs | 25 +++++++++++++++++++------
+ 2 files changed, 33 insertions(+), 7 deletions(-)
+
+diff --git a/crates/larp-gpu/src/fsr.rs b/crates/larp-gpu/src/fsr.rs
+index c940758..6a13d21 100644
+--- a/crates/larp-gpu/src/fsr.rs
++++ b/crates/larp-gpu/src/fsr.rs
+@@ -284,8 +284,21 @@ pub(crate) fn create(library: ffx::Library, desc: *const u8) -> (Context, u32) {
+     memory("right before the FSR context is made");
+     // SAFETY: the runtime's call with a chain of our descriptions, alive
+     // for the call.
+-    let result = unsafe { (api.create)(&mut context, &mut create.header, std::ptr::null()) };
++    let mut result = unsafe { (api.create)(&mut context, &mut create.header, std::ptr::null()) };
+     memory("right after the FSR context is made");
++    // F7 (f7.18 review): a version `LARP_F7_FSR_VERSION` pinned but refused
++    // is not worth the whole run's upscaler: made again as the title asked.
++    if pinned.is_some() && (result != ffx::OK || context.is_null()) {
++        tracing::warn!(
++            asked = pinned.map_or("none", |p| p.1),
++            result,
++            "FSR: the runtime refused the version LARP_F7_FSR_VERSION asks for; the context is made again without it (F7)"
++        );
++        context = std::ptr::null_mut();
++        create.header.next = &mut backend.header;
++        // SAFETY: as above, the chain without the override.
++        result = unsafe { (api.create)(&mut context, &mut create.header, std::ptr::null()) };
++    }
+     if result != ffx::OK || context.is_null() {
+         return refused("the runtime refused it", result);
+     }
+diff --git a/crates/larp-loader/src/crash.rs b/crates/larp-loader/src/crash.rs
+index a45b707..2fefd77 100644
+--- a/crates/larp-loader/src/crash.rs
++++ b/crates/larp-loader/src/crash.rs
+@@ -616,7 +616,12 @@ unsafe fn report(what: &str, info: *const EXCEPTION_POINTERS, to_file: bool) {
+     }
+     // F7 (f7.18 crash): the code around the fault and around the title's
+     // return addresses, for an access violation or a fault in title code.
+-    if code == EXCEPTION_ACCESS_VIOLATION || in_title_image(at) {
++    // At most 32 reports a run carry them (a title that probes with faults
++    // its own handlers take must not fill the log).
++    static F718_DUMPS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
++    if (code == EXCEPTION_ACCESS_VIOLATION || in_title_image(at))
++        && F718_DUMPS.fetch_add(1, std::sync::atomic::Ordering::Relaxed) < 32
++    {
+         f718_code_lines(at, &frames, &mut line);
+     }
+     // A breakpoint is a title assertion. One of them fires on a pointer
+@@ -701,13 +706,21 @@ fn f718_hex(bytes: &[Option<u8>], mark: Option<usize>) -> String {
+         if i > 0 {
+             text.push(' ');
+         }
+-        let hex = b.map_or_else(|| "??".to_owned(), |b| format!("{b:02x}"));
+-        if Some(i) == mark {
++        let marked = Some(i) == mark;
++        if marked {
+             text.push('[');
+-            text.push_str(&hex);
++        }
++        // F7 (f7.18 review): written in place, no allocation per byte.
++        match b {
++            Some(b) => {
++                const DIGITS: &[u8; 16] = b"0123456789abcdef";
++                text.push(char::from(DIGITS[usize::from(b >> 4)]));
++                text.push(char::from(DIGITS[usize::from(b & 0xf)]));
++            }
++            None => text.push_str("??"),
++        }
++        if marked {
+             text.push(']');
+-        } else {
+-            text.push_str(&hex);
+         }
+     }
+     text
+-- 
+2.43.0
+

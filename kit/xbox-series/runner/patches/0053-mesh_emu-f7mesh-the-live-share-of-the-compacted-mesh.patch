@@ -1,0 +1,638 @@
+From cc755ab3a18714ce6df7a434a9af663157922261 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:40:32 +0000
+Subject: [PATCH 53/54] mesh_emu, f7mesh: the live share of the compacted mesh
+ items read back once every 10 s, with LARP_F7_MESH_LIVE (F7)
+
+With LARP_F7_MESH_LIVE=1 (and LARP_F7_MESH_COMPACT=1), once every 10 s at
+the earliest, the 32-byte header of each of one frame's first 4,096
+compacted items (the draw's arguments, three indices per live primitive
+as the scan pass wrote them, and the declared primitives at byte 20) is
+copied after the three passes into a read-back buffer of ours, kept for
+the run, and said in one line once every list that copied it has run:
+
+mesh emulation (LARP_F7_MESH_LIVE): frame N: <items> items compacted,
+<live> live of <declared> declared primitives (<pct>%), the largest item
+<live>/<declared>; live share by item: p50 <x>%, p90 <y>%
+
+Logging only: the passes and draws are unchanged; in a sampled frame the
+compaction buffers go through the copy source's state. In RUNTIME_ONLY.
+The passes stay sized by the declared primitives: the emulated mesh
+compute program writes no count of its own.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7mesh.rs            | 199 +++++++++++++++++++
+ crates/larp-gpu/src/f7programs.rs        |   2 +-
+ crates/larp-gpu/src/host.rs              |  16 ++
+ crates/larp-gpu/src/mesh_emu.rs          | 242 ++++++++++++++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   3 +
+ 5 files changed, 459 insertions(+), 3 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7mesh.rs b/crates/larp-gpu/src/f7mesh.rs
+index dae7be0..3145680 100644
+--- a/crates/larp-gpu/src/f7mesh.rs
++++ b/crates/larp-gpu/src/f7mesh.rs
+@@ -39,6 +39,16 @@
+ //!
+ //! **`LARP_F7_MESH_CULL=1`** (with `LARP_F7_MESH_COMPACT=1`): pass 1 also
+ //! drops a live triangle the rasterizer produces no sample for ([`cull_triangle`]).
++//!
++//! **`LARP_F7_MESH_LIVE=1`** (with `LARP_F7_MESH_COMPACT=1`; logging only):
++//! once every [`LIVE_EVERY_SECS`] at the earliest, the [`HEADER`] of each of
++//! one frame's first [`LIVE_ITEMS`] compacted items is copied, after pass 3,
++//! into a read-back buffer, and [`live_line`] says the live share once every
++//! list that copied has run. Pass 1 and pass 3 are sized by the declared
++//! primitives, not the live ones: the emulated mesh compute program writes
++//! no count of its own (`larp_shader`'s emulation keeps the declared maxima
++//! and culls, by bit 31, every primitive slot its lanes do not export), so
++//! the passes have no real count to stop at.
+ 
+ /// Primitives per block: pass 1's and pass 3's group size.
+ pub(crate) const BLOCK: u32 = 128;
+@@ -585,6 +595,104 @@ pub(crate) fn sources() -> [String; 3] {
+     [MASK_MAIN, SCAN_MAIN, WRITE_MAIN].map(|main| format!("{COMMON}{main}"))
+ }
+ 
++/// F7 (f718e live): seconds between two read-backs of
++/// `LARP_F7_MESH_LIVE=1`, at the earliest.
++pub(crate) const LIVE_EVERY_SECS: u64 = 10;
++/// The most compacted items one read-back copies the header of: the first
++/// of the frame, in the order their batches were recorded.
++pub(crate) const LIVE_ITEMS: u32 = 4096;
++/// Bytes of the read-back buffer: one [`HEADER`] per item.
++pub(crate) const LIVE_BYTES: u64 = LIVE_ITEMS as u64 * HEADER;
++
++/// An item's live and declared primitives from the [`HEADER`] bytes of its
++/// compaction buffer, read after the three passes: `IndexCountPerInstance`
++/// (bytes 0..4, which the scan pass writes as three per live primitive,
++/// at most the index buffer's indices) over three, and the declared
++/// primitive count at byte 20 (which the header pass writes before the
++/// mesh compute pass: the groups run, the indirect count cut to the group
++/// cap, times `max_primitives`). None when fewer bytes are given.
++pub(crate) fn live_of_header(header: &[u8]) -> Option<(u32, u32)> {
++    let word = |at: usize| header.get(at..at + 4).map(|b| u32::from_le_bytes(b.try_into().expect("4 bytes")));
++    Some((word(0)? / 3, word(20)?))
++}
++
++/// What one frame's read-back found ([`live_summary`]).
++#[derive(Clone, Debug, PartialEq)]
++pub(crate) struct LiveSummary {
++    /// Items read.
++    pub(crate) items: u32,
++    /// Their live and declared primitives, summed.
++    pub(crate) live: u64,
++    pub(crate) declared: u64,
++    /// The item declaring the most primitives (the first of equals): its
++    /// live and declared primitives.
++    pub(crate) largest: Option<(u32, u32)>,
++    /// The median and the 90th percentile of the items' live shares, in
++    /// percent, by nearest rank over the items that declare any primitive.
++    pub(crate) p50: Option<f64>,
++    pub(crate) p90: Option<f64>,
++}
++
++/// The `p`-th percentile of `sorted` (ascending) by nearest rank: the value
++/// at rank `ceil(p / 100 * n)`, counted from 1 (the smallest for `p` 0).
++pub(crate) fn nearest_rank(sorted: &[f64], p: u32) -> Option<f64> {
++    let n = sorted.len();
++    if n == 0 {
++        return None;
++    }
++    let rank = (u64::from(p.min(100)) * n as u64).div_ceil(100).max(1) as usize;
++    Some(sorted[rank - 1])
++}
++
++/// The summary of the items' `(live, declared)` primitives.
++pub(crate) fn live_summary(items: &[(u32, u32)]) -> LiveSummary {
++    let live = items.iter().map(|&(l, _)| u64::from(l)).sum();
++    let declared = items.iter().map(|&(_, d)| u64::from(d)).sum();
++    let mut largest: Option<(u32, u32)> = None;
++    for &item in items {
++        if largest.is_none_or(|(_, d)| item.1 > d) {
++            largest = Some(item);
++        }
++    }
++    let mut shares: Vec<f64> = items.iter().filter(|&&(_, d)| d > 0).map(|&(l, d)| f64::from(l) * 100.0 / f64::from(d)).collect();
++    shares.sort_by(f64::total_cmp);
++    LiveSummary {
++        items: items.len() as u32,
++        live,
++        declared,
++        largest,
++        p50: nearest_rank(&shares, 50),
++        p90: nearest_rank(&shares, 90),
++    }
++}
++
++/// The `LARP_F7_MESH_LIVE` line of frame `frame` (the count of presents
++/// when its first batch was recorded). `lost`: items whose list was let go
++/// or reset before it ran; `past_cap`: compacted items of the frame past
++/// [`LIVE_ITEMS`], not copied. Each is said only when not 0.
++pub(crate) fn live_line(frame: u64, s: &LiveSummary, lost: u64, past_cap: u64) -> String {
++    let percent = |v: Option<f64>| v.map_or_else(|| "-".to_owned(), |v| format!("{v:.1}%"));
++    let share = (s.declared > 0).then(|| s.live as f64 * 100.0 / s.declared as f64);
++    let largest = s.largest.map_or_else(|| "-".to_owned(), |(l, d)| format!("{l}/{d}"));
++    let mut line = format!(
++        "mesh emulation (LARP_F7_MESH_LIVE): frame {frame}: {} items compacted, {} live of {} declared primitives ({}), \
++         the largest item {largest}; live share by item: p50 {}, p90 {}",
++        s.items,
++        s.live,
++        s.declared,
++        percent(share),
++        percent(s.p50),
++        percent(s.p90),
++    );
++    if lost > 0 {
++        line.push_str(&format!("; {lost} more items not read (their lists were let go or reset before they ran)"));
++    }
++    if past_cap > 0 {
++        line.push_str(&format!("; {past_cap} more items compacted that frame, past the first {LIVE_ITEMS}, not read"));
++    }
++    line
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -846,4 +954,95 @@ mod tests {
+             }
+         }
+     }
++
++    /// A compaction buffer's header as the header pass and the scan pass
++    /// leave it: `D3D12_DRAW_INDEXED_ARGUMENTS { count, 1, 0, 0, 0 }`, the
++    /// declared primitives at byte 20, then zeros up to [`HEADER`].
++    fn header(count: u32, declared: u32) -> Vec<u8> {
++        let mut bytes = Vec::new();
++        for word in [count, 1, 0, 0, 0, declared, 0, 0] {
++            bytes.extend_from_slice(&word.to_le_bytes());
++        }
++        assert_eq!(bytes.len() as u64, HEADER);
++        bytes
++    }
++
++    #[test]
++    fn f718_mesh_live_header_is_the_scans_count_and_the_declared_word() {
++        assert_eq!(live_of_header(&header(0, 0)), Some((0, 0)));
++        assert_eq!(live_of_header(&header(3 * 47, 128)), Some((47, 128)));
++        assert_eq!(live_of_header(&header(u32::MAX / 3 * 3, u32::MAX)), Some((u32::MAX / 3, u32::MAX)));
++        assert_eq!(live_of_header(&header(9, 5)[..24]), Some((3, 5)));
++        assert_eq!(live_of_header(&header(9, 5)[..23]), None);
++        assert_eq!(live_of_header(&[]), None);
++        // The byte the header pass writes the declared count at is the passes' `Load(20u)`.
++        assert!(COMMON.contains("out_comp.Load(20u)"));
++        assert!(SCAN_MAIN.contains("out_comp.Store(0u, min(running * 3u, max_indices))"));
++        // What the three passes leave, read back as the line reads it.
++        let mut seed = 11;
++        for total in [0usize, 1, 127, 128, 129, 5000, 128 * 256 + 1] {
++            for density in [0u32, 13, 50, 100] {
++                let live: Vec<bool> = (0..total).map(|_| lcg(&mut seed) % 100 < density).collect();
++                let layout = Layout::for_output(8 << 20);
++                let (_, _, count, _) = compact(&live, layout.max_blocks as u32);
++                let read = live_of_header(&header(count.min(layout.max_indices()), total as u32));
++                assert_eq!(read, Some((live.iter().filter(|l| **l).count() as u32, total as u32)), "{total} {density}");
++            }
++        }
++        // 4,096 headers of 32 bytes: 128 KiB.
++        assert_eq!(LIVE_BYTES, 128 << 10);
++    }
++
++    #[test]
++    fn f718_mesh_live_shares_by_nearest_rank() {
++        assert_eq!(nearest_rank(&[], 50), None);
++        assert_eq!(nearest_rank(&[7.0], 50), Some(7.0));
++        assert_eq!(nearest_rank(&[7.0], 90), Some(7.0));
++        let ten: Vec<f64> = (1..=10).map(f64::from).collect();
++        assert_eq!(nearest_rank(&ten, 50), Some(5.0));
++        assert_eq!(nearest_rank(&ten, 90), Some(9.0));
++        assert_eq!(nearest_rank(&ten, 91), Some(10.0));
++        assert_eq!(nearest_rank(&ten, 100), Some(10.0));
++        assert_eq!(nearest_rank(&ten, 0), Some(1.0));
++        let three = [1.0, 2.0, 3.0];
++        assert_eq!(nearest_rank(&three, 50), Some(2.0));
++        assert_eq!(nearest_rank(&three, 90), Some(3.0));
++        assert_eq!(nearest_rank(&[1.0, 2.0], 50), Some(1.0));
++    }
++
++    #[test]
++    fn f718_mesh_live_summary_and_its_line() {
++        let s = live_summary(&[(10, 100), (0, 0), (300, 1000), (50, 100), (1000, 1000)]);
++        assert_eq!(s.items, 5);
++        assert_eq!((s.live, s.declared), (1360, 2200));
++        // The first of the two items declaring 1000.
++        assert_eq!(s.largest, Some((300, 1000)));
++        // Shares of the four that declare any: 10, 30, 50, 100.
++        assert_eq!(s.p50, Some(30.0));
++        assert_eq!(s.p90, Some(100.0));
++        assert_eq!(
++            live_line(1234, &s, 0, 0),
++            "mesh emulation (LARP_F7_MESH_LIVE): frame 1234: 5 items compacted, 1360 live of 2200 declared primitives \
++             (61.8%), the largest item 300/1000; live share by item: p50 30.0%, p90 100.0%"
++        );
++        assert_eq!(
++            live_line(9, &s, 3, 120),
++            "mesh emulation (LARP_F7_MESH_LIVE): frame 9: 5 items compacted, 1360 live of 2200 declared primitives \
++             (61.8%), the largest item 300/1000; live share by item: p50 30.0%, p90 100.0%; 3 more items not read (their \
++             lists were let go or reset before they ran); 120 more items compacted that frame, past the first 4096, not read"
++        );
++        let none = live_summary(&[]);
++        assert_eq!(none, LiveSummary { items: 0, live: 0, declared: 0, largest: None, p50: None, p90: None });
++        assert_eq!(
++            live_line(0, &none, 0, 0),
++            "mesh emulation (LARP_F7_MESH_LIVE): frame 0: 0 items compacted, 0 live of 0 declared primitives (-), the \
++             largest item -; live share by item: p50 -, p90 -"
++        );
++        let empty = live_summary(&[(0, 0), (0, 0)]);
++        assert_eq!((empty.largest, empty.p50), (Some((0, 0)), None));
++        // Sums past u32: 4,096 items of 4096 * 256 declared primitives each.
++        let big = live_summary(&vec![(1 << 20, 1 << 20); LIVE_ITEMS as usize]);
++        assert_eq!(big.declared, 1 << 32);
++        assert!(live_line(1, &big, 0, 0).contains("4294967296 live of 4294967296 declared primitives (100.0%)"));
++    }
+ }
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 1f7ad39..9273b65 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -2189,7 +2189,7 @@ fn back_buffer() -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>
+ }
+ 
+ /// A read-back buffer of `width` bytes, as [`back_buffer`].
+-fn back_buffer_of(width: u64) -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource> {
++pub(crate) fn back_buffer_of(width: u64) -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource> {
+     use windows::Win32::Graphics::Direct3D12::*;
+     use windows::Win32::Graphics::Dxgi::Common::DXGI_SAMPLE_DESC;
+     let device = &crate::host::host()?.device;
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 46dc83b..4d06708 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -4797,6 +4797,9 @@ struct Deferred {
+     /// F7 (f7.18c FSR guard, `LARP_F7_FSR_GUARD`): read-backs of the counts
+     /// of FSR's inputs recorded into the list, said once it has run.
+     f7_fsr_guard: Vec<crate::f7fsrguard::Back>,
++    /// F7 (f718e live, `LARP_F7_MESH_LIVE`): the compacted mesh items'
++    /// headers the list copied, landed once it has run.
++    f7_mesh_live: Vec<crate::mesh_emu::LiveBack>,
+     /// Whether the indirect-work budget is zeroed for this recording (a
+     /// step on the CPU, or in the list for the card's copy).
+     budget_zeroed: bool,
+@@ -4915,6 +4918,7 @@ impl Deferred {
+             f7_records,
+             f7_views,
+             f7_fsr_guard,
++            f7_mesh_live,
+             budget_zeroed,
+             indirect_used,
+             open_uses,
+@@ -4952,6 +4956,7 @@ impl Deferred {
+         f7_records.reuse();
+         f7_views.reuse();
+         f7_fsr_guard.reuse();
++        f7_mesh_live.reuse();
+         *budget_zeroed = false;
+         *indirect_used = 0;
+         open_uses.reuse();
+@@ -7822,6 +7827,11 @@ fn read_backs(list: &HostList) {
+     if !f7_fsr_guard.is_empty() {
+         crate::f7fsrguard::landed(f7_fsr_guard);
+     }
++    // F7 (f718e live, `LARP_F7_MESH_LIVE`): the compacted mesh items' headers.
++    let f7_mesh_live = std::mem::take(&mut list.deferred().f7_mesh_live);
++    if !f7_mesh_live.is_empty() {
++        crate::mesh_emu::live_landed(f7_mesh_live);
++    }
+     for (buffer, at, [row, rows, pitch]) in &list.deferred().backs {
+         let mut data = std::ptr::null_mut();
+         // SAFETY: a read-back buffer of ours, written by the list that has
+@@ -14190,6 +14200,12 @@ impl HostList {
+     pub(crate) fn defer_f7_fsr_guard(&self, back: crate::f7fsrguard::Back) {
+         self.deferred().f7_fsr_guard.push(back);
+     }
++    /// F7 (f718e live, `LARP_F7_MESH_LIVE`): the headers of compacted mesh
++    /// items copied into the list after their passes, landed once it has
++    /// run (`read_backs`); lost with the list's reset if it never ran.
++    pub(crate) fn defer_f7_mesh_live(&self, back: crate::mesh_emu::LiveBack) {
++        self.deferred().f7_mesh_live.push(back);
++    }
+ 
+     #[cfg(test)]
+     pub(crate) fn land_readbacks_for_test(&self) {
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 5c678c0..aaafb7c 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -401,10 +401,194 @@ fn f7_passes(list: &crate::host::HostList, bufs: &Buffers, f7: &F7Programs, item
+     }
+ }
+ 
++/// F7 (f718e live): `LARP_F7_MESH_LIVE=1`, which acts only with
++/// `LARP_F7_MESH_COMPACT=1`: once every [`f7mesh::LIVE_EVERY_SECS`] at the
++/// earliest, the headers of one frame's compacted items are copied, after
++/// their three passes, into a read-back buffer and said in one line once
++/// every list that copied them has run ([`f7mesh::live_line`]). Logging
++/// only: no pipeline, translation, pass or draw changes.
++fn f7_live_asked() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| f7mesh::parse_switch(std::env::var("LARP_F7_MESH_LIVE").ok().as_deref()).unwrap_or(false))
++}
++
++/// The read-back buffer of `LARP_F7_MESH_LIVE`, made at its first use and
++/// kept for the run: a list that recorded copies into it may run again
++/// after its read-back landed, so it is never let go.
++struct LiveBuffer(Option<ID3D12Resource>);
++
++// SAFETY: only copied into by the card and mapped by one sample at a time
++// ([`LIVE_BUSY`]); D3D12 resources are free-threaded.
++unsafe impl Send for LiveBuffer {}
++unsafe impl Sync for LiveBuffer {}
++
++static LIVE_BUFFER: OnceLock<LiveBuffer> = OnceLock::new();
++
++/// Whether a sample is open or in the air: from its first copy until the
++/// last list that copied for it has run or was let go ([`LiveSample`]'s drop).
++static LIVE_BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++
++/// The frame being read: the count of presents when it began, the headers
++/// reserved, the compacted items past the cap, and the sample its lists
++/// hold. It ends at the first batch of a later frame.
++struct LiveRound {
++    frame: u64,
++    used: u32,
++    past_cap: u64,
++    sample: std::sync::Arc<LiveSample>,
++}
++
++struct LiveState {
++    round: Option<LiveRound>,
++    /// When the last sample began (None: the first is due 10 s after this
++    /// is first set, at the first compacted batch).
++    last: Option<std::time::Instant>,
++}
++
++static LIVE: std::sync::Mutex<LiveState> = std::sync::Mutex::new(LiveState { round: None, last: None });
++
++/// One frame's read-back, said when the last of its holders lets it go:
++/// the round, and each list's [`LiveBack`].
++pub(crate) struct LiveSample {
++    frame: u64,
++    buffer: ID3D12Resource,
++    /// The headers of lists that have run: (first, count).
++    landed: std::sync::Mutex<Vec<(u32, u32)>>,
++    /// Items of lists let go or reset before they ran.
++    lost: AtomicU64,
++    /// Compacted items of the frame past the cap (set as the round ends).
++    past_cap: AtomicU64,
++}
++
++// SAFETY: the buffer is only mapped in the drop, once every list that
++// copied into it has run or was let go; D3D12 resources are free-threaded.
++unsafe impl Send for LiveSample {}
++unsafe impl Sync for LiveSample {}
++
++impl Drop for LiveSample {
++    fn drop(&mut self) {
++        let mut landed = std::mem::take(&mut *self.landed.lock().unwrap_or_else(|e| e.into_inner()));
++        landed.sort_unstable();
++        let end = landed.iter().map(|&(first, count)| first + count).max().unwrap_or(0);
++        let mut items: Vec<(u32, u32)> = Vec::new();
++        if end > 0 {
++            let bytes = u64::from(end) * f7mesh::HEADER;
++            let range = D3D12_RANGE { Begin: 0, End: bytes as usize };
++            let mut data = std::ptr::null_mut();
++            // SAFETY: a read-back buffer of ours whose every list that copied
++            // into it has run or was let go; the read stays inside the range
++            // mapped, which lies inside the buffer (`LIVE_BYTES`).
++            unsafe {
++                if self.buffer.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
++                    let all = std::slice::from_raw_parts(data.cast::<u8>().cast_const(), bytes as usize);
++                    for &(first, count) in &landed {
++                        for i in first..first + count {
++                            let at = i as usize * f7mesh::HEADER as usize;
++                            if let Some(item) = f7mesh::live_of_header(&all[at..at + f7mesh::HEADER as usize]) {
++                                items.push(item);
++                            }
++                        }
++                    }
++                    self.buffer.Unmap(0, Some(&D3D12_RANGE::default()));
++                } else {
++                    static SAID: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++                    if !SAID.swap(true, Ordering::Relaxed) {
++                        tracing::warn!("mesh emulation: LARP_F7_MESH_LIVE: its read-back buffer could not be mapped (said once)");
++                    }
++                }
++            }
++        }
++        let summary = f7mesh::live_summary(&items);
++        tracing::info!(
++            "{}",
++            f7mesh::live_line(self.frame, &summary, self.lost.load(Ordering::Relaxed), self.past_cap.load(Ordering::Relaxed))
++        );
++        LIVE_BUSY.store(false, Ordering::Release);
++    }
++}
++
++/// A list's part of a [`LiveSample`]: the headers it copied, landed when
++/// the list has run (`crate::host`'s `read_backs`), lost when it is let go
++/// or reset first.
++pub(crate) struct LiveBack {
++    sample: std::sync::Arc<LiveSample>,
++    first: u32,
++    count: u32,
++    landed: bool,
++}
++
++impl Drop for LiveBack {
++    fn drop(&mut self) {
++        if self.landed {
++            self.sample.landed.lock().unwrap_or_else(|e| e.into_inner()).push((self.first, self.count));
++        } else {
++            self.sample.lost.fetch_add(u64::from(self.count), Ordering::Relaxed);
++        }
++    }
++}
++
++/// The `LARP_F7_MESH_LIVE` read-backs of a list that has run.
++pub(crate) fn live_landed(mut backs: Vec<LiveBack>) {
++    for back in &mut backs {
++        back.landed = true;
++    }
++    // Each says its part as it is let go.
++    drop(backs);
++}
++
++/// For a batch with `compacted` items compacted by `LARP_F7_MESH_COMPACT`:
++/// where the headers of the first `count` of them go, when a sample is
++/// open or due (none otherwise). Ends the open round at a later frame's
++/// first batch.
++fn f7_live_take(compacted: u32) -> Option<(LiveBack, ID3D12Resource)> {
++    let frame = crate::queue::presented();
++    let now = std::time::Instant::now();
++    let mut state = LIVE.lock().unwrap_or_else(|e| e.into_inner());
++    if let Some(round) = state.round.take_if(|round| round.frame != frame) {
++        round.sample.past_cap.store(round.past_cap, Ordering::Relaxed);
++        // Said once its last list has run (perhaps now).
++        drop(round);
++    }
++    let last = *state.last.get_or_insert(now);
++    if state.round.is_none() {
++        if now.duration_since(last).as_secs() < f7mesh::LIVE_EVERY_SECS || LIVE_BUSY.load(Ordering::Acquire) {
++            return None;
++        }
++        let buffer = LIVE_BUFFER.get_or_init(|| LiveBuffer(crate::f7programs::back_buffer_of(f7mesh::LIVE_BYTES))).0.clone();
++        state.last = Some(now);
++        let Some(buffer) = buffer else {
++            static SAID: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++            if !SAID.swap(true, Ordering::Relaxed) {
++                tracing::warn!("mesh emulation: LARP_F7_MESH_LIVE: no read-back buffer could be made; nothing is read (said once)");
++            }
++            return None;
++        };
++        LIVE_BUSY.store(true, Ordering::Release);
++        let sample = std::sync::Arc::new(LiveSample {
++            frame,
++            buffer,
++            landed: std::sync::Mutex::new(Vec::new()),
++            lost: AtomicU64::new(0),
++            past_cap: AtomicU64::new(0),
++        });
++        state.round = Some(LiveRound { frame, used: 0, past_cap: 0, sample });
++    }
++    let round = state.round.as_mut()?;
++    let count = compacted.min(f7mesh::LIVE_ITEMS - round.used);
++    round.past_cap += u64::from(compacted - count);
++    if count == 0 {
++        return None;
++    }
++    let first = round.used;
++    round.used += count;
++    let buffer = round.sample.buffer.clone();
++    Some((LiveBack { sample: round.sample.clone(), first, count, landed: false }, buffer))
++}
++
+ /// F7 (f7.8 mesh): what the two variables do, said once when the emulation's
+ /// buffers are made.
+ fn f7_start_lines(f7: Option<&F7Programs>, output_bytes: u64, slots: usize) {
+-    for (name, value) in ["LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL"].map(|n| (n, std::env::var(n).ok())) {
++    for (name, value) in ["LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL", "LARP_F7_MESH_LIVE"].map(|n| (n, std::env::var(n).ok())) {
+         if let Err(why) = f7mesh::parse_switch(value.as_deref()) {
+             tracing::warn!(value = %why, "mesh emulation: {name} is not understood and is off (1 turns it on)");
+         }
+@@ -412,6 +596,9 @@ fn f7_start_lines(f7: Option<&F7Programs>, output_bytes: u64, slots: usize) {
+     if f7_cull_asked() && !f7_compact_enabled() {
+         tracing::warn!("mesh emulation: LARP_F7_MESH_CULL=1 does nothing without LARP_F7_MESH_COMPACT=1");
+     }
++    if f7_live_asked() && !f7_compact_enabled() {
++        tracing::warn!("mesh emulation: LARP_F7_MESH_LIVE=1 does nothing without LARP_F7_MESH_COMPACT=1");
++    }
+     if !f7_compact_enabled() {
+         return;
+     }
+@@ -439,6 +626,17 @@ fn f7_start_lines(f7: Option<&F7Programs>, output_bytes: u64, slots: usize) {
+     if compact_enabled() {
+         tracing::info!("mesh emulation: LARP_F7_MESH_COMPACT=1 takes the place of LARP_MESH_EMU_COMPACT=1's compaction");
+     }
++    if f7_live_asked() {
++        tracing::info!(
++            every_s = f7mesh::LIVE_EVERY_SECS,
++            items = f7mesh::LIVE_ITEMS,
++            "mesh emulation: LARP_F7_MESH_LIVE=1 reads back, once every 10 s at the earliest, how many primitives of \
++             one frame's compacted items are live: after the three passes, each item's draw arguments (three indices \
++             per live primitive, as the scan pass wrote them) and declared primitives are copied into a read-back \
++             buffer, for the first 4096 items of the frame, and said in one line once every list that copied them has \
++             run. Logging only: the passes and draws are as without it"
++        );
++    }
+     if f7_cull_asked() {
+         tracing::info!(
+             "mesh emulation: LARP_F7_MESH_CULL=1 also leaves out, in the first pass, a live triangle the rasterizer \
+@@ -1386,22 +1584,62 @@ pub(crate) fn flush_batch(
+         if let Some(f7) = f7 && items.iter().any(f7_item) {
+             f7_passes(list, bufs, f7, items, f7_item);
+         }
++        // F7 (f718e live): with `LARP_F7_MESH_LIVE=1`, where the headers of
++        // the first compacted items go, when a sample is open or due.
++        let live = if f7.is_some() && f7_live_asked() {
++            let compacted = items.iter().filter(|item| f7_item(item)).count() as u32;
++            if compacted > 0 { f7_live_take(compacted) } else { None }
++        } else {
++            None
++        };
+ 
+         let mut to_comp_read: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING] =
+             [None; RING];
+         let mut n_comp = 0usize;
++        // The compaction buffers whose header is read back, in the read-back's order.
++        let mut to_back: [Option<&ID3D12Resource>; RING] = [None; RING];
++        let mut n_back = 0usize;
+         for item in items.iter().filter(|item| indexed_draw(item)) {
+             let slot = bufs.slot(item.slot_index);
++            let back = f7_item(item) && live.as_ref().is_some_and(|(back, _)| (n_back as u32) < back.count);
+             if n_comp < RING {
+                 to_comp_read[n_comp] = Some((
+                     &slot.compact,
+                     D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+-                    COMPACT_READ_STATE,
++                    if back { D3D12_RESOURCE_STATE_COPY_SOURCE } else { COMPACT_READ_STATE },
+                 ));
+                 n_comp += 1;
++                if back {
++                    to_back[n_back] = Some(&slot.compact);
++                    n_back += 1;
++                }
+             }
+         }
++        // The transitions out of unordered access wait for the scan pass,
++        // which wrote each header's index count.
+         transitions_opt(l, &to_comp_read[..n_comp]);
++        if let Some((back, buffer)) = live {
++            let mut to_read: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING] =
++                [None; RING];
++            // SAFETY: an open list; the read-back buffer is ours and kept for
++            // the run, each place lies inside it (`f7_live_take` reserved
++            // `back.count` places from `back.first`, at most `LIVE_ITEMS`), and
++            // each compaction buffer is in the copy source's state.
++            unsafe {
++                for (k, compact) in to_back[..n_back].iter().flatten().enumerate() {
++                    let place = u64::from(back.first) + k as u64;
++                    l.CopyBufferRegion(&buffer, place * f7mesh::HEADER, *compact, 0, f7mesh::HEADER);
++                    to_read[k] = Some((*compact, D3D12_RESOURCE_STATE_COPY_SOURCE, COMPACT_READ_STATE));
++                }
++            }
++            transitions_opt(l, &to_read[..n_back]);
++            // A place reserved but not copied (more than `RING` items) is not read.
++            let mut back = back;
++            let lost = back.count - n_back as u32;
++            back.count = n_back as u32;
++            back.sample.lost.fetch_add(u64::from(lost), Ordering::Relaxed);
++            list.defer_f7_mesh_live(back);
++        }
+     }
+ 
+     // Phase 3: All unpack-VS + PS graphics draws back-to-back.
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index cb25123..430ccc0 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -240,6 +240,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     // compaction programs are compiled at run time and named nowhere (`crate::f7mesh`).
+     "LARP_F7_MESH_COMPACT",
+     "LARP_F7_MESH_CULL",
++    // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
++    "LARP_F7_MESH_LIVE",
+     // F7: indirect dispatches whose records count threads run from a copy our own pass writes
+     // (`crate::f7threads`); the title's pipelines are made as ever.
+     "LARP_F7_INDIRECT_THREADS",
+@@ -834,6 +836,7 @@ mod tests {
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+             "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO", "LARP_F7_DROP_PROGRAMS", "LARP_F7_DISPATCH_EVERY",
+             "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES", "LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL",
++            "LARP_F7_MESH_LIVE", // F7 (f718e live): log lines only.
+             "LARP_F7_INDIRECT_THREADS",
+             // F7 (f7.13 alias clear): changes barriers and clears only.
+             "LARP_F7_ALIAS_CLEAR", "LARP_F7_INDIRECT_CAP",
+-- 
+2.43.0
+

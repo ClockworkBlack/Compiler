@@ -1,0 +1,208 @@
+From 23dd43f5306ea75cc495fb3056039f90054e173b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:12:41 +0000
+Subject: [PATCH 47/54] crash: the code bytes around the fault and around the
+ title's first four return addresses, for an access violation or a fault in
+ title code (F7)
+
+On the phone the title stops with 0xc0000005 reads of a field of a null
+pointer in its own image (larp-image-...dll+0x5290a1e, +0x2d6a97,
++0x52912b4, +0x5247a9b). The report now says, for an access violation and
+for any exception in a title image, the 128 bytes ahead of the faulting
+instruction and the 128 from it on, in two lines, the faulting byte in
+brackets; then, for each of the first four unwound return addresses that
+lie in a title image, 32 bytes each side, its byte in brackets: the call
+before it is the caller's. Read as the other diagnostic reads are
+(ReadProcessMemory, a page at a time, `??` for a byte not read,
+"unreadable" for none); in the same text that goes to the crash log.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-loader/src/crash.rs | 156 +++++++++++++++++++++++++++++++-
+ 1 file changed, 155 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-loader/src/crash.rs b/crates/larp-loader/src/crash.rs
+index d44b62f..a45b707 100644
+--- a/crates/larp-loader/src/crash.rs
++++ b/crates/larp-loader/src/crash.rs
+@@ -610,9 +610,15 @@ unsafe fn report(what: &str, info: *const EXCEPTION_POINTERS, to_file: bool) {
+         context.R14,
+         context.R15
+     ));
+-    for (i, pc) in unwind(*context).into_iter().enumerate() {
++    let frames = unwind(*context);
++    for (i, &pc) in frames.iter().enumerate() {
+         line(format!("  #{i:<2} {}", locate(pc as usize)));
+     }
++    // F7 (f7.18 crash): the code around the fault and around the title's
++    // return addresses, for an access violation or a fault in title code.
++    if code == EXCEPTION_ACCESS_VIOLATION || in_title_image(at) {
++        f718_code_lines(at, &frames, &mut line);
++    }
+     // A breakpoint is a title assertion. One of them fires on a pointer
+     // read from the thread's static block (the texture-request job's lists
+     // at +0x188 to +0x1C8): the words
+@@ -643,6 +649,115 @@ unsafe fn report(what: &str, info: *const EXCEPTION_POINTERS, to_file: bool) {
+     }
+ }
+ 
++/// F7 (f7.18 crash): bytes shown before and from the faulting instruction.
++const F718_AROUND_FAULT: usize = 128;
++/// F7 (f7.18 crash): bytes shown before and from a return address.
++const F718_AROUND_RETURN: usize = 32;
++/// F7 (f7.18 crash): the title's return addresses shown, the first unwound.
++const F718_RETURNS: usize = 4;
++
++/// F7 (f7.18 crash): whether a [`locate`] text names a title image: the
++/// patched copies the Windows loader maps are `larp-image-<hash>.dll`
++/// (`crate::prepare::PreparedImage::file_name`).
++fn f718_title_module(located: &str) -> bool {
++    located.starts_with("larp-image-")
++}
++
++/// F7 (f7.18 crash): whether `address` lies in a title image.
++fn in_title_image(address: usize) -> bool {
++    module_of(address).is_some_and(|m| f718_title_module(&m))
++}
++
++/// F7 (f7.18 crash): the bytes from `before` bytes ahead of `at` to `after`
++/// bytes from `at` on (its own included), each `None` where it cannot be
++/// read, and how many of them lie ahead of `at` (fewer than `before` only
++/// near address 0). Read through [`diagnostic_read`] a page at a time at
++/// most, so an unreadable page leaves the others, and through a small
++/// buffer: the stack may be the one that overflowed.
++fn f718_code_around(at: usize, before: usize, after: usize) -> (Vec<Option<u8>>, usize) {
++    let start = at.saturating_sub(before);
++    let end = at.saturating_add(after);
++    let mut bytes = Vec::with_capacity(end - start);
++    let mut chunk = [0u8; 256];
++    let mut here = start;
++    while here < end {
++        let n = (end - here).min(0x1000 - (here & 0xfff)).min(chunk.len());
++        let part = &mut chunk[..n];
++        if diagnostic_read(here, part) {
++            bytes.extend(part.iter().map(|&b| Some(b)));
++        } else {
++            bytes.extend(std::iter::repeat_n(None, n));
++        }
++        here += n;
++    }
++    (bytes, at - start)
++}
++
++/// F7 (f7.18 crash): `bytes` in hex separated by spaces, `??` for a byte not
++/// read, the byte at `mark` (if any) in brackets.
++fn f718_hex(bytes: &[Option<u8>], mark: Option<usize>) -> String {
++    let mut text = String::with_capacity(bytes.len() * 3 + 2);
++    for (i, b) in bytes.iter().enumerate() {
++        if i > 0 {
++            text.push(' ');
++        }
++        let hex = b.map_or_else(|| "??".to_owned(), |b| format!("{b:02x}"));
++        if Some(i) == mark {
++            text.push('[');
++            text.push_str(&hex);
++            text.push(']');
++        } else {
++            text.push_str(&hex);
++        }
++    }
++    text
++}
++
++/// F7 (f7.18 crash): the report's lines of code bytes. Around the faulting
++/// instruction `at`, 128 bytes ahead of it and 128 from it on (the
++/// faulting byte in brackets), in two lines; then, for each of the first
++/// four return addresses of the unwound `frames` (after the fault's own)
++/// that lie in a title image, 32 bytes ahead of it and 32 from it on, the
++/// byte it points at in brackets: the call before it is the caller's code.
++/// On the phone the title's crashes are reads of a field of a null
++/// pointer in its own image: these say which instruction and which caller.
++fn f718_code_lines(at: usize, frames: &[u64], line: &mut impl FnMut(String)) {
++    let (bytes, mark) = f718_code_around(at, F718_AROUND_FAULT, F718_AROUND_FAULT);
++    if bytes.iter().all(Option::is_none) {
++        line(format!(
++            "  code around the fault at {:#x} (-{mark:#x} to +{:#x}): unreadable",
++            at,
++            F718_AROUND_FAULT - 1
++        ));
++    } else {
++        let (ahead, from) = bytes.split_at(mark);
++        line(format!(
++            "  code ahead of the fault at {at:#x} (-{mark:#x} to -0x1): {}",
++            if ahead.is_empty() { "none".to_owned() } else { f718_hex(ahead, None) }
++        ));
++        line(format!(
++            "  code from the fault at {at:#x} (+0x0 to +{:#x}, the faulting byte in brackets): {}",
++            from.len().saturating_sub(1),
++            f718_hex(from, Some(0))
++        ));
++    }
++    let returns = frames.iter().enumerate().skip(1).filter(|&(_, &pc)| in_title_image(pc as usize)).take(F718_RETURNS);
++    for (i, &pc) in returns {
++        let pc = pc as usize;
++        let (bytes, mark) = f718_code_around(pc, F718_AROUND_RETURN, F718_AROUND_RETURN);
++        let hex = if bytes.iter().all(Option::is_none) {
++            "unreadable".to_owned()
++        } else {
++            f718_hex(&bytes, Some(mark))
++        };
++        line(format!(
++            "  code around #{i} {} (the title's return address, -{mark:#x} to +{:#x}, its byte in brackets): {hex}",
++            locate(pc),
++            F718_AROUND_RETURN - 1
++        ));
++    }
++}
++
+ /// Return addresses of the faulting thread's frames, from the faulting
+ /// instruction up, by the unwind data of each image (the Windows loader
+ /// registered it for title images too). Code without unwind data (our
+@@ -1065,4 +1180,43 @@ mod report_tests {
+         // SAFETY: release the entire reservation.
+         assert_ne!(unsafe { VirtualFree(pages, 0, MEM_RELEASE) }, 0);
+     }
++
++    #[test]
++    fn f718_hex_marks_one_byte_and_says_unread_ones() {
++        assert_eq!(f718_hex(&[Some(0x48), None, Some(0x0f)], Some(1)), "48 [??] 0f");
++        assert_eq!(f718_hex(&[Some(0x8b), Some(0x41)], Some(0)), "[8b] 41");
++        assert_eq!(f718_hex(&[Some(0xc3)], None), "c3");
++        assert_eq!(f718_hex(&[], Some(0)), "");
++    }
++
++    #[test]
++    fn f718_title_modules_are_the_prepared_copies() {
++        assert!(f718_title_module("larp-image-0123456789abcdef.dll+0x5290a1e"));
++        assert!(!f718_title_module("ntdll.dll+0x1234"));
++        assert!(!f718_title_module("0x7ff612340000"));
++    }
++
++    #[test]
++    fn f718_code_around_reads_up_to_an_unreadable_page() {
++        use windows_sys::Win32::System::Memory::{
++            MEM_COMMIT, MEM_RELEASE, MEM_RESERVE, PAGE_NOACCESS, PAGE_READWRITE, VirtualAlloc, VirtualFree,
++        };
++
++        // SAFETY: reserve two pages and commit just the first.
++        let pages = unsafe { VirtualAlloc(null_mut(), 8192, MEM_RESERVE, PAGE_NOACCESS) };
++        assert!(!pages.is_null());
++        // SAFETY: the first page is within the reservation.
++        assert!(!unsafe { VirtualAlloc(pages, 4096, MEM_COMMIT, PAGE_READWRITE) }.is_null());
++        let end = pages as usize + 4096;
++        // SAFETY: the last two bytes of the committed page.
++        unsafe { pages.cast::<u8>().add(4094).cast::<[u8; 2]>().write([0x8b, 0x41]) };
++        let (bytes, mark) = f718_code_around(end - 1, 4, 3);
++        assert_eq!(mark, 4);
++        assert_eq!(bytes, [Some(0), Some(0), Some(0), Some(0x8b), Some(0x41), None, None]);
++        assert_eq!(f718_hex(&bytes, Some(mark)), "00 00 00 8b [41] ?? ??");
++        let (bytes, mark) = f718_code_around(3, 128, 2);
++        assert_eq!((bytes, mark), (vec![None; 5], 3));
++        // SAFETY: release the entire reservation.
++        assert_ne!(unsafe { VirtualFree(pages, 0, MEM_RELEASE) }, 0);
++    }
+ }
+-- 
+2.43.0
+

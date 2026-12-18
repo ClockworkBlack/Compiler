@@ -1,0 +1,1775 @@
+From b952c36651c691a6f4d8707e343f6da55a1ebecf Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:32:03 +0000
+Subject: [PATCH 51/54] fsr, f7fsrguard, host, ffx, sharpen, manifest:
+ non-finite texels reaching FSR counted and scrubbed, and the FSR version
+ asked for, by variable (F7)
+
+LARP_F7_FSR_GUARD=count: before each FSR dispatch a compute pass of our
+own reads FSR's colour input over the render size and counts texels with
+a NaN, an Inf, a negative value or a finite value over 65504 in any
+channel, each apart, and the motion vectors for NaN and Inf. The counts
+go to a small buffer of ours (16 places), copied to a read-back buffer
+in the same list and said once the list has run (a host read-back hook
+beside the program views'): a line at most every 10 s and at the first
+frame with any, a summary each minute.
+
+=1: also hands FSR scrubbed copies of its colour (finite ? clamp(x, 0,
+65504) : 0) and motion vectors (finite ? x : 0), textures of ours of the
+same size in the same format where shaders can store it, else
+R16G16B16A16_FLOAT; kept across frames, written whole when made. The
+title's textures are only read. =2: also counts and scrubs FSR's output
+in place after its dispatch, where its format takes typed UAV loads and
+stores; else said once why not.
+
+Our resources move by plain transitions on the host list (counts COMMON,
+COPY_DEST, UAV, COPY_SOURCE, COMMON; copies NON_PIXEL_SHADER_RESOURCE to
+UAV and back), with UAV barriers around the in-place pass; after_foreign
+still follows. Any creation failure is said once and FSR is called as
+before. About 0.1 ms a frame at 640x368 [estimated].
+
+LARP_F7_FSR_VERSION=<name>: at FSR context creation the name is looked
+up among the upscaler versions the runtime offers and an
+ffxOverrideVersion is chained (FFX_API_DESC_TYPE_OVERRIDE_VERSION is 5
+in FidelityFX SDK v1.1.4's ffx_api.h; 3 is the Vulkan backend's). An
+unknown name is said once with what is offered. The context line gains
+asked=, and a warning if what runs is not what was asked.
+
+Both runtime-only for the warm manifest. Pure tests (f718_) for the
+variables, the lines and the format choices; both shader variants pass
+glslang's HLSL front end and spirv-val.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7fsrguard.rs        | 1497 ++++++++++++++++++++++
+ crates/larp-gpu/src/ffx.rs               |    7 +
+ crates/larp-gpu/src/fsr.rs               |   54 +-
+ crates/larp-gpu/src/host.rs              |   18 +
+ crates/larp-gpu/src/lib.rs               |    2 +
+ crates/larp-gpu/src/pipeline/manifest.rs |    6 +
+ crates/larp-gpu/src/sharpen.rs           |    2 +-
+ 7 files changed, 1584 insertions(+), 2 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7fsrguard.rs
+
+diff --git a/crates/larp-gpu/src/f7fsrguard.rs b/crates/larp-gpu/src/f7fsrguard.rs
+new file mode 100644
+index 0000000..7b04c53
+--- /dev/null
++++ b/crates/larp-gpu/src/f7fsrguard.rs
+@@ -0,0 +1,1497 @@
++//! F7 (f7.18c FSR guard): what reaches FSR, and a switch that cleans it,
++//! by variable; and the FSR version the runtime runs, by variable. Nothing
++//! changes unless `LARP_F7_FSR_GUARD` or `LARP_F7_FSR_VERSION` is set.
++//!
++//! Why: on a Galaxy Z Fold 7 the picture shows coloured speckle in dark
++//! rooms near lights and windows, a magenta tint and some white blocks, and
++//! every logged run had the title's FSR on (FSR 3.1.6 on AMD's runtime,
++//! Performance: 640x368 to 1280x720, context flags 0x29: HDR, inverted
++//! depth, auto exposure). FSR assumes a finite colour input: one NaN or Inf
++//! in an HDR input can poison its accumulation and its auto-exposure luma
++//! pyramid, which shows as lasting coloured dots and a tinted frame; a NaN
++//! motion vector projects history from nowhere, which makes dots too.
++//!
++//! **`LARP_F7_FSR_GUARD=count`**: before each FSR dispatch a compute pass of
++//! the layer's own reads FSR's colour input (slot 0) over the title's
++//! render size and counts its texels with a NaN, an Inf, a negative value
++//! or a finite value over 65,504 in any channel, each apart, and the
++//! texels; and the motion vectors (slot 2) for NaN and Inf. The counts go
++//! into a small buffer of ours (one place of [`SLOTS`] per dispatch),
++//! copied to a read-back buffer in the same list and said once the list
++//! has run ([`landed`]): a line at most every 10 s, and at the first frame
++//! that has any ([`f718_due`]); a summary once a minute ([`F718Minute`]).
++//!
++//! **`=1`**: `count`, and FSR is handed scrubbed copies in place of the
++//! colour and the motion vectors: textures of ours of the same size, in
++//! the same format where shaders can store it ([`f718_copy_format`]), else
++//! R16G16B16A16_FLOAT; each colour channel `finite ? clamp(x, 0, 65504) :
++//! 0`, each motion channel `finite ? x : 0`. The title's textures are only
++//! read. The copies are kept across frames, made anew when a size or format
++//! changes, and wholly written the frame they are made.
++//!
++//! **`=2`**: `1`, and after FSR's dispatch the same scrub in place on FSR's
++//! output (slot 6, which FSR writes as an unordered access view), counted
++//! first, where its format can be loaded and stored through a typed view
++//! ([`f718_in_place`]); else said once why not.
++//!
++//! **`LARP_F7_FSR_VERSION=<name>`** (such as `2.3.4` or `3.1.6`): at an FSR
++//! context's creation the name is looked up among the upscaler versions the
++//! runtime offers ([`f718_pick_version`]) and an `ffxOverrideVersion` with
++//! its id is chained to the creation. An unknown name is said once with
++//! what is offered, and the context is made as before. The context's line
++//! (`runs=`) is the runtime's own answer for the made context.
++//!
++//! Barriers, all on the host list where the title's FSR dispatch stands,
++//! and on resources of ours with plain state transitions; the title's
++//! colour and motion vectors are read in the layout the title (or
++//! `crate::fsr`'s move) left them in for FSR's own compute reads:
++//! counts COMMON to COPY_DEST, zeroed from an upload buffer, to
++//! UNORDERED_ACCESS; the copies NON_PIXEL_SHADER_RESOURCE to
++//! UNORDERED_ACCESS; the passes; the copies back to
++//! NON_PIXEL_SHADER_RESOURCE (FSR's "compute read"); FSR's dispatch; with
++//! `2`, a UAV barrier on the output, the in-place pass, a UAV barrier; the
++//! counts to COPY_SOURCE, copied to the read-back buffer, back to COMMON.
++//! `crate::fsr` then calls `after_foreign` as before.
++//!
++//! Cost: about 0.1 ms a frame at 640x368 [estimated], plus the output pass
++//! at 1280x720 with `2`.
++//!
++//! The parts that reckon and format are apart from the parts that call the
++//! host, so that they can be tested (the crate builds only for Windows).
++
++use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering::Relaxed};
++use std::sync::{Mutex, OnceLock};
++use std::time::Instant;
++
++/// What `LARP_F7_FSR_GUARD` asks.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum F718Guard {
++    /// Unset, empty, `0` or not understood.
++    Off,
++    /// `count`: counted only.
++    Count,
++    /// `1`: counted, and FSR handed scrubbed copies of its colour and
++    /// motion vectors.
++    Scrub,
++    /// `2`: `1`, and FSR's output scrubbed in place after its dispatch.
++    ScrubOutput,
++}
++
++impl F718Guard {
++    fn scrubs(self) -> bool {
++        matches!(self, Self::Scrub | Self::ScrubOutput)
++    }
++}
++
++/// `LARP_F7_FSR_GUARD`'s value read: Err for a value not understood (the
++/// guard is then off).
++pub(crate) fn f718_parse_guard(value: Option<&str>) -> Result<F718Guard, String> {
++    let Some(v) = value.map(str::trim) else { return Ok(F718Guard::Off) };
++    match v.to_ascii_lowercase().as_str() {
++        "" | "0" | "off" => Ok(F718Guard::Off),
++        "count" => Ok(F718Guard::Count),
++        "1" => Ok(F718Guard::Scrub),
++        "2" => Ok(F718Guard::ScrubOutput),
++        _ => Err(format!("`{v}` is not understood (count, 1 or 2)")),
++    }
++}
++
++/// `LARP_F7_FSR_VERSION`'s value read: the name asked for, None for unset,
++/// empty, `0` or `off`.
++pub(crate) fn f718_parse_version(value: Option<&str>) -> Option<String> {
++    let v = value?.trim();
++    (!v.is_empty() && v != "0" && !v.eq_ignore_ascii_case("off")).then(|| v.to_owned())
++}
++
++/// The version in a name the runtime gives (`3.1.6`, or `FSR 3.1.6`): the
++/// first run of digits and dots, from the first digit.
++fn f718_version_token(name: &str) -> &str {
++    let Some(start) = name.find(|c: char| c.is_ascii_digit()) else { return "" };
++    let rest = &name[start..];
++    let end = rest.find(|c: char| !c.is_ascii_digit() && c != '.').unwrap_or(rest.len());
++    rest[..end].trim_end_matches('.')
++}
++
++/// The id of the version `asked` names among `offered` (id, name), newest
++/// first as the runtime lists them: the first whose whole name is `asked`
++/// (case aside), else whose version is `asked` or starts with it and a dot
++/// (`3.1` takes the newest 3.1).
++pub(crate) fn f718_pick_version(asked: &str, offered: &[(u64, String)]) -> Option<u64> {
++    let asked = asked.trim();
++    if asked.is_empty() {
++        return None;
++    }
++    if let Some((id, _)) = offered.iter().find(|(_, name)| name.trim().eq_ignore_ascii_case(asked)) {
++        return Some(*id);
++    }
++    let token = f718_version_token(asked);
++    if token.is_empty() {
++        return None;
++    }
++    let prefix = format!("{token}.");
++    offered
++        .iter()
++        .find(|(_, name)| {
++            let own = f718_version_token(name);
++            own == token || own.starts_with(&prefix)
++        })
++        .map(|(id, _)| *id)
++}
++
++/// What the runtime offers, for a line: `3.1.6 (id 0x…), 2.3.4 (id 0x…)`.
++pub(crate) fn f718_offered_text(offered: &[(u64, String)]) -> String {
++    if offered.is_empty() {
++        return "none".to_owned();
++    }
++    offered.iter().map(|(id, name)| format!("{name} (id {id:#x})")).collect::<Vec<_>>().join(", ")
++}
++
++/// DXGI format numbers the guard names (`dxgiformat.h`; checked against
++/// the `windows` crate's constants where the host part is built).
++mod fmt {
++    pub(crate) const R32G32B32A32_TYPELESS: u32 = 1;
++    pub(crate) const R32G32B32A32_FLOAT: u32 = 2;
++    pub(crate) const R32G32B32_FLOAT: u32 = 6;
++    pub(crate) const R16G16B16A16_TYPELESS: u32 = 9;
++    pub(crate) const R16G16B16A16_FLOAT: u32 = 10;
++    pub(crate) const R16G16B16A16_UNORM: u32 = 11;
++    pub(crate) const R32G32_TYPELESS: u32 = 15;
++    pub(crate) const R32G32_FLOAT: u32 = 16;
++    pub(crate) const R10G10B10A2_TYPELESS: u32 = 23;
++    pub(crate) const R10G10B10A2_UNORM: u32 = 24;
++    pub(crate) const R11G11B10_FLOAT: u32 = 26;
++    pub(crate) const R8G8B8A8_TYPELESS: u32 = 27;
++    pub(crate) const R8G8B8A8_UNORM: u32 = 28;
++    pub(crate) const R8G8B8A8_UNORM_SRGB: u32 = 29;
++    pub(crate) const R16G16_TYPELESS: u32 = 33;
++    pub(crate) const R16G16_FLOAT: u32 = 34;
++    pub(crate) const R32_TYPELESS: u32 = 39;
++    pub(crate) const R32_FLOAT: u32 = 41;
++    pub(crate) const R16_TYPELESS: u32 = 53;
++    pub(crate) const R16_FLOAT: u32 = 54;
++    pub(crate) const B8G8R8A8_UNORM: u32 = 87;
++    pub(crate) const B8G8R8A8_TYPELESS: u32 = 90;
++    pub(crate) const B8G8R8A8_UNORM_SRGB: u32 = 91;
++}
++
++/// A format's name for the lines.
++pub(crate) fn f718_format_name(format: u32) -> String {
++    let name = match format {
++        fmt::R32G32B32A32_TYPELESS => "R32G32B32A32_TYPELESS",
++        fmt::R32G32B32A32_FLOAT => "R32G32B32A32_FLOAT",
++        fmt::R32G32B32_FLOAT => "R32G32B32_FLOAT",
++        fmt::R16G16B16A16_TYPELESS => "R16G16B16A16_TYPELESS",
++        fmt::R16G16B16A16_FLOAT => "R16G16B16A16_FLOAT",
++        fmt::R16G16B16A16_UNORM => "R16G16B16A16_UNORM",
++        fmt::R32G32_TYPELESS => "R32G32_TYPELESS",
++        fmt::R32G32_FLOAT => "R32G32_FLOAT",
++        fmt::R10G10B10A2_TYPELESS => "R10G10B10A2_TYPELESS",
++        fmt::R10G10B10A2_UNORM => "R10G10B10A2_UNORM",
++        fmt::R11G11B10_FLOAT => "R11G11B10_FLOAT",
++        fmt::R8G8B8A8_TYPELESS => "R8G8B8A8_TYPELESS",
++        fmt::R8G8B8A8_UNORM => "R8G8B8A8_UNORM",
++        fmt::R8G8B8A8_UNORM_SRGB => "R8G8B8A8_UNORM_SRGB",
++        fmt::R16G16_TYPELESS => "R16G16_TYPELESS",
++        fmt::R16G16_FLOAT => "R16G16_FLOAT",
++        fmt::R32_TYPELESS => "R32_TYPELESS",
++        fmt::R32_FLOAT => "R32_FLOAT",
++        fmt::R16_TYPELESS => "R16_TYPELESS",
++        fmt::R16_FLOAT => "R16_FLOAT",
++        fmt::B8G8R8A8_UNORM => "B8G8R8A8_UNORM",
++        fmt::B8G8R8A8_TYPELESS => "B8G8R8A8_TYPELESS",
++        fmt::B8G8R8A8_UNORM_SRGB => "B8G8R8A8_UNORM_SRGB",
++        _ => return format!("format {format}"),
++    };
++    name.to_owned()
++}
++
++/// The typed format a shader reads a texture of `format` through:
++/// typeless ones by their data (as `crate::mvfg` reads them).
++pub(crate) fn f718_read_format(format: u32) -> u32 {
++    match format {
++        fmt::R32G32B32A32_TYPELESS => fmt::R32G32B32A32_FLOAT,
++        fmt::R16G16B16A16_TYPELESS => fmt::R16G16B16A16_FLOAT,
++        fmt::R32G32_TYPELESS => fmt::R32G32_FLOAT,
++        fmt::R10G10B10A2_TYPELESS => fmt::R10G10B10A2_UNORM,
++        fmt::R8G8B8A8_TYPELESS => fmt::R8G8B8A8_UNORM,
++        fmt::R16G16_TYPELESS => fmt::R16G16_FLOAT,
++        fmt::R32_TYPELESS => fmt::R32_FLOAT,
++        fmt::R16_TYPELESS => fmt::R16_FLOAT,
++        fmt::B8G8R8A8_TYPELESS => fmt::B8G8R8A8_UNORM,
++        other => other,
++    }
++}
++
++/// The typed format a shader stores a texture of `format` through (no sRGB
++/// storage).
++pub(crate) fn f718_write_format(format: u32) -> u32 {
++    match f718_read_format(format) {
++        fmt::R8G8B8A8_UNORM_SRGB => fmt::R8G8B8A8_UNORM,
++        fmt::B8G8R8A8_UNORM_SRGB => fmt::B8G8R8A8_UNORM,
++        other => other,
++    }
++}
++
++fn f718_typeless(format: u32) -> bool {
++    matches!(
++        format,
++        fmt::R32G32B32A32_TYPELESS
++            | fmt::R16G16B16A16_TYPELESS
++            | fmt::R32G32_TYPELESS
++            | fmt::R10G10B10A2_TYPELESS
++            | fmt::R8G8B8A8_TYPELESS
++            | fmt::R16G16_TYPELESS
++            | fmt::R32_TYPELESS
++            | fmt::R16_TYPELESS
++            | fmt::B8G8R8A8_TYPELESS
++    )
++}
++
++/// Whether a typed format holds NaN and Inf at all (the float ones).
++pub(crate) fn f718_holds_non_finite(format: u32) -> bool {
++    matches!(
++        format,
++        fmt::R32G32B32A32_FLOAT
++            | fmt::R32G32B32_FLOAT
++            | fmt::R16G16B16A16_FLOAT
++            | fmt::R32G32_FLOAT
++            | fmt::R11G11B10_FLOAT
++            | fmt::R16G16_FLOAT
++            | fmt::R32_FLOAT
++            | fmt::R16_FLOAT
++    )
++}
++
++/// The format of a scrubbed copy of a texture a shader reads as `view`:
++/// its own (stored as typed) where `usable` (shaders can load and store
++/// it through a typed unordered access view on the host), else
++/// R16G16B16A16_FLOAT.
++pub(crate) fn f718_copy_format(view: u32, usable: impl Fn(u32) -> bool) -> u32 {
++    let own = f718_write_format(view);
++    if usable(own) { own } else { fmt::R16G16B16A16_FLOAT }
++}
++
++/// The typed format FSR's output is scrubbed in place through, or why it
++/// is not: `resource` the output texture's own format, `view` the title's
++/// view of it, `load_store` whether shaders can load and store a format
++/// through a typed unordered access view on the host.
++pub(crate) fn f718_in_place(resource: u32, view: u32, load_store: impl Fn(u32) -> bool) -> Result<u32, String> {
++    let typed = f718_write_format(view);
++    if !f718_holds_non_finite(typed) {
++        return Err(format!("its format {} holds no NaN or Inf", f718_format_name(typed)));
++    }
++    if resource != typed && !f718_typeless(resource) {
++        return Err(format!(
++            "its texture's format {} takes no {} unordered access view",
++            f718_format_name(resource),
++            f718_format_name(typed)
++        ));
++    }
++    if !load_store(typed) {
++        return Err(format!(
++            "this host cannot load and store {} through a typed unordered access view",
++            f718_format_name(typed)
++        ));
++    }
++    Ok(typed)
++}
++
++/// One pass's counts, as the shader adds them: texels counted, then those
++/// with a NaN, an Inf, a negative value and a finite value over 65,504 in
++/// any channel (motion vectors: NaN and Inf only).
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct F718Counts {
++    pub(crate) texels: u32,
++    pub(crate) nan: u32,
++    pub(crate) inf: u32,
++    pub(crate) negative: u32,
++    pub(crate) big: u32,
++}
++
++impl F718Counts {
++    /// From the five words the shader adds to.
++    pub(crate) fn from_words(w: &[u32]) -> Self {
++        let at = |i: usize| w.get(i).copied().unwrap_or(0);
++        Self { texels: at(0), nan: at(1), inf: at(2), negative: at(3), big: at(4) }
++    }
++
++    /// Texels with a NaN or an Inf.
++    pub(crate) fn non_finite(&self) -> u32 {
++        self.nan.saturating_add(self.inf)
++    }
++
++    /// Texels that are not finite or out of half-float range.
++    pub(crate) fn any(&self) -> bool {
++        self.nan != 0 || self.inf != 0 || self.negative != 0 || self.big != 0
++    }
++}
++
++/// What a line says of one pass: the texture's format and the size counted.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct F718Seen {
++    pub(crate) format: u32,
++    pub(crate) size: [u32; 2],
++}
++
++/// The colour input's line.
++pub(crate) fn f718_colour_line(seen: &F718Seen, frame: u64, c: &F718Counts) -> String {
++    format!(
++        "FSR guard (LARP_F7_FSR_GUARD): colour input {} {}x{}, frame {frame}: {} NaN, {} Inf, {} negative, {} over \
++         65504 of {} texels",
++        f718_format_name(seen.format),
++        seen.size[0],
++        seen.size[1],
++        c.nan,
++        c.inf,
++        c.negative,
++        c.big,
++        c.texels,
++    )
++}
++
++/// The motion vectors' line.
++pub(crate) fn f718_motion_line(seen: &F718Seen, frame: u64, c: &F718Counts) -> String {
++    format!(
++        "FSR guard (LARP_F7_FSR_GUARD): motion vectors {} {}x{}, frame {frame}: {} NaN, {} Inf of {} texels",
++        f718_format_name(seen.format),
++        seen.size[0],
++        seen.size[1],
++        c.nan,
++        c.inf,
++        c.texels,
++    )
++}
++
++/// FSR's output's line (`2`), counted before its scrub.
++pub(crate) fn f718_output_line(seen: &F718Seen, frame: u64, c: &F718Counts) -> String {
++    format!(
++        "FSR guard (LARP_F7_FSR_GUARD): FSR's output {} {}x{}, frame {frame}, before its scrub: {} NaN, {} Inf, {} \
++         negative, {} over 65504 of {} texels",
++        f718_format_name(seen.format),
++        seen.size[0],
++        seen.size[1],
++        c.nan,
++        c.inf,
++        c.negative,
++        c.big,
++        c.texels,
++    )
++}
++
++/// Whether a frame's lines are said: at the first frame with any texel
++/// counted ([`F718Counts::any`]), and else at most every 10 s.
++pub(crate) fn f718_due(since_last_secs: Option<f64>, any: bool, first_any_said: bool) -> bool {
++    (any && !first_any_said) || since_last_secs.is_none_or(|s| s >= 10.0)
++}
++
++/// The minute's sums.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(crate) struct F718Minute {
++    pub(crate) frames: u64,
++    pub(crate) colour_frames: u64,
++    pub(crate) motion_frames: u64,
++    pub(crate) output_frames: u64,
++    pub(crate) colour_most: u32,
++    pub(crate) motion_most: u32,
++    pub(crate) output_most: u32,
++    /// Whether any frame counted FSR's output (`2`).
++    pub(crate) output_counted: bool,
++    /// Dispatches not counted: no read-back place was free.
++    pub(crate) uncounted: u64,
++}
++
++impl F718Minute {
++    const EMPTY: Self = Self {
++        frames: 0,
++        colour_frames: 0,
++        motion_frames: 0,
++        output_frames: 0,
++        colour_most: 0,
++        motion_most: 0,
++        output_most: 0,
++        output_counted: false,
++        uncounted: 0,
++    };
++
++    /// A frame's counts added.
++    pub(crate) fn add(&mut self, colour: &F718Counts, motion: &F718Counts, output: Option<&F718Counts>) {
++        self.frames += 1;
++        if colour.non_finite() != 0 {
++            self.colour_frames += 1;
++        }
++        if motion.non_finite() != 0 {
++            self.motion_frames += 1;
++        }
++        self.colour_most = self.colour_most.max(colour.non_finite());
++        self.motion_most = self.motion_most.max(motion.non_finite());
++        if let Some(o) = output {
++            self.output_counted = true;
++            if o.non_finite() != 0 {
++                self.output_frames += 1;
++            }
++            self.output_most = self.output_most.max(o.non_finite());
++        }
++    }
++
++    /// The minute's line.
++    pub(crate) fn line(&self) -> String {
++        let mut text = format!(
++            "FSR guard (LARP_F7_FSR_GUARD): the last minute, {} frames checked: {} with a non-finite colour texel \
++             (the most in one frame {}), {} with a non-finite motion vector (the most {})",
++            self.frames, self.colour_frames, self.colour_most, self.motion_frames, self.motion_most,
++        );
++        if self.output_counted {
++            text.push_str(&format!(
++                ", {} with a non-finite texel in FSR's output before its scrub (the most {})",
++                self.output_frames, self.output_most
++            ));
++        }
++        if self.uncounted != 0 {
++            text.push_str(&format!("; {} dispatches not counted (no read-back place free)", self.uncounted));
++        }
++        text
++    }
++}
++
++/// The start line: what is on.
++pub(crate) fn f718_start_line(guard: F718Guard) -> String {
++    let what = match guard {
++        F718Guard::Off => return "FSR guard (LARP_F7_FSR_GUARD): off".to_owned(),
++        F718Guard::Count => "count: before each FSR dispatch, FSR's colour input is counted for NaN, Inf, negative \
++                             and over-65504 texels and its motion vectors for NaN and Inf; nothing is changed",
++        F718Guard::Scrub => "1: counted as with count, and FSR is handed scrubbed copies of its colour input (each \
++                             channel finite ? clamp(x, 0, 65504) : 0) and motion vectors (finite ? x : 0); the \
++                             title's textures are only read",
++        F718Guard::ScrubOutput => "2: as 1, and FSR's output is counted and scrubbed in place after its dispatch \
++                                   (where its format allows)",
++    };
++    format!(
++        "FSR guard (LARP_F7_FSR_GUARD={what}; a line at most every 10 s and at the first frame with any, a summary \
++         each minute; cost about 0.1 ms a frame at 640x368 [estimated]{})",
++        if guard == F718Guard::ScrubOutput { ", plus the output pass at 1280x720" } else { "" },
++    )
++}
++
++const SHADER_BODY: &str = r#"
++cbuffer Params : register(b0) {
++    uint g_width;
++    uint g_height;
++    uint g_count_width;
++    uint g_count_height;
++    uint g_flags;
++    uint g_at;
++};
++
++Texture2D<float4> g_src : register(t0);
++RWTexture2D<float4> g_dst : register(u0);
++RWByteAddressBuffer g_counts : register(u1);
++
++#define F_COUNT 1u
++#define F_WRITE 2u
++#define F_MOTION 4u
++
++#define C_NAN 1u
++#define C_INF 2u
++#define C_NEG 4u
++#define C_BIG 8u
++
++groupshared uint s_counts[5];
++
++// By the bits, so that no compiler takes a NaN test away.
++uint classify(float x) {
++    uint u = asuint(x);
++    if ((u & 0x7f800000u) == 0x7f800000u) {
++        return ((u & 0x007fffffu) != 0u) ? C_NAN : C_INF;
++    }
++    if ((u & 0x80000000u) != 0u && (u & 0x7fffffffu) != 0u) {
++        return C_NEG;
++    }
++    return (x > 65504.0) ? C_BIG : 0u;
++}
++
++float scrub(float x, uint c, bool motion) {
++    if ((c & (C_NAN | C_INF)) != 0u) {
++        return 0.0;
++    }
++    return motion ? x : clamp(x, 0.0, 65504.0);
++}
++
++[numthreads(8, 8, 1)]
++void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
++    bool count = (g_flags & F_COUNT) != 0u;
++    bool motion = (g_flags & F_MOTION) != 0u;
++    if (count && gi < 5u) {
++        s_counts[gi] = 0u;
++    }
++    GroupMemoryBarrierWithGroupSync();
++    bool inside = tid.x < g_width && tid.y < g_height;
++    if (inside) {
++        int2 pos = int2(tid.xy);
++#if GUARD_IN_PLACE
++        float4 v = g_dst[pos];
++#else
++        float4 v = g_src.Load(int3(pos, 0));
++#endif
++        uint cr = classify(v.r);
++        uint cg = classify(v.g);
++        uint cb = classify(v.b);
++        uint ca = classify(v.a);
++        if (count && tid.x < g_count_width && tid.y < g_count_height) {
++            uint was;
++            uint c = cr | cg | cb | ca;
++            if (motion) {
++                c &= C_NAN | C_INF;
++            }
++            InterlockedAdd(s_counts[0], 1u, was);
++            if ((c & C_NAN) != 0u) { InterlockedAdd(s_counts[1], 1u, was); }
++            if ((c & C_INF) != 0u) { InterlockedAdd(s_counts[2], 1u, was); }
++            if ((c & C_NEG) != 0u) { InterlockedAdd(s_counts[3], 1u, was); }
++            if ((c & C_BIG) != 0u) { InterlockedAdd(s_counts[4], 1u, was); }
++        }
++        if ((g_flags & F_WRITE) != 0u) {
++            g_dst[pos] = float4(scrub(v.r, cr, motion), scrub(v.g, cg, motion),
++                                scrub(v.b, cb, motion), scrub(v.a, ca, motion));
++        }
++    }
++    GroupMemoryBarrierWithGroupSync();
++    if (count && gi < 5u && s_counts[gi] != 0u) {
++        uint was;
++        g_counts.InterlockedAdd(g_at + gi * 4u, s_counts[gi], was);
++    }
++}
++"#;
++
++/// The HLSL source: reading a view of another texture, or (`in_place`)
++/// loading and storing FSR's output through one view.
++pub(crate) fn f718_source(in_place: bool) -> String {
++    format!("#define GUARD_IN_PLACE {}\n{SHADER_BODY}", u8::from(in_place))
++}
++
++// ---- the host part ----
++
++use windows::Win32::Graphics::Direct3D12::*;
++use windows::Win32::Graphics::Dxgi::Common::*;
++
++use crate::host::HostList;
++
++const _: () = {
++    assert!(DXGI_FORMAT_R32G32B32A32_TYPELESS.0 as u32 == fmt::R32G32B32A32_TYPELESS);
++    assert!(DXGI_FORMAT_R32G32B32A32_FLOAT.0 as u32 == fmt::R32G32B32A32_FLOAT);
++    assert!(DXGI_FORMAT_R32G32B32_FLOAT.0 as u32 == fmt::R32G32B32_FLOAT);
++    assert!(DXGI_FORMAT_R16G16B16A16_TYPELESS.0 as u32 == fmt::R16G16B16A16_TYPELESS);
++    assert!(DXGI_FORMAT_R16G16B16A16_FLOAT.0 as u32 == fmt::R16G16B16A16_FLOAT);
++    assert!(DXGI_FORMAT_R16G16B16A16_UNORM.0 as u32 == fmt::R16G16B16A16_UNORM);
++    assert!(DXGI_FORMAT_R32G32_TYPELESS.0 as u32 == fmt::R32G32_TYPELESS);
++    assert!(DXGI_FORMAT_R32G32_FLOAT.0 as u32 == fmt::R32G32_FLOAT);
++    assert!(DXGI_FORMAT_R10G10B10A2_TYPELESS.0 as u32 == fmt::R10G10B10A2_TYPELESS);
++    assert!(DXGI_FORMAT_R10G10B10A2_UNORM.0 as u32 == fmt::R10G10B10A2_UNORM);
++    assert!(DXGI_FORMAT_R11G11B10_FLOAT.0 as u32 == fmt::R11G11B10_FLOAT);
++    assert!(DXGI_FORMAT_R8G8B8A8_TYPELESS.0 as u32 == fmt::R8G8B8A8_TYPELESS);
++    assert!(DXGI_FORMAT_R8G8B8A8_UNORM.0 as u32 == fmt::R8G8B8A8_UNORM);
++    assert!(DXGI_FORMAT_R8G8B8A8_UNORM_SRGB.0 as u32 == fmt::R8G8B8A8_UNORM_SRGB);
++    assert!(DXGI_FORMAT_R16G16_TYPELESS.0 as u32 == fmt::R16G16_TYPELESS);
++    assert!(DXGI_FORMAT_R16G16_FLOAT.0 as u32 == fmt::R16G16_FLOAT);
++    assert!(DXGI_FORMAT_R32_TYPELESS.0 as u32 == fmt::R32_TYPELESS);
++    assert!(DXGI_FORMAT_R32_FLOAT.0 as u32 == fmt::R32_FLOAT);
++    assert!(DXGI_FORMAT_R16_TYPELESS.0 as u32 == fmt::R16_TYPELESS);
++    assert!(DXGI_FORMAT_R16_FLOAT.0 as u32 == fmt::R16_FLOAT);
++    assert!(DXGI_FORMAT_B8G8R8A8_UNORM.0 as u32 == fmt::B8G8R8A8_UNORM);
++    assert!(DXGI_FORMAT_B8G8R8A8_TYPELESS.0 as u32 == fmt::B8G8R8A8_TYPELESS);
++    assert!(DXGI_FORMAT_B8G8R8A8_UNORM_SRGB.0 as u32 == fmt::B8G8R8A8_UNORM_SRGB);
++};
++
++/// What `LARP_F7_FSR_GUARD` asks, read once (a value not understood said
++/// once, and off).
++pub(crate) fn guard() -> F718Guard {
++    static GUARD: OnceLock<F718Guard> = OnceLock::new();
++    *GUARD.get_or_init(|| {
++        let value = std::env::var("LARP_F7_FSR_GUARD").ok();
++        f718_parse_guard(value.as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("FSR guard (LARP_F7_FSR_GUARD): {why}; the guard is off");
++            F718Guard::Off
++        })
++    })
++}
++
++/// The version `LARP_F7_FSR_VERSION` asks for, read once.
++pub(crate) fn version_asked() -> Option<&'static str> {
++    static ASKED: OnceLock<Option<String>> = OnceLock::new();
++    ASKED.get_or_init(|| f718_parse_version(std::env::var("LARP_F7_FSR_VERSION").ok().as_deref())).as_deref()
++}
++
++/// `ffxOverrideVersion` (`ffx_api.h`): chained to a creation, it pins the
++/// effect to one of the version ids the runtime lists.
++#[repr(C)]
++pub(crate) struct OverrideVersion {
++    pub(crate) header: crate::ffx::Header,
++    pub(crate) version_id: u64,
++}
++
++/// For `crate::fsr` `create` (`library` AMD's): the id `LARP_F7_FSR_VERSION`
++/// names among the upscaler versions the runtime offers, if set and found;
++/// an unknown name is said once, with what is offered.
++pub(crate) fn version_override(library: crate::ffx::Library) -> Option<(u64, &'static str)> {
++    let asked = version_asked()?;
++    static SAID: AtomicBool = AtomicBool::new(false);
++    if library != crate::ffx::Library::Amd {
++        if !SAID.swap(true, Relaxed) {
++            tracing::warn!(
++                "FSR version (LARP_F7_FSR_VERSION={asked}): only AMD's runtime is asked for a version; the {} context \
++                 is made as before (said once)",
++                library.name()
++            );
++        }
++        return None;
++    }
++    let offered = crate::ffx::versions_for(library, crate::ffx::CREATE_UPSCALE);
++    match f718_pick_version(asked, &offered) {
++        Some(id) => {
++            if !SAID.swap(true, Relaxed) {
++                tracing::info!(
++                    "FSR version (LARP_F7_FSR_VERSION={asked}): the upscaler context is asked for version id {id:#x}; \
++                     offered: {} (said once; the context's line says what runs)",
++                    f718_offered_text(&offered)
++                );
++            }
++            Some((id, asked))
++        }
++        None => {
++            if !SAID.swap(true, Relaxed) {
++                tracing::warn!(
++                    "FSR version (LARP_F7_FSR_VERSION={asked}): no upscaler version of that name is offered; offered: \
++                     {}; the context is made as before (said once)",
++                    f718_offered_text(&offered)
++                );
++            }
++            None
++        }
++    }
++}
++
++/// Read-back places, one per dispatch in the air; a dispatch that finds
++/// none free is scrubbed but not counted.
++const SLOTS: u32 = 16;
++/// Bytes of a place: the colour's five words at 0, the motion vectors' at
++/// 32, the output's at 64.
++const SLOT_BYTES: u64 = 128;
++const AT_COLOUR: u64 = 0;
++const AT_MOTION: u64 = 32;
++const AT_OUTPUT: u64 = 64;
++const COUNT_BYTES: u64 = SLOTS as u64 * SLOT_BYTES;
++/// Views of our heap, used as a ring of sets of three (the read view, the
++/// written view, the counts' view): a pass's set lasts until its list has
++/// run.
++const SETS: u32 = 64;
++const VIEWS: u32 = SETS * 3;
++const GROUP_DIM: u32 = 8;
++
++/// Shader flags (`g_flags`).
++const F_COUNT: u32 = 1;
++const F_WRITE: u32 = 2;
++const F_MOTION: u32 = 4;
++
++/// Why the guard was given up for the run.
++static GIVEN_UP: OnceLock<String> = OnceLock::new();
++
++fn give_up(why: String) {
++    if GIVEN_UP.set(why.clone()).is_ok() {
++        tracing::warn!("FSR guard (LARP_F7_FSR_GUARD): given up for the run; FSR is called as before: {why}");
++    }
++}
++
++/// Read-back places in use, a bit each.
++static BUSY: AtomicU32 = AtomicU32::new(0);
++/// Dispatches not counted since the minute's line: no place was free.
++static UNCOUNTED: AtomicU64 = AtomicU64::new(0);
++
++fn take_slot() -> Option<u32> {
++    let mut busy = BUSY.load(Relaxed);
++    loop {
++        let free = (!busy).trailing_zeros();
++        if free >= SLOTS {
++            return None;
++        }
++        match BUSY.compare_exchange_weak(busy, busy | (1 << free), Relaxed, Relaxed) {
++            Ok(_) => return Some(free),
++            Err(now) => busy = now,
++        }
++    }
++}
++
++/// What the pass records with, made once.
++struct Pass {
++    views: ID3D12DescriptorHeap,
++    cpu: usize,
++    gpu: u64,
++    step: u32,
++    next: AtomicU32,
++    root: ID3D12RootSignature,
++    /// Reading another texture, and in place.
++    pipelines: [OnceLock<Option<ID3D12PipelineState>>; 2],
++    /// The counts (on the card, unordered access, at rest COMMON), the
++    /// zeros they are cleared from (upload), and their read-back buffer.
++    counts: ID3D12Resource,
++    zeros: ID3D12Resource,
++    back: ID3D12Resource,
++    /// The scrubbed copies of the colour and of the motion vectors, at rest
++    /// NON_PIXEL_SHADER_RESOURCE.
++    colour: Mutex<Option<ID3D12Resource>>,
++    motion: Mutex<Option<ID3D12Resource>>,
++}
++
++// SAFETY: D3D12 objects are free-threaded.
++unsafe impl Send for Pass {}
++// SAFETY: as above.
++unsafe impl Sync for Pass {}
++
++fn pass(device: &ID3D12Device) -> Option<&'static Pass> {
++    static PASS: OnceLock<Option<Pass>> = OnceLock::new();
++    PASS.get_or_init(|| {
++        Pass::new(device).map_err(|e| give_up(format!("its heap, root signature or buffers ({e})"))).ok()
++    })
++    .as_ref()
++}
++
++/// A buffer of `bytes` on `heap`, in `state`.
++fn buffer(
++    device: &ID3D12Device,
++    heap: D3D12_HEAP_TYPE,
++    bytes: u64,
++    flags: D3D12_RESOURCE_FLAGS,
++    state: D3D12_RESOURCE_STATES,
++) -> windows::core::Result<ID3D12Resource> {
++    let heap = D3D12_HEAP_PROPERTIES { Type: heap, ..Default::default() };
++    let desc = D3D12_RESOURCE_DESC {
++        Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
++        Width: bytes,
++        Height: 1,
++        DepthOrArraySize: 1,
++        MipLevels: 1,
++        SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++        Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
++        Flags: flags,
++        ..Default::default()
++    };
++    let mut made: Option<ID3D12Resource> = None;
++    // SAFETY: plain creation of a buffer.
++    unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut made)? };
++    let made = made.ok_or_else(windows::core::Error::empty)?;
++    crate::hostmem::committed(crate::hostmem::Pool::Diagnostics, &heap, &made);
++    Ok(made)
++}
++
++impl Pass {
++    fn new(device: &ID3D12Device) -> windows::core::Result<Pass> {
++        let kind = D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;
++        // t0, then u0 and u1.
++        let ranges = [
++            D3D12_DESCRIPTOR_RANGE {
++                RangeType: D3D12_DESCRIPTOR_RANGE_TYPE_SRV,
++                NumDescriptors: 1,
++                BaseShaderRegister: 0,
++                RegisterSpace: 0,
++                OffsetInDescriptorsFromTableStart: 0,
++            },
++            D3D12_DESCRIPTOR_RANGE {
++                RangeType: D3D12_DESCRIPTOR_RANGE_TYPE_UAV,
++                NumDescriptors: 2,
++                BaseShaderRegister: 0,
++                RegisterSpace: 0,
++                OffsetInDescriptorsFromTableStart: 1,
++            },
++        ];
++        let params = [
++            crate::host::root_param_constants(0, 6),
++            D3D12_ROOT_PARAMETER {
++                ParameterType: D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE,
++                Anonymous: D3D12_ROOT_PARAMETER_0 {
++                    DescriptorTable: D3D12_ROOT_DESCRIPTOR_TABLE {
++                        NumDescriptorRanges: ranges.len() as u32,
++                        pDescriptorRanges: ranges.as_ptr(),
++                    },
++                },
++                ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
++            },
++        ];
++        let desc = D3D12_ROOT_SIGNATURE_DESC {
++            NumParameters: params.len() as u32,
++            pParameters: params.as_ptr(),
++            NumStaticSamplers: 0,
++            pStaticSamplers: std::ptr::null(),
++            Flags: D3D12_ROOT_SIGNATURE_FLAG_NONE,
++        };
++        let counts = buffer(
++            device,
++            D3D12_HEAP_TYPE_DEFAULT,
++            COUNT_BYTES,
++            D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++            D3D12_RESOURCE_STATE_COMMON,
++        )?;
++        let none = D3D12_RESOURCE_FLAG_NONE;
++        let zeros = buffer(device, D3D12_HEAP_TYPE_UPLOAD, SLOT_BYTES, none, D3D12_RESOURCE_STATE_GENERIC_READ)?;
++        let back = buffer(device, D3D12_HEAP_TYPE_READBACK, COUNT_BYTES, none, D3D12_RESOURCE_STATE_COPY_DEST)?;
++        // SAFETY: the description points at the live parameters and ranges;
++        // the blob's bytes are used before it is dropped; plain heap
++        // creation; the upload buffer is mapped whole and written inside.
++        unsafe {
++            let mut data = std::ptr::null_mut();
++            zeros.Map(0, None, Some(&mut data))?;
++            if data.is_null() {
++                return Err(windows::core::Error::empty());
++            }
++            std::ptr::write_bytes(data.cast::<u8>(), 0, SLOT_BYTES as usize);
++            zeros.Unmap(0, None);
++            let mut blob: Option<windows::Win32::Graphics::Direct3D::ID3DBlob> = None;
++            D3D12SerializeRootSignature(&desc, D3D_ROOT_SIGNATURE_VERSION_1, &mut blob, None)?;
++            let blob = blob.ok_or_else(windows::core::Error::empty)?;
++            let bytes = std::slice::from_raw_parts(blob.GetBufferPointer().cast::<u8>(), blob.GetBufferSize());
++            let root: ID3D12RootSignature = device.CreateRootSignature(0, bytes)?;
++            let views: ID3D12DescriptorHeap = device.CreateDescriptorHeap(&D3D12_DESCRIPTOR_HEAP_DESC {
++                Type: kind,
++                NumDescriptors: VIEWS,
++                Flags: D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
++                NodeMask: 0,
++            })?;
++            Ok(Pass {
++                cpu: views.GetCPUDescriptorHandleForHeapStart().ptr,
++                gpu: views.GetGPUDescriptorHandleForHeapStart().ptr,
++                step: device.GetDescriptorHandleIncrementSize(kind),
++                views,
++                next: AtomicU32::new(0),
++                root,
++                pipelines: [OnceLock::new(), OnceLock::new()],
++                counts,
++                zeros,
++                back,
++                colour: Mutex::new(None),
++                motion: Mutex::new(None),
++            })
++        }
++    }
++
++    /// The pipeline reading another texture, or in place.
++    fn pipeline(&self, device: &ID3D12Device, in_place: bool) -> Option<&ID3D12PipelineState> {
++        self.pipelines[usize::from(in_place)]
++            .get_or_init(|| {
++                let made = self.make(device, in_place);
++                made.map_err(|e| give_up(format!("its pipeline, in place {in_place} ({e})"))).ok()
++            })
++            .as_ref()
++    }
++
++    fn make(&self, device: &ID3D12Device, in_place: bool) -> windows::core::Result<ID3D12PipelineState> {
++        use windows::core::s;
++        let code = crate::host::compile(&f718_source(in_place), s!("main"), s!("cs_5_1"))?;
++        // SAFETY: the description points at the live code and root signature.
++        unsafe {
++            device.CreateComputePipelineState(&D3D12_COMPUTE_PIPELINE_STATE_DESC {
++                pRootSignature: std::mem::transmute_copy(&self.root),
++                CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++                ..Default::default()
++            })
++        }
++    }
++
++    /// The scrubbed copy in `kept` for a texture of `size` in `format`: the
++    /// one kept, or a new one (true: made now, to be written whole).
++    fn copy(
++        device: &ID3D12Device,
++        kept: &Mutex<Option<ID3D12Resource>>,
++        what: &str,
++        size: (u64, u32),
++        format: u32,
++    ) -> Option<(ID3D12Resource, bool)> {
++        let mut kept = kept.lock().unwrap_or_else(|e| e.into_inner());
++        if let Some(c) = kept.as_ref() {
++            // SAFETY: a live resource.
++            let d = unsafe { c.GetDesc() };
++            if (d.Width, d.Height, d.Format.0 as u32) == (size.0, size.1, format) {
++                return Some((c.clone(), false));
++            }
++        }
++        let desc = D3D12_RESOURCE_DESC {
++            Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
++            Alignment: 0,
++            Width: size.0,
++            Height: size.1,
++            DepthOrArraySize: 1,
++            MipLevels: 1,
++            Format: DXGI_FORMAT(format as i32),
++            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++            Layout: D3D12_TEXTURE_LAYOUT_UNKNOWN,
++            Flags: D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++        };
++        let heap = D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_DEFAULT, ..Default::default() };
++        let mut made: Option<ID3D12Resource> = None;
++        // SAFETY: plain creation of a texture, at rest in FSR's read state.
++        let result = unsafe {
++            device.CreateCommittedResource(
++                &heap,
++                D3D12_HEAP_FLAG_NONE,
++                &desc,
++                D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE,
++                None,
++                &mut made,
++            )
++        };
++        let made = match (result, made) {
++            (Ok(()), Some(t)) => t,
++            (result, _) => {
++                give_up(format!(
++                    "the scrubbed copy of the {what} ({}x{}, {}: {result:?})",
++                    size.0,
++                    size.1,
++                    f718_format_name(format)
++                ));
++                return None;
++            }
++        };
++        crate::hostmem::committed(crate::hostmem::Pool::Diagnostics, &heap, &made);
++        tracing::info!(
++            "FSR guard (LARP_F7_FSR_GUARD): a scrubbed copy of the {what} made, {}x{} {}; FSR reads it in place of the \
++             title's",
++            size.0,
++            size.1,
++            f718_format_name(format)
++        );
++        *kept = Some(made.clone());
++        Some((made, true))
++    }
++
++    /// The next set of three views.
++    fn set(&self) -> u32 {
++        self.next.fetch_add(1, Relaxed) % SETS * 3
++    }
++}
++
++/// Whether shaders on the host can load from `format` and store to it
++/// through a typed unordered access view; with `typed_load`, also load
++/// through it.
++fn supports(device: &ID3D12Device, format: u32, typed_load: bool) -> bool {
++    let format = DXGI_FORMAT(format as i32);
++    if !crate::sharpen::usable(device, format) {
++        return false;
++    }
++    if !typed_load {
++        return true;
++    }
++    let mut support = D3D12_FEATURE_DATA_FORMAT_SUPPORT { Format: format, ..Default::default() };
++    // SAFETY: a plain query into a struct of its size.
++    let size = size_of_val(&support) as u32;
++    let asked = unsafe { device.CheckFeatureSupport(D3D12_FEATURE_FORMAT_SUPPORT, (&raw mut support).cast(), size) };
++    asked.is_ok() && support.Support2.0 & D3D12_FORMAT_SUPPORT2_UAV_TYPED_LOAD.0 != 0
++}
++
++/// A read-back of one dispatch's counts, said once its list has run
++/// ([`landed`]); its place is freed when it is dropped, landed or not.
++pub(crate) struct Back {
++    slot: u32,
++    frame: u64,
++    colour: F718Seen,
++    motion: F718Seen,
++    output: Option<F718Seen>,
++}
++
++impl Drop for Back {
++    fn drop(&mut self) {
++        BUSY.fetch_and(!(1 << self.slot), Relaxed);
++    }
++}
++
++/// What `crate::fsr` hands the guard: the host textures FSR is given, the
++/// formats the title views them in (None: the texture's own), and the
++/// sizes FSR reads.
++pub(crate) struct Inputs<'a> {
++    pub(crate) colour: &'a ID3D12Resource,
++    pub(crate) colour_view: Option<u32>,
++    pub(crate) render: [u32; 2],
++    pub(crate) motion: &'a ID3D12Resource,
++    pub(crate) motion_view: Option<u32>,
++    pub(crate) motion_size: [u32; 2],
++    pub(crate) output: &'a ID3D12Resource,
++    pub(crate) output_view: Option<u32>,
++    pub(crate) output_size: [u32; 2],
++}
++
++/// What [`before`] recorded, for [`after`]: the copies FSR is to read in
++/// place of the colour and motion vectors (None: the title's), FSR's
++/// output and its format where it is scrubbed in place, and the read-back
++/// (None: not counted).
++pub(crate) struct Guarded {
++    pub(crate) colour: Option<ID3D12Resource>,
++    pub(crate) motion: Option<ID3D12Resource>,
++    output: Option<(ID3D12Resource, u32, [u32; 2])>,
++    back: Option<Back>,
++}
++
++/// Views of `set` written: the read view (`read`: a texture and its typed
++/// format; None: a null view), the written view (likewise) and the counts'.
++fn write_views(
++    device: &ID3D12Device,
++    pass: &Pass,
++    set: u32,
++    read: Option<(&ID3D12Resource, u32)>,
++    written: Option<(&ID3D12Resource, u32)>,
++) {
++    let cpu = |at: u32| D3D12_CPU_DESCRIPTOR_HANDLE { ptr: pass.cpu + ((set + at) * pass.step) as usize };
++    let srv = |format: u32| D3D12_SHADER_RESOURCE_VIEW_DESC {
++        Format: DXGI_FORMAT(format as i32),
++        ViewDimension: D3D12_SRV_DIMENSION_TEXTURE2D,
++        Shader4ComponentMapping: D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING,
++        Anonymous: D3D12_SHADER_RESOURCE_VIEW_DESC_0 {
++            Texture2D: D3D12_TEX2D_SRV { MostDetailedMip: 0, MipLevels: 1, ..Default::default() },
++        },
++    };
++    let uav = |format: u32| D3D12_UNORDERED_ACCESS_VIEW_DESC {
++        Format: DXGI_FORMAT(format as i32),
++        ViewDimension: D3D12_UAV_DIMENSION_TEXTURE2D,
++        Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 { Texture2D: D3D12_TEX2D_UAV { MipSlice: 0, PlaneSlice: 0 } },
++    };
++    let counts = D3D12_UNORDERED_ACCESS_VIEW_DESC {
++        Format: DXGI_FORMAT_R32_TYPELESS,
++        ViewDimension: D3D12_UAV_DIMENSION_BUFFER,
++        Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 {
++            Buffer: D3D12_BUFFER_UAV {
++                FirstElement: 0,
++                NumElements: (COUNT_BYTES / 4) as u32,
++                StructureByteStride: 0,
++                CounterOffsetInBytes: 0,
++                Flags: D3D12_BUFFER_UAV_FLAG_RAW,
++            },
++        },
++    };
++    let null = fmt::R16G16B16A16_FLOAT;
++    // SAFETY: slots of our heap; live resources or null views.
++    unsafe {
++        match read {
++            Some((t, f)) => device.CreateShaderResourceView(t, Some(&srv(f)), cpu(0)),
++            None => device.CreateShaderResourceView(None::<&ID3D12Resource>, Some(&srv(null)), cpu(0)),
++        }
++        crate::shows::wrote(cpu(0), read.map(|r| r.0), "as the FSR guard's read view");
++        match written {
++            Some((t, f)) => device.CreateUnorderedAccessView(t, None::<&ID3D12Resource>, Some(&uav(f)), cpu(1)),
++            None => {
++                let no = None::<&ID3D12Resource>;
++                device.CreateUnorderedAccessView(no, no, Some(&uav(null)), cpu(1));
++            }
++        }
++        crate::shows::wrote(cpu(1), written.map(|w| w.0), "as the FSR guard's written view");
++        device.CreateUnorderedAccessView(&pass.counts, None::<&ID3D12Resource>, Some(&counts), cpu(2));
++        crate::shows::wrote(cpu(2), Some(&pass.counts), "as the FSR guard's counts");
++    }
++}
++
++/// One pass recorded into `l`: views of a fresh set, the constants, the
++/// dispatch over `area`.
++#[allow(clippy::too_many_arguments)]
++fn record_pass(
++    device: &ID3D12Device,
++    pass: &Pass,
++    l: &ID3D12GraphicsCommandList,
++    read: Option<(&ID3D12Resource, u32)>,
++    written: Option<(&ID3D12Resource, u32)>,
++    area: [u32; 2],
++    counted: [u32; 2],
++    flags: u32,
++    at: u64,
++) {
++    let set = pass.set();
++    write_views(device, pass, set, read, written);
++    let constants = [area[0], area[1], counted[0], counted[1], flags, at as u32];
++    // SAFETY: an open list with our heap, root signature and pipeline set;
++    // the table's views were just written.
++    unsafe {
++        l.SetComputeRoot32BitConstants(0, constants.len() as u32, constants.as_ptr().cast(), 0);
++        l.SetComputeRootDescriptorTable(1, D3D12_GPU_DESCRIPTOR_HANDLE { ptr: pass.gpu + u64::from(set * pass.step) });
++        l.Dispatch(area[0].div_ceil(GROUP_DIM), area[1].div_ceil(GROUP_DIM), 1);
++    }
++}
++
++type States = D3D12_RESOURCE_STATES;
++
++/// The plain transitions of resources of ours, in one call.
++fn transitions(l: &ID3D12GraphicsCommandList, items: &[(&ID3D12Resource, States, States)]) {
++    let barriers: Vec<D3D12_RESOURCE_BARRIER> =
++        items.iter().map(|(r, from, to)| crate::host::transition(r, *from, *to)).collect();
++    if !barriers.is_empty() {
++        // SAFETY: an open list; the resources live through the call.
++        unsafe { l.ResourceBarrier(&barriers) };
++    }
++}
++
++/// A UAV barrier on `resource`.
++fn uav_barrier(l: &ID3D12GraphicsCommandList, resource: &ID3D12Resource) {
++    let barrier = D3D12_RESOURCE_BARRIER {
++        Type: D3D12_RESOURCE_BARRIER_TYPE_UAV,
++        Flags: D3D12_RESOURCE_BARRIER_FLAG_NONE,
++        Anonymous: D3D12_RESOURCE_BARRIER_0 {
++            UAV: std::mem::ManuallyDrop::new(D3D12_RESOURCE_UAV_BARRIER {
++                // SAFETY: the barrier borrows the live resource for its call.
++                pResource: std::mem::ManuallyDrop::new(unsafe { std::mem::transmute_copy(resource) }),
++            }),
++        },
++    };
++    // SAFETY: an open list; the resource lives through the call.
++    unsafe { l.ResourceBarrier(&[barrier]) };
++}
++
++/// The typed format of a texture's view: the title's where it names one,
++/// else the texture's own, typeless ones by their data.
++fn view_of(texture: &ID3D12Resource, view: Option<u32>) -> (u32, u32) {
++    // SAFETY: a live resource.
++    let own = unsafe { texture.GetDesc() }.Format.0 as u32;
++    (own, f718_read_format(view.unwrap_or(own)))
++}
++
++/// Before FSR's dispatch (`crate::fsr` `dispatch`, with every resource FSR
++/// is given in the state it needs): with `LARP_F7_FSR_GUARD` set, the
++/// counting pass and the scrubbed copies recorded into `list`. None: the
++/// guard is off, given up, or something could not be made (said once), and
++/// nothing was recorded; FSR is then called as before. Some: [`after`] must
++/// follow FSR's dispatch on the same list.
++pub(crate) fn before(list: &HostList, inputs: &Inputs<'_>) -> Option<Guarded> {
++    let guard = guard();
++    if guard == F718Guard::Off || GIVEN_UP.get().is_some() {
++        return None;
++    }
++    static STARTED: AtomicBool = AtomicBool::new(false);
++    if !STARTED.swap(true, Relaxed) {
++        tracing::info!("{}", f718_start_line(guard));
++    }
++    let host = crate::host::host()?;
++    let device = &host.device;
++    let pass = pass(device)?;
++    let pipeline = pass.pipeline(device, false)?.clone();
++    let (_, colour_read) = view_of(inputs.colour, inputs.colour_view);
++    let (_, motion_read) = view_of(inputs.motion, inputs.motion_view);
++    // Everything made before anything is recorded.
++    let mut copies: [Option<(ID3D12Resource, u32, bool)>; 2] = [None, None];
++    if guard.scrubs() {
++        for (i, (texture, read, kept, what)) in [
++            (inputs.colour, colour_read, &pass.colour, "colour input"),
++            (inputs.motion, motion_read, &pass.motion, "motion vectors"),
++        ]
++        .into_iter()
++        .enumerate()
++        {
++            let format = f718_copy_format(read, |f| supports(device, f, false));
++            // SAFETY: a live resource.
++            let d = unsafe { texture.GetDesc() };
++            let (copy, fresh) = Pass::copy(device, kept, what, (d.Width, d.Height), format)?;
++            copies[i] = Some((copy, format, fresh));
++        }
++    }
++    let mut output = None;
++    if guard == F718Guard::ScrubOutput {
++        let (own, _) = view_of(inputs.output, None);
++        let view = inputs.output_view.unwrap_or(own);
++        match f718_in_place(own, view, |f| supports(device, f, true)) {
++            Ok(format) => {
++                pass.pipeline(device, true)?;
++                output = Some((inputs.output.clone(), format, inputs.output_size));
++            }
++            Err(why) => {
++                static SAID: AtomicBool = AtomicBool::new(false);
++                if !SAID.swap(true, Relaxed) {
++                    tracing::warn!(
++                        "FSR guard (LARP_F7_FSR_GUARD=2): FSR's output is not scrubbed in place: {why}; the colour and \
++                         motion vectors still are (said once)"
++                    );
++                }
++            }
++        }
++    }
++    let slot = take_slot();
++    if slot.is_none() {
++        UNCOUNTED.fetch_add(1, Relaxed);
++    }
++    let back = slot.map(|slot| Back {
++        slot,
++        frame: crate::frame::current(),
++        colour: F718Seen { format: colour_read, size: inputs.render },
++        motion: F718Seen { format: motion_read, size: inputs.motion_size },
++        output: output.as_ref().map(|(_, format, size)| F718Seen { format: *format, size: *size }),
++    });
++    let count = if back.is_some() { F_COUNT } else { 0 };
++    let base = u64::from(slot.unwrap_or(0)) * SLOT_BYTES;
++    crate::f7gputime::pass(list, "layer: FSR guard (LARP_F7_FSR_GUARD), before FSR");
++    let l = &list.list;
++    let common = D3D12_RESOURCE_STATE_COMMON;
++    let uav = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
++    let read = D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE;
++    if back.is_some() {
++        transitions(l, &[(&pass.counts, common, D3D12_RESOURCE_STATE_COPY_DEST)]);
++        // SAFETY: an open list; our buffers, the range inside both.
++        unsafe { l.CopyBufferRegion(&pass.counts, base, &pass.zeros, 0, SLOT_BYTES) };
++        transitions(l, &[(&pass.counts, D3D12_RESOURCE_STATE_COPY_DEST, uav)]);
++    }
++    let to_write: Vec<_> = copies.iter().flatten().map(|(c, _, _)| (c, read, uav)).collect();
++    transitions(l, &to_write);
++    // SAFETY: an open list; our heap, root signature and pipeline live for
++    // the process.
++    unsafe {
++        l.SetDescriptorHeaps(&[Some(pass.views.clone())]);
++        l.SetComputeRootSignature(&pass.root);
++        l.SetPipelineState(&pipeline);
++    }
++    for (i, (texture, read_format, at, size, motion)) in [
++        (inputs.colour, colour_read, AT_COLOUR, inputs.render, 0),
++        (inputs.motion, motion_read, AT_MOTION, inputs.motion_size, F_MOTION),
++    ]
++    .into_iter()
++    .enumerate()
++    {
++        let (written, area, write) = match &copies[i] {
++            // Made now: written whole, counted over what FSR reads.
++            Some((copy, format, true)) => {
++                // SAFETY: a live resource.
++                let d = unsafe { copy.GetDesc() };
++                (Some((copy, *format)), [d.Width as u32, d.Height], F_WRITE)
++            }
++            Some((copy, format, false)) => (Some((copy, *format)), size, F_WRITE),
++            None => (None, size, 0),
++        };
++        let flags = count | write | motion;
++        record_pass(device, pass, l, Some((texture, read_format)), written, area, size, flags, base + at);
++    }
++    let to_read: Vec<_> = copies.iter().flatten().map(|(c, _, _)| (c, uav, read)).collect();
++    transitions(l, &to_read);
++    for (copy, _, _) in copies.iter().flatten() {
++        list.keep(copy);
++    }
++    list.keep(&pass.counts);
++    list.note_gpu_work();
++    let [colour, motion] = copies.map(|c| c.map(|(copy, _, _)| copy));
++    Some(Guarded { colour, motion, output, back })
++}
++
++/// After FSR's dispatch (`dispatched`: the runtime said it recorded it),
++/// before `crate::fsr` calls `after_foreign`: with `2`, FSR's output
++/// counted and scrubbed in place; the counts copied to the read-back
++/// buffer, said once the list has run.
++pub(crate) fn after(list: &HostList, guarded: Guarded, dispatched: bool) {
++    let Some(host) = crate::host::host() else { return };
++    let device = &host.device;
++    let Some(pass) = pass(device) else { return };
++    let l = &list.list;
++    let base = guarded.back.as_ref().map(|b| u64::from(b.slot) * SLOT_BYTES);
++    if dispatched && let Some((output, format, size)) = &guarded.output
++        && let Some(pipeline) = pass.pipeline(device, true)
++    {
++        crate::f7gputime::pass(list, "layer: FSR guard (LARP_F7_FSR_GUARD), FSR's output");
++        uav_barrier(l, output);
++        // SAFETY: an open list; our heap, root signature and pipeline live
++        // for the process.
++        unsafe {
++            l.SetDescriptorHeaps(&[Some(pass.views.clone())]);
++            l.SetComputeRootSignature(&pass.root);
++            l.SetPipelineState(pipeline);
++        }
++        let count = if base.is_some() { F_COUNT } else { 0 };
++        let at = base.unwrap_or(0) + AT_OUTPUT;
++        record_pass(device, pass, l, None, Some((output, *format)), *size, *size, count | F_WRITE, at);
++        uav_barrier(l, output);
++    }
++    let mut back = guarded.back;
++    if !dispatched && let Some(b) = back.as_mut() {
++        b.output = None;
++    }
++    if let (Some(back), Some(base)) = (back, base) {
++        let uav = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
++        let source = D3D12_RESOURCE_STATE_COPY_SOURCE;
++        transitions(l, &[(&pass.counts, uav, source)]);
++        // SAFETY: an open list; our buffers, the range inside both.
++        unsafe { l.CopyBufferRegion(&pass.back, base, &pass.counts, base, SLOT_BYTES) };
++        transitions(l, &[(&pass.counts, source, D3D12_RESOURCE_STATE_COMMON)]);
++        list.defer_f7_fsr_guard(back);
++    }
++    list.note_gpu_work();
++}
++
++/// When the lines were last said, whether a frame with any was, and the
++/// minute's sums since it began.
++struct Said {
++    last: Option<Instant>,
++    first_any: bool,
++    minute: F718Minute,
++    minute_began: Option<Instant>,
++}
++
++static LINES: Mutex<Said> =
++    Mutex::new(Said { last: None, first_any: false, minute: F718Minute::EMPTY, minute_began: None });
++
++/// The read-backs of a list that has run (`crate::host` `read_backs`):
++/// each frame's counts, said as [`f718_due`] asks, and the minute's line.
++pub(crate) fn landed(backs: Vec<Back>) {
++    let Some(pass) = crate::host::host().and_then(|h| pass(&h.device)) else { return };
++    for back in backs {
++        let begin = u64::from(back.slot) * SLOT_BYTES;
++        let range = D3D12_RANGE { Begin: begin as usize, End: (begin + SLOT_BYTES) as usize };
++        let mut data = std::ptr::null_mut();
++        let mut words = [0u32; (SLOT_BYTES / 4) as usize];
++        // SAFETY: our read-back buffer, which the list's run wrote; the read
++        // stays inside the range mapped.
++        let read = unsafe {
++            if pass.back.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
++                let from = data.cast::<u8>().add(begin as usize);
++                std::ptr::copy_nonoverlapping(from, words.as_mut_ptr().cast::<u8>(), SLOT_BYTES as usize);
++                pass.back.Unmap(0, Some(&D3D12_RANGE::default()));
++                true
++            } else {
++                false
++            }
++        };
++        if !read {
++            static SAID_MAP: AtomicBool = AtomicBool::new(false);
++            if !SAID_MAP.swap(true, Relaxed) {
++                tracing::warn!("FSR guard (LARP_F7_FSR_GUARD): its read-back buffer could not be mapped (said once)");
++            }
++            continue;
++        }
++        let word = |at: u64| &words[(at / 4) as usize..(at / 4) as usize + 5];
++        let colour = F718Counts::from_words(word(AT_COLOUR));
++        let motion = F718Counts::from_words(word(AT_MOTION));
++        let output = back.output.as_ref().map(|_| F718Counts::from_words(word(AT_OUTPUT)));
++        let any = colour.any() || motion.any() || output.is_some_and(|o| o.any());
++        let mut said = LINES.lock().unwrap_or_else(|e| e.into_inner());
++        let now = Instant::now();
++        said.minute.add(&colour, &motion, output.as_ref());
++        if f718_due(said.last.map(|t| now.duration_since(t).as_secs_f64()), any, said.first_any) {
++            said.last = Some(now);
++            said.first_any |= any;
++            tracing::info!("{}", f718_colour_line(&back.colour, back.frame, &colour));
++            tracing::info!("{}", f718_motion_line(&back.motion, back.frame, &motion));
++            if let (Some(seen), Some(o)) = (&back.output, &output) {
++                tracing::info!("{}", f718_output_line(seen, back.frame, o));
++            }
++        }
++        let began = *said.minute_began.get_or_insert(now);
++        if now.duration_since(began).as_secs() >= 60 {
++            said.minute.uncounted = UNCOUNTED.swap(0, Relaxed);
++            tracing::info!("{}", said.minute.line());
++            said.minute = F718Minute::default();
++            said.minute_began = Some(now);
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f718_the_guard_variable_is_count_1_or_2() {
++        assert_eq!(f718_parse_guard(None), Ok(F718Guard::Off));
++        assert_eq!(f718_parse_guard(Some(" 0 ")), Ok(F718Guard::Off));
++        assert_eq!(f718_parse_guard(Some("")), Ok(F718Guard::Off));
++        assert_eq!(f718_parse_guard(Some("Count")), Ok(F718Guard::Count));
++        assert_eq!(f718_parse_guard(Some("1")), Ok(F718Guard::Scrub));
++        assert_eq!(f718_parse_guard(Some(" 2")), Ok(F718Guard::ScrubOutput));
++        assert!(f718_parse_guard(Some("3")).is_err());
++        assert!(f718_parse_guard(Some("yes")).is_err());
++        assert!(!F718Guard::Count.scrubs());
++        assert!(F718Guard::Scrub.scrubs() && F718Guard::ScrubOutput.scrubs());
++    }
++
++    #[test]
++    fn f718_the_version_variable_picks_a_name_the_runtime_offers() {
++        assert_eq!(f718_parse_version(None), None);
++        assert_eq!(f718_parse_version(Some(" ")), None);
++        assert_eq!(f718_parse_version(Some("off")), None);
++        assert_eq!(f718_parse_version(Some(" 2.3.4 ")), Some("2.3.4".to_owned()));
++        let offered =
++            vec![(0x30106, "3.1.6".to_owned()), (0x30104, "FSR 3.1.4".to_owned()), (0x20304, "2.3.4".to_owned())];
++        assert_eq!(f718_pick_version("2.3.4", &offered), Some(0x20304));
++        assert_eq!(f718_pick_version("3.1.6", &offered), Some(0x30106));
++        assert_eq!(f718_pick_version("3.1.4", &offered), Some(0x30104));
++        assert_eq!(f718_pick_version("fsr 3.1.4", &offered), Some(0x30104));
++        assert_eq!(f718_pick_version("3.1", &offered), Some(0x30106));
++        assert_eq!(f718_pick_version("3", &offered), Some(0x30106));
++        assert_eq!(f718_pick_version("2.3", &offered), Some(0x20304));
++        assert_eq!(f718_pick_version("3.1.1", &offered), None);
++        assert_eq!(f718_pick_version("31", &offered), None);
++        assert_eq!(f718_pick_version("", &offered), None);
++        assert_eq!(f718_pick_version("4.0.0", &[]), None);
++        assert_eq!(f718_offered_text(&offered[2..]), "2.3.4 (id 0x20304)");
++        assert_eq!(f718_offered_text(&[]), "none");
++    }
++
++    #[test]
++    fn f718_lines_say_formats_sizes_and_counts() {
++        let colour = F718Seen { format: 10, size: [640, 368] };
++        let c = F718Counts::from_words(&[235_520, 3, 1, 7, 2]);
++        assert_eq!(
++            f718_colour_line(&colour, 42, &c),
++            "FSR guard (LARP_F7_FSR_GUARD): colour input R16G16B16A16_FLOAT 640x368, frame 42: 3 NaN, 1 Inf, 7 \
++             negative, 2 over 65504 of 235520 texels"
++        );
++        let motion = F718Seen { format: 34, size: [640, 368] };
++        assert_eq!(
++            f718_motion_line(&motion, 42, &F718Counts::from_words(&[235_520, 0, 2])),
++            "FSR guard (LARP_F7_FSR_GUARD): motion vectors R16G16_FLOAT 640x368, frame 42: 0 NaN, 2 Inf of 235520 \
++             texels"
++        );
++        let output = F718Seen { format: 26, size: [1280, 720] };
++        assert!(f718_output_line(&output, 1, &F718Counts::default()).starts_with(
++            "FSR guard (LARP_F7_FSR_GUARD): FSR's output R11G11B10_FLOAT 1280x720, frame 1, before its scrub: 0 NaN"
++        ));
++        assert_eq!(f718_format_name(9999), "format 9999");
++        assert!(c.any() && c.non_finite() == 4);
++        assert!(!F718Counts::from_words(&[100]).any());
++        assert!(f718_start_line(F718Guard::Scrub).contains("about 0.1 ms a frame at 640x368 [estimated]"));
++        assert!(f718_start_line(F718Guard::ScrubOutput).contains("output pass at 1280x720"));
++    }
++
++    #[test]
++    fn f718_lines_come_every_10_s_and_at_the_first_frame_with_any() {
++        assert!(f718_due(None, false, false));
++        assert!(!f718_due(Some(3.0), false, false));
++        assert!(f718_due(Some(3.0), true, false));
++        assert!(!f718_due(Some(3.0), true, true));
++        assert!(f718_due(Some(10.0), true, true));
++        let mut m = F718Minute::default();
++        m.add(&F718Counts::from_words(&[10, 2, 1]), &F718Counts::default(), None);
++        m.add(&F718Counts::from_words(&[10, 0, 0, 5]), &F718Counts::from_words(&[10, 4]), None);
++        m.add(&F718Counts::from_words(&[10, 0, 1]), &F718Counts::default(), None);
++        assert_eq!((m.frames, m.colour_frames, m.colour_most, m.motion_frames, m.motion_most), (3, 2, 3, 1, 4));
++        assert_eq!(
++            m.line(),
++            "FSR guard (LARP_F7_FSR_GUARD): the last minute, 3 frames checked: 2 with a non-finite colour texel (the \
++             most in one frame 3), 1 with a non-finite motion vector (the most 4)"
++        );
++        m.add(&F718Counts::default(), &F718Counts::default(), Some(&F718Counts::from_words(&[1, 1])));
++        m.uncounted = 2;
++        assert!(m.line().ends_with(
++            ", 1 with a non-finite texel in FSR's output before its scrub (the most 1); 2 dispatches not counted (no \
++             read-back place free)"
++        ));
++    }
++
++    #[test]
++    fn f718_scrub_formats_keep_their_own_where_stored_else_half_float() {
++        assert_eq!(f718_read_format(9), 10);
++        assert_eq!(f718_write_format(29), 28);
++        assert_eq!(f718_copy_format(10, |_| true), 10);
++        assert_eq!(f718_copy_format(9, |f| f == 10), 10);
++        assert_eq!(f718_copy_format(26, |_| false), 10);
++        assert_eq!(f718_copy_format(34, |f| f == 34), 34);
++        assert_eq!(f718_in_place(10, 10, |_| true), Ok(10));
++        assert_eq!(f718_in_place(9, 10, |_| true), Ok(10));
++        assert_eq!(f718_in_place(26, 26, |_| true), Ok(26));
++        assert!(f718_in_place(26, 26, |_| false).unwrap_err().contains("cannot load and store R11G11B10_FLOAT"));
++        assert!(f718_in_place(28, 28, |_| true).unwrap_err().contains("holds no NaN or Inf"));
++        assert!(f718_in_place(26, 10, |_| true).unwrap_err().contains("takes no R16G16B16A16_FLOAT"));
++        assert!(f718_source(true).starts_with("#define GUARD_IN_PLACE 1\n"));
++        assert!(f718_source(false).contains("g_src.Load"));
++    }
++
++    #[test]
++    fn f718_shader_variants_compile() {
++        use windows::core::s;
++        for in_place in [false, true] {
++            let code = crate::host::compile(&f718_source(in_place), s!("main"), s!("cs_5_1"))
++                .unwrap_or_else(|e| panic!("in place {in_place}: {e}"));
++            assert!(code.len() > 64);
++        }
++    }
++}
+diff --git a/crates/larp-gpu/src/ffx.rs b/crates/larp-gpu/src/ffx.rs
+index 8ace2e9..5658baf 100644
+--- a/crates/larp-gpu/src/ffx.rs
++++ b/crates/larp-gpu/src/ffx.rs
+@@ -26,6 +26,13 @@ pub const PARAMETER: u32 = 6;
+ /// Description types (`ffx_api.h`, `ffx_api_dx12.h`, `ffx_upscale.h`,
+ /// `ffx_framegeneration.h`).
+ pub const QUERY_GET_VERSIONS: u64 = 4;
++/// `FFX_API_DESC_TYPE_OVERRIDE_VERSION` (`ffxOverrideVersion`): chained to
++/// a creation, it pins the effect to one version id of [`versions_for`]
++/// (`crate::f7fsrguard`). 5 in `ffx_api.h` of AMD's FidelityFX SDK v1.1.4
++/// (`ffx-api/include/ffx_api/ffx_api.h`, read 18 Dec 2026), between
++/// `QUERY_DESC_TYPE_GET_VERSIONS` 4 and `GET_PROVIDER_VERSION` 6; 3 is
++/// `ffx_api_vk.h`'s Vulkan backend description.
++pub const OVERRIDE_VERSION: u64 = 5;
+ pub const QUERY_GET_PROVIDER_VERSION: u64 = 6;
+ pub const CREATE_BACKEND_DX12: u64 = 0x0000_0002;
+ pub const CREATE_UPSCALE: u64 = 0x0001_0000;
+diff --git a/crates/larp-gpu/src/fsr.rs b/crates/larp-gpu/src/fsr.rs
+index c7656d2..c940758 100644
+--- a/crates/larp-gpu/src/fsr.rs
++++ b/crates/larp-gpu/src/fsr.rs
+@@ -258,8 +258,16 @@ pub(crate) fn create(library: ffx::Library, desc: *const u8) -> (Context, u32) {
+     if version.is_some() {
+         backend.header.next = &mut version_desc.header;
+     }
++    // F7 (f7.18c FSR version): the version `LARP_F7_FSR_VERSION` names, if
++    // the runtime offers it, chained first.
++    let pinned = crate::f7fsrguard::version_override(library);
++    let mut override_desc = crate::f7fsrguard::OverrideVersion {
++        header: Header { kind: ffx::OVERRIDE_VERSION, next: &mut backend.header },
++        version_id: pinned.map_or(0, |p| p.0),
++    };
++    let first: *mut Header = if pinned.is_some() { &mut override_desc.header } else { &mut backend.header };
+     let mut create = CreateUpscale {
+-        header: Header { kind: ffx::CREATE_UPSCALE, next: &mut backend.header },
++        header: Header { kind: ffx::CREATE_UPSCALE, next: first },
+         flags: title.flags,
+         max_render: title.max_render,
+         max_upscale: title.max_upscale,
+@@ -289,9 +297,20 @@ pub(crate) fn create(library: ffx::Library, desc: *const u8) -> (Context, u32) {
+         max_upscale = format_args!("{}x{}", title.max_upscale[0], title.max_upscale[1]),
+         headers = version.map_or("none".to_owned(), |v| format!("{}.{}.{}", v >> 22, (v >> 12) & 0x3FF, v & 0xFFF)),
+         runs = running.as_deref().unwrap_or("?"),
++        asked = pinned.map_or("none", |p| p.1),
+         library = library.name(),
+         "FidelityFX upscaler context made"
+     );
++    if let Some((_, asked)) = pinned
++        && running
++            .as_deref()
++            .is_none_or(|r| crate::f7fsrguard::f718_pick_version(asked, &[(0, r.to_owned())]).is_none())
++    {
++        tracing::warn!(
++            "FSR version (LARP_F7_FSR_VERSION={asked}): the context runs {}, not the version asked for",
++            running.as_deref().unwrap_or("an unnamed version")
++        );
++    }
+     *RUNNING[library as usize].lock().unwrap_or_else(|e| e.into_inner()) = running;
+     (Context { library, runtime: Some(Arc::new(Runtime { library, context: Mutex::new(context), history: Mutex::new(History::default()), max_render: title.max_render, max_upscale: title.max_upscale })) }, ffx::OK)
+ }
+@@ -426,6 +445,34 @@ pub(crate) fn dispatch(ctx: &Context, ctx_flags: u32, desc: *const u8, title_lis
+                     None => ffx::Resource::NONE,
+                 };
+             }
++            // F7 (f7.18c FSR guard, `LARP_F7_FSR_GUARD`): FSR's colour and
++            // motion vectors counted, and with `1` or `2` handed to FSR as
++            // scrubbed copies of ours; None: off, or nothing recorded.
++            let guarded = match (host[0], host[2], host[OUTPUT]) {
++                (Some(colour), Some(vectors), Some(upscaled)) => crate::f7fsrguard::before(
++                    list,
++                    &crate::f7fsrguard::Inputs {
++                        colour,
++                        colour_view: crate::resource::view_format(named[0]),
++                        render: title.render,
++                        motion: vectors,
++                        motion_view: crate::resource::view_format(named[2]),
++                        motion_size: motion,
++                        output: upscaled,
++                        output_view: crate::resource::view_format(named[OUTPUT]),
++                        output_size: output,
++                    },
++                ),
++                _ => None,
++            };
++            if let Some(g) = &guarded {
++                if let Some(copy) = &g.colour {
++                    d.resources[0] = ffx::resource(copy, ffx::STATE_COMPUTE_READ);
++                }
++                if let Some(copy) = &g.motion {
++                    d.resources[2] = ffx::resource(copy, ffx::STATE_COMPUTE_READ);
++                }
++            }
+             let sharpness = crate::sharpen::strength();
+             d.sharpen = u8::from(sharpness > 0.0);
+             d.sharpness = sharpness;
+@@ -441,6 +488,11 @@ pub(crate) fn dispatch(ctx: &Context, ctx_flags: u32, desc: *const u8, title_lis
+             // SAFETY: the runtime's context, an open host list and live
+             // host resources.
+             let dispatched = unsafe { (api.dispatch)(&mut *context, &d.header) };
++            // F7 (f7.18c FSR guard): with `2` FSR's output scrubbed in place;
++            // the counts read back. Before `after_foreign`, below.
++            if let Some(g) = guarded {
++                crate::f7fsrguard::after(list, g, dispatched == ffx::OK);
++            }
+             history.record(title.render, output, frame, dispatched == ffx::OK);
+             result = Some(dispatched);
+         } else {
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 491b978..9bd8afd 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -4793,6 +4793,9 @@ struct Deferred {
+     /// F7 (f7.15 views, `LARP_F7_PROGRAM_INFO`): read-backs of named
+     /// programs' views recorded into the list, said once it has run.
+     f7_views: Vec<crate::f7programs::ViewsBack>,
++    /// F7 (f7.18c FSR guard, `LARP_F7_FSR_GUARD`): read-backs of the counts
++    /// of FSR's inputs recorded into the list, said once it has run.
++    f7_fsr_guard: Vec<crate::f7fsrguard::Back>,
+     /// Whether the indirect-work budget is zeroed for this recording (a
+     /// step on the CPU, or in the list for the card's copy).
+     budget_zeroed: bool,
+@@ -4910,6 +4913,7 @@ impl Deferred {
+             readback_backs,
+             f7_records,
+             f7_views,
++            f7_fsr_guard,
+             budget_zeroed,
+             indirect_used,
+             open_uses,
+@@ -4946,6 +4950,7 @@ impl Deferred {
+         readback_backs.reuse();
+         f7_records.reuse();
+         f7_views.reuse();
++        f7_fsr_guard.reuse();
+         *budget_zeroed = false;
+         *indirect_used = 0;
+         open_uses.reuse();
+@@ -7811,6 +7816,11 @@ fn read_backs(list: &HostList) {
+     if !f7_views.is_empty() {
+         crate::f7programs::views_landed(f7_views);
+     }
++    // F7 (f7.18c FSR guard, `LARP_F7_FSR_GUARD`): the counts of FSR's inputs.
++    let f7_fsr_guard = std::mem::take(&mut list.deferred().f7_fsr_guard);
++    if !f7_fsr_guard.is_empty() {
++        crate::f7fsrguard::landed(f7_fsr_guard);
++    }
+     for (buffer, at, [row, rows, pitch]) in &list.deferred().backs {
+         let mut data = std::ptr::null_mut();
+         // SAFETY: a read-back buffer of ours, written by the list that has
+@@ -14172,6 +14182,14 @@ impl HostList {
+         self.deferred().f7_views.push(back);
+     }
+ 
++    /// F7 (f7.18c FSR guard, `LARP_F7_FSR_GUARD`): a read-back of the counts
++    /// of FSR's inputs recorded into the list around its dispatch, said once
++    /// it has run (`read_backs`); dropped with the list's reset if it never
++    /// ran.
++    pub(crate) fn defer_f7_fsr_guard(&self, back: crate::f7fsrguard::Back) {
++        self.deferred().f7_fsr_guard.push(back);
++    }
++
+     #[cfg(test)]
+     pub(crate) fn land_readbacks_for_test(&self) {
+         read_backs(self);
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index c25129b..3d632cd 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -112,6 +112,8 @@ mod f7threads;
+ mod f7aliasclear;
+ /// F7 (f7.18 target writers): which pixel program writes which render targets, in which formats, by variable.
+ mod f7targets;
++/// F7 (f7.18c FSR guard): non-finite texels reaching FSR counted and scrubbed, and FSR's version asked for, by variable.
++mod f7fsrguard;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 8ec3e6c..548c4f2 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -259,6 +259,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     // VKD3D-Proton compiles every program again from its DXIL whatever the manifest passes
+     // over, so the dump still holds every program, and a capture run keeps the warm start.
+     "VKD3D_SHADER_DUMP_PATH",
++    // F7 (f7.18c FSR guard): a pass of our own around FSR's dispatch, compiled at run time, and
++    // the FSR version the runtime is asked for; no translated pipeline is described by either.
++    "LARP_F7_FSR_GUARD",
++    "LARP_F7_FSR_VERSION",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -829,6 +833,8 @@ mod tests {
+             // F7 (f7.17 save): writes files only.
+             "LARP_SHADER_SAVE", "LARP_F7_SHADER_SAVE_ONLY",
+             "VKD3D_SHADER_DUMP_PATH", // F7 (f7.18 capture): VKD3D-Proton's dump, files only.
++            // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
++            "LARP_F7_FSR_GUARD", "LARP_F7_FSR_VERSION",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/sharpen.rs b/crates/larp-gpu/src/sharpen.rs
+index 4656f5b..57270e3 100644
+--- a/crates/larp-gpu/src/sharpen.rs
++++ b/crates/larp-gpu/src/sharpen.rs
+@@ -457,7 +457,7 @@ impl Pass {
+ 
+ /// Whether shaders on the host can load from `format` and store to it through
+ /// a typed unordered access view.
+-fn usable(device: &ID3D12Device, format: DXGI_FORMAT) -> bool {
++pub(crate) fn usable(device: &ID3D12Device, format: DXGI_FORMAT) -> bool {
+     let mut support = D3D12_FEATURE_DATA_FORMAT_SUPPORT { Format: format, ..Default::default() };
+     // SAFETY: a plain query into a struct of its size.
+     let asked = unsafe {
+-- 
+2.43.0
+
