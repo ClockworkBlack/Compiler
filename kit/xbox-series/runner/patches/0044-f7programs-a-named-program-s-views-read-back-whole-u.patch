@@ -1,8 +1,8 @@
-From cb3f95bc3b84b7b10d044652b1eac729b9958b97 Mon Sep 17 00:00:00 2001
+From 9c2eea5c8d09997ecc51e0c131f74208eec87ea8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 00:55:39 +0000
-Subject: [PATCH] f7programs: a named program's views read back whole, up to 1
- KiB each, in a line of their own (F7)
+Subject: [PATCH 44/71] f7programs: a named program's views read back whole, up
+ to 1 KiB each, in a line of their own (F7)
 
 The 00:39 run of 18 Dec on f7.15: the Primary virtual-table record's x is
 0x1C00000 plus 256 times a counter, and no bound buffer is near 28 MiB;
@@ -19,7 +19,7 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
  1 file changed, 131 insertions(+), 32 deletions(-)
 
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 4d26555..9044683 100644
+index ef661c9..c3ffdaa 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -79,7 +79,8 @@
@@ -32,7 +32,7 @@ index 4d26555..9044683 100644
  //! used-resource list names (unordered access, shader resource and
  //! constant views, by root slot as the line lists them; at most
  //! [`WORDS_SAID`]; texture views are left out) from the host copy the card
-@@ -194,6 +195,12 @@ const BACK_BYTES: u64 = 256;
+@@ -195,6 +196,12 @@ const BACK_BYTES: u64 = 256;
  /// first four words, each view at its place times these in the buffer.
  const VIEW_BYTES: u64 = 16;
  const _: () = assert!(VIEW_BYTES * WORDS_SAID as u64 <= BACK_BYTES);
@@ -45,7 +45,7 @@ index 4d26555..9044683 100644
  
  /// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
  #[derive(Debug, Clone, PartialEq, Eq, Default)]
-@@ -1786,13 +1793,18 @@ fn not_read_back(why: &'static str) {
+@@ -1790,13 +1797,18 @@ fn not_read_back(why: &'static str) {
  /// A read-back buffer of [`BACK_BYTES`] in the read-back heap, in the
  /// copy destination's state for good.
  fn back_buffer() -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource> {
@@ -65,7 +65,7 @@ index 4d26555..9044683 100644
          Height: 1,
          DepthOrArraySize: 1,
          MipLevels: 1,
-@@ -2050,7 +2062,11 @@ fn views_of(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<ToView> {
+@@ -2054,7 +2066,11 @@ fn views_of(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<ToView> {
  /// buffer, as the bind finds it: a table's buffer view's copy by its whole
  /// buffer (`crate::descriptor::host::buffer_copy`), else what the draw
  /// state's memo answers (the fed heap's copy, else `crate::shadow::find`'s).
@@ -78,7 +78,7 @@ index 4d26555..9044683 100644
      if crate::shadow::in_null_page(at) {
          return Err(VIEW_NULL);
      }
-@@ -2071,7 +2087,17 @@ fn view_copy(at: u64, len: u64, view: Option<&View>) -> Result<(std::sync::Arc<c
+@@ -2075,7 +2091,17 @@ fn view_copy(at: u64, len: u64, view: Option<&View>) -> Result<(std::sync::Arc<c
      if offset.checked_add(VIEW_BYTES).is_none_or(|end| end > width) {
          return Err(VIEW_PAST_END);
      }
@@ -97,7 +97,7 @@ index 4d26555..9044683 100644
  }
  
  /// A view as a views read-back's line says it ([`views_text`]): where it
-@@ -2083,6 +2109,22 @@ pub(crate) struct ViewSaid {
+@@ -2087,6 +2113,22 @@ pub(crate) struct ViewSaid {
      pub(crate) label: String,
      pub(crate) at: Option<u64>,
      pub(crate) words: Result<[u32; 4], &'static str>,
@@ -120,7 +120,7 @@ index 4d26555..9044683 100644
  }
  
  /// What a views read-back says, after "views read back after the
-@@ -2110,11 +2152,18 @@ pub(crate) fn views_text(views: &[ViewSaid]) -> String {
+@@ -2114,11 +2156,18 @@ pub(crate) fn views_text(views: &[ViewSaid]) -> String {
      said.join("; ")
  }
  
@@ -143,7 +143,7 @@ index 4d26555..9044683 100644
  }
  
  /// A read-back of a named program's views recorded into a list
-@@ -2126,7 +2175,7 @@ pub(crate) struct ViewsBack {
+@@ -2130,7 +2179,7 @@ pub(crate) struct ViewsBack {
      buffer: windows::Win32::Graphics::Direct3D12::ID3D12Resource,
      /// Each view in the line's order: its label, its title address, and its
      /// place in the read-back buffer, or why it is not read.
@@ -152,7 +152,7 @@ index 4d26555..9044683 100644
      /// The host copies read from, held until the list has run or is let go.
      _sources: Vec<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
      /// The count of presents when it was recorded, and whether the dispatch
-@@ -2197,12 +2246,13 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+@@ -2201,12 +2250,13 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
      }
      let frame = crate::queue::presented();
      let mut views = Vec::new();
@@ -168,7 +168,7 @@ index 4d26555..9044683 100644
          });
          views.push((v.label, at, place));
      }
-@@ -2213,7 +2263,7 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+@@ -2217,7 +2267,7 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
          // Nothing to copy: said now, with why each is not read.
          let said: Vec<ViewSaid> = views
              .into_iter()
@@ -177,7 +177,7 @@ index 4d26555..9044683 100644
              .collect();
          say_views(due, &said, frame, indirect);
          return;
-@@ -2225,7 +2275,7 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+@@ -2229,7 +2279,7 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
              return;
          }
          if seen.views.is_none() {
@@ -186,7 +186,7 @@ index 4d26555..9044683 100644
          }
          let Some(buffer) = seen.views.clone() else {
              drop(all);
-@@ -2240,12 +2290,12 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+@@ -2244,12 +2294,12 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
          hash: due,
          buffer,
          views,
@@ -201,7 +201,7 @@ index 4d26555..9044683 100644
          list.legacy_buffer_use(&copy.buffer, crate::askwhy::Who::CopySource);
      }
      // The dispatch's writes (and what the list wrote before), then the copies, then what follows.
-@@ -2254,10 +2304,11 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+@@ -2258,10 +2308,11 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
      // SAFETY: an open list; the read-back buffer (held by `back`, which the
      // list holds until it has run) and the host copies (held by `back` too)
      // are live, and every range lies inside its buffer (`view_copy`, and
@@ -216,7 +216,7 @@ index 4d26555..9044683 100644
          }
      }
      crate::barriers::wait(list, crate::barriers::Wait::CopyAfter);
-@@ -2267,16 +2318,16 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+@@ -2271,16 +2322,16 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
  /// The views read-backs of a list that has run (`crate::host`
  /// `read_backs`): each said in one line.
  pub(crate) fn views_landed(backs: Vec<ViewsBack>) {
@@ -236,7 +236,7 @@ index 4d26555..9044683 100644
                  std::ptr::copy_nonoverlapping(data.cast::<u8>().cast_const(), bytes.as_mut_ptr(), bytes.len());
                  back.buffer.Unmap(0, Some(&windows::Win32::Graphics::Direct3D12::D3D12_RANGE::default()));
                  Some(bytes)
-@@ -2294,10 +2345,25 @@ pub(crate) fn views_landed(backs: Vec<ViewsBack>) {
+@@ -2298,10 +2349,25 @@ pub(crate) fn views_landed(backs: Vec<ViewsBack>) {
              .map(|(label, at, place)| ViewSaid {
                  label: label.clone(),
                  at: *at,
@@ -263,7 +263,7 @@ index 4d26555..9044683 100644
      }
  }
  
-@@ -2587,9 +2653,9 @@ mod tests {
+@@ -2593,9 +2659,9 @@ mod tests {
      fn f715_a_views_read_back_says_each_view_s_four_words_in_hex() {
          let views = [
              // A table's UAV: a counter and an indirect record of about 28 million groups.
@@ -275,7 +275,7 @@ index 4d26555..9044683 100644
          ];
          assert_eq!(
              views_text(&views),
-@@ -2600,9 +2666,9 @@ mod tests {
+@@ -2606,9 +2672,9 @@ mod tests {
      #[test]
      fn f715_a_view_with_no_host_copy_says_why_it_is_not_read() {
          let views = [
@@ -288,7 +288,7 @@ index 4d26555..9044683 100644
          ];
          assert_eq!(
              views_text(&views),
-@@ -2614,12 +2680,17 @@ mod tests {
+@@ -2620,12 +2686,17 @@ mod tests {
  
      #[test]
      fn f715_a_views_read_back_is_read_as_four_words_a_view() {
@@ -311,7 +311,7 @@ index 4d26555..9044683 100644
          assert_eq!(view_words(&bytes, 0), [1, 2, 3, 4]);
          assert_eq!(view_words(&bytes, 1), [0x1a8_0000, 6, 7, 8]);
          assert_eq!(view_words(&bytes, WORDS_SAID - 1), [9, 0, 0, 0]);
-@@ -2627,6 +2698,34 @@ mod tests {
+@@ -2633,6 +2704,34 @@ mod tests {
          assert_eq!(view_words(&bytes, WORDS_SAID), [0; 4]);
          // Every view's place fits the read-back buffer.
          assert!(VIEW_BYTES * WORDS_SAID as u64 <= BACK_BYTES && VIEW_BYTES == 16);

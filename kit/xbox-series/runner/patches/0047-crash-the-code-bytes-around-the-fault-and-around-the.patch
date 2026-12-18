@@ -1,13 +1,13 @@
-From 23dd43f5306ea75cc495fb3056039f90054e173b Mon Sep 17 00:00:00 2001
+From 2ae60ef0f84091a7926aa2afcbe2982750d97034 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:12:41 +0000
-Subject: [PATCH 47/54] crash: the code bytes around the fault and around the
+Subject: [PATCH 47/71] crash: the code bytes around the fault and around the
  title's first four return addresses, for an access violation or a fault in
  title code (F7)
 
 On the phone the title stops with 0xc0000005 reads of a field of a null
-pointer in its own image (larp-image-...dll+0x5290a1e, +0x2d6a97,
-+0x52912b4, +0x5247a9b). The report now says, for an access violation and
+pointer in its own image (four return addresses in the title's code).
+The report now says, for an access violation and
 for any exception in a title image, the 128 bytes ahead of the faulting
 instruction and the 128 from it on, in two lines, the faulting byte in
 brackets; then, for each of the first four unwound return addresses that
@@ -23,7 +23,7 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
  1 file changed, 155 insertions(+), 1 deletion(-)
 
 diff --git a/crates/larp-loader/src/crash.rs b/crates/larp-loader/src/crash.rs
-index d44b62f..a45b707 100644
+index d44b62f..9b47d36 100644
 --- a/crates/larp-loader/src/crash.rs
 +++ b/crates/larp-loader/src/crash.rs
 @@ -610,9 +610,15 @@ unsafe fn report(what: &str, info: *const EXCEPTION_POINTERS, to_file: bool) {
@@ -174,7 +174,7 @@ index d44b62f..a45b707 100644
 +
 +    #[test]
 +    fn f718_title_modules_are_the_prepared_copies() {
-+        assert!(f718_title_module("larp-image-0123456789abcdef.dll+0x5290a1e"));
++        assert!(f718_title_module("larp-image-0123456789abcdef.dll+0x1234560"));
 +        assert!(!f718_title_module("ntdll.dll+0x1234"));
 +        assert!(!f718_title_module("0x7ff612340000"));
 +    }

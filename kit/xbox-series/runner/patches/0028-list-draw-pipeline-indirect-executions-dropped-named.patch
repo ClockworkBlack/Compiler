@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From f253bd7b8d88aa7889f06c6189351e1549f049ec Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 07:20:36 +0000
-Subject: [PATCH 28/32] list, draw, pipeline: indirect executions dropped named
+Subject: [PATCH 28/71] list, draw, pipeline: indirect executions dropped named
  by program and reason (F7)
 
 The frame line counts indirect executions dropped per frame (7 to 9 in the
@@ -10,7 +10,7 @@ signature names only the signature, and the reason of each refusal is a
 debug line with a pipeline pointer.
 
 Now the first drop of each program and reason is a warning that names the
-program by its hash ("compute 6d7fe7745ab9c6d8") and why it was refused:
+program by its hash ("compute <16 hex digits>") and why it was refused:
 no host pipeline (refused or not translated, or still being made), a
 skipped program, the console's structure builder, a record or signature
 the host does not take, or the bind's own reason (walks of the console's
@@ -223,7 +223,7 @@ index b6c75ba..072902f 100644
              if let Some(report) = ON_EVERY_REPORT.get() {
                  report();
 diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
-index 598fff6..1839fe0 100644
+index 598fff6..40b291e 100644
 --- a/crates/larp-gpu/src/list.rs
 +++ b/crates/larp-gpu/src/list.rs
 @@ -2627,6 +2627,8 @@ extern "system" fn execute_indirect(
@@ -333,14 +333,14 @@ index 598fff6..1839fe0 100644
 +    #[test]
 +    fn f77_drops_text_gives_per_frame_counts_the_most_first() {
 +        let drops = [
-+            entry("compute 5dc3b25986622949", "no host pipeline: the host refused it", 10),
-+            entry("compute 6d7fe7745ab9c6d8", "its walks", 30),
-+            entry("compute 559d9f0184e15fe3", "its walks", 10),
++            entry("compute d060000000000006", "no host pipeline: the host refused it", 10),
++            entry("compute d080000000000008", "its walks", 30),
++            entry("compute d050000000000005", "its walks", 10),
 +        ];
 +        assert_eq!(
 +            f7_drops_text(&drops, 10.0),
-+            "compute 6d7fe7745ab9c6d8 3.0 (its walks); compute 559d9f0184e15fe3 1.0 (its walks); \
-+             compute 5dc3b25986622949 1.0 (no host pipeline: the host refused it)"
++            "compute d080000000000008 3.0 (its walks); compute d050000000000005 1.0 (its walks); \
++             compute d060000000000006 1.0 (no host pipeline: the host refused it)"
 +        );
 +    }
 +
@@ -354,7 +354,7 @@ index 598fff6..1839fe0 100644
  pub(crate) fn take_indirect() -> u64 {
      INDIRECT.swap(0, std::sync::atomic::Ordering::Relaxed)
 diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
-index ad2dca4..e10ff51 100644
+index ad2dca4..959a964 100644
 --- a/crates/larp-gpu/src/pipeline.rs
 +++ b/crates/larp-gpu/src/pipeline.rs
 @@ -991,6 +991,24 @@ pub(crate) fn quad_pipeline<'a>(this: This) -> Option<&'a host::HostPipeline> {
@@ -369,7 +369,7 @@ index ad2dca4..e10ff51 100644
 +    make::f7_made(&pipeline(this).host)
 +}
 +
-+/// F7. A title pipeline's programs as the log names them ("compute 5dc3b25986622949"), or
++/// F7. A title pipeline's programs as the log names them ("compute 0123456789abcdef"), or
 +/// "no pipeline set".
 +pub(crate) fn f7_programs_of(this: This) -> String {
 +    if this.is_null() {

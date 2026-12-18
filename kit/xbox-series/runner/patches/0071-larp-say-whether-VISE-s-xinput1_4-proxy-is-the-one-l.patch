@@ -1,4 +1,4 @@
-From 616b41ea501fdc9b27b5512b0f32093e58a68c2d Mon Sep 17 00:00:00 2001
+From 13e5cf9c180ed490bd344ecaa2220b3417a2f266 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 22:13:45 +0000
 Subject: [PATCH 71/71] larp: say whether VISE's xinput1_4 proxy is the one

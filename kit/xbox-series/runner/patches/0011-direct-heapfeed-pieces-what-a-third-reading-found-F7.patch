@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From a303b61e2d96363378044a319fc3c0f1a9efad84 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 02:50:00 +0000
-Subject: [PATCH] direct, heapfeed, pieces: what a third reading found (F7)
+Subject: [PATCH 11/71] direct, heapfeed, pieces: what a third reading found
+ (F7)
 
 Eight changes to the memory used in place, from a reading of patches
 0008 to 0010 by someone who did not write them. None changes anything

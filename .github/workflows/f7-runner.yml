@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.22"
+        default: "f7.23"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.22' }}
+  LABEL: ${{ inputs.label || 'f7.23' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -176,6 +176,9 @@ jobs:
           cargo test --locked -p larp-gpu --lib -- pipeline::manifest
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --locked -p larp --bin vodka -- f722_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.23: the title's names and hashes are compared as digests (f7digest); behaviour as f7.22.
+          cargo test --locked -p larp-gpu --lib -- f7digest
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack

@@ -1,4 +1,4 @@
-From 9e729e6f86bd1795ada4d12fef0f0b43dd3268ed Mon Sep 17 00:00:00 2001
+From 08ab5065446cf82085720bf124bd0866a2ec8115 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 21:55:34 +0000
 Subject: [PATCH 70/71] manifest: VKD3D-Proton's shader override keeps the warm

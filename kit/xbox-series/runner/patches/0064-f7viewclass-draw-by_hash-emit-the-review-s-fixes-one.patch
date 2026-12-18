@@ -1,9 +1,9 @@
-From 1d45f330fd361e1511ad60012308ed174340afc0 Mon Sep 17 00:00:00 2001
+From ce173949a9b97b152bab379c7edb325839e9e1a7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 18:53:17 +0000
-Subject: [PATCH 5/5] f7viewclass, draw, by_hash, emit: the review's fixes: one
- read a bind, no parse or lock once said, the key tested through rules_for's
- part, one place test, stronger tests (F7)
+Subject: [PATCH 64/71] f7viewclass, draw, by_hash, emit: the review's fixes:
+ one read a bind, no parse or lock once said, the key tested through
+ rules_for's part, one place test, stronger tests (F7)
 
 - draw: both logs' switches are one cached flag (f7viewclass::flags),
   read once a bind before the stage loop.
@@ -79,7 +79,7 @@ index 6ad8158..5cc9044 100644
              if compute_title && crate::f7programs::on() {
                  let roots = &self.compute;
 diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
-index 08716d8..c36e8c1 100644
+index 8dc32cc..f1f7440 100644
 --- a/crates/larp-gpu/src/f7viewclass.rs
 +++ b/crates/larp-gpu/src/f7viewclass.rs
 @@ -35,7 +35,7 @@
@@ -222,7 +222,7 @@ index 08716d8..c36e8c1 100644
      fn f720_the_switch_is_runtime_only_and_out_of_the_translation_key() {
          assert!(!larp_shader::SWITCHES.contains(&"LARP_F7_VIEW_MISMATCH"));
 diff --git a/crates/larp-gpu/src/f7viewclass/pure.rs b/crates/larp-gpu/src/f7viewclass/pure.rs
-index a86af6a..c61ae45 100644
+index aee6b80..a6f13c2 100644
 --- a/crates/larp-gpu/src/f7viewclass/pure.rs
 +++ b/crates/larp-gpu/src/f7viewclass/pure.rs
 @@ -173,23 +173,12 @@ pub(crate) fn f720_start_line() -> String {
@@ -260,10 +260,10 @@ index a86af6a..c61ae45 100644
      #[test]
      fn f720_a_listed_place_is_said_once() {
 -        let mut once = F720Once::default();
--        assert!(once.first((0x75b2_d419_d73b_f6e6, 1, 8)));
--        assert!(!once.first((0x75b2_d419_d73b_f6e6, 1, 8)));
--        assert!(once.first((0x75b2_d419_d73b_f6e6, 1, 12)));
--        assert!(once.first((0x7f29_f243_f012_8590, 1, 8)));
+-        assert!(once.first((0xd0b0_0000_0000_000b, 1, 8)));
+-        assert!(!once.first((0xd0b0_0000_0000_000b, 1, 8)));
+-        assert!(once.first((0xd0b0_0000_0000_000b, 1, 12)));
+-        assert!(once.first((0xd0c0_0000_0000_000c, 1, 8)));
 -        assert_eq!(once.len(), 3);
 +        use std::sync::atomic::AtomicBool;
 +        let (a, b) = (AtomicBool::new(false), AtomicBool::new(false));
@@ -282,7 +282,7 @@ index a86af6a..c61ae45 100644
  
      #[test]
 diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
-index 53aa803..ca64acd 100644
+index 5fd93c1..a96668c 100644
 --- a/crates/larp-shader/src/emit/by_hash.rs
 +++ b/crates/larp-shader/src/emit/by_hash.rs
 @@ -422,9 +422,6 @@ fn lowering_of(h: u64) -> Lowering {
@@ -325,11 +325,11 @@ index 53aa803..ca64acd 100644
      static ASKED: std::sync::OnceLock<Option<bool>> = std::sync::OnceLock::new();
      let asked = *ASKED.get_or_init(|| {
 @@ -539,29 +544,35 @@ fn f720_uint_places_are_read_as_written() {
-     let (places, bad) = uint_places_parse(Some("75b2d419:1+8,00e6aef268b1ef81:1,00e6aef268b1ef81:256+0,x,00e6aef268b1ef81:2+4"));
-     assert_eq!(places, [(0x00e6_aef2_68b1_ef81, 2, 4)]);
-     assert_eq!(bad, ["75b2d419:1+8", "00e6aef268b1ef81:1", "00e6aef268b1ef81:256+0", "x"]);
+     let (places, bad) = uint_places_parse(Some("d0b00000:1+8,d010000000000001:1,d010000000000001:256+0,x,d010000000000001:2+4"));
+     assert_eq!(places, [(0xd010_0000_0000_0001, 2, 4)]);
+     assert_eq!(bad, ["d0b00000:1+8", "d010000000000001:1", "d010000000000001:256+0", "x"]);
 +    // No signs: not 16 hex digits, not a dword.
-+    let (places, bad) = uint_places_parse(Some("+75b2d419d73bf6e:1+8,75b2d419d73bf6e6:1++8,75b2d419d73bf6e6:-1+8"));
++    let (places, bad) = uint_places_parse(Some("+d0b000000000000:1+8,d0b000000000000b:1++8,d0b000000000000b:-1+8"));
 +    assert!(places.is_empty());
 +    assert_eq!(bad.len(), 3);
  }

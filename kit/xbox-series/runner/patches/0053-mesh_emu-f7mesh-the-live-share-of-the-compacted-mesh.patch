@@ -1,7 +1,7 @@
-From cc755ab3a18714ce6df7a434a9af663157922261 Mon Sep 17 00:00:00 2001
+From 3ed115ce757d6703c3722c965b9186de9922a987 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:40:32 +0000
-Subject: [PATCH 53/54] mesh_emu, f7mesh: the live share of the compacted mesh
+Subject: [PATCH 53/71] mesh_emu, f7mesh: the live share of the compacted mesh
  items read back once every 10 s, with LARP_F7_MESH_LIVE (F7)
 
 With LARP_F7_MESH_LIVE=1 (and LARP_F7_MESH_COMPACT=1), once every 10 s at
@@ -253,10 +253,10 @@ index dae7be0..3145680 100644
 +    }
  }
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 1f7ad39..9273b65 100644
+index 06c392a..591df5e 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -2189,7 +2189,7 @@ fn back_buffer() -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>
+@@ -2193,7 +2193,7 @@ fn back_buffer() -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>
  }
  
  /// A read-back buffer of `width` bytes, as [`back_buffer`].

@@ -1,8 +1,8 @@
-From 7a317348ba7c018b68c27f9782c97609086c3138 Mon Sep 17 00:00:00 2001
+From f210219bbedba5536475a30cc10d682b631cdf83 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 17 Dec 2026 22:40:30 +0000
-Subject: [PATCH] barriers: a pooled render target the title discards into a
- read layout is cleared first, by variable (F7)
+Subject: [PATCH 39/71] barriers: a pooled render target the title discards
+ into a read layout is cleared first, by variable (F7)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
@@ -694,10 +694,10 @@ index 0000000..50829c2
 +    }
 +}
 diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
-index cf994d3..fa354af 100644
+index 4925c13..df8ef7d 100644
 --- a/crates/larp-gpu/src/lib.rs
 +++ b/crates/larp-gpu/src/lib.rs
-@@ -108,6 +108,8 @@ mod f7who;
+@@ -110,6 +110,8 @@ mod f7who;
  mod f7mesh;
  /// F7: indirect dispatches whose records count threads, by variable.
  mod f7threads;

@@ -1,7 +1,8 @@
-From ff231c3c0910dc28b73850d7df71b39c3d1a372b Mon Sep 17 00:00:00 2001
+From ffc324a27162482c505ea346aa070aedd9f7fe8c Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Wed, 16 Dec 2026 07:30:00 +0000
-Subject: [PATCH] xmem: count what the host kernel keeps a mapping for (F7)
+Subject: [PATCH 02/71] xmem: count what the host kernel keeps a mapping for
+ (F7)
 
 Under Wine every view of the title's physical pages is a mapping of the
 section's file, and Linux joins two mappings only where the addresses and

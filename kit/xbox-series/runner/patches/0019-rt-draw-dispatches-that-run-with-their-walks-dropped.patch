@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d95a25e48cf56d3154aeb6445a655b0d37fad289 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 05:22:23 +0000
-Subject: [PATCH 19/19] rt, draw: dispatches that run with their walks dropped
+Subject: [PATCH 19/71] rt, draw: dispatches that run with their walks dropped
  where the host traces nothing, by variable (F7)
 
 LARP_F7_DROP_WALKS, off unless set. With it unset nothing changes: one
@@ -105,7 +105,7 @@ index 2a4da2d..47c5a43 100644
              "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
              "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
 diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
-index b770a6d..c52b85a 100644
+index b770a6d..006d7ed 100644
 --- a/crates/larp-gpu/src/rt.rs
 +++ b/crates/larp-gpu/src/rt.rs
 @@ -2295,6 +2295,211 @@ pub(crate) fn walks_unbuilt(hash: &str) -> bool {
@@ -279,13 +279,13 @@ index b770a6d..c52b85a 100644
 +    #[test]
 +    fn f7_drop_walks_takes_programs_by_hash() {
 +        assert_eq!(
-+            parse_drop_walks(Some("3592426e3e9142d8")),
-+            Ok(DropWalks::Only(vec![0x3592_426e_3e91_42d8]))
++            parse_drop_walks(Some("d030000000000003")),
++            Ok(DropWalks::Only(vec![0xd030_0000_0000_0003]))
 +        );
 +        // Any case, spaces, an empty place and a program named twice.
 +        assert_eq!(
-+            parse_drop_walks(Some(" 3592426E3E9142D8, f607780aa8e502d0,,3592426e3e9142d8 ")),
-+            Ok(DropWalks::Only(vec![0x3592_426e_3e91_42d8, 0xf607_780a_a8e5_02d0]))
++            parse_drop_walks(Some(" D030000000000003, d130000000000013,,d030000000000003 ")),
++            Ok(DropWalks::Only(vec![0xd030_0000_0000_0003, 0xd130_0000_0000_0013]))
 +        );
 +        // A hash of sixteen digits that are all decimal is a hash, not a number to switch by.
 +        assert_eq!(parse_drop_walks(Some("0000000000000001")), Ok(DropWalks::Only(vec![1])));
@@ -293,8 +293,8 @@ index b770a6d..c52b85a 100644
 +
 +    #[test]
 +    fn f7_drop_walks_refuses_what_it_does_not_understand() {
-+        for bad in ["2", "all", "3592426e3e9142d", "3592426e3e9142d8f", "3592426e3e9142dg", "+592426e3e9142d8",
-+            "3592426e3e9142d8;f607780aa8e502d0", "3592426e3e9142d8,1", ",", "0x3592426e3e9142d8"]
++        for bad in ["2", "all", "d03000000000000", "d030000000000003f", "d03000000000000g", "+030000000000003",
++            "d030000000000003;d130000000000013", "d030000000000003,1", ",", "0xd030000000000003"]
 +        {
 +            assert!(parse_drop_walks(Some(bad)).is_err(), "{bad:?}");
 +        }
@@ -302,16 +302,16 @@ index b770a6d..c52b85a 100644
 +
 +    #[test]
 +    fn f7_drop_walks_drops_only_where_the_host_traces_nothing() {
-+        let only = DropWalks::Only(vec![0x3592_426e_3e91_42d8]);
++        let only = DropWalks::Only(vec![0xd030_0000_0000_0003]);
 +        // Off, or a host that traces rays: nothing is dropped.
-+        assert!(!drop_walks_for(&DropWalks::Off, true, "3592426e3e9142d8"));
-+        assert!(!drop_walks_for(&DropWalks::All, false, "3592426e3e9142d8"));
-+        assert!(!drop_walks_for(&only, false, "3592426e3e9142d8"));
++        assert!(!drop_walks_for(&DropWalks::Off, true, "d030000000000003"));
++        assert!(!drop_walks_for(&DropWalks::All, false, "d030000000000003"));
++        assert!(!drop_walks_for(&only, false, "d030000000000003"));
 +        // Every program, or the named ones.
-+        assert!(drop_walks_for(&DropWalks::All, true, "3592426e3e9142d8"));
-+        assert!(drop_walks_for(&DropWalks::All, true, "f607780aa8e502d0"));
-+        assert!(drop_walks_for(&only, true, "3592426e3e9142d8"));
-+        assert!(!drop_walks_for(&only, true, "f607780aa8e502d0"));
++        assert!(drop_walks_for(&DropWalks::All, true, "d030000000000003"));
++        assert!(drop_walks_for(&DropWalks::All, true, "d130000000000013"));
++        assert!(drop_walks_for(&only, true, "d030000000000003"));
++        assert!(!drop_walks_for(&only, true, "d130000000000013"));
 +        // A hash that is none (logs name programs by 16 hex digits) is not a named one.
 +        assert!(!drop_walks_for(&only, true, "not a hash"));
 +    }

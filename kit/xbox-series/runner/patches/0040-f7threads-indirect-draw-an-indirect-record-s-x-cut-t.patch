@@ -1,8 +1,8 @@
-From 31eea59fd06b5f63b06ab74f0882eb4b4ff7a72b Mon Sep 17 00:00:00 2001
+From 4468f49431e3dcd5261aaeb032c0b03fa925199e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 17 Dec 2026 23:24:12 +0000
-Subject: [PATCH] f7threads, indirect, draw: an indirect record's x cut to its
- type-105 signature's field, as threads or groups, by variable (F7)
+Subject: [PATCH 40/71] f7threads, indirect, draw: an indirect record's x cut
+ to its type-105 signature's field, as threads or groups, by variable (F7)
 
 ---
  crates/larp-gpu/src/draw.rs              |  29 ++--
@@ -96,10 +96,10 @@ index 4824ab8..46b598d 100644
  
      /// F7. The title pipeline set for the next draw or dispatch, as `crate::pipeline` names one.
 diff --git a/crates/larp-gpu/src/f7threads.rs b/crates/larp-gpu/src/f7threads.rs
-index 198887d..3f0f91e 100644
+index e4a0cc9..fa20f84 100644
 --- a/crates/larp-gpu/src/f7threads.rs
 +++ b/crates/larp-gpu/src/f7threads.rs
-@@ -33,6 +33,19 @@
+@@ -32,6 +32,19 @@
  //! each dimension cut to 65,535 and empty past 2^20 groups. Records past
  //! the parts (over [`PARTS`] times 65,535 groups) are not run.
  //!
@@ -119,7 +119,7 @@ index 198887d..3f0f91e 100644
  //! The parts that reckon and format are apart from the parts that read the
  //! host, so that they can be tested (the crate builds only for Windows).
  
-@@ -123,6 +136,124 @@ pub(crate) fn signature_counts_threads(argument: &[u32; 4]) -> bool {
+@@ -122,6 +135,124 @@ pub(crate) fn signature_counts_threads(argument: &[u32; 4]) -> bool {
      argument[0] == DISPATCH_SINGLE && argument[1..].iter().any(|f| f & USE_THREAD_DIMENSIONS != 0)
  }
  
@@ -244,7 +244,7 @@ index 198887d..3f0f91e 100644
  /// Whether the variable takes an indirect dispatch of program `hash`
  /// through a signature that does (`by_signature`) or does not count
  /// threads.
-@@ -134,13 +265,6 @@ pub(crate) fn applies_to(mode: &Mode, by_signature: bool, hash: &str) -> bool {
+@@ -133,13 +264,6 @@ pub(crate) fn applies_to(mode: &Mode, by_signature: bool, hash: &str) -> bool {
      }
  }
  
@@ -258,7 +258,7 @@ index 198887d..3f0f91e 100644
  /// The thread groups that hold `threads` threads, a group `group`
  /// threads, in one dimension: rounded up (as the conversion pass does).
  pub(crate) fn groups_of(threads: u32, group: u32) -> u32 {
-@@ -152,7 +276,14 @@ pub(crate) fn groups_of(threads: u32, group: u32) -> u32 {
+@@ -151,7 +275,14 @@ pub(crate) fn groups_of(threads: u32, group: u32) -> u32 {
  /// in `parts` parts: each part's groups in x, y and z (the pass's own
  /// arithmetic, for the tests).
  pub(crate) fn parts_of(threads: [u32; 3], group: [u32; 3], parts: u32) -> Vec<[u32; 3]> {
@@ -273,7 +273,7 @@ index 198887d..3f0f91e 100644
      let g: [u32; 3] = std::array::from_fn(|d| groups_of(threads[d], group[d]));
      (0..parts)
          .map(|part| {
-@@ -175,7 +306,8 @@ pub(crate) fn parts_of(threads: [u32; 3], group: [u32; 3], parts: u32) -> Vec<[u
+@@ -174,7 +305,8 @@ pub(crate) fn parts_of(threads: [u32; 3], group: [u32; 3], parts: u32) -> Vec<[u
  /// The conversion pass's HLSL (the clamp's root signature: six constants,
  /// two root SRVs, two root UAVs; `crate::indirect`). Constants: the group
  /// size in x and y, the parts, the record's offset in bytes, the group
@@ -283,7 +283,7 @@ index 198887d..3f0f91e 100644
  /// `D3DCompile` may be, as the clamp is (structured words, no
  /// byte-address buffers).
  pub(crate) const SOURCE: &str = r#"
-@@ -185,8 +317,10 @@ cbuffer Record : register(b0) {
+@@ -184,8 +316,10 @@ cbuffer Record : register(b0) {
      uint parts;
      uint args_offset;
      uint group_z;
@@ -295,7 +295,7 @@ index 198887d..3f0f91e 100644
  StructuredBuffer<uint> src_args : register(t0);
  StructuredBuffer<uint> count_buf : register(t1);
  RWStructuredBuffer<uint> dst_args : register(u0);
-@@ -204,7 +338,7 @@ void main(uint3 id : SV_DispatchThreadID) {
+@@ -203,7 +337,7 @@ void main(uint3 id : SV_DispatchThreadID) {
          return;
      }
      uint at = args_offset / 4u;
@@ -304,7 +304,7 @@ index 198887d..3f0f91e 100644
      uint gy = groups_of(src_args[at + 1u], group_y);
      uint gz = groups_of(src_args[at + 2u], group_z);
      uint before = part * part_groups;
-@@ -255,7 +389,7 @@ pub(crate) fn signature_text(arguments: &[[u32; 4]]) -> String {
+@@ -254,7 +388,7 @@ pub(crate) fn signature_text(arguments: &[[u32; 4]]) -> String {
  }
  
  /// Says a program's first converted dispatch (at most 64 programs).
@@ -313,7 +313,7 @@ index 198887d..3f0f91e 100644
      static SAID: Mutex<Option<HashSet<String>>> = Mutex::new(None);
      let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
      let said = said.get_or_insert_with(HashSet::new);
-@@ -267,9 +401,12 @@ pub(crate) fn note_converted(hash: &str, group: [u32; 3], parts: u32, based: boo
+@@ -266,9 +400,12 @@ pub(crate) fn note_converted(hash: &str, group: [u32; 3], parts: u32, based: boo
          group = ?group,
          parts,
          based,
@@ -329,7 +329,7 @@ index 198887d..3f0f91e 100644
      );
  }
  
-@@ -341,6 +478,50 @@ mod tests {
+@@ -340,6 +477,50 @@ mod tests {
          assert_eq!(far.iter().map(|p| u64::from(p[0])).sum::<u64>(), u64::from(PARTS) * 65_535);
      }
  
@@ -340,8 +340,8 @@ index 198887d..3f0f91e 100644
 +        assert_eq!(parse_cap(Some("threads")), Ok(Cap::Threads(vec![])));
 +        assert_eq!(parse_cap(Some(" Groups ")), Ok(Cap::Groups(vec![])));
 +        assert_eq!(
-+            parse_cap(Some("threads:5ff1c28eb25904c0,715da27a0501263f")),
-+            Ok(Cap::Threads(vec![0x5ff1_c28e_b259_04c0, 0x715d_a27a_0501_263f]))
++            parse_cap(Some("threads:d070000000000007,d0a000000000000a")),
++            Ok(Cap::Threads(vec![0xd070_0000_0000_0007, 0xd0a0_0000_0000_000a]))
 +        );
 +        assert!(parse_cap(Some("lanes")).is_err());
 +        assert!(parse_cap(Some("threads:1")).is_err());
@@ -352,8 +352,8 @@ index 198887d..3f0f91e 100644
 +    #[test]
 +    fn f714_the_cap_comes_first_and_needs_the_field() {
 +        let sig = Sig { counts_threads: true, cap: 60_000 };
-+        let vt = "5ff1c28eb25904c0";
-+        let named = Mode::Named(vec![0x5ff1_c28e_b259_04c0]);
++        let vt = "d070000000000007";
++        let named = Mode::Named(vec![0xd070_0000_0000_0007]);
 +        assert_eq!(plan_for(&Cap::Threads(vec![]), &Mode::Off, sig, vt), Some(Plan { divide: true, cap: 60_000 }));
 +        assert_eq!(plan_for(&Cap::Groups(vec![]), &named, sig, vt), Some(Plan { divide: false, cap: 60_000 }));
 +        assert_eq!(plan_for(&Cap::Groups(vec![1]), &named, sig, vt), Some(Plan { divide: true, cap: u32::MAX }));
@@ -403,7 +403,7 @@ index f68013a..df40b51 100644
      list.note_gpu_work();
      crate::barriers::clamp_after(list, &dst);
 diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
-index ad7678a..32f1f67 100644
+index 750eedf..fc2b991 100644
 --- a/crates/larp-gpu/src/list.rs
 +++ b/crates/larp-gpu/src/list.rs
 @@ -2634,12 +2634,12 @@ extern "system" fn execute_indirect(

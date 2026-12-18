@@ -1,7 +1,7 @@
-From ef7e211641e55b4396645d8f69d85e69ef3af9c4 Mon Sep 17 00:00:00 2001
+From 02dfdb48560ad411580ff8430a669f07e0d7221b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:08:42 +0000
-Subject: [PATCH 46/54] pipeline, f7programs, root: the shader save writes
+Subject: [PATCH 46/71] pipeline, f7programs, root: the shader save writes
  every program at its pipeline's creation, with a manifest beside the files
  (F7)
 
@@ -26,7 +26,7 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
  4 files changed, 498 insertions(+), 25 deletions(-)
 
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index fe265cd..1f7ad39 100644
+index e2fb804..06c392a 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -161,6 +161,18 @@
@@ -48,7 +48,7 @@ index fe265cd..1f7ad39 100644
  //! The parts that reckon and format are apart from the parts that read the
  //! host, so that they can be tested (the crate builds only for Windows).
  
-@@ -225,14 +237,25 @@ fn parse_save_only(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
+@@ -226,14 +238,25 @@ fn parse_save_only(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
  /// some; none where that is not understood (said once), so a typo never
  /// writes thousands of files.
  pub(crate) fn save_wanted(hash: &str) -> bool {
@@ -76,7 +76,7 @@ index fe265cd..1f7ad39 100644
              );
              Ok(Some(named))
          }
-@@ -243,12 +266,332 @@ pub(crate) fn save_wanted(hash: &str) -> bool {
+@@ -244,12 +267,332 @@ pub(crate) fn save_wanted(hash: &str) -> bool {
              );
              Err(())
          }
@@ -413,7 +413,7 @@ index fe265cd..1f7ad39 100644
  }
  
  /// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
-@@ -2750,6 +3093,83 @@ mod tests {
+@@ -2756,6 +3099,83 @@ mod tests {
          assert!(WHOLE_BYTES * WORDS_SAID as u64 <= VIEWS_BACK_BYTES);
      }
  
@@ -425,8 +425,8 @@ index fe265cd..1f7ad39 100644
 +    fn f718_a_manifest_line_says_what_is_not_known_as_a_dash() {
 +        assert_eq!(SAVE_HEADER.split('\t').count(), 7);
 +        assert_eq!(
-+            save_line(0x5ff1_c28e_b259_04c0, &f718_row("CS_Name.pdb")),
-+            "5ff1c28eb25904c0\tcompute\tCS_Name.pdb\t9000\t-\t-\t-\n"
++            save_line(0xd070_0000_0000_0007, &f718_row("CS_Name.pdb")),
++            "d070000000000007\tcompute\tCS_Name.pdb\t9000\t-\t-\t-\n"
 +        );
 +        let row = SaveRow {
 +            stage: "pixel",
@@ -437,8 +437,8 @@ index fe265cd..1f7ad39 100644
 +            root: Some(0x0012_3456_789a_bcde),
 +        };
 +        assert_eq!(
-+            save_line(0x0715_da27_a050_1263, &row),
-+            "0715da27a0501263\tpixel\t-\t812\t20480\taf63bd4c8601b7be\t00123456789abcde\n"
++            save_line(0x0d0a_0000_0000_0000, &row),
++            "0d0a000000000000\tpixel\t-\t812\t20480\taf63bd4c8601b7be\t00123456789abcde\n"
 +        );
 +        // Every line has the header's columns; a name never breaks them, nor is it empty.
 +        for name in ["a\tb", "a\nb", ""] {
@@ -451,9 +451,9 @@ index fe265cd..1f7ad39 100644
 +
 +    #[test]
 +    fn f718_a_debug_name_is_found_in_the_bytes_where_no_container_reads() {
-+        assert_eq!(debug_name(b"\x00CS_RayMiss_1a2b3c4d\x00", "compute"), "CS_RayMiss_1a2b3c4d");
-+        assert_eq!(debug_name(b"\x00PS_Composite_A\x00", "pixel"), "PS_Composite_A");
-+        assert_eq!(debug_name(b"\x00PS_Composite_A\x00", "compute"), "-");
++        assert_eq!(debug_name(b"\x00CS_ProgMiss_1a2b3c4d\x00", "compute"), "CS_ProgMiss_1a2b3c4d");
++        assert_eq!(debug_name(b"\x00PS_ProgComp_A\x00", "pixel"), "PS_ProgComp_A");
++        assert_eq!(debug_name(b"\x00PS_ProgComp_A\x00", "compute"), "-");
 +        assert_eq!(debug_name(b"", "vertex"), "-");
 +    }
 +
@@ -498,7 +498,7 @@ index fe265cd..1f7ad39 100644
      fn f717_the_save_takes_programs_by_hash() {
          assert_eq!(parse_save_only(None), Ok(None));
 diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
-index 2834a75..f25fc99 100644
+index a85bc0b..983783f 100644
 --- a/crates/larp-gpu/src/pipeline.rs
 +++ b/crates/larp-gpu/src/pipeline.rs
 @@ -455,17 +455,20 @@ impl Shader {

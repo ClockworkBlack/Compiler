@@ -1,7 +1,7 @@
-From 0c303e5c642c24f4471bb6bd84fb64198522444c Mon Sep 17 00:00:00 2001
+From de05ae038f2eda2f6dd4369e85675e8238a16c26 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 17:51:29 +0000
-Subject: [PATCH 1/5] manifest: the colour census's variables keep the warm
+Subject: [PATCH 55/71] manifest: the colour census's variables keep the warm
  start (F7)
 
 LARP_F7_COLOUR_CENSUS, LARP_F7_COLOUR_CENSUS_BRIGHT and

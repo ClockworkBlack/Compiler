@@ -335,6 +335,15 @@ The owner asked for a log of the GPU addresses of the allocator programs' count 
 - The switch is runtime-only and keeps the warm start. VISE itself is a third-party DLL: build it from source or check it by hash, with the owner's word. Its files and notes go to the owner's private repo, never here.
 - **Untested** on the phone.
 
+## f7.23: the patches hold no title names (18 Dec)
+
+All 71 patches were rewritten, at the owner's decision. Their added lines, tests, comments and messages no longer hold the title's program hashes, pass names or code offsets.
+- Where the code picks a program by its hash or name (0030's default guard, the left-out passes, the colour census), it now compares a 64-bit FNV-1a digest, from `crates/larp-gpu/src/f7digest.rs`. The two sets of choices matched on 2,198 test names.
+- The default guard's info line and the census and left-out start lines no longer print those names. Names taken from the running title still print.
+- Six lines of upstream v0.8.5 code still show as diff context; that code is upstream's, unchanged.
+- A digest is not a secret: a name found elsewhere can be checked against it.
+- The patch file names and numbers are unchanged. Git history still holds the old patch text.
+
 ## Build
 
 `.github/workflows/f7-runner.yml` (by hand, **publish_release** for a download on the phone). Start a publishing run at the branch's head and push no workflow change while it runs: on 16 Dec GitHub refused the release of a run whose commit was no longer the head after another workflow file changed (run 5), and allowed it from the head (run 6). It follows the fork's recipe: `cgz12345/vodka-legacy` at `2a724bba` (tag v0.8.5), whose `tools/prepare-vodka070-full.py` merges `skuza-oss/vodka` at `8c65543e` and `ad61e457` (v0.7.0) into source tree `42ed93a2`; the patches here with `git am`; AMD's FidelityFX headers by the fork's `tools/fetch-ffx.ps1`; `cargo build --locked --release -p larp` on `windows-2025`. Before the pack it runs the patches' own tests (the loader's, the mapping counts, the pressure table, for f7.5 the rules of memory in place, the smaller heaps and windows and the back-pressure, and for f7.6 the counters, the four switches, the span, the GPU timer, the split and the walk probe, and for f7.7 the named programs' switches and the stand-in's counts; none needs a GPU) and checks that the program holds its build id and each patch's switch name (`LARP_LAZY_ZERO`, `LARP_F7_MOST_DROP`, `LARP_F7_ALIAS_TILED_WINE`, `LARP_STREAM_TOTAL_CAP`, the f7.5 names from `LARP_F7_DIRECT` to `LARP_F7_DIRECT_HEAP_REMAP`, the f7.6 names from `LARP_F7_PC_HEAP_MB` to `LARP_F7_DROP_WALKS`, f7.7's four from `LARP_F7_PROGRAM_INFO` to `LARP_F7_GUARD_DISPATCH`, and f7.8's five from `LARP_F7_WHO_WRITES` to `LARP_F7_F64_AS_F32` with the default guard's start line); the label defaults to `f7.8`. The prerelease carries the program, its SHA-256, the patch, the prepare script's ledger and `SOURCE.txt` (the commits): that is its Corresponding Source. The fork's other files (shader-replace, D3D12, FSR, XeSS) are not built, fetched or published here.

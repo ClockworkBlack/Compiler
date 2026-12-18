@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From ebd6689f24b60a6840823fce77dc6c724229c3ce Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 07:37:10 +0000
-Subject: [PATCH 29/32] intersect, sites, rt, draw: walks of the console's
+Subject: [PATCH 29/71] intersect, sites, rt, draw: walks of the console's
  structures translated as misses, by variable (F7)
 
 LARP_F7_MISS_WALKS (1, or programs by hash; off unless set): a program with a
@@ -99,7 +99,7 @@ index 9760d4f..e4cafeb 100644
                  fallback: stage_fallback,
                  plan: translated.plan(),
 diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
-index 723166a..e5077a1 100644
+index 826d092..7379f17 100644
 --- a/crates/larp-gpu/src/rt.rs
 +++ b/crates/larp-gpu/src/rt.rs
 @@ -2291,6 +2291,77 @@ pub(crate) fn walks_unbuilt(hash: &str) -> bool {
@@ -172,9 +172,9 @@ index 723166a..e5077a1 100644
 +    assert_eq!(miss_walks_text(&parse_miss_walks(None)), None);
 +    let all = miss_walks_text(&parse_miss_walks(Some("1"))).unwrap().unwrap();
 +    assert!(all.contains("LARP_F7_MISS_WALKS=1 (untested on the phone)"), "{all}");
-+    let named = miss_walks_text(&parse_miss_walks(Some("6d7fe7745ab9c6d8, 559D9F0184E15FE3"))).unwrap().unwrap();
-+    assert!(named.contains("6d7fe7745ab9c6d8,559d9f0184e15fe3;"), "{named}");
-+    assert!(miss_walks_text(&parse_miss_walks(Some("6d7fe774"))).unwrap().is_err());
++    let named = miss_walks_text(&parse_miss_walks(Some("d080000000000008, D050000000000005"))).unwrap().unwrap();
++    assert!(named.contains("d080000000000008,d050000000000005;"), "{named}");
++    assert!(miss_walks_text(&parse_miss_walks(Some("d0800000"))).unwrap().is_err());
 +}
 +
  /// [`walks_unbuilt`]'s dispatches since the last report: program, count.
@@ -248,7 +248,7 @@ index f99ef23..6109d28 100644
      /// computed, `offset` fixed; none of the node's bytes past 127), read
      /// four at a time. Bytes from 64 on end in another block
 diff --git a/crates/larp-shader/src/emit/sites.rs b/crates/larp-shader/src/emit/sites.rs
-index d7fa8d9..9442ca6 100644
+index d7fa8d9..f4f419f 100644
 --- a/crates/larp-shader/src/emit/sites.rs
 +++ b/crates/larp-shader/src/emit/sites.rs
 @@ -109,6 +109,105 @@ pub fn missed() -> bool {
@@ -370,7 +370,7 @@ index d7fa8d9..9442ca6 100644
 +    fn f78_miss_walks_is_off_unless_set() {
 +        for asked in [None, Some(""), Some("  "), Some("0"), Some("off"), Some("FALSE"), Some("no")] {
 +            assert_eq!(parse_miss_walks(asked), Ok(MissWalks::Off), "{asked:?}");
-+            assert!(!miss_walks_takes(&parse_miss_walks(asked), 0x6d7f_e774_5ab9_c6d8));
++            assert!(!miss_walks_takes(&parse_miss_walks(asked), 0xd080_0000_0000_0008));
 +        }
 +    }
 +
@@ -380,18 +380,18 @@ index d7fa8d9..9442ca6 100644
 +            assert_eq!(parse_miss_walks(Some(asked)), Ok(MissWalks::All), "{asked}");
 +        }
 +        assert!(miss_walks_takes(&Ok(MissWalks::All), 1));
-+        let named = parse_miss_walks(Some("6d7fe7745ab9c6d8, 559D9F0184E15FE3,,6d7fe7745ab9c6d8"));
-+        assert_eq!(named, Ok(MissWalks::Only(vec![0x6d7f_e774_5ab9_c6d8, 0x559d_9f01_84e1_5fe3])));
-+        assert!(miss_walks_takes(&named, 0x559d_9f01_84e1_5fe3));
-+        assert!(!miss_walks_takes(&named, 0xa1b2_0bc4_7e3c_9597));
++        let named = parse_miss_walks(Some("d080000000000008, D050000000000005,,d080000000000008"));
++        assert_eq!(named, Ok(MissWalks::Only(vec![0xd080_0000_0000_0008, 0xd050_0000_0000_0005])));
++        assert!(miss_walks_takes(&named, 0xd050_0000_0000_0005));
++        assert!(!miss_walks_takes(&named, 0xd0d0_0000_0000_000d));
 +    }
 +
 +    #[test]
 +    fn f78_miss_walks_refuses_what_it_does_not_understand() {
-+        for asked in ["6d7fe774", "6d7fe7745ab9c6dg", "2", ",", "6d7fe7745ab9c6d8;559d9f0184e15fe3"] {
++        for asked in ["d0800000", "d08000000000000g", "2", ",", "d080000000000008;d050000000000005"] {
 +            let mode = parse_miss_walks(Some(asked));
 +            assert!(mode.is_err(), "{asked}: {mode:?}");
-+            assert!(!miss_walks_takes(&mode, 0x6d7f_e774_5ab9_c6d8));
++            assert!(!miss_walks_takes(&mode, 0xd080_0000_0000_0008));
 +        }
 +    }
 +

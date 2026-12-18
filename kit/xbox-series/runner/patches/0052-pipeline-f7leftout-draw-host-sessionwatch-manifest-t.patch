@@ -1,15 +1,16 @@
-From d05ef1d004b2d90bb6439387b47be78fc78a022d Mon Sep 17 00:00:00 2001
+From 995b31fabcf6948dbd400e32a0cb0b410c21d4a8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:38:27 +0000
-Subject: [PATCH 52/54] pipeline, f7leftout, draw, host, sessionwatch,
+Subject: [PATCH 52/71] pipeline, f7leftout, draw, host, sessionwatch,
  manifest: the reflections' hit shading and the opaque screen-space
  reflections left out on a host without ray tracing, each by variable, and the
  barycentrics stand-in's refusals counted (F7)
 
-`LARP_F7_RT_RESOLVES=0`: compute programs named `CS_RaytracingResolve_*`
-are left out. `LARP_F7_SSR=0`: those named `CS_RayPrePass_Opaque_SSR*` and
-`CS_ResolveScreenSpace_GBufferSSR*` (the water's `CS_RayPrePass_Water_SSR`
-is kept). Both act only where the host traces no rays
+`LARP_F7_RT_RESOLVES=0`: the compute programs of the ray-traced
+reflections' hit shading are left out. `LARP_F7_SSR=0`: those of the
+opaque surfaces' screen-space ray pre-pass and G-buffer resolve (the
+water's own screen-space pass is kept). Each is known by the length and
+digest of its name's prefix (f7digest.rs), so the source names none. Both act only where the host traces no rays
 (`larp_shader::emit::sites::host_no_rt`, the log's `no_rt=true`); with rays
 they do nothing and the start says so once. Off unless set to 0, off,
 false or no. From LumeGX-RDNA1's `rt_resolve_left_out` (8718941) and
@@ -41,8 +42,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
 ---
  crates/larp-gpu/src/draw.rs              |  21 ++
- crates/larp-gpu/src/f7leftout.rs         | 195 ++++++++++++
- crates/larp-gpu/src/f7leftout/pure.rs    | 376 +++++++++++++++++++++++
+ crates/larp-gpu/src/f7digest.rs          |  34 ++
+ crates/larp-gpu/src/f7leftout.rs         | 196 +++++++++++
+ crates/larp-gpu/src/f7leftout/pure.rs    | 407 +++++++++++++++++++++++
  crates/larp-gpu/src/host.rs              |   1 +
  crates/larp-gpu/src/lib.rs               |   2 +
  crates/larp-gpu/src/pipeline.rs          |  12 +
@@ -50,7 +52,7 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
  crates/larp-gpu/src/pipeline/make.rs     |  45 +++
  crates/larp-gpu/src/pipeline/manifest.rs |   9 +
  crates/larp-gpu/src/sessionwatch.rs      |   6 +
- 10 files changed, 675 insertions(+), 1 deletion(-)
+ 11 files changed, 741 insertions(+), 1 deletion(-)
  create mode 100644 crates/larp-gpu/src/f7leftout.rs
  create mode 100644 crates/larp-gpu/src/f7leftout/pure.rs
 
@@ -93,24 +95,75 @@ index 0f02514..2d661f8 100644
          const DRAW: u32 = 0;
          const INDEXED: u32 = 1;
          const DISPATCH: u32 = 2;
+diff --git a/crates/larp-gpu/src/f7digest.rs b/crates/larp-gpu/src/f7digest.rs
+index 105f176..21dfbf1 100644
+--- a/crates/larp-gpu/src/f7digest.rs
++++ b/crates/larp-gpu/src/f7digest.rs
+@@ -29,6 +29,32 @@ pub(crate) const fn f7_hash_digest(hash: u64) -> u64 {
+     f7_digest(&text)
+ }
+ 
++/// A part of a program's name, known by its length in bytes and its
++/// [`f7_digest`].
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct F7Name {
++    len: usize,
++    digest: u64,
++}
++
++impl F7Name {
++    /// A part recorded as its length and digest.
++    pub(crate) const fn known(len: usize, digest: u64) -> Self {
++        Self { len, digest }
++    }
++
++    /// The part `text` itself (the tests' stand-ins).
++    #[cfg(test)]
++    pub(crate) const fn of(text: &str) -> Self {
++        Self { len: text.len(), digest: f7_digest(text.as_bytes()) }
++    }
++
++    /// Whether `name` begins with the part.
++    pub(crate) fn starts(self, name: &str) -> bool {
++        name.len() >= self.len && f7_digest(&name.as_bytes()[..self.len]) == self.digest
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -41,4 +67,12 @@ mod tests {
+         assert_eq!(f7_hash_digest(0x0123_4567_89ab_cdef), f7_digest(b"0123456789abcdef"));
+         assert_eq!(f7_hash_digest(0xa), f7_digest(b"000000000000000a"));
+     }
++
++    #[test]
++    fn f7_a_name_part_is_matched_by_length_and_digest() {
++        let part = F7Name::of("CS_ProgHit_");
++        assert_eq!(part, F7Name::known(11, f7_digest(b"CS_ProgHit_")));
++        assert!(part.starts("CS_ProgHit_") && part.starts("CS_ProgHit_0a0a0a03_Wrapped"));
++        assert!(!part.starts("CS_ProgHit") && !part.starts("XCS_ProgHit_") && !part.starts(""));
++    }
+ }
 diff --git a/crates/larp-gpu/src/f7leftout.rs b/crates/larp-gpu/src/f7leftout.rs
 new file mode 100644
-index 0000000..e66cdca
+index 0000000..60b2d18
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7leftout.rs
-@@ -0,0 +1,195 @@
+@@ -0,0 +1,196 @@
 +//! F7 (f7.18d left out): two of LumeGX's reflection programs left out on a
 +//! host without ray tracing, each by its own variable, and what the
 +//! barycentrics stand-in refuses, counted. Nothing changes unless a
 +//! variable below is set; the counts of the barycentrics are lines only.
 +//!
 +//! **`LARP_F7_RT_RESOLVES=0`**: the compute programs whose name begins with
-+//! `CS_RaytracingResolve_` (the ray-traced reflections' hit shading, one
-+//! for each kind of material its binning sorts hits into) are left out.
-+//! **`LARP_F7_SSR=0`**: those beginning with `CS_RayPrePass_Opaque_SSR` or
-+//! `CS_ResolveScreenSpace_GBufferSSR` (the opaque surfaces' screen-space
-+//! reflections: the march and the resolve that adds its hits);
-+//! `CS_RayPrePass_Water_SSR`, the water's, is kept. `1`, unset or empty
++//! the prefix of the ray-traced reflections' hit shading (one program for
++//! each kind of material its binning sorts hits into) are left out.
++//! **`LARP_F7_SSR=0`**: those beginning with the prefix of the opaque
++//! surfaces' screen-space ray pre-pass or of their G-buffer resolve (the
++//! march and the resolve that adds its hits); the water's own screen-space
++//! pass is kept. The prefixes are known by length and digest
++//! ([`pure::Switch::prefixes`]). `1`, unset or empty
 +//! keeps them ([`pure::f718_asked`]).
 +//!
 +//! Left out means: the program's pipeline stands as made with no host
@@ -142,9 +195,9 @@ index 0000000..e66cdca
 +//! opaque SSR resolve added its raw hits, unfiltered: white specks along
 +//! wooden floors and kitchen counters near bright windows (play58, 59; gone
 +//! in play60 with both left out). LumeGX also clears the reflections'
-+//! colour behind `CS_SpatialFilter` each frame; this build does not: its
-+//! Miss stand-in (`crate::ambient`, `Role::Miss`) rewrites every texel of
-+//! that image behind `CS_RayMiss` whenever it records.
++//! colour behind the reflections' spatial filter each frame; this build does
++//! not: its Miss stand-in (`crate::ambient`, `Role::Miss`) rewrites every
++//! texel of that image behind the ray-miss pass whenever it records.
 +//!
 +//! **Barycentrics**: where the stand-in for barycentrics runs
 +//! (`larp_shader::emit::barycentrics_emulated`), a pipeline whose pixel
@@ -296,24 +349,27 @@ index 0000000..e66cdca
 +}
 diff --git a/crates/larp-gpu/src/f7leftout/pure.rs b/crates/larp-gpu/src/f7leftout/pure.rs
 new file mode 100644
-index 0000000..66d9ae2
+index 0000000..d782716
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7leftout/pure.rs
-@@ -0,0 +1,376 @@
+@@ -0,0 +1,407 @@
 +//! F7 (f7.18d left out): the parts of `crate::f7leftout` that read no
 +//! device, no environment and no clock: which programs each switch leaves
 +//! out, how its variable is read, and the text of its lines and figures.
-+//! Kept apart so that its tests also run on a machine without Windows.
++//! Kept apart, with std and `crate::f7digest` alone, so that its tests also
++//! run on a machine without Windows.
++
++use crate::f7digest::F7Name;
 +
 +/// A switch that leaves programs out on a host without ray tracing
 +/// (`larp_shader::emit::sites::host_no_rt`).
 +#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 +pub(crate) enum Switch {
 +    /// `LARP_F7_RT_RESOLVES=0`: the hit shading of the ray-traced
-+    /// reflections (`CS_RaytracingResolve_*`).
++    /// reflections.
 +    RtResolves,
 +    /// `LARP_F7_SSR=0`: the opaque surfaces' screen-space reflections
-+    /// (`CS_RayPrePass_Opaque_SSR*`, `CS_ResolveScreenSpace_GBufferSSR*`).
++    /// (their ray pre-pass and their G-buffer resolve).
 +    Ssr,
 +}
 +
@@ -337,15 +393,19 @@ index 0000000..66d9ae2
 +    }
 +
 +    /// The names (as the title's containers carry them) of the programs it
-+    /// leaves out begin with one of these. The water's own screen-space
-+    /// pass (`CS_RayPrePass_Water_SSR`) begins with none, and is kept.
-+    pub(crate) const fn prefixes(self) -> &'static [&'static str] {
++    /// leaves out begin with one of these, each known by its length and
++    /// digest ([`F7Name`]): the hit-shading programs' common prefix; the
++    /// opaque surfaces' ray pre-pass and their G-buffer resolve. The water's
++    /// own screen-space pass begins with none, and is kept.
++    pub(crate) const fn prefixes(self) -> &'static [F7Name] {
++        const HIT: [F7Name; 1] = [F7Name::known(21, 0x4ca3_194d_a7d2_fbaf)];
++        const SSR: [F7Name; 2] = [
++            F7Name::known(24, 0xa7b4_0894_7df7_4815),
++            F7Name::known(32, 0x5d80_f020_67e8_9196),
++        ];
 +        match self {
-+            Switch::RtResolves => &["CS_RaytracingResolve_"],
-+            Switch::Ssr => &[
-+                "CS_RayPrePass_Opaque_SSR",
-+                "CS_ResolveScreenSpace_GBufferSSR",
-+            ],
++            Switch::RtResolves => &HIT,
++            Switch::Ssr => &SSR,
 +        }
 +    }
 +
@@ -387,12 +447,10 @@ index 0000000..66d9ae2
 +    /// What its programs are, for the start's line.
 +    const fn what(self) -> &'static str {
 +        match self {
-+            Switch::RtResolves => {
-+                "the ray-traced reflections' hit-shading programs (CS_RaytracingResolve_*)"
-+            }
++            Switch::RtResolves => "the ray-traced reflections' hit-shading programs",
 +            Switch::Ssr => {
-+                "the opaque surfaces' screen-space reflection programs (CS_RayPrePass_Opaque_SSR*, \
-+                 CS_ResolveScreenSpace_GBufferSSR*; the water's CS_RayPrePass_Water_SSR is kept)"
++                "the opaque surfaces' screen-space reflection programs (their ray pre-pass and G-buffer resolve; \
++                 the water's own pass is kept)"
 +            }
 +        }
 +    }
@@ -400,19 +458,24 @@ index 0000000..66d9ae2
 +
 +/// The switch that leaves out the program named `name`, if one: its name
 +/// as the container carries it, with or without a group before a `:`
-+/// (`billboard:CS_RaytracingResolve_a56bfb9c`), its hash and `_Wrapped`
++/// (`group:CS_Name_0a1b2c3d`), its hash and `_Wrapped`
 +/// or `.pdb` after it. Whether the switch is asked and the host traces no
 +/// rays is the caller's.
 +pub(crate) fn f718_switch_of(name: &str) -> Option<Switch> {
++    f718_switch_in(name, Switch::prefixes)
++}
++
++/// [`f718_switch_of`] with each switch's prefixes as `prefixes` gives them.
++fn f718_switch_in(name: &str, prefixes: impl Fn(Switch) -> &'static [F7Name]) -> Option<Switch> {
 +    let name = name.rsplit(':').next().unwrap_or(name);
 +    SWITCHES
 +        .into_iter()
-+        .find(|s| s.prefixes().iter().any(|p| name.starts_with(p)))
++        .find(|&s| prefixes(s).iter().any(|p| p.starts(name)))
 +}
 +
 +/// The program's name a container carries before `_Wrapped` (the first
-+/// such name: `CS_RaytracingResolve_b1139868_Wrapped` gives
-+/// `CS_RaytracingResolve_b1139868`), without a group before it; letters,
++/// such name: `CS_Name_0a1b2c3d_Wrapped` gives
++/// `CS_Name_0a1b2c3d`), without a group before it; letters,
 +/// digits and `_`, at least four.
 +pub(crate) fn f718_entry_name(container: &[u8]) -> Option<&str> {
 +    const END: &[u8] = b"_Wrapped";
@@ -532,55 +595,76 @@ index 0000000..66d9ae2
 +mod tests {
 +    use super::*;
 +
++    /// Stand-ins for the title's prefixes, known the same way.
++    fn stand_in(switch: Switch) -> &'static [F7Name] {
++        const HIT: [F7Name; 1] = [F7Name::of("CS_ProgHit_")];
++        const SSR: [F7Name; 2] = [F7Name::of("CS_ProgSsrA"), F7Name::of("CS_ProgSsrB")];
++        match switch {
++            Switch::RtResolves => &HIT,
++            Switch::Ssr => &SSR,
++        }
++    }
++
++    fn switch_of(name: &str) -> Option<Switch> {
++        f718_switch_in(name, stand_in)
++    }
++
++    #[test]
++    fn f718_each_switch_has_its_prefixes() {
++        assert_eq!(Switch::RtResolves.prefixes().len(), 1);
++        assert_eq!(Switch::Ssr.prefixes().len(), 2);
++        assert_eq!(f718_switch_of(""), None);
++    }
++
 +    #[test]
 +    fn f718_the_resolves_and_the_opaque_ssr_are_left_out_and_the_water_kept() {
 +        for name in [
-+            "CS_RaytracingResolve_b1139868",
-+            "CS_RaytracingResolve_ae7b7f3c_Wrapped",
-+            "billboard_nobump:CS_RaytracingResolve_a56bfb9c",
-+            "CS_RaytracingResolve_c2566347.pdb",
++            "CS_ProgHit_0a0a0a03",
++            "CS_ProgHit_0a0a0a05_Wrapped",
++            "group_two:CS_ProgHit_0a0a0a04",
++            "CS_ProgHit_0a0a0a06.pdb",
 +        ] {
-+            assert_eq!(f718_switch_of(name), Some(Switch::RtResolves), "{name}");
++            assert_eq!(switch_of(name), Some(Switch::RtResolves), "{name}");
 +        }
 +        for name in [
-+            "CS_RayPrePass_Opaque_SSR",
-+            "CS_RayPrePass_Opaque_SSR_1234abcd",
-+            "CS_ResolveScreenSpace_GBufferSSR",
-+            "g:CS_ResolveScreenSpace_GBufferSSR_deadbeef",
++            "CS_ProgSsrA",
++            "CS_ProgSsrA_1234abcd",
++            "CS_ProgSsrB",
++            "g:CS_ProgSsrB_deadbeef",
 +        ] {
-+            assert_eq!(f718_switch_of(name), Some(Switch::Ssr), "{name}");
++            assert_eq!(switch_of(name), Some(Switch::Ssr), "{name}");
 +        }
 +        for name in [
-+            "CS_RayPrePass_Water_SSR",
-+            "CS_RayPrePass_Water_SSR_5f27049d",
-+            "CS_ResolveScreenSpace",
-+            "CS_ResolveScreenSpace_1234abcd",
-+            "CS_RayMiss_de6b91a6",
-+            "CS_SpatialFilter_be0b86ce",
-+            "CS_TemporalResolve2_Opaque_FrameStatistics",
-+            "CS_RaytracingResolve",
-+            "XCS_RaytracingResolve_b1139868",
-+            "PS_RayPrePass_Opaque_SSR",
++            "CS_ProgSsrW",
++            "CS_ProgSsrW_0a0a0a07",
++            "CS_ProgSsr",
++            "CS_ProgSsr_1234abcd",
++            "CS_ProgMiss_0a0a0a01",
++            "CS_ProgFilter_0a0a0a02",
++            "CS_ProgTemporal2_Opaque_Stats",
++            "CS_ProgHit",
++            "XCS_ProgHit_0a0a0a03",
++            "PS_ProgSsrA",
 +            "",
 +        ] {
-+            assert_eq!(f718_switch_of(name), None, "{name}");
++            assert_eq!(switch_of(name), None, "{name}");
 +        }
 +    }
 +
 +    #[test]
 +    fn f718_the_entry_name_is_read_from_the_container() {
 +        assert_eq!(
-+            f718_entry_name(b"\0\x01billboard_nobump:CS_RaytracingResolve_a56bfb9c_Wrapped\0"),
-+            Some("CS_RaytracingResolve_a56bfb9c")
++            f718_entry_name(b"\0\x01group_two:CS_ProgHit_0a0a0a04_Wrapped\0"),
++            Some("CS_ProgHit_0a0a0a04")
 +        );
 +        assert_eq!(
-+            f718_entry_name(b"xx\0CS_RayPrePass_Water_SSR_5f27049d_Wrapped\0CS_X_Wrapped"),
-+            Some("CS_RayPrePass_Water_SSR_5f27049d")
++            f718_entry_name(b"xx\0CS_ProgSsrW_0a0a0a07_Wrapped\0CS_X_Wrapped"),
++            Some("CS_ProgSsrW_0a0a0a07")
 +        );
 +        assert_eq!(f718_entry_name(b"nothing here"), None);
 +        assert_eq!(f718_entry_name(b"\0ab_Wrapped"), None);
-+        let name = f718_entry_name(b"..CS_ResolveScreenSpace_GBufferSSR_0badf00d_Wrapped").unwrap();
-+        assert_eq!(f718_switch_of(name), Some(Switch::Ssr));
++        let name = f718_entry_name(b"..CS_ProgSsrB_0badf00d_Wrapped").unwrap();
++        assert_eq!(switch_of(name), Some(Switch::Ssr));
 +    }
 +
 +    #[test]
@@ -621,7 +705,7 @@ index 0000000..66d9ae2
 +        assert!(rt.starts_with(
 +            "LARP_F7_SSR=0 (F7): the host traces rays (no_rt=false), so the switch does nothing"
 +        ));
-+        assert!(rt.contains("CS_RayPrePass_Water_SSR is kept"));
++        assert!(rt.contains("the water's own pass is kept"));
 +        let bad = f718_start_line(Switch::Ssr, Some("2"), true)
 +            .unwrap()
 +            .unwrap_err();
@@ -636,10 +720,10 @@ index 0000000..66d9ae2
 +        assert_eq!(
 +            f718_program_line(
 +                Switch::RtResolves,
-+                "e5742545a3591526",
-+                "CS_RaytracingResolve_b1139868"
++                "d120000000000012",
++                "CS_ProgHit_0a0a0a03"
 +            ),
-+            "left out (LARP_F7_RT_RESOLVES=0) (F7): compute e5742545a3591526 CS_RaytracingResolve_b1139868: its \
++            "left out (LARP_F7_RT_RESOLVES=0) (F7): compute d120000000000012 CS_ProgHit_0a0a0a03: its \
 +             pipeline is not made and its dispatches are dropped"
 +        );
 +        assert_eq!(Switch::Ssr.reason(), "left out (LARP_F7_SSR=0)");
@@ -689,10 +773,10 @@ index 9bd8afd..46dc83b 100644
      Ok(())
  }
 diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
-index 3d632cd..9e012bb 100644
+index cecfb43..b81576f 100644
 --- a/crates/larp-gpu/src/lib.rs
 +++ b/crates/larp-gpu/src/lib.rs
-@@ -114,6 +114,8 @@ mod f7aliasclear;
+@@ -116,6 +116,8 @@ mod f7aliasclear;
  mod f7targets;
  /// F7 (f7.18c FSR guard): non-finite texels reaching FSR counted and scrubbed, and FSR's version asked for, by variable.
  mod f7fsrguard;
@@ -702,7 +786,7 @@ index 3d632cd..9e012bb 100644
  mod formatviews;
  mod halves;
 diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
-index f25fc99..30e4463 100644
+index 983783f..70e7888 100644
 --- a/crates/larp-gpu/src/pipeline.rs
 +++ b/crates/larp-gpu/src/pipeline.rs
 @@ -987,6 +987,18 @@ pub(crate) fn f7_compute<'a>(this: This) -> Option<(&'a Arc<Shader>, Option<&'st
@@ -725,7 +809,7 @@ index f25fc99..30e4463 100644
  /// probes so they never queue or trigger a pipeline wait before `prepare`.
  pub(crate) fn peek_host_pipeline<'a>(this: This) -> Option<&'a host::HostPipeline> {
 diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
-index c06eba5..eaaab15 100644
+index 10dc700..77563d9 100644
 --- a/crates/larp-gpu/src/pipeline/host.rs
 +++ b/crates/larp-gpu/src/pipeline/host.rs
 @@ -2288,15 +2288,22 @@ impl HostPipeline {

@@ -1,7 +1,7 @@
-From 2d7977785f5c45bf1accd18a9b016bf9d5d1f3c5 Mon Sep 17 00:00:00 2001
+From 15da2f4cfc926c74df70a44e6b59c1664c98bcd0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 21:29:42 +0000
-Subject: [PATCH 2/5] larp-gpu: f7bindva, the review's fixes: no copy looked
+Subject: [PATCH 66/71] larp-gpu: f7bindva, the review's fixes: no copy looked
  up, root VAs as bound, cheap filters, two rings (f7.21)
 
 - A log only: no shadow::found or buffer_copy. A view with no making
@@ -913,7 +913,7 @@ index 1d18533..7ac4add 100644
      ]
  }
 diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
-index 3a98ec8..30017bf 100644
+index 6b84707..cf9e78d 100644
 --- a/crates/larp-gpu/src/f7bindva/pure.rs
 +++ b/crates/larp-gpu/src/f7bindva/pure.rs
 @@ -4,13 +4,18 @@
@@ -1238,8 +1238,8 @@ index 3a98ec8..30017bf 100644
  
      #[test]
 @@ -345,4 +520,81 @@ mod tests {
-         let line = f721_start_line(&[0x75b2_d419_d73b_f6e6], "LARP_F7_PROGRAM_INFO");
-         assert!(line.contains("LARP_F7_PROGRAM_INFO names (75b2d419d73bf6e6)"), "{line}");
+         let line = f721_start_line(&[0xd0b0_0000_0000_000b], "LARP_F7_PROGRAM_INFO");
+         assert!(line.contains("LARP_F7_PROGRAM_INFO names (d0b000000000000b)"), "{line}");
      }
 +
 +    #[test]
@@ -1320,10 +1320,10 @@ index 3a98ec8..30017bf 100644
 +    }
  }
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 7f91260..6995aa4 100644
+index 72660ca..6677ffd 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -1896,7 +1896,7 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+@@ -1900,7 +1900,7 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
              (_, RootArg::View(at, size)) => {
                  let mut text = format!("r{} root {kind} at {at:#x}, size stored {size}", u.slot);
                  if bind_va && u.kind != ResourceType::Cbv {

@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From f2485f67bfb7643528840a4285eac9791f34e3c9 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 07:54:00 +0000
-Subject: [PATCH 27/32] f7who, draw, list: what writes title memory at named
+Subject: [PATCH 27/71] f7who, draw, list: what writes title memory at named
  addresses, by variable (F7)
 
 LARP_F7_WHO_WRITES, off unless set. With it unset nothing changes: one
@@ -296,7 +296,7 @@ index 5e4e36e..bf82080 100644
  /// compute pipeline's program: each count divided by the console program's
  /// group size, rounded up. The host starts every lane of the last group.
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index cbdce19..29f673a 100644
+index 8162f27..2a93af7 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -1006,6 +1006,12 @@ fn name_in(container: &[u8], prefix: &[u8]) -> Option<String> {
@@ -314,7 +314,7 @@ index cbdce19..29f673a 100644
      match stage {
 diff --git a/crates/larp-gpu/src/f7who.rs b/crates/larp-gpu/src/f7who.rs
 new file mode 100644
-index 0000000..0e61c13
+index 0000000..0784569
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7who.rs
 @@ -0,0 +1,756 @@
@@ -1036,8 +1036,8 @@ index 0000000..0e61c13
 +    #[test]
 +    fn f78_each_pair_of_address_and_writer_is_said_once() {
 +        let mut pairs = Pairs::new(3);
-+        let a = Writer::Compute(0x715d_a27a_0501_263f);
-+        let b = Writer::Compute(0x5ff1_c28e_b259_04c0);
++        let a = Writer::Compute(0xd0a0_0000_0000_000a);
++        let b = Writer::Compute(0xd070_0000_0000_0007);
 +        assert_eq!(pairs.hit(0, a), Hit::First);
 +        assert_eq!(pairs.hit(0, a), Hit::Again);
 +        assert_eq!(pairs.hit(1, a), Hit::First); // another address

@@ -1,7 +1,7 @@
-From 7fbfc92f2d29f107a9c84dd15d4243564382db2b Mon Sep 17 00:00:00 2001
+From 3b4d21b162c9bdf81c87f2793dc33590414812eb Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 17:51:30 +0000
-Subject: [PATCH 3/5] draw: the colour census's hooks after dispatches and
+Subject: [PATCH 57/71] draw: the colour census's hooks after dispatches and
  before draws, and the writers it names (F7)
 
 With LARP_F7_COLOUR_CENSUS set: after each direct and indirect dispatch

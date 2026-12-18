@@ -1,8 +1,8 @@
-From e325b298d7cca7c6e13b946df3ce56e7243af53c Mon Sep 17 00:00:00 2001
+From 3a71440e86fe5faa860652e0996a7866f4cc5da0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 17 Dec 2026 21:39:18 +0000
-Subject: [PATCH] allocators: the minute's line names the leased allocators by
- age and the oldest few, with the thread that opened them (F7)
+Subject: [PATCH 37/71] allocators: the minute's line names the leased
+ allocators by age and the oldest few, with the thread that opened them (F7)
 
 ---
  crates/larp-gpu/src/allocators.rs | 35 ++++++++++++++++++++++++++++++-

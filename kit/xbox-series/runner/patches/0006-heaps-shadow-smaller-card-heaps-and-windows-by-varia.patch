@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From fa093aa54b2319f544c37951676615d53ff2492c Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 00:53:00 +0000
-Subject: [PATCH] heaps, shadow: smaller card heaps and windows by variable,
- the PC's memory in the lines (F7)
+Subject: [PATCH 06/71] heaps, shadow: smaller card heaps and windows by
+ variable, the PC's memory in the lines (F7)
 
 On a Galaxy Z Fold 7 the card and the PC are one 16 GB memory, and what
 is free inside the layer's own units is memory nothing else can have. In

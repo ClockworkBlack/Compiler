@@ -1,7 +1,7 @@
-From 5022cb5ff5742739a210f32746c78d387cccd624 Mon Sep 17 00:00:00 2001
+From 3f6412804b8ecd29a92bc8c373a962753a84164a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 17 Dec 2026 16:46:13 +0000
-Subject: [PATCH 34/34] blobs: a pipeline that took 500 ms or more to make has
+Subject: [PATCH 34/71] blobs: a pipeline that took 500 ms or more to make has
  its blob written at once, past the writers' queue (F7)
 
 ---

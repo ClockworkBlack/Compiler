@@ -1,7 +1,7 @@
-From 94782d14dd0de3382d6957ea1cdbef90fbd0a1db Mon Sep 17 00:00:00 2001
+From 3cd5d8a207f71d4e7b13bd14b99a8c41d4b4a35c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 18:39:20 +0000
-Subject: [PATCH 2/5] f7viewclass, draw, sessionwatch: typed places whose
+Subject: [PATCH 61/71] f7viewclass, draw, sessionwatch: typed places whose
  declared component type is not the bound view's class, logged with
  LARP_F7_VIEW_MISMATCH (F7)
 
@@ -78,7 +78,7 @@ index 5a77241..68f74d2 100644
                  let root = |slot: u8| match roots.get(usize::from(slot)) {
 diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
 new file mode 100644
-index 0000000..7ccc6de
+index 0000000..18b9fd2
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7viewclass.rs
 @@ -0,0 +1,179 @@
@@ -87,8 +87,8 @@ index 0000000..7ccc6de
 +//! or said unless `LARP_F7_VIEW_MISMATCH` is set; the hook in `crate::draw`
 +//! is then one read of a `OnceLock`.
 +//!
-+//! Why: on a Galaxy Z Fold 7, three compute programs (among them
-+//! `CS_Primary_GenerateAllocatorDispatchArgs`) read a count through a typed
++//! Why: on a Galaxy Z Fold 7, three compute programs (among them the
++//! allocator's dispatch-arguments program) read a count through a typed
 +//! buffer view the title made `R32_UINT`, which the translation declares
 +//! with float components (`bufferLoad.f32`). Vulkan leaves a float access to
 +//! an integer texel buffer undefined; on the Adreno 830 it converts. This
@@ -263,7 +263,7 @@ index 0000000..7ccc6de
 +}
 diff --git a/crates/larp-gpu/src/f7viewclass/pure.rs b/crates/larp-gpu/src/f7viewclass/pure.rs
 new file mode 100644
-index 0000000..079010e
+index 0000000..49e4ee7
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7viewclass/pure.rs
 @@ -0,0 +1,261 @@
@@ -514,11 +514,11 @@ index 0000000..079010e
 +    #[test]
 +    fn f720_lines_say_the_program_place_and_formats() {
 +        let bound = F720Bound { kind: "UAV", buffer: true, title: 42, judged: 42 };
-+        let line = f720_line("compute", Some("CS_Primary_GenerateAllocatorDispatchArgs"), 0x75b2_d419_d73b_f6e6, 3, 8, F720_FLOAT, bound);
++        let line = f720_line("compute", Some("CS_ProgAllocArgs"), 0xd0b0_0000_0000_000b, 3, 8, F720_FLOAT, bound);
 +        assert_eq!(
 +            line,
-+            "view mismatch (LARP_F7_VIEW_MISMATCH): compute program CS_Primary_GenerateAllocatorDispatchArgs \
-+             75b2d419d73bf6e6: r3+8 UAV typed buffer declared float (component type), bound DXGI format 42 (uint; \
++            "view mismatch (LARP_F7_VIEW_MISMATCH): compute program CS_ProgAllocArgs \
++             d0b000000000000b: r3+8 UAV typed buffer declared float (component type), bound DXGI format 42 (uint; \
 +             host view format 42)"
 +        );
 +        let texture = F720Bound { kind: "SRV", buffer: false, title: 28, judged: 28 };
@@ -529,10 +529,10 @@ index 0000000..079010e
 +    }
 +}
 diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
-index 99e6b09..c339e23 100644
+index b368ab5..6c311cd 100644
 --- a/crates/larp-gpu/src/lib.rs
 +++ b/crates/larp-gpu/src/lib.rs
-@@ -118,6 +118,8 @@ mod f7fsrguard;
+@@ -120,6 +120,8 @@ mod f7fsrguard;
  mod f7leftout;
  /// F7 (f7.19 colour census): non-finite and out-of-range texels counted at named points of a frame, by variable.
  mod f7census;

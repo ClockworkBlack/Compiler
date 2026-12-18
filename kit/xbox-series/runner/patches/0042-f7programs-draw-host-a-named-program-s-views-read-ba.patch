@@ -1,7 +1,7 @@
-From a850cd36d2e9a2c93f3a00aeee8b047227cee19e Mon Sep 17 00:00:00 2001
+From 84b52669bbe6397f897a6ecb8ebb5c824c5c3fc0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 00:08:57 +0000
-Subject: [PATCH 42/42] f7programs, draw, host: a named program's views read
+Subject: [PATCH 42/71] f7programs, draw, host: a named program's views read
  back from the card after its dispatch, direct or indirect, four words each
  (F7)
 
@@ -48,7 +48,7 @@ index e85c0ae..4624109 100644
          crate::passrec::after(list, recorded);
          #[cfg(feature = "diagnostics")]
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index c4a7153..97680d0 100644
+index 31cbcc8..83566ba 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -72,6 +72,30 @@
@@ -82,7 +82,7 @@ index c4a7153..97680d0 100644
  //! **`LARP_F7_DISPATCH_EVERY=<hash>:<n>[,<hash>:<n>...]`**, n from
  //! [`EVERY_LEAST`] to [`EVERY_MOST`]: the named program's dispatches run
  //! only in the frames whose number is a multiple of n, and in the others
-@@ -166,6 +190,10 @@ const ENTRIES_SAID: usize = 48;
+@@ -167,6 +191,10 @@ const ENTRIES_SAID: usize = 48;
  const RECORDS_READ: u32 = 4;
  const COUNT_AT: u64 = 12 * RECORDS_READ as u64;
  const BACK_BYTES: u64 = 256;
@@ -93,7 +93,7 @@ index c4a7153..97680d0 100644
  
  /// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
  #[derive(Debug, Clone, PartialEq, Eq, Default)]
-@@ -914,6 +942,12 @@ thread_local! {
+@@ -918,6 +946,12 @@ thread_local! {
      /// an indirect dispatch with no read-back of it in the air: its record
      /// is read back right before the execution ([`read_back`]).
      static READ_DUE: Cell<Option<u64>> = const { Cell::new(None) };
@@ -106,7 +106,7 @@ index c4a7153..97680d0 100644
  }
  
  /// Before the bind of a dispatch (`crate::draw`, with
-@@ -1503,6 +1537,10 @@ struct Seen {
+@@ -1507,6 +1541,10 @@ struct Seen {
      reading: bool,
      back: Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
      back_said: String,
@@ -117,7 +117,7 @@ index c4a7153..97680d0 100644
  }
  
  static SEEN: Mutex<Vec<Seen>> = Mutex::new(Vec::new());
-@@ -1525,6 +1563,8 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
+@@ -1529,6 +1567,8 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
                  reading: false,
                  back: None,
                  back_said: String::new(),
@@ -126,7 +126,7 @@ index c4a7153..97680d0 100644
              });
              seen.len() - 1
          }
-@@ -1545,6 +1585,7 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
+@@ -1549,6 +1589,7 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
  pub(crate) fn bound(p: &HostPipeline, stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> bool {
      let asked = ASKED.take();
      READ_DUE.set(None);
@@ -134,7 +134,7 @@ index c4a7153..97680d0 100644
      let Some(set) = set() else { return false };
      let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return false };
      let verdict = if set.every.is_empty() && set.drop.is_empty() {
-@@ -1595,6 +1636,10 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+@@ -1599,6 +1640,10 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
          if matches!(asked, Some(Asked::Indirect { .. })) && !seen.reading {
              READ_DUE.set(Some(hash));
          }
@@ -145,7 +145,7 @@ index c4a7153..97680d0 100644
          (seen.dispatches, seen.container.clone())
      };
      let first = made.is_none();
-@@ -1887,6 +1932,350 @@ pub(crate) fn records_landed(backs: Vec<RecordBack>) {
+@@ -1891,6 +1936,350 @@ pub(crate) fn records_landed(backs: Vec<RecordBack>) {
      }
  }
  
@@ -496,7 +496,7 @@ index c4a7153..97680d0 100644
  /// When the figures were last made, at which frame, and what they were.
  type Made = (Option<Instant>, u64, Vec<(&'static str, u64)>);
  static FIGURES: Mutex<Made> = Mutex::new((None, 0, Vec::new()));
-@@ -2169,6 +2558,52 @@ mod tests {
+@@ -2175,6 +2564,52 @@ mod tests {
          assert!(COUNT_AT + 4 <= BACK_BYTES && COUNT_AT == 12 * u64::from(RECORDS_READ));
      }
  

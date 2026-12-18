@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d9111a017bd3695a29f0ad32fede9231ed0f48eb Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 04:45:36 +0000
-Subject: [PATCH 13/19] heaps, allocators, pipeline, shadow: PC heaps, kept
+Subject: [PATCH 13/71] heaps, allocators, pipeline, shadow: PC heaps, kept
  allocators, compute pipelines and copy sizes by variable (F7)
 
 Four switches for memory that is pinned whole on a Galaxy Z Fold 7,

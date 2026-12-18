@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From bc5dbfa6a88989e36c6c10290c1977100b0d1103 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 02:06:00 +0000
-Subject: [PATCH] pieces, shadow: streamed geometry in place where it can be,
- by variable (F7)
+Subject: [PATCH 09/71] pieces, shadow: streamed geometry in place where it can
+ be, by variable (F7)
 
 Off unless LARP_F7_DIRECT_PIECES=1 (and LARP_F7_DIRECT with it). With it
 unset nothing changes beyond one load of the switch.

@@ -1,7 +1,7 @@
-From 9024570e35291781dd317e7bbc85d0925b3cf6e9 Mon Sep 17 00:00:00 2001
+From 5bfc4f5674d318171f21b3363e6e2bddcf7d51e4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:12:41 +0000
-Subject: [PATCH 49/54] f7targets, draw, queue, host, manifest: which pixel
+Subject: [PATCH 49/71] f7targets, draw, queue, host, manifest: which pixel
  program writes which render targets, with their formats, sizes and whether
  they are presented, by variable (F7)
 
@@ -43,7 +43,7 @@ index b427753..0f02514 100644
              CAST_USE.with_borrow_mut(CastUse::clear);
 diff --git a/crates/larp-gpu/src/f7targets.rs b/crates/larp-gpu/src/f7targets.rs
 new file mode 100644
-index 0000000..8d182d7
+index 0000000..96875bb
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7targets.rs
 @@ -0,0 +1,446 @@
@@ -430,12 +430,12 @@ index 0000000..8d182d7
 +    #[test]
 +    fn f718_a_tuple_says_its_program_and_each_target() {
 +        let t = tuple(
-+            Some(0x75b2_d419_d73b_f6e6),
++            Some(0xd0b0_0000_0000_000b),
 +            &[target(24, 1920, 1080, true), Target { format: 28, null: true, ..Default::default() }],
 +        );
 +        assert_eq!(
-+            tuple_text(&t, Some("PS_Tonemap")),
-+            "pixel 75b2d419d73bf6e6 PS_Tonemap; targets: 0 R10G10B10A2_UNORM (24) 1920x1080 presented, 1 R8G8B8A8_UNORM \
++            tuple_text(&t, Some("PS_ProgTone")),
++            "pixel d0b000000000000b PS_ProgTone; targets: 0 R10G10B10A2_UNORM (24) 1920x1080 presented, 1 R8G8B8A8_UNORM \
 +             (28) null view"
 +        );
 +        assert_eq!(
@@ -475,7 +475,7 @@ index 0000000..8d182d7
 +        for _ in 0..3 {
 +            tally.draw(&a, || None);
 +        }
-+        tally.draw(&b, || Some("PS_Final".into()));
++        tally.draw(&b, || Some("PS_ProgLast".into()));
 +        assert_eq!(
 +            tally.line(1),
 +            "target writers (LARP_F7_TARGET_WRITERS, f7.18): draws by pixel program and render targets, since the start (+ \
@@ -489,7 +489,7 @@ index 0000000..8d182d7
 +            "target writers (LARP_F7_TARGET_WRITERS, f7.18): draws by pixel program and render targets, since the start (+ \
 +             in the last minute), 2 tuples, and 4 draws of tuples past the 2048 kept; the top 2: 3 (+0) pixel \
 +             000000000000000a (no name in its container); targets: 0 R11G11B10_FLOAT (26) 1920x1080; 2 (+1) pixel \
-+             000000000000000b PS_Final; targets: 0 B8G8R8A8_UNORM (87) 1920x1080 presented"
++             000000000000000b PS_ProgLast; targets: 0 B8G8R8A8_UNORM (87) 1920x1080 presented"
 +        );
 +    }
 +}
@@ -507,10 +507,10 @@ index ec53e05..491b978 100644
                  report();
              }
 diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
-index fa354af..c25129b 100644
+index df8ef7d..f724e51 100644
 --- a/crates/larp-gpu/src/lib.rs
 +++ b/crates/larp-gpu/src/lib.rs
-@@ -110,6 +110,8 @@ mod f7mesh;
+@@ -112,6 +112,8 @@ mod f7mesh;
  mod f7threads;
  /// F7 (f7.13 alias clear): pooled render targets the title discards into a read layout, cleared first, by variable.
  mod f7aliasclear;

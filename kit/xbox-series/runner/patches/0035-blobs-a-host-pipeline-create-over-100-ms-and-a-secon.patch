@@ -1,8 +1,8 @@
-From 4c6730afcee939a3103ce642764448dc37e9994e Mon Sep 17 00:00:00 2001
+From e32874b290649f86dbf01603ea325c516097f512 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 17 Dec 2026 18:02:11 +0000
-Subject: [PATCH] blobs: a host pipeline create over 100 ms and a second create
- of one name are said, with time and thread (F7)
+Subject: [PATCH 35/71] blobs: a host pipeline create over 100 ms and a second
+ create of one name are said, with time and thread (F7)
 
 ---
  crates/larp-gpu/src/pipeline/blobs.rs | 58 +++++++++++++++++++++++++++

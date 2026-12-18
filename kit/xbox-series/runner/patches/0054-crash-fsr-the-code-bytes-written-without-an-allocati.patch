@@ -1,7 +1,7 @@
-From c37314d7463a12586f6a4809c6557f13f973e707 Mon Sep 17 00:00:00 2001
+From c0ce768318a1dfb354a95a6d16433e4f0f86c1a8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:46:07 +0000
-Subject: [PATCH 54/54] crash, fsr: the code bytes written without an
+Subject: [PATCH 54/71] crash, fsr: the code bytes written without an
  allocation per byte and in at most 32 reports a run; a pinned FSR version the
  runtime refuses made again without it (F7)
 
@@ -38,7 +38,7 @@ index c940758..6a13d21 100644
          return refused("the runtime refused it", result);
      }
 diff --git a/crates/larp-loader/src/crash.rs b/crates/larp-loader/src/crash.rs
-index a45b707..2fefd77 100644
+index 9b47d36..cce1250 100644
 --- a/crates/larp-loader/src/crash.rs
 +++ b/crates/larp-loader/src/crash.rs
 @@ -616,7 +616,12 @@ unsafe fn report(what: &str, info: *const EXCEPTION_POINTERS, to_file: bool) {

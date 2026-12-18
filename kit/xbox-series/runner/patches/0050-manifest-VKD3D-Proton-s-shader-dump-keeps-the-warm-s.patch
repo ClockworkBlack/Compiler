@@ -1,7 +1,7 @@
-From 970f859c25f44983a03bf12d4515e2330a574111 Mon Sep 17 00:00:00 2001
+From d7fdc7562f9e845d02df45a4e16253d1f83f02f7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:17:43 +0000
-Subject: [PATCH 50/54] manifest: VKD3D-Proton's shader dump keeps the warm
+Subject: [PATCH 50/71] manifest: VKD3D-Proton's shader dump keeps the warm
  start (F7)
 
 ---

@@ -1,8 +1,8 @@
-From be57786763c3ef1be42e250c0bd1a0f89a6ad4c0 Mon Sep 17 00:00:00 2001
+From ff310203506f952c07e5791780244b710a17c89e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 17 Dec 2026 16:30:03 +0000
-Subject: [PATCH] f7programs, make, blobs: stall lines name each program's
- vkd3d_hash and name; the blob counts at info (F7)
+Subject: [PATCH 33/71] f7programs, make, blobs: stall lines name each
+ program's vkd3d_hash and name; the blob counts at info (F7)
 
 ---
  crates/larp-gpu/src/f7programs.rs     | 50 +++++++++++++++++++++++++++
@@ -12,10 +12,10 @@ Subject: [PATCH] f7programs, make, blobs: stall lines name each program's
  4 files changed, 58 insertions(+), 1 deletion(-)
 
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 7e4d52c..19152f0 100644
+index 2e8d80b..c05be61 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -811,6 +811,45 @@ pub(crate) fn host_container(hash: &str, bytes: Option<&[u8]>) {
+@@ -815,6 +815,45 @@ pub(crate) fn host_container(hash: &str, bytes: Option<&[u8]>) {
      }
  }
  
@@ -61,7 +61,7 @@ index 7e4d52c..19152f0 100644
  /// What a line says of the host's container: [`fnv1`] and its bytes, or
  /// that they were not at hand.
  fn host_text(made: Option<(u64, usize)>) -> String {
-@@ -1891,6 +1930,17 @@ fn rates() -> Vec<(&'static str, u64)> {
+@@ -1895,6 +1934,17 @@ fn rates() -> Vec<(&'static str, u64)> {
  
  #[cfg(test)]
  mod tests {
@@ -94,7 +94,7 @@ index c60bcac..1cc83b4 100644
          loaded_with_blob = loaded,
          made_without = made,
 diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
-index eeb473f..c06eba5 100644
+index ca3b901..10dc700 100644
 --- a/crates/larp-gpu/src/pipeline/host.rs
 +++ b/crates/larp-gpu/src/pipeline/host.rs
 @@ -2102,6 +2102,10 @@ impl HostPipeline {

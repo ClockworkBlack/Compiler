@@ -1,11 +1,11 @@
-From a9853bd9b041535f3078d16d94de2cf69e052680 Mon Sep 17 00:00:00 2001
+From d0a34353f960ed80b25aab087d2f28e4de7db764 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 00:51:40 +0000
-Subject: [PATCH] f7programs, draw: root constants said with their values on
- the program-info line (F7)
+Subject: [PATCH 43/71] f7programs, draw: root constants said with their values
+ on the program-info line (F7)
 
-The 00:39 run of 18 Dec on f7.15: the Primary allocator generator
-(75b2d419d73bf6e6, eight dwords of root constants) writes a record whose x
+The 00:39 run of 18 Dec on f7.15: the allocator's dispatch-arguments
+program (eight dwords of root constants) writes a record whose x
 is 0x1C00000 plus 256 times a counter. The line said only how many dwords
 a root constant slot has; it now says the first eight values in hex, as
 the title set them, at each look (CPU-side; no new variable).
@@ -44,10 +44,10 @@ index 4624109..b427753 100644
          Some(Root::None) | None => crate::f7programs::RootArg::None,
      }
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 97680d0..4d26555 100644
+index 83566ba..ef661c9 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -887,6 +887,30 @@ fn host_text(made: Option<(u64, usize)>) -> String {
+@@ -891,6 +891,30 @@ fn host_text(made: Option<(u64, usize)>) -> String {
      }
  }
  
@@ -78,7 +78,7 @@ index 97680d0..4d26555 100644
  /// A root argument as the title set it, for [`bound`] (`crate::draw`'s own
  /// kind is private to it).
  #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-@@ -894,8 +918,9 @@ pub(crate) enum RootArg {
+@@ -898,8 +922,9 @@ pub(crate) enum RootArg {
      None,
      /// A descriptor table's first descriptor.
      Table(u64),
@@ -90,7 +90,7 @@ index 97680d0..4d26555 100644
      /// A root view's address and the size its setter stored (0: none).
      View(u64, u64),
  }
-@@ -1424,8 +1449,8 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+@@ -1428,8 +1453,8 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
      for u in &t.host.user_data {
          if u.root == RootType::Constants && !constants.contains(&u.slot) {
              constants.push(u.slot);
@@ -101,7 +101,7 @@ index 97680d0..4d26555 100644
              }
          }
      }
-@@ -2810,6 +2835,19 @@ mod tests {
+@@ -2816,6 +2841,19 @@ mod tests {
          }
      }
  

@@ -1,7 +1,7 @@
-From e7d1d800a82646b26d969382a7a18205fa79d6a3 Mon Sep 17 00:00:00 2001
+From eb28813b3a7b4cb7ce9fb3e0a6e39468c5de3097 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 18:05:22 +0000
-Subject: [PATCH 5/5] f7census, draw, host: the review's fixes: volatile
+Subject: [PATCH 59/71] f7census, draw, host: the review's fixes: volatile
  tables, a call spent only with a counted texture, the kind by the host view's
  format, passes made at the device's creation (F7)
 
@@ -91,7 +91,7 @@ index d59287f..5a77241 100644
              let described = self.table_slots[usize::from(compute)]
                  .get(usize::from(u.slot))
 diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
-index a76316c..b244042 100644
+index c91f86a..7e9ad2e 100644
 --- a/crates/larp-gpu/src/f7census.rs
 +++ b/crates/larp-gpu/src/f7census.rs
 @@ -34,12 +34,22 @@
@@ -297,10 +297,10 @@ index a76316c..b244042 100644
              drop(said);
              for line in minute.lines(bright) {
 diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
-index a411e7c..cc4ec49 100644
+index d76a9aa..28e5047 100644
 --- a/crates/larp-gpu/src/f7census/pure.rs
 +++ b/crates/larp-gpu/src/f7census/pure.rs
-@@ -79,7 +79,8 @@ impl F719Point {
+@@ -81,7 +81,8 @@ impl F719Point {
      }
  }
  
@@ -310,7 +310,7 @@ index a411e7c..cc4ec49 100644
  pub(crate) const F719_PER_POINT: u8 = 2;
  /// Most textures counted in one frame, over all points.
  pub(crate) const F719_PER_FRAME: u8 = 8;
-@@ -108,14 +109,17 @@ pub(crate) fn f719_parse_on(value: Option<&str>) -> bool {
+@@ -110,14 +111,17 @@ pub(crate) fn f719_parse_on(value: Option<&str>) -> bool {
      }
  }
  
@@ -331,7 +331,7 @@ index a411e7c..cc4ec49 100644
      }
  }
  
-@@ -248,6 +252,38 @@ pub(crate) fn f719_typed(format: u32) -> u32 {
+@@ -282,6 +286,38 @@ pub(crate) fn f719_typed(format: u32) -> u32 {
      }
  }
  
@@ -370,7 +370,7 @@ index a411e7c..cc4ec49 100644
  /// How the census reads a texture of a view `format` (typed) at `point`,
  /// or why it does not: a float format that holds NaN and Inf is read as
  /// floats; R9G9B9E5 (which a shader reads as floats) too; an R32_UINT
-@@ -420,6 +456,9 @@ pub(crate) struct F719Minute {
+@@ -454,6 +490,9 @@ pub(crate) struct F719Minute {
      pub(crate) past: u64,
      /// Textures not counted: no read-back place was free.
      pub(crate) uncounted: u64,
@@ -380,7 +380,7 @@ index a411e7c..cc4ec49 100644
  }
  
  impl F719Minute {
-@@ -501,6 +540,13 @@ pub(crate) fn f719_first_line(m: &F719Minute) -> String {
+@@ -535,6 +574,13 @@ pub(crate) fn f719_first_line(m: &F719Minute) -> String {
      if m.uncounted != 0 {
          let _ = write!(text, "; {} textures not counted (no read-back place free)", m.uncounted);
      }
@@ -394,7 +394,7 @@ index a411e7c..cc4ec49 100644
      text
  }
  
-@@ -514,7 +560,9 @@ pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
+@@ -548,7 +594,9 @@ pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
           dispatch what it writes, before a draw what it reads), and the composite's float inputs before tone mapping \
           (before its draw); at most {F719_PER_POINT} calls a point and {F719_PER_FRAME} textures a frame, each at most \
           4096x4096; a line at the first bad sample and at most every 10 s a point, a summary each minute; cost about \
@@ -405,7 +405,7 @@ index a411e7c..cc4ec49 100644
          F719_PATTERN.join(", ")
      )
  }
-@@ -528,24 +576,36 @@ pub(crate) struct F719Budget {
+@@ -562,24 +610,36 @@ pub(crate) struct F719Budget {
  }
  
  impl F719Budget {
@@ -452,7 +452,7 @@ index a411e7c..cc4ec49 100644
          self.textures += 1;
          true
      }
-@@ -690,6 +750,53 @@ mod tests {
+@@ -735,6 +795,53 @@ mod tests {
          assert!(f719_first_line(&F719Minute::default()).contains("no point had a bad texel"));
      }
  
@@ -506,7 +506,7 @@ index a411e7c..cc4ec49 100644
      #[test]
      fn f719_the_minute_and_the_frame_stay_bounded() {
          let mut m = F719Minute::default();
-@@ -699,18 +806,16 @@ mod tests {
+@@ -744,18 +851,16 @@ mod tests {
          assert_eq!(m.rows.len(), F719_ROWS);
          assert_eq!(m.past, 5);
          let mut b = F719Budget::default();

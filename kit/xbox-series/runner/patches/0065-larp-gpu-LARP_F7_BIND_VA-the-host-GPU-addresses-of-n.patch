@@ -1,7 +1,7 @@
-From fdf03f59864c03464708de76274da3231c32c3c6 Mon Sep 17 00:00:00 2001
+From 62bc0eabaa52ee1caa6c42cb0a227ac610274243 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 21:17:41 +0000
-Subject: [PATCH 1/5] larp-gpu: LARP_F7_BIND_VA, the host GPU addresses of
+Subject: [PATCH 65/71] larp-gpu: LARP_F7_BIND_VA, the host GPU addresses of
  named programs' views and records (f7.21)
 
 Runtime only (RUNTIME_ONLY; no translation, pipeline or warm-start change),
@@ -578,7 +578,7 @@ index 0000000..1d18533
 +}
 diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
 new file mode 100644
-index 0000000..3a98ec8
+index 0000000..6b84707
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7bindva/pure.rs
 @@ -0,0 +1,348 @@
@@ -870,15 +870,15 @@ index 0000000..3a98ec8
 +        };
 +        let line = f721_bind_line(
 +            "compute",
-+            Some("CS_Primary_GenerateAllocatorDispatchArgs"),
-+            0x75b2_d419_d73b_f6e6,
++            Some("CS_ProgAllocArgs"),
++            0xd0b0_0000_0000_000b,
 +            "r1+8 UAV",
 +            "UAV buffer 0x10 of 88 bytes format 42",
 +            &F721Host::Made(m),
 +        );
 +        assert_eq!(
 +            line,
-+            "bind VA (LARP_F7_BIND_VA): compute program CS_Primary_GenerateAllocatorDispatchArgs 75b2d419d73bf6e6: r1+8 UAV \
++            "bind VA (LARP_F7_BIND_VA): compute program CS_ProgAllocArgs d0b000000000000b: r1+8 UAV \
 +             UAV buffer 0x10 of 88 bytes format 42; host VA 0x2008 (resource 0x2000 + 2 x 4 bytes), resource 4096 bytes, \
 +             first 2 count 22 stride 0 format 42"
 +        );
@@ -926,15 +926,15 @@ index 0000000..3a98ec8
 +
 +    #[test]
 +    fn f721_the_start_line_names_the_programs_and_their_list() {
-+        let line = f721_start_line(&[0x75b2_d419_d73b_f6e6], "LARP_F7_PROGRAM_INFO");
-+        assert!(line.contains("LARP_F7_PROGRAM_INFO names (75b2d419d73bf6e6)"), "{line}");
++        let line = f721_start_line(&[0xd0b0_0000_0000_000b], "LARP_F7_PROGRAM_INFO");
++        assert!(line.contains("LARP_F7_PROGRAM_INFO names (d0b000000000000b)"), "{line}");
 +    }
 +}
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 9273b65..7f91260 100644
+index 591df5e..72660ca 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -873,6 +873,21 @@ fn set() -> Option<&'static Set> {
+@@ -877,6 +877,21 @@ fn set() -> Option<&'static Set> {
      SET.get_or_init(init).as_ref()
  }
  
@@ -956,7 +956,7 @@ index 9273b65..7f91260 100644
  /// A variable of this module; one that is not Unicode is said and taken
  /// as unset.
  fn variable(name: &str) -> Option<String> {
-@@ -1782,7 +1797,7 @@ fn placed_shape(resource: &[u32; 14]) -> String {
+@@ -1786,7 +1801,7 @@ fn placed_shape(resource: &[u32; 14]) -> String {
  
  /// What the view at a table's entry is, and for a buffer or constant view
  /// the title address of its first byte if it holds 16 bytes.
@@ -965,7 +965,7 @@ index 9273b65..7f91260 100644
      let buffer = |what: &str, r: usize, desc: &Option<[u32; 10]>| -> Option<(String, Option<u64>)> {
          let (base, size) = crate::resource::buffer_bytes(r as This)?;
          let mut text = format!("{what} buffer {r:#x} of {size} bytes");
-@@ -1854,6 +1869,7 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+@@ -1858,6 +1873,7 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
          }
      }
      let all = used.len();
@@ -973,7 +973,7 @@ index 9273b65..7f91260 100644
      for u in used.into_iter().take(ENTRIES_SAID) {
          let kind = match u.kind {
              ResourceType::Srv => "SRV",
-@@ -1866,7 +1882,11 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+@@ -1870,7 +1886,11 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
                  let handle = table + u64::from(u.table_offset_dwords) * 4;
                  match crate::descriptor::view(handle) {
                      Some(view) => {
@@ -986,7 +986,7 @@ index 9273b65..7f91260 100644
                          (format!("r{}+{} {text}", u.slot, u.table_offset_dwords), first)
                      }
                      None => (format!("r{}+{} {kind}: no view described there", u.slot, u.table_offset_dwords), None),
-@@ -1874,7 +1894,11 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+@@ -1878,7 +1898,11 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
              }
              (RootType::Table, _) => (format!("r{}+{} {kind}: the title set no table", u.slot, u.table_offset_dwords), None),
              (_, RootArg::View(at, size)) => {
@@ -1032,10 +1032,10 @@ index 9d30c10..3231334 100644
              Some(first) => text.push_str(&format!("; debug layer: {first}")),
              None if host.messages.is_none() => text.push_str(
 diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
-index c339e23..1625d06 100644
+index 6c311cd..188a5a5 100644
 --- a/crates/larp-gpu/src/lib.rs
 +++ b/crates/larp-gpu/src/lib.rs
-@@ -118,6 +118,8 @@ mod f7fsrguard;
+@@ -120,6 +120,8 @@ mod f7fsrguard;
  mod f7leftout;
  /// F7 (f7.19 colour census): non-finite and out-of-range texels counted at named points of a frame, by variable.
  mod f7census;

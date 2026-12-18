@@ -1,8 +1,8 @@
-From c13001f124a98a9e38fb5bff13342ca53d16f3f8 Mon Sep 17 00:00:00 2001
+From f87a5e1021e7713c13fdff845d9ad41a7b5d7303 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 18:39:20 +0000
-Subject: [PATCH 1/5] emit, shader_cache: the component class each fixed table
- place's typed handles declare, recorded as HostShader::typed_views (F7)
+Subject: [PATCH 60/71] emit, shader_cache: the component class each fixed
+ table place's typed handles declare, recorded as HostShader::typed_views (F7)
 
 For the host's diagnostic LARP_F7_VIEW_MISMATCH (f7.20) alone: every
 translation notes, in Lower::listed, the class (float, uint, sint;
@@ -28,7 +28,7 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
  7 files changed, 115 insertions(+), 1 deletion(-)
 
 diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
-index 30e4463..30f0d4e 100644
+index 70e7888..ee33a9c 100644
 --- a/crates/larp-gpu/src/pipeline.rs
 +++ b/crates/larp-gpu/src/pipeline.rs
 @@ -1620,7 +1620,7 @@ mod shed_tests {

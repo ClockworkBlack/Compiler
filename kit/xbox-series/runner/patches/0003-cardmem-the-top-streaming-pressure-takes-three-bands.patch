@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 9a21446e9eb6828b4b297be0ca684ae8c9e993ba Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Wed, 16 Dec 2026 19:31:00 +0000
-Subject: [PATCH] cardmem: the top streaming pressure takes three bands off
- (F7)
+Subject: [PATCH 03/71] cardmem: the top streaming pressure takes three bands
+ off (F7)
 
 On a Galaxy Z Fold 7 (16 Dec 2026, 19:20 UTC) the world load put the
 streaming pressure at its top level within a second, with --card-budget

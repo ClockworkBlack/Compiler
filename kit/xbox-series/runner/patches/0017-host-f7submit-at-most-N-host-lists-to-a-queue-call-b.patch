@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 643316d2bf3663a83fab85da021c48fcf6ff2312 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 05:28:07 +0000
-Subject: [PATCH 17/19] host, f7submit: at most N host lists to a queue call,
+Subject: [PATCH 17/71] host, f7submit: at most N host lists to a queue call,
  by variable (F7)
 
 LARP_F7_SUBMIT_LISTS=N (1 to 64). Unset, empty or 0 nothing changes:

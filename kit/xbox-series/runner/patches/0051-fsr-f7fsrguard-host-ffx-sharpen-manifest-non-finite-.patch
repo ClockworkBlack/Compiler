@@ -1,7 +1,7 @@
-From b952c36651c691a6f4d8707e343f6da55a1ebecf Mon Sep 17 00:00:00 2001
+From a9623a297e60d1edb6fb677aa732986c4d293ad1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:32:03 +0000
-Subject: [PATCH 51/54] fsr, f7fsrguard, host, ffx, sharpen, manifest:
+Subject: [PATCH 51/71] fsr, f7fsrguard, host, ffx, sharpen, manifest:
  non-finite texels reaching FSR counted and scrubbed, and the FSR version
  asked for, by variable (F7)
 
@@ -1721,10 +1721,10 @@ index 491b978..9bd8afd 100644
      pub(crate) fn land_readbacks_for_test(&self) {
          read_backs(self);
 diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
-index c25129b..3d632cd 100644
+index f724e51..cecfb43 100644
 --- a/crates/larp-gpu/src/lib.rs
 +++ b/crates/larp-gpu/src/lib.rs
-@@ -112,6 +112,8 @@ mod f7threads;
+@@ -114,6 +114,8 @@ mod f7threads;
  mod f7aliasclear;
  /// F7 (f7.18 target writers): which pixel program writes which render targets, in which formats, by variable.
  mod f7targets;

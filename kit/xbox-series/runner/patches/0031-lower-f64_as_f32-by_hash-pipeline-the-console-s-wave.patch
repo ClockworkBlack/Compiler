@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 192d841b825f52b7657ea62a7cc4e9503368ed28 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 08:36:37 +0000
-Subject: [PATCH 31/32] lower, f64_as_f32, by_hash, pipeline: the console's
+Subject: [PATCH 31/71] lower, f64_as_f32, by_hash, pipeline: the console's
  wave sums of doubles in single precision, by variable (F7)
 
 LARP_F7_F64_AS_F32 (1, or programs by hash; off unless set): a program whose
@@ -14,9 +14,8 @@ v_cvt_f32_f64), the f32 wave sum, the f32 sum of the two host waves' sums
 where two host waves make one console wave, and the f32 widened back to the
 two words of a double exactly. Its DXIL then holds no double type or
 operation and sets neither the Doubles shader flag nor SFI0 bit 0x1, so a
-host without shaderFloat64 can make its pipeline (5dc3b25986622949 and
-6f225b641c5b0708, the water's transmission programs, are refused on the
-phone for FP64 operations). A sum keeps 24 significant bits instead of 53.
+host without shaderFloat64 can make its pipeline (the water's two
+transmission programs are refused on the phone for FP64 operations). A sum keeps 24 significant bits instead of 53.
 
 The shader cache keys only the programs it changes on it (rules_for, tag 12);
 with it unset no key or translation moves (a test program's DXIL is
@@ -49,7 +48,7 @@ index b432cbc..f04c2fc 100644
  }
  
 diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
-index e4cafeb..eeb473f 100644
+index e4cafeb..ca3b901 100644
 --- a/crates/larp-gpu/src/pipeline/host.rs
 +++ b/crates/larp-gpu/src/pipeline/host.rs
 @@ -1178,6 +1178,81 @@ fn mesh_replacement_retry_does_not_retry_abort_or_device_removed() {
@@ -126,9 +125,9 @@ index e4cafeb..eeb473f 100644
 +    assert_eq!(f64_as_f32_text(&parse(None)), None);
 +    let all = f64_as_f32_text(&parse(Some("1"))).unwrap().unwrap();
 +    assert!(all.contains("LARP_F7_F64_AS_F32=1 (untested on the phone)"), "{all}");
-+    let named = f64_as_f32_text(&parse(Some("5dc3b25986622949, 6F225B641C5B0708"))).unwrap().unwrap();
-+    assert!(named.contains("5dc3b25986622949,6f225b641c5b0708;"), "{named}");
-+    assert!(f64_as_f32_text(&parse(Some("5dc3b259"))).unwrap().is_err());
++    let named = f64_as_f32_text(&parse(Some("d060000000000006, D090000000000009"))).unwrap().unwrap();
++    assert!(named.contains("d060000000000006,d090000000000009;"), "{named}");
++    assert!(f64_as_f32_text(&parse(Some("d0600000"))).unwrap().is_err());
 +}
 +
  impl HostPipeline {
@@ -306,7 +305,7 @@ index aea7a9a..8a91a55 100644
  
 diff --git a/crates/larp-shader/src/emit/f64_as_f32.rs b/crates/larp-shader/src/emit/f64_as_f32.rs
 new file mode 100644
-index 0000000..4e1189b
+index 0000000..8ebc557
 --- /dev/null
 +++ b/crates/larp-shader/src/emit/f64_as_f32.rs
 @@ -0,0 +1,266 @@
@@ -315,7 +314,7 @@ index 0000000..4e1189b
 +//! holds no 64-bit float type or operation and declares no doubles. A host whose Vulkan
 +//! driver has no `shaderFloat64` (Turnip on the Adreno 830) refuses a pipeline whose DXIL
 +//! uses doubles: vkd3d-proton names FP64 operations and the pipeline is never made (the
-+//! water's two transmission programs, 5dc3b25986622949 and 6f225b641c5b0708).
++//! water's two transmission programs).
 +//!
 +//! What of the console's double precision the translator takes:
 +//! - `v_add_f64` only as a step of a wave sum inside a whole-wave section (`wave.rs`,
@@ -409,21 +408,21 @@ index 0000000..4e1189b
 +
 +    const S_ENDPGM: u32 = 0xBF81_0000;
 +    const EXEC_LO: u32 = 126;
-+    const TV_TILED: u64 = 0x5dc3_b259_8662_2949;
-+    const TV_LOCAL_LIGHTS: u64 = 0x6f22_5b64_1c5b_0708;
++    const WATER_A: u64 = 0xd060_0000_0000_0006;
++    const WATER_B: u64 = 0xd090_0000_0000_0009;
 +
 +    #[test]
 +    fn f78_f64_variable_is_off_unless_set() {
 +        for asked in [None, Some(""), Some("0"), Some("off"), Some("No")] {
 +            assert_eq!(parse(asked), Ok(MissWalks::Off), "{asked:?}");
-+            assert!(!miss_walks_takes(&parse(asked), TV_TILED));
++            assert!(!miss_walks_takes(&parse(asked), WATER_A));
 +        }
 +        assert_eq!(parse(Some("1")), Ok(MissWalks::All));
-+        let named = parse(Some("5dc3b25986622949, 6F225B641C5B0708"));
-+        assert_eq!(named, Ok(MissWalks::Only(vec![TV_TILED, TV_LOCAL_LIGHTS])));
-+        assert!(miss_walks_takes(&named, TV_LOCAL_LIGHTS));
-+        assert!(!miss_walks_takes(&named, 0xcad2_edef_5ece_a3ba));
-+        assert!(parse(Some("5dc3b259")).is_err());
++        let named = parse(Some("d060000000000006, D090000000000009"));
++        assert_eq!(named, Ok(MissWalks::Only(vec![WATER_A, WATER_B])));
++        assert!(miss_walks_takes(&named, WATER_B));
++        assert!(!miss_walks_takes(&named, 0xd0f0_0000_0000_000f));
++        assert!(parse(Some("d0600000")).is_err());
 +    }
 +
 +    /// VOP3 (GFX10) `op vdst, src0, src1, src2` (sources as operand codes: 256 + n is vn).

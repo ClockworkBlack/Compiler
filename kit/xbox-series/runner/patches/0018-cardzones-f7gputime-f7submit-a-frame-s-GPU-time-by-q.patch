@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 41ea0d8845610c8be98225b9d5fe31bea523860b Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 05:30:29 +0000
-Subject: [PATCH 18/19] cardzones, f7gputime, f7submit: a frame's GPU time by
+Subject: [PATCH 18/71] cardzones, f7gputime, f7submit: a frame's GPU time by
  queue call (F7)
 
 With LARP_F7_GPU_TIMES=1 the line of every 5 s now also says the time
@@ -87,7 +87,7 @@ index af3ffbe..274b279 100644
      if times() {
          sum(queue, &m.marks, t);
 diff --git a/crates/larp-gpu/src/f7gputime.rs b/crates/larp-gpu/src/f7gputime.rs
-index e6f9f03..316e617 100644
+index f580e7a..ee9855e 100644
 --- a/crates/larp-gpu/src/f7gputime.rs
 +++ b/crates/larp-gpu/src/f7gputime.rs
 @@ -53,6 +53,16 @@

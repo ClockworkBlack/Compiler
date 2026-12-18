@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 3667216a4cb948d5f5ccc94591bb7c1f65b6a97a Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 04:37:46 +0000
-Subject: [PATCH 12/19] sessionwatch, shadow, hostmem, pager, xmem: what each
+Subject: [PATCH 12/71] sessionwatch, shadow, hostmem, pager, xmem: what each
  megabyte is, in the minute line (F7)
 
 Counters only. Nothing the runner does changes: no switch, no new lock

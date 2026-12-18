@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 107cae2e18b7783e66cb7185c7669273db7867e2 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Wed, 16 Dec 2026 20:01:00 +0000
-Subject: [PATCH] poolheap, pager: two opt-in memory switches (F7)
+Subject: [PATCH 04/71] poolheap, pager: two opt-in memory switches (F7)
 
 LARP_F7_ALIAS_TILED_WINE=1 lets the alias pool take the tiled layout under
 Wine, where upstream keeps the placed one until it is tried. On a Galaxy

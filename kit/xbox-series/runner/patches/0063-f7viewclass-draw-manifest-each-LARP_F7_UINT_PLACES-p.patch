@@ -1,7 +1,7 @@
-From 4e5782056af741425e097d2c24aaf8b921404d5b Mon Sep 17 00:00:00 2001
+From d372b571ea2d6d8af76f73dfccd4163ba51a3411 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 18:45:34 +0000
-Subject: [PATCH 4/5] f7viewclass, draw, manifest: each LARP_F7_UINT_PLACES
+Subject: [PATCH 63/71] f7viewclass, draw, manifest: each LARP_F7_UINT_PLACES
  place said once at its program's first bind, applied or not (F7)
 
 At the first bind of a named program, each of its places is said once:
@@ -43,7 +43,7 @@ index 68f74d2..6ad8158 100644
                  let roots = &self.compute;
                  let root = |slot: u8| match roots.get(usize::from(slot)) {
 diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
-index 7ccc6de..08716d8 100644
+index 18b9fd2..8dc32cc 100644
 --- a/crates/larp-gpu/src/f7viewclass.rs
 +++ b/crates/larp-gpu/src/f7viewclass.rs
 @@ -24,6 +24,12 @@
@@ -138,7 +138,7 @@ index 7ccc6de..08716d8 100644
  
  #[cfg(test)]
 diff --git a/crates/larp-gpu/src/f7viewclass/pure.rs b/crates/larp-gpu/src/f7viewclass/pure.rs
-index 079010e..a86af6a 100644
+index 49e4ee7..aee6b80 100644
 --- a/crates/larp-gpu/src/f7viewclass/pure.rs
 +++ b/crates/larp-gpu/src/f7viewclass/pure.rs
 @@ -173,6 +173,62 @@ pub(crate) fn f720_start_line() -> String {
@@ -211,19 +211,19 @@ index 079010e..a86af6a 100644
 +    #[test]
 +    fn f720_a_listed_place_is_said_once() {
 +        let mut once = F720Once::default();
-+        assert!(once.first((0x75b2_d419_d73b_f6e6, 1, 8)));
-+        assert!(!once.first((0x75b2_d419_d73b_f6e6, 1, 8)));
-+        assert!(once.first((0x75b2_d419_d73b_f6e6, 1, 12)));
-+        assert!(once.first((0x7f29_f243_f012_8590, 1, 8)));
++        assert!(once.first((0xd0b0_0000_0000_000b, 1, 8)));
++        assert!(!once.first((0xd0b0_0000_0000_000b, 1, 8)));
++        assert!(once.first((0xd0b0_0000_0000_000b, 1, 12)));
++        assert!(once.first((0xd0c0_0000_0000_000c, 1, 8)));
 +        assert_eq!(once.len(), 3);
 +    }
 +
 +    #[test]
 +    fn f720_a_listed_place_without_a_typed_access_is_said_with_the_program() {
-+        let line = f720_place_line("compute", Some("CS_X"), 0x00e6_aef2_68b1_ef81, 1, 4, None, None);
-+        assert!(line.starts_with("uint places (LARP_F7_UINT_PLACES): compute program CS_X 00e6aef268b1ef81 r1+4: NOT APPLIED"), "{line}");
++        let line = f720_place_line("compute", Some("CS_X"), 0xd010_0000_0000_0001, 1, 4, None, None);
++        assert!(line.starts_with("uint places (LARP_F7_UINT_PLACES): compute program CS_X d010000000000001 r1+4: NOT APPLIED"), "{line}");
 +        let count = F720Bound { kind: "UAV", buffer: true, title: 42, judged: 42 };
-+        let line = f720_place_line("compute", Some("CS_Primary_GenerateAllocatorDispatchArgs"), 0x75b2_d419_d73b_f6e6, 1, 8, Some(F720_UINT), Some(count));
++        let line = f720_place_line("compute", Some("CS_ProgAllocArgs"), 0xd0b0_0000_0000_000b, 1, 8, Some(F720_UINT), Some(count));
 +        assert!(line.ends_with("r1+8: applied: every typed access there is declared uint; bound UAV typed buffer of DXGI format 42 (uint)"), "{line}");
 +        // A float view under a uint declaration is said as the new mismatch.
 +        let float = F720Bound { kind: "SRV", buffer: true, title: 41, judged: 41 };

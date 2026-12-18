@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From c625f4bac2e2f4d76469696df5926fcec7d54543 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 07:29:08 +0000
-Subject: [PATCH 25/32] f7programs, draw, indirect: what a review of the four
+Subject: [PATCH 25/71] f7programs, draw, indirect: what a review of the four
  program switches found (F7)
 
 Three major and three minor findings of a review of f7.7's switches,
@@ -133,7 +133,7 @@ index 80a4f74..d7dde04 100644
                  record: arguments,
                  records: max,
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index ad367f1..e9f9d76 100644
+index 60f6535..d76a591 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -46,8 +46,10 @@
@@ -722,7 +722,7 @@ index ad367f1..e9f9d76 100644
 +
      #[test]
      fn a_mark_names_its_compute_program() {
-         assert_eq!(hash_in_mark("compute 715da27a0501263f"), Some(0x715d_a27a_0501_263f));
+         assert_eq!(hash_in_mark("compute d0a000000000000a"), Some(0xd0a0_0000_0000_000a));
 @@ -1727,7 +1954,7 @@ mod tests {
          f.bound.clear();
          f.host = host_text(None);

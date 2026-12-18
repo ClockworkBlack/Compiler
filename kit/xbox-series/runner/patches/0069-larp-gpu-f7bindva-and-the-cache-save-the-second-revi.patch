@@ -1,7 +1,7 @@
-From 97f2db321e086e877e18eaa8f072423d1d2a38e9 Mon Sep 17 00:00:00 2001
+From 4eceb0aab4828af7738070cf9c90b9927060b311 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 21:39:29 +0000
-Subject: [PATCH 5/5] larp-gpu: f7bindva and the cache save, the second
+Subject: [PATCH 69/71] larp-gpu: f7bindva and the cache save, the second
  review's fixes (f7.21)
 
 - A placed raw or structured view of the fed heap (fed_bytes) gives the
@@ -184,7 +184,7 @@ index cb515a6..2304660 100644
      }
      let stage = named_stage.or((fed.n > 0).then_some(0))?;
 diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
-index d29001a..445fac2 100644
+index 36a971a..2db73a3 100644
 --- a/crates/larp-gpu/src/f7bindva/pure.rs
 +++ b/crates/larp-gpu/src/f7bindva/pure.rs
 @@ -117,8 +117,9 @@ pub(crate) enum F721Host {

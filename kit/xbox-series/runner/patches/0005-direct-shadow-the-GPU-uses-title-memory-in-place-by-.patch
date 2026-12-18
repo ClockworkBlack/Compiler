@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 68b8edb12101c015c61f16df5fa808149b252274 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
-Date: Thu, 17 Dec 2026 01:21:00 +0000
-Subject: [PATCH] direct, shadow: the GPU uses title memory in place, by
+Date: Thu, 17 Dec 2026 01:25:00 +0000
+Subject: [PATCH 05/71] direct, shadow: the GPU uses title memory in place, by
  variable (F7)
 
 Off unless LARP_F7_DIRECT is set. With it unset nothing changes: one load

@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 251dfda01e0a463df423acaf530206e19f5f86c3 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 08:48:13 +0000
-Subject: [PATCH 32/32] f7mesh, mesh_emu, draw: emulated mesh draws with only
+Subject: [PATCH 32/71] f7mesh, mesh_emu, draw: emulated mesh draws with only
  their live triangles, in order, and culled, by variable (F7)
 
 On the Fold 7 LARP_CARD_TIMES puts "mesh emulation raster" at 105-175 ms
@@ -955,11 +955,11 @@ index 0000000..dae7be0
 +    }
 +}
 diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
-index fce7129..ffa1d8d 100644
+index 463aa8b..3fa148e 100644
 --- a/crates/larp-gpu/src/lib.rs
 +++ b/crates/larp-gpu/src/lib.rs
-@@ -104,6 +104,8 @@ mod f7gputime;
- mod f7programs;
+@@ -106,6 +106,8 @@ mod f7programs;
+ mod f7digest;
  /// F7: what writes title memory at named addresses, by variable.
  mod f7who;
 +/// F7: emulated mesh draws with only their live triangles, in order, by variable.

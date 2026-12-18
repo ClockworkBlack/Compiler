@@ -1,16 +1,17 @@
-From 69b233c9075e367fd08e0a13e19d2e1dfd85e14a Mon Sep 17 00:00:00 2001
+From a80ed0301ad0e81725e221505f9bcba5800c2af7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 17:51:30 +0000
-Subject: [PATCH 2/5] f7census, host: non-finite and out-of-range texels
+Subject: [PATCH 56/71] f7census, host: non-finite and out-of-range texels
  counted at named points of a frame, with LARP_F7_COLOUR_CENSUS (F7)
 
 The census counts, through the title's own views, the texels with a
 NaN, an Inf, a negative value or a value over 65504 in any channel, and
 those over a bright limit (LARP_F7_COLOUR_CENSUS_BRIGHT, 1000), at: the
-reflections' CS_RayMiss, CS_SpatialFilter and CS_TemporalResolve*Opaque*
+reflections' ray-miss pass, spatial filter and opaque temporal resolve
 (R32_UINT decoded as R9G9B9E5), the local exposure grid, programs whose
 name holds a post-effect word or LARP_F7_COLOUR_CENSUS_AT's part, and the
-float inputs of PS_Composite before its draw. Counts only. A line at the
+float inputs of the composite pass before its draw. The programs are
+known by the length and digest of a part of their names (f7digest.rs). Counts only. A line at the
 first bad sample and at most every 10 s a point; each minute a line per
 point and the first point in the frame order that had a bad texel.
 Bounded: 2 calls a point and 8 textures a frame, 4096x4096 at most, 64
@@ -20,17 +21,18 @@ made. The pure part (f7census/pure.rs, std only) has the f719_ tests.
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
 ---
- crates/larp-gpu/src/f7census.rs      | 728 +++++++++++++++++++++++++++
- crates/larp-gpu/src/f7census/pure.rs | 715 ++++++++++++++++++++++++++
+ crates/larp-gpu/src/f7census.rs      | 728 +++++++++++++++++++++++++
+ crates/larp-gpu/src/f7census/pure.rs | 760 +++++++++++++++++++++++++++
+ crates/larp-gpu/src/f7digest.rs      |  12 +
  crates/larp-gpu/src/host.rs          |  17 +
  crates/larp-gpu/src/lib.rs           |   2 +
- 4 files changed, 1462 insertions(+)
+ 5 files changed, 1519 insertions(+)
  create mode 100644 crates/larp-gpu/src/f7census.rs
  create mode 100644 crates/larp-gpu/src/f7census/pure.rs
 
 diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
 new file mode 100644
-index 0000000..a76316c
+index 0000000..c91f86a
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7census.rs
 @@ -0,0 +1,728 @@
@@ -51,13 +53,13 @@ index 0000000..a76316c
 +//! **Points** ([`pure::F719Point`], by the names the programs' containers
 +//! carry, [`pure::f719_point_of`]):
 +//! - after each of the first two dispatches a frame (direct or indirect) of
-+//!   `CS_RayMiss*`, `CS_SpatialFilter*` (not `CS_SpatialFilterAlpha`),
-+//!   `CS_TemporalResolve*` with `Opaque` in its name, and
-+//!   `*ComputeLuminanceBilateralGrid*` (the local exposure's grid): the 2D
++//!   the reflections' ray-miss pass, their spatial filter (not its alpha
++//!   layer's), their temporal resolve with `Opaque` in its name, and the
++//!   local exposure's grid program (each known by digest): the 2D
 +//!   textures it writes (its unordered access views), read through the
 +//!   title's own views right after it (and after `crate::ambient`'s pass
 +//!   behind it, if one ran: what the next pass reads);
-+//! - before each of the first two draws a frame of `PS_Composite*`: the 2D
++//! - before each of the first two draws a frame of the composite pass: the 2D
 +//!   float textures it reads (its shader resource views), which hold the
 +//!   scene's colour before tone mapping, and any bloom or exposure input
 +//!   the composite adds;
@@ -764,18 +766,20 @@ index 0000000..a76316c
 +}
 diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
 new file mode 100644
-index 0000000..5219765
+index 0000000..6ce15d8
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7census/pure.rs
-@@ -0,0 +1,715 @@
+@@ -0,0 +1,760 @@
 +//! F7 (f7.19 colour census): the parts of `crate::f7census` that read no
 +//! device, no environment and no clock: how its variables are read, which
 +//! programs are its sample points, which formats it counts, and the text
-+//! of its lines. Kept apart, with std alone, so that its tests also run on
-+//! a machine without Windows.
++//! of its lines. Kept apart, with std and `crate::f7digest` alone, so that
++//! its tests also run on a machine without Windows.
 +
 +use std::collections::HashMap;
 +use std::fmt::Write;
++
++use crate::f7digest::F7Name;
 +
 +/// A place in the frame where the census counts a texture, in the order the
 +/// frame is expected to reach them ([`F719Point::ALL`]); the first of them
@@ -786,14 +790,14 @@ index 0000000..5219765
 +/// effects and the composite); the census does not see the card's order.
 +#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 +pub(crate) enum F719Point {
-+    /// After a dispatch of `CS_RayMiss*`: the reflections' colour it writes.
++    /// After a dispatch of the reflections' ray-miss pass: the colour it writes.
 +    Miss,
-+    /// After a dispatch of `CS_SpatialFilter*` (not `CS_SpatialFilterAlpha`).
++    /// After a dispatch of the reflections' spatial filter (not its alpha layer's).
 +    Spatial,
-+    /// After a dispatch of `CS_TemporalResolve*` with `Opaque` in its name.
++    /// After a dispatch of the reflections' temporal resolve with `Opaque` in its name.
 +    Temporal,
-+    /// After a dispatch of a program named `*ComputeLuminanceBilateralGrid*`:
-+    /// the local exposure's grid.
++    /// After a dispatch of the program that builds the local exposure's
++    /// grid.
 +    Exposure,
 +    /// A program whose name holds a post-effect word ([`F719_PATTERN`]):
 +    /// after a dispatch (what it writes) or before a draw (what it reads).
@@ -801,7 +805,7 @@ index 0000000..5219765
 +    /// `LARP_F7_COLOUR_CENSUS_AT`'s name part: after a dispatch or before a
 +    /// draw, as [`F719Point::Pattern`].
 +    Named,
-+    /// Before a draw of `PS_Composite*`: the float textures it reads.
++    /// Before a draw of the composite pass: the float textures it reads.
 +    Composite,
 +}
 +
@@ -832,13 +836,13 @@ index 0000000..5219765
 +    /// Its name in the lines.
 +    pub(crate) const fn label(self) -> &'static str {
 +        match self {
-+            F719Point::Miss => "reflections' miss (CS_RayMiss)",
-+            F719Point::Spatial => "reflections' spatial filter (CS_SpatialFilter)",
-+            F719Point::Temporal => "reflections' temporal resolve (CS_TemporalResolve*Opaque*)",
-+            F719Point::Exposure => "local exposure grid (ComputeLuminanceBilateralGrid)",
++            F719Point::Miss => "reflections' miss",
++            F719Point::Spatial => "reflections' spatial filter",
++            F719Point::Temporal => "reflections' temporal resolve (opaque)",
++            F719Point::Exposure => "local exposure grid",
 +            F719Point::Pattern => "post effect by name word (not identified)",
 +            F719Point::Named => "named by LARP_F7_COLOUR_CENSUS_AT",
-+            F719Point::Composite => "composite's inputs, before tone mapping (PS_Composite)",
++            F719Point::Composite => "composite's inputs, before tone mapping",
 +        }
 +    }
 +
@@ -933,21 +937,53 @@ index 0000000..5219765
 +/// `LARP_F7_COLOUR_CENSUS_AT`'s name part. The identified points come first,
 +/// then the named one, then the pattern.
 +pub(crate) fn f719_point_of(compute: bool, names: &[&str], at: Option<&str>) -> Option<F719Point> {
++    f719_point_in(&F719_KNOWN, compute, names, at)
++}
++
++/// The parts of the names the identified points are known by, each by its
++/// length and digest ([`F7Name`]).
++struct F719Known {
++    /// The start of the reflections' ray-miss pass.
++    miss: F7Name,
++    /// The start of their spatial filter,
++    spatial: F7Name,
++    /// and of its alpha layer's, which is not taken.
++    spatial_alpha: F7Name,
++    /// The start of their temporal resolve (with `Opaque` in the name).
++    temporal: F7Name,
++    /// The local exposure's grid program, anywhere in the name.
++    exposure: F7Name,
++    /// The start of the composite pass (a pixel program).
++    composite: F7Name,
++}
++
++/// The title's [`F719Known`].
++const F719_KNOWN: F719Known = F719Known {
++    miss: F7Name::known(10, 0xda73_7ed5_fb42_3128),
++    spatial: F7Name::known(16, 0x023d_6b2b_eb8c_5cee),
++    spatial_alpha: F7Name::known(21, 0x157e_2a5d_2331_a116),
++    temporal: F7Name::known(18, 0x67b4_9a44_fea4_a962),
++    exposure: F7Name::known(29, 0x9ea2_fb8a_3735_bc74),
++    composite: F7Name::known(12, 0x1e82_366c_c83b_5290),
++};
++
++/// [`f719_point_of`] with the names known as `known` says.
++fn f719_point_in(known: &F719Known, compute: bool, names: &[&str], at: Option<&str>) -> Option<F719Point> {
 +    let any = |f: &dyn Fn(&str) -> bool| names.iter().any(|n| f(n));
 +    if compute {
-+        if any(&|n| n.starts_with("CS_RayMiss")) {
++        if any(&|n| known.miss.starts(n)) {
 +            return Some(F719Point::Miss);
 +        }
-+        if any(&|n| n.starts_with("CS_SpatialFilter") && !n.starts_with("CS_SpatialFilterAlpha")) {
++        if any(&|n| known.spatial.starts(n) && !known.spatial_alpha.starts(n)) {
 +            return Some(F719Point::Spatial);
 +        }
-+        if any(&|n| n.starts_with("CS_TemporalResolve") && n.contains("Opaque")) {
++        if any(&|n| known.temporal.starts(n) && n.contains("Opaque")) {
 +            return Some(F719Point::Temporal);
 +        }
-+        if any(&|n| n.contains("ComputeLuminanceBilateralGrid")) {
++        if any(&|n| known.exposure.within(n)) {
 +            return Some(F719Point::Exposure);
 +        }
-+    } else if any(&|n| n.starts_with("PS_Composite")) {
++    } else if any(&|n| known.composite.starts(n)) {
 +        return Some(F719Point::Composite);
 +    }
 +    if let Some(at) = at
@@ -1346,32 +1382,43 @@ index 0000000..5219765
 +
 +    #[test]
 +    fn f719_names_are_the_containers_words_with_the_prefix() {
-+        let c = b"\x00CS_RayMiss_de6b91a6\x00xCS_Nope CS_Shrt CS_RayMiss_de6b91a6\x00CS_SpatialFilter_be0b86ce.pdb";
-+        assert_eq!(f719_names(c, b"CS_"), vec!["CS_RayMiss_de6b91a6", "CS_SpatialFilter_be0b86ce"]);
-+        assert!(f719_names(b"PS_Composite_A", b"CS_").is_empty());
-+        assert_eq!(f719_names(b"PS_Composite_A", b"PS_"), vec!["PS_Composite_A"]);
++        let c = b"\x00CS_ProgMiss_0a0a0a01\x00xCS_Nope CS_Shrt CS_ProgMiss_0a0a0a01\x00CS_ProgFilter_0a0a0a02.pdb";
++        assert_eq!(f719_names(c, b"CS_"), vec!["CS_ProgMiss_0a0a0a01", "CS_ProgFilter_0a0a0a02"]);
++        assert!(f719_names(b"PS_ProgComp_A", b"CS_").is_empty());
++        assert_eq!(f719_names(b"PS_ProgComp_A", b"PS_"), vec!["PS_ProgComp_A"]);
 +    }
 +
 +    #[test]
 +    fn f719_points_are_the_named_programs() {
-+        let p = |compute, names: &[&str], at| f719_point_of(compute, names, at);
-+        assert_eq!(p(true, &["CS_RayMiss_de6b91a6"], None), Some(F719Point::Miss));
-+        assert_eq!(p(true, &["CS_SpatialFilter_be0b86ce"], None), Some(F719Point::Spatial));
-+        assert_eq!(p(true, &["CS_SpatialFilterAlpha_1234"], None), None);
-+        assert_eq!(p(true, &["CS_TemporalResolve2_Opaque_FrameStatistics"], None), Some(F719Point::Temporal));
-+        assert_eq!(p(true, &["CS_TemporalResolve1_Alpha"], None), None);
-+        assert_eq!(p(true, &["CS_ScreenProbes_TemporalResolve_x"], None), None);
-+        assert_eq!(p(true, &["CS_ComputeLuminanceBilateralGrid"], None), Some(F719Point::Exposure));
-+        assert_eq!(p(false, &["PS_Composite_A"], None), Some(F719Point::Composite));
-+        assert_eq!(p(false, &["PS_EarlyComposite_HeatHaze_1"], None), None);
++        // Stand-ins for the title's names, known the same way.
++        let known = F719Known {
++            miss: F7Name::of("CS_ProgMiss"),
++            spatial: F7Name::of("CS_ProgFilter"),
++            spatial_alpha: F7Name::of("CS_ProgFilterAlt"),
++            temporal: F7Name::of("CS_ProgTemporal"),
++            exposure: F7Name::of("ProgExposureGrid"),
++            composite: F7Name::of("PS_ProgComp"),
++        };
++        let p = |compute, names: &[&str], at| f719_point_in(&known, compute, names, at);
++        // The title's own: none of the stand-ins is one of its points.
++        assert_eq!(f719_point_of(true, &["CS_ProgMiss_0a0a0a01", "CS_ProgFilter"], None), None);
++        assert_eq!(p(true, &["CS_ProgMiss_0a0a0a01"], None), Some(F719Point::Miss));
++        assert_eq!(p(true, &["CS_ProgFilter_0a0a0a02"], None), Some(F719Point::Spatial));
++        assert_eq!(p(true, &["CS_ProgFilterAlt_1234"], None), None);
++        assert_eq!(p(true, &["CS_ProgTemporal2_Opaque_Stats"], None), Some(F719Point::Temporal));
++        assert_eq!(p(true, &["CS_ProgTemporal1_Alpha"], None), None);
++        assert_eq!(p(true, &["CS_ProgOther_x"], None), None);
++        assert_eq!(p(true, &["CS_ProgExposureGrid"], None), Some(F719Point::Exposure));
++        assert_eq!(p(false, &["PS_ProgComp_A"], None), Some(F719Point::Composite));
++        assert_eq!(p(false, &["PS_ProgEarlyComp_1"], None), None);
 +        // A compute program named so is no composite.
-+        assert_eq!(p(true, &["CS_Composite_A"], None), None);
-+        assert_eq!(p(true, &["CS_BloomDownsample_3"], None), Some(F719Point::Pattern));
-+        assert_eq!(p(false, &["PS_LensFlare_Streaks"], None), Some(F719Point::Pattern));
-+        assert_eq!(p(false, &["PS_LensFlare_Streaks"], Some("lensflare")), Some(F719Point::Named));
++        assert_eq!(p(true, &["CS_ProgComp_A"], None), None);
++        assert_eq!(p(true, &["CS_Bloom_Test_3"], None), Some(F719Point::Pattern));
++        assert_eq!(p(false, &["PS_LensFlare_Test"], None), Some(F719Point::Pattern));
++        assert_eq!(p(false, &["PS_LensFlare_Test"], Some("lensflare")), Some(F719Point::Named));
 +        assert_eq!(p(true, &["CS_Something"], Some("thing")), Some(F719Point::Named));
 +        // An identified point comes before the named one.
-+        assert_eq!(p(true, &["CS_RayMiss_1"], Some("RayMiss")), Some(F719Point::Miss));
++        assert_eq!(p(true, &["CS_ProgMiss_1"], Some("ProgMiss")), Some(F719Point::Miss));
 +        assert_eq!(p(true, &[], None), None);
 +    }
 +
@@ -1394,7 +1441,7 @@ index 0000000..5219765
 +            binding: binding.to_owned(),
 +            format: 26,
 +            size: [640, 368],
-+            program: "CS_RayMiss_de6b91a6 06bb6e728c7c99bf".to_owned(),
++            program: "CS_ProgMiss_0a0a0a01 d020000000000002".to_owned(),
 +            writer: None,
 +        }
 +    }
@@ -1406,8 +1453,8 @@ index 0000000..5219765
 +        assert_eq!(c.size, [640, 368]);
 +        assert_eq!(
 +            f719_sample_line(&row(F719Point::Miss, "u0"), 7, &c, 1000.0),
-+            "colour census (LARP_F7_COLOUR_CENSUS): reflections' miss (CS_RayMiss) at frame 7: u0 R11G11B10_FLOAT (26) \
-+             640x368 of CS_RayMiss_de6b91a6 06bb6e728c7c99bf (written by it): 3 NaN, 1 Inf, 0 negative, 2 over 65504, \
++            "colour census (LARP_F7_COLOUR_CENSUS): reflections' miss at frame 7: u0 R11G11B10_FLOAT (26) \
++             640x368 of CS_ProgMiss_0a0a0a01 d020000000000002 (written by it): 3 NaN, 1 Inf, 0 negative, 2 over 65504, \
 +             9 over 1000 of 235520 texels"
 +        );
 +        let mut r = row(F719Point::Composite, "t2");
@@ -1445,7 +1492,7 @@ index 0000000..5219765
 +        assert!(lines[1].contains("composite's inputs"));
 +        assert!(lines[2].starts_with(
 +            "colour census (LARP_F7_COLOUR_CENSUS): the first point in the frame with a bad texel (NaN, Inf, negative \
-+             or over 65504) in the last minute: reflections' miss (CS_RayMiss) (1 frames with one, over its rows)"
++             or over 65504) in the last minute: reflections' miss (1 frames with one, over its rows)"
 +        ));
 +        // Without the miss's bad frame, the composite is first.
 +        let mut m2 = F719Minute::default();
@@ -1454,7 +1501,7 @@ index 0000000..5219765
 +        m2.uncounted = 3;
 +        let first = f719_first_line(&m2);
 +        assert!(first.contains("last minute: composite's inputs"));
-+        assert!(first.contains("points sampled: reflections' miss (CS_RayMiss), composite's inputs"));
++        assert!(first.contains("points sampled: reflections' miss, composite's inputs"));
 +        assert!(first.ends_with("; 3 textures not counted (no read-back place free)"));
 +        assert!(f719_first_line(&F719Minute::default()).contains("no point had a bad texel"));
 +    }
@@ -1483,6 +1530,34 @@ index 0000000..5219765
 +        assert!(f719_start_line(1000.0, Some("Bloom")).contains("programs whose name holds `Bloom`"));
 +    }
 +}
+diff --git a/crates/larp-gpu/src/f7digest.rs b/crates/larp-gpu/src/f7digest.rs
+index 21dfbf1..80875cf 100644
+--- a/crates/larp-gpu/src/f7digest.rs
++++ b/crates/larp-gpu/src/f7digest.rs
+@@ -53,6 +53,11 @@ impl F7Name {
+     pub(crate) fn starts(self, name: &str) -> bool {
+         name.len() >= self.len && f7_digest(&name.as_bytes()[..self.len]) == self.digest
+     }
++
++    /// Whether the part is anywhere in `name`.
++    pub(crate) fn within(self, name: &str) -> bool {
++        name.len() >= self.len && name.as_bytes().windows(self.len).any(|w| f7_digest(w) == self.digest)
++    }
+ }
+ 
+ #[cfg(test)]
+@@ -75,4 +80,11 @@ mod tests {
+         assert!(part.starts("CS_ProgHit_") && part.starts("CS_ProgHit_0a0a0a03_Wrapped"));
+         assert!(!part.starts("CS_ProgHit") && !part.starts("XCS_ProgHit_") && !part.starts(""));
+     }
++
++    #[test]
++    fn f7_a_name_part_is_found_anywhere_by_length_and_digest() {
++        let part = F7Name::of("Grid");
++        assert!(part.within("CS_ProgExposureGrid") && part.within("Grid") && part.within("CS_GridX"));
++        assert!(!part.within("CS_Gri") && !part.within("CS_ProgGrd") && !part.within(""));
++    }
+ }
 diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
 index 4d06708..bfa1b57 100644
 --- a/crates/larp-gpu/src/host.rs
@@ -1540,10 +1615,10 @@ index 4d06708..bfa1b57 100644
      /// items copied into the list after their passes, landed once it has
      /// run (`read_backs`); lost with the list's reset if it never ran.
 diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
-index 9e012bb..99e6b09 100644
+index b81576f..b368ab5 100644
 --- a/crates/larp-gpu/src/lib.rs
 +++ b/crates/larp-gpu/src/lib.rs
-@@ -116,6 +116,8 @@ mod f7targets;
+@@ -118,6 +118,8 @@ mod f7targets;
  mod f7fsrguard;
  /// F7 (f7.18d left out): reflection programs left out on a host without ray tracing, by variable; barycentrics refusals counted.
  mod f7leftout;

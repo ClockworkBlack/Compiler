@@ -1,7 +1,7 @@
-From d0a34e89852f18a764bce3a699bf0bbb077b26d6 Mon Sep 17 00:00:00 2001
+From bae2fd2073868215e70e654e29e42f12ac2aafd4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 01:12:41 +0000
-Subject: [PATCH 48/54] cardzones, host: the card's time by program summed over
+Subject: [PATCH 48/71] cardzones, host: the card's time by program summed over
  the whole run, with its draws and dispatches, once a minute with
  LARP_CARD_TIMES (F7)
 
@@ -24,7 +24,7 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
  2 files changed, 233 insertions(+), 4 deletions(-)
 
 diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
-index 9946039..f542253 100644
+index 9946039..798a7bc 100644
 --- a/crates/larp-gpu/src/cardzones.rs
 +++ b/crates/larp-gpu/src/cardzones.rs
 @@ -87,7 +87,7 @@
@@ -331,14 +331,14 @@ index 9946039..f542253 100644
 +    #[test]
 +    fn f718_programs_are_told_from_other_work() {
 +        assert!(f718_is_program("draws: vertex 0123456789abcdef + pixel fedcba9876543210"));
-+        assert!(f718_is_program("compute 75b2d419d73bf6e6"));
-+        assert!(f718_is_program("CS_Allocate [compute 75B2D419D73BF6E6]"));
++        assert!(f718_is_program("compute d0b000000000000b"));
++        assert!(f718_is_program("CS_ProgAny [compute D0B000000000000B]"));
 +        assert!(!f718_is_program("draws"));
 +        assert!(!f718_is_program("dispatches"));
 +        assert!(!f718_is_program(START));
 +        assert!(!f718_is_program("between lists: lists of one submission"));
 +        assert!(!f718_is_program("mesh compute: grass"));
-+        assert!(!f718_is_program("compute 75b2d419d73bf6e"));
++        assert!(!f718_is_program("compute d0b000000000000"));
 +        assert!(!f718_is_program("draws 1920x1080, 1 target and depth"));
 +    }
 +

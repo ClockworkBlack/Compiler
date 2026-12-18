@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 15cb362e648c8582dae779a43d1557f6604ccd3a Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 06:37:46 +0000
-Subject: [PATCH 22/24] f7programs, draw: indirect dispatches that run as made
+Subject: [PATCH 22/71] f7programs, draw: indirect dispatches that run as made
  bounded by the clamp, by variable (F7)
 
 LARP_F7_GUARD_DISPATCH, off unless set. With it unset nothing changes:
@@ -92,7 +92,7 @@ index 0063776..d2842c1 100644
                  Some((None, offset, kind, stride))
              };
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 2b097ea..ad367f1 100644
+index 12888b9..60f6535 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -79,6 +79,27 @@
@@ -275,10 +275,10 @@ index 2b097ea..ad367f1 100644
 +        }
 +        assert_eq!(parse_guard(Some(" 1 ")), Ok(Some(Guard::All)));
 +        assert_eq!(
-+            parse_guard(Some("715DA27A0501263F,5ff1c28eb25904c0,715da27a0501263f")),
-+            Ok(Some(Guard::Named(vec![0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0])))
++            parse_guard(Some("D0A000000000000A,d070000000000007,d0a000000000000a")),
++            Ok(Some(Guard::Named(vec![0xd0a0_0000_0000_000a, 0xd070_0000_0000_0007])))
 +        );
-+        for bad in ["2", "on", "all", "true", "715da27a0501263f:2", "715da27a0501263", "1,715da27a0501263f", ","] {
++        for bad in ["2", "on", "all", "true", "d0a000000000000a:2", "d0a000000000000", "1,d0a000000000000a", ","] {
 +            assert!(parse_guard(Some(bad)).is_err(), "{bad:?}");
 +        }
 +        assert!(Guard::All.takes(1) && Guard::Named(vec![1, 2]).takes(2) && !Guard::Named(vec![1, 2]).takes(3));
@@ -286,7 +286,7 @@ index 2b097ea..ad367f1 100644
 +
      #[test]
      fn a_dispatch_s_verdict() {
-         const A: u64 = 0x715d_a27a_0501_263f;
+         const A: u64 = 0xd0a0_0000_0000_000a;
 diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
 index 23a748f..16a4680 100644
 --- a/crates/larp-gpu/src/pipeline/manifest.rs

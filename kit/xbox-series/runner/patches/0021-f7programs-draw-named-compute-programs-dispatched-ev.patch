@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From dd190977168c8590e1a9d001cf7103546753df8f Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 06:37:07 +0000
-Subject: [PATCH 21/24] f7programs, draw: named compute programs dispatched
+Subject: [PATCH 21/71] f7programs, draw: named compute programs dispatched
  every n-th frame, or never, by variable (F7)
 
 LARP_F7_DISPATCH_EVERY and LARP_F7_DROP_PROGRAMS, each off unless set.
@@ -94,7 +94,7 @@ index beeb48d..0063776 100644
              if compute_title && crate::f7programs::on() {
                  let roots = &self.compute;
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index a550bee..2b097ea 100644
+index 793233e..12888b9 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -52,12 +52,39 @@
@@ -467,45 +467,45 @@ index a550bee..2b097ea 100644
 +        for off in [None, Some(""), Some(" "), Some("0"), Some("off"), Some("No")] {
 +            assert_eq!(parse_every(off), Ok(None), "{off:?}");
 +        }
-+        const A: u64 = 0x715d_a27a_0501_263f;
-+        const B: u64 = 0x5ff1_c28e_b259_04c0;
-+        const C: u64 = 0x5124_16d9_75ac_e48b;
-+        assert_eq!(parse_every(Some("715da27a0501263f:2")), Ok(Some(vec![(A, 2, 0)])));
++        const A: u64 = 0xd0a0_0000_0000_000a;
++        const B: u64 = 0xd070_0000_0000_0007;
++        const C: u64 = 0xd040_0000_0000_0004;
++        assert_eq!(parse_every(Some("d0a000000000000a:2")), Ok(Some(vec![(A, 2, 0)])));
 +        // Two with the same n: the second a frame behind. Any case, spaces, an empty place.
-+        assert_eq!(parse_every(Some(" 715DA27A0501263F:2 , 5ff1c28eb25904c0 : 2,")), Ok(Some(vec![(A, 2, 0), (B, 2, 1)])));
++        assert_eq!(parse_every(Some(" D0A000000000000A:2 , d070000000000007 : 2,")), Ok(Some(vec![(A, 2, 0), (B, 2, 1)])));
 +        // A third with the same n comes around to the first's frames; another n starts at 0.
 +        assert_eq!(
-+            parse_every(Some("715da27a0501263f:2,5ff1c28eb25904c0:2,512416d975ace48b:2,00000000000000aa:3,00000000000000bb:60")),
++            parse_every(Some("d0a000000000000a:2,d070000000000007:2,d040000000000004:2,00000000000000aa:3,00000000000000bb:60")),
 +            Ok(Some(vec![(A, 2, 0), (B, 2, 1), (C, 2, 0), (0xaa, 3, 0), (0xbb, 60, 0)]))
 +        );
 +        assert_eq!(
-+            parse_every(Some("715da27a0501263f:3,5ff1c28eb25904c0:3,512416d975ace48b:3")),
++            parse_every(Some("d0a000000000000a:3,d070000000000007:3,d040000000000004:3")),
 +            Ok(Some(vec![(A, 3, 0), (B, 3, 1), (C, 3, 2)]))
 +        );
 +        // Named twice with one n: once, and its place is not taken twice.
 +        assert_eq!(
-+            parse_every(Some("715da27a0501263f:4,715da27a0501263f:4,5ff1c28eb25904c0:4")),
++            parse_every(Some("d0a000000000000a:4,d0a000000000000a:4,d070000000000007:4")),
 +            Ok(Some(vec![(A, 4, 0), (B, 4, 1)]))
 +        );
 +        for bad in [
-+            "715da27a0501263f",
-+            "715da27a0501263f:1",
-+            "715da27a0501263f:0",
-+            "715da27a0501263f:61",
-+            "715da27a0501263f:",
-+            "715da27a0501263f:two",
-+            "715da27a0501263f:+2",
-+            "715da27a0501263f:02",
-+            "715da27a0501263f:2:3",
-+            "715da27a0501263f=2",
-+            "715da27a0501263:2",
++            "d0a000000000000a",
++            "d0a000000000000a:1",
++            "d0a000000000000a:0",
++            "d0a000000000000a:61",
++            "d0a000000000000a:",
++            "d0a000000000000a:two",
++            "d0a000000000000a:+2",
++            "d0a000000000000a:02",
++            "d0a000000000000a:2:3",
++            "d0a000000000000a=2",
++            "d0a000000000000:2",
 +            "top:2",
 +            "1",
 +            ",",
 +            // One program with two numbers.
-+            "715da27a0501263f:2,715da27a0501263f:3",
++            "d0a000000000000a:2,d0a000000000000a:3",
 +            // One good and one bad: off, not half on.
-+            "715da27a0501263f:2,5ff1c28eb25904c0",
++            "d0a000000000000a:2,d070000000000007",
 +        ] {
 +            assert!(parse_every(Some(bad)).is_err(), "{bad:?}");
 +        }
@@ -518,7 +518,7 @@ index a550bee..2b097ea 100644
 +        assert_eq!((0..7).filter(|&f| runs_in(f, 3, 2)).collect::<Vec<_>>(), [2, 5]);
 +        assert_eq!((0..200).filter(|&f| runs_in(f, 60, 0)).collect::<Vec<_>>(), [0, 60, 120, 180]);
 +        // Two programs with the same n never run in the same frame, and each runs once in n.
-+        let every = parse_every(Some("715da27a0501263f:2,5ff1c28eb25904c0:2")).unwrap().unwrap();
++        let every = parse_every(Some("d0a000000000000a:2,d070000000000007:2")).unwrap().unwrap();
 +        for frame in 0..100 {
 +            let run = every.iter().filter(|&&(_, n, over)| runs_in(frame, n, over)).count();
 +            assert_eq!(run, 1, "frame {frame}");
@@ -532,19 +532,19 @@ index a550bee..2b097ea 100644
 +            assert_eq!(parse_drop(off), Ok(None), "{off:?}");
 +        }
 +        assert_eq!(
-+            parse_drop(Some("715DA27A0501263F, 5ff1c28eb25904c0,,715da27a0501263f")),
-+            Ok(Some(vec![0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0]))
++            parse_drop(Some("D0A000000000000A, d070000000000007,,d0a000000000000a")),
++            Ok(Some(vec![0xd0a0_0000_0000_000a, 0xd070_0000_0000_0007]))
 +        );
 +        // `1` and `all` name no program: this variable drops only what it names.
-+        for bad in ["1", "all", "on", "top", "715da27a0501263f:2", "715da27a0501263", "715da27a0501263f 5ff1c28eb25904c0", ","] {
++        for bad in ["1", "all", "on", "top", "d0a000000000000a:2", "d0a000000000000", "d0a000000000000a d070000000000007", ","] {
 +            assert!(parse_drop(Some(bad)).is_err(), "{bad:?}");
 +        }
 +    }
 +
 +    #[test]
 +    fn a_dispatch_s_verdict() {
-+        const A: u64 = 0x715d_a27a_0501_263f;
-+        const B: u64 = 0x5ff1_c28e_b259_04c0;
++        const A: u64 = 0xd0a0_0000_0000_000a;
++        const B: u64 = 0xd070_0000_0000_0007;
 +        let every = [(A, 2, 0), (B, 2, 1)];
 +        assert_eq!(verdict(A, 10, &[], &every), Verdict::Run { n: 2, over: 0 });
 +        assert_eq!(verdict(A, 11, &[], &every), Verdict::Left { n: 2, over: 0 });
@@ -569,13 +569,13 @@ index a550bee..2b097ea 100644
 +        );
 +        assert_eq!(
 +            every_text(&every),
-+            "715da27a0501263f every 2 (frames that leave 0), 5ff1c28eb25904c0 every 2 (frames that leave 1)"
++            "d0a000000000000a every 2 (frames that leave 0), d070000000000007 every 2 (frames that leave 1)"
 +        );
 +    }
 +
      #[test]
      fn a_mark_names_its_compute_program() {
-         assert_eq!(hash_in_mark("compute 715da27a0501263f"), Some(0x715d_a27a_0501_263f));
+         assert_eq!(hash_in_mark("compute d0a000000000000a"), Some(0xd0a0_0000_0000_000a));
 diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
 index 325fa66..23a748f 100644
 --- a/crates/larp-gpu/src/pipeline/manifest.rs

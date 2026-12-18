@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 8343c1c65a30a4f3552056df9354509f8da96e69 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 02:06:00 +0000
-Subject: [PATCH] heapfeed, shadow: the fed graphics heap in place, by variable
- (F7)
+Subject: [PATCH 08/71] heapfeed, shadow: the fed graphics heap in place, by
+ variable (F7)
 
 Off unless LARP_F7_DIRECT_HEAP is set; it stands alone, LARP_F7_DIRECT
 need not be set. With it unset nothing changes beyond one load of the

@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 03dc6b50463dba29aa374385a777be217e71bdb5 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 06:42:56 +0000
-Subject: [PATCH 23/24] f7gputime, f7submit, rt: what a reading of the timer
+Subject: [PATCH 23/71] f7gputime, f7submit, rt: what a reading of the timer
  and the split found (F7)
 
 Four things a reading of f7.6's last four commits against vkd3d-proton
@@ -102,7 +102,7 @@ index d2842c1..fa120fb 100644
              return None;
          }
 diff --git a/crates/larp-gpu/src/f7gputime.rs b/crates/larp-gpu/src/f7gputime.rs
-index 316e617..63c1510 100644
+index ee9855e..ed570c9 100644
 --- a/crates/larp-gpu/src/f7gputime.rs
 +++ b/crates/larp-gpu/src/f7gputime.rs
 @@ -68,6 +68,36 @@
@@ -521,7 +521,7 @@ index c1e0360..b2fed32 100644
              sendprep::blocked();
              let settling = std::time::Instant::now();
 diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
-index c52b85a..723166a 100644
+index 006d7ed..826d092 100644
 --- a/crates/larp-gpu/src/rt.rs
 +++ b/crates/larp-gpu/src/rt.rs
 @@ -2358,7 +2358,8 @@ fn drop_walks() -> &'static DropWalks {

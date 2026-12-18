@@ -1,8 +1,8 @@
-From 2f45089b8b5b2d790f70ebef40ed90d1681b5084 Mon Sep 17 00:00:00 2001
+From a0f90782ac70b7370f4feddd46a3c5a843dae54a Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Wed, 16 Dec 2026 06:15:00 +0000
-Subject: [PATCH] loader: leave pages that are zero already unwritten when the
- title zeroes them (F7)
+Subject: [PATCH 01/71] loader: leave pages that are zero already unwritten
+ when the title zeroes them (F7)
 
 The title zeroes memory it has just been given with a clzero loop, and most
 of it it never writes again. Fresh pages are zero; writing zeros to them
@@ -683,3 +683,6 @@ index b77d385..8de26df 100644
 +        assert_eq!(unsafe { buf.add(2 * PAGE_LEN + 4088).read() }, 0);
 +    }
 +}
+-- 
+2.43.0
+

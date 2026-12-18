@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 3036849b3a2ccd0ed9ea8a82c94e79eadadfd280 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 07:53:31 +0000
-Subject: [PATCH 26/32] f7programs, draw, host: the card's record of a named
+Subject: [PATCH 26/71] f7programs, draw, host: the card's record of a named
  indirect dispatch read back, by variable (F7)
 
 LARP_F7_PROGRAM_INFO, as before; with it unset nothing changes (one read
@@ -82,7 +82,7 @@ index d7dde04..5e4e36e 100644
              self.observe_rr_dispatch(p);
          }
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index e9f9d76..cbdce19 100644
+index d76a591..8162f27 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -54,6 +54,24 @@

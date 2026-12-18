@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 44952fd1c92dd44ce15baec40e18aed3e39f5b95 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 02:13:00 +0000
-Subject: [PATCH] direct, shadow, backpressure: what a second reading found
- (F7)
+Subject: [PATCH 10/71] direct, shadow, backpressure: what a second reading
+ found (F7)
 
 Six changes to the memory used in place and the back-pressure, from a
 reading of patches 0005 to 0007 by someone who did not write them. None

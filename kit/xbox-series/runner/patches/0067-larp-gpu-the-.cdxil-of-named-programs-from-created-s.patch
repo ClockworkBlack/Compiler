@@ -1,7 +1,7 @@
-From a487a953ba9bb47f8a20a4aa98e17ad3e65cf5f4 Mon Sep 17 00:00:00 2001
+From 5dea656a6a863c713fadfc492e0d3d12db4fd0e7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 21:31:28 +0000
-Subject: [PATCH 3/5] larp-gpu: the .cdxil of named programs from
+Subject: [PATCH 67/71] larp-gpu: the .cdxil of named programs from
  created-shaders.bin at the replay listing (f7.21)
 
 With LARP_SHADER_SAVE and LARP_F7_SHADER_SAVE_ONLY set, pipeline/make.rs
@@ -40,7 +40,7 @@ index 7ac4add..75fc266 100644
  pub(crate) fn figures() -> Vec<(&'static str, u64)> {
      if !on() {
 diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
-index 30017bf..56b657b 100644
+index cf9e78d..4a32a14 100644
 --- a/crates/larp-gpu/src/f7bindva/pure.rs
 +++ b/crates/larp-gpu/src/f7bindva/pure.rs
 @@ -396,6 +396,23 @@ impl F721Ranges {
@@ -74,21 +74,21 @@ index 30017bf..56b657b 100644
 +
 +    #[test]
 +    fn f721_the_cache_line_counts_the_named_found() {
-+        let named = [0xb0da_cb40_e18d_eaeb, 0xdd30_0c5b_7ad5_fad2, 0xda2f_dff4_709c_3189];
-+        assert_eq!(f721_cache_saves(&named, &[0xda2f_dff4_709c_3189, 5]), (1, vec![named[0], named[1]]));
++        let named = [0xd0e0_0000_0000_000e, 0xd110_0000_0000_0011, 0xd100_0000_0000_0010];
++        assert_eq!(f721_cache_saves(&named, &[0xd100_0000_0000_0010, 5]), (1, vec![named[0], named[1]]));
 +        assert_eq!(
-+            f721_cache_saves_line(&named, &[0xda2f_dff4_709c_3189]),
-+            "shader save: from the cache: 1 of 3 named programs; not in created-shaders.bin: b0dacb40e18deaeb, \
-+             dd300c5b7ad5fad2"
++            f721_cache_saves_line(&named, &[0xd100_0000_0000_0010]),
++            "shader save: from the cache: 1 of 3 named programs; not in created-shaders.bin: d0e000000000000e, \
++             d110000000000011"
 +        );
 +        assert!(f721_cache_saves_line(&named, &named).ends_with("3 of 3 named programs; not in created-shaders.bin: none"));
 +    }
  }
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 6995aa4..181e74d 100644
+index 6677ffd..f7c6861 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -276,6 +276,16 @@ pub(crate) fn save_dir() -> Option<&'static std::path::Path> {
+@@ -277,6 +277,16 @@ pub(crate) fn save_dir() -> Option<&'static std::path::Path> {
      DIR.get_or_init(|| std::env::var_os("LARP_SHADER_SAVE").map(std::path::PathBuf::from)).as_deref()
  }
  

@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 0ff591f31e4f3531d903723e5770f1ccf1235e6a Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 06:29:21 +0000
-Subject: [PATCH 20/24] f7programs, draw, pipeline: what a named compute
+Subject: [PATCH 20/71] f7programs, draw, pipeline: what a named compute
  program is and is bound to, by variable (F7)
 
 LARP_F7_PROGRAM_INFO, off unless set. With it unset nothing changes: one
@@ -153,7 +153,7 @@ index 738df05..beeb48d 100644
              MESH => self.prepare_with(list, p, false),
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
 new file mode 100644
-index 0000000..a550bee
+index 0000000..793233e
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7programs.rs
 @@ -0,0 +1,1248 @@
@@ -1164,11 +1164,11 @@ index 0000000..a550bee
 +    #[test]
 +    fn info_takes_programs_by_hash_and_top() {
 +        let named = |named: &[u64], top: bool| Ok(Some(Info { named: named.to_vec(), top }));
-+        assert_eq!(parse_info(Some("715da27a0501263f")), named(&[0x715d_a27a_0501_263f], false));
++        assert_eq!(parse_info(Some("d0a000000000000a")), named(&[0xd0a0_0000_0000_000a], false));
 +        // Any case, spaces, an empty place, a program named twice, and top among them.
 +        assert_eq!(
-+            parse_info(Some(" 715DA27A0501263F, 5ff1c28eb25904c0,,715da27a0501263f , Top ")),
-+            named(&[0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0], true)
++            parse_info(Some(" D0A000000000000A, d070000000000007,,d0a000000000000a , Top ")),
++            named(&[0xd0a0_0000_0000_000a, 0xd070_0000_0000_0007], true)
 +        );
 +        assert_eq!(parse_info(Some("top")), named(&[], true));
 +        // Sixteen digits that are all decimal are a hash.
@@ -1177,8 +1177,8 @@ index 0000000..a550bee
 +
 +    #[test]
 +    fn info_refuses_what_it_does_not_understand() {
-+        for bad in ["1", "on", "all", "715da27a0501263", "715da27a0501263ff", "715da27a0501263g", "+15da27a0501263f",
-+            "715da27a0501263f;5ff1c28eb25904c0", "715da27a0501263f:2", ",", "0x715da27a0501263f", "top,1"]
++        for bad in ["1", "on", "all", "d0a000000000000", "d0a000000000000af", "d0a000000000000g", "+0a000000000000a",
++            "d0a000000000000a;d070000000000007", "d0a000000000000a:2", ",", "0xd0a000000000000a", "top,1"]
 +        {
 +            assert!(parse_info(Some(bad)).is_err(), "{bad:?}");
 +        }
@@ -1186,10 +1186,10 @@ index 0000000..a550bee
 +
 +    #[test]
 +    fn a_mark_names_its_compute_program() {
-+        assert_eq!(hash_in_mark("compute 715da27a0501263f"), Some(0x715d_a27a_0501_263f));
-+        assert_eq!(hash_in_mark("compute 715da27a0501263f (compute queue)"), Some(0x715d_a27a_0501_263f));
-+        assert_eq!(hash_in_mark("CS_Some_Name [compute 5ff1c28eb25904c0]"), Some(0x5ff1_c28e_b259_04c0));
-+        assert_eq!(hash_in_mark("CS_Some_Name [compute 5ff1c28eb25904c0] (compute queue)"), Some(0x5ff1_c28e_b259_04c0));
++        assert_eq!(hash_in_mark("compute d0a000000000000a"), Some(0xd0a0_0000_0000_000a));
++        assert_eq!(hash_in_mark("compute d0a000000000000a (compute queue)"), Some(0xd0a0_0000_0000_000a));
++        assert_eq!(hash_in_mark("CS_Some_Name [compute d070000000000007]"), Some(0xd070_0000_0000_0007));
++        assert_eq!(hash_in_mark("CS_Some_Name [compute d070000000000007] (compute queue)"), Some(0xd070_0000_0000_0007));
 +        for none in [
 +            "draws: vertex 0123456789abcdef + pixel 0123456789abcdef",
 +            "draws: mesh 0123456789abcdef + compute 0123456789abcdef",
@@ -1197,8 +1197,8 @@ index 0000000..a550bee
 +            "between lists (compute queue)",
 +            "mesh compute: something",
 +            "layer: uploads",
-+            "compute 715da27a0501263",
-+            "compute 715da27a0501263f0",
++            "compute d0a000000000000",
++            "compute d0a000000000000a0",
 +            "dispatches",
 +        ] {
 +            assert_eq!(hash_in_mark(none), None, "{none:?}");
@@ -1208,20 +1208,20 @@ index 0000000..a550bee
 +    #[test]
 +    fn top_takes_the_heaviest_compute_programs_of_a_report() {
 +        let ranked = [
-+            ("compute 715da27a0501263f", 350.0),
++            ("compute d0a000000000000a", 350.0),
 +            ("between lists", 345.0),
-+            ("compute 5ff1c28eb25904c0", 340.0),
++            ("compute d070000000000007", 340.0),
 +            ("mesh compute: x", 41.0),
 +            ("draws: vertex 0123456789abcdef + pixel 0123456789abcdef", 26.0),
-+            ("compute 715da27a0501263f (compute queue)", 20.0),
-+            ("compute 512416d975ace48b", 8.0),
++            ("compute d0a000000000000a (compute queue)", 20.0),
++            ("compute d040000000000004", 8.0),
 +            ("compute 00000000000000aa", 6.0),
 +            ("compute 00000000000000bb", 5.5),
 +            ("compute 00000000000000cc", 4.0),
 +        ];
 +        // Four at most, each once, none under the least ms a frame.
-+        assert_eq!(top_of(ranked.iter().copied()), [0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0, 0x5124_16d9_75ac_e48b, 0xaa]);
-+        assert_eq!(top_of(ranked[..3].iter().copied()), [0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0]);
++        assert_eq!(top_of(ranked.iter().copied()), [0xd0a0_0000_0000_000a, 0xd070_0000_0000_0007, 0xd040_0000_0000_0004, 0xaa]);
++        assert_eq!(top_of(ranked[..3].iter().copied()), [0xd0a0_0000_0000_000a, 0xd070_0000_0000_0007]);
 +        assert_eq!(top_of([("compute 00000000000000cc", 4.9)].into_iter()), [0u64; 0]);
 +    }
 +
@@ -1239,8 +1239,8 @@ index 0000000..a550bee
 +
 +    #[test]
 +    fn a_name_is_found_in_a_container_s_bytes() {
-+        let mut bytes = b"\x00\x01DXBCxx\x00ACS_NotAtAStart\x00\xffCS_x\x00CS_RayMiss_1a2b3c4d_Variant.pdb\x00CS_Later_Name".to_vec();
-+        assert_eq!(name_in(&bytes, b"CS_").as_deref(), Some("CS_RayMiss_1a2b3c4d_Variant"));
++        let mut bytes = b"\x00\x01DXBCxx\x00ACS_NotAtAStart\x00\xffCS_x\x00CS_ProgMiss_1a2b3c4d_Variant.pdb\x00CS_Later_Name".to_vec();
++        assert_eq!(name_in(&bytes, b"CS_").as_deref(), Some("CS_ProgMiss_1a2b3c4d_Variant"));
 +        assert_eq!(name_in(&bytes, b"PS_"), None);
 +        assert_eq!(name_in(b"CS_Short", b"CS_").as_deref(), Some("CS_Short"));
 +        assert_eq!(name_in(b"CS_Shor", b"CS_"), None);
@@ -1327,7 +1327,7 @@ index 0000000..a550bee
 +    fn facts() -> Facts {
 +        Facts {
 +            stage: "compute".to_owned(),
-+            hash: "715da27a0501263f".to_owned(),
++            hash: "d0a000000000000a".to_owned(),
 +            names: vec!["CS_Some_Program_0a1b2c3d (found in its bytes)".to_owned()],
 +            numthreads: Some([8, 8, 1]),
 +            said: Said::Direct { groups: [80, 46, 1], threads: None },
@@ -1346,7 +1346,7 @@ index 0000000..a550bee
 +    fn the_line_of_a_direct_dispatch() {
 +        assert_eq!(
 +            line(&facts()),
-+            "program info (LARP_F7_PROGRAM_INFO): compute 715da27a0501263f; name CS_Some_Program_0a1b2c3d (found in its \
++            "program info (LARP_F7_PROGRAM_INFO): compute d0a000000000000a; name CS_Some_Program_0a1b2c3d (found in its \
 +             bytes); numthreads 8x8x1; direct dispatch of 80x46x1 groups = 3680 groups, 235520 invocations; translation: \
 +             stores=images query_sites=no rt_miss=yes; console code: 5120 bytes, 1203 instructions; container: 9000 bytes, \
 +             parts DXIL 8000 RTS0 96; host container fnv1=af63bd4c8601b7be, 20480 bytes; bound by root slot: r0+8 SRV \
@@ -1378,7 +1378,7 @@ index 0000000..a550bee
 +        };
 +        assert_eq!(
 +            line(&f),
-+            "program info (LARP_F7_PROGRAM_INFO): compute 715da27a0501263f; no name in its container; numthreads 64x1x1; \
++            "program info (LARP_F7_PROGRAM_INFO): compute d0a000000000000a; no name in its container; numthreads 64x1x1; \
 +             indirect dispatch, executed as the title made it, not clamped: the record at 0x9a2dcfef0 reads 70000x1x1 \
 +             groups = 70000 groups, 4480000 invocations in title memory (the first of 1 of 12 bytes, no count buffer); \
 +             read by the card from host copy 41, shader writes to that copy wait to be copied back: the card's record \

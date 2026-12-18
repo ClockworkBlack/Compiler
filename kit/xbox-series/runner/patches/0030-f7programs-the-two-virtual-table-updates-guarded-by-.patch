@@ -1,40 +1,118 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d5c27ba99f41a278e2796998b00d401cd233fb1c Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 17 Dec 2026 08:23:53 +0000
-Subject: [PATCH 30/32] f7programs: the two virtual-table updates guarded by
+Subject: [PATCH 30/71] f7programs: the two virtual-table updates guarded by
  default, LARP_F7_GUARD_DISPATCH=0 off (F7)
 
-On the phone the indirect records of 715da27a0501263f
-(CS_Primary_UpdateVirtualTable) and 5ff1c28eb25904c0
-(CS_IrradianceCache_UpdateVirtualTable) asked for far more groups than any
-target holds: about 900 ms a frame each as made, 4 ms through the clamp,
+On the phone the indirect records of the two virtual-table updates (A and
+B) asked for far more groups than any target holds: about 900 ms a frame each as made, 4 ms through the clamp,
 with the picture unchanged (17 Dec 07:27 and 07:35 UTC). With the variable
 unset and nothing dropped, the two are guarded as if named; 0 runs them as
-made, and 1 or programs replace the default.
+made, and 1 or programs replace the default. The two are known by the
+digests of their hashes (f7digest.rs, FNV-1a of the 16 hex digits), so
+that the source names neither.
 ---
- crates/larp-gpu/src/f7programs.rs | 34 ++++++++++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+ crates/larp-gpu/src/f7digest.rs   | 44 +++++++++++++++++++++++++++++++
+ crates/larp-gpu/src/f7programs.rs | 40 +++++++++++++++++++++++++++-
+ crates/larp-gpu/src/lib.rs        |  2 ++
+ 3 files changed, 85 insertions(+), 1 deletion(-)
+ create mode 100644 crates/larp-gpu/src/f7digest.rs
 
+diff --git a/crates/larp-gpu/src/f7digest.rs b/crates/larp-gpu/src/f7digest.rs
+new file mode 100644
+index 0000000..105f176
+--- /dev/null
++++ b/crates/larp-gpu/src/f7digest.rs
+@@ -0,0 +1,44 @@
++//! F7: the digests by which the switches know title programs. A switch that
++//! picks a program by its hash, or by a part of its name, compares 64-bit
++//! FNV-1a digests, so that this source spells out no title program. A digest
++//! is not a secret, only not the name.
++
++/// The 64-bit FNV-1a digest of `bytes` (offset basis `cbf29ce484222325`,
++/// prime `100000001b3`).
++pub(crate) const fn f7_digest(bytes: &[u8]) -> u64 {
++    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
++    let mut i = 0;
++    while i < bytes.len() {
++        h ^= bytes[i] as u64;
++        h = h.wrapping_mul(0x0100_0000_01b3);
++        i += 1;
++    }
++    h
++}
++
++/// [`f7_digest`] of a program's hash as the log writes it: its 16 lowercase
++/// hex digits.
++pub(crate) const fn f7_hash_digest(hash: u64) -> u64 {
++    const DIGITS: &[u8; 16] = b"0123456789abcdef";
++    let mut text = [0u8; 16];
++    let mut i = 0;
++    while i < 16 {
++        text[i] = DIGITS[((hash >> (60 - 4 * i)) & 0xf) as usize];
++        i += 1;
++    }
++    f7_digest(&text)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f7_digest_is_fnv1a_of_the_bytes_and_of_a_hash_as_written() {
++        assert_eq!(f7_digest(b""), 0xcbf2_9ce4_8422_2325);
++        assert_eq!(f7_digest(b"a"), 0xaf63_dc4c_8601_ec8c);
++        assert_eq!(f7_digest(b"foobar"), 0x8594_4171_f739_67e8);
++        assert_eq!(f7_hash_digest(0x0123_4567_89ab_cdef), f7_digest(b"0123456789abcdef"));
++        assert_eq!(f7_hash_digest(0xa), f7_digest(b"000000000000000a"));
++    }
++}
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 29f673a..7e4d52c 100644
+index 2a93af7..2e8d80b 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -289,6 +289,14 @@ fn parse_drop(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
+@@ -146,6 +146,7 @@ use std::sync::{Mutex, OnceLock};
+ use std::time::{Duration, Instant};
+ 
+ use crate::descriptor::View;
++use crate::f7digest::f7_hash_digest;
+ use crate::object::This;
+ use crate::pipeline::host::{HostPipeline, Stage};
+ 
+@@ -289,6 +290,13 @@ fn parse_drop(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
      Ok(Some(drop))
  }
  
 +/// F7 (f7.8): the compute programs guarded when `LARP_F7_GUARD_DISPATCH` is
-+/// unset and nothing is dropped: `715da27a0501263f`
-+/// (CS_Primary_UpdateVirtualTable) and `5ff1c28eb25904c0`
-+/// (CS_IrradianceCache_UpdateVirtualTable), whose records ran away on the
-+/// phone (17 Dec 07:27 and 07:35 UTC: about 900 ms a frame each as made,
-+/// 4 ms guarded).
-+const DEFAULT_GUARDED: &[u64] = &[0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0];
++/// unset and nothing is dropped: the two virtual-table updates (A and B),
++/// whose records ran away on the phone (17 Dec 07:27 and 07:35 UTC: about
++/// 900 ms a frame each as made, 4 ms guarded). Known by the digests of
++/// their hashes ([`f7_hash_digest`]), so that the source names neither.
++const DEFAULT_GUARDED: &[u64] = &[0x57b4_14af_ff55_f542, 0x475e_6799_adc7_6630];
 +
  /// `LARP_F7_GUARD_DISPATCH` as it is written ([`parse_guard`]).
  #[derive(Debug, Clone, PartialEq, Eq)]
  enum Guard {
-@@ -534,7 +542,21 @@ fn init() -> Option<Set> {
+@@ -296,6 +304,9 @@ enum Guard {
+     All,
+     /// The programs named by hash, each once.
+     Named(Vec<u64>),
++    /// The default ([`DEFAULT_GUARDED`]): the programs whose hashes have
++    /// these digests ([`f7_hash_digest`]).
++    Digests(&'static [u64]),
+ }
+ 
+ impl Guard {
+@@ -303,6 +314,7 @@ impl Guard {
+         match self {
+             Self::All => true,
+             Self::Named(named) => named.contains(&hash),
++            Self::Digests(digests) => digests.contains(&f7_hash_digest(hash)),
+         }
+     }
+ }
+@@ -534,7 +546,20 @@ fn init() -> Option<Set> {
              Vec::new()
          }
      };
@@ -45,19 +123,18 @@ index 29f673a..7e4d52c 100644
 +        // the phone are guarded by default ([`DEFAULT_GUARDED`]); `0` turns it off.
 +        Ok(None) if guard_said.is_none() && every.is_empty() && drop.is_empty() => {
 +            tracing::info!(
-+                programs = %hashes(DEFAULT_GUARDED),
 +                "dispatch guard: by default (f7.8), the indirect dispatches of the two virtual-table updates \
-+                 (CS_Primary_UpdateVirtualTable, CS_IrradianceCache_UpdateVirtualTable) are executed from a clamped copy of \
-+                 their records: on the phone their records asked for far more groups than any target holds and each took \
++                 are executed from a clamped copy of their records: on the phone their records asked for far more \
++                 groups than any target holds and each took \
 +                 about 900 ms a frame, 4 ms guarded, with the picture unchanged. LARP_F7_GUARD_DISPATCH=0 runs them as made; \
 +                 setting it to 1 or to programs replaces this"
 +            );
-+            Some(Guard::Named(DEFAULT_GUARDED.to_vec()))
++            Some(Guard::Digests(DEFAULT_GUARDED))
 +        }
          Ok(asked) => asked,
          Err(why) => {
              tracing::warn!(
-@@ -545,7 +567,9 @@ fn init() -> Option<Set> {
+@@ -545,11 +570,14 @@ fn init() -> Option<Set> {
              None
          }
      };
@@ -67,21 +144,41 @@ index 29f673a..7e4d52c 100644
          Some(guard) => {
              let programs = match &guard {
                  Guard::All => "every title compute program".to_owned(),
-@@ -1978,6 +2002,14 @@ mod tests {
+                 Guard::Named(named) => hashes(named),
++                Guard::Digests(_) => "the two virtual-table updates".to_owned(),
+             };
+             tracing::info!(
+                 %programs,
+@@ -1978,6 +2006,16 @@ mod tests {
          }
      }
  
 +    #[test]
 +    fn f78_the_default_guard_names_the_two_virtual_table_updates() {
-+        let guard = Guard::Named(DEFAULT_GUARDED.to_vec());
-+        assert!(guard.takes(0x715d_a27a_0501_263f) && guard.takes(0x5ff1_c28e_b259_04c0));
-+        assert_eq!(DEFAULT_GUARDED.len(), 2);
-+        assert_eq!(hashes(DEFAULT_GUARDED), "715da27a0501263f,5ff1c28eb25904c0");
++        // The two programs' hashes are known here only by their digests.
++        assert_eq!(DEFAULT_GUARDED, [0x57b4_14af_ff55_f542, 0x475e_6799_adc7_6630]);
++        static STAND_IN: [u64; 1] = [f7_hash_digest(0x0123_4567_89ab_cdef)];
++        let guard = Guard::Digests(&STAND_IN);
++        assert!(guard.takes(0x0123_4567_89ab_cdef) && !guard.takes(0x0123_4567_89ab_cdee));
++        assert!(!Guard::Digests(DEFAULT_GUARDED).takes(0x0123_4567_89ab_cdef));
 +    }
 +
      #[test]
      fn guard_takes_every_program_or_those_named() {
          for off in [None, Some(""), Some("0"), Some("off"), Some("no")] {
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index fce7129..463aa8b 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -102,6 +102,8 @@ pub mod cardzones;
+ mod f7gputime;
+ /// F7: what a named compute program is and is bound to, by variable.
+ mod f7programs;
++/// F7: the digests by which switches know title programs, so that the source names none.
++mod f7digest;
+ /// F7: what writes title memory at named addresses, by variable.
+ mod f7who;
+ mod fillclose;
 -- 
 2.43.0
 

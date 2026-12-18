@@ -1,8 +1,8 @@
-From 4a4166b59de8c447270d267bcdcb52c1293bd5c9 Mon Sep 17 00:00:00 2001
+From c24408b3bcee407f7ed9e8deb84bb97829dc828e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 21:38:13 +0000
-Subject: [PATCH 4/5] larp-gpu: with no LARP_F7_SHADER_SAVE_ONLY, every program
- of created-shaders.bin saved in the background (f7.21)
+Subject: [PATCH 68/71] larp-gpu: with no LARP_F7_SHADER_SAVE_ONLY, every
+ program of created-shaders.bin saved in the background (f7.21)
 
 The cache save follows save_wanted as the rest of the save does
 (f7programs::cache_save): with LARP_SHADER_SAVE set and no
@@ -50,7 +50,7 @@ index 75fc266..cb515a6 100644
  /// (`crate::pipeline::make`): of the `named` programs, those `found` in
  /// `created-shaders.bin`.
 diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
-index 56b657b..d29001a 100644
+index 4a32a14..36a971a 100644
 --- a/crates/larp-gpu/src/f7bindva/pure.rs
 +++ b/crates/larp-gpu/src/f7bindva/pure.rs
 @@ -413,6 +413,53 @@ pub(crate) fn f721_cache_saves_line(named: &[u64], found: &[u64]) -> String {
@@ -114,7 +114,7 @@ index 56b657b..d29001a 100644
 +
 +    #[test]
 +    fn f721_the_cache_save_follows_the_save_choice() {
-+        static NAMED: [u64; 1] = [0xda2f_dff4_709c_3189];
++        static NAMED: [u64; 1] = [0xd100_0000_0000_0010];
 +        assert_eq!(cache_save_choice(false, Ok(None)), CacheSave::Nothing);
 +        assert_eq!(cache_save_choice(false, Ok(Some(&NAMED))), CacheSave::Nothing);
 +        assert_eq!(cache_save_choice(true, Ok(None)), CacheSave::All);
@@ -134,10 +134,10 @@ index 56b657b..d29001a 100644
 +    }
  }
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 181e74d..b968c12 100644
+index f7c6861..52e4fce 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -276,14 +276,18 @@ pub(crate) fn save_dir() -> Option<&'static std::path::Path> {
+@@ -277,14 +277,18 @@ pub(crate) fn save_dir() -> Option<&'static std::path::Path> {
      DIR.get_or_init(|| std::env::var_os("LARP_SHADER_SAVE").map(std::path::PathBuf::from)).as_deref()
  }
  
@@ -164,7 +164,7 @@ index 181e74d..b968c12 100644
  }
  
  /// F7 (f7.18 save): whether the program `hash` is saved: `LARP_SHADER_SAVE`
-@@ -522,14 +526,18 @@ impl SaveState {
+@@ -523,14 +527,18 @@ impl SaveState {
  }
  
  /// F7 (f7.18 save): writes one of a program's files.
@@ -186,7 +186,7 @@ index 181e74d..b968c12 100644
      }
  }
  
-@@ -539,10 +547,17 @@ fn save_file(dir: &std::path::Path, hash: &str, stage: &str, kind: SaveKind, byt
+@@ -540,10 +548,17 @@ fn save_file(dir: &std::path::Path, hash: &str, stage: &str, kind: SaveKind, byt
  /// `<hash>.<stage>.cdxil` once a run, and a manifest line where the program
  /// is new or its root signature first known. Nothing unless [`saving`].
  pub(crate) fn save_created(stage: &'static str, hash: &str, container: &[u8], root: Option<u64>) {
@@ -207,7 +207,7 @@ index 181e74d..b968c12 100644
      }
      let write = with_save(dir, |state| {
          let write = !container.is_empty() && state.book.first(SaveKind::Cdxil, h);
-@@ -552,9 +567,7 @@ pub(crate) fn save_created(stage: &'static str, hash: &str, container: &[u8], ro
+@@ -553,9 +568,7 @@ pub(crate) fn save_created(stage: &'static str, hash: &str, container: &[u8], ro
          }
          write
      });
