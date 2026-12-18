@@ -13,6 +13,7 @@
 | `patches/0008-tu-tie-each-shader-s-census-line-to-its-SPIR-V-module.patch` | Mesa `src/freedreno/vulkan`: patch 0007's name line for every stage and every way a pipeline gives its shader (a module, SPIR-V inline, or a module identifier), keyed by the first 8 bytes of the SPIR-V module's identifier, which VKD3D-Proton F7 build 7 prints beside its own shader hash. Logging only; **not run on a device** |
 | `patches/0009-tu-say-whether-each-compute-pipeline-s-shader-was-lo.patch` | Mesa `src/freedreno/vulkan`: for each compute pipeline, whether its shader came from memory, from Mesa's disk cache or from a compile (with the time); the disk cache's state at the first one; after a compile of 500 ms or more, waits for the disk write and checks the file is there. Logging, plus that wait; no cache key changes; **not run on a device** |
 | `patches/0012-tu-kgsl-wait-in-slices-and-read-the-retired-timestam.patch` | Mesa `src/freedreno/vulkan/tu_knl_kgsl.cc`: kernel waits on a timestamp in slices of `TU_F7_WAIT_SLICE_MS` (16 ms; 0 = stock), reading the retired timestamp after each, so a wake-up the kernel misses costs one slice, not seconds; each one found is a `missed wake:` line in `turnip-memory.log`. **Not run on a device** |
+| `patches/0013-tu-kgsl-read-KGSL-s-fault-report-at-a-device-loss-F7.patch` | Mesa `src/freedreno/vulkan/tu_knl_kgsl.cc`: creates each GPU context with KGSL's fault-info flag (`TU_F7_FAULT_INFO=0` leaves it out) and, at a device loss, writes `fault report:` lines to `turnip-memory.log`: each GPU page fault KGSL kept (address, read or write, kind, the buffer it falls in) or that there was none, and KGSL's reset status; also a `missed wake 5 s:` summary line. **Not run on a device** |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
 
@@ -261,3 +262,20 @@ The first 20 are written, then every 200th and any 500 ms or later. `TU_F7_WAIT_
 - the library holds `missed wake`, `TU_F7_WAIT_SLICE_MS` and `TU_F7_BARYCENTRIC`.
 
 Install it by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7wake1**. Leave `TU_F7_BARYCENTRIC` unset. **Not run on the phone.** Run 48, a push build without the pin, was cancelled.
+
+## Patch 0013: what the phone's driver says at a GPU crash (18 Dec, not run on the phone)
+
+**Why.** The 17:43 UTC run of 18 Dec ended in a device loss: one submit started and never finished, the waits returned an error about 2 s later, then `0x887A0005`. Nothing had run 250 ms or more in the two minutes before, so a fault or a hang at once is likelier than a slow submit [F7]. The app's logcat holds no line about it: KGSL writes hangs and page faults to the kernel log, which an app cannot read without root.
+
+**What KGSL offers without root** [doc: Samsung's Galaxy S25 KGSL source and Mesa's `msm_kgsl.h`]: a context created with `KGSL_CONTEXT_FAULT_INFO` keeps its GPU page faults (address, read or write, and whether the page was missing, forbidden, external or stalled), the last 5 s of them, at most 40. Once the context is invalid, `IOCTL_KGSL_GET_FAULT_REPORT` returns them to the app that owns it. A kernel that lacks the flag masks it off, so asking is safe.
+
+**What it does.**
+- Every context asks for fault info (`TU_F7_FAULT_INFO=0` gives the stock flags).
+- When a wait fails with a lost device, or KGSL's reset status says a reset happened, it writes `fault report:` lines once per context: KGSL's reset status by name (guilty or unknown); each page fault, up to 16, with its address, read or write, its kind and the live buffer it falls in (its size and offset), or the nearest buffer and how far away; or "no GPU page fault recorded", which means a hang or a fault of another kind, not a bad address; or why KGSL gave none.
+- Every 5 s with missed wake-ups it writes `missed wake 5 s:` with the catches, the late sum and maximum, and the part already late when the wait began (asked for by the frame-pacing session).
+
+**Checked at the desk** [doc, host build]: the file compiles with KGSL on and no new warning; the three calls follow the kernel's own sequence (number of types, counts, then entries).
+
+**What it can tell.** A page fault at an address inside a buffer points at an out-of-range read or write in a shader; one outside every buffer points at a freed or never-made buffer; no fault points at a hang (a shader that does not end, or a wait on the GPU). It cannot say which shader.
+
+**The pipelines stay.** The compiler is untouched, so the build pins F7spill1's ID like the others. This build is F7wake1 plus the fault report.
