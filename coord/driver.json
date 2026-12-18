@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T02:21Z",
+ "updated": "2026-12-18T17:23Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -419,7 +419,7 @@
   {
    "id": "speckle.run-barycentrics",
    "kind": "run",
-   "status": "ready",
+   "status": "testing",
    "owner": "owner",
    "order": 3,
    "title": "runner f7.18 (prerelease f7-runner-vodka-legacy-0.8.5-f7.18-run73, vodka-legacy.exe SHA-256 6d831e6e…3a09) and driver F7wake1: download Turnip-v27.0.0-20261215-r2-Banners-AIO-F7wake1.zip from prerelease f7-turnip-v27.0.0-20261215-r2-F7wake1-run49 (SHA-256 929d43f8…6083), GameNative Settings › Emulation › Driver Manager › Import ZIP, then the game's menu › Edit container › Graphics › Graphics Driver Version › Banners-AIO (all SoC) v27.0.0-20261215-r2-F7wake1 (keeps the pipelines; leave TU_F7_BARYCENTRIC unset); cool start: LARP_EMULATE_BARYCENTRICS=1 and LARP_F7_FSR_GUARD=count added (the guard only counts and keeps the warm start), all else as the 01:01 run (FSR on, groups:2048, PROGRAM_INFO and the eight-hash save kept, no mesh switches, --stream-budget 2500); screenshots near lights and of a wide view. First start cold once (the warm manifest re-keys for the barycentrics switch)",
@@ -430,6 +430,7 @@
    },
    "evidence": [
     "MRD106",
+    "MRD116",
     "MRL70",
     "MRL73",
     "MRO35",
@@ -437,8 +438,8 @@
     "WLD158"
    ],
    "expect": "'host device: barycentrics emulation emulated=true' in the log; the dots near lights go and the colours settle, at a GPU cost from geometry stages. f7.18's minute line counts the geometry stages made and refused (dropped draws). The guard's count says whether bad values reach FSR's colour input and motion vectors (not the final frame or the title's TAAU history); it counts NaN/Inf and also negative and over-65504 texels, so read the line's text, not just non-zero; about 0.1 ms a frame by the runner's estimate. Wrong if the dots stay: then speckle.run-leaveouts. F7wake1 is judged apart, from its 'missed wake:' lines (gpu.turnip-wake, the fps session's pace.missed-wake); this run's frame rate counts for neither",
-   "updated": "2026-12-18T02:21Z",
-   "next": "The fps session agrees F7wake1 rides here (it changes waits only, not the picture). If the dots go: speckle.run-driver-bary; if they stay: speckle.run-leaveouts"
+   "updated": "2026-12-18T17:23Z",
+   "next": "Ran 02:49 UTC (MRD116): emulated=true, 43 geometry stages, none refused, cool start, no loss, 2.1-2.6 fps. Waiting for the owner's picture verdict and screenshots; no FSR guard line in the log (was LARP_F7_FSR_GUARD=count set?)"
   },
   {
    "id": "speckle.turnip-bary",
@@ -487,11 +488,13 @@
    "evidence": [
     "MRD113",
     "MRD114",
-    "MRL72"
+    "MRD116",
+    "MRL72",
+    "MRL74"
    ],
    "expect": "missed wake: lines in turnip-memory.log, most 0.5 to 1.1 s late, no device loss from a wait without end, and the frame rate up by the late time where those waits were on the frame's path. Wrong if no line appears while slow waits still run past queue plus GPU time (then the retire itself is late)",
-   "next": "Published 18 Dec: prerelease f7-turnip-v27.0.0-20261215-r2-F7wake1-run49 (zip SHA-256 929d43f8…6083, meta tuBuildId 477940b5…, 0001-0012). Use it for the next run whatever else that run tests; TU_F7_BARYCENTRIC stays unset. TU_F7_WAIT_SLICE_MS=0 is the stock wait for an A/B",
-   "updated": "2026-12-18T02:14Z"
+   "next": "02:49 run (MRD116, MRL74): works as built; 20 missed wakes caught, no wait of 1 s or more (01:27: 26 of 33 late by 0.5 s+, one 410 s), no loss. Some retires reached memstore late (190-404 ms after the GPU finished), which no slice recovers. Keep it under every run; a cool A/B with TU_F7_WAIT_SLICE_MS=0 would measure the gain",
+   "updated": "2026-12-18T17:23Z"
   },
   {
    "id": "speckle.run-leaveouts",
