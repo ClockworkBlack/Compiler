@@ -395,7 +395,7 @@
     {
       "id": "speckle.rt-resolve-leave-out",
       "kind": "fix",
-      "status": "ready",
+      "status": "failed",
       "owner": "owner",
       "title": "LumeGX's leave-outs on a host without ray tracing: CS_RaytracingResolve_* (hit shading of stale hit buffers; 210 s of slow compiles on the phone) and the opaque SSR (CS_RayPrePass_Opaque_SSR, CS_ResolveScreenSpace_GBufferSSR), as LARP_F7_RT_RESOLVES=0 and LARP_F7_SSR=0 in f7.18, with the barycentric geometry stages counted",
       "evidence": [
@@ -403,13 +403,14 @@
         "WLD159"
       ],
       "expect": "Together with exact barycentrics, the window-lit floors are clean, as on LumeGX's RX 5700 XT (play60). Wrong if the dots stay with both off and barycentrics exact",
-      "updated": "2026-12-18T17:40Z",
+      "updated": "2026-12-18T20:35Z",
       "switch": {
         "name": "LARP_F7_RT_RESOLVES",
         "value": "0 (and LARP_F7_SSR=0)",
         "build": "f7.18"
       },
-      "note": "Next run (driver's order 4): f7.18 + LARP_EMULATE_BARYCENTRICS=1 + LARP_F7_RT_RESOLVES=0 + LARP_F7_SSR=0. Both leave-outs are runtime-only (warm start) and need neither FSR nor a cold start."
+      "note": "Next run (driver's order 4): f7.18 + LARP_EMULATE_BARYCENTRICS=1 + LARP_F7_RT_RESOLVES=0 + LARP_F7_SSR=0. Both leave-outs are runtime-only (warm start) and need neither FSR nor a cold start.",
+      "result": "Owner, 17:43 UTC 18 Dec run (f7.18, LARP_F7_RT_RESOLVES=0, LARP_F7_SSR=0, LARP_EMULATE_BARYCENTRICS=1, F7wake1): the speckle did not go away. The run ended in a device loss at 352 s (a submit that started and never finished; flights list not yet read)."
     },
     {
       "id": "other.build-f7-18",
