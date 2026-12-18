@@ -1,0 +1,351 @@
+From cb3f95bc3b84b7b10d044652b1eac729b9958b97 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 00:55:39 +0000
+Subject: [PATCH] f7programs: a named program's views read back whole, up to 1
+ KiB each, in a line of their own (F7)
+
+The 00:39 run of 18 Dec on f7.15: the Primary virtual-table record's x is
+0x1C00000 plus 256 times a counter, and no bound buffer is near 28 MiB;
+the allocators bind a 560-byte constant view and an 88-byte counter view,
+of which f7.15 read four words each. Each view is now copied whole up to
+1 KiB (its length and its copy's room, in whole words) into a 12 KiB
+read-back buffer; the summary line is as before, and each view of more
+than four words gets a line of every word in hex.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7programs.rs | 163 ++++++++++++++++++++++++------
+ 1 file changed, 131 insertions(+), 32 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 4d26555..9044683 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -79,7 +79,8 @@
+ //! the layer records, in the same list right after the dispatch, behind
+ //! one global barrier (`crate::barriers::Wait::CopyBefore`, which waits
+ //! for the dispatch's writes as a UAV barrier does), a copy of the first
+-//! [`VIEW_BYTES`] bytes (four words) of each buffer view the program's
++//! [`VIEW_BYTES`] bytes (four words; f7.17: the whole view up to
++//! [`WHOLE_BYTES`], [`bytes_read`]) of each buffer view the program's
+ //! used-resource list names (unordered access, shader resource and
+ //! constant views, by root slot as the line lists them; at most
+ //! [`WORDS_SAID`]; texture views are left out) from the host copy the card
+@@ -194,6 +195,12 @@ const BACK_BYTES: u64 = 256;
+ /// first four words, each view at its place times these in the buffer.
+ const VIEW_BYTES: u64 = 16;
+ const _: () = assert!(VIEW_BYTES * WORDS_SAID as u64 <= BACK_BYTES);
++/// F7 (f7.17 whole views): the bytes a views read-back copies of a view at
++/// most, the whole of one up to this (the 00:39 run of 18 Dec: the
++/// allocators' constant view is 560 bytes, their counters 88), and the
++/// views read-back buffer: every view's place at most these.
++const WHOLE_BYTES: u64 = 1024;
++const VIEWS_BACK_BYTES: u64 = WHOLE_BYTES * WORDS_SAID as u64;
+ 
+ /// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
+ #[derive(Debug, Clone, PartialEq, Eq, Default)]
+@@ -1786,13 +1793,18 @@ fn not_read_back(why: &'static str) {
+ /// A read-back buffer of [`BACK_BYTES`] in the read-back heap, in the
+ /// copy destination's state for good.
+ fn back_buffer() -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource> {
++    back_buffer_of(BACK_BYTES)
++}
++
++/// A read-back buffer of `width` bytes, as [`back_buffer`].
++fn back_buffer_of(width: u64) -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource> {
+     use windows::Win32::Graphics::Direct3D12::*;
+     use windows::Win32::Graphics::Dxgi::Common::DXGI_SAMPLE_DESC;
+     let device = &crate::host::host()?.device;
+     let heap = D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_READBACK, ..Default::default() };
+     let desc = D3D12_RESOURCE_DESC {
+         Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+-        Width: BACK_BYTES,
++        Width: width,
+         Height: 1,
+         DepthOrArraySize: 1,
+         MipLevels: 1,
+@@ -2050,7 +2062,11 @@ fn views_of(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<ToView> {
+ /// buffer, as the bind finds it: a table's buffer view's copy by its whole
+ /// buffer (`crate::descriptor::host::buffer_copy`), else what the draw
+ /// state's memo answers (the fed heap's copy, else `crate::shadow::find`'s).
+-fn view_copy(at: u64, len: u64, view: Option<&View>) -> Result<(std::sync::Arc<crate::shadow::Shadow>, u64), &'static str> {
++fn view_copy(
++    at: u64,
++    len: u64,
++    view: Option<&View>,
++) -> Result<(std::sync::Arc<crate::shadow::Shadow>, u64, u64), &'static str> {
+     if crate::shadow::in_null_page(at) {
+         return Err(VIEW_NULL);
+     }
+@@ -2071,7 +2087,17 @@ fn view_copy(at: u64, len: u64, view: Option<&View>) -> Result<(std::sync::Arc<c
+     if offset.checked_add(VIEW_BYTES).is_none_or(|end| end > width) {
+         return Err(VIEW_PAST_END);
+     }
+-    Ok((copy, offset))
++    // f7.17: the whole view up to [`WHOLE_BYTES`], inside its copy.
++    Ok((copy, offset, bytes_read(len, width - offset)))
++}
++
++/// F7 (f7.17 whole views): the bytes a views read-back copies of a view of
++/// `len` bytes (1: a root view, whose length is not known) with `room`
++/// bytes of its copy from its first: the whole view up to [`WHOLE_BYTES`]
++/// and the room, in whole words, and never under [`VIEW_BYTES`] (the room
++/// holds those, `view_copy` checks).
++fn bytes_read(len: u64, room: u64) -> u64 {
++    (len.min(WHOLE_BYTES).min(room) & !3).max(VIEW_BYTES)
+ }
+ 
+ /// A view as a views read-back's line says it ([`views_text`]): where it
+@@ -2083,6 +2109,22 @@ pub(crate) struct ViewSaid {
+     pub(crate) label: String,
+     pub(crate) at: Option<u64>,
+     pub(crate) words: Result<[u32; 4], &'static str>,
++    /// F7 (f7.17): every word read where the view is more than four
++    /// ([`whole_text`]); empty otherwise.
++    pub(crate) whole: Vec<u32>,
++}
++
++/// F7 (f7.17 whole views): a view's every word read back, as its own line
++/// says them after "view ": `<label> at <address>, <n> bytes: w0 w1 ...`,
++/// in hex.
++pub(crate) fn whole_text(v: &ViewSaid) -> String {
++    let mut text = v.label.clone();
++    if let Some(at) = v.at {
++        let _ = write!(text, " at {at:#x}");
++    }
++    let words: Vec<String> = v.whole.iter().map(|w| format!("{w:#x}")).collect();
++    let _ = write!(text, ", {} bytes: {}", 4 * v.whole.len(), words.join(" "));
++    text
+ }
+ 
+ /// What a views read-back says, after "views read back after the
+@@ -2110,11 +2152,18 @@ pub(crate) fn views_text(views: &[ViewSaid]) -> String {
+     said.join("; ")
+ }
+ 
+-/// The four little-endian words a views read-back copied into its place
+-/// `place` of `bytes` ([`VIEW_BYTES`] each); 0 for any past the end.
+-fn view_words(bytes: &[u8], place: usize) -> [u32; 4] {
++/// The little-endian words a views read-back copied into its place
++/// `place` of `bytes` ([`WHOLE_BYTES`] each, f7.17), `n` bytes of them; 0
++/// for any past the end.
++fn view_words_of(bytes: &[u8], place: usize, n: usize) -> Vec<u32> {
+     let word = |at: usize| bytes.get(at..at + 4).map_or(0, |w| u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
+-    std::array::from_fn(|i| word(place * VIEW_BYTES as usize + 4 * i))
++    (0..n / 4).map(|i| word(place * WHOLE_BYTES as usize + 4 * i)).collect()
++}
++
++/// The first four words of the place `place` ([`view_words_of`]).
++fn view_words(bytes: &[u8], place: usize) -> [u32; 4] {
++    let words = view_words_of(bytes, place, VIEW_BYTES as usize);
++    std::array::from_fn(|i| words[i])
+ }
+ 
+ /// A read-back of a named program's views recorded into a list
+@@ -2126,7 +2175,7 @@ pub(crate) struct ViewsBack {
+     buffer: windows::Win32::Graphics::Direct3D12::ID3D12Resource,
+     /// Each view in the line's order: its label, its title address, and its
+     /// place in the read-back buffer, or why it is not read.
+-    views: Vec<(String, Option<u64>, Result<usize, &'static str>)>,
++    views: Vec<(String, Option<u64>, Result<(usize, u64), &'static str>)>,
+     /// The host copies read from, held until the list has run or is let go.
+     _sources: Vec<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
+     /// The count of presents when it was recorded, and whether the dispatch
+@@ -2197,12 +2246,13 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+     }
+     let frame = crate::queue::presented();
+     let mut views = Vec::new();
+-    let mut copies: Vec<(std::sync::Arc<crate::shadow::Shadow>, u64)> = Vec::new();
++    let mut copies: Vec<(std::sync::Arc<crate::shadow::Shadow>, u64, u64)> = Vec::new();
+     for v in views_of(stage, root) {
+         let at = v.place.as_ref().ok().map(|p| p.0);
+         let place = v.place.and_then(|(at, len, view)| view_copy(at, len, view.as_ref())).map(|copy| {
++            let bytes = copy.2;
+             copies.push(copy);
+-            copies.len() - 1
++            (copies.len() - 1, bytes)
+         });
+         views.push((v.label, at, place));
+     }
+@@ -2213,7 +2263,7 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+         // Nothing to copy: said now, with why each is not read.
+         let said: Vec<ViewSaid> = views
+             .into_iter()
+-            .map(|(label, at, place)| ViewSaid { label, at, words: place.map(|_| [0; 4]) })
++            .map(|(label, at, place)| ViewSaid { label, at, words: place.map(|_| [0; 4]), whole: Vec::new() })
+             .collect();
+         say_views(due, &said, frame, indirect);
+         return;
+@@ -2225,7 +2275,7 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+             return;
+         }
+         if seen.views.is_none() {
+-            seen.views = back_buffer();
++            seen.views = back_buffer_of(VIEWS_BACK_BYTES);
+         }
+         let Some(buffer) = seen.views.clone() else {
+             drop(all);
+@@ -2240,12 +2290,12 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+         hash: due,
+         buffer,
+         views,
+-        _sources: copies.iter().map(|(copy, _)| copy.buffer.clone()).collect(),
++        _sources: copies.iter().map(|(copy, _, _)| copy.buffer.clone()).collect(),
+         frame,
+         indirect,
+         landed: false,
+     };
+-    for (copy, _) in &copies {
++    for (copy, _, _) in &copies {
+         list.legacy_buffer_use(&copy.buffer, crate::askwhy::Who::CopySource);
+     }
+     // The dispatch's writes (and what the list wrote before), then the copies, then what follows.
+@@ -2254,10 +2304,11 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+     // SAFETY: an open list; the read-back buffer (held by `back`, which the
+     // list holds until it has run) and the host copies (held by `back` too)
+     // are live, and every range lies inside its buffer (`view_copy`, and
+-    // [`WORDS_SAID`] places fit [`BACK_BYTES`]).
++    // [`WORDS_SAID`] places of at most [`WHOLE_BYTES`] fit
++    // [`VIEWS_BACK_BYTES`]).
+     unsafe {
+-        for (place, (copy, offset)) in copies.iter().enumerate() {
+-            list.list.CopyBufferRegion(&back.buffer, place as u64 * VIEW_BYTES, &copy.buffer, *offset, VIEW_BYTES);
++        for (place, (copy, offset, bytes)) in copies.iter().enumerate() {
++            list.list.CopyBufferRegion(&back.buffer, place as u64 * WHOLE_BYTES, &copy.buffer, *offset, *bytes);
+         }
+     }
+     crate::barriers::wait(list, crate::barriers::Wait::CopyAfter);
+@@ -2267,16 +2318,16 @@ pub(crate) fn views_back(list: &crate::host::HostList, stage: &Stage, root: &dyn
+ /// The views read-backs of a list that has run (`crate::host`
+ /// `read_backs`): each said in one line.
+ pub(crate) fn views_landed(backs: Vec<ViewsBack>) {
+-    const BYTES: usize = (VIEW_BYTES as usize) * WORDS_SAID;
++    const BYTES: usize = VIEWS_BACK_BYTES as usize;
+     for mut back in backs {
+         back.landed = true;
+         let mut data = std::ptr::null_mut();
+         let range = windows::Win32::Graphics::Direct3D12::D3D12_RANGE { Begin: 0, End: BYTES };
+         // SAFETY: a read-back buffer of ours that the list's run wrote; the
+         // read stays inside the range mapped.
+-        let bytes: Option<[u8; BYTES]> = unsafe {
++        let bytes: Option<Vec<u8>> = unsafe {
+             if back.buffer.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
+-                let mut bytes = [0u8; BYTES];
++                let mut bytes = vec![0u8; BYTES];
+                 std::ptr::copy_nonoverlapping(data.cast::<u8>().cast_const(), bytes.as_mut_ptr(), bytes.len());
+                 back.buffer.Unmap(0, Some(&windows::Win32::Graphics::Direct3D12::D3D12_RANGE::default()));
+                 Some(bytes)
+@@ -2294,10 +2345,25 @@ pub(crate) fn views_landed(backs: Vec<ViewsBack>) {
+             .map(|(label, at, place)| ViewSaid {
+                 label: label.clone(),
+                 at: *at,
+-                words: place.map(|place| view_words(&bytes, place)),
++                words: place.map(|(place, _)| view_words(&bytes, place)),
++                whole: match place {
++                    Ok((place, n)) if *n > VIEW_BYTES => view_words_of(&bytes, *place, *n as usize),
++                    _ => Vec::new(),
++                },
+             })
+             .collect();
+         say_views(back.hash, &said, back.frame, back.indirect);
++        // F7 (f7.17 whole views): each view of more than four words, whole up to
++        // `WHOLE_BYTES`, in a line of its own.
++        for v in said.iter().filter(|v| !v.whole.is_empty()) {
++            tracing::info!(
++                "program info (LARP_F7_PROGRAM_INFO): {:016x} view {} (frame {}; read back after the dispatch, \
++                 whole up to {WHOLE_BYTES} bytes)",
++                back.hash,
++                whole_text(v),
++                back.frame,
++            );
++        }
+     }
+ }
+ 
+@@ -2587,9 +2653,9 @@ mod tests {
+     fn f715_a_views_read_back_says_each_view_s_four_words_in_hex() {
+         let views = [
+             // A table's UAV: a counter and an indirect record of about 28 million groups.
+-            ViewSaid { label: "r2+0 UAV".to_owned(), at: Some(0x2_0000_1000), words: Ok([3, 0x1a8_0000, 1, 1]) },
++            ViewSaid { label: "r2+0 UAV".to_owned(), at: Some(0x2_0000_1000), words: Ok([3, 0x1a8_0000, 1, 1]), whole: Vec::new() },
+             // A root view.
+-            ViewSaid { label: "r0 root CBV".to_owned(), at: Some(0x7ff0_0040), words: Ok([0, 0xffff_ffff, 0x10, 0]) },
++            ViewSaid { label: "r0 root CBV".to_owned(), at: Some(0x7ff0_0040), words: Ok([0, 0xffff_ffff, 0x10, 0]), whole: Vec::new() },
+         ];
+         assert_eq!(
+             views_text(&views),
+@@ -2600,9 +2666,9 @@ mod tests {
+     #[test]
+     fn f715_a_view_with_no_host_copy_says_why_it_is_not_read() {
+         let views = [
+-            ViewSaid { label: "r1+3 SRV".to_owned(), at: Some(0x10_0000), words: Err(VIEW_NO_COPY) },
+-            ViewSaid { label: "r4+0 UAV".to_owned(), at: None, words: Err(VIEW_NO_TABLE) },
+-            ViewSaid { label: "r5 root UAV".to_owned(), at: Some(0x100), words: Err(VIEW_NULL) },
++            ViewSaid { label: "r1+3 SRV".to_owned(), at: Some(0x10_0000), words: Err(VIEW_NO_COPY), whole: Vec::new() },
++            ViewSaid { label: "r4+0 UAV".to_owned(), at: None, words: Err(VIEW_NO_TABLE), whole: Vec::new() },
++            ViewSaid { label: "r5 root UAV".to_owned(), at: Some(0x100), words: Err(VIEW_NULL), whole: Vec::new() },
+         ];
+         assert_eq!(
+             views_text(&views),
+@@ -2614,12 +2680,17 @@ mod tests {
+ 
+     #[test]
+     fn f715_a_views_read_back_is_read_as_four_words_a_view() {
+-        let mut bytes = [0u8; VIEW_BYTES as usize * WORDS_SAID];
+-        for (i, w) in [1u32, 2, 3, 4, 0x1a8_0000, 6, 7, 8].iter().enumerate() {
+-            bytes[4 * i..4 * i + 4].copy_from_slice(&w.to_le_bytes());
++        // f7.17: each view's place is [`WHOLE_BYTES`] wide.
++        let mut bytes = vec![0u8; VIEWS_BACK_BYTES as usize];
++        let put = |bytes: &mut Vec<u8>, at: usize, w: u32| bytes[at..at + 4].copy_from_slice(&w.to_le_bytes());
++        for (i, w) in [1u32, 2, 3, 4].iter().enumerate() {
++            put(&mut bytes, 4 * i, *w);
+         }
+-        let last = (WORDS_SAID - 1) * VIEW_BYTES as usize;
+-        bytes[last..last + 4].copy_from_slice(&9u32.to_le_bytes());
++        for (i, w) in [0x1a8_0000u32, 6, 7, 8].iter().enumerate() {
++            put(&mut bytes, WHOLE_BYTES as usize + 4 * i, *w);
++        }
++        let last = (WORDS_SAID - 1) * WHOLE_BYTES as usize;
++        put(&mut bytes, last, 9);
+         assert_eq!(view_words(&bytes, 0), [1, 2, 3, 4]);
+         assert_eq!(view_words(&bytes, 1), [0x1a8_0000, 6, 7, 8]);
+         assert_eq!(view_words(&bytes, WORDS_SAID - 1), [9, 0, 0, 0]);
+@@ -2627,6 +2698,34 @@ mod tests {
+         assert_eq!(view_words(&bytes, WORDS_SAID), [0; 4]);
+         // Every view's place fits the read-back buffer.
+         assert!(VIEW_BYTES * WORDS_SAID as u64 <= BACK_BYTES && VIEW_BYTES == 16);
++        assert!(WHOLE_BYTES * WORDS_SAID as u64 <= VIEWS_BACK_BYTES);
++    }
++
++    #[test]
++    fn f717_a_view_is_read_whole_up_to_a_kib() {
++        // The allocators' constant view (560 bytes), their counters (88), a
++        // root view (length not known), a big buffer, a view near its copy's end.
++        assert_eq!(bytes_read(560, 1 << 20), 560);
++        assert_eq!(bytes_read(88, 1 << 20), 88);
++        assert_eq!(bytes_read(1, 1 << 20), 16);
++        assert_eq!(bytes_read(28 << 20, 1 << 30), 1024);
++        assert_eq!(bytes_read(560, 100), 100);
++        assert_eq!(bytes_read(562, 1 << 20), 560);
++        let mut bytes = vec![0u8; VIEWS_BACK_BYTES as usize];
++        for i in 0..140u32 {
++            let at = WHOLE_BYTES as usize + 4 * i as usize;
++            bytes[at..at + 4].copy_from_slice(&(0x1c0_0000 + i).to_le_bytes());
++        }
++        let words = view_words_of(&bytes, 1, 560);
++        assert_eq!(words.len(), 140);
++        assert_eq!((words[0], words[139]), (0x1c0_0000, 0x1c0_008b));
++        let v = ViewSaid {
++            label: "r1+16 CBV".to_owned(),
++            at: Some(0x9_a2dc_fba0),
++            words: Ok([0, 0x4282_0000, 0x3f00_0000, 0x3c23_d70a]),
++            whole: vec![0, 0x1c0_0000, 0x100],
++        };
++        assert_eq!(whole_text(&v), "r1+16 CBV at 0x9a2dcfba0, 12 bytes: 0x0 0x1c00000 0x100");
+     }
+ 
+     #[test]
+-- 
+2.43.0
+

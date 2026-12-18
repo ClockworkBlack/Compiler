@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:49Z",
+ "updated": "2026-12-18T00:54Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -168,8 +168,8 @@
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
    "order": 3,
-   "updated": "2026-12-18T00:49Z",
-   "next": "00:39 UTC: LARP_F7_MESH_COMPACT was not in the launch environment (no mesh switch at all). Again, on f7.15, unplugged and charged first (00:39 charged during the run: status 3 at 121 s); the groups cut rides on it"
+   "updated": "2026-12-18T00:51Z",
+   "next": "00:39 UTC: LARP_F7_MESH_COMPACT was not in the launch environment (no mesh switch at all). Again, on f7.15, unplugged and charged first (00:39 charged during the run: status 3 at 121 s); the groups cut rides on it. GameNative F7 1.4.28 (fps session, run 133, 0113: thread waits, log only) may be installed over 1.4.27 first; check the LARP_F7_* variables are still in Edit container › Environment"
   },
   {
    "id": "gpu.run-cull",
@@ -247,12 +247,15 @@
    "title": "The Primary allocator generator writes about 28 MiB (0x1C00000) plus 256 per entry of a small counter (31-1,955) into a type-2 dispatch record: an offset where the console yields a count, or a base the translation gets wrong. Its code shows which",
    "evidence": [
     "MRD101",
+    "MRD102",
     "MRD98",
     "MRL64",
-    "MRL66"
+    "MRL66",
+    "MRL67"
    ],
    "expect": "The translated code adds a base (root constant, buffer address or size) of 0x1C00000 and multiplies the counter by 256; wrong if x is computed from the counter alone (then the counter's own meaning)",
-   "updated": "2026-12-18T00:49Z"
+   "updated": "2026-12-18T00:54Z",
+   "next": "00:39 logs: no ~28 MiB buffer is bound and no view starts at 0x1C00000 (MRD102); the base is in the allocators' 560-byte CBV (likeliest), the counter buffer's other 18 words, root constants or a literal (MRL67). f7.16 (run 63) prints the root constants; asked for the whole CBV and counter buffer in hex too (MRO32). LARP_SHADER_SAVE stays off without the owner's word"
   },
   {
    "id": "speckle.run-generators",
@@ -333,7 +336,8 @@
     "MRD101"
    ],
    "expect": "The dots near lights thin out or go, the two cost well under 1 ms; wrong if the dots stay (then the table's contents, not the amount) or holes appear (too few groups). Judged apart from the compact: dots are the cut's, missing shapes the compact's",
-   "updated": "2026-12-18T00:49Z"
+   "updated": "2026-12-18T00:51Z",
+   "next": "Runner read f7.15's code (00:50 UTC): groups:2048 is taken as written for both programs, min(record x, 2048) on the card, one part, unseen by the guard; each program's first converted dispatch writes a 'converted' line with the cap (a 'not converted' warning names its reason). Use f7.16 in place of f7.15 if it is published and checked before the run (same arm)"
   }
  ]
 }
