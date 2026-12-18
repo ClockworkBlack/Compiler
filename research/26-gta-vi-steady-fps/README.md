@@ -192,7 +192,7 @@ The source pool has nothing newer on any project named here: its digest lists no
 1. P1 on every run from now on (it rides on the generators run, the driver's run 3).
 2. P3 and P9, as the 23:42 run put the wall on the GPU (Q1's update): the driver session checks the F7mem tree first.
 3. P2 once, in a run of its own (the driver's run 6, `gpu.run-perfetto`), during a minute in the world of a cool start.
-4. P4: patch 0113 (1.4.28) is written and checked at the desk; the driver session reviews it before any build.
+4. P4: patch 0113 (1.4.28) is written, checked at the desk and approved by the driver session; it rides on the next GameNative F7 build needed for another reason.
 5. P5's file listing, on a run that already needs the owner's hands; then a FEX patch if the file is missing.
 6. P7 and P8 only if P2, P4 and P5 leave the gap unexplained.
 7. P6 when frames are short.

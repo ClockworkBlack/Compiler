@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T00:30Z",
+ "updated": "2026-12-18T00:36Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -94,8 +94,8 @@
     "MRD90"
    ],
    "expect": "On the phone the waits read numbers, as 0076 already reads /proc/<tid>/schedstat of Wine's threads; wrong if run and wait read null while top fills (PMO6)",
-   "updated": "2026-12-18T00:26Z",
-   "next": "Driver session: review kit/gamenative/patches/0113 (1.4.28) before any build; checked at the desk: 14 F7MathTest tests, a stand-in type check, a 40 s Linux run",
+   "updated": "2026-12-18T00:36Z",
+   "next": "Approved by the driver session (00:12 UTC) as 0113 / 1.4.28 / versionCode 57, with its two fixes in (the process's faults from /proc/<pid>/stat; f7-run.md names the game's process). It rides on the next GameNative F7 build needed for another reason; the driver session merges it then",
    "switch": {
     "name": "F7_RUNLOG_WATCH",
     "value": "title-main,larp-list,larp-submit",

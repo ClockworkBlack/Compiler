@@ -1,4 +1,4 @@
-From 28adc4e0f69873e59281b64bd6ba25827d6462e1 Mon Sep 17 00:00:00 2001
+From 0235d733fc9036b85d0a5b656ebba24548d0e3e1 Mon Sep 17 00:00:00 2001
 From: f7-kit <f7-kit@users.noreply.github.com>
 Date: Fri, 18 Dec 2026 00:20:00 +0000
 Subject: [PATCH] F7: the run log says how long the game's threads wait, and on
@@ -18,8 +18,13 @@ busiest threads and the followed ones:
              wait) and stat (field 3, the state: D is uninterruptible
              sleep, most often a read from storage or swap; field 12,
              major page faults)
-  majflt     the whole process's major page faults in that second
+  majflt     the game's process's major page faults in that second, from
+             /proc/<pid>/stat (so threads that exited count too; the sum
+             over live threads if that cannot be read)
   d_threads  how many of its threads were in D state
+
+Both cover the game's process only, not wineserver or Wine's other
+processes; f7-run.md says so.
 
 Followed threads are named by F7_RUNLOG_WATCH, comma-separated name
 prefixes, taken out of the game's environment like F7_RUNLOG. Unset, it
@@ -38,15 +43,18 @@ it uses, then run for 40 s on Linux against a stand-in game (eight busy
 threads on four cores and one reading a file dropped from the cache):
 each busy thread read about 48 % run and 50 % wait, the followed
 title-main and larp-list-1 were listed, the reader's faults matched the
-process's, and F7_RUNLOG and F7_RUNLOG_WATCH left the environment. Not
-built; not run on the phone.
+process's, and F7_RUNLOG and F7_RUNLOG_WATCH left the environment. A
+second stand-in, whose only faults come from threads that live a fraction
+of a second, read 160 major faults in 26 s for the process and none in
+any live thread's row. Reviewed by the driver session (18 Dec); its two
+fixes are in. Not built; not run on the phone.
 ---
  app/build.gradle.kts                          |   4 +-
  app/src/main/java/app/gamenative/f7/F7Math.kt |  78 ++++++-
- app/src/main/java/app/gamenative/f7/F7Run.kt  | 191 +++++++++++++++++-
+ app/src/main/java/app/gamenative/f7/F7Run.kt  | 200 +++++++++++++++++-
  .../main/java/app/gamenative/f7/F7Tests.kt    |   2 +-
  .../test/java/app/gamenative/f7/F7MathTest.kt |  53 +++++
- 5 files changed, 311 insertions(+), 17 deletions(-)
+ 5 files changed, 320 insertions(+), 17 deletions(-)
 
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
 index 28a5d9a..aeb6059 100644
@@ -173,22 +181,23 @@ index fc610cf..33103dc 100644
      fun parseCpuList(text: String): List<Int> {
          val out = ArrayList<Int>()
 diff --git a/app/src/main/java/app/gamenative/f7/F7Run.kt b/app/src/main/java/app/gamenative/f7/F7Run.kt
-index 08441ec..e92f8f6 100644
+index 08441ec..eef8ac0 100644
 --- a/app/src/main/java/app/gamenative/f7/F7Run.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7Run.kt
-@@ -31,6 +31,11 @@ import app.gamenative.powercontrol.PowerManager as GamePower
+@@ -31,6 +31,12 @@ import app.gamenative.powercontrol.PowerManager as GamePower
   * the core each one last ran on. Every 30 s it adds a summary, also as an `F7 run` line of
   * the launch trace, and at the end a verdict, also written as text to f7-run.md.
   *
 + * For the busiest threads and the followed ones (F7_RUNLOG_WATCH, by default the runner's
 + * title-main and larp-list or larp-submit threads) each second also records the share of the
 + * second it ran and the share it waited for a core (/proc/<tid>/schedstat), its state, and its
-+ * major page faults; for the whole process, the major faults and the threads in D state.
++ * major page faults; for the game's process (not Wine's other processes), its major faults,
++ * exited threads included, and its threads in D state.
 + *
   * With adpfOn or adpfAb it also opens a performance hint session over the game's busiest
   * threads, which belong to Wine's processes, not to this one. Android 16 accepts threads of
   * the same app's other processes; whether this phone does, and whether anything moves, is
-@@ -53,7 +58,7 @@ object F7Run {
+@@ -53,7 +59,7 @@ object F7Run {
      private const val LOG_NAME = "f7-run.jsonl"
      private const val TEXT_NAME = "f7-run.md"
  
@@ -197,7 +206,7 @@ index 08441ec..e92f8f6 100644
  
      @Volatile
      private var armed: Armed? = null
-@@ -86,10 +91,12 @@ object F7Run {
+@@ -86,10 +92,12 @@ object F7Run {
          fun test(id: String) = container?.getExtra(TEST_PREFIX + id, "") == "true"
          val envLog = envVars.has(F7Math.ENV_RUNLOG) && F7Math.isOn(envVars.get(F7Math.ENV_RUNLOG))
          val envHint = if (envVars.has(F7Math.ENV_ADPF)) F7Math.parseHintMode(envVars.get(F7Math.ENV_ADPF)) else F7Math.HintMode.OFF
@@ -211,7 +220,7 @@ index 08441ec..e92f8f6 100644
          Timber.tag(TAG).i("armed: run log=%s adpf=%s", armed != null, hint)
          synchronized(this) { launch() }
      }
-@@ -186,6 +193,34 @@ object F7Run {
+@@ -186,6 +194,34 @@ object F7Run {
          val byCluster = IntArray(clusters)
      }
  
@@ -246,11 +255,12 @@ index 08441ec..e92f8f6 100644
      private class Recorder(private val app: Context, private val cfg: Armed) {
          private val myPid = Process.myPid()
          private val myUid = Process.myUid()
-@@ -212,6 +247,11 @@ object F7Run {
+@@ -212,6 +248,12 @@ object F7Run {
          private var prevThreadMs = 0L
          private val windowTicks = HashMap<Int, Long>()
          private val threadNames = HashMap<Int, String>()
 +        private var prevMajflt = HashMap<Int, Long>()
++        private var prevProcMajflt = -1L
 +        private var prevSched = HashMap<Int, LongArray>()
 +        private var prevSchedNs = 0L
 +        private val waitWindow = ProcWaits()
@@ -258,7 +268,7 @@ index 08441ec..e92f8f6 100644
          private var peakRssMb = 0L
          private var peakGpuMb = -1L
  
-@@ -308,7 +348,7 @@ object F7Run {
+@@ -308,7 +350,7 @@ object F7Run {
                  null
              }
              val watts = if (sec % 5 == 0) readWatts() else null
@@ -267,7 +277,7 @@ index 08441ec..e92f8f6 100644
  
              for (acc in listOf(window, phase, whole, if (session != null) hintOn else hintOff)) {
                  acc.seconds++
-@@ -337,7 +377,10 @@ object F7Run {
+@@ -337,7 +379,10 @@ object F7Run {
                      "watts" to watts,
                      "adpf" to (session != null),
                      "pid" to if (gamePid > 0) gamePid else null,
@@ -279,17 +289,18 @@ index 08441ec..e92f8f6 100644
                  ),
              )
  
-@@ -415,6 +458,9 @@ object F7Run {
+@@ -415,6 +460,10 @@ object F7Run {
                  gameName = bestName
                  prevThreadTicks = HashMap()
                  prevThreadMs = 0L
 +                prevMajflt = HashMap()
++                prevProcMajflt = -1L
 +                prevSched = HashMap()
 +                prevSchedNs = 0L
                  windowTicks.clear()
                  event("game.process", linkedMapOf("pid" to best, "name" to bestName))
              }
-@@ -428,22 +474,45 @@ object F7Run {
+@@ -428,22 +477,45 @@ object F7Run {
              }
          }
  
@@ -339,11 +350,17 @@ index 08441ec..e92f8f6 100644
                  val prev = prevThreadTicks[tid] ?: continue
                  val delta = stat.ticks - prev
                  if (delta <= 0L) continue
-@@ -451,9 +520,14 @@ object F7Run {
+@@ -451,9 +523,20 @@ object F7Run {
                  threadNames[tid] = stat.comm
                  rows += Triple(tid, stat, delta)
              }
-+            val majOk = majBefore.isNotEmpty()
++            // The process's own count (/proc/<pid>/stat, field 12) includes threads that exited since
++            // the last second; the sum over live threads is the fallback if it cannot be read.
++            val procMaj = F7Math.parseStat(readText(File("/proc/$pid/stat")) ?: "")?.majflt ?: -1L
++            val procDelta = if (procMaj >= 0L && prevProcMajflt >= 0L && procMaj >= prevProcMajflt) procMaj - prevProcMajflt else null
++            if (procMaj >= 0L) prevProcMajflt = procMaj
++            val majOk = procDelta != null || majBefore.isNotEmpty()
++            if (procDelta != null) majSum = procDelta
              prevThreadTicks = now
              prevThreadMs = nowMs
 -            if (dtTicks <= 0.0) return emptyList()
@@ -355,7 +372,7 @@ index 08441ec..e92f8f6 100644
              rows.sortByDescending { it.third }
              val busyPerCluster = IntArray(clusters.size)
              val top = ArrayList<List<Any?>>()
-@@ -473,7 +547,56 @@ object F7Run {
+@@ -473,7 +556,56 @@ object F7Run {
              }
              threadSamples++
              for (k in clusters.indices) if (busyPerCluster[k] > clusters[k].size) crowded[k]++
@@ -413,7 +430,7 @@ index 08441ec..e92f8f6 100644
          }
  
          private fun readWatts(): Double? {
-@@ -679,6 +802,40 @@ object F7Run {
+@@ -679,6 +811,40 @@ object F7Run {
                  .take(F7Math.TOP_THREADS)
                  .map { F7Math.Residency(it.key, it.value.comm, (it.value.pctSum / it.value.samples).toInt(), it.value.byCluster.copyOf()) }
  
@@ -454,7 +471,7 @@ index 08441ec..e92f8f6 100644
          private fun verdict(): String =
              F7Math.placementVerdict(allowed, clusters, whole.max.map { F7Math.median(it) }, residencies(), crowded, threadSamples)
  
-@@ -689,12 +846,13 @@ object F7Run {
+@@ -689,12 +855,13 @@ object F7Run {
              fields["adpf_last_actual_ns"] = if (lastActualNs > 0L) lastActualNs else null
              fields["threads"] = residencies().map { linkedMapOf("tid" to it.tid, "comm" to it.comm, "pct" to it.avgPct, "by_cluster" to it.samplesByCluster.toList()) }
              fields["verdict"] = verdict()
@@ -465,11 +482,11 @@ index 08441ec..e92f8f6 100644
                  String.format(
                      Locale.ROOT,
 -                    "30 s: %.1f fps, 1%% low %.1f, p99 %.1f ms; clocks %s of caps %s MHz; hint session %s; %s",
-+                    "30 s: %.1f fps, 1%% low %.1f, p99 %.1f ms; clocks %s of caps %s MHz; hint session %s; %s; %s; process %s major faults/s",
++                    "30 s: %.1f fps, 1%% low %.1f, p99 %.1f ms; clocks %s of caps %s MHz; hint session %s; %s; %s; the game's process %s major faults/s",
                      window.hist.avgFps() ?: 0.0,
                      window.hist.low1Fps() ?: 0.0,
                      window.hist.p99Ms() ?: 0.0,
-@@ -702,9 +860,12 @@ object F7Run {
+@@ -702,9 +869,12 @@ object F7Run {
                      window.max.map { F7Math.median(it)?.div(1000) },
                      if (session != null) "on" else "off",
                      verdict(),
@@ -482,7 +499,7 @@ index 08441ec..e92f8f6 100644
          }
  
          private fun finish() {
-@@ -723,6 +884,7 @@ object F7Run {
+@@ -723,6 +893,7 @@ object F7Run {
                  end["adpf_off"] = hintOff.fields()
              }
              end["verdict"] = verdict()
@@ -490,15 +507,15 @@ index 08441ec..e92f8f6 100644
              event("run.end", end)
              F7Trace.step(
                  "F7 run",
-@@ -748,6 +910,13 @@ object F7Run {
+@@ -748,6 +919,13 @@ object F7Run {
              sb.append("- Peak memory of Wine's processes: ").append(peakRssMb).append(" MB; GPU memory: ")
                  .append(if (peakGpuMb >= 0L) "$peakGpuMb MB" else "not readable").append('\n')
              sb.append("- Cores and threads: ").append(end["verdict"]).append('\n')
 +            sb.append("- Waits of the busiest and followed threads (run: share of each second on a core; wait: runnable with no free core; D: seconds found in uninterruptible sleep, most often a read from storage or swap): ")
 +                .append(F7Math.waitLine(waitRows(waitWhole), F7Math.TOP_THREADS).removePrefix("waits: ")).append('\n')
-+            sb.append("- Major page faults of the game's process: ")
++            sb.append("- The game's process alone (Wine's other processes, wineserver among them, are not counted): major page faults ")
 +                .append(if (waitWhole.seconds > 0) String.format(Locale.ROOT, "%.0f a second", waitWhole.majflt.toDouble() / waitWhole.seconds) else "not read")
-+                .append("; threads in D state: ")
++                .append("; its threads in D state: ")
 +                .append(if (waitWhole.seconds > 0) String.format(Locale.ROOT, "%.1f on average", waitWhole.dThreads.toDouble() / waitWhole.seconds) else "not read")
 +                .append('\n')
              if (cfg.hint != F7Math.HintMode.OFF) {
