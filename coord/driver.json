@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T18:23Z",
+ "updated": "2026-12-18T18:26Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -523,8 +523,8 @@
     "MRD120"
    ],
    "expect": "The runner counts the dropped resolve and SSR dispatches; the yard and window-lit floors come out clean, as on LumeGX's RX 5700 XT with exact barycentrics and both leave-outs. Wrong if the speckle stays: then speckle.reflection-nan-guard, speckle.spatial-filter-clear and the capture run",
-   "next": "Ran 17:43 UTC (MRD120): warm, 12 % battery; GPU hang at 352 s (ts 28568 started, never finished; device removal 0x887A0005). 11 of 16 shader files saved. Waiting for the owner's picture verdict, screenshots, guest-stdout.log (the lists in the line) and gamenative-f7-logcat.txt (the KGSL hang line)",
-   "updated": "2026-12-18T18:20Z"
+   "next": "Ran 17:43 UTC (MRD120): warm, 12 % battery; GPU hang at 352 s (ts 28568 started, never finished; device removal 0x887A0005). 11 of 16 shader files saved. Waiting for the owner's picture verdict, screenshots, guest-stdout.log (the lists in the line) and gamenative-f7-logcat.txt (the KGSL hang line). Not repeated before f7.20's run (speckle.run-raw-views)",
+   "updated": "2026-12-18T18:26Z"
   },
   {
    "id": "speckle.run-fsr-guard",
@@ -564,6 +564,28 @@
    ],
    "expect": "The runner's fix (declared type from the bound format, or a float view of the same bytes) makes the records read (c + 31) / 32 and the word after the count read c, with LARP_F7_INDIRECT_CAP off; a mismatch log shows whether colour passes have the same pattern. Wrong if a matched type still gives the widened value",
    "updated": "2026-12-18T18:23Z"
+  },
+  {
+   "id": "speckle.run-raw-views",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 4,
+   "title": "runner f7.20 (building) on F7wake1: the 17:25 run's settings (LARP_EMULATE_BARYCENTRICS=1, LARP_UPSCALER=off, no leave-outs) plus LARP_F7_RAW_VIEWS=1 (every 32-bit typed buffer view declared UINT with a bitcast, views made in the UINT form; cold start once), with LARP_F7_VIEW_MISMATCH=1 and LARP_F7_COLOUR_CENSUS=1 riding (runtime-only, count only); charged above half, unplugged, cool; screenshots in the yard and near lights",
+   "switch": {
+    "name": "LARP_F7_RAW_VIEWS",
+    "value": "1",
+    "build": "f7.20"
+   },
+   "evidence": [
+    "MRD122",
+    "MRL78",
+    "MRD118",
+    "MRD119"
+   ],
+   "expect": "The allocator's records read (c + 31) / 32 groups and the word after the count reads c (PROGRAM_INFO, if kept); the mismatch log names the programs and slots that declared float over integer views; if colour passes are among them, the speckle and the wash go or thin, and the census finds no over-65504 texels at the first point. Wrong if the picture is unchanged with the records fixed: then the census's first point names the pass",
+   "next": "Waits on f7.20 (the runner, 18 Dec 18:26). One change from the 17:25 run, whose screenshots are the baseline; the leave-outs stay out until their 17:43 verdict and hang are read",
+   "updated": "2026-12-18T18:26Z"
   }
  ]
 }
