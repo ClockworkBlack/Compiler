@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:57Z",
+ "updated": "2026-12-18T01:09Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -342,15 +342,15 @@
   {
    "id": "other.private-repo",
    "kind": "build",
-   "status": "open",
+   "status": "done",
    "owner": "owner",
    "title": "A private repository of the owner's, never made public, holds the title's saved programs and their disassembly for diagnosis; nothing from it enters this public repository, only plain descriptions of what a program does",
    "evidence": [
     "MRO31",
     "MRO32"
    ],
-   "next": "Offered to the owner 18 Dec; once it exists, attached to the driver session for push",
-   "updated": "2026-12-18T00:56Z"
+   "next": "ClockworkBlack/Codebreakers (private), attached to the driver session 18 Dec: rules, layout, tools/setup.sh (dxil-spirv at VKD3D-Proton 3.2's pin, host F7 Turnip on drm-shim as the Adreno 830, tu-compile), tools/look, notes/capture.md",
+   "updated": "2026-12-18T01:09Z"
   },
   {
    "id": "speckle.shader-save",
@@ -365,8 +365,29 @@
     "MRD101"
    ],
    "expect": "The Primary allocator (75b2d419d73bf6e6) adds a value from its 560-byte constant buffer or a literal to 256 times its counter and writes that as x; then the question is whether that value or the record's place is right under translation",
-   "next": "Asked the runner: the switch, where its files land on the phone, a filter to the named hashes, and which tool disassembles each file",
-   "updated": "2026-12-18T00:56Z"
+   "next": "Two routes. VKD3D-Proton's dump (MRD103) gives every program's DXIL and SPIR-V with no new build: speckle.run-capture. The runner's save (the title's own form, a manifest, card times by program, render-target writers) is asked of the runner as f7.18. The Adreno code comes from the host Turnip in the private workbench (MRD105)",
+   "updated": "2026-12-18T01:09Z"
+  },
+  {
+   "id": "speckle.run-capture",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 4,
+   "title": "A capture run: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (the folder made first in Download/F7; D: if Edit container › Drives gives Download that letter), load, a minute near lights, quit, zip the folder for the private workbench, then remove the variable",
+   "switch": {
+    "name": "VKD3D_SHADER_DUMP_PATH",
+    "value": "D:\\F7\\vkd3d-dump",
+    "build": "VKD3D-Proton 3.2 (any F7 build)"
+   },
+   "evidence": [
+    "MRO33",
+    "MRL68",
+    "MRD103",
+    "MRD104"
+   ],
+   "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
+   "updated": "2026-12-18T01:09Z"
   }
  ]
 }
