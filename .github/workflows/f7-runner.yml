@@ -152,7 +152,7 @@ jobs:
           # Patch 0043 (f7.16): root constants said with their values.
           cargo test --locked -p larp-gpu --lib -- f716_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # Patch 0044 (f7.17): views read back whole, up to 1 KiB each.
+          # Patches 0044 and 0045 (f7.17): views read back whole; the shader save by hash.
           cargo test --locked -p larp-gpu --lib -- f717_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
