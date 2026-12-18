@@ -1,0 +1,307 @@
+From 4a4166b59de8c447270d267bcdcb52c1293bd5c9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 21:38:13 +0000
+Subject: [PATCH 4/5] larp-gpu: with no LARP_F7_SHADER_SAVE_ONLY, every program
+ of created-shaders.bin saved in the background (f7.21)
+
+The cache save follows save_wanted as the rest of the save does
+(f7programs::cache_save): with LARP_SHADER_SAVE set and no
+LARP_F7_SHADER_SAVE_ONLY, created::export_containers reads the file again
+on a thread of its own ("larp-shader-save-cache"), one record at a time,
+and saves each container through save_created_said (once a run per
+program under the save's own lock, its manifest line as a creation's);
+failed writes are counted and the rest go on. Nothing of the listing's
+reading is taken, nothing waits for it. A start line, and at the end:
+"shader save: from the cache: N programs, M MB, S s, F write failures".
+With LARP_F7_SHADER_SAVE_ONLY set, as before. f721_ tests: the choice and
+the end line.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7bindva.rs         | 12 +++++
+ crates/larp-gpu/src/f7bindva/pure.rs    | 68 +++++++++++++++++++++++++
+ crates/larp-gpu/src/f7programs.rs       | 47 ++++++++++-------
+ crates/larp-gpu/src/pipeline/created.rs | 44 ++++++++++++++++
+ crates/larp-gpu/src/pipeline/make.rs    | 18 +++++--
+ 5 files changed, 167 insertions(+), 22 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7bindva.rs b/crates/larp-gpu/src/f7bindva.rs
+index 75fc266..cb515a6 100644
+--- a/crates/larp-gpu/src/f7bindva.rs
++++ b/crates/larp-gpu/src/f7bindva.rs
+@@ -531,6 +531,18 @@ pub(crate) fn at_loss() {
+     }
+ }
+ 
++pub(crate) use pure::{CacheSave, cache_save_choice};
++
++/// F7 (f7.21 cache saves): the export's first line.
++pub(crate) fn export_start_line() -> &'static str {
++    pure::f721_export_start_line()
++}
++
++/// F7 (f7.21 cache saves): the export's last line ([`pure::f721_export_line`]).
++pub(crate) fn export_line(n: u64, bytes: u64, ms: u64, failures: u64, before: u64, unread: Option<&str>) -> String {
++    pure::f721_export_line(n, bytes, ms, failures, before, unread)
++}
++
+ /// F7 (f7.21 cache saves): the line said at the replay listing
+ /// (`crate::pipeline::make`): of the `named` programs, those `found` in
+ /// `created-shaders.bin`.
+diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
+index 56b657b..d29001a 100644
+--- a/crates/larp-gpu/src/f7bindva/pure.rs
++++ b/crates/larp-gpu/src/f7bindva/pure.rs
+@@ -413,6 +413,53 @@ pub(crate) fn f721_cache_saves_line(named: &[u64], found: &[u64]) -> String {
+     format!("shader save: from the cache: {n} of {} named programs; not in created-shaders.bin: {missing}", named.len())
+ }
+ 
++/// What the replay listing saves from `created-shaders.bin` (f7.21 cache
++/// saves), as the rest of the save takes programs.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum CacheSave {
++    /// `LARP_SHADER_SAVE` unset, or `LARP_F7_SHADER_SAVE_ONLY` not understood.
++    Nothing,
++    /// Those `LARP_F7_SHADER_SAVE_ONLY` names, on the listing's thread.
++    Named(&'static [u64]),
++    /// Every program in the file, on a thread of its own.
++    All,
++}
++
++/// [`CacheSave`] from whether `LARP_SHADER_SAVE` is set and
++/// `LARP_F7_SHADER_SAVE_ONLY` as read (`Ok(None)`: unset).
++pub(crate) fn cache_save_choice(dir: bool, only: Result<Option<&'static [u64]>, ()>) -> CacheSave {
++    match (dir, only) {
++        (false, _) | (_, Err(())) => CacheSave::Nothing,
++        (true, Ok(None)) => CacheSave::All,
++        (true, Ok(Some([]))) => CacheSave::Nothing,
++        (true, Ok(Some(named))) => CacheSave::Named(named),
++    }
++}
++
++/// The line at the start of the export of every program.
++pub(crate) fn f721_export_start_line() -> &'static str {
++    "shader save: from the cache: every program in created-shaders.bin is written as .cdxil on a thread of its own, \
++     in the background (LARP_SHADER_SAVE with no LARP_F7_SHADER_SAVE_ONLY); a program saved already this run is not \
++     written again"
++}
++
++/// The line at the end of the export of every program: `n` programs written
++/// of `bytes` bytes in `ms` milliseconds, `failures` writes failed, `before`
++/// saved already this run (by a creation or a translation), and whether the
++/// file could not be read to its end.
++pub(crate) fn f721_export_line(n: u64, bytes: u64, ms: u64, failures: u64, before: u64, unread: Option<&str>) -> String {
++    let mb = bytes as f64 / (1024.0 * 1024.0);
++    let s = ms as f64 / 1000.0;
++    let mut line = format!(
++        "shader save: from the cache: {n} programs, {mb:.1} MB, {s:.1} s, {failures} write failures ({before} saved \
++         already this run)"
++    );
++    if let Some(why) = unread {
++        line.push_str(&format!("; created-shaders.bin not read to its end: {why}"));
++    }
++    line
++}
++
+ /// The start line.
+ pub(crate) fn f721_start_line(named: &[u64], from: &str) -> String {
+     let programs = named.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(",");
+@@ -626,4 +673,25 @@ mod tests {
+         );
+         assert!(f721_cache_saves_line(&named, &named).ends_with("3 of 3 named programs; not in created-shaders.bin: none"));
+     }
++
++    #[test]
++    fn f721_the_cache_save_follows_the_save_choice() {
++        static NAMED: [u64; 1] = [0xda2f_dff4_709c_3189];
++        assert_eq!(cache_save_choice(false, Ok(None)), CacheSave::Nothing);
++        assert_eq!(cache_save_choice(false, Ok(Some(&NAMED))), CacheSave::Nothing);
++        assert_eq!(cache_save_choice(true, Ok(None)), CacheSave::All);
++        assert_eq!(cache_save_choice(true, Ok(Some(&NAMED))), CacheSave::Named(&NAMED));
++        assert_eq!(cache_save_choice(true, Ok(Some(&[]))), CacheSave::Nothing);
++        assert_eq!(cache_save_choice(true, Err(())), CacheSave::Nothing);
++    }
++
++    #[test]
++    fn f721_the_export_line_says_count_size_time_and_failures() {
++        assert_eq!(
++            f721_export_line(4321, 188 * 1024 * 1024, 12_345, 2, 17, None),
++            "shader save: from the cache: 4321 programs, 188.0 MB, 12.3 s, 2 write failures (17 saved already this run)"
++        );
++        assert!(f721_export_line(0, 0, 0, 0, 0, Some("torn")).ends_with("; created-shaders.bin not read to its end: torn"));
++        assert!(f721_export_start_line().contains("in the background"));
++    }
+ }
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 181e74d..b968c12 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -276,14 +276,18 @@ pub(crate) fn save_dir() -> Option<&'static std::path::Path> {
+     DIR.get_or_init(|| std::env::var_os("LARP_SHADER_SAVE").map(std::path::PathBuf::from)).as_deref()
+ }
+ 
+-/// F7 (f7.21 cache saves): the programs `LARP_F7_SHADER_SAVE_ONLY` names,
+-/// while `LARP_SHADER_SAVE` is set; `None` otherwise or for an empty list.
+-pub(crate) fn save_only_named() -> Option<&'static [u64]> {
+-    save_dir()?;
+-    match save_only() {
+-        Ok(Some(named)) if !named.is_empty() => Some(named),
+-        _ => None,
+-    }
++/// F7 (f7.21 cache saves): what the replay listing saves from
++/// `created-shaders.bin`, as [`save_wanted`] takes programs: every one with
++/// `LARP_SHADER_SAVE` set and no `LARP_F7_SHADER_SAVE_ONLY`, those it names
++/// where it is set, none where it is not understood or `LARP_SHADER_SAVE`
++/// is unset.
++pub(crate) fn cache_save() -> crate::f7bindva::CacheSave {
++    let named = match save_only() {
++        Ok(None) => Ok(None),
++        Ok(Some(named)) => Ok(Some(named.as_slice())),
++        Err(()) => Err(()),
++    };
++    crate::f7bindva::cache_save_choice(save_dir().is_some(), named)
+ }
+ 
+ /// F7 (f7.18 save): whether the program `hash` is saved: `LARP_SHADER_SAVE`
+@@ -522,14 +526,18 @@ impl SaveState {
+ }
+ 
+ /// F7 (f7.18 save): writes one of a program's files.
+-fn save_file(dir: &std::path::Path, hash: &str, stage: &str, kind: SaveKind, bytes: &[u8]) {
++fn save_file(dir: &std::path::Path, hash: &str, stage: &str, kind: SaveKind, bytes: &[u8]) -> bool {
+     let ext = match kind {
+         SaveKind::Cdxil => "cdxil",
+         SaveKind::Dxil => "dxil",
+     };
+     let path = dir.join(format!("{hash}.{stage}.{ext}"));
+-    if let Err(e) = std::fs::write(&path, bytes) {
+-        save_failed(&path, &e);
++    match std::fs::write(&path, bytes) {
++        Ok(()) => true,
++        Err(e) => {
++            save_failed(&path, &e);
++            false
++        }
+     }
+ }
+ 
+@@ -539,10 +547,17 @@ fn save_file(dir: &std::path::Path, hash: &str, stage: &str, kind: SaveKind, byt
+ /// `<hash>.<stage>.cdxil` once a run, and a manifest line where the program
+ /// is new or its root signature first known. Nothing unless [`saving`].
+ pub(crate) fn save_created(stage: &'static str, hash: &str, container: &[u8], root: Option<u64>) {
+-    let Some(dir) = save_dir() else { return };
+-    let Ok(h) = u64::from_str_radix(hash, 16) else { return };
++    let _ = save_created_said(stage, hash, container, root);
++}
++
++/// [`save_created`], saying whether it wrote the `.cdxil` (`None`: not this
++/// call: not saved, or written already this run) and whether the write
++/// went well (F7 f7.21 cache saves: the export counts its failures).
++pub(crate) fn save_created_said(stage: &'static str, hash: &str, container: &[u8], root: Option<u64>) -> Option<bool> {
++    let dir = save_dir()?;
++    let h = u64::from_str_radix(hash, 16).ok()?;
+     if !save_wanted(hash) {
+-        return;
++        return None;
+     }
+     let write = with_save(dir, |state| {
+         let write = !container.is_empty() && state.book.first(SaveKind::Cdxil, h);
+@@ -552,9 +567,7 @@ pub(crate) fn save_created(stage: &'static str, hash: &str, container: &[u8], ro
+         }
+         write
+     });
+-    if write {
+-        save_file(dir, hash, stage, SaveKind::Cdxil, container);
+-    }
++    write.then(|| save_file(dir, hash, stage, SaveKind::Cdxil, container))
+ }
+ 
+ /// F7 (f7.18 save): the program `hash` is translated (`crate::pipeline`, its
+diff --git a/crates/larp-gpu/src/pipeline/created.rs b/crates/larp-gpu/src/pipeline/created.rs
+index 48e479a..382c757 100644
+--- a/crates/larp-gpu/src/pipeline/created.rs
++++ b/crates/larp-gpu/src/pipeline/created.rs
+@@ -545,6 +545,50 @@ pub(crate) fn containers() -> HashMap<String, StoredShader> {
+     parse_shaders(BufReader::with_capacity(IO_BUFFER, file)).unwrap_or_default().0
+ }
+ 
++/// F7 (f7.21 cache saves): with `LARP_SHADER_SAVE` set and no
++/// `LARP_F7_SHADER_SAVE_ONLY`, every container of the file saved as
++/// `.cdxil` (`crate::f7programs::save_created_said`: once a run per program,
++/// its manifest line as a creation's), on a thread of its own that reads the
++/// file again, one record at a time: nothing of the listing's own reading is
++/// taken or held, and no lock of the runner's is held while it writes.
++/// `stages`: the stage the listed creations give each program (else
++/// "unknown"). A failed write is counted, and the rest go on.
++pub(crate) fn export_containers(stages: HashMap<String, &'static str>) {
++    let Some(dir) = super::blobs::dir() else { return };
++    let path = dir.join(SHADERS_FILE);
++    let spawned = std::thread::Builder::new().name("larp-shader-save-cache".into()).spawn(move || {
++        let began = std::time::Instant::now();
++        tracing::info!("{}", crate::f7bindva::export_start_line());
++        let [mut n, mut bytes, mut failures, mut before] = [0u64; 4];
++        let read = std::fs::File::open(&path).and_then(|file| {
++            read_records(BufReader::with_capacity(IO_BUFFER, file), SHADERS_TAG, |body| {
++                if body.is_empty() {
++                    return true;
++                }
++                let key = blake3::hash(body).to_hex()[..16].to_owned();
++                let stage = stages.get(&key).copied().unwrap_or("unknown");
++                match crate::f7programs::save_created_said(stage, &key, body, None) {
++                    Some(true) => {
++                        n += 1;
++                        bytes += body.len() as u64;
++                    }
++                    Some(false) => failures += 1,
++                    None => before += 1,
++                }
++                true
++            })
++        });
++        let unread = read.err().map(|e| e.to_string());
++        tracing::info!(
++            "{}",
++            crate::f7bindva::export_line(n, bytes, began.elapsed().as_millis() as u64, failures, before, unread.as_deref())
++        );
++    });
++    if let Err(e) = spawned {
++        tracing::warn!(error = %e, "shader save: from the cache: no thread for the export; nothing written");
++    }
++}
++
+ #[cfg(test)]
+ mod replay_tests {
+     use super::*;
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index bd434d1..d329992 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -1695,11 +1695,19 @@ fn listed() {
+         super::manifest::load();
+         let list = super::created::list();
+         let mut containers = super::created::containers();
+-        // F7 (f7.21 cache saves): with `LARP_SHADER_SAVE` and `LARP_F7_SHADER_SAVE_ONLY` set, the
+-        // `.cdxil` of each named program the file holds, before `resolve` takes its bytes: a
+-        // warm start replays programs the title may never create or the run translate. Once a
+-        // run, with its manifest line, as a creation's save (`f7programs::save_created`).
+-        if let Some(named) = crate::f7programs::save_only_named() {
++        // F7 (f7.21 cache saves): with `LARP_SHADER_SAVE` set, the `.cdxil` of the programs the
++        // file holds that the save takes (`f7programs::cache_save`): a warm start replays
++        // programs the title may never create or the run translate. Once a run per program,
++        // with its manifest line, as a creation's save (`f7programs::save_created`). Those
++        // `LARP_F7_SHADER_SAVE_ONLY` names: here, before `resolve` takes their bytes. Every
++        // program (no `LARP_F7_SHADER_SAVE_ONLY`): on a thread of its own that reads the file
++        // again, a record at a time (`created::export_containers`); nothing here waits for it.
++        let cache_save = crate::f7programs::cache_save();
++        if cache_save == crate::f7bindva::CacheSave::All {
++            let stages = list.iter().flat_map(|l| l.shaders.iter()).map(|(s, k)| (k.clone(), *s)).collect();
++            super::created::export_containers(stages);
++        }
++        if let crate::f7bindva::CacheSave::Named(named) = cache_save {
+             let mut found = Vec::new();
+             for &h in named {
+                 let key = format!("{h:016x}");
+-- 
+2.43.0
+

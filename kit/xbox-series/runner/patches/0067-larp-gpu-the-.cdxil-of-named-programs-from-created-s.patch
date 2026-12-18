@@ -1,7 +1,7 @@
 From a487a953ba9bb47f8a20a4aa98e17ad3e65cf5f4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 21:31:28 +0000
-Subject: [PATCH 3/3] larp-gpu: the .cdxil of named programs from
+Subject: [PATCH 3/5] larp-gpu: the .cdxil of named programs from
  created-shaders.bin at the replay listing (f7.21)
 
 With LARP_SHADER_SAVE and LARP_F7_SHADER_SAVE_ONLY set, pipeline/make.rs

@@ -1,7 +1,7 @@
 From 2d7977785f5c45bf1accd18a9b016bf9d5d1f3c5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 18 Dec 2026 21:29:42 +0000
-Subject: [PATCH 2/3] larp-gpu: f7bindva, the review's fixes: no copy looked
+Subject: [PATCH 2/5] larp-gpu: f7bindva, the review's fixes: no copy looked
  up, root VAs as bound, cheap filters, two rings (f7.21)
 
 - A log only: no shadow::found or buffer_copy. A view with no making

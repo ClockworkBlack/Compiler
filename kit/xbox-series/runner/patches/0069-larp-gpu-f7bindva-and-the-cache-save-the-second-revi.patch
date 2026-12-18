@@ -1,0 +1,298 @@
+From 97f2db321e086e877e18eaa8f072423d1d2a38e9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 21:39:29 +0000
+Subject: [PATCH 5/5] larp-gpu: f7bindva and the cache save, the second
+ review's fixes (f7.21)
+
+- A placed raw or structured view of the fed heap (fed_bytes) gives the
+  fed heap's copy first, whatever an earlier making recorded before the
+  heap was fed (a copy that may be gone).
+- A root SRV in the list's upload block, whose address is new in each
+  list, is judged by the way it was bound and its title address, and said
+  once per (program, slot, way, title address), noted "upload block,
+  address varies"; the line budget is no longer spent on every bind.
+- A root view the title did not set is said (zeros); the count range
+  saturates; PROGRAM_INFO's root text says the bind line comes on a change.
+- Cache save: an empty record is neither saved nor counted; with
+  LARP_LAZY_PIPELINES=1 a line says nothing is saved from the cache.
+- f721_ test of the upload-block identity.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/descriptor/host.rs |  9 +++++
+ crates/larp-gpu/src/draw.rs            |  6 ++--
+ crates/larp-gpu/src/f7bindva.rs        | 47 +++++++++++++++++++-------
+ crates/larp-gpu/src/f7bindva/pure.rs   | 44 ++++++++++++++++++++----
+ crates/larp-gpu/src/pipeline/make.rs   | 11 ++++++
+ 5 files changed, 96 insertions(+), 21 deletions(-)
+
+diff --git a/crates/larp-gpu/src/descriptor/host.rs b/crates/larp-gpu/src/descriptor/host.rs
+index 040f1c2..d8453aa 100644
+--- a/crates/larp-gpu/src/descriptor/host.rs
++++ b/crates/larp-gpu/src/descriptor/host.rs
+@@ -2902,6 +2902,15 @@ fn buffer_srv(
+     Some((Some(kept), shift, Some((shadow, address, len))))
+ }
+ 
++/// F7 (f7.21 bind VA): the bytes a placed shader view reads in the fed heap
++/// with no view made ([`fed_bytes`]), if it is one: its address and length.
++pub(crate) fn fed_view(view: &View) -> Option<(u64, u32)> {
++    match view {
++        View::Placed(false, resource, desc) if resource[0] == 1 => fed_bytes(resource, desc).ok(),
++        _ => None,
++    }
++}
++
+ /// Why a placed shader view of a buffer has no [`fed_bytes`].
+ pub(super) enum NotFed {
+     /// Typed: the title gave it a format.
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 6b0258e..59284a3 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4712,7 +4712,7 @@ impl State {
+                     else {
+                         once!(slot, "root view: a shader reads one the title did not set");
+                         if f7_bindva {
+-                            crate::f7bindva::root_bound(slot, None, "the title set none: zeros, or nothing for a CBV");
++                            crate::f7bindva::root_bound(slot, None, "the title set none: zeros, or nothing for a CBV", false);
+                         }
+                         // A root view left unset is undefined: zeros.
+                         if srv && !root_srv_at(&mut self.sent, list, None, param, compute_host) {
+@@ -4741,7 +4741,7 @@ impl State {
+                                     "a root SRV in its host copy, from the 16 bytes at or below the title's first byte"
+                                 }
+                             };
+-                            crate::f7bindva::root_bound(slot, gpu, how);
++                            crate::f7bindva::root_bound(slot, gpu, how, gpu.is_some() && self.in_upload_block(address));
+                         }
+                         if !root_srv_at(&mut self.sent, list, gpu, param, compute_host) {
+                             return false;
+@@ -4814,7 +4814,7 @@ impl State {
+                         Some(_) => "a root UAV at the title's first byte; its one-view table's raw view begins at the 16 bytes at or below",
+                         None => "a root UAV made null: unset, no host copy, or one shaders cannot write",
+                     };
+-                    crate::f7bindva::root_bound(slot, va, how);
++                    crate::f7bindva::root_bound(slot, va, how, false);
+                 }
+                 #[cfg(feature = "diagnostics")]
+                 crate::nullviews::root_made(stage.shader.stage, &stage.shader.hash);
+diff --git a/crates/larp-gpu/src/f7bindva.rs b/crates/larp-gpu/src/f7bindva.rs
+index cb515a6..2304660 100644
+--- a/crates/larp-gpu/src/f7bindva.rs
++++ b/crates/larp-gpu/src/f7bindva.rs
+@@ -108,7 +108,7 @@ thread_local! {
+     static LAST: std::cell::Cell<Option<F721Rec>> = const { std::cell::Cell::new(None) };
+     /// The root views the stage being bound was bound with: slot, address,
+     /// how ([`root_bound`]).
+-    static ROOTS: std::cell::RefCell<Vec<(u8, Option<u64>, &'static str)>> = const { std::cell::RefCell::new(Vec::new()) };
++    static ROOTS: std::cell::RefCell<Vec<(u8, Option<u64>, &'static str, bool)>> = const { std::cell::RefCell::new(Vec::new()) };
+     /// The address `crate::draw`'s root UAV binder bound last ([`root_uav_used`]).
+     static ROOT_UAV: std::cell::Cell<Option<u64>> = const { std::cell::Cell::new(None) };
+ }
+@@ -233,6 +233,14 @@ fn record(view: &View) -> Option<F721Rec> {
+ /// The host side of a title view, the identity a change is judged by, and
+ /// whether anything is known of it now. Nothing is made or looked up.
+ fn host_of(view: &View) -> (F721Host, u64, bool) {
++    // A placed raw or structured view of the fed heap: the shader reads the heap's copy there
++    // (no view made), whatever an earlier making of the view, before the heap was fed, recorded.
++    if let Some((address, len)) = crate::descriptor::host::fed_view(view)
++        && let Some(s) = crate::heapfeed::copy_holding(address, u64::from(len))
++    {
++        let va = s.gpu(address);
++        return (F721Host::Fed { va, resource_va: gpu_va(&s.buffer), resource_bytes: s.host_shape().0 }, va, true);
++    }
+     match record(view) {
+         Some(F721Rec::Made(m)) => return (F721Host::Made(m), m.identity(), true),
+         Some(F721Rec::Null) => {
+@@ -294,11 +302,12 @@ pub(crate) fn roots_clear() {
+ }
+ 
+ /// A root view of the stage being bound (`crate::draw`, while [`on`]): its
+-/// slot, the address bound (`None`: zeros or a null view) and how.
+-pub(crate) fn root_bound(slot: u8, va: Option<u64>, how: &'static str) {
++/// slot, the address bound (`None`: zeros or a null view), how, and
++/// whether it is in the list's upload block (an address new in each list).
++pub(crate) fn root_bound(slot: u8, va: Option<u64>, how: &'static str, varies: bool) {
+     ROOTS.with_borrow_mut(|r| {
+         if r.len() < 64 {
+-            r.push((slot, va, how));
++            r.push((slot, va, how, varies));
+         }
+     });
+ }
+@@ -316,10 +325,16 @@ pub(crate) fn root_uav_taken() -> Option<u64> {
+ }
+ 
+ /// The host side of the root view at `slot`, as this bind bound it.
+-fn root_host(slot: u8) -> (F721Host, u64, bool) {
+-    match ROOTS.with_borrow(|r| r.iter().rev().find(|e| e.0 == slot).map(|e| (e.1, e.2))) {
+-        Some((va, how)) => (F721Host::Root { va, how }, va.unwrap_or(1), true),
+-        None => (F721Host::Root { va: None, how: "not bound by the layer's root view path at this bind" }, 0, false),
++fn root_host(slot: u8, title_at: u64) -> (F721Host, u64, bool) {
++    match ROOTS.with_borrow(|r| r.iter().rev().find(|e| e.0 == slot).map(|e| (e.1, e.2, e.3))) {
++        Some((va, how, varies)) => {
++            (F721Host::Root { va, how, varies }, pure::f721_root_identity(va, how, varies, title_at), true)
++        }
++        None => (
++            F721Host::Root { va: None, how: "not bound by the layer's root view path at this bind", varies: false },
++            0,
++            false,
++        ),
+     }
+ }
+ 
+@@ -333,7 +348,7 @@ pub(crate) fn host_text(view: &View) -> String {
+ /// line is said before the bind binds the stage's roots, so the address is
+ /// the bind line's.
+ pub(crate) fn root_text() -> &'static str {
+-    "its host VA as bound: in the bind VA line (LARP_F7_BIND_VA) of this bind"
++    "its host VA as bound: in the bind VA lines (LARP_F7_BIND_VA), said where it changes"
+ }
+ 
+ fn kept_new() -> Kept {
+@@ -399,11 +414,19 @@ pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+                     u32::MAX,
+                     format!("r{} root {kind}", u.slot),
+                     format!("at {at:#x}, size stored {stored}"),
+-                    root_host(u.slot),
++                    root_host(u.slot, at),
+                     Some(Some((at, (size != 0).then_some(size)))),
+                 )
+             }
+-            _ => continue,
++            (RootType::Table, _) => continue,
++            // A root view the title did not set: what the binder bound instead.
++            _ => (
++                u32::MAX,
++                format!("r{} root {kind}", u.slot),
++                "the title set no root view".to_owned(),
++                root_host(u.slot, 0),
++                Some(None),
++            ),
+         };
+         if u.kind == ResourceType::Uav
+             && let Some(range) = range
+@@ -445,7 +468,7 @@ pub(crate) fn indirect_wanted(stages: &[Stage], record: u64, len: u64, count: Op
+         let ranges = RANGES.lock().unwrap_or_else(|e| e.into_inner());
+         ranges.meets(record, record.saturating_add(len.max(1)), &mut fed);
+         if let Some(at) = count {
+-            ranges.meets(at, at + 4, &mut fed);
++            ranges.meets(at, at.saturating_add(4), &mut fed);
+         }
+     }
+     let stage = named_stage.or((fed.n > 0).then_some(0))?;
+diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
+index d29001a..445fac2 100644
+--- a/crates/larp-gpu/src/f7bindva/pure.rs
++++ b/crates/larp-gpu/src/f7bindva/pure.rs
+@@ -117,8 +117,9 @@ pub(crate) enum F721Host {
+     /// No view made: bytes of the fed heap (`crate::heapfeed`), which the
+     /// shader reads in the heap's one copy at this address.
+     Fed { va: u64, resource_va: u64, resource_bytes: u64 },
+-    /// A root view: the address the binder bound, or none (`why`).
+-    Root { va: Option<u64>, how: &'static str },
++    /// A root view: the address the binder bound, or none (`why`);
++    /// `varies`: in the list's upload block, at an address new in each list.
++    Root { va: Option<u64>, how: &'static str, varies: bool },
+     /// A texture: no GPU address; its host size as text.
+     Texture(String),
+     /// Nothing known: why.
+@@ -152,8 +153,12 @@ impl F721Host {
+                 "host VA {va:#x} in the fed heap's copy (resource {resource_va:#x}, {resource_bytes} bytes; no view \
+                  made: the shader reads the heap's copy there, with no element, count or host format of a view)"
+             ),
+-            F721Host::Root { va: Some(va), how } => format!("host VA {va:#x} as bound ({how})"),
+-            F721Host::Root { va: None, how } => format!("no host VA: {how}"),
++            F721Host::Root { va: Some(va), how, varies: false } => format!("host VA {va:#x} as bound ({how})"),
++            F721Host::Root { va: Some(va), how, varies: true } => format!(
++                "host VA {va:#x} as bound ({how}; upload block, address varies: said once per program, slot, way \
++                 and title address)"
++            ),
++            F721Host::Root { va: None, how, .. } => format!("no host VA: {how}"),
+             F721Host::Texture(size) => format!("texture, no GPU VA; host texture {size}"),
+             F721Host::Unknown(why) => format!("host VA not known: {why}"),
+         }
+@@ -413,6 +418,17 @@ pub(crate) fn f721_cache_saves_line(named: &[u64], found: &[u64]) -> String {
+     format!("shader save: from the cache: {n} of {} named programs; not in created-shaders.bin: {missing}", named.len())
+ }
+ 
++/// What a change of a root view is judged by: the address bound, or, in an
++/// upload block whose address is new in each list (`varies`), the way it
++/// was bound and the title's address (whose place in the block it keeps).
++pub(crate) fn f721_root_identity(va: Option<u64>, how: &str, varies: bool, title_at: u64) -> u64 {
++    match (va, varies) {
++        (Some(_), true) => f721_words_hash([1, title_at].into_iter().chain(how.bytes().map(u64::from))),
++        (Some(va), false) => va,
++        (None, _) => f721_words_hash([2, title_at].into_iter().chain(how.bytes().map(u64::from))),
++    }
++}
++
+ /// What the replay listing saves from `created-shaders.bin` (f7.21 cache
+ /// saves), as the rest of the save takes programs.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -538,8 +554,9 @@ mod tests {
+         assert!(F721Host::Made(raw).text().ends_with("format 39 raw, the title's first byte at 0x2010, 8 bytes past it"));
+         assert!(F721Host::Texture("1920x1080 format 10".into()).text().starts_with("texture, no GPU VA; host texture 1920x1080"));
+         assert!(F721Host::Fed { va: 0x30, resource_va: 0x0, resource_bytes: 64 }.text().starts_with("host VA 0x30 in the fed heap's copy"));
+-        assert_eq!(F721Host::Root { va: Some(0x40), how: "in a copy" }.text(), "host VA 0x40 as bound (in a copy)");
+-        assert_eq!(F721Host::Root { va: None, how: "zeros" }.text(), "no host VA: zeros");
++        assert_eq!(F721Host::Root { va: Some(0x40), how: "in a copy", varies: false }.text(), "host VA 0x40 as bound (in a copy)");
++        assert!(F721Host::Root { va: Some(0x40), how: "upload", varies: true }.text().contains("upload block, address varies"));
++        assert_eq!(F721Host::Root { va: None, how: "zeros", varies: false }.text(), "no host VA: zeros");
+         let ind = f721_indirect_line(None, 1, 0x100, 1, 12, 0x4000, None, Some((0x200, Some(0x5000))), "as made", "not known to be fed by a named program");
+         assert!(ind.contains("record at title 0x100 (1 x 12 bytes), host VA 0x4000 (as made); count at title 0x200, host VA 0x5000"), "{ind}");
+         let ind = f721_indirect_line(None, 1, 0x100, 1, 12, 0x4000, Some(0x9000), Some((0x200, None)), "in parts", "x");
+@@ -694,4 +711,19 @@ mod tests {
+         assert!(f721_export_line(0, 0, 0, 0, 0, Some("torn")).ends_with("; created-shaders.bin not read to its end: torn"));
+         assert!(f721_export_start_line().contains("in the background"));
+     }
++
++    #[test]
++    fn f721_an_upload_block_root_is_judged_by_its_title_address() {
++        // A new block address in each list is no change; another title address or way is.
++        let a = f721_root_identity(Some(0x1000), "upload", true, 0x7000);
++        assert_eq!(a, f721_root_identity(Some(0x9000), "upload", true, 0x7000));
++        assert_ne!(a, f721_root_identity(Some(0x1000), "upload", true, 0x7010));
++        assert_ne!(a, f721_root_identity(Some(0x1000), "copy", true, 0x7000));
++        // In a copy, the address itself; zeros by the way and the title address.
++        assert_eq!(f721_root_identity(Some(0x1000), "copy", false, 0x7000), 0x1000);
++        assert_ne!(f721_root_identity(None, "zeros", false, 0x7000), f721_root_identity(None, "zeros", false, 0x8000));
++        let mut said = F721Said::default();
++        assert_eq!(said.take((1, 2, u32::MAX, a)), F721Verdict::Say);
++        assert_eq!(said.take((1, 2, u32::MAX, f721_root_identity(Some(0x5000), "upload", true, 0x7000))), F721Verdict::Seen);
++    }
+ }
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index d329992..e3c856d 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -1634,6 +1634,13 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
+             if !no_hold() { set_worker_phase(&HOLD, true); }
+             LISTED_QUEUED.store(true, Ordering::Relaxed);
+             tracing::info!(drawn = prior_draws().len(), "pipelines: selective startup for lazy compilation");
++            // F7 (f7.21 cache saves): no listing, so nothing is saved from the cache.
++            if crate::f7programs::cache_save() != crate::f7bindva::CacheSave::Nothing {
++                tracing::info!(
++                    "shader save: from the cache: nothing written: LARP_LAZY_PIPELINES=1 does not read \
++                     created-shaders.bin at the start (programs are saved as the title creates them)"
++                );
++            }
+             progress();
+         } else {
+             listed();
+@@ -1712,6 +1719,10 @@ fn listed() {
+             for &h in named {
+                 let key = format!("{h:016x}");
+                 let Some(super::created::StoredShader::Bytes(_, bytes)) = containers.get(&key) else { continue };
++                // (An empty record is no container: not saved, not counted.)
++                if bytes.is_empty() {
++                    continue;
++                }
+                 let stage = list.iter().flat_map(|l| l.shaders.iter()).find(|(_, k)| *k == key).map_or("unknown", |(s, _)| *s);
+                 crate::f7programs::save_created(stage, &key, bytes, None);
+                 found.push(h);
+-- 
+2.43.0
+
