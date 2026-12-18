@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T22:04Z",
+ "updated": "2026-12-18T22:05Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -586,6 +586,21 @@
    "expect": "No change to the picture or the frame rate. At the next GPU hang: either page faults with an address in or near a named buffer (a shader reads or writes out of range, or a freed buffer), or 'no GPU page fault recorded' (a hang: a shader that does not end, or a wait on the GPU). Wrong if KGSL answers EINVAL on a lost context (the flag is not kept on this kernel)",
    "next": "F7fault2 (run 53, SHA-256 885ad559…dfea, checked) replaces F7fault1: patch 0014 adds the name line for a shader made at a freed shader's address (MRL80). Rides on speckle.run-raw-views.",
    "updated": "2026-12-18T22:04Z"
+  },
+  {
+   "id": "pace.run-frozen-scene",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 6,
+   "title": "After the f7.21 speckle run and the VKD3D-dump run (order 5): one run with VISE (MIT script extender, built from source or hash-checked by the mods session, in its own folder) freezing clock, weather and time-cycle at one spot, through WINEDLLOVERRIDES=xinput1_4=n,b; nothing else changed from the run before it",
+   "evidence": [
+    "MRD118",
+    "MRD125"
+   ],
+   "expect": "VISE loads under GameNative's Wine and FEX and costs a few ms a frame at most; two runs at the frozen scene differ much less than today's 2.7 to 4.1 fps swing, and the speckle screenshots and colour census become comparable run to run. Wrong if it will not load, or its own cost hides the difference",
+   "next": "Owner's word on running a verified third-party DLL given 18 Dec (relayed by the runner session). Waits for the mods session's verified build and the two runs before it; kept out of the speckle runs, which test the count fix while a GPU hang is open.",
+   "updated": "2026-12-18T22:05Z"
   }
  ]
 }
