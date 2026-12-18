@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T17:23Z",
+ "updated": "2026-12-18T17:25Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -493,8 +493,8 @@
     "MRL74"
    ],
    "expect": "missed wake: lines in turnip-memory.log, most 0.5 to 1.1 s late, no device loss from a wait without end, and the frame rate up by the late time where those waits were on the frame's path. Wrong if no line appears while slow waits still run past queue plus GPU time (then the retire itself is late)",
-   "next": "02:49 run (MRD116, MRL74): works as built; 20 missed wakes caught, no wait of 1 s or more (01:27: 26 of 33 late by 0.5 s+, one 410 s), no loss. Some retires reached memstore late (190-404 ms after the GPU finished), which no slice recovers. Keep it under every run; a cool A/B with TU_F7_WAIT_SLICE_MS=0 would measure the gain",
-   "updated": "2026-12-18T17:23Z"
+   "next": "02:49 run (MRD116, MRL74): works as built; 20 missed wakes caught, no wait of 1 s or more (01:27: 26 of 33 late by 0.5 s+, one 410 s), no loss. Some retires reached memstore late (190-404 ms after the GPU finished), which no slice recovers. Keep it under every run; a cool A/B with TU_F7_WAIT_SLICE_MS=0 would measure the gain. On the next Turnip build needed anyway (the fps session, 18 Dec 17:25): a 5 s summary line 'missed wake 5 s: N caught, late sum S ms, max M ms', plus the part already late before the wait began (memstore late), so the gain can be bounded per window; no build of its own",
+   "updated": "2026-12-18T17:25Z"
   },
   {
    "id": "speckle.run-leaveouts",
