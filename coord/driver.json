@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:54Z",
+ "updated": "2026-12-18T00:56Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -338,6 +338,35 @@
    "expect": "The dots near lights thin out or go, the two cost well under 1 ms; wrong if the dots stay (then the table's contents, not the amount) or holes appear (too few groups). Judged apart from the compact: dots are the cut's, missing shapes the compact's",
    "updated": "2026-12-18T00:51Z",
    "next": "Runner read f7.15's code (00:50 UTC): groups:2048 is taken as written for both programs, min(record x, 2048) on the card, one part, unseen by the guard; each program's first converted dispatch writes a 'converted' line with the cap (a 'not converted' warning names its reason). Use f7.16 in place of f7.15 if it is published and checked before the run (same arm)"
+  },
+  {
+   "id": "other.private-repo",
+   "kind": "build",
+   "status": "open",
+   "owner": "owner",
+   "title": "A private repository of the owner's, never made public, holds the title's saved programs and their disassembly for diagnosis; nothing from it enters this public repository, only plain descriptions of what a program does",
+   "evidence": [
+    "MRO31",
+    "MRO32"
+   ],
+   "next": "Offered to the owner 18 Dec; once it exists, attached to the driver session for push",
+   "updated": "2026-12-18T00:56Z"
+  },
+  {
+   "id": "speckle.shader-save",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "With the owner's word (18 Dec), save the eight speckle programs as the title gave them and as translated, to read where the allocator's 28 MiB base and its 256 stride come from",
+   "evidence": [
+    "MRL67",
+    "MRO31",
+    "MRO32",
+    "MRD101"
+   ],
+   "expect": "The Primary allocator (75b2d419d73bf6e6) adds a value from its 560-byte constant buffer or a literal to 256 times its counter and writes that as x; then the question is whether that value or the record's place is right under translation",
+   "next": "Asked the runner: the switch, where its files land on the phone, a filter to the named hashes, and which tool disassembles each file",
+   "updated": "2026-12-18T00:56Z"
   }
  ]
 }
