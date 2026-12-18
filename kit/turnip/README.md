@@ -254,3 +254,10 @@ The first 20 are written, then every 200th and any 500 ms or later. `TU_F7_WAIT_
 
 **The pipelines stay.** The compiler is untouched, so the build pins F7spill1's ID like the others. With `TU_F7_BARYCENTRIC` unset, 0010 and 0011 change nothing, so this build is F7mem9c plus the wait guard.
 
+
+**Published (run 49, 18 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7wake1-run49`, zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7wake1.zip`, 2,686,455 bytes, SHA-256 `929d43f8c81faf47a4089a0407a7e0364005fd46876bbff4c990c2807f956083`. I downloaded it and checked:
+- `meta.json` declares `"tuBuildId": "477940b5621f205cd36cd817f3dc54ee13242f69"` and lists 0001–0012;
+- the pinned ID's 20 bytes are in the driver (16 at offset 727,632, 4 at 733,104);
+- the library holds `missed wake`, `TU_F7_WAIT_SLICE_MS` and `TU_F7_BARYCENTRIC`.
+
+Install it by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7wake1**. Leave `TU_F7_BARYCENTRIC` unset. **Not run on the phone.** Run 48, a push build without the pin, was cancelled.

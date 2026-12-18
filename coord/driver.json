@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T02:10Z",
+ "updated": "2026-12-18T02:14Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -485,8 +485,8 @@
     "MRL72"
    ],
    "expect": "missed wake: lines in turnip-memory.log, most 0.5 to 1.1 s late, no device loss from a wait without end, and the frame rate up by the late time where those waits were on the frame's path. Wrong if no line appears while slow waits still run past queue plus GPU time (then the retire itself is late)",
-   "next": "Building after this push (pinned, label F7wake1). Use it for the next run whatever else that run tests; TU_F7_BARYCENTRIC stays unset. TU_F7_WAIT_SLICE_MS=0 is the stock wait for an A/B",
-   "updated": "2026-12-18T02:10Z"
+   "next": "Published 18 Dec: prerelease f7-turnip-v27.0.0-20261215-r2-F7wake1-run49 (zip SHA-256 929d43f8…6083, meta tuBuildId 477940b5…, 0001-0012). Use it for the next run whatever else that run tests; TU_F7_BARYCENTRIC stays unset. TU_F7_WAIT_SLICE_MS=0 is the stock wait for an A/B",
+   "updated": "2026-12-18T02:14Z"
   }
  ]
 }
