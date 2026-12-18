@@ -185,11 +185,12 @@
    "owner": "fps",
    "title": "After the first run on Turnip F7wake1 (gpu.turnip-wake): count turnip-memory.log's 'missed wake:' lines against slow waits that outlast queue plus GPU time, beside the 01:27 run's 26 of 33 (PMD20), and the run log's frame times where the waits were",
    "evidence": [
-    "PMD20"
+    "PMD20",
+    "PMD22"
    ],
    "expect": "Dozens of missed wake: lines in the world, most 0.5 to 1.1 s late; no slow wait left that runs past queue plus GPU time by more than a slice (16 ms); no wait without end. Wrong if slow waits still outlast the GPU with no missed wake: line (then the retire itself is late, the driver's reading)",
-   "updated": "2026-12-18T17:40Z",
-   "next": "02:49 (cool, F7wake1): no wait of 1 s or more, 20 missed wakes caught, no device loss. 17:25 (warm, battery 18 to 15 %, driver's MRD118/MRL76): 13 caught but 58 waits of 1 s or more (median 1.1 s, longest 9.8 s); the longest caught was found retired 6.4 s after the profile's GPU end, so the late part sits before the memstore write, where no slice reaches, and grows with heat or a low battery. The 16 ms slice fixes the freeze, not the lateness. The fps floor count waits for turnip-memory.log (only 17:25's f7-run.jsonl reached this session, PMD21). 5 s summary line on the driver's list for the next Turnip build"
+   "updated": "2026-12-18T18:20Z",
+   "next": "02:49 (cool, F7wake1): no wait of 1 s or more, 20 missed wakes caught, no device loss. 17:25 (warm, battery 18 to 15 %, driver's MRD118/MRL76): 13 caught but 58 waits of 1 s or more (median 1.1 s, longest 9.8 s); the longest caught was found retired 6.4 s after the profile's GPU end, so the late part sits before the memstore write, where no slice reaches, and grows with heat or a low battery. The 16 ms slice fixes the freeze, not the lateness. The fps floor count waits for turnip-memory.log (only 17:25's f7-run.jsonl reached this session, PMD21). 17:43 (warm, status 2 at start, battery 12 %, f7.18 leave-outs, PMD22): 20 caught (the cap), the late part grew from tens of ms to 0.3 to 1.5 s after 17:47 as the phone heated, four waits of about 2 s, no wait without end: again late retires, not lost wakes, so it matches 17:25. 5 s summary line on the driver's list for the next Turnip build"
   }
  ]
 }
