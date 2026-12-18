@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T18:20Z",
+ "updated": "2026-12-18T18:23Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -553,15 +553,17 @@
    "kind": "hypothesis",
    "status": "lead",
    "owner": "runner",
-   "title": "The Primary allocator reads its count through a view with a 16-bit float format, or through a half-to-float widening without the exponent-0 case: the records' x of 0x1C00000 + 256 c is exactly that (MRD121); the same fault on colour views would make over-65504 values and 2^-15 zeros",
+   "title": "The Primary allocator reads its count (an R32_UINT view, format 42) through a float-declared typed view; F7 Turnip loads it as typed f32 and the GPU converts, giving records of 0x1C00000 + 256 c and a clamped 3,072 (MRD122, MRL78). The same type mismatch may sit in colour passes",
    "evidence": [
     "MRD121",
     "MRD101",
     "MRL77",
-    "MRO41"
+    "MRO41",
+    "MRD122",
+    "MRL78"
    ],
-   "expect": "The runner finds a narrower host format than the console descriptor's on that view, or an emulated widening; fixed, the records read (c + 31) / 32 with LARP_F7_INDIRECT_CAP off. Wrong if the view is 32-bit and no widening exists: then the count's writer",
-   "updated": "2026-12-18T18:20Z"
+   "expect": "The runner's fix (declared type from the bound format, or a float view of the same bytes) makes the records read (c + 31) / 32 and the word after the count read c, with LARP_F7_INDIRECT_CAP off; a mismatch log shows whether colour passes have the same pattern. Wrong if a matched type still gives the widened value",
+   "updated": "2026-12-18T18:23Z"
   }
  ]
 }
