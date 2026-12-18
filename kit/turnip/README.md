@@ -221,3 +221,11 @@ The first builds lack parts of this: `F7mem9cache` (run 37) the thread, `F7mem9b
 **Mesh shaders come with it.** This Turnip offers `VK_EXT_mesh_shader` on the Adreno 830 (`tu_has_mesh_shader`: A8xx with 32 KiB of shared memory; task and mesh stages become compute shaders feeding a generated vertex shader). VKD3D-Proton hides it today only because barycentrics are missing (its UE5 workaround), so with `TU_F7_BARYCENTRIC=1` the runner would also switch from its own mesh emulation to the driver's, a path never run on the phone. **For the barycentrics arm also set `LARP_MESH_EMULATION=1`**, which keeps the runner's emulation (its `automatic_shader_modes`); the driver's mesh path is an A/B of its own.
 
 **The pipelines.** As 0010: identical code with the variable unset, so the build pins F7spill1's ID.
+
+**Published (run 47, 18 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7bary2-run47`, zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7bary2.zip`, 2,685,329 bytes, SHA-256 `704b8999f061470c8a477cebb521f83e7bdf5f9384d2037a078ca9370fd2c506`. I downloaded it and checked:
+- `meta.json` declares `"tuBuildId": "477940b5621f205cd36cd817f3dc54ee13242f69"`;
+- the build log applied 0001–0011;
+- the pinned ID's 20 bytes are in the driver (16 at offset 727,248, 4 at 732,720);
+- the library holds `TU_F7_BARYCENTRIC` and `VK_KHR_fragment_shader_barycentric`.
+
+Install it by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7bary2**. Without `TU_F7_BARYCENTRIC` it stands in for F7mem9c. It replaces F7bary1. **Not run on the phone.** Run 46, a push build without the pin, was cancelled.

@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T01:57Z",
+ "updated": "2026-12-18T02:03Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -447,8 +447,8 @@
     "MRD111",
     "MRL71"
    ],
-   "next": "F7bary1 (run 45, 0010 only) is superseded: without 0011 vertex 0 need not be the provoking vertex (MRD110). F7bary2 building after this push. The variable also brings the driver's mesh shaders through VKD3D-Proton (MRD111): the arm sets LARP_MESH_EMULATION=1. VKD3D-Proton build 8 (MRO36, drafted) only if run-barycentrics points at barycentrics",
-   "updated": "2026-12-18T01:57Z"
+   "next": "Published 18 Dec as prerelease f7-turnip-v27.0.0-20261215-r2-F7bary2-run47 (zip SHA-256 704b8999…c506, meta tuBuildId 477940b5…, 0001-0011 applied); F7bary1 is superseded. The variable also brings the driver's mesh shaders through VKD3D-Proton (MRD111): the arm sets LARP_MESH_EMULATION=1. VKD3D-Proton build 8 (MRO36, drafted) only if run-barycentrics points at barycentrics",
+   "updated": "2026-12-18T02:03Z"
   },
   {
    "id": "speckle.run-driver-bary",
