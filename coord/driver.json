@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T17:38Z",
+ "updated": "2026-12-18T17:39Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -522,8 +522,8 @@
     "WLD158"
    ],
    "expect": "The runner counts the dropped resolve and SSR dispatches; the yard and window-lit floors come out clean, as on LumeGX's RX 5700 XT with exact barycentrics and both leave-outs. Wrong if the speckle stays: then speckle.reflection-nan-guard, speckle.spatial-filter-clear and the capture run",
-   "next": "Next run (MRO40). The dots stayed with exact barycentrics (MRL75). If both leave-outs fail, the runner's colour census (f7.19, being scoped) comes before the full capture",
-   "updated": "2026-12-18T17:38Z"
+   "next": "Next run (MRO40). The dots stayed with exact barycentrics (MRL75). If both leave-outs fail, the runner's colour census (f7.19, being scoped) comes before the full capture. The runner (17:38): on a warm start the save writes the eight .cdxil (the title's own code, saved at every pipeline creation); the translated .dxil only for programs translated in that run, so most may be missing; kept warm on purpose",
+   "updated": "2026-12-18T17:39Z"
   },
   {
    "id": "speckle.run-fsr-guard",
