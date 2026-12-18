@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T00:36Z",
+ "updated": "2026-12-18T01:30Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -94,8 +94,8 @@
     "MRD90"
    ],
    "expect": "On the phone the waits read numbers, as 0076 already reads /proc/<tid>/schedstat of Wine's threads; wrong if run and wait read null while top fills (PMO6)",
-   "updated": "2026-12-18T00:36Z",
-   "next": "Approved by the driver session (00:12 UTC) as 0113 / 1.4.28 / versionCode 57, with its two fixes in (the process's faults from /proc/<pid>/stat; f7-run.md names the game's process). It rides on the next GameNative F7 build needed for another reason; the driver session merges it then",
+   "updated": "2026-12-18T01:30Z",
+   "next": "Built: run 133, GameNative-F7-ebc8cf7 (1.4.28), SHA-256 d833222c…c195, on refs/builds/gamenative-f7. Owner: install over 1.4.27, check GTA VI's LARP_F7_* variables, then F7_RUNLOG=1 on the next run (PMO6)",
    "switch": {
     "name": "F7_RUNLOG_WATCH",
     "value": "title-main,larp-list,larp-submit",
