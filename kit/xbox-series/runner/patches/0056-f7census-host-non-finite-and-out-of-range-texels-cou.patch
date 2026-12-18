@@ -1,0 +1,1557 @@
+From 69b233c9075e367fd08e0a13e19d2e1dfd85e14a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 17:51:30 +0000
+Subject: [PATCH 2/5] f7census, host: non-finite and out-of-range texels
+ counted at named points of a frame, with LARP_F7_COLOUR_CENSUS (F7)
+
+The census counts, through the title's own views, the texels with a
+NaN, an Inf, a negative value or a value over 65504 in any channel, and
+those over a bright limit (LARP_F7_COLOUR_CENSUS_BRIGHT, 1000), at: the
+reflections' CS_RayMiss, CS_SpatialFilter and CS_TemporalResolve*Opaque*
+(R32_UINT decoded as R9G9B9E5), the local exposure grid, programs whose
+name holds a post-effect word or LARP_F7_COLOUR_CENSUS_AT's part, and the
+float inputs of PS_Composite before its draw. Counts only. A line at the
+first bad sample and at most every 10 s a point; each minute a line per
+point and the first point in the frame order that had a bad texel.
+Bounded: 2 calls a point and 8 textures a frame, 4096x4096 at most, 64
+read-back places; given up once with a warning if anything cannot be
+made. The pure part (f7census/pure.rs, std only) has the f719_ tests.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7census.rs      | 728 +++++++++++++++++++++++++++
+ crates/larp-gpu/src/f7census/pure.rs | 715 ++++++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs          |  17 +
+ crates/larp-gpu/src/lib.rs           |   2 +
+ 4 files changed, 1462 insertions(+)
+ create mode 100644 crates/larp-gpu/src/f7census.rs
+ create mode 100644 crates/larp-gpu/src/f7census/pure.rs
+
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+new file mode 100644
+index 0000000..a76316c
+--- /dev/null
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -0,0 +1,728 @@
++//! F7 (f7.19 colour census): where in a frame non-finite or out-of-range
++//! texels first appear, by variable. Nothing is recorded, looked up or
++//! said unless `LARP_F7_COLOUR_CENSUS` is set; the hooks in `crate::draw`
++//! are then one read of a `OnceLock` each.
++//!
++//! Why: on a Galaxy Z Fold 7 the picture shows coloured speckle, a pink and
++//! white wash, radial coloured streaks and a pastel haze. The virtual-table
++//! programs, FSR and exact barycentrics are ruled out; rather than guess
++//! the next pass, the census counts, at a few points of each frame, the
++//! texels of the colour there that hold a NaN, an Inf, a negative value or
++//! a finite value over 65,504 in any channel, and, as a second figure,
++//! those over a bright limit (`LARP_F7_COLOUR_CENSUS_BRIGHT`, 1000 when
++//! unset). It counts only: no texel is changed.
++//!
++//! **Points** ([`pure::F719Point`], by the names the programs' containers
++//! carry, [`pure::f719_point_of`]):
++//! - after each of the first two dispatches a frame (direct or indirect) of
++//!   `CS_RayMiss*`, `CS_SpatialFilter*` (not `CS_SpatialFilterAlpha`),
++//!   `CS_TemporalResolve*` with `Opaque` in its name, and
++//!   `*ComputeLuminanceBilateralGrid*` (the local exposure's grid): the 2D
++//!   textures it writes (its unordered access views), read through the
++//!   title's own views right after it (and after `crate::ambient`'s pass
++//!   behind it, if one ran: what the next pass reads);
++//! - before each of the first two draws a frame of `PS_Composite*`: the 2D
++//!   float textures it reads (its shader resource views), which hold the
++//!   scene's colour before tone mapping, and any bloom or exposure input
++//!   the composite adds;
++//! - programs whose name holds a post-effect word ([`pure::F719_PATTERN`]),
++//!   and those whose name holds `LARP_F7_COLOUR_CENSUS_AT`: after a
++//!   dispatch what it writes, before a draw what it reads. A name word is
++//!   a pattern, not an identification; the lines name each program.
++//!
++//! The main lighting pass and the bloom are not identified: no name of
++//! theirs is known to this build (the reports name none), so they are not
++//! points unless a pattern or `LARP_F7_COLOUR_CENSUS_AT` names them.
++//!
++//! **Bounds:** at most [`pure::F719_PER_POINT`] calls of a point a frame,
++//! [`pure::F719_PER_CALL`] textures of a call and [`pure::F719_PER_FRAME`]
++//! textures a frame; a texture over 4096x4096 is not counted; [`SLOTS`]
++//! read-back places (one per texture in the air; a texture that finds none
++//! is counted as not counted on the minute's line). Anything that cannot be
++//! made gives one warning and the census is off for the run.
++//!
++//! **Lines:** a texture's counts at the first sample with a bad texel and
++//! at most every 10 s a point ([`pure::f719_sample_line`]); once a minute,
++//! a line per point with each texture's frames sampled, frames with a bad
++//! texel, the most in one frame, its format, size, the program sampled and
++//! the program that last wrote it, and the summary with the first point in
++//! the frame order that had a bad texel ([`pure::f719_first_line`]).
++//!
++//! **Last writer:** with the census on, each draw's render targets and each
++//! dispatch's unordered-access textures are noted against its program, in
++//! the order the CPU records them ([`wrote`]); lists recorded on several
++//! threads can run in another order on the card.
++//!
++//! Barriers: a legacy UAV barrier with no resource before and after each
++//! pass (as `crate::ambient`'s passes after the title's dispatches); the
++//! title's textures are read through the title's own views in the title's
++//! heap, in the state the title left them in (unordered access right after
++//! its dispatch; a shader-resource state before the composite's draw, which
++//! is for pixel shaders: a compute read there is outside D3D12's rules,
++//! though vkd3d-proton gives both one image layout); our counts buffer
++//! COMMON to COPY_DEST (zeroed), to UNORDERED_ACCESS, the pass, to
++//! COPY_SOURCE (copied to the read-back buffer), back to COMMON.
++
++use std::collections::HashMap;
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
++use std::sync::{Mutex, OnceLock};
++use std::time::Instant;
++
++use windows::Win32::Graphics::Direct3D12::*;
++use windows::Win32::Graphics::Dxgi::Common::*;
++
++use crate::host::HostList;
++
++mod pure;
++pub(crate) use pure::F719Point;
++use pure::{F719Budget, F719Counts, F719Minute, F719Read, F719Row};
++
++const _: () = {
++    assert!(DXGI_FORMAT_R32G32B32A32_TYPELESS.0 as u32 == pure::fmt::R32G32B32A32_TYPELESS);
++    assert!(DXGI_FORMAT_R32G32B32A32_FLOAT.0 as u32 == pure::fmt::R32G32B32A32_FLOAT);
++    assert!(DXGI_FORMAT_R32G32B32_FLOAT.0 as u32 == pure::fmt::R32G32B32_FLOAT);
++    assert!(DXGI_FORMAT_R16G16B16A16_TYPELESS.0 as u32 == pure::fmt::R16G16B16A16_TYPELESS);
++    assert!(DXGI_FORMAT_R16G16B16A16_FLOAT.0 as u32 == pure::fmt::R16G16B16A16_FLOAT);
++    assert!(DXGI_FORMAT_R32G32_TYPELESS.0 as u32 == pure::fmt::R32G32_TYPELESS);
++    assert!(DXGI_FORMAT_R32G32_FLOAT.0 as u32 == pure::fmt::R32G32_FLOAT);
++    assert!(DXGI_FORMAT_R11G11B10_FLOAT.0 as u32 == pure::fmt::R11G11B10_FLOAT);
++    assert!(DXGI_FORMAT_R16G16_TYPELESS.0 as u32 == pure::fmt::R16G16_TYPELESS);
++    assert!(DXGI_FORMAT_R16G16_FLOAT.0 as u32 == pure::fmt::R16G16_FLOAT);
++    assert!(DXGI_FORMAT_R32_TYPELESS.0 as u32 == pure::fmt::R32_TYPELESS);
++    assert!(DXGI_FORMAT_R32_FLOAT.0 as u32 == pure::fmt::R32_FLOAT);
++    assert!(DXGI_FORMAT_R32_UINT.0 as u32 == pure::fmt::R32_UINT);
++    assert!(DXGI_FORMAT_R9G9B9E5_SHAREDEXP.0 as u32 == pure::fmt::R9G9B9E5_SHAREDEXP);
++    assert!(DXGI_FORMAT_R16_TYPELESS.0 as u32 == pure::fmt::R16_TYPELESS);
++    assert!(DXGI_FORMAT_R16_FLOAT.0 as u32 == pure::fmt::R16_FLOAT);
++};
++
++/// What the variables ask, read once: on, the bright limit, the name part.
++struct Asked {
++    on: bool,
++    bright: f32,
++    at: Option<String>,
++}
++
++fn asked() -> &'static Asked {
++    static ASKED: OnceLock<Asked> = OnceLock::new();
++    ASKED.get_or_init(|| {
++        let var = |name: &str| std::env::var(name).ok();
++        let on = pure::f719_parse_on(var("LARP_F7_COLOUR_CENSUS").as_deref());
++        if !on {
++            return Asked { on, bright: pure::F719_BRIGHT_DEFAULT, at: None };
++        }
++        let bright = pure::f719_parse_bright(var("LARP_F7_COLOUR_CENSUS_BRIGHT").as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("colour census (LARP_F7_COLOUR_CENSUS_BRIGHT): {why}");
++            pure::F719_BRIGHT_DEFAULT
++        });
++        let at = pure::f719_parse_at(var("LARP_F7_COLOUR_CENSUS_AT").as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("colour census (LARP_F7_COLOUR_CENSUS_AT): {why}");
++            None
++        });
++        tracing::info!("{}", pure::f719_start_line(bright, at.as_deref()));
++        Asked { on, bright, at }
++    })
++}
++
++/// Whether the census runs: asked, and not given up.
++pub(crate) fn on() -> bool {
++    asked().on && GIVEN_UP.get().is_none()
++}
++
++/// Why the census was given up for the run.
++static GIVEN_UP: OnceLock<String> = OnceLock::new();
++
++fn give_up(why: String) {
++    if GIVEN_UP.set(why.clone()).is_ok() {
++        tracing::warn!("colour census (LARP_F7_COLOUR_CENSUS): given up for the run; nothing more is counted: {why}");
++    }
++}
++
++/// A program as the census knows it: its point, if one, and its label for
++/// the lines (`<name> <hash>`, or `(no name) <hash>`).
++#[derive(Clone)]
++struct Known {
++    point: Option<F719Point>,
++    label: String,
++}
++
++/// Programs by hash, looked up once each.
++static KNOWN: Mutex<Option<HashMap<u64, Known>>> = Mutex::new(None);
++
++fn known(stage: &crate::pipeline::host::Stage, compute: bool) -> Option<(u64, Known)> {
++    let hash = u64::from_str_radix(&stage.shader.hash, 16).ok()?;
++    let mut all = KNOWN.lock().unwrap_or_else(|e| e.into_inner());
++    let all = all.get_or_insert_with(HashMap::new);
++    if let Some(k) = all.get(&hash) {
++        return Some((hash, k.clone()));
++    }
++    let prefix: &[u8] = if compute { b"CS_" } else { b"PS_" };
++    let container = stage.shader.container();
++    let names = pure::f719_names(container, prefix);
++    let point = pure::f719_point_of(compute, &names, asked().at.as_deref());
++    let label = format!("{} {hash:016x}", names.first().copied().unwrap_or("(no name)"));
++    let k = Known { point, label };
++    all.insert(hash, k.clone());
++    Some((hash, k))
++}
++
++/// The point of the program of `stage` (`compute`: a compute program, else
++/// a pixel program), if it is one.
++pub(crate) fn point_of(stage: &crate::pipeline::host::Stage, compute: bool) -> Option<F719Point> {
++    known(stage, compute).and_then(|(_, k)| k.point)
++}
++
++/// The frame's budget.
++static BUDGET: Mutex<F719Budget> = Mutex::new(F719Budget { frame: 0, calls: [0; 7], textures: 0 });
++
++/// Whether this call of `point` is sampled ([`F719Budget::call`]).
++pub(crate) fn call(point: F719Point) -> bool {
++    BUDGET.lock().unwrap_or_else(|e| e.into_inner()).call(crate::queue::presented(), point)
++}
++
++/// Title textures by the program that last wrote them, as recorded.
++static WRITERS: Mutex<Option<HashMap<usize, u64>>> = Mutex::new(None);
++/// Writers kept; past it the map starts afresh.
++const WRITERS_KEPT: usize = 8192;
++
++/// With the census on: the title textures `resources` are written by the
++/// program of `stage` (a draw's render targets, a dispatch's unordered
++/// access textures).
++pub(crate) fn wrote(resources: impl IntoIterator<Item = usize>, stage: &crate::pipeline::host::Stage, compute: bool) {
++    let Some((hash, _)) = known(stage, compute) else { return };
++    let mut all = WRITERS.lock().unwrap_or_else(|e| e.into_inner());
++    let all = all.get_or_insert_with(HashMap::new);
++    for r in resources.into_iter().filter(|&r| r != 0) {
++        if all.len() >= WRITERS_KEPT && !all.contains_key(&r) {
++            all.clear();
++        }
++        all.insert(r, hash);
++    }
++}
++
++fn writer_of(resource: usize) -> Option<String> {
++    let hash = *WRITERS.lock().unwrap_or_else(|e| e.into_inner()).as_ref()?.get(&resource)?;
++    let label = KNOWN.lock().unwrap_or_else(|e| e.into_inner()).as_ref()?.get(&hash).map(|k| k.label.clone());
++    Some(label.unwrap_or_else(|| format!("{hash:016x}")))
++}
++
++/// A title texture a sampled call writes or reads, as `crate::draw` finds
++/// it: where it is bound, the title resource, its host texture's
++/// description, the view's format, the view's handle in the title's host
++/// heap (set on the list), and whether it is an unordered access view.
++pub(crate) struct Image {
++    pub(crate) binding: String,
++    pub(crate) resource: usize,
++    pub(crate) desc: D3D12_RESOURCE_DESC,
++    pub(crate) format: u32,
++    pub(crate) handle: D3D12_GPU_DESCRIPTOR_HANDLE,
++    pub(crate) unordered: bool,
++}
++
++/// Read-back places, a bit each.
++const SLOTS: u32 = 64;
++/// Bytes of a place ([`pure::F719_WORDS`] words, rounded up).
++const SLOT_BYTES: u64 = 64;
++const COUNT_BYTES: u64 = SLOTS as u64 * SLOT_BYTES;
++const GROUP_DIM: u32 = 8;
++
++static BUSY: AtomicU64 = AtomicU64::new(0);
++static UNCOUNTED: AtomicU64 = AtomicU64::new(0);
++
++fn take_slot() -> Option<u32> {
++    let mut busy = BUSY.load(Relaxed);
++    loop {
++        let free = (!busy).trailing_zeros();
++        if free >= SLOTS {
++            return None;
++        }
++        match BUSY.compare_exchange_weak(busy, busy | (1 << free), Relaxed, Relaxed) {
++            Ok(_) => return Some(free),
++            Err(now) => busy = now,
++        }
++    }
++}
++
++const SHADER_BODY: &str = r#"
++#if CENSUS_SRV
++#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(SRV(t0)), UAV(u1)"
++Texture2D<float4> g_src : register(t0);
++#elif CENSUS_PACKED
++#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(UAV(u0)), UAV(u1)"
++RWTexture2D<uint> g_src : register(u0);
++#else
++#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(UAV(u0)), UAV(u1)"
++RWTexture2D<float4> g_src : register(u0);
++#endif
++RWByteAddressBuffer g_counts : register(u1);
++cbuffer C : register(b0) {
++    uint g_at;
++    float g_bright;
++    uint g_width;
++    uint g_height;
++};
++
++#define C_NAN 1u
++#define C_INF 2u
++#define C_NEG 4u
++#define C_BIG 8u
++#define C_BRIGHT 16u
++
++groupshared uint s_counts[7];
++
++// By the bits, so that no compiler takes a NaN test away.
++uint classify(float x) {
++    uint u = asuint(x);
++    if ((u & 0x7f800000u) == 0x7f800000u) {
++        return ((u & 0x007fffffu) != 0u) ? C_NAN : C_INF;
++    }
++    uint c = 0u;
++    if ((u & 0x80000000u) != 0u && (u & 0x7fffffffu) != 0u) {
++        c |= C_NEG;
++    }
++    if (x > 65504.0) {
++        c |= C_BIG;
++    }
++    if (x > g_bright) {
++        c |= C_BRIGHT;
++    }
++    return c;
++}
++
++// R9G9B9E5 kept in a uint: nine bits a channel, a shared exponent (bias 15).
++float3 unpack(uint v) {
++    float scale = exp2(float(int(v >> 27) - 24));
++    return float3(float(v & 511u), float((v >> 9) & 511u), float((v >> 18) & 511u)) * scale;
++}
++
++[RootSignature(RS)]
++[numthreads(8, 8, 1)]
++void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
++    if (gi < 7u) {
++        s_counts[gi] = 0u;
++    }
++    GroupMemoryBarrierWithGroupSync();
++    uint w, h;
++    g_src.GetDimensions(w, h);
++    if (tid.x < min(w, g_width) && tid.y < min(h, g_height)) {
++#if CENSUS_PACKED
++        float4 v = float4(unpack(g_src[tid.xy]), 0.0);
++#elif CENSUS_SRV
++        float4 v = g_src.Load(int3(tid.xy, 0));
++#else
++        float4 v = g_src[tid.xy];
++#endif
++        uint c = classify(v.r) | classify(v.g) | classify(v.b) | classify(v.a);
++        uint was;
++        InterlockedAdd(s_counts[0], 1u, was);
++        if ((c & C_NAN) != 0u) { InterlockedAdd(s_counts[1], 1u, was); }
++        if ((c & C_INF) != 0u) { InterlockedAdd(s_counts[2], 1u, was); }
++        if ((c & C_NEG) != 0u) { InterlockedAdd(s_counts[3], 1u, was); }
++        if ((c & C_BIG) != 0u) { InterlockedAdd(s_counts[4], 1u, was); }
++        if ((c & C_BRIGHT) != 0u) { InterlockedAdd(s_counts[5], 1u, was); }
++        if ((c & (C_NAN | C_INF | C_NEG | C_BIG)) != 0u) { InterlockedAdd(s_counts[6], 1u, was); }
++    }
++    GroupMemoryBarrierWithGroupSync();
++    if (gi < 7u && s_counts[gi] != 0u) {
++        uint was;
++        g_counts.InterlockedAdd(g_at + gi * 4u, s_counts[gi], was);
++    }
++    if (tid.x == 0u && tid.y == 0u) {
++        g_counts.Store2(g_at + 28u, uint2(w, h));
++    }
++}
++"#;
++
++/// The kinds of pass: reading an unordered access view as floats, as
++/// packed R9G9B9E5, or a shader resource view as floats.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum Kind {
++    Float,
++    Packed,
++    Srv,
++}
++
++impl Kind {
++    const fn index(self) -> usize {
++        match self {
++            Kind::Float => 0,
++            Kind::Packed => 1,
++            Kind::Srv => 2,
++        }
++    }
++}
++
++/// The HLSL source of a kind.
++fn source(kind: Kind) -> String {
++    format!(
++        "#define CENSUS_SRV {}\n#define CENSUS_PACKED {}\n{SHADER_BODY}",
++        u8::from(kind == Kind::Srv),
++        u8::from(kind == Kind::Packed)
++    )
++}
++
++/// What the passes record with, made once.
++struct Pass {
++    /// By [`Kind::index`]: the root signature (from the shader) and pipeline.
++    pipelines: [OnceLock<Option<(ID3D12RootSignature, ID3D12PipelineState)>>; 3],
++    counts: ID3D12Resource,
++    zeros: ID3D12Resource,
++    back: ID3D12Resource,
++    /// Formats by whether shaders can load them through a typed UAV.
++    typed_load: Mutex<HashMap<u32, bool>>,
++}
++
++// SAFETY: D3D12 objects are free-threaded.
++unsafe impl Send for Pass {}
++// SAFETY: as above.
++unsafe impl Sync for Pass {}
++
++fn buffer(
++    device: &ID3D12Device,
++    heap: D3D12_HEAP_TYPE,
++    bytes: u64,
++    flags: D3D12_RESOURCE_FLAGS,
++    state: D3D12_RESOURCE_STATES,
++) -> windows::core::Result<ID3D12Resource> {
++    let heap = D3D12_HEAP_PROPERTIES { Type: heap, ..Default::default() };
++    let desc = D3D12_RESOURCE_DESC {
++        Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
++        Width: bytes,
++        Height: 1,
++        DepthOrArraySize: 1,
++        MipLevels: 1,
++        SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++        Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
++        Flags: flags,
++        ..Default::default()
++    };
++    let mut made: Option<ID3D12Resource> = None;
++    // SAFETY: plain creation of a buffer.
++    unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut made)? };
++    let made = made.ok_or_else(windows::core::Error::empty)?;
++    crate::hostmem::committed(crate::hostmem::Pool::Diagnostics, &heap, &made);
++    Ok(made)
++}
++
++impl Pass {
++    fn new(device: &ID3D12Device) -> windows::core::Result<Pass> {
++        let counts = buffer(
++            device,
++            D3D12_HEAP_TYPE_DEFAULT,
++            COUNT_BYTES,
++            D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++            D3D12_RESOURCE_STATE_COMMON,
++        )?;
++        let none = D3D12_RESOURCE_FLAG_NONE;
++        let zeros = buffer(device, D3D12_HEAP_TYPE_UPLOAD, SLOT_BYTES, none, D3D12_RESOURCE_STATE_GENERIC_READ)?;
++        let back = buffer(device, D3D12_HEAP_TYPE_READBACK, COUNT_BYTES, none, D3D12_RESOURCE_STATE_COPY_DEST)?;
++        // SAFETY: the upload buffer is mapped whole and written inside.
++        unsafe {
++            let mut data = std::ptr::null_mut();
++            zeros.Map(0, None, Some(&mut data))?;
++            if data.is_null() {
++                return Err(windows::core::Error::empty());
++            }
++            std::ptr::write_bytes(data.cast::<u8>(), 0, SLOT_BYTES as usize);
++            zeros.Unmap(0, None);
++        }
++        Ok(Pass {
++            pipelines: [OnceLock::new(), OnceLock::new(), OnceLock::new()],
++            counts,
++            zeros,
++            back,
++            typed_load: Mutex::new(HashMap::new()),
++        })
++    }
++
++    fn pipeline(&self, device: &ID3D12Device, kind: Kind) -> Option<&(ID3D12RootSignature, ID3D12PipelineState)> {
++        self.pipelines[kind.index()]
++            .get_or_init(|| make(device, kind).map_err(|e| give_up(format!("its {kind:?} pipeline ({e})"))).ok())
++            .as_ref()
++    }
++
++    /// Whether shaders can load `format` through a typed unordered access
++    /// view on the host, asked once a format.
++    fn loads(&self, device: &ID3D12Device, format: u32) -> bool {
++        let mut known = self.typed_load.lock().unwrap_or_else(|e| e.into_inner());
++        *known.entry(format).or_insert_with(|| {
++            let mut support =
++                D3D12_FEATURE_DATA_FORMAT_SUPPORT { Format: DXGI_FORMAT(format as i32), ..Default::default() };
++            let size = size_of_val(&support) as u32;
++            // SAFETY: a plain query into a struct of its size.
++            let asked = unsafe {
++                device.CheckFeatureSupport(D3D12_FEATURE_FORMAT_SUPPORT, (&raw mut support).cast(), size)
++            };
++            asked.is_ok() && support.Support2.0 & D3D12_FORMAT_SUPPORT2_UAV_TYPED_LOAD.0 != 0
++        })
++    }
++}
++
++fn make(device: &ID3D12Device, kind: Kind) -> windows::core::Result<(ID3D12RootSignature, ID3D12PipelineState)> {
++    use windows::core::s;
++    let code = crate::host::compile(&source(kind), s!("main"), s!("cs_5_1"))?;
++    // SAFETY: the shader holds its root signature; the code lives through
++    // the creation.
++    unsafe {
++        let root: ID3D12RootSignature = device.CreateRootSignature(0, &code)?;
++        let desc = D3D12_COMPUTE_PIPELINE_STATE_DESC {
++            pRootSignature: std::mem::transmute_copy(&root),
++            CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++            ..Default::default()
++        };
++        let pipeline = device.CreateComputePipelineState(&desc)?;
++        Ok((root, pipeline))
++    }
++}
++
++fn pass(device: &ID3D12Device) -> Option<&'static Pass> {
++    static PASS: OnceLock<Option<Pass>> = OnceLock::new();
++    PASS.get_or_init(|| Pass::new(device).map_err(|e| give_up(format!("its buffers ({e})"))).ok()).as_ref()
++}
++
++/// Says once for each point and format (the first 32 in all) why a
++/// texture was not counted.
++fn not_read(point: F719Point, format: u32, why: &str) {
++    static SAID: Mutex<Vec<(F719Point, u32)>> = Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if said.len() >= 32 || said.contains(&(point, format)) {
++        return;
++    }
++    said.push((point, format));
++    tracing::info!(
++        "colour census (LARP_F7_COLOUR_CENSUS): at {}, a texture in {} is not counted: {why} (said once for each \
++         point and format)",
++        point.label(),
++        pure::f719_format_name(format)
++    );
++}
++
++/// A read-back of one texture's counts, said once its list has run
++/// ([`landed`]); its place is freed when it is dropped, landed or not.
++pub(crate) struct Back {
++    slot: u32,
++    frame: u64,
++    row: F719Row,
++}
++
++impl Drop for Back {
++    fn drop(&mut self) {
++        BUSY.fetch_and(!(1u64 << self.slot), Relaxed);
++    }
++}
++
++type States = D3D12_RESOURCE_STATES;
++
++fn transition(l: &ID3D12GraphicsCommandList, r: &ID3D12Resource, from: States, to: States) {
++    // SAFETY: an open list; the resource lives through the call.
++    unsafe { l.ResourceBarrier(&[crate::host::transition(r, from, to)]) };
++}
++
++fn uav_barrier(l: &ID3D12GraphicsCommandList) {
++    let barrier = D3D12_RESOURCE_BARRIER { Type: D3D12_RESOURCE_BARRIER_TYPE_UAV, ..Default::default() };
++    // SAFETY: an open list; the barrier names no resource.
++    unsafe { l.ResourceBarrier(&[barrier]) };
++}
++
++/// A sampled call of `point` (the program of `stage`; `compute`: a
++/// dispatch, just recorded, else a draw about to be): each of `images` (the
++/// first [`pure::F719_PER_CALL`] it can, within the frame's budget) counted
++/// by a pass of ours into `list`, through its own view in the title's heap,
++/// which must be set on the list. True if anything was recorded: the
++/// caller then sets its compute root signature, pipeline and root
++/// arguments again (and, for a draw, its pipeline).
++pub(crate) fn sample(
++    list: &HostList,
++    point: F719Point,
++    stage: &crate::pipeline::host::Stage,
++    compute: bool,
++    images: &[Image],
++) -> bool {
++    if !on() {
++        return false;
++    }
++    let Some(host) = crate::host::host() else { return false };
++    let device = &host.device;
++    let Some(pass) = pass(device) else { return false };
++    let Some((_, program)) = known(stage, compute) else { return false };
++    let frame = crate::queue::presented();
++    let bright = asked().bright;
++    let mut recorded = false;
++    let mut counted = 0;
++    for image in images {
++        if counted >= pure::F719_PER_CALL {
++            break;
++        }
++        let d = &image.desc;
++        let (w, h) = (d.Width, d.Height);
++        if w == 0 || h == 0 || w.saturating_mul(u64::from(h)) > pure::F719_MOST_TEXELS {
++            not_read(point, image.format, "it is empty or larger than 4096x4096");
++            continue;
++        }
++        let read = match pure::f719_read_of(image.format, point, image.unordered) {
++            Ok(read) => read,
++            Err(why) => {
++                not_read(point, image.format, &why);
++                continue;
++            }
++        };
++        let kind = match (image.unordered, read) {
++            (false, _) => Kind::Srv,
++            (true, F719Read::Packed) => Kind::Packed,
++            (true, F719Read::Float) => Kind::Float,
++        };
++        if kind == Kind::Float && !pass.loads(device, image.format) {
++            not_read(point, image.format, "this host cannot load it through a typed unordered access view");
++            continue;
++        }
++        if !BUDGET.lock().unwrap_or_else(|e| e.into_inner()).texture() {
++            break;
++        }
++        counted += 1;
++        let Some((root, pipeline)) = pass.pipeline(device, kind) else { return recorded };
++        let Some(slot) = take_slot() else {
++            UNCOUNTED.fetch_add(1, Relaxed);
++            continue;
++        };
++        let writer = if image.unordered { None } else { writer_of(image.resource) };
++        let back = Back {
++            slot,
++            frame,
++            row: F719Row {
++                point,
++                binding: image.binding.clone(),
++                format: image.format,
++                size: [w as u32, h],
++                program: program.label.clone(),
++                writer,
++            },
++        };
++        let base = u64::from(slot) * SLOT_BYTES;
++        if !recorded {
++            crate::f7gputime::pass(list, "layer: colour census (LARP_F7_COLOUR_CENSUS)");
++        }
++        recorded = true;
++        let l = &list.list;
++        let common = D3D12_RESOURCE_STATE_COMMON;
++        let dest = D3D12_RESOURCE_STATE_COPY_DEST;
++        let uav = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
++        let source = D3D12_RESOURCE_STATE_COPY_SOURCE;
++        let constants = [base as u32, bright.to_bits(), w as u32, h];
++        transition(l, &pass.counts, common, dest);
++        // SAFETY: an open list with the title's heap set (the caller's);
++        // our buffers, the ranges inside them; our root signature and
++        // pipeline live for the process; the view is the title's, of a live
++        // texture the title's call uses.
++        unsafe {
++            l.CopyBufferRegion(&pass.counts, base, &pass.zeros, 0, SLOT_BYTES);
++            transition(l, &pass.counts, dest, uav);
++            uav_barrier(l);
++            l.SetComputeRootSignature(root);
++            l.SetPipelineState(pipeline);
++            l.SetComputeRoot32BitConstants(0, constants.len() as u32, constants.as_ptr().cast(), 0);
++            l.SetComputeRootDescriptorTable(1, image.handle);
++            l.SetComputeRootUnorderedAccessView(2, pass.counts.GetGPUVirtualAddress());
++            l.Dispatch((w as u32).div_ceil(GROUP_DIM), h.div_ceil(GROUP_DIM), 1);
++            uav_barrier(l);
++            transition(l, &pass.counts, uav, source);
++            l.CopyBufferRegion(&pass.back, base, &pass.counts, base, SLOT_BYTES);
++            transition(l, &pass.counts, source, common);
++        }
++        list.keep(&pass.counts);
++        list.defer_f7_colour_census(back);
++    }
++    if recorded {
++        list.note_gpu_work();
++    }
++    recorded
++}
++
++/// When each point's line was last said, whether a bad sample was, and the
++/// minute's rows since it began.
++struct Said {
++    last: [Option<Instant>; 7],
++    first_bad: bool,
++    minute: Option<F719Minute>,
++    began: Option<Instant>,
++}
++
++static LINES: Mutex<Said> = Mutex::new(Said { last: [None; 7], first_bad: false, minute: None, began: None });
++
++/// The read-backs of a list that has run (`crate::host` `read_backs`): each
++/// texture's counts, said as [`pure::f719_due`] asks, and the minute's lines.
++pub(crate) fn landed(backs: Vec<Back>) {
++    let Some(pass) = crate::host::host().and_then(|h| pass(&h.device)) else { return };
++    let bright = asked().bright;
++    for back in backs {
++        let begin = u64::from(back.slot) * SLOT_BYTES;
++        let range = D3D12_RANGE { Begin: begin as usize, End: (begin + SLOT_BYTES) as usize };
++        let mut data = std::ptr::null_mut();
++        let mut words = [0u32; pure::F719_WORDS];
++        // SAFETY: our read-back buffer, which the list's run wrote; the read
++        // stays inside the range mapped.
++        let read = unsafe {
++            if pass.back.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
++                let from = data.cast::<u8>().add(begin as usize);
++                std::ptr::copy_nonoverlapping(from, words.as_mut_ptr().cast::<u8>(), 4 * pure::F719_WORDS);
++                pass.back.Unmap(0, Some(&D3D12_RANGE::default()));
++                true
++            } else {
++                false
++            }
++        };
++        if !read {
++            static SAID_MAP: AtomicBool = AtomicBool::new(false);
++            if !SAID_MAP.swap(true, Relaxed) {
++                tracing::warn!("colour census (LARP_F7_COLOUR_CENSUS): its read-back buffer could not be mapped (said once)");
++            }
++            continue;
++        }
++        let counts = F719Counts::from_words(&words);
++        let mut row = back.row.clone();
++        if counts.size != [0, 0] {
++            row.size = counts.size;
++        }
++        let bad = counts.bad() != 0;
++        let now = Instant::now();
++        let mut said = LINES.lock().unwrap_or_else(|e| e.into_inner());
++        let at = row.point.index();
++        if pure::f719_due(said.last[at].map(|t| now.duration_since(t).as_secs_f64()), bad, said.first_bad) {
++            said.last[at] = Some(now);
++            said.first_bad |= bad;
++            tracing::info!("{}", pure::f719_sample_line(&row, back.frame, &counts, bright));
++        }
++        said.minute.get_or_insert_with(F719Minute::default).add(&row, back.frame, &counts);
++        let began = *said.began.get_or_insert(now);
++        if now.duration_since(began).as_secs() >= 60 {
++            let mut minute = said.minute.take().unwrap_or_default();
++            minute.uncounted = UNCOUNTED.swap(0, Relaxed);
++            said.began = Some(now);
++            drop(said);
++            for line in minute.lines(bright) {
++                tracing::info!("{line}");
++            }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f719_shader_kinds_compile() {
++        use windows::core::s;
++        for kind in [Kind::Float, Kind::Packed, Kind::Srv] {
++            let code = crate::host::compile(&source(kind), s!("main"), s!("cs_5_1"))
++                .unwrap_or_else(|e| panic!("{kind:?}: {e}"));
++            assert!(code.len() > 64);
++        }
++    }
++
++    #[test]
++    fn f719_sources_differ_by_kind() {
++        assert!(source(Kind::Srv).starts_with("#define CENSUS_SRV 1\n#define CENSUS_PACKED 0\n"));
++        assert!(source(Kind::Packed).starts_with("#define CENSUS_SRV 0\n#define CENSUS_PACKED 1\n"));
++        assert!(source(Kind::Float).contains("RWTexture2D<float4> g_src"));
++    }
++}
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+new file mode 100644
+index 0000000..5219765
+--- /dev/null
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -0,0 +1,715 @@
++//! F7 (f7.19 colour census): the parts of `crate::f7census` that read no
++//! device, no environment and no clock: how its variables are read, which
++//! programs are its sample points, which formats it counts, and the text
++//! of its lines. Kept apart, with std alone, so that its tests also run on
++//! a machine without Windows.
++
++use std::collections::HashMap;
++use std::fmt::Write;
++
++/// A place in the frame where the census counts a texture, in the order the
++/// frame is expected to reach them ([`F719Point::ALL`]); the first of them
++/// with a bad texel is the minute's summary ([`f719_first_line`]).
++///
++/// The order is assumed from what the programs do (the reflections' miss,
++/// filter and temporal resolve, then the local exposure, then the post
++/// effects and the composite); the census does not see the card's order.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
++pub(crate) enum F719Point {
++    /// After a dispatch of `CS_RayMiss*`: the reflections' colour it writes.
++    Miss,
++    /// After a dispatch of `CS_SpatialFilter*` (not `CS_SpatialFilterAlpha`).
++    Spatial,
++    /// After a dispatch of `CS_TemporalResolve*` with `Opaque` in its name.
++    Temporal,
++    /// After a dispatch of a program named `*ComputeLuminanceBilateralGrid*`:
++    /// the local exposure's grid.
++    Exposure,
++    /// A program whose name holds a post-effect word ([`F719_PATTERN`]):
++    /// after a dispatch (what it writes) or before a draw (what it reads).
++    Pattern,
++    /// `LARP_F7_COLOUR_CENSUS_AT`'s name part: after a dispatch or before a
++    /// draw, as [`F719Point::Pattern`].
++    Named,
++    /// Before a draw of `PS_Composite*`: the float textures it reads.
++    Composite,
++}
++
++impl F719Point {
++    /// Every point, in the frame order assumed.
++    pub(crate) const ALL: [F719Point; 7] = [
++        F719Point::Miss,
++        F719Point::Spatial,
++        F719Point::Temporal,
++        F719Point::Exposure,
++        F719Point::Pattern,
++        F719Point::Named,
++        F719Point::Composite,
++    ];
++
++    pub(crate) const fn index(self) -> usize {
++        match self {
++            F719Point::Miss => 0,
++            F719Point::Spatial => 1,
++            F719Point::Temporal => 2,
++            F719Point::Exposure => 3,
++            F719Point::Pattern => 4,
++            F719Point::Named => 5,
++            F719Point::Composite => 6,
++        }
++    }
++
++    /// Its name in the lines.
++    pub(crate) const fn label(self) -> &'static str {
++        match self {
++            F719Point::Miss => "reflections' miss (CS_RayMiss)",
++            F719Point::Spatial => "reflections' spatial filter (CS_SpatialFilter)",
++            F719Point::Temporal => "reflections' temporal resolve (CS_TemporalResolve*Opaque*)",
++            F719Point::Exposure => "local exposure grid (ComputeLuminanceBilateralGrid)",
++            F719Point::Pattern => "post effect by name word (not identified)",
++            F719Point::Named => "named by LARP_F7_COLOUR_CENSUS_AT",
++            F719Point::Composite => "composite's inputs, before tone mapping (PS_Composite)",
++        }
++    }
++
++    /// Whether a packed R32_UINT image (R9G9B9E5, as the reflections'
++    /// temporal resolve keeps its colour) is decoded and counted here.
++    pub(crate) const fn packed(self) -> bool {
++        matches!(self, F719Point::Temporal)
++    }
++}
++
++/// Most samples of one point in one frame (its first calls of the frame).
++pub(crate) const F719_PER_POINT: u8 = 2;
++/// Most textures counted in one frame, over all points.
++pub(crate) const F719_PER_FRAME: u8 = 8;
++/// Most textures counted of one call (its first, in the order of its
++/// bindings).
++pub(crate) const F719_PER_CALL: usize = 4;
++/// Most rows the minute keeps; later ones are counted as one figure.
++pub(crate) const F719_ROWS: usize = 48;
++/// The largest texture counted, in texels (4096 x 4096).
++pub(crate) const F719_MOST_TEXELS: u64 = 4096 * 4096;
++/// The bright limit when `LARP_F7_COLOUR_CENSUS_BRIGHT` is not set.
++pub(crate) const F719_BRIGHT_DEFAULT: f32 = 1000.0;
++
++/// Words a program's name holding one of them makes it a
++/// [`F719Point::Pattern`] point (any case). A pattern, not an
++/// identification: the lines name each program matched.
++pub(crate) const F719_PATTERN: [&str; 9] =
++    ["bloom", "exposure", "tonemap", "lensflare", "flare", "lightshaft", "godray", "streak", "luminance"];
++
++/// `LARP_F7_COLOUR_CENSUS`: on for anything but unset, empty, `0` or `off`
++/// (any case, spaces around).
++pub(crate) fn f719_parse_on(value: Option<&str>) -> bool {
++    match value.map(str::trim) {
++        None | Some("" | "0") => false,
++        Some(v) => !v.eq_ignore_ascii_case("off"),
++    }
++}
++
++/// `LARP_F7_COLOUR_CENSUS_BRIGHT`: a finite number over 0; unset or empty
++/// gives [`F719_BRIGHT_DEFAULT`]; Err (said once, and the default kept) for
++/// anything else.
++pub(crate) fn f719_parse_bright(value: Option<&str>) -> Result<f32, String> {
++    let Some(v) = value.map(str::trim).filter(|v| !v.is_empty()) else { return Ok(F719_BRIGHT_DEFAULT) };
++    match v.parse::<f32>() {
++        Ok(x) if x.is_finite() && x > 0.0 => Ok(x),
++        _ => Err(format!("`{v}` is not a number over 0; the bright limit stays {F719_BRIGHT_DEFAULT}")),
++    }
++}
++
++/// `LARP_F7_COLOUR_CENSUS_AT`: a part of a program's name, at least three
++/// letters, digits or `_`; None for unset or empty, Err for anything else.
++pub(crate) fn f719_parse_at(value: Option<&str>) -> Result<Option<String>, String> {
++    let Some(v) = value.map(str::trim).filter(|v| !v.is_empty()) else { return Ok(None) };
++    if v.len() >= 3 && v.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
++        Ok(Some(v.to_owned()))
++    } else {
++        Err(format!("`{v}` is not a part of a program's name (three or more letters, digits or _); no named point"))
++    }
++}
++
++/// The names a container carries that begin with `prefix` (`CS_`, `PS_`):
++/// words of letters, digits and `_` of at least eight bytes, not inside a
++/// longer word; at most 16, each at most 96 bytes.
++pub(crate) fn f719_names<'a>(container: &'a [u8], prefix: &[u8]) -> Vec<&'a str> {
++    let word = |b: u8| b.is_ascii_alphanumeric() || b == b'_';
++    let mut out: Vec<&str> = Vec::new();
++    let mut at = 0;
++    while at + prefix.len() <= container.len() && out.len() < 16 {
++        let Some(found) = container[at..].windows(prefix.len()).position(|w| w == prefix).map(|f| f + at) else {
++            break;
++        };
++        let run = container[found..].iter().take_while(|&&b| word(b)).count();
++        if (found == 0 || !word(container[found - 1])) && run >= 8 {
++            if let Ok(name) = std::str::from_utf8(&container[found..found + run.min(96)]) {
++                if !out.contains(&name) {
++                    out.push(name);
++                }
++            }
++        }
++        at = found + run.max(1);
++    }
++    out
++}
++
++fn has(name: &str, part: &str) -> bool {
++    name.to_ascii_lowercase().contains(&part.to_ascii_lowercase())
++}
++
++/// The point a program with `names` (its container's, [`f719_names`]) is:
++/// `compute` for a compute program, else a pixel program; `at`
++/// `LARP_F7_COLOUR_CENSUS_AT`'s name part. The identified points come first,
++/// then the named one, then the pattern.
++pub(crate) fn f719_point_of(compute: bool, names: &[&str], at: Option<&str>) -> Option<F719Point> {
++    let any = |f: &dyn Fn(&str) -> bool| names.iter().any(|n| f(n));
++    if compute {
++        if any(&|n| n.starts_with("CS_RayMiss")) {
++            return Some(F719Point::Miss);
++        }
++        if any(&|n| n.starts_with("CS_SpatialFilter") && !n.starts_with("CS_SpatialFilterAlpha")) {
++            return Some(F719Point::Spatial);
++        }
++        if any(&|n| n.starts_with("CS_TemporalResolve") && n.contains("Opaque")) {
++            return Some(F719Point::Temporal);
++        }
++        if any(&|n| n.contains("ComputeLuminanceBilateralGrid")) {
++            return Some(F719Point::Exposure);
++        }
++    } else if any(&|n| n.starts_with("PS_Composite")) {
++        return Some(F719Point::Composite);
++    }
++    if let Some(at) = at
++        && any(&|n| has(n, at))
++    {
++        return Some(F719Point::Named);
++    }
++    if any(&|n| F719_PATTERN.iter().any(|p| has(n, p))) {
++        return Some(F719Point::Pattern);
++    }
++    None
++}
++
++/// DXGI format numbers the census names (`dxgiformat.h`).
++pub(crate) mod fmt {
++    pub(crate) const R32G32B32A32_TYPELESS: u32 = 1;
++    pub(crate) const R32G32B32A32_FLOAT: u32 = 2;
++    pub(crate) const R32G32B32_FLOAT: u32 = 6;
++    pub(crate) const R16G16B16A16_TYPELESS: u32 = 9;
++    pub(crate) const R16G16B16A16_FLOAT: u32 = 10;
++    pub(crate) const R32G32_TYPELESS: u32 = 15;
++    pub(crate) const R32G32_FLOAT: u32 = 16;
++    pub(crate) const R11G11B10_FLOAT: u32 = 26;
++    pub(crate) const R16G16_TYPELESS: u32 = 33;
++    pub(crate) const R16G16_FLOAT: u32 = 34;
++    pub(crate) const R32_TYPELESS: u32 = 39;
++    pub(crate) const R32_FLOAT: u32 = 41;
++    pub(crate) const R32_UINT: u32 = 42;
++    pub(crate) const R9G9B9E5_SHAREDEXP: u32 = 67;
++    pub(crate) const R16_TYPELESS: u32 = 53;
++    pub(crate) const R16_FLOAT: u32 = 54;
++}
++
++/// A format's name for the lines (with its number), else its number.
++pub(crate) fn f719_format_name(format: u32) -> String {
++    let name = match format {
++        fmt::R32G32B32A32_TYPELESS => "R32G32B32A32_TYPELESS",
++        fmt::R32G32B32A32_FLOAT => "R32G32B32A32_FLOAT",
++        fmt::R32G32B32_FLOAT => "R32G32B32_FLOAT",
++        fmt::R16G16B16A16_TYPELESS => "R16G16B16A16_TYPELESS",
++        fmt::R16G16B16A16_FLOAT => "R16G16B16A16_FLOAT",
++        fmt::R32G32_TYPELESS => "R32G32_TYPELESS",
++        fmt::R32G32_FLOAT => "R32G32_FLOAT",
++        fmt::R11G11B10_FLOAT => "R11G11B10_FLOAT",
++        fmt::R16G16_TYPELESS => "R16G16_TYPELESS",
++        fmt::R16G16_FLOAT => "R16G16_FLOAT",
++        fmt::R32_TYPELESS => "R32_TYPELESS",
++        fmt::R32_FLOAT => "R32_FLOAT",
++        fmt::R32_UINT => "R32_UINT",
++        fmt::R9G9B9E5_SHAREDEXP => "R9G9B9E5_SHAREDEXP",
++        fmt::R16_TYPELESS => "R16_TYPELESS",
++        fmt::R16_FLOAT => "R16_FLOAT",
++        _ => return format!("format {format}"),
++    };
++    format!("{name} ({format})")
++}
++
++/// A typeless format read as its float form.
++pub(crate) fn f719_typed(format: u32) -> u32 {
++    match format {
++        fmt::R32G32B32A32_TYPELESS => fmt::R32G32B32A32_FLOAT,
++        fmt::R16G16B16A16_TYPELESS => fmt::R16G16B16A16_FLOAT,
++        fmt::R32G32_TYPELESS => fmt::R32G32_FLOAT,
++        fmt::R16G16_TYPELESS => fmt::R16G16_FLOAT,
++        fmt::R32_TYPELESS => fmt::R32_FLOAT,
++        fmt::R16_TYPELESS => fmt::R16_FLOAT,
++        other => other,
++    }
++}
++
++/// How the census reads a texture of a view `format` (typed) at `point`,
++/// or why it does not: a float format that holds NaN and Inf is read as
++/// floats; R9G9B9E5 (which a shader reads as floats) too; an R32_UINT
++/// image is decoded as R9G9B9E5 at a point that keeps its colour so
++/// ([`F719Point::packed`]); anything else is not counted.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum F719Read {
++    Float,
++    Packed,
++}
++
++pub(crate) fn f719_read_of(format: u32, point: F719Point, unordered: bool) -> Result<F719Read, String> {
++    match f719_typed(format) {
++        fmt::R32G32B32A32_FLOAT
++        | fmt::R32G32B32_FLOAT
++        | fmt::R16G16B16A16_FLOAT
++        | fmt::R32G32_FLOAT
++        | fmt::R11G11B10_FLOAT
++        | fmt::R16G16_FLOAT
++        | fmt::R32_FLOAT
++        | fmt::R16_FLOAT => Ok(F719Read::Float),
++        fmt::R9G9B9E5_SHAREDEXP if !unordered => Ok(F719Read::Float),
++        fmt::R32_UINT if unordered && point.packed() => Ok(F719Read::Packed),
++        other => Err(format!("{} is not a colour the census reads", f719_format_name(other))),
++    }
++}
++
++/// One texture's counts, as the shader adds them: texels counted; those
++/// with a NaN, an Inf, a negative value, a finite value over 65,504, and a
++/// finite value over the bright limit in any channel; those with any of the
++/// first four; and the size the shader found.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct F719Counts {
++    pub(crate) texels: u32,
++    pub(crate) nan: u32,
++    pub(crate) inf: u32,
++    pub(crate) negative: u32,
++    pub(crate) big: u32,
++    pub(crate) bright: u32,
++    pub(crate) any: u32,
++    pub(crate) size: [u32; 2],
++}
++
++/// Words of a sample's place: the seven counts, then the width and height.
++pub(crate) const F719_WORDS: usize = 9;
++
++impl F719Counts {
++    pub(crate) fn from_words(w: &[u32]) -> Self {
++        let at = |i: usize| w.get(i).copied().unwrap_or(0);
++        Self {
++            texels: at(0),
++            nan: at(1),
++            inf: at(2),
++            negative: at(3),
++            big: at(4),
++            bright: at(5),
++            any: at(6),
++            size: [at(7), at(8)],
++        }
++    }
++
++    /// Bad texels: those with a NaN, an Inf, a negative value or one over
++    /// 65,504 in any channel, each once.
++    pub(crate) fn bad(&self) -> u32 {
++        self.any
++    }
++}
++
++/// What a sample counted and where: its point, the binding (`u0`, `t3`),
++/// the view's format, the size, the program sampled and the one that last
++/// wrote the texture before it (as recorded on the CPU; None: not seen).
++#[derive(Clone, Debug, PartialEq, Eq, Hash)]
++pub(crate) struct F719Row {
++    pub(crate) point: F719Point,
++    pub(crate) binding: String,
++    pub(crate) format: u32,
++    pub(crate) size: [u32; 2],
++    pub(crate) program: String,
++    pub(crate) writer: Option<String>,
++}
++
++impl F719Row {
++    fn text(&self) -> String {
++        let writer = match (&self.writer, self.point) {
++            (_, p) if !matches!(p, F719Point::Composite) && self.binding.starts_with('u') => {
++                "written by it".to_owned()
++            }
++            (Some(w), _) => format!("last written by {w}"),
++            (None, _) => "last writer not seen".to_owned(),
++        };
++        format!(
++            "{} {} {}x{} of {} ({writer})",
++            self.binding,
++            f719_format_name(self.format),
++            self.size[0],
++            self.size[1],
++            self.program
++        )
++    }
++}
++
++/// A sample's line (at the first sample with a bad texel, then at most
++/// every 10 s for each point).
++pub(crate) fn f719_sample_line(row: &F719Row, frame: u64, c: &F719Counts, bright: f32) -> String {
++    format!(
++        "colour census (LARP_F7_COLOUR_CENSUS): {} at frame {frame}: {}: {} NaN, {} Inf, {} negative, {} over 65504, \
++         {} over {bright} of {} texels",
++        row.point.label(),
++        row.text(),
++        c.nan,
++        c.inf,
++        c.negative,
++        c.big,
++        c.bright,
++        c.texels
++    )
++}
++
++/// Whether a sample's line is said: the first sample with a bad texel, and
++/// else at most every 10 s (`since_last_secs`: since the point's last line).
++pub(crate) fn f719_due(since_last_secs: Option<f64>, bad: bool, first_bad_said: bool) -> bool {
++    (bad && !first_bad_said) || since_last_secs.is_none_or(|s| s >= 10.0)
++}
++
++/// A row's minute: frames sampled, frames with a bad texel, the most bad
++/// texels in one frame, frames with a texel over the bright limit and the
++/// most of those; and the frame its last sample was of, with that frame's
++/// figures so far (two samples of one frame are one frame, at the larger
++/// figure).
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(crate) struct F719Tally {
++    pub(crate) frames: u64,
++    pub(crate) bad_frames: u64,
++    pub(crate) most_bad: u32,
++    pub(crate) bright_frames: u64,
++    pub(crate) most_bright: u32,
++    last: Option<(u64, u32, u32)>,
++}
++
++impl F719Tally {
++    fn add(&mut self, frame: u64, bad: u32, bright: u32) {
++        match self.last {
++            Some((f, b, l)) if f == frame => {
++                if b == 0 && bad != 0 {
++                    self.bad_frames += 1;
++                }
++                if l == 0 && bright != 0 {
++                    self.bright_frames += 1;
++                }
++                self.last = Some((f, b.max(bad), l.max(bright)));
++            }
++            _ => {
++                self.frames += 1;
++                self.bad_frames += u64::from(bad != 0);
++                self.bright_frames += u64::from(bright != 0);
++                self.last = Some((frame, bad, bright));
++            }
++        }
++        self.most_bad = self.most_bad.max(bad);
++        self.most_bright = self.most_bright.max(bright);
++    }
++}
++
++/// The minute's rows, bounded ([`F719_ROWS`]).
++#[derive(Default)]
++pub(crate) struct F719Minute {
++    pub(crate) rows: HashMap<F719Row, F719Tally>,
++    /// Samples of rows past [`F719_ROWS`].
++    pub(crate) past: u64,
++    /// Textures not counted: no read-back place was free.
++    pub(crate) uncounted: u64,
++}
++
++impl F719Minute {
++    pub(crate) fn add(&mut self, row: &F719Row, frame: u64, c: &F719Counts) {
++        if let Some(t) = self.rows.get_mut(row) {
++            t.add(frame, c.bad(), c.bright);
++            return;
++        }
++        if self.rows.len() >= F719_ROWS {
++            self.past += 1;
++            return;
++        }
++        let mut t = F719Tally::default();
++        t.add(frame, c.bad(), c.bright);
++        self.rows.insert(row.clone(), t);
++    }
++
++    /// The minute's lines: one per point with samples, in the frame order,
++    /// each row as `<row>: <frames> frames, <bad> with a bad texel (the most
++    /// in one frame <n>), <bright> over <limit> (the most <m>)`; then the
++    /// summary ([`f719_first_line`]).
++    pub(crate) fn lines(&self, bright: f32) -> Vec<String> {
++        let mut out = Vec::new();
++        for point in F719Point::ALL {
++            let mut rows: Vec<(&F719Row, &F719Tally, String)> =
++                self.rows.iter().filter(|(r, _)| r.point == point).map(|(r, t)| (r, t, r.text())).collect();
++            if rows.is_empty() {
++                continue;
++            }
++            rows.sort_by(|a, b| a.2.cmp(&b.2));
++            let said: Vec<String> = rows
++                .iter()
++                .map(|(_, t, text)| {
++                    format!(
++                        "{text}: {} frames, {} with a bad texel (the most in one frame {}), {} with one over {bright} \
++                         (the most {})",
++                        t.frames, t.bad_frames, t.most_bad, t.bright_frames, t.most_bright
++                    )
++                })
++                .collect();
++            out.push(format!(
++                "colour census (LARP_F7_COLOUR_CENSUS): the last minute at {}: {}",
++                point.label(),
++                said.join("; ")
++            ));
++        }
++        out.push(f719_first_line(self));
++        out
++    }
++}
++
++/// The first point in the frame order ([`F719Point::ALL`]) with a frame with
++/// a bad texel in the minute: the summary line, with the points sampled
++/// and those that had none, and what was not counted.
++pub(crate) fn f719_first_line(m: &F719Minute) -> String {
++    let mut sampled = [false; 7];
++    let mut bad = [0u64; 7];
++    for (row, t) in &m.rows {
++        sampled[row.point.index()] = true;
++        bad[row.point.index()] += t.bad_frames;
++    }
++    let first = F719Point::ALL.into_iter().find(|p| bad[p.index()] != 0);
++    let mut text = match first {
++        Some(p) => format!(
++            "colour census (LARP_F7_COLOUR_CENSUS): the first point in the frame with a bad texel (NaN, Inf, negative \
++             or over 65504) in the last minute: {} ({} frames with one, over its rows)",
++            p.label(),
++            bad[p.index()]
++        ),
++        None => "colour census (LARP_F7_COLOUR_CENSUS): no point had a bad texel (NaN, Inf, negative or over 65504) in \
++                 the last minute"
++            .to_owned(),
++    };
++    let names: Vec<&str> = F719Point::ALL.into_iter().filter(|p| sampled[p.index()]).map(|p| p.label()).collect();
++    let _ = write!(text, "; points sampled: {}", if names.is_empty() { "none".to_owned() } else { names.join(", ") });
++    if m.past != 0 {
++        let _ = write!(text, "; {} samples of rows past the {F719_ROWS} kept", m.past);
++    }
++    if m.uncounted != 0 {
++        let _ = write!(text, "; {} textures not counted (no read-back place free)", m.uncounted);
++    }
++    text
++}
++
++/// The start line: what is counted, where, at what cost.
++pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
++    let named = at.map_or(String::new(), |a| format!(", and programs whose name holds `{a}`"));
++    format!(
++        "colour census (LARP_F7_COLOUR_CENSUS=1, f7.19): NaN, Inf, negative, over-65504 and over-{bright} texels counted, \
++         nothing changed, at: the reflections' miss, spatial filter and temporal resolve (after each dispatch, what it \
++         writes), the local exposure grid (likewise), programs whose name holds a post-effect word ({}){named} (after a \
++         dispatch what it writes, before a draw what it reads), and the composite's float inputs before tone mapping \
++         (before its draw); at most {F719_PER_POINT} calls a point and {F719_PER_FRAME} textures a frame, each at most \
++         4096x4096; a line at the first bad sample and at most every 10 s a point, a summary each minute; cost about \
++         0.02 to 0.05 ms a texture at 640x368 [estimated]",
++        F719_PATTERN.join(", ")
++    )
++}
++
++/// The frame's budget: which frame, samples by point, textures counted.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct F719Budget {
++    pub(crate) frame: u64,
++    pub(crate) calls: [u8; 7],
++    pub(crate) textures: u8,
++}
++
++impl F719Budget {
++    /// Whether a call of `point` in `frame` is sampled; if so it is counted.
++    pub(crate) fn call(&mut self, frame: u64, point: F719Point) -> bool {
++        if frame != self.frame {
++            *self = F719Budget { frame, ..Default::default() };
++        }
++        let calls = &mut self.calls[point.index()];
++        if *calls >= F719_PER_POINT || self.textures >= F719_PER_FRAME {
++            return false;
++        }
++        *calls += 1;
++        true
++    }
++
++    /// Whether one more texture is counted this frame; if so it is counted.
++    pub(crate) fn texture(&mut self) -> bool {
++        if self.textures >= F719_PER_FRAME {
++            return false;
++        }
++        self.textures += 1;
++        true
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f719_the_variables_are_read_as_written() {
++        assert!(!f719_parse_on(None));
++        assert!(!f719_parse_on(Some("")));
++        assert!(!f719_parse_on(Some(" 0 ")));
++        assert!(!f719_parse_on(Some("OFF")));
++        assert!(f719_parse_on(Some("1")));
++        assert!(f719_parse_on(Some("on")));
++        assert_eq!(f719_parse_bright(None), Ok(1000.0));
++        assert_eq!(f719_parse_bright(Some(" ")), Ok(1000.0));
++        assert_eq!(f719_parse_bright(Some("250")), Ok(250.0));
++        assert!(f719_parse_bright(Some("-1")).is_err());
++        assert!(f719_parse_bright(Some("inf")).is_err());
++        assert!(f719_parse_bright(Some("x")).is_err());
++        assert_eq!(f719_parse_at(None), Ok(None));
++        assert_eq!(f719_parse_at(Some(" Bloom ")), Ok(Some("Bloom".to_owned())));
++        assert!(f719_parse_at(Some("ab")).is_err());
++        assert!(f719_parse_at(Some("a b c")).is_err());
++    }
++
++    #[test]
++    fn f719_names_are_the_containers_words_with_the_prefix() {
++        let c = b"\x00CS_RayMiss_de6b91a6\x00xCS_Nope CS_Shrt CS_RayMiss_de6b91a6\x00CS_SpatialFilter_be0b86ce.pdb";
++        assert_eq!(f719_names(c, b"CS_"), vec!["CS_RayMiss_de6b91a6", "CS_SpatialFilter_be0b86ce"]);
++        assert!(f719_names(b"PS_Composite_A", b"CS_").is_empty());
++        assert_eq!(f719_names(b"PS_Composite_A", b"PS_"), vec!["PS_Composite_A"]);
++    }
++
++    #[test]
++    fn f719_points_are_the_named_programs() {
++        let p = |compute, names: &[&str], at| f719_point_of(compute, names, at);
++        assert_eq!(p(true, &["CS_RayMiss_de6b91a6"], None), Some(F719Point::Miss));
++        assert_eq!(p(true, &["CS_SpatialFilter_be0b86ce"], None), Some(F719Point::Spatial));
++        assert_eq!(p(true, &["CS_SpatialFilterAlpha_1234"], None), None);
++        assert_eq!(p(true, &["CS_TemporalResolve2_Opaque_FrameStatistics"], None), Some(F719Point::Temporal));
++        assert_eq!(p(true, &["CS_TemporalResolve1_Alpha"], None), None);
++        assert_eq!(p(true, &["CS_ScreenProbes_TemporalResolve_x"], None), None);
++        assert_eq!(p(true, &["CS_ComputeLuminanceBilateralGrid"], None), Some(F719Point::Exposure));
++        assert_eq!(p(false, &["PS_Composite_A"], None), Some(F719Point::Composite));
++        assert_eq!(p(false, &["PS_EarlyComposite_HeatHaze_1"], None), None);
++        // A compute program named so is no composite.
++        assert_eq!(p(true, &["CS_Composite_A"], None), None);
++        assert_eq!(p(true, &["CS_BloomDownsample_3"], None), Some(F719Point::Pattern));
++        assert_eq!(p(false, &["PS_LensFlare_Streaks"], None), Some(F719Point::Pattern));
++        assert_eq!(p(false, &["PS_LensFlare_Streaks"], Some("lensflare")), Some(F719Point::Named));
++        assert_eq!(p(true, &["CS_Something"], Some("thing")), Some(F719Point::Named));
++        // An identified point comes before the named one.
++        assert_eq!(p(true, &["CS_RayMiss_1"], Some("RayMiss")), Some(F719Point::Miss));
++        assert_eq!(p(true, &[], None), None);
++    }
++
++    #[test]
++    fn f719_formats_read_are_the_float_ones_and_the_packed_resolve() {
++        assert_eq!(f719_read_of(26, F719Point::Miss, true), Ok(F719Read::Float));
++        assert_eq!(f719_read_of(9, F719Point::Composite, false), Ok(F719Read::Float));
++        assert_eq!(f719_read_of(67, F719Point::Composite, false), Ok(F719Read::Float));
++        assert!(f719_read_of(67, F719Point::Miss, true).is_err());
++        assert_eq!(f719_read_of(42, F719Point::Temporal, true), Ok(F719Read::Packed));
++        assert!(f719_read_of(42, F719Point::Miss, true).is_err());
++        assert!(f719_read_of(42, F719Point::Temporal, false).is_err());
++        assert!(f719_read_of(28, F719Point::Composite, false).unwrap_err().contains("format 28"));
++        assert_eq!(f719_format_name(10), "R16G16B16A16_FLOAT (10)");
++    }
++
++    fn row(point: F719Point, binding: &str) -> F719Row {
++        F719Row {
++            point,
++            binding: binding.to_owned(),
++            format: 26,
++            size: [640, 368],
++            program: "CS_RayMiss_de6b91a6 06bb6e728c7c99bf".to_owned(),
++            writer: None,
++        }
++    }
++
++    #[test]
++    fn f719_sample_lines_say_the_point_texture_and_counts() {
++        let c = F719Counts::from_words(&[235_520, 3, 1, 0, 2, 9, 6, 640, 368]);
++        assert_eq!(c.bad(), 6);
++        assert_eq!(c.size, [640, 368]);
++        assert_eq!(
++            f719_sample_line(&row(F719Point::Miss, "u0"), 7, &c, 1000.0),
++            "colour census (LARP_F7_COLOUR_CENSUS): reflections' miss (CS_RayMiss) at frame 7: u0 R11G11B10_FLOAT (26) \
++             640x368 of CS_RayMiss_de6b91a6 06bb6e728c7c99bf (written by it): 3 NaN, 1 Inf, 0 negative, 2 over 65504, \
++             9 over 1000 of 235520 texels"
++        );
++        let mut r = row(F719Point::Composite, "t2");
++        r.writer = Some("CS_X 0000000000000001".to_owned());
++        assert!(f719_sample_line(&r, 1, &F719Counts::default(), 1000.0).contains("(last written by CS_X 0000000000000001)"));
++        r.writer = None;
++        assert!(f719_sample_line(&r, 1, &F719Counts::default(), 1000.0).contains("(last writer not seen)"));
++        assert!(f719_due(None, false, false));
++        assert!(!f719_due(Some(2.0), false, false));
++        assert!(f719_due(Some(2.0), true, false));
++        assert!(!f719_due(Some(2.0), true, true));
++        assert!(f719_due(Some(10.0), false, true));
++    }
++
++    #[test]
++    fn f719_the_minute_counts_frames_once_and_names_the_first_point() {
++        let mut m = F719Minute::default();
++        let miss = row(F719Point::Miss, "u0");
++        let comp = row(F719Point::Composite, "t0");
++        let clean = F719Counts::from_words(&[100, 0, 0, 0, 0, 0, 0, 10, 10]);
++        let dirty = F719Counts::from_words(&[100, 4, 0, 0, 0, 2, 4, 10, 10]);
++        m.add(&miss, 1, &clean);
++        m.add(&miss, 1, &dirty); // the same frame: one frame, at the larger figure
++        m.add(&miss, 2, &clean);
++        m.add(&comp, 2, &dirty);
++        m.add(&comp, 3, &F719Counts::from_words(&[100, 7, 0, 0, 0, 0, 7]));
++        let t = &m.rows[&miss];
++        assert_eq!((t.frames, t.bad_frames, t.most_bad, t.bright_frames, t.most_bright), (2, 1, 4, 1, 2));
++        let t = &m.rows[&comp];
++        assert_eq!((t.frames, t.bad_frames, t.most_bad), (2, 2, 7));
++        let lines = m.lines(1000.0);
++        assert_eq!(lines.len(), 3);
++        assert!(lines[0].starts_with("colour census (LARP_F7_COLOUR_CENSUS): the last minute at reflections' miss"));
++        assert!(lines[0].ends_with(": 2 frames, 1 with a bad texel (the most in one frame 4), 1 with one over 1000 (the most 2)"));
++        assert!(lines[1].contains("composite's inputs"));
++        assert!(lines[2].starts_with(
++            "colour census (LARP_F7_COLOUR_CENSUS): the first point in the frame with a bad texel (NaN, Inf, negative \
++             or over 65504) in the last minute: reflections' miss (CS_RayMiss) (1 frames with one, over its rows)"
++        ));
++        // Without the miss's bad frame, the composite is first.
++        let mut m2 = F719Minute::default();
++        m2.add(&miss, 1, &clean);
++        m2.add(&comp, 1, &dirty);
++        m2.uncounted = 3;
++        let first = f719_first_line(&m2);
++        assert!(first.contains("last minute: composite's inputs"));
++        assert!(first.contains("points sampled: reflections' miss (CS_RayMiss), composite's inputs"));
++        assert!(first.ends_with("; 3 textures not counted (no read-back place free)"));
++        assert!(f719_first_line(&F719Minute::default()).contains("no point had a bad texel"));
++    }
++
++    #[test]
++    fn f719_the_minute_and_the_frame_stay_bounded() {
++        let mut m = F719Minute::default();
++        for i in 0..F719_ROWS + 5 {
++            m.add(&row(F719Point::Pattern, &format!("u{i}")), 1, &F719Counts::default());
++        }
++        assert_eq!(m.rows.len(), F719_ROWS);
++        assert_eq!(m.past, 5);
++        let mut b = F719Budget::default();
++        assert!(b.call(5, F719Point::Miss));
++        assert!(b.call(5, F719Point::Miss));
++        assert!(!b.call(5, F719Point::Miss));
++        assert!(b.call(5, F719Point::Spatial));
++        for _ in 0..F719_PER_FRAME {
++            b.texture();
++        }
++        assert!(!b.texture());
++        assert!(!b.call(5, F719Point::Temporal));
++        // A new frame starts afresh.
++        assert!(b.call(6, F719Point::Miss));
++        assert!(b.texture());
++        assert!(f719_start_line(1000.0, Some("Bloom")).contains("programs whose name holds `Bloom`"));
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 4d06708..bfa1b57 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -4797,6 +4797,9 @@ struct Deferred {
+     /// F7 (f7.18c FSR guard, `LARP_F7_FSR_GUARD`): read-backs of the counts
+     /// of FSR's inputs recorded into the list, said once it has run.
+     f7_fsr_guard: Vec<crate::f7fsrguard::Back>,
++    /// F7 (f7.19 colour census, `LARP_F7_COLOUR_CENSUS`): read-backs of the
++    /// counts of the textures sampled in the list, said once it has run.
++    f7_colour_census: Vec<crate::f7census::Back>,
+     /// F7 (f718e live, `LARP_F7_MESH_LIVE`): the compacted mesh items'
+     /// headers the list copied, landed once it has run.
+     f7_mesh_live: Vec<crate::mesh_emu::LiveBack>,
+@@ -4918,6 +4921,7 @@ impl Deferred {
+             f7_records,
+             f7_views,
+             f7_fsr_guard,
++            f7_colour_census,
+             f7_mesh_live,
+             budget_zeroed,
+             indirect_used,
+@@ -4956,6 +4960,7 @@ impl Deferred {
+         f7_records.reuse();
+         f7_views.reuse();
+         f7_fsr_guard.reuse();
++        f7_colour_census.reuse();
+         f7_mesh_live.reuse();
+         *budget_zeroed = false;
+         *indirect_used = 0;
+@@ -7827,6 +7832,11 @@ fn read_backs(list: &HostList) {
+     if !f7_fsr_guard.is_empty() {
+         crate::f7fsrguard::landed(f7_fsr_guard);
+     }
++    // F7 (f7.19 colour census, `LARP_F7_COLOUR_CENSUS`): the counts of the textures sampled.
++    let f7_colour_census = std::mem::take(&mut list.deferred().f7_colour_census);
++    if !f7_colour_census.is_empty() {
++        crate::f7census::landed(f7_colour_census);
++    }
+     // F7 (f718e live, `LARP_F7_MESH_LIVE`): the compacted mesh items' headers.
+     let f7_mesh_live = std::mem::take(&mut list.deferred().f7_mesh_live);
+     if !f7_mesh_live.is_empty() {
+@@ -14200,6 +14210,13 @@ impl HostList {
+     pub(crate) fn defer_f7_fsr_guard(&self, back: crate::f7fsrguard::Back) {
+         self.deferred().f7_fsr_guard.push(back);
+     }
++
++    /// F7 (f7.19 colour census, `LARP_F7_COLOUR_CENSUS`): a read-back of the
++    /// counts of a texture sampled in the list, said once it has run
++    /// (`read_backs`); dropped with the list's reset if it never ran.
++    pub(crate) fn defer_f7_colour_census(&self, back: crate::f7census::Back) {
++        self.deferred().f7_colour_census.push(back);
++    }
+     /// F7 (f718e live, `LARP_F7_MESH_LIVE`): the headers of compacted mesh
+     /// items copied into the list after their passes, landed once it has
+     /// run (`read_backs`); lost with the list's reset if it never ran.
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 9e012bb..99e6b09 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -116,6 +116,8 @@ mod f7targets;
+ mod f7fsrguard;
+ /// F7 (f7.18d left out): reflection programs left out on a host without ray tracing, by variable; barycentrics refusals counted.
+ mod f7leftout;
++/// F7 (f7.19 colour census): non-finite and out-of-range texels counted at named points of a frame, by variable.
++mod f7census;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+-- 
+2.43.0
+

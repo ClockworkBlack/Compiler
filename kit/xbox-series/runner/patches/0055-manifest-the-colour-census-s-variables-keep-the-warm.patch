@@ -1,0 +1,45 @@
+From 0c303e5c642c24f4471bb6bd84fb64198522444c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 17:51:29 +0000
+Subject: [PATCH 1/5] manifest: the colour census's variables keep the warm
+ start (F7)
+
+LARP_F7_COLOUR_CENSUS, LARP_F7_COLOUR_CENSUS_BRIGHT and
+LARP_F7_COLOUR_CENSUS_AT add counting passes of our own, compiled at run
+time, and log lines; no translated pipeline is described by them. In
+RUNTIME_ONLY and its test list.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/pipeline/manifest.rs | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 430ccc0..cead075 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -273,6 +273,11 @@ const RUNTIME_ONLY: &[&str] = &[
+     // the warm start.
+     "LARP_F7_RT_RESOLVES",
+     "LARP_F7_SSR",
++    // F7 (f7.19 colour census): passes of our own that count texels after or before named
++    // programs, compiled at run time, and log lines; no translated pipeline is described by them.
++    "LARP_F7_COLOUR_CENSUS",
++    "LARP_F7_COLOUR_CENSUS_BRIGHT",
++    "LARP_F7_COLOUR_CENSUS_AT",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -847,6 +852,8 @@ mod tests {
+             // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
+             "LARP_F7_FSR_GUARD", "LARP_F7_FSR_VERSION",
+             "LARP_F7_RT_RESOLVES", "LARP_F7_SSR", // F7 (f7.18d left out): compute programs only.
++            // F7 (f7.19 colour census): our own counting passes and log lines only.
++            "LARP_F7_COLOUR_CENSUS", "LARP_F7_COLOUR_CENSUS_BRIGHT", "LARP_F7_COLOUR_CENSUS_AT",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+

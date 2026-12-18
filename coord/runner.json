@@ -421,6 +421,23 @@
         "WLD159"
       ],
       "updated": "2026-12-18T02:09Z"
+    },
+    {
+      "id": "speckle.colour-census",
+      "kind": "build",
+      "status": "ready",
+      "owner": "runner",
+      "title": "f7.19 colour census: counts NaN, Inf, negative, over-65504 and over-1000 texels at the reflections' miss, spatial filter and temporal resolve, the local exposure grid, name-matched post effects and the composite's float inputs, and names the first point in a frame with any. Count only, warm start kept",
+      "evidence": [
+        "WLD160"
+      ],
+      "expect": "If a point before the composite shows bad texels, the dots start at the first such point and a fix goes there. All zero everywhere: the dots are finite wrong values (a value fault), or the census's barriers hide a race. Wrong if the dots show while the census is on and every row counts zero AND a run with it off looks the same (then the census cannot help and a pass bisect is next)",
+      "updated": "2026-12-18T18:10Z",
+      "switch": {
+        "name": "LARP_F7_COLOUR_CENSUS",
+        "value": "1 (LARP_F7_COLOUR_CENSUS_AT=<name part> for one more point)",
+        "build": "f7.19"
+      }
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"

@@ -1,0 +1,78 @@
+From 227990051ebb0e9c4a52a14197f2de8c04029839 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 17:52:29 +0000
+Subject: [PATCH 4/5] f7census: a sampled unordered access texture's row says
+ it was written by the program sampled (F7)
+
+The bindings are named 'UAV r<slot>+<offset>' and 'SRV r<slot>+<offset>';
+the row's text tested a lowercase 'u'.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7census/pure.rs | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index 5219765..a411e7c 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -316,7 +316,8 @@ impl F719Counts {
+     }
+ }
+ 
+-/// What a sample counted and where: its point, the binding (`u0`, `t3`),
++/// What a sample counted and where: its point, the binding (`UAV r1+128`,
++/// `SRV r2+16`: the view's kind, root slot and table offset in dwords),
+ /// the view's format, the size, the program sampled and the one that last
+ /// wrote the texture before it (as recorded on the CPU; None: not seen).
+ #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+@@ -332,7 +333,7 @@ pub(crate) struct F719Row {
+ impl F719Row {
+     fn text(&self) -> String {
+         let writer = match (&self.writer, self.point) {
+-            (_, p) if !matches!(p, F719Point::Composite) && self.binding.starts_with('u') => {
++            (_, p) if !matches!(p, F719Point::Composite) && self.binding.starts_with("UAV") => {
+                 "written by it".to_owned()
+             }
+             (Some(w), _) => format!("last written by {w}"),
+@@ -635,12 +636,12 @@ mod tests {
+         assert_eq!(c.bad(), 6);
+         assert_eq!(c.size, [640, 368]);
+         assert_eq!(
+-            f719_sample_line(&row(F719Point::Miss, "u0"), 7, &c, 1000.0),
+-            "colour census (LARP_F7_COLOUR_CENSUS): reflections' miss (CS_RayMiss) at frame 7: u0 R11G11B10_FLOAT (26) \
+-             640x368 of CS_RayMiss_de6b91a6 06bb6e728c7c99bf (written by it): 3 NaN, 1 Inf, 0 negative, 2 over 65504, \
++            f719_sample_line(&row(F719Point::Miss, "UAV r1+128"), 7, &c, 1000.0),
++            "colour census (LARP_F7_COLOUR_CENSUS): reflections' miss (CS_RayMiss) at frame 7: UAV r1+128 R11G11B10_FLOAT \
++             (26) 640x368 of CS_RayMiss_de6b91a6 06bb6e728c7c99bf (written by it): 3 NaN, 1 Inf, 0 negative, 2 over 65504, \
+              9 over 1000 of 235520 texels"
+         );
+-        let mut r = row(F719Point::Composite, "t2");
++        let mut r = row(F719Point::Composite, "SRV r2+16");
+         r.writer = Some("CS_X 0000000000000001".to_owned());
+         assert!(f719_sample_line(&r, 1, &F719Counts::default(), 1000.0).contains("(last written by CS_X 0000000000000001)"));
+         r.writer = None;
+@@ -655,8 +656,8 @@ mod tests {
+     #[test]
+     fn f719_the_minute_counts_frames_once_and_names_the_first_point() {
+         let mut m = F719Minute::default();
+-        let miss = row(F719Point::Miss, "u0");
+-        let comp = row(F719Point::Composite, "t0");
++        let miss = row(F719Point::Miss, "UAV r1+128");
++        let comp = row(F719Point::Composite, "SRV r2+0");
+         let clean = F719Counts::from_words(&[100, 0, 0, 0, 0, 0, 0, 10, 10]);
+         let dirty = F719Counts::from_words(&[100, 4, 0, 0, 0, 2, 4, 10, 10]);
+         m.add(&miss, 1, &clean);
+@@ -693,7 +694,7 @@ mod tests {
+     fn f719_the_minute_and_the_frame_stay_bounded() {
+         let mut m = F719Minute::default();
+         for i in 0..F719_ROWS + 5 {
+-            m.add(&row(F719Point::Pattern, &format!("u{i}")), 1, &F719Counts::default());
++            m.add(&row(F719Point::Pattern, &format!("UAV r1+{i}")), 1, &F719Counts::default());
+         }
+         assert_eq!(m.rows.len(), F719_ROWS);
+         assert_eq!(m.past, 5);
+-- 
+2.43.0
+

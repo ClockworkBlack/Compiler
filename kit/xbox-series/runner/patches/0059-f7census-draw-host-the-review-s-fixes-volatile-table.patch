@@ -1,0 +1,551 @@
+From e7d1d800a82646b26d969382a7a18205fa79d6a3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 18:05:22 +0000
+Subject: [PATCH 5/5] f7census, draw, host: the review's fixes: volatile
+ tables, a call spent only with a counted texture, the kind by the host view's
+ format, passes made at the device's creation (F7)
+
+- The root signatures' tables are DESCRIPTORS_VOLATILE | DATA_VOLATILE,
+  as ambient's read of the same heap.
+- A point's call is spent only with its first texture the census
+  counts (F719Budget::open, then take), so name-word passes that write
+  buffers or other formats no longer use up a point's two calls.
+- The pass's kind follows the format of the host view bound
+  (descriptor::host fits: a typed texture's view takes the texture's
+  format unless castable), from the host copy (host_copy_made); a
+  texture whose host view's format is not known or is no float colour
+  is skipped and counted on the summary line ('not counted (format)').
+- A bright limit under 1 is refused with one warning (alpha reads 1).
+- The buffers and the three passes are made at the host device's
+  creation; a pass that cannot be made switches off its kind only, said
+  once.
+- The start line names the two caveats: the composite's inputs read by
+  compute in their pixel-shader state, and barriers that can hide a race.
+- f719_ tests for the budget rule, the format skip and the bright limit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs          |  25 +++--
+ crates/larp-gpu/src/f7census.rs      | 109 +++++++++++++++----
+ crates/larp-gpu/src/f7census/pure.rs | 157 ++++++++++++++++++++++-----
+ crates/larp-gpu/src/host.rs          |   1 +
+ 4 files changed, 239 insertions(+), 53 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index d59287f..5a77241 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5563,7 +5563,7 @@ impl State {
+     /// the next bind.
+     fn f7_census_dispatch(&mut self, list: &HostList, p: &HostPipeline) {
+         let Some(stage) = p.stages.first() else { return };
+-        let point = crate::f7census::point_of(stage, true).filter(|&at| crate::f7census::call(at));
++        let point = crate::f7census::point_of(stage, true).filter(|&at| crate::f7census::open(at));
+         let (written, images) = self.f7_census_views(stage, true, ResourceType::Uav, point.is_some());
+         crate::f7census::wrote(written, stage, true);
+         if let Some(point) = point
+@@ -5584,7 +5584,7 @@ impl State {
+     fn f7_census_draw(&mut self, list: &HostList, p: &HostPipeline) {
+         let Some(stage) = p.stages.iter().find(|s| s.shader.stage == "pixel") else { return };
+         if let Some(point) = crate::f7census::point_of(stage, false)
+-            && crate::f7census::call(point)
++            && crate::f7census::open(point)
+         {
+             let (_, images) = self.f7_census_views(stage, false, ResourceType::Srv, true);
+             if crate::f7census::sample(list, point, stage, false, &images) {
+@@ -5641,9 +5641,9 @@ impl State {
+             if words.is_some_and(|d| d[1] != 4) {
+                 continue;
+             }
+-            let Some(host) = crate::resource::host_resource(resource as This) else { continue };
++            let Some(host) = crate::resource::host_copy_made(resource as This) else { continue };
+             // SAFETY: a live resource.
+-            let desc = unsafe { host.GetDesc() };
++            let desc = unsafe { host.texture.GetDesc() };
+             if desc.Dimension != D3D12_RESOURCE_DIMENSION_TEXTURE2D
+                 || desc.DepthOrArraySize != 1
+                 || desc.SampleDesc.Count != 1
+@@ -5652,10 +5652,19 @@ impl State {
+             {
+                 continue;
+             }
+-            let format = words
+-                .map(|d| crate::resource::pc_format(d[0]))
+-                .filter(|&f| f != 0)
+-                .unwrap_or(desc.Format.0 as u32);
++            // The format of the host view bound (`descriptor::host` `fits`), not the title view's:
++            // the pass's kind must match it. None: not known, and the texture is not counted.
++            let view_format = words.map_or(0, |d| crate::resource::pc_format(d[0]));
++            let own = desc.Format.0 as u32;
++            let family = crate::resource::family;
++            let format = crate::f7census::bound_format(
++                view_format,
++                own,
++                family(own) == own && family(own + 1) == own,
++                host.casts(),
++                view_format != own && crate::resource::target_format(view_format) == own,
++                family(view_format) == family(own),
++            );
+             let slot_idx = (u.table_offset_dwords / 8) as usize;
+             let described = self.table_slots[usize::from(compute)]
+                 .get(usize::from(u.slot))
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index a76316c..b244042 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -34,12 +34,22 @@
+ //! theirs is known to this build (the reports name none), so they are not
+ //! points unless a pattern or `LARP_F7_COLOUR_CENSUS_AT` names them.
+ //!
+-//! **Bounds:** at most [`pure::F719_PER_POINT`] calls of a point a frame,
++//! **Bounds:** at most [`pure::F719_PER_POINT`] calls of a point a frame
++//! (a call is spent only when it has a texture the census counts),
+ //! [`pure::F719_PER_CALL`] textures of a call and [`pure::F719_PER_FRAME`]
+ //! textures a frame; a texture over 4096x4096 is not counted; [`SLOTS`]
+ //! read-back places (one per texture in the air; a texture that finds none
+-//! is counted as not counted on the minute's line). Anything that cannot be
+-//! made gives one warning and the census is off for the run.
++//! is counted as not counted on the minute's line). The buffers and the
++//! three passes are made at the host device's creation ([`prepare`]);
++//! buffers that cannot be made give one warning and the census is off for
++//! the run; a pass that cannot be made gives one warning and only the
++//! textures of its kind are not counted.
++//!
++//! **The pass's kind follows the host view's format** (`descriptor::host`
++//! `fits`: a typed texture's view takes the texture's format unless the
++//! texture is castable to the view's), not the title view's; a texture
++//! whose host view's format is not known or is no float colour is not
++//! counted, and counted as such on the summary line.
+ //!
+ //! **Lines:** a texture's counts at the first sample with a bad texel and
+ //! at most every 10 s a point ([`pure::f719_sample_line`]); once a minute,
+@@ -175,9 +185,41 @@ pub(crate) fn point_of(stage: &crate::pipeline::host::Stage, compute: bool) -> O
+ /// The frame's budget.
+ static BUDGET: Mutex<F719Budget> = Mutex::new(F719Budget { frame: 0, calls: [0; 7], textures: 0 });
+ 
+-/// Whether this call of `point` is sampled ([`F719Budget::call`]).
+-pub(crate) fn call(point: F719Point) -> bool {
+-    BUDGET.lock().unwrap_or_else(|e| e.into_inner()).call(crate::queue::presented(), point)
++/// Whether a call of `point` may still be sampled this frame
++/// ([`F719Budget::open`]); nothing is spent until [`sample`] finds a
++/// texture it counts.
++pub(crate) fn open(point: F719Point) -> bool {
++    BUDGET.lock().unwrap_or_else(|e| e.into_inner()).open(crate::queue::presented(), point)
++}
++
++/// The format of the host view bound for a title view
++/// ([`pure::f719_bound_format`]).
++pub(crate) fn bound_format(
++    view: u32,
++    own: u32,
++    own_typeless: bool,
++    casts: &[u32],
++    stands_in: bool,
++    same_family: bool,
++) -> Option<u32> {
++    pure::f719_bound_format(view, own, own_typeless, casts, stands_in, same_family)
++}
++
++/// Textures not counted for their format since the minute's line.
++static UNFORMATTED: AtomicU64 = AtomicU64::new(0);
++
++/// Makes the counting buffers and the three pipelines at the host device's
++/// creation (`crate::host`), with the census asked, so that no compile
++/// falls in a frame.
++pub(crate) fn prepare(device: &ID3D12Device) {
++    if !asked().on {
++        return;
++    }
++    if let Some(pass) = pass(device) {
++        for kind in [Kind::Float, Kind::Packed, Kind::Srv] {
++            pass.pipeline(device, kind);
++        }
++    }
+ }
+ 
+ /// Title textures by the program that last wrote them, as recorded.
+@@ -210,11 +252,12 @@ fn writer_of(resource: usize) -> Option<String> {
+ /// it: where it is bound, the title resource, its host texture's
+ /// description, the view's format, the view's handle in the title's host
+ /// heap (set on the list), and whether it is an unordered access view.
++/// `format` is the host view's (None: not known).
+ pub(crate) struct Image {
+     pub(crate) binding: String,
+     pub(crate) resource: usize,
+     pub(crate) desc: D3D12_RESOURCE_DESC,
+-    pub(crate) format: u32,
++    pub(crate) format: Option<u32>,
+     pub(crate) handle: D3D12_GPU_DESCRIPTOR_HANDLE,
+     pub(crate) unordered: bool,
+ }
+@@ -245,13 +288,13 @@ fn take_slot() -> Option<u32> {
+ 
+ const SHADER_BODY: &str = r#"
+ #if CENSUS_SRV
+-#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(SRV(t0)), UAV(u1)"
++#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(SRV(t0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), UAV(u1)"
+ Texture2D<float4> g_src : register(t0);
+ #elif CENSUS_PACKED
+-#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(UAV(u0)), UAV(u1)"
++#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(UAV(u0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), UAV(u1)"
+ RWTexture2D<uint> g_src : register(u0);
+ #else
+-#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(UAV(u0)), UAV(u1)"
++#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(UAV(u0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), UAV(u1)"
+ RWTexture2D<float4> g_src : register(u0);
+ #endif
+ RWByteAddressBuffer g_counts : register(u1);
+@@ -343,6 +386,14 @@ enum Kind {
+ }
+ 
+ impl Kind {
++    const fn name(self) -> &'static str {
++        match self {
++            Kind::Float => "float unordered-access",
++            Kind::Packed => "packed R9G9B9E5 unordered-access",
++            Kind::Srv => "shader-resource",
++        }
++    }
++
+     const fn index(self) -> usize {
+         match self {
+             Kind::Float => 0,
+@@ -435,9 +486,21 @@ impl Pass {
+         })
+     }
+ 
++    /// The pipeline of `kind`, made at its first ask; one that cannot be
++    /// made is said once and that kind alone is off for the run.
+     fn pipeline(&self, device: &ID3D12Device, kind: Kind) -> Option<&(ID3D12RootSignature, ID3D12PipelineState)> {
+         self.pipelines[kind.index()]
+-            .get_or_init(|| make(device, kind).map_err(|e| give_up(format!("its {kind:?} pipeline ({e})"))).ok())
++            .get_or_init(|| {
++                make(device, kind)
++                    .map_err(|e| {
++                        tracing::warn!(
++                            "colour census (LARP_F7_COLOUR_CENSUS): its {} pass could not be made ({e}); textures it \
++                             would read are not counted for the run, the others still are",
++                            kind.name()
++                        )
++                    })
++                    .ok()
++            })
+             .as_ref()
+     }
+ 
+@@ -555,14 +618,20 @@ pub(crate) fn sample(
+         }
+         let d = &image.desc;
+         let (w, h) = (d.Width, d.Height);
++        let Some(format) = image.format else {
++            UNFORMATTED.fetch_add(1, Relaxed);
++            not_read(point, 0, "its host view's format is not known");
++            continue;
++        };
+         if w == 0 || h == 0 || w.saturating_mul(u64::from(h)) > pure::F719_MOST_TEXELS {
+-            not_read(point, image.format, "it is empty or larger than 4096x4096");
++            not_read(point, format, "it is empty or larger than 4096x4096");
+             continue;
+         }
+-        let read = match pure::f719_read_of(image.format, point, image.unordered) {
++        let read = match pure::f719_read_of(format, point, image.unordered) {
+             Ok(read) => read,
+             Err(why) => {
+-                not_read(point, image.format, &why);
++                UNFORMATTED.fetch_add(1, Relaxed);
++                not_read(point, format, &why);
+                 continue;
+             }
+         };
+@@ -571,15 +640,16 @@ pub(crate) fn sample(
+             (true, F719Read::Packed) => Kind::Packed,
+             (true, F719Read::Float) => Kind::Float,
+         };
+-        if kind == Kind::Float && !pass.loads(device, image.format) {
+-            not_read(point, image.format, "this host cannot load it through a typed unordered access view");
++        if kind == Kind::Float && !pass.loads(device, format) {
++            not_read(point, format, "this host cannot load it through a typed unordered access view");
+             continue;
+         }
+-        if !BUDGET.lock().unwrap_or_else(|e| e.into_inner()).texture() {
++        let Some((root, pipeline)) = pass.pipeline(device, kind) else { continue };
++        // The call is spent with its first countable texture ([`F719Budget::take`]).
++        if !BUDGET.lock().unwrap_or_else(|e| e.into_inner()).take(frame, point, counted == 0) {
+             break;
+         }
+         counted += 1;
+-        let Some((root, pipeline)) = pass.pipeline(device, kind) else { return recorded };
+         let Some(slot) = take_slot() else {
+             UNCOUNTED.fetch_add(1, Relaxed);
+             continue;
+@@ -591,7 +661,7 @@ pub(crate) fn sample(
+             row: F719Row {
+                 point,
+                 binding: image.binding.clone(),
+-                format: image.format,
++                format,
+                 size: [w as u32, h],
+                 program: program.label.clone(),
+                 writer,
+@@ -696,6 +766,7 @@ pub(crate) fn landed(backs: Vec<Back>) {
+         if now.duration_since(began).as_secs() >= 60 {
+             let mut minute = said.minute.take().unwrap_or_default();
+             minute.uncounted = UNCOUNTED.swap(0, Relaxed);
++            minute.unformatted = UNFORMATTED.swap(0, Relaxed);
+             said.began = Some(now);
+             drop(said);
+             for line in minute.lines(bright) {
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index a411e7c..cc4ec49 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -79,7 +79,8 @@ impl F719Point {
+     }
+ }
+ 
+-/// Most samples of one point in one frame (its first calls of the frame).
++/// Most samples of one point in one frame (its first calls of the frame
++/// with a texture the census counts).
+ pub(crate) const F719_PER_POINT: u8 = 2;
+ /// Most textures counted in one frame, over all points.
+ pub(crate) const F719_PER_FRAME: u8 = 8;
+@@ -108,14 +109,17 @@ pub(crate) fn f719_parse_on(value: Option<&str>) -> bool {
+     }
+ }
+ 
+-/// `LARP_F7_COLOUR_CENSUS_BRIGHT`: a finite number over 0; unset or empty
++/// `LARP_F7_COLOUR_CENSUS_BRIGHT`: a finite number of 1 or more (under 1,
++/// the alpha of 1 that formats without alpha read would count every
++/// texel); unset or empty
+ /// gives [`F719_BRIGHT_DEFAULT`]; Err (said once, and the default kept) for
+ /// anything else.
+ pub(crate) fn f719_parse_bright(value: Option<&str>) -> Result<f32, String> {
+     let Some(v) = value.map(str::trim).filter(|v| !v.is_empty()) else { return Ok(F719_BRIGHT_DEFAULT) };
+     match v.parse::<f32>() {
+-        Ok(x) if x.is_finite() && x > 0.0 => Ok(x),
+-        _ => Err(format!("`{v}` is not a number over 0; the bright limit stays {F719_BRIGHT_DEFAULT}")),
++        Ok(x) if x.is_finite() && x >= 1.0 => Ok(x),
++        // (Under 1 every texel of a format without alpha would count: its alpha reads 1.)
++        _ => Err(format!("`{v}` is not a number of 1 or more; the bright limit stays {F719_BRIGHT_DEFAULT}")),
+     }
+ }
+ 
+@@ -248,6 +252,38 @@ pub(crate) fn f719_typed(format: u32) -> u32 {
+     }
+ }
+ 
++/// The format of the host view the title's view of a texture becomes, as
++/// `crate::descriptor::host` `fits` makes it (descriptor/host.rs): `view`
++/// the title view's format (0: none, the texture's own), `own` the host
++/// texture's, `own_typeless` whether that is a typeless family's,
++/// `casts` the formats the host texture was made castable to,
++/// `stands_in` whether `own` is the host's stand-in for `view` as a
++/// target, `same_family` whether `view` is of `own`'s family. None: no
++/// view of that kind is made, or its format cannot be told (the texture is
++/// then not counted).
++pub(crate) fn f719_bound_format(
++    view: u32,
++    own: u32,
++    own_typeless: bool,
++    casts: &[u32],
++    stands_in: bool,
++    same_family: bool,
++) -> Option<u32> {
++    if view == 0 || view == own {
++        return (!own_typeless).then_some(own);
++    }
++    if casts.contains(&view) {
++        return Some(view);
++    }
++    if stands_in {
++        return Some(own);
++    }
++    if !same_family {
++        return None;
++    }
++    Some(if own_typeless { view } else { own })
++}
++
+ /// How the census reads a texture of a view `format` (typed) at `point`,
+ /// or why it does not: a float format that holds NaN and Inf is read as
+ /// floats; R9G9B9E5 (which a shader reads as floats) too; an R32_UINT
+@@ -420,6 +456,9 @@ pub(crate) struct F719Minute {
+     pub(crate) past: u64,
+     /// Textures not counted: no read-back place was free.
+     pub(crate) uncounted: u64,
++    /// Textures not counted for their format: the host view's format could
++    /// not be told, or is none the census reads.
++    pub(crate) unformatted: u64,
+ }
+ 
+ impl F719Minute {
+@@ -501,6 +540,13 @@ pub(crate) fn f719_first_line(m: &F719Minute) -> String {
+     if m.uncounted != 0 {
+         let _ = write!(text, "; {} textures not counted (no read-back place free)", m.uncounted);
+     }
++    if m.unformatted != 0 {
++        let _ = write!(
++            text,
++            "; {} textures not counted (format: the host view's is not a float colour the census reads, or not known)",
++            m.unformatted
++        );
++    }
+     text
+ }
+ 
+@@ -514,7 +560,9 @@ pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
+          dispatch what it writes, before a draw what it reads), and the composite's float inputs before tone mapping \
+          (before its draw); at most {F719_PER_POINT} calls a point and {F719_PER_FRAME} textures a frame, each at most \
+          4096x4096; a line at the first bad sample and at most every 10 s a point, a summary each minute; cost about \
+-         0.02 to 0.05 ms a texture at 640x368 [estimated]",
++         0.02 to 0.05 ms a texture at 640x368 [estimated]; caveats: the composite's inputs are read by compute in \
++         their pixel-shader state, and the census's barriers can hide a race it looks for (all zero while the speckle \
++         shows: suspect that)",
+         F719_PATTERN.join(", ")
+     )
+ }
+@@ -528,24 +576,36 @@ pub(crate) struct F719Budget {
+ }
+ 
+ impl F719Budget {
+-    /// Whether a call of `point` in `frame` is sampled; if so it is counted.
+-    pub(crate) fn call(&mut self, frame: u64, point: F719Point) -> bool {
++    fn at(&mut self, frame: u64) {
+         if frame != self.frame {
+             *self = F719Budget { frame, ..Default::default() };
+         }
+-        let calls = &mut self.calls[point.index()];
+-        if *calls >= F719_PER_POINT || self.textures >= F719_PER_FRAME {
+-            return false;
+-        }
+-        *calls += 1;
+-        true
+     }
+ 
+-    /// Whether one more texture is counted this frame; if so it is counted.
+-    pub(crate) fn texture(&mut self) -> bool {
++    /// Whether a call of `point` in `frame` may still be sampled; nothing is
++    /// spent ([`F719Budget::take`] spends).
++    pub(crate) fn open(&mut self, frame: u64, point: F719Point) -> bool {
++        self.at(frame);
++        self.calls[point.index()] < F719_PER_POINT && self.textures < F719_PER_FRAME
++    }
++
++    /// One countable texture of a call of `point` in `frame` (`first`: the
++    /// call's first): whether it is counted; if so it is spent, and the
++    /// call with its first. A call with no countable texture spends
++    /// nothing, so passes that write buffers or other formats do not use up
++    /// a point's calls.
++    pub(crate) fn take(&mut self, frame: u64, point: F719Point, first: bool) -> bool {
++        self.at(frame);
+         if self.textures >= F719_PER_FRAME {
+             return false;
+         }
++        if first {
++            let calls = &mut self.calls[point.index()];
++            if *calls >= F719_PER_POINT {
++                return false;
++            }
++            *calls += 1;
++        }
+         self.textures += 1;
+         true
+     }
+@@ -690,6 +750,53 @@ mod tests {
+         assert!(f719_first_line(&F719Minute::default()).contains("no point had a bad texel"));
+     }
+ 
++    #[test]
++    fn f719_a_call_with_nothing_countable_spends_no_budget() {
++        let mut b = F719Budget::default();
++        // Ten calls of a name-word point that write only buffers: each is
++        // open, none takes a texture, so none is spent.
++        for _ in 0..10 {
++            assert!(b.open(1, F719Point::Pattern));
++        }
++        assert_eq!(b.calls[F719Point::Pattern.index()], 0);
++        // The real ones later in the frame are still sampled, twice.
++        assert!(b.take(1, F719Point::Pattern, true));
++        assert!(b.take(1, F719Point::Pattern, true));
++        assert!(!b.open(1, F719Point::Pattern));
++        assert_eq!(b.textures, 2);
++    }
++
++    #[test]
++    fn f719_the_kind_follows_the_host_views_format_or_the_texture_is_skipped() {
++        // An R32_UINT view of an R32_FLOAT texture: the host view is R32_FLOAT, read as floats.
++        let bound = f719_bound_format(42, 41, false, &[], false, true);
++        assert_eq!(bound, Some(41));
++        assert_eq!(f719_read_of(41, F719Point::Temporal, true), Ok(F719Read::Float));
++        // A float view of a typeless texture keeps the view's.
++        assert_eq!(f719_bound_format(10, 9, true, &[], false, true), Some(10));
++        // Castable: the view's own.
++        assert_eq!(f719_bound_format(42, 41, false, &[42], false, true), Some(42));
++        // A stand-in target: the texture's.
++        assert_eq!(f719_bound_format(26, 10, false, &[], true, false), Some(10));
++        // Another family, or no view of a typeless texture: not known, skipped.
++        assert_eq!(f719_bound_format(26, 10, false, &[], false, false), None);
++        assert_eq!(f719_bound_format(0, 9, true, &[], false, true), None);
++        assert_eq!(f719_bound_format(0, 26, false, &[], false, true), Some(26));
++        // A host view in UNORM is no kind of the census's: skipped, and counted on the summary.
++        assert!(f719_read_of(28, F719Point::Composite, false).is_err());
++        let m = F719Minute { unformatted: 4, ..Default::default() };
++        assert!(f719_first_line(&m).ends_with(
++            "; 4 textures not counted (format: the host view's is not a float colour the census reads, or not known)"
++        ));
++    }
++
++    #[test]
++    fn f719_a_bright_limit_under_1_is_refused() {
++        assert!(f719_parse_bright(Some("0.5")).unwrap_err().contains("stays 1000"));
++        assert!(f719_parse_bright(Some("0")).is_err());
++        assert_eq!(f719_parse_bright(Some("1")), Ok(1.0));
++    }
++
+     #[test]
+     fn f719_the_minute_and_the_frame_stay_bounded() {
+         let mut m = F719Minute::default();
+@@ -699,18 +806,16 @@ mod tests {
+         assert_eq!(m.rows.len(), F719_ROWS);
+         assert_eq!(m.past, 5);
+         let mut b = F719Budget::default();
+-        assert!(b.call(5, F719Point::Miss));
+-        assert!(b.call(5, F719Point::Miss));
+-        assert!(!b.call(5, F719Point::Miss));
+-        assert!(b.call(5, F719Point::Spatial));
+-        for _ in 0..F719_PER_FRAME {
+-            b.texture();
+-        }
+-        assert!(!b.texture());
+-        assert!(!b.call(5, F719Point::Temporal));
++        assert!(b.open(5, F719Point::Miss) && b.take(5, F719Point::Miss, true));
++        assert!(b.take(5, F719Point::Miss, false));
++        assert!(b.take(5, F719Point::Miss, true));
++        assert!(!b.open(5, F719Point::Miss) && !b.take(5, F719Point::Miss, true));
++        assert!(b.take(5, F719Point::Spatial, true));
++        while b.take(5, F719Point::Spatial, false) {}
++        assert_eq!(b.textures, F719_PER_FRAME);
++        assert!(!b.open(5, F719Point::Temporal));
+         // A new frame starts afresh.
+-        assert!(b.call(6, F719Point::Miss));
+-        assert!(b.texture());
++        assert!(b.open(6, F719Point::Miss) && b.take(6, F719Point::Miss, true));
+         assert!(f719_start_line(1000.0, Some("Bloom")).contains("programs whose name holds `Bloom`"));
+     }
+ }
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index bfa1b57..9d30c10 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -2565,6 +2565,7 @@ fn require_ray_queries(device: &ID3D12Device) -> windows::core::Result<()> {
+     tracing::info!(?tier, no_rt, rt_miss = larp_shader::emit::sites::missed(), "host ray query policy");
+     crate::rt::miss_walks_said();
+     crate::f7leftout::said(no_rt); // F7 (f7.18d left out)
++    crate::f7census::prepare(device); // F7 (f7.19 colour census): its passes made before any frame
+     crate::pipeline::host::f64_as_f32_start();
+     Ok(())
+ }
+-- 
+2.43.0
+

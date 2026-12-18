@@ -1,0 +1,191 @@
+From 7fbfc92f2d29f107a9c84dd15d4243564382db2b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 17:51:30 +0000
+Subject: [PATCH 3/5] draw: the colour census's hooks after dispatches and
+ before draws, and the writers it names (F7)
+
+With LARP_F7_COLOUR_CENSUS set: after each direct and indirect dispatch
+(behind the ambient stand-in's pass) and after each draw's bind, the
+textures a census point writes or reads are found as ambient finds its
+views and handed to f7census::sample; each dispatch's unordered access
+textures and each draw's render targets are noted against the program
+for the 'last written by' of the lines. After a sample the compute
+state is set anew, and a draw's pipeline set again.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs | 142 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 142 insertions(+)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 2d661f8..d59287f 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4105,6 +4105,10 @@ impl State {
+         if !self.bind(list, p, false) {
+             return false;
+         }
++        // F7 (f7.19 colour census): before the draw, by variable.
++        if crate::f7census::on() {
++            self.f7_census_draw(list, p);
++        }
+         if !self.input_buffers(list, p.slots, indexed) {
+             return false;
+         }
+@@ -5545,7 +5549,141 @@ impl State {
+         crate::f7gputime::dispatched(list); // F7 (f7.6 gpu time)
+         if ![x, y, z].contains(&0) {
+             self.ambient_after_dispatch(list, p);
++            // F7 (f7.19 colour census): after the dispatch (and the stand-in's pass), by variable.
++            if crate::f7census::on() {
++                self.f7_census_dispatch(list, p);
++            }
++        }
++    }
++
++    /// F7 (f7.19 colour census, `LARP_F7_COLOUR_CENSUS`): after a dispatch of
++    /// `p`, the textures it writes noted against its program and, at a
++    /// census point within the frame's budget, counted
++    /// (`crate::f7census::sample`); the compute state is then set anew at
++    /// the next bind.
++    fn f7_census_dispatch(&mut self, list: &HostList, p: &HostPipeline) {
++        let Some(stage) = p.stages.first() else { return };
++        let point = crate::f7census::point_of(stage, true).filter(|&at| crate::f7census::call(at));
++        let (written, images) = self.f7_census_views(stage, true, ResourceType::Uav, point.is_some());
++        crate::f7census::wrote(written, stage, true);
++        if let Some(point) = point
++            && crate::f7census::sample(list, point, stage, true, &images)
++        {
++            list.bump_indirect_epoch();
++            self.host_roots[1] = 0;
++            self.host_pipeline = 0;
++            self.sent.begin(true);
++        }
++    }
++
++    /// F7 (f7.19 colour census, `LARP_F7_COLOUR_CENSUS`): after the bind of
++    /// a draw of `p`, before the draw: at a census point within the frame's
++    /// budget, the textures its pixel program reads counted
++    /// (`crate::f7census::sample`), and the draw's pipeline set again; then
++    /// its render targets noted against its pixel program.
++    fn f7_census_draw(&mut self, list: &HostList, p: &HostPipeline) {
++        let Some(stage) = p.stages.iter().find(|s| s.shader.stage == "pixel") else { return };
++        if let Some(point) = crate::f7census::point_of(stage, false)
++            && crate::f7census::call(point)
++        {
++            let (_, images) = self.f7_census_views(stage, false, ResourceType::Srv, true);
++            if crate::f7census::sample(list, point, stage, false, &images) {
++                // SAFETY: an open list; the draw's pipeline, which the bind
++                // just set (`host_pipeline`) and the list keeps.
++                unsafe { list.list.SetPipelineState(&p.pso) };
++                list.bump_indirect_epoch();
++                self.host_roots[1] = 0;
++                self.sent.begin(true);
++            }
+         }
++        let targets: Vec<usize> = self.target_views.iter().map(|r| r.resource as usize).collect();
++        crate::f7census::wrote(targets, stage, false);
++    }
++
++    /// F7 (f7.19 colour census): the title textures the program of `stage`
++    /// binds through tables as `kind` views (unordered access or shader
++    /// resource), the first 16 by root slot and offset: their title
++    /// resources, and, with `images`, those the census can read as
++    /// `crate::f7census::Image`s (a single 2D texture, not a depth one, a 2D
++    /// view, with a slot in the title's host heap: as `ambient` finds its
++    /// views).
++    fn f7_census_views(
++        &self,
++        stage: &crate::pipeline::host::Stage,
++        compute: bool,
++        kind: ResourceType,
++        images: bool,
++    ) -> (Vec<usize>, Vec<crate::f7census::Image>) {
++        let t = stage.translated();
++        let mut used: Vec<&UsedResource> =
++            t.used.iter().filter(|u| u.kind == kind && u.root == RootType::Table).collect();
++        used.sort_by_key(|u| (u.slot, u.table_offset_dwords));
++        used.dedup_by_key(|u| (u.slot, u.table_offset_dwords));
++        let host_heap = (images && self.heaps[0] != 0)
++            .then(|| crate::descriptor::heap(self.heaps[0] as This).host())
++            .flatten();
++        let unordered = kind == ResourceType::Uav;
++        let mut resources = Vec::new();
++        let mut out = Vec::new();
++        for u in used.into_iter().take(16) {
++            let Some(&Root::Table(table)) = self.roots_ref(compute).get(usize::from(u.slot)) else { continue };
++            let title_handle = table + u64::from(u.table_offset_dwords) * 4;
++            let Some(view) = crate::descriptor::view(title_handle) else { continue };
++            let view = crate::descriptor::host::placed_texture(&view).unwrap_or(view);
++            let (resource, words) = match (&view, unordered) {
++                (View::Shader(r, w), false) => (*r, *w),
++                (View::Unordered(r, _, w), true) => (*r, *w),
++                _ => continue,
++            };
++            resources.push(resource);
++            let Some(host_heap) = host_heap else { continue };
++            // (Views of a texture array, a cube or a volume are not read: the pass reads a 2D view.)
++            if words.is_some_and(|d| d[1] != 4) {
++                continue;
++            }
++            let Some(host) = crate::resource::host_resource(resource as This) else { continue };
++            // SAFETY: a live resource.
++            let desc = unsafe { host.GetDesc() };
++            if desc.Dimension != D3D12_RESOURCE_DIMENSION_TEXTURE2D
++                || desc.DepthOrArraySize != 1
++                || desc.SampleDesc.Count != 1
++                || desc.Flags.contains(D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL)
++                || desc.Width > u64::from(u32::MAX)
++            {
++                continue;
++            }
++            let format = words
++                .map(|d| crate::resource::pc_format(d[0]))
++                .filter(|&f| f != 0)
++                .unwrap_or(desc.Format.0 as u32);
++            let slot_idx = (u.table_offset_dwords / 8) as usize;
++            let described = self.table_slots[usize::from(compute)]
++                .get(usize::from(u.slot))
++                .filter(|s| s.table == table)
++                .map_or(Described::None, |s| s.described);
++            let index = match described {
++                Described::Transient(_) => self.built_ref(compute, At::Slot(u.slot)).words.get(slot_idx).copied(),
++                Described::Persistent(i) => self.built_ref(compute, At::Persistent(i)).words.get(slot_idx).copied(),
++                Described::None => None,
++            };
++            let handle = match (described, index) {
++                (Described::None, _) => crate::descriptor::host_gpu_handle(title_handle, host_heap),
++                (_, Some(index)) if index != host_heap.title_null() && index & 0x8000_0000 == 0 => {
++                    Some(host_heap.gpu_handle(index))
++                }
++                _ => None,
++            };
++            let Some(handle) = handle else { continue };
++            out.push(crate::f7census::Image {
++                binding: format!("{} r{}+{}", if unordered { "UAV" } else { "SRV" }, u.slot, u.table_offset_dwords),
++                resource,
++                desc,
++                format,
++                handle,
++                unordered,
++            });
++        }
++        (resources, out)
+     }
+ 
+     fn ambient_after_dispatch(&mut self, list: &HostList, p: &HostPipeline) {
+@@ -10198,6 +10336,10 @@ impl State {
+             if max != 0 && counter.is_none() {
+                 self.ambient_after_dispatch(list, p);
+             }
++            // F7 (f7.19 colour census): as in `dispatch`, by variable; also behind a counted execution.
++            if crate::f7census::on() {
++                self.f7_census_dispatch(list, p);
++            }
+         } else {
+             inc_drawn();
+             crate::f7gputime::drew(list); // F7 (f7.6 gpu time)
+-- 
+2.43.0
+
