@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-18T23:55Z",
+ "updated": "2026-12-19T00:05Z",
  "items": [
   {
    "id": "pace.repeatable-scene",
@@ -16,8 +16,8 @@
     "MCL1"
    ],
    "expect": "Once cool starts hold, two runs of one setting at the frozen scene differ by much less than today's minute-to-minute swing (2.7 to 4.1 fps, MRD88); wrong if VISE will not load under GameNative's Wine (MCD11: only with WINEDLLOVERRIDES=xinput1_4=n,b), refuses the phone's image, or a no-script run raises card ms or the threads' waits for a core (MCO3)",
-   "next": "A later step (fps session, 18 Dec): stays a lead until the owner rules on a third-party DLL (MCL4) and cool starts hold. Then MCO1 (does it load), MCO3 (cost with no script), and only then frozen-scene A/Bs, for whole-frame arms such as compact and cull or the upscaler; per-program shader A/Bs (pace.shader-stack-fit) don't need it; driver session (18 Dec): it would also make the speckle screenshots and the colour census's counts comparable, and a time-cycle override could tell lighting and exposure passes from the generators, but it stays out of the f7.21 run and every run that tests a speckle fix while the GPU hang is open; the runner session relayed (18 Dec 22:05 UTC) an owner's word typed there: a verified third-party DLL may run, with the DLL and its notes in the private Codebreakers and only plain-word findings in Compiler. Not yet confirmed to the mods session; MCO1 is not built or placed until it is; the driver placed it as run order 6 (pace.run-frozen-scene, after f7.21 and the VKD3D dump); mods asked that run 6 be MCO1+MCO3 (VISE loaded, no script, overlay and tracer off) and the freeze a later order; agreed by the driver: run 6 is pace.run-vise-load (no script), run 7 pace.run-frozen-scene only if the cost is within noise; the driver waits for the file, its SHA-256 and the steps; BUILT (owner's go in this session, 18 Dec): VISE v0.8.0 files and sums are in the private Codebreakers `vise/` (MCD12); sent to the driver for run 6. Never run",
-   "updated": "2026-12-18T23:55Z"
+   "next": "A later step (fps session, 18 Dec): stays a lead until the owner rules on a third-party DLL (MCL4) and cool starts hold. Then MCO1 (does it load), MCO3 (cost with no script), and only then frozen-scene A/Bs, for whole-frame arms such as compact and cull or the upscaler; per-program shader A/Bs (pace.shader-stack-fit) don't need it; driver session (18 Dec): it would also make the speckle screenshots and the colour census's counts comparable, and a time-cycle override could tell lighting and exposure passes from the generators, but it stays out of the f7.21 run and every run that tests a speckle fix while the GPU hang is open; the runner session relayed (18 Dec 22:05 UTC) an owner's word typed there: a verified third-party DLL may run, with the DLL and its notes in the private Codebreakers and only plain-word findings in Compiler. Not yet confirmed to the mods session; MCO1 is not built or placed until it is; the driver placed it as run order 6 (pace.run-frozen-scene, after f7.21 and the VKD3D dump); mods asked that run 6 be MCO1+MCO3 (VISE loaded, no script, overlay and tracer off) and the freeze a later order; agreed by the driver: run 6 is pace.run-vise-load (no script), run 7 pace.run-frozen-scene only if the cost is within noise; the driver waits for the file, its SHA-256 and the steps; BUILT (owner's go in this session, 18 Dec): VISE v0.8.0 files and sums are in the private Codebreakers `vise/` (MCD12); sent to the driver for run 6. Never run; runner (18 Dec): the runner imports xinput1_4.dll, but Wine 9 skips a folder copy of it unless an override says otherwise, so WINEDLLOVERRIDES=xinput1_4=n,b is required; f7.22 prints a VISE status line at start (MCD13)",
+   "updated": "2026-12-19T00:05Z"
   },
   {
    "id": "pace.native-names",
@@ -60,14 +60,15 @@
   {
    "id": "other.public-exposure",
    "kind": "learn",
-   "status": "open",
+   "status": "done",
    "owner": "owner",
-   "title": "Compiler is public and holds the GTA VI runner's patches, the title's function addresses (WLD5, WLD13) and program names; VIctory's repository answers 451 since this month. Owner's call: keep, move to the private Codebreakers, or take out of history",
+   "title": "Owner chose (relayed by the fps session, 18 Dec): move the title's offsets, function names and program names to the private Codebreakers. Done on the fps branch for 10 files; the mods branch never held them. Git history and other branches still hold the old text; the runner's patches and CI stay (GPL source offer)",
    "evidence": [
     "MCD8"
    ],
-   "expect": "Nothing changes until the owner decides; a takedown notice would disable the whole repository, not only these files",
-   "updated": "2026-12-18T22:40Z"
+   "expect": "No new title addresses, function names or program names on any branch from now on; wrong if a staged line or report quotes one again (the chain-prep audit does not check for it)",
+   "updated": "2026-12-19T00:05Z",
+   "next": "Remaining: the old text in history and on the other branches. Only a history rewrite and force-push, or GitHub Support, removes it: the owner's call, as with the 2 December rewrite"
   }
  ]
 }
