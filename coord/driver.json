@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:51Z",
+ "updated": "2026-12-18T00:55Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -247,13 +247,15 @@
    "title": "The Primary allocator generator writes about 28 MiB (0x1C00000) plus 256 per entry of a small counter (31-1,955) into a type-2 dispatch record: an offset where the console yields a count, or a base the translation gets wrong. Its code shows which",
    "evidence": [
     "MRD101",
+    "MRD102",
     "MRD98",
     "MRL64",
-    "MRL66"
+    "MRL66",
+    "MRL67"
    ],
    "expect": "The translated code adds a base (root constant, buffer address or size) of 0x1C00000 and multiplies the counter by 256; wrong if x is computed from the counter alone (then the counter's own meaning)",
-   "updated": "2026-12-18T00:51Z",
-   "next": "Runner (00:50 UTC): the title's code is only on the phone, so it is not read here; f7.16 (being built) prints the root constants' first 8 dwords in hex at each PROGRAM_INFO look, CPU-side. That shows whether 0x1C00000 or the 256 stride comes from the constants. Asked also for the r1 UAV buffer's size and offset. LARP_SHADER_SAVE is off the list without the owner's word"
+   "updated": "2026-12-18T00:55Z",
+   "next": "00:39 logs: no ~28 MiB buffer is bound and no view starts at 0x1C00000 (MRD102); the base is in the allocators' 560-byte CBV (likeliest), the counter buffer's other 18 words, root constants or a literal (MRL67). f7.16 (run 63) prints the root constants; asked for the whole CBV and counter buffer in hex too (MRO32). LARP_SHADER_SAVE stays off without the owner's word"
   },
   {
    "id": "speckle.run-generators",
