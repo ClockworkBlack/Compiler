@@ -1,0 +1,1086 @@
+From fdf03f59864c03464708de76274da3231c32c3c6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 21:17:41 +0000
+Subject: [PATCH 1/3] larp-gpu: LARP_F7_BIND_VA, the host GPU addresses of
+ named programs' views and records (f7.21)
+
+Runtime only (RUNTIME_ONLY; no translation, pipeline or warm-start change),
+off by default; each hook is one OnceLock read while off.
+
+- Programs: LARP_F7_PROGRAM_INFO's hashes, else LARP_F7_SHADER_SAVE_ONLY's,
+  else none (said once, and off).
+- Binds: after bind_inner sets tables and roots, each SRV/UAV of a named
+  program whose binding changed at its root slot and dword: the title view
+  as f7programs says it, and the host GPU address of the first element:
+  as made (recorded at the making in buffer_srv_on/buffer_uav: resource VA
+  + first x element, resource bytes, first, count, stride, host format,
+  raw window shift, element-aligned twin), else by the title address's
+  host copy (Shadow::gpu, said so), left null, or a texture (no GPU VA,
+  the host texture's shape).
+- Indirect executions of a named program, or whose record or count lies
+  in a named program's unordered view at its last bind: the record's host
+  VA as the execution reads it, the count's (or that it is not passed).
+- Once per (program, slot, dword, address), at most 256 lines, then one
+  line and a count on the minute line; the last 32 changes said again
+  tagged "at loss" at a device removal, a stall's early report or a
+  failure, before the flights.
+- LARP_F7_PROGRAM_INFO's bound-view text carries the same address when on.
+- Pure f721_ tests (line text, budget, once rule, ring).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/descriptor/host.rs   |  33 +-
+ crates/larp-gpu/src/draw.rs              |  31 ++
+ crates/larp-gpu/src/f7bindva.rs          | 410 +++++++++++++++++++++++
+ crates/larp-gpu/src/f7bindva/pure.rs     | 348 +++++++++++++++++++
+ crates/larp-gpu/src/f7programs.rs        |  30 +-
+ crates/larp-gpu/src/host.rs              |   7 +
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   3 +
+ crates/larp-gpu/src/sessionwatch.rs      |   5 +
+ 9 files changed, 864 insertions(+), 5 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7bindva.rs
+ create mode 100644 crates/larp-gpu/src/f7bindva/pure.rs
+
+diff --git a/crates/larp-gpu/src/descriptor/host.rs b/crates/larp-gpu/src/descriptor/host.rs
+index aa44900..2431eb6 100644
+--- a/crates/larp-gpu/src/descriptor/host.rs
++++ b/crates/larp-gpu/src/descriptor/host.rs
+@@ -3086,6 +3086,18 @@ fn buffer_srv_on(
+         () => crate::resource::element(desc.Format.0 as u32).map_or(0, |e| e.0),
+     };
+     crate::byteviews::srv(&host.device, on_grid.as_ref().unwrap_or(&shadow.buffer), &desc, bytes, at);
++    // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`): what was made, for the bind lines.
++    if crate::f7bindva::on() {
++        let format_bytes = crate::resource::element(desc.Format.0 as u32).map_or(0, |e| e.0);
++        crate::f7bindva::made(
++            on_grid.as_ref().unwrap_or(&shadow.buffer),
++            width,
++            (first, count, stride, desc.Format.0 as u32, raw),
++            shift,
++            format_bytes,
++            on_grid.is_some(),
++        );
++    }
+     #[cfg(feature = "diagnostics")]
+     made_how(
+         false,
+@@ -3195,6 +3207,11 @@ fn buffer_uav(
+         host.device
+             .CreateUnorderedAccessView(&shadow.buffer, None::<&ID3D12Resource>, Some(&desc), at)
+     };
++    // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`): what was made, for the bind lines.
++    if crate::f7bindva::on() {
++        let format_bytes = crate::resource::element(desc.Format.0 as u32).map_or(0, |e| e.0);
++        crate::f7bindva::made(&shadow.buffer, width, (first, count, stride, desc.Format.0 as u32, raw), shift, format_bytes, false);
++    }
+     crate::shows::wrote(at, Some(&shadow.buffer), "as an unordered buffer view");
+     #[cfg(feature = "diagnostics")]
+     made_how(
+@@ -3477,10 +3494,22 @@ fn constant_bytes(size: u32) -> u32 {
+ /// entry in its heap's table of shifts must say ([`HostHeap::set_shift`]);
+ /// or `None` if it cannot.
+ pub(super) fn make(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) -> Option<(Kept, u32)> {
+-    let (kept, shift, _) = make_inner(view, at)?;
++    let (kept, shift, _) = make_bindva(view, at)?;
+     Some((kept, shift))
+ }
+ 
++/// [`make_inner`]; with `LARP_F7_BIND_VA` on (`crate::f7bindva`), what the
++/// host made of a buffer view kept under the title's view.
++fn make_bindva(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) -> Option<(Kept, u32, Option<(crate::shadow::Found, u64, u64)>)> {
++    if !crate::f7bindva::on() {
++        return make_inner(view, at);
++    }
++    crate::f7bindva::making();
++    let made = make_inner(view, at);
++    crate::f7bindva::made_for(view);
++    made
++}
++
+ /// [`make`], also returning the buffer view's resolved host copy within
+ /// `range` (matching `buffer_copy_by`, without repeating the `shadow::found`
+ /// table lookup when the view's read range starts inside its buffer extent).
+@@ -3489,7 +3518,7 @@ pub(super) fn make_resolved(
+     at: D3D12_CPU_DESCRIPTOR_HANDLE,
+     range: Option<(u64, u64)>,
+ ) -> Option<(Kept, u32, Option<super::stage::Resolved>)> {
+-    let (kept, shift, found) = make_inner(view, at)?;
++    let (kept, shift, found) = make_bindva(view, at)?;
+     let resolved = match (range, found) {
+         (Some((start, end)), Some((shadow, base, width))) => buffer_range(view).and_then(|(address, len)| {
+             if len == 0 {
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 5cc9044..f20c79c 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4794,6 +4794,16 @@ impl State {
+         if CAST_USE.with_borrow(|c| c.both) {
+             crate::formatviews::both_ways(&p.name);
+         }
++        // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`, off unless set): for a program it names, each
++        // view whose binding changed, with the host's GPU address of what the shader reads
++        // (`crate::f7bindva`). After the tables and roots are made, so their makings are known.
++        // Log only; with it off, one read.
++        if crate::f7bindva::on() {
++            let roots = self.roots_ref(compute_title);
++            for stage in stages {
++                crate::f7bindva::bound(stage, &|slot| f7_root(roots, slot));
++            }
++        }
+         true
+     }
+ 
+@@ -10249,6 +10259,27 @@ impl State {
+         if let Some(w) = &mut who {
+             w.ran();
+         }
++        // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`, off unless set): the host addresses this
++        // execution reads its record and count at, for a named program's or one a named
++        // program's unordered view covers (`crate::f7bindva`). Log only; off, one read.
++        if crate::f7bindva::on() {
++            // SAFETY: a plain query of a live buffer.
++            let record_va = unsafe { bounded.GetGPUVirtualAddress() } + at;
++            let how = match () {
++                () if f7_parts.is_some() => "in parts by threads (LARP_F7_INDIRECT_THREADS), one record each".to_owned(),
++                () if parts.is_some() => "in parts by its group base, one record each".to_owned(),
++                () if clamped.is_some() => format!(
++                    "as rewritten into the layer's scratch buffer; the title's record on its host copy at {:#x}",
++                    args.gpu(arguments)
++                ),
++                () => "as the title made it, on its host copy".to_owned(),
++            };
++            let count_va = counter.as_ref().map(|(s, c)| {
++                // SAFETY: a plain query of a live buffer.
++                (*c, (!in_parts).then(|| unsafe { s.buffer.GetGPUVirtualAddress() } + s.offset(*c)))
++            });
++            crate::f7bindva::indirect(&p.stages, (arguments, max, stride), record_va, count_va, &how);
++        }
+         // F7 (f7.9 programs): where the bind took a look at a named program, the record the card
+         // will read, copied into a read-back of the program's right before the execution
+         // (`LARP_F7_PROGRAM_INFO`'s alone; at most one in the air per program).
+diff --git a/crates/larp-gpu/src/f7bindva.rs b/crates/larp-gpu/src/f7bindva.rs
+new file mode 100644
+index 0000000..1d18533
+--- /dev/null
++++ b/crates/larp-gpu/src/f7bindva.rs
+@@ -0,0 +1,410 @@
++//! F7 (f7.21 bind VA): the host's GPU addresses of what the named programs
++//! read and write, by variable. Nothing is looked up, kept or said unless
++//! `LARP_F7_BIND_VA` is set and a program is named; each hook is then one
++//! read of a `OnceLock`. Runtime only: no translation, pipeline or warm
++//! start changes (`crate::pipeline::manifest::RUNTIME_ONLY`).
++//!
++//! Why: on a Galaxy Z Fold 7 the GPU faults (Turnip's `fault report:` lines
++//! name a GPU address) after the programs that make the counters and the
++//! indirect records run. This log puts the addresses those programs' views
++//! and records have on the host next to it.
++//!
++//! **Which programs:** the hashes `LARP_F7_PROGRAM_INFO` names (its `top` is
++//! left out), else those `LARP_F7_SHADER_SAVE_ONLY` names, else none, said
++//! once at the start ([`crate::f7programs::bind_va_named`]).
++//!
++//! **Binds** ([`bound`], after a bind's tables and roots are set): for each
++//! view of a named program's used-resource list but its samplers and
++//! constant views, when what it binds at its root slot and dword changes,
++//! one line: what the title's view is (as `LARP_F7_PROGRAM_INFO` says it),
++//! and the host's address of the first element the shader sees:
++//! - **as made** ([`made`]): the host buffer view made from that title view
++//!   while the variable was on, recorded at its making in
++//!   `crate::descriptor::host` (`buffer_srv_on`, `buffer_uav`): the GPU
++//!   address of the resource it was made on (the host copy, or its
++//!   element-aligned twin) plus its first element times the element's
++//!   bytes, with the resource's bytes, first element, count, stride, host
++//!   DXGI format and, for a raw window, the bytes it begins early by;
++//! - **by its copy**, where no making of it was seen (a placed raw view the
++//!   fed heap answers with no view made, `heapfeed`, or a root view): the
++//!   address the title address has in its host copy (`Shadow::gpu`), which
++//!   is where the shader reads, with no element, count or format;
++//! - **left null**: the host's making of it gave no view;
++//! - a texture: no GPU address, the host texture's shape.
++//!
++//! A record is kept by the title's view (its words), not by the host slot:
++//! where the same view is made again later on another copy, the line says
++//! the last making's.
++//!
++//! **Indirect executions** ([`indirect`]): of a named program, or whose
++//! record or count lies in an unordered buffer view a named program had at
++//! its last bind (by view, not proof that it wrote there: the layer does
++//! not track which program wrote a buffer), the host address the execution
++//! reads the record at and the count's.
++//!
++//! **Bounds:** a line once per (program, root slot, dword, address), at most
++//! [`pure::F721_LINES`] a run, then one line, and a count on the minute
++//! line. The last [`pure::F721_RING`] changes, said or not, are said again
++//! tagged `at loss` when the host device is found removed or fails
++//! ([`at_loss`]).
++
++use std::collections::BTreeMap;
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
++use std::sync::{Mutex, OnceLock};
++
++use windows::Win32::Graphics::Direct3D12::ID3D12Resource;
++
++use crate::descriptor::View;
++use crate::f7programs::RootArg;
++use crate::pipeline::host::Stage;
++
++mod pure;
++
++use pure::{F721Host, F721Made, F721Verdict};
++
++/// The title views made recorded at most; past them the records start over
++/// (counted).
++const MADE_KEPT: usize = 1 << 16;
++/// The unordered buffer views of named programs kept for [`indirect`].
++const RANGES_KEPT: usize = 1024;
++
++struct On {
++    /// The named programs' hashes as `crate::pipeline::Shader::hash` spells
++    /// them (16 lowercase hexadecimal digits).
++    texts: Vec<String>,
++}
++
++/// What the hooks keep, under one short lock taken only while on.
++#[derive(Default)]
++struct Kept {
++    said: pure::F721Said,
++    ring: pure::F721Ring,
++    /// Per (program, slot, dword): the identity bound there last.
++    last: std::collections::HashMap<(u64, u8, u32), u64>,
++    /// Unordered buffer views of named programs at their last bind: the
++    /// title range, the program's hash.
++    ranges: Vec<(u64, u64, u64)>,
++}
++
++static KEPT: Mutex<Option<Kept>> = Mutex::new(None);
++/// The title views made while on, and what the host made of each (`None`:
++/// left null).
++static MADE: Mutex<BTreeMap<View, Option<F721Made>>> = Mutex::new(BTreeMap::new());
++/// Views recorded; times the records started over.
++static MADE_COUNTS: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++
++thread_local! {
++    /// The host buffer view the current making made ([`made`]), until
++    /// [`made_for`] files it under its title view.
++    static LAST: std::cell::Cell<Option<F721Made>> = const { std::cell::Cell::new(None) };
++}
++
++fn state() -> &'static Option<On> {
++    static ON: OnceLock<Option<On>> = OnceLock::new();
++    ON.get_or_init(|| {
++        if !pure::f721_parse_on(std::env::var("LARP_F7_BIND_VA").ok().as_deref()) {
++            return None;
++        }
++        let (named, from) = crate::f7programs::bind_va_named();
++        if named.is_empty() {
++            tracing::warn!(
++                "bind VA (LARP_F7_BIND_VA): set, but {from} names a program; nothing is said (name programs by hash \
++                 in LARP_F7_PROGRAM_INFO or LARP_F7_SHADER_SAVE_ONLY)"
++            );
++            return None;
++        }
++        tracing::info!("{}", pure::f721_start_line(&named, from));
++        Some(On { texts: named.iter().map(|h| format!("{h:016x}")).collect() })
++    })
++}
++
++/// Whether `LARP_F7_BIND_VA` is set and names programs (read once).
++#[inline]
++pub(crate) fn on() -> bool {
++    state().is_some()
++}
++
++fn gpu_va(resource: &ID3D12Resource) -> u64 {
++    // SAFETY: a plain query of a live resource.
++    unsafe { resource.GetGPUVirtualAddress() }
++}
++
++/// At the making of a host buffer view (`crate::descriptor::host`, while
++/// [`on`]): what was made, on `resource` of `width` bytes, kept for the
++/// title view being made ([`made_for`]).
++pub(crate) fn made(
++    resource: &ID3D12Resource,
++    width: u64,
++    (first, count, stride, format, raw): (u64, u32, u32, u32, bool),
++    shift: u32,
++    format_bytes: u64,
++    on_grid: bool,
++) {
++    let m = F721Made {
++        resource_va: gpu_va(resource),
++        resource_bytes: width,
++        first,
++        count,
++        stride,
++        format,
++        raw,
++        shift,
++        unit: pure::f721_unit(raw, stride, format_bytes),
++        on_grid,
++    };
++    LAST.set(Some(m));
++}
++
++/// Before a making of `view`'s host descriptor (while [`on`]).
++pub(crate) fn making() {
++    LAST.set(None);
++}
++
++/// After a making of `view`'s host descriptor (while [`on`]): files what
++/// [`made`] kept under it; a buffer view with nothing kept was left null.
++pub(crate) fn made_for(view: &View) {
++    let last = LAST.take();
++    if last.is_none() && crate::descriptor::host::buffer_range(view).is_none() {
++        return;
++    }
++    let mut made = MADE.lock().unwrap_or_else(|e| e.into_inner());
++    if made.len() >= MADE_KEPT && !made.contains_key(view) {
++        made.clear();
++        MADE_COUNTS[1].fetch_add(1, Relaxed);
++    }
++    if made.insert(view.clone(), last).is_none() {
++        MADE_COUNTS[0].fetch_add(1, Relaxed);
++    }
++}
++
++/// The host side of a title view, and the identity a change is judged by.
++fn host_of(view: &View) -> (F721Host, u64) {
++    let recorded = MADE.lock().unwrap_or_else(|e| e.into_inner()).get(view).copied();
++    match recorded {
++        Some(Some(m)) => return (F721Host::Made(m), m.va_first()),
++        Some(None) => {
++            return (
++                F721Host::Unknown("the host left this view null at its last making (no host copy, or a view it refuses)"),
++                1,
++            );
++        }
++        None => {}
++    }
++    if crate::descriptor::host::buffer_range(view).is_some() {
++        return match crate::descriptor::host::buffer_copy(view) {
++            Some((s, address, _)) => {
++                let va = s.gpu(address);
++                (F721Host::Copy { va, resource_va: gpu_va(&s.buffer), resource_bytes: s.host_shape().0 }, va)
++            }
++            None => (F721Host::Unknown("a buffer view whose memory has no host copy"), 2),
++        };
++    }
++    match view {
++        View::Shader(r, _) | View::Unordered(r, _, _) => {
++            match crate::resource::host_copy_made(*r as crate::object::This) {
++                Some(texture) => {
++                    // SAFETY: a plain query of a live resource.
++                    let d = unsafe { texture.texture.GetDesc() };
++                    let text = format!(
++                        "{}x{}x{} levels {} format {}",
++                        d.Width, d.Height, d.DepthOrArraySize, d.MipLevels, d.Format.0
++                    );
++                    (F721Host::Texture(text), *r as u64)
++                }
++                None => (F721Host::Texture("not made yet".to_owned()), *r as u64),
++            }
++        }
++        View::Placed(_, _, desc) => (
++            F721Host::Texture("of a placed texture (its host texture not looked up)".to_owned()),
++            u64::from(desc[10]) | u64::from(desc[11]) << 32,
++        ),
++        _ => (F721Host::Unknown("not a resource view"), 3),
++    }
++}
++
++/// The host side of a root view at title address `at`: by its copy.
++fn root_host(at: u64) -> (F721Host, u64) {
++    match crate::shadow::found(at, 1) {
++        Some(s) => {
++            let va = s.gpu(at);
++            (F721Host::Copy { va, resource_va: gpu_va(&s.buffer), resource_bytes: s.host_shape().0 }, va)
++        }
++        None => (F721Host::Unknown("a root view whose memory has no host copy"), 2),
++    }
++}
++
++/// For `LARP_F7_PROGRAM_INFO`'s bound-view text (while [`on`]): the host's
++/// address of a table's view, as a bind line says it.
++pub(crate) fn host_text(view: &View) -> String {
++    host_of(view).0.text()
++}
++
++/// [`host_text`] of a root view at `at`.
++pub(crate) fn root_text(at: u64) -> String {
++    root_host(at).0.text()
++}
++
++/// A change said, counted or seen: the ring takes it in any case.
++fn take(kept: &mut Kept, identity: (u64, u8, u32, u64), line: String) {
++    match kept.said.take(identity) {
++        F721Verdict::Say => tracing::info!("{line}"),
++        F721Verdict::SayLast => {
++            tracing::info!("{line}");
++            tracing::info!("{}", pure::f721_last_line());
++        }
++        F721Verdict::Seen | F721Verdict::Counted => {}
++    }
++    kept.ring.push(line);
++}
++
++/// After a bind (`crate::draw` `bind_inner`, while [`on`]): each view of
++/// `stage`'s, if it is a named program's, whose binding changed.
++pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
++    use larp_shader::{ResourceType, RootType};
++    let Some(on) = state() else { return };
++    if !on.texts.iter().any(|t| *t == stage.shader.hash) {
++        return;
++    }
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return };
++    let t = stage.translated();
++    let mut used: Vec<&larp_shader::UsedResource> =
++        t.used.iter().filter(|u| matches!(u.kind, ResourceType::Srv | ResourceType::Uav)).collect();
++    used.sort_by_key(|u| (u.slot, u.table_offset_dwords));
++    used.dedup_by_key(|u| (u.slot, u.table_offset_dwords, u.root));
++    let mut name: Option<Option<String>> = None;
++    for u in used {
++        let kind = if u.kind == ResourceType::Uav { "UAV" } else { "SRV" };
++        let (dword, place, title, host, ident, range) = match (u.root, root(u.slot)) {
++            (RootType::Table, RootArg::Table(table)) => {
++                let dword = u.table_offset_dwords;
++                match crate::descriptor::view(table + u64::from(dword) * 4) {
++                    Some(view) => {
++                        let (host, ident) = host_of(&view);
++                        let range = (u.kind == ResourceType::Uav)
++                            .then(|| crate::descriptor::host::buffer_range(&view))
++                            .flatten();
++                        (dword, format!("r{}+{dword} {kind}", u.slot), crate::f7programs::view_text(&view).0, host, ident, range)
++                    }
++                    None => (
++                        dword,
++                        format!("r{}+{dword} {kind}", u.slot),
++                        "no view described there".to_owned(),
++                        F721Host::Unknown("no view"),
++                        0,
++                        None,
++                    ),
++                }
++            }
++            (_, RootArg::View(at, size)) => {
++                let (host, ident) = root_host(at);
++                let range = (u.kind == ResourceType::Uav).then_some((at, size.max(4)));
++                (u32::MAX, format!("r{} root {kind}", u.slot), format!("at {at:#x}, size stored {size}"), host, ident, range)
++            }
++            _ => continue,
++        };
++        let mut kept = KEPT.lock().unwrap_or_else(|e| e.into_inner());
++        let kept = kept.get_or_insert_with(Kept::default);
++        if let Some((at, len)) = range
++            && !kept.ranges.iter().any(|r| (r.0, r.1, r.2) == (at, len, hash))
++        {
++            kept.ranges.retain(|r| !(r.2 == hash && r.0 == at));
++            if kept.ranges.len() >= RANGES_KEPT {
++                kept.ranges.remove(0);
++            }
++            kept.ranges.push((at, len, hash));
++        }
++        if kept.last.insert((hash, u.slot, dword), ident) == Some(ident) {
++            continue;
++        }
++        let name = name.get_or_insert_with(|| crate::f7programs::program_name(stage.shader.container(), stage.shader.stage));
++        let line = pure::f721_bind_line(stage.shader.stage, name.as_deref(), hash, &place, &title, &host);
++        take(kept, (hash, u.slot, dword, ident), line);
++    }
++}
++
++/// Before an indirect execution's ExecuteIndirect (`crate::draw`
++/// `execute_indirect`, while [`on`]): said if a stage of `stages` is a
++/// named program, or its record or count lies in an unordered view a named
++/// program had at its last bind.
++pub(crate) fn indirect(
++    stages: &[Stage],
++    (record, records, stride): (u64, u32, u32),
++    record_va: u64,
++    count: Option<(u64, Option<u64>)>,
++    how: &str,
++) {
++    let Some(on) = state() else { return };
++    let named = stages.iter().find(|s| on.texts.iter().any(|t| *t == s.shader.hash));
++    let end = record.saturating_add(u64::from(records) * u64::from(stride)).max(record + 1);
++    let mut kept = KEPT.lock().unwrap_or_else(|e| e.into_inner());
++    let kept = kept.get_or_insert_with(Kept::default);
++    let meets = |from: u64, to: u64| -> Vec<u64> {
++        let mut hashes: Vec<u64> =
++            kept.ranges.iter().filter(|r| r.0 < to && from < r.0.saturating_add(r.1)).map(|r| r.2).collect();
++        hashes.dedup();
++        hashes
++    };
++    let mut feeders = meets(record, end);
++    if let Some((at, _)) = count {
++        for h in meets(at, at + 4) {
++            if !feeders.contains(&h) {
++                feeders.push(h);
++            }
++        }
++    }
++    let Some(stage) = named.or_else(|| (!feeders.is_empty()).then(|| stages.first()).flatten()) else { return };
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return };
++    let fed = if feeders.is_empty() {
++        "in no unordered view of a named program's last bind (the layer does not track which program wrote a \
++         buffer)"
++            .to_owned()
++    } else {
++        let list: Vec<String> = feeders.iter().map(|h| format!("{h:016x}")).collect();
++        format!(
++            "in an unordered view of {} at its last bind (by view: not proof that it wrote there)",
++            list.join(", ")
++        )
++    };
++    let name = crate::f7programs::program_name(stage.shader.container(), stage.shader.stage);
++    let line = pure::f721_indirect_line(name.as_deref(), hash, record, records, stride, record_va, count, how, &fed);
++    let ident = record_va ^ count.and_then(|c| c.1).unwrap_or(0).rotate_left(32);
++    take(kept, (hash, 0xfe, records, ident), line);
++}
++
++/// At a loss of the host device (`crate::host`: found removed, a stall's
++/// early report, or a failure): the last binds said again, once.
++pub(crate) fn at_loss() {
++    static SAID: AtomicBool = AtomicBool::new(false);
++    if !on() || SAID.swap(true, Relaxed) {
++        return;
++    }
++    // Not waited for: a thread that holds the lock is mid-line.
++    let kept = match KEPT.try_lock() {
++        Ok(k) => k,
++        Err(std::sync::TryLockError::Poisoned(e)) => e.into_inner(),
++        Err(std::sync::TryLockError::WouldBlock) => {
++            tracing::error!("bind VA at loss: the ring was held by another thread; not said");
++            return;
++        }
++    };
++    let lines = kept.as_ref().map(|k| k.ring.at_loss()).unwrap_or_default();
++    if lines.is_empty() {
++        tracing::error!("bind VA at loss: no bind of a named program seen");
++    }
++    for line in lines {
++        tracing::error!("{line}");
++    }
++}
++
++/// The minute line's figures (none while off).
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    if !on() {
++        return Vec::new();
++    }
++    let not_said = KEPT.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map_or(0, |k| k.said.not_said);
++    vec![
++        ("binds and indirect executions of named programs not said past the lines' bound (LARP_F7_BIND_VA)", not_said),
++        ("title buffer views whose host making was recorded (LARP_F7_BIND_VA)", MADE_COUNTS[0].load(Relaxed)),
++        ("times those records started over, full (LARP_F7_BIND_VA)", MADE_COUNTS[1].load(Relaxed)),
++    ]
++}
+diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
+new file mode 100644
+index 0000000..3a98ec8
+--- /dev/null
++++ b/crates/larp-gpu/src/f7bindva/pure.rs
+@@ -0,0 +1,348 @@
++//! F7 (f7.21 bind VA): the parts of `crate::f7bindva` that read no device,
++//! no environment and no clock: how its variable is read, the host address
++//! of a view's first element, the text of its lines, the once rule, the
++//! line budget and the ring said at a device's loss. Kept apart, with std
++//! alone, so that its tests also run on a machine without Windows.
++
++use std::collections::{HashSet, VecDeque};
++
++/// Lines said in a run at most; past them one line says so, and the rest
++/// are counted on the minute line.
++pub(crate) const F721_LINES: u64 = 256;
++/// The last lines kept for a device's loss.
++pub(crate) const F721_RING: usize = 32;
++/// Identities remembered as said at most (program, root slot, dword, host
++/// address); past them every change is counted, none said.
++pub(crate) const F721_SEEN: usize = 16384;
++
++/// `LARP_F7_BIND_VA`: off when unset, empty, `0` or `off` (any case,
++/// spaces around ignored); on for anything else.
++pub(crate) fn f721_parse_on(value: Option<&str>) -> bool {
++    match value.map(str::trim) {
++        None | Some("" | "0") => false,
++        Some(v) => !v.eq_ignore_ascii_case("off"),
++    }
++}
++
++/// The bytes of one element of a host buffer view as the host takes them
++/// (`descriptor::host::buffer_view_ok`): 4 for a raw view, the stride for a
++/// structured one, else the format's (`format_bytes`, 0 if not known).
++pub(crate) fn f721_unit(raw: bool, stride: u32, format_bytes: u64) -> u64 {
++    match () {
++        () if raw => 4,
++        () if stride > 0 => u64::from(stride),
++        () => format_bytes,
++    }
++}
++
++/// The GPU address of a host view's first element: its resource's address
++/// plus the first element times the element's bytes.
++pub(crate) fn f721_va_first(resource_va: u64, first: u64, unit: u64) -> u64 {
++    resource_va.wrapping_add(first.wrapping_mul(unit))
++}
++
++/// A host buffer view as it was made (`descriptor::host`, recorded while
++/// the variable is on).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct F721Made {
++    /// The host resource's GPU address and its bytes.
++    pub(crate) resource_va: u64,
++    pub(crate) resource_bytes: u64,
++    /// The view: first element, elements, stride, host DXGI format, raw.
++    pub(crate) first: u64,
++    pub(crate) count: u32,
++    pub(crate) stride: u32,
++    pub(crate) format: u32,
++    pub(crate) raw: bool,
++    /// The bytes a raw window begins before the title's first byte (0, 4,
++    /// 8 or 12).
++    pub(crate) shift: u32,
++    /// The element's bytes ([`f721_unit`]).
++    pub(crate) unit: u64,
++    /// Made on an element-aligned twin of the copy (`Shadow::on_element`).
++    pub(crate) on_grid: bool,
++}
++
++impl F721Made {
++    /// The GPU address of the first element the shader sees.
++    pub(crate) fn va_first(&self) -> u64 {
++        f721_va_first(self.resource_va, self.first, self.unit)
++    }
++}
++
++/// What the host holds for a bound view.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) enum F721Host {
++    /// A buffer view made while the variable was on.
++    Made(F721Made),
++    /// No making recorded for this title view: the address its host copy
++    /// gives the view's first title byte (`shadow::found`), the copy's
++    /// resource address and bytes.
++    Copy { va: u64, resource_va: u64, resource_bytes: u64 },
++    /// A texture: no GPU address; its host size as text.
++    Texture(String),
++    /// Nothing known: why.
++    Unknown(&'static str),
++}
++
++impl F721Host {
++    /// The host part of a line.
++    pub(crate) fn text(&self) -> String {
++        match self {
++            F721Host::Made(m) => format!(
++                "host VA {:#x} (resource {:#x} + {} x {} bytes{}), resource {} bytes, first {} count {} stride {} format {}{}{}",
++                m.va_first(),
++                m.resource_va,
++                m.first,
++                m.unit,
++                if m.on_grid { ", on the element-aligned twin" } else { "" },
++                m.resource_bytes,
++                m.first,
++                m.count,
++                m.stride,
++                m.format,
++                if m.raw { " raw" } else { "" },
++                if m.shift != 0 {
++                    format!(", the title's first byte at {:#x}, {} bytes past it", m.va_first() + u64::from(m.shift), m.shift)
++                } else {
++                    String::new()
++                },
++            ),
++            F721Host::Copy { va, resource_va, resource_bytes } => format!(
++                "host VA {va:#x} by its copy (resource {resource_va:#x}, {resource_bytes} bytes; no making seen while \
++                 LARP_F7_BIND_VA was on: element, count and host format not known)"
++            ),
++            F721Host::Texture(size) => format!("texture, no GPU VA; host texture {size}"),
++            F721Host::Unknown(why) => format!("host VA not known: {why}"),
++        }
++    }
++}
++
++/// A bind line: stage, program, place, what the title binds (as
++/// `crate::f7programs` says a view), and the host's.
++pub(crate) fn f721_bind_line(stage: &str, name: Option<&str>, hash: u64, place: &str, title: &str, host: &F721Host) -> String {
++    format!(
++        "bind VA (LARP_F7_BIND_VA): {stage} program {} {hash:016x}: {place} {title}; {}",
++        name.unwrap_or("(no name)"),
++        host.text()
++    )
++}
++
++/// An indirect execution's line: the program, its title record and count,
++/// the host addresses the execution reads them at, and who may have
++/// written the record.
++#[allow(clippy::too_many_arguments)]
++pub(crate) fn f721_indirect_line(
++    name: Option<&str>,
++    hash: u64,
++    record: u64,
++    records: u32,
++    stride: u32,
++    args_va: u64,
++    count: Option<(u64, Option<u64>)>,
++    how: &str,
++    fed: &str,
++) -> String {
++    let count = match count {
++        None => "no count buffer".to_owned(),
++        Some((title, Some(va))) => format!("count at title {title:#x}, host VA {va:#x}"),
++        Some((title, None)) => format!("count at title {title:#x}, not passed to the execution ({how})"),
++    };
++    format!(
++        "bind VA (LARP_F7_BIND_VA): indirect execution of {} {hash:016x}: record at title {record:#x} ({records} x {stride} bytes), \
++         host VA {args_va:#x} ({how}); {count}; record {fed}",
++        name.unwrap_or("(no name)"),
++    )
++}
++
++/// Said once per identity, at most [`F721_LINES`] lines a run.
++#[derive(Default, Debug)]
++pub(crate) struct F721Said {
++    seen: HashSet<(u64, u8, u32, u64)>,
++    said: u64,
++    /// Changes not said: past the budget, or with the identity set full.
++    pub(crate) not_said: u64,
++}
++
++/// What to do with a change of identity.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum F721Verdict {
++    /// Seen before: nothing.
++    Seen,
++    /// Say it.
++    Say,
++    /// Say it, then the line that says no more come.
++    SayLast,
++    /// Not said: counted.
++    Counted,
++}
++
++impl F721Said {
++    /// The verdict on `identity` (program, root slot, dword, host address).
++    pub(crate) fn take(&mut self, identity: (u64, u8, u32, u64)) -> F721Verdict {
++        if self.seen.contains(&identity) {
++            return F721Verdict::Seen;
++        }
++        if self.seen.len() >= F721_SEEN || self.said >= F721_LINES {
++            self.not_said += 1;
++            return F721Verdict::Counted;
++        }
++        self.seen.insert(identity);
++        self.said += 1;
++        if self.said == F721_LINES { F721Verdict::SayLast } else { F721Verdict::Say }
++    }
++}
++
++/// The line after the last one said.
++pub(crate) fn f721_last_line() -> String {
++    format!(
++        "bind VA (LARP_F7_BIND_VA): {F721_LINES} lines said; further binds not said (counted on the minute line; the \
++         last {F721_RING} are said at a device's loss)"
++    )
++}
++
++/// The last [`F721_RING`] lines, said or not.
++#[derive(Default, Debug)]
++pub(crate) struct F721Ring(VecDeque<String>);
++
++impl F721Ring {
++    pub(crate) fn push(&mut self, line: String) {
++        if self.0.len() == F721_RING {
++            self.0.pop_front();
++        }
++        self.0.push_back(line);
++    }
++
++    /// The lines, oldest first, tagged as said at a loss.
++    pub(crate) fn at_loss(&self) -> Vec<String> {
++        let n = self.0.len();
++        self.0
++            .iter()
++            .enumerate()
++            .map(|(k, line)| format!("bind VA at loss ({} of {n}, oldest first): {line}", k + 1))
++            .collect()
++    }
++}
++
++/// The start line.
++pub(crate) fn f721_start_line(named: &[u64], from: &str) -> String {
++    let programs = named.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(",");
++    format!(
++        "bind VA (LARP_F7_BIND_VA=1, f7.21): for the programs {from} names ({programs}), each change of a bound view \
++         at a root slot and dword is said with the host's GPU address of the first element the shader sees, as the \
++         host made the view while this is on (else by the title address's host copy, said so), and each indirect \
++         execution of them or of a record one of their unordered views covers, with the record's and count's host \
++         addresses; once per (program, slot, dword, address), at most {F721_LINES} lines; the last {F721_RING} again \
++         at a device's loss. Constant views are left out; a view picked from the heap by a computed index is not seen"
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f721_the_variable_is_read_as_written() {
++        assert!(!f721_parse_on(None));
++        assert!(!f721_parse_on(Some(" ")));
++        assert!(!f721_parse_on(Some("0")));
++        assert!(!f721_parse_on(Some("Off")));
++        assert!(f721_parse_on(Some("1")));
++    }
++
++    #[test]
++    fn f721_the_first_element_address() {
++        assert_eq!(f721_unit(true, 0, 16), 4);
++        assert_eq!(f721_unit(false, 12, 16), 12);
++        assert_eq!(f721_unit(false, 0, 4), 4);
++        let m = F721Made {
++            resource_va: 0x1_0000_0000,
++            resource_bytes: 65536,
++            first: 22,
++            count: 22,
++            stride: 0,
++            format: 42,
++            raw: false,
++            shift: 0,
++            unit: 4,
++            on_grid: false,
++        };
++        assert_eq!(m.va_first(), 0x1_0000_0058);
++    }
++
++    #[test]
++    fn f721_lines_say_the_place_and_both_addresses() {
++        let m = F721Made {
++            resource_va: 0x2000,
++            resource_bytes: 4096,
++            first: 2,
++            count: 22,
++            stride: 0,
++            format: 42,
++            raw: false,
++            shift: 0,
++            unit: 4,
++            on_grid: false,
++        };
++        let line = f721_bind_line(
++            "compute",
++            Some("CS_Primary_GenerateAllocatorDispatchArgs"),
++            0x75b2_d419_d73b_f6e6,
++            "r1+8 UAV",
++            "UAV buffer 0x10 of 88 bytes format 42",
++            &F721Host::Made(m),
++        );
++        assert_eq!(
++            line,
++            "bind VA (LARP_F7_BIND_VA): compute program CS_Primary_GenerateAllocatorDispatchArgs 75b2d419d73bf6e6: r1+8 UAV \
++             UAV buffer 0x10 of 88 bytes format 42; host VA 0x2008 (resource 0x2000 + 2 x 4 bytes), resource 4096 bytes, \
++             first 2 count 22 stride 0 format 42"
++        );
++        let raw = F721Made { raw: true, shift: 8, format: 39, ..m };
++        assert!(F721Host::Made(raw).text().ends_with("format 39 raw, the title's first byte at 0x2010, 8 bytes past it"));
++        assert!(F721Host::Texture("1920x1080 format 10".into()).text().starts_with("texture, no GPU VA; host texture 1920x1080"));
++        assert!(F721Host::Copy { va: 0x30, resource_va: 0x0, resource_bytes: 64 }.text().starts_with("host VA 0x30 by its copy"));
++        let ind = f721_indirect_line(None, 1, 0x100, 1, 12, 0x4000, Some((0x200, Some(0x5000))), "as made", "not known to be fed by a named program");
++        assert!(ind.contains("record at title 0x100 (1 x 12 bytes), host VA 0x4000 (as made); count at title 0x200, host VA 0x5000"), "{ind}");
++        let ind = f721_indirect_line(None, 1, 0x100, 1, 12, 0x4000, Some((0x200, None)), "in parts", "x");
++        assert!(ind.contains("not passed to the execution (in parts)"), "{ind}");
++    }
++
++    #[test]
++    fn f721_each_identity_once_and_the_budget() {
++        let mut said = F721Said::default();
++        assert_eq!(said.take((1, 1, 8, 0x100)), F721Verdict::Say);
++        assert_eq!(said.take((1, 1, 8, 0x100)), F721Verdict::Seen);
++        // A new address at the same place is said; and the old again is not.
++        assert_eq!(said.take((1, 1, 8, 0x200)), F721Verdict::Say);
++        assert_eq!(said.take((1, 1, 8, 0x100)), F721Verdict::Seen);
++        for k in 2..F721_LINES - 1 {
++            assert_eq!(said.take((2, 0, 0, k)), F721Verdict::Say);
++        }
++        assert_eq!(said.take((3, 0, 0, 0)), F721Verdict::SayLast);
++        assert_eq!(said.take((4, 0, 0, 0)), F721Verdict::Counted);
++        assert_eq!(said.take((4, 0, 0, 1)), F721Verdict::Counted);
++        assert_eq!(said.take((1, 1, 8, 0x100)), F721Verdict::Seen);
++        assert_eq!(said.not_said, 2);
++        assert!(f721_last_line().contains("256 lines said; further binds not said"));
++    }
++
++    #[test]
++    fn f721_the_ring_keeps_the_last_32() {
++        let mut ring = F721Ring::default();
++        assert!(ring.at_loss().is_empty());
++        for k in 0..40 {
++            ring.push(format!("line {k}"));
++        }
++        let lines = ring.at_loss();
++        assert_eq!(lines.len(), F721_RING);
++        assert_eq!(lines[0], "bind VA at loss (1 of 32, oldest first): line 8");
++        assert_eq!(lines[31], "bind VA at loss (32 of 32, oldest first): line 39");
++    }
++
++    #[test]
++    fn f721_the_start_line_names_the_programs_and_their_list() {
++        let line = f721_start_line(&[0x75b2_d419_d73b_f6e6], "LARP_F7_PROGRAM_INFO");
++        assert!(line.contains("LARP_F7_PROGRAM_INFO names (75b2d419d73bf6e6)"), "{line}");
++    }
++}
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 9273b65..7f91260 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -873,6 +873,21 @@ fn set() -> Option<&'static Set> {
+     SET.get_or_init(init).as_ref()
+ }
+ 
++/// F7 (f7.21 bind VA): the programs `crate::f7bindva` follows, and the
++/// variable that names them: `LARP_F7_PROGRAM_INFO`'s hashes if it names
++/// any (its `top` is left out), else `LARP_F7_SHADER_SAVE_ONLY`'s, else none.
++pub(crate) fn bind_va_named() -> (Vec<u64>, &'static str) {
++    if let Some(info) = set().and_then(|s| s.info.as_ref())
++        && !info.named.is_empty()
++    {
++        return (info.named.clone(), "LARP_F7_PROGRAM_INFO");
++    }
++    match save_only() {
++        Ok(Some(named)) if !named.is_empty() => (named.clone(), "LARP_F7_SHADER_SAVE_ONLY"),
++        _ => (Vec::new(), "neither LARP_F7_PROGRAM_INFO nor LARP_F7_SHADER_SAVE_ONLY"),
++    }
++}
++
+ /// A variable of this module; one that is not Unicode is said and taken
+ /// as unset.
+ fn variable(name: &str) -> Option<String> {
+@@ -1782,7 +1797,7 @@ fn placed_shape(resource: &[u32; 14]) -> String {
+ 
+ /// What the view at a table's entry is, and for a buffer or constant view
+ /// the title address of its first byte if it holds 16 bytes.
+-fn view_text(view: &View) -> (String, Option<u64>) {
++pub(crate) fn view_text(view: &View) -> (String, Option<u64>) {
+     let buffer = |what: &str, r: usize, desc: &Option<[u32; 10]>| -> Option<(String, Option<u64>)> {
+         let (base, size) = crate::resource::buffer_bytes(r as This)?;
+         let mut text = format!("{what} buffer {r:#x} of {size} bytes");
+@@ -1854,6 +1869,7 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+         }
+     }
+     let all = used.len();
++    let bind_va = crate::f7bindva::on();
+     for u in used.into_iter().take(ENTRIES_SAID) {
+         let kind = match u.kind {
+             ResourceType::Srv => "SRV",
+@@ -1866,7 +1882,11 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+                 let handle = table + u64::from(u.table_offset_dwords) * 4;
+                 match crate::descriptor::view(handle) {
+                     Some(view) => {
+-                        let (text, first) = view_text(&view);
++                        let (mut text, first) = view_text(&view);
++                        // F7 (f7.21 bind VA): with `LARP_F7_BIND_VA` on, the host's GPU address too.
++                        if bind_va && u.kind != ResourceType::Cbv {
++                            let _ = write!(text, "; {}", crate::f7bindva::host_text(&view));
++                        }
+                         (format!("r{}+{} {text}", u.slot, u.table_offset_dwords), first)
+                     }
+                     None => (format!("r{}+{} {kind}: no view described there", u.slot, u.table_offset_dwords), None),
+@@ -1874,7 +1894,11 @@ fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
+             }
+             (RootType::Table, _) => (format!("r{}+{} {kind}: the title set no table", u.slot, u.table_offset_dwords), None),
+             (_, RootArg::View(at, size)) => {
+-                (format!("r{} root {kind} at {at:#x}, size stored {size}", u.slot), (size == 0 || size >= 16).then_some(at))
++                let mut text = format!("r{} root {kind} at {at:#x}, size stored {size}", u.slot);
++                if bind_va && u.kind != ResourceType::Cbv {
++                    let _ = write!(text, "; {}", crate::f7bindva::root_text(at));
++                }
++                (text, (size == 0 || size >= 16).then_some(at))
+             }
+             (root_type, _) => (format!("r{} {kind} by {root_type:?}: not set as a view", u.slot), None),
+         };
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 9d30c10..3231334 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -1239,6 +1239,8 @@ pub(crate) fn log_removal_context() {
+         return;
+     }
+     tracing::error!("device removal: {}", removal_context());
++    // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`): the last binds of the named programs, before the flights.
++    crate::f7bindva::at_loss();
+     let line = match LINE.try_lock() {
+         Ok(line) => line,
+         Err(std::sync::TryLockError::Poisoned(e)) => e.into_inner(),
+@@ -1728,6 +1730,8 @@ pub(crate) fn poll_stalled_device_removal() -> bool {
+     tracing::error!("stall: device removed before title watchdog: {error}; {}", submitting_now());
+     let report = host.removal_data(&[]);
+     tracing::error!("stall: early DRED{report}");
++    // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`): the last binds of the named programs.
++    crate::f7bindva::at_loss();
+     true
+ }
+ 
+@@ -1887,6 +1891,9 @@ pub(crate) fn fail(what: std::fmt::Arguments) -> ! {
+             }
+             log_removal_context();
+         }
++        // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`): a failure with no removal (a wait's error)
++        // says the last binds of the named programs too; once, whichever comes first.
++        crate::f7bindva::at_loss();
+         match host.log_messages() {
+             Some(first) => text.push_str(&format!("; debug layer: {first}")),
+             None if host.messages.is_none() => text.push_str(
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index c339e23..1625d06 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -118,6 +118,8 @@ mod f7fsrguard;
+ mod f7leftout;
+ /// F7 (f7.19 colour census): non-finite and out-of-range texels counted at named points of a frame, by variable.
+ mod f7census;
++/// F7 (f7.21 bind VA): the host's GPU addresses of the named programs' views and indirect records, logged by variable.
++mod f7bindva;
+ /// F7 (f7.20 view mismatch): typed places whose declared component type is not the bound view's class, logged by variable.
+ mod f7viewclass;
+ mod fillclose;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 9aac044..98e0b72 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -281,6 +281,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7 (f7.20 view mismatch): log lines only, from what the translation already records
+     // (`HostShader::typed_views`); no translated pipeline is described by it.
+     "LARP_F7_VIEW_MISMATCH",
++    // F7 (f7.21 bind VA): log lines only; no translated pipeline is described by it.
++    "LARP_F7_BIND_VA",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -858,6 +860,7 @@ mod tests {
+             // F7 (f7.19 colour census): our own counting passes and log lines only.
+             "LARP_F7_COLOUR_CENSUS", "LARP_F7_COLOUR_CENSUS_BRIGHT", "LARP_F7_COLOUR_CENSUS_AT",
+             "LARP_F7_VIEW_MISMATCH", // F7 (f7.20 view mismatch): log lines only.
++            "LARP_F7_BIND_VA", // F7 (f7.21 bind VA): log lines only.
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 3d9bec3..9acc386 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -541,6 +541,11 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::f7viewclass::figures() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.21 bind VA): `LARP_F7_BIND_VA`, the binds not said past its bound, and the
++    // makings it recorded (none while it is off).
++    for (name, count) in crate::f7bindva::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
+     // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
+     // process's commit above), and the two figures of streamed memory that
+-- 
+2.43.0
+

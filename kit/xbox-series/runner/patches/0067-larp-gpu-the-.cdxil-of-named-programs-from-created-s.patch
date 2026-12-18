@@ -1,0 +1,136 @@
+From a487a953ba9bb47f8a20a4aa98e17ad3e65cf5f4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 21:31:28 +0000
+Subject: [PATCH 3/3] larp-gpu: the .cdxil of named programs from
+ created-shaders.bin at the replay listing (f7.21)
+
+With LARP_SHADER_SAVE and LARP_F7_SHADER_SAVE_ONLY set, pipeline/make.rs
+listed() saves each named program the file holds (f7programs::save_created:
+once a run, with its manifest line), before resolve takes its bytes, so a
+warm start saves programs the title never creates and the run never
+translates. One line: "shader save: from the cache: N of M named programs;
+not in created-shaders.bin: <hashes>". No new variable; runtime only.
+f721_ test of the line.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7bindva.rs      |  7 +++++++
+ crates/larp-gpu/src/f7bindva/pure.rs | 29 ++++++++++++++++++++++++++++
+ crates/larp-gpu/src/f7programs.rs    | 10 ++++++++++
+ crates/larp-gpu/src/pipeline/make.rs | 15 ++++++++++++++
+ 4 files changed, 61 insertions(+)
+
+diff --git a/crates/larp-gpu/src/f7bindva.rs b/crates/larp-gpu/src/f7bindva.rs
+index 7ac4add..75fc266 100644
+--- a/crates/larp-gpu/src/f7bindva.rs
++++ b/crates/larp-gpu/src/f7bindva.rs
+@@ -531,6 +531,13 @@ pub(crate) fn at_loss() {
+     }
+ }
+ 
++/// F7 (f7.21 cache saves): the line said at the replay listing
++/// (`crate::pipeline::make`): of the `named` programs, those `found` in
++/// `created-shaders.bin`.
++pub(crate) fn cache_saves_line(named: &[u64], found: &[u64]) -> String {
++    pure::f721_cache_saves_line(named, found)
++}
++
+ /// The minute line's figures (none while off).
+ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
+     if !on() {
+diff --git a/crates/larp-gpu/src/f7bindva/pure.rs b/crates/larp-gpu/src/f7bindva/pure.rs
+index 30017bf..56b657b 100644
+--- a/crates/larp-gpu/src/f7bindva/pure.rs
++++ b/crates/larp-gpu/src/f7bindva/pure.rs
+@@ -396,6 +396,23 @@ impl F721Ranges {
+     }
+ }
+ 
++/// The count of a `N of M` line: how many of the `named` programs are in
++/// `found`, and the hashes that are not, in the list's order.
++pub(crate) fn f721_cache_saves(named: &[u64], found: &[u64]) -> (usize, Vec<u64>) {
++    let missing: Vec<u64> = named.iter().copied().filter(|h| !found.contains(h)).collect();
++    (named.len() - missing.len(), missing)
++}
++
++/// The line said at the replay listing (`crate::pipeline::make`).
++pub(crate) fn f721_cache_saves_line(named: &[u64], found: &[u64]) -> String {
++    let (n, missing) = f721_cache_saves(named, found);
++    let missing = match missing.is_empty() {
++        true => "none".to_owned(),
++        false => missing.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(", "),
++    };
++    format!("shader save: from the cache: {n} of {} named programs; not in created-shaders.bin: {missing}", named.len())
++}
++
+ /// The start line.
+ pub(crate) fn f721_start_line(named: &[u64], from: &str) -> String {
+     let programs = named.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(",");
+@@ -597,4 +614,16 @@ mod tests {
+         assert_ne!(m.identity(), F721Made { format: 41, ..m }.identity());
+         assert_eq!(m.identity(), F721Made { on_grid: true, ..m }.identity());
+     }
++
++    #[test]
++    fn f721_the_cache_line_counts_the_named_found() {
++        let named = [0xb0da_cb40_e18d_eaeb, 0xdd30_0c5b_7ad5_fad2, 0xda2f_dff4_709c_3189];
++        assert_eq!(f721_cache_saves(&named, &[0xda2f_dff4_709c_3189, 5]), (1, vec![named[0], named[1]]));
++        assert_eq!(
++            f721_cache_saves_line(&named, &[0xda2f_dff4_709c_3189]),
++            "shader save: from the cache: 1 of 3 named programs; not in created-shaders.bin: b0dacb40e18deaeb, \
++             dd300c5b7ad5fad2"
++        );
++        assert!(f721_cache_saves_line(&named, &named).ends_with("3 of 3 named programs; not in created-shaders.bin: none"));
++    }
+ }
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 6995aa4..181e74d 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -276,6 +276,16 @@ pub(crate) fn save_dir() -> Option<&'static std::path::Path> {
+     DIR.get_or_init(|| std::env::var_os("LARP_SHADER_SAVE").map(std::path::PathBuf::from)).as_deref()
+ }
+ 
++/// F7 (f7.21 cache saves): the programs `LARP_F7_SHADER_SAVE_ONLY` names,
++/// while `LARP_SHADER_SAVE` is set; `None` otherwise or for an empty list.
++pub(crate) fn save_only_named() -> Option<&'static [u64]> {
++    save_dir()?;
++    match save_only() {
++        Ok(Some(named)) if !named.is_empty() => Some(named),
++        _ => None,
++    }
++}
++
+ /// F7 (f7.18 save): whether the program `hash` is saved: `LARP_SHADER_SAVE`
+ /// is set and [`save_wanted`] takes it.
+ pub(crate) fn saving(hash: &str) -> bool {
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 321ee01..bd434d1 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -1695,6 +1695,21 @@ fn listed() {
+         super::manifest::load();
+         let list = super::created::list();
+         let mut containers = super::created::containers();
++        // F7 (f7.21 cache saves): with `LARP_SHADER_SAVE` and `LARP_F7_SHADER_SAVE_ONLY` set, the
++        // `.cdxil` of each named program the file holds, before `resolve` takes its bytes: a
++        // warm start replays programs the title may never create or the run translate. Once a
++        // run, with its manifest line, as a creation's save (`f7programs::save_created`).
++        if let Some(named) = crate::f7programs::save_only_named() {
++            let mut found = Vec::new();
++            for &h in named {
++                let key = format!("{h:016x}");
++                let Some(super::created::StoredShader::Bytes(_, bytes)) = containers.get(&key) else { continue };
++                let stage = list.iter().flat_map(|l| l.shaders.iter()).find(|(_, k)| *k == key).map_or("unknown", |(s, _)| *s);
++                crate::f7programs::save_created(stage, &key, bytes, None);
++                found.push(h);
++            }
++            tracing::info!("{}", crate::f7bindva::cache_saves_line(named, &found));
++        }
+         let with_variant = super::created::quads();
+         let drawn_keys = prior_draws();
+         let target_sets: HashSet<String> = if with_variant.is_empty() {
+-- 
+2.43.0
+
