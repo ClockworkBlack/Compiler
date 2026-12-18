@@ -11,11 +11,12 @@
    "evidence": [
     "PMD23",
     "PMD24",
-    "PMD25"
+    "PMD25",
+    "PMD26"
    ],
    "expect": "The long compute programs (27 to 70 loops, at the 48-register cap, spilling 512 to 1,536 B) lose spills or gain waves when their loops are kept rolled, and one override cuts its card ms on the phone with the picture unchanged; wrong if Turnip's own choice is already best for them (then the lever is the driver's compiler, not the programs)",
-   "updated": "2026-12-18T22:30Z",
-   "next": "Tools in the private workbench (rank, tune, override; notes/stack-fit.md), branch claude/hopeful-mendel-q76m7r. Waiting on run 5's VKD3D dump (the base SPIR-V) with TU_F7_SHADER_CENSUS=2, and on guest-stdout.log with each run's upload for card times. Pixel programs (250 of 334 spilling variants) need a fragment path in tu-compile: next tool step"
+   "updated": "2026-12-18T22:55Z",
+   "next": "Tools in the private workbench (rank, tune, override; notes/stack-fit.md), branch claude/hopeful-mendel-q76m7r. Waiting on run 5's VKD3D dump (the base SPIR-V) with TU_F7_SHADER_CENSUS=2, and on guest-stdout.log with each run's upload (17:43's came: about 113 ms of card time per world frame in 76 once-a-frame programs, PMD26; most of the heaviest wait for f7.21's manifest.tsv to join them to the census). Pixel programs (250 of 334 spilling variants) need a fragment path in tu-compile: next tool step"
   },
   {
    "id": "pace.monitor-survey",
