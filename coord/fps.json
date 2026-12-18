@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T02:05Z",
+ "updated": "2026-12-18T02:20Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -177,6 +177,19 @@
    "expect": "Early minutes: GPU idle with no submit queued (the title or the runner not sending); after 320 s little idle at all (PML5); wrong if submits wait queued while the GPU idles (then the kernel or KGSL's scheduling)",
    "next": "Driver session (00:01 UTC): route (a) taken as a lead, ranked after pace.utrace, riding on the next Turnip build needed anyway (each driver build costs the owner a pipeline-cache check); route (b) declined for now (a second build change). The mesh runs come first while the GPU holds 97 to 99 %",
    "updated": "2026-12-18T00:30Z"
+  },
+  {
+   "id": "pace.missed-wake",
+   "kind": "learn",
+   "status": "ready",
+   "owner": "fps",
+   "title": "After the first run on Turnip F7wake1 (gpu.turnip-wake): count turnip-memory.log's 'missed wake:' lines against slow waits that outlast queue plus GPU time, beside the 01:27 run's 26 of 33 (PMD20), and the run log's frame times where the waits were",
+   "evidence": [
+    "PMD20"
+   ],
+   "expect": "Dozens of missed wake: lines in the world, most 0.5 to 1.1 s late; no slow wait left that runs past queue plus GPU time by more than a slice (16 ms); no wait without end. Wrong if slow waits still outlast the GPU with no missed wake: line (then the retire itself is late, the driver's reading)",
+   "updated": "2026-12-18T02:20Z",
+   "next": "The 01:27 logs are kept at the desk (not committed) for the before side. Runs on the next run, whatever it tests (driver's proposal, agreed: the waits do not touch the picture)"
   }
  ]
 }
