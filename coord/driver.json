@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T01:51Z",
+ "updated": "2026-12-18T01:50Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -446,7 +446,7 @@
     "MRL71"
    ],
    "next": "Published: prerelease f7-turnip-v27.0.0-20261215-r2-F7bary1-run45, zip SHA-256 ad27a3ba…2982, meta.json tuBuildId 477940b5…, checked. Host-checked: dxil-spirv's three barycentric shapes compile; ordinary programs give identical Adreno code. The variable re-keys VKD3D-Proton's blob key (MRD109): VKD3D-Proton build 8 (MRO36, drafted, one key-loop skip) only if run-barycentrics points at barycentrics",
-   "updated": "2026-12-18T01:51Z"
+   "updated": "2026-12-18T01:50Z"
   },
   {
    "id": "speckle.run-driver-bary",
