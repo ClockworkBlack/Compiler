@@ -22,7 +22,7 @@
   - Common: Uses Valve-style build flags. Compatibility may be reduced. · Current version: 2612
 - [**DXVK-GPLASYNC-ARM64EC**](https://github.com/Arihany/WinlatorWCPHub/releases/tag/DXVK-GPLASYNC-ARM64EC) · 4 Sep 2025 · 6 files
   - For use with FEX only · Common: Uses Valve-style build flags. Compatibility may be reduced. · DXVK: Newer versions do not necessarily provide better performance. In particular, compatibility may be significantly reduced with version 2.7.x and later. · Pre-reg: Last version before the performance …
-- [**DXVK-SAREK-ASYNC-ARM64EC**](https://github.com/Arihany/WinlatorWCPHub/releases/tag/DXVK-SAREK-ASYNC-ARM64EC) · 4 Sep 2025 · 4 files
-  - For use with FEX only · Common: Uses Valve-style build flags. Compatibility may be reduced. · Dyasync: See upstream documentation for configuration variables. · Current version: 1.14.1
+- [**DXVK-SAREK-ASYNC-ARM64EC**](https://github.com/Arihany/WinlatorWCPHub/releases/tag/DXVK-SAREK-ASYNC-ARM64EC) · 4 Sep 2025 · 5 files
+  - For use with FEX only · Common: Uses Valve-style build flags. Compatibility may be reduced. · Dyasync: See upstream documentation for configuration variables. · Current version: 1.15.0
 - [**DXVK-GPLASYNC**](https://github.com/Arihany/WinlatorWCPHub/releases/tag/DXVK-GPLASYNC) · 3 Sep 2025 · 8 files
   - General-purpose x64/x86 build · DXVK: Newer versions do not necessarily provide better performance. In particular, compatibility may be significantly reduced with version 2.7.x and later. · Pre-reg: Last version before the performance regression on the Turnip driver. · Current version: 3.1.1-1

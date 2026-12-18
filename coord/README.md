@@ -4,7 +4,7 @@ Two or more Claude sessions work on this project at once (`sessions.json` says w
 
 ## Read it
 
-- `python3 kit/f7.py coord show --fetch`: every item, by topic (speckle, gpu, memory, other), live work first. `--fetch` pulls the other sessions' branches first, so their latest board wins.
+- `python3 kit/f7.py coord show --fetch`: every item, by topic (speckle, gpu, memory, pace, other), live work first. `--fetch` pulls the other sessions' branches first, so their latest board wins.
 - `coord learn`: what we still have to learn, and who finds it out.
 - `coord runs`: the owner's next runs, in order, each with what we expect.
 - `coord check`: the boards are sound, and every piece of evidence names a line in `chain/` or `chain-inbox/`.
@@ -22,7 +22,7 @@ Two or more Claude sessions work on this project at once (`sessions.json` says w
     - `build`;
     - `rule`: a fact that stands.
   - `status`: one of `open`, `lead`, `ready` (built, not yet run), `testing`, `confirmed`, `out` (ruled out), `done`, `failed`.
-  - `owner`: who acts next: `driver`, `runner`, `owner` (the person with the phone) or `any`.
+  - `owner`: who acts next: `driver`, `runner`, `fps`, `owner` (the person with the phone) or `any`.
   - `title`: one plain sentence.
   - Optional:
     - `switch`: `{name, value, build}`;

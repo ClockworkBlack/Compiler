@@ -43,6 +43,8 @@ What Steam lists for each game: the publisher's own announcements are [vendor]; 
 
 *Why it matters:* An Enhanced update can change what the first start needs (kit/wine/ENHANCED.md, STATE open item 3).
 
+- 16 Dec 2026 [lead] [Для GTA V Enhanced вышел масштабный бесплатный мод с 232 транспортными средствами и переработанным трафиком](https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1852363463726105) · PlayGround.ru - официальная группа
+  - Моддер под ником b3hold выпустил масштабную модификацию Ikigai Next-Gen Traffic для Grand Theft Auto V Enhanced, которая значительно расширяет автопарк игры и полностью перерабатывает дорожный трафик Лос-Сантоса и округа Блэйн. При создании проекта автор вдохновлялся автомобильной атмосферой GTA …
 - 15 Dec 2026 [lead] [Steam Global Top Sellers for week of 8 Dec — 15 December 2026](https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/1851729137133696) · SteamDB
   - Drunken Goddess Reflux ; \* Warhammer 40,000: Dawn of War IV ; \* Steam Deck ; \* Dead by Daylight ; \* Grand Theft Auto V Enhanced ; \* EA SPORTS FC™ 27 ; \* Project Zomboid ; \* Dirt Town ; \* ARK: Survival Ascended ; \* Warhammer 40,000: Darktide ; \* excluding free to play games View top 100 on SteamDB
 - 11 Dec 2026 [vendor] [GTA+ Members Can Claim a Supercar and More in GTA Online](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119061) · Community Announcements

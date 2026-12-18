@@ -249,6 +249,34 @@ pages:
     about: "Android 16's low-memory killer (lmkd.cpp; lmkd.rc beside it), with its kill reasons, thrashing figure and lmkd_native settings"
     why: "Android ended three of the five GTA VI runs of 16 Dec; this says what it counts and which settings the shell can change (staged WLD70)."
 
+  - id: mesa-u-trace
+    url: https://docs.mesa3d.org/u_trace.html
+    label: doc
+    tier: c
+    about: "Mesa's GPU tracepoints (u_trace): MESA_GPU_TRACES, MESA_GPU_TRACEFILE and its %p and %i names, the per-driver tracepoint switch"
+    why: "Research 26's P3 reads Turnip's tiled or sysmem choice and LRZ per render pass with it (chain-inbox PMD1); a change to the variables or the file format changes how the run reads it."
+
+  - id: aosp-sepolicy-genfs-contexts
+    url: https://android.googlesource.com/platform/system/sepolicy/+/refs/heads/main/private/genfs_contexts
+    label: doc
+    tier: c
+    about: "AOSP's labels for the kernel's trace events: which ones Perfetto may switch on over adb on a user build (debugfs_tracing)"
+    why: "kit/tools/perfetto-pace.cfg asks only for events labelled here (chain-inbox PMD3); an event moved to a debug-only label drops out of the trace on a phone like the Fold 7."
+
+  - id: bionic-status
+    url: https://android.googlesource.com/platform/bionic/+/refs/heads/main/docs/status.md
+    label: doc
+    tier: c
+    about: "Android's C library: which POSIX and GNU functions it has, from which API level, and which it leaves out (shm_open among them)"
+    why: "FEX's statistics need shm_open, which Bionic lacks (chain-inbox PMD10); a change here, or a new function, changes what an Android build of FEX's or Wine's Unix side can use."
+
+  - id: perfetto-memory-counters
+    url: https://perfetto.dev/docs/data-sources/memory-counters
+    label: doc
+    tier: c
+    about: "Perfetto's memory sources: meminfo and vmstat polling, rss_stat, and mm_event (Pixel kernels only)"
+    why: "The pace trace polls swap and fault counters from here (chain-inbox PMD4); a source opened to other kernels would add per-process fault histograms."
+
 # Pages the research relies on whose sites ask crawlers not to read them (robots.txt) or refuse them: the pool
 # never requests them, and research/pool/pages/ lists them under "Check by hand". Same fields, no tier.
 by_hand:

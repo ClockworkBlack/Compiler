@@ -14,9 +14,9 @@ One page per project: its releases, the pull requests and issues the research ci
 
 - [AdrenoToolsDrivers (Qualcomm driver packages)](adrenotools-drivers.md) · github.com/K11MCH1/AdrenoToolsDrivers · newest v840 (14 Jan 2026)
 - [Anka Native](anka-native.md) · github.com/EddizEge/AnkaNative · newest v0.3.0 (15 Nov 2026) · 9 followed (8 open)
-- [Banners-Turnip](banners-turnip.md) · github.com/The412Banner/Banners-Turnip · newest v27.0.0-20261215 (15 Dec 2026) · 1 followed (0 open)
+- [Banners-Turnip](banners-turnip.md) · github.com/The412Banner/Banners-Turnip · newest v27.0.0-20261217-r2 (17 Dec 2026) · 1 followed (0 open)
 - [Dolphin](dolphin.md) · github.com/dolphin-emu/dolphin · newest 2609b (7 Nov 2026) · 6 followed (2 open)
-- [droiddeck-drivers](droiddeck-drivers.md) · github.com/Droid-Deck/Drivers · newest DD-Turnip-v1.6.0 (13 Dec 2026)
+- [droiddeck-drivers](droiddeck-drivers.md) · github.com/Droid-Deck/Drivers · newest DD-Turnip-v1.7.0 (16 Dec 2026)
 - [droidplay-core](droidplay-core.md) · github.com/enjoyerofslop/droidplay-core · newest v0.8.14 (25 Nov 2026) · 6 followed (1 open)
 - [DXVK](dxvk.md) · github.com/doitsujin/dxvk · newest v3.2.1 (8 Dec 2026) · 1 followed (0 open)
 - [FEX](fex.md) · github.com/FEX-Emu/FEX · newest FEX-2612.1 (11 Dec 2026) · 6 followed (4 open)
@@ -31,7 +31,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [ntsync-android](ntsync-android.md) · github.com/GameNative/ntsync-android · newest v0.2.0 (24 Oct 2026)
 - [oot-native](oot-native.md) · github.com/P1R4N351/oot-android · newest v0.2.0-beta.2 (21 Nov 2026) · 4 followed (4 open)
 - [oot-recompiled](oot-recompiled.md) · github.com/JonB-Dev/oot-recompiled
-- [recompia](recompia.md) · github.com/Dittobyte/Recompia · newest v0.25.5 (15 Dec 2026) · 2 followed (1 open)
+- [recompia](recompia.md) · github.com/Dittobyte/Recompia · newest v0.25.6 (16 Dec 2026) · 2 followed (1 open)
 - [rexglue-sdk](rexglue-sdk.md) · github.com/rexglue/rexglue-sdk · newest v0.15.0 (13 Dec 2026)
 - [roadrash64](roadrash64.md) · github.com/linkssy2/RoadRash64Recompiled · newest v1.5.1 (5 Dec 2026) · 1 followed (0 open)
 - [shipwright-ports](shipwright-ports.md) · github.com/linkzenic/Shipwright-Ports · newest v9.3.2-ports.3 (13 Dec 2026)
@@ -51,7 +51,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [aanze/wow-arm64-armada](aanze-wow-arm64-armada.md) · github.com/aanze/wow-arm64-armada · newest turnip-e54926ad1a-1 (23 Oct 2026)
 - [adesyaefull/WinlatorMaliPlus](adesyaefull-winlatormaliplus.md) · github.com/adesyaefull/WinlatorMaliPlus · newest bionic-mali-1.2.1-plus-r3 (3 Nov 2026)
 - [agnostic-apollo/Android-Docs](agnostic-apollo-android-docs.md) · github.com/agnostic-apollo/Android-Docs
-- [aidencantcode/SwitchUNative](aidencantcode-switchunative.md) · github.com/aidencantcode/SwitchUNative · newest v0.1.10-13 (4 Dec 2026)
+- [aidencantcode/SwitchUNative](aidencantcode-switchunative.md) · github.com/aidencantcode/SwitchUNative · newest v1.0.25 (16 Dec 2026)
 - [airidosas252/turnip-patches](airidosas252-turnip-patches.md) · github.com/airidosas252/turnip-patches
 - [android/adpf-unreal-plugin](android-adpf-unreal-plugin.md) · github.com/android/adpf-unreal-plugin · archived
 - [android/games-samples](android-games-samples.md) · github.com/android/games-samples
@@ -66,15 +66,15 @@ One page per project: its releases, the pull requests and issues the research ci
 - [arm/accuracy-super-resolution-generic-library](arm-accuracy-super-resolution-generic-library.md) · github.com/arm/accuracy-super-resolution-generic-library · newest 25.03 (23 Jun 2025)
 - [ArtixForLiving/FrameGuard](artixforliving-frameguard.md) · github.com/ArtixForLiving/FrameGuard · newest v1.0.8 (26 Nov 2026)
 - [AsadSi/ocarina-of-time-recomp](asadsi-ocarina-of-time-recomp.md) · github.com/AsadSi/ocarina-of-time-recomp
-- [athei/mach9](athei-mach9.md) · github.com/athei/mach9 · newest v0.6.0 (5 Dec 2026) · 1 followed (1 open)
-- [azahar-emu/azahar](azahar-emu-azahar.md) · github.com/azahar-emu/azahar · newest 2127.1 (29 Nov 2026) · 1 followed (0 open)
+- [athei/mach9](athei-mach9.md) · github.com/athei/mach9 · newest v0.8.1 (16 Dec 2026) · 1 followed (0 open)
+- [azahar-emu/azahar](azahar-emu-azahar.md) · github.com/azahar-emu/azahar · newest 2128.0-alpha1 (15 Dec 2026) · 1 followed (0 open)
 - [Azkali/phosh-termux-gpu](azkali-phosh-termux-gpu.md) · github.com/Azkali/phosh-termux-gpu
 - [baldurk/renderdoc](baldurk-renderdoc.md) · github.com/baldurk/renderdoc · newest v1.47 (31 Oct 2026)
 - [beginor/nx-native](beginor-nx-native.md) · github.com/beginor/nx-native
 - [bevyengine/bevy](bevyengine-bevy.md) · github.com/bevyengine/bevy · newest v0.20.1 (28 Oct 2026) · 1 followed (1 open)
-- [bottlesdevs/Bottles](bottlesdevs-bottles.md) · github.com/bottlesdevs/Bottles · newest 67.11 (6 Dec 2026) · 1 followed (0 open)
-- [brunodev85/winlator](brunodev85-winlator.md) · github.com/brunodev85/winlator · newest v11.2.0 (19 Aug 2026)
-- [bryanthaboi/gen1recomp](bryanthaboi-gen1recomp.md) · github.com/bryanthaboi/gen1recomp · newest v0.4.9 (4 Dec 2026) · 2 followed (0 open)
+- [bottlesdevs/Bottles](bottlesdevs-bottles.md) · github.com/bottlesdevs/Bottles · newest 67.12 (13 Dec 2026) · 1 followed (0 open)
+- [brunodev85/winlator](brunodev85-winlator.md) · github.com/brunodev85/winlator · newest v11.3.0 (10 Dec 2026)
+- [bryanthaboi/gen1recomp](bryanthaboi-gen1recomp.md) · github.com/bryanthaboi/gen1recomp · newest v0.4.16 (16 Dec 2026)
 - [BuSung-dev/Root-My-Galaxy](busung-dev-root-my-galaxy.md) · github.com/BuSung-dev/Root-My-Galaxy · newest v0.2.65 (24 Aug 2026) · 1 followed (1 open)
 - [bylaws/libadrenotools](bylaws-libadrenotools.md) · github.com/bylaws/libadrenotools · newest v1.0 (13 Jul 2022) · 2 followed (2 open)
 - [bylaws/liblinkernsbypass](bylaws-liblinkernsbypass.md) · github.com/bylaws/liblinkernsbypass · 2 followed (2 open)
@@ -103,7 +103,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [ducvd89/bloodframe](ducvd89-bloodframe.md) · github.com/ducvd89/bloodframe
 - [edde746/plezy](edde746-plezy.md) · github.com/edde746/plezy · newest 3.0.0-beta.5 (5 Dec 2026) · 1 followed (0 open)
 - [EddizEge/Anka](eddizege-anka.md) · github.com/EddizEge/Anka · newest anka-v1.1.2 (11 Nov 2026)
-- [eden-emu/eden](eden-emu-eden.md) · git.eden-emu.dev/eden-emu/eden · newest v0.2.1 (1 Jun 2026) · 4 followed (2 open)
+- [eden-emu/eden](eden-emu-eden.md) · git.eden-emu.dev/eden-emu/eden · newest v0.2.1 (1 Jun 2026) · 1 followed (1 open)
 - [eden-emulator/GameHub-8Elite-Drivers](eden-emulator-gamehub-8elite-drivers.md) · github.com/eden-emulator/GameHub-8Elite-Drivers · newest 842.8 (27 Oct 2025)
 - [eden-emulator/Issue-Reports](eden-emulator-issue-reports.md) · github.com/eden-emulator/Issue-Reports · 2 followed (2 open)
 - [eden-emulator/mirror](eden-emulator-mirror.md) · github.com/eden-emulator/mirror · newest test-tag2 (no date)
@@ -174,7 +174,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [loopnull3/Hokkaido](loopnull3-hokkaido.md) · github.com/loopnull3/Hokkaido
 - [loopnull3/loopnull2](loopnull3-loopnull2.md) · github.com/loopnull3/loopnull2
 - [lz4/lz4](lz4-lz4.md) · github.com/lz4/lz4 · newest v1.11.1 (10 Nov 2026)
-- [MagicBeanDev/Longshot](magicbeandev-longshot.md) · git.magicbean.dev/MagicBeanDev/Longshot · newest nightly-1595-861e0447 (16 Dec 2026) · 5 followed (0 open)
+- [MagicBeanDev/Longshot](magicbeandev-longshot.md) · git.magicbean.dev/MagicBeanDev/Longshot · newest nightly-1650-2fa0c8fb (17 Dec 2026) · 1 followed (0 open)
 - [mahmutaunal/Adaptive-Hz](mahmutaunal-adaptive-hz.md) · github.com/mahmutaunal/Adaptive-Hz · newest 2.4.0 (14 Sep 2026)
 - [mamcjr/Swap2-Turnip](mamcjr-swap2-turnip.md) · github.com/mamcjr/Swap2-Turnip · newest v0.1.1 (28 Nov 2026)
 - [ManIsCat2/sm64coopdx](maniscat2-sm64coopdx.md) · github.com/ManIsCat2/sm64coopdx · newest Av1.5.1 (1 Jun 2026)
