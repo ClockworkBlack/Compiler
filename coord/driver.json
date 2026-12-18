@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:00Z",
+ "updated": "2026-12-18T00:02Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -155,7 +155,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "title": "f7.13, LARP_F7_MESH_COMPACT=1 alone, LARP_MESH_EMU_MB=4 kept",
+   "title": "f7.14, LARP_F7_MESH_COMPACT=1 alone (LARP_F7_INDIRECT_CAP removed), LARP_MESH_EMU_MB=4 kept",
    "switch": {
     "name": "LARP_F7_MESH_COMPACT",
     "value": "1",
@@ -165,8 +165,9 @@
     "MRO25"
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
-   "order": 4,
-   "updated": "2026-12-17T23:20Z"
+   "order": 3,
+   "updated": "2026-12-18T00:02Z",
+   "next": "Now, on f7.14 with LARP_F7_INDIRECT_CAP removed, while f7.15 builds"
   },
   {
    "id": "gpu.run-cull",
@@ -254,20 +255,20 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 3,
-   "title": "f7.14 as the 23:42 run, LARP_F7_INDIRECT_CAP removed, LARP_F7_PROGRAM_INFO on the four generators and ResetVirtualTable; cool, unplugged; a minute in the world",
+   "order": 4,
+   "title": "f7.15 as the 23:42 run, LARP_F7_INDIRECT_CAP removed, LARP_F7_PROGRAM_INFO on the four generators and ResetVirtualTable; cool, unplugged; a minute in the world",
    "switch": {
     "name": "LARP_F7_PROGRAM_INFO",
     "value": "dd300c5b7ad5fad2,00e6aef268b1ef81,75b2d419d73bf6e6,7f29f243f0128590,da2fdff4709c3189",
-    "build": "f7.14"
+    "build": "f7.15"
    },
    "evidence": [
     "MRO30",
     "MRD98"
    ],
    "expect": "Program-info lines name what each generator reads and its translation notes",
-   "updated": "2026-12-18T00:00Z",
-   "next": "F7_RUNLOG=1 rides on it (the fps session's P1; changes no picture)"
+   "updated": "2026-12-18T00:02Z",
+   "next": "Waits for f7.15 (the runner's read-back of named programs' views on direct dispatches); F7_RUNLOG=1 rides on it. All six writers ran in the 23:42 run (none dropped)"
   }
  ]
 }
