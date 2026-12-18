@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T00:26Z",
+ "updated": "2026-12-18T00:30Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -59,8 +59,8 @@
     "MRD97"
    ],
    "expect": "title-main mostly blocked in I/O on swap reads while swap-in is over 100 MB/s; wrong if mostly running (then FEX or the CPU cap) or runnable (then cores). Perfetto names any event Samsung's build will not enable",
-   "next": "A run of its own; the driver's board keeps the owner's run list (its run 6). Ranked after the GPU-side items since the 23:42 run (PML5)",
-   "updated": "2026-12-18T00:12Z"
+   "next": "On the driver's run list as run 6, gpu.run-perfetto. Ranked after the GPU-side items since the 23:42 run (PML5)",
+   "updated": "2026-12-18T00:30Z"
   },
   {
    "id": "pace.utrace",
@@ -161,7 +161,7 @@
   {
    "id": "pace.submit-timeline",
    "kind": "learn",
-   "status": "open",
+   "status": "lead",
    "owner": "driver",
    "title": "P9: each kernel submit's send time against its start and finish on the GPU, for gpu.not-yet-sent. (a) Turnip 0005's KGSL profiling slots, today logged only around a slow wait, summed every 5 s: send to start, GPU run time, GPU idle between submits. (b) A Turnip with Mesa's perfetto option and MESA_GPU_TRACES=perfetto: vkQueueSubmit beside each render pass on the adb trace's timeline",
    "evidence": [
@@ -172,8 +172,8 @@
     "MRD97"
    ],
    "expect": "Early minutes: GPU idle with no submit queued (the title or the runner not sending); after 320 s little idle at all (PML5); wrong if submits wait queued while the GPU idles (then the kernel or KGSL's scheduling)",
-   "next": "Driver session: take, decline or rank against pace.utrace; (a) needs no new kernel interface",
-   "updated": "2026-12-18T00:12Z"
+   "next": "Driver session (00:01 UTC): route (a) taken as a lead, ranked after pace.utrace, riding on the next Turnip build needed anyway (each driver build costs the owner a pipeline-cache check); route (b) declined for now (a second build change). The mesh runs come first while the GPU holds 97 to 99 %",
+   "updated": "2026-12-18T00:30Z"
   }
  ]
 }
