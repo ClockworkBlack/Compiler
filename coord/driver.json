@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T01:36Z",
+ "updated": "2026-12-18T01:46Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -434,6 +434,40 @@
    ],
    "expect": "'host device: barycentrics emulation emulated=true' in the log; the dots near lights go and the colours settle, at a GPU cost from geometry stages. Count 'barycentric geometry stage refused' and 'emulated barycentrics require a triangle pipeline' lines (dropped draws). Wrong if the dots stay: then speckle.run-fsr-off",
    "updated": "2026-12-18T01:30Z"
+  },
+  {
+   "id": "speckle.turnip-bary",
+   "kind": "build",
+   "status": "ready",
+   "owner": "driver",
+   "title": "Turnip F7bary1: F7mem9c plus patch 0010 (VK_KHR_fragment_shader_barycentric through bary.f at the corner weights), offered only with TU_F7_BARYCENTRIC=1; pinned to F7spill1's build ID, so with the variable unset it is F7mem9c and keeps the pipelines",
+   "evidence": [
+    "MRD107",
+    "MRL71"
+   ],
+   "next": "CI build and prerelease after this push. Host-checked: dxil-spirv's three barycentric shapes compile; ordinary programs give identical Adreno code. The variable re-keys VKD3D-Proton's blob key (MRD109): VKD3D-Proton build 8 (MRO36) only if run-barycentrics points at barycentrics",
+   "updated": "2026-12-18T01:46Z"
+  },
+  {
+   "id": "speckle.run-driver-bary",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 5,
+   "title": "Only if speckle.run-barycentrics clears the dots: Turnip F7bary1 with TU_F7_BARYCENTRIC=1, LARP_EMULATE_BARYCENTRICS taken out, all else as that run; screenshots at the same places",
+   "switch": {
+    "name": "TU_F7_BARYCENTRIC",
+    "value": "1",
+    "build": "F7bary1"
+   },
+   "evidence": [
+    "MRO37",
+    "MRL71",
+    "MRD108"
+   ],
+   "expect": "The runner logs 'automatic GPU compatibility profile' with barycentrics Some(true), no_barycentrics false; the picture matches the emulation run's and the frame time is lower (no geometry stages). Wrong if the dots come back: then the corner order matters. Costs a full pipeline rebuild at its first start unless VKD3D-Proton build 8 ships first (MRO36)",
+   "updated": "2026-12-18T01:46Z",
+   "next": "Waits on speckle.run-barycentrics; the owner decides whether one rebuild is worth it before build 8"
   }
  ]
 }
