@@ -10,7 +10,7 @@
 
 ## Pull requests and issues the research follows
 
-- [#26](https://github.com/bylaws/libadrenotools/issues/26) issue: **open** 9 Nov 2026 · “Incompatibility with upcoming Android 17” · cited in research/adreno-830/notes/horizon.md, research/fps/06-memory-and-platform-stability.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-android17-platform.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/verification/cross-android17-platform.verify.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md
+- [#26](https://github.com/bylaws/libadrenotools/issues/26) issue: **open** 10 Dec 2026 · “Incompatibility with upcoming Android 17” · cited in research/adreno-830/notes/horizon.md, research/fps/06-memory-and-platform-stability.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-android17-platform.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/verification/cross-android17-platform.verify.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md
 - [#27](https://github.com/bylaws/libadrenotools/pull/27) pull request: **open** 9 Nov 2026 · “hook\_impl: Check linkernsbypass\_load\_status() before using it” · cited in research/adreno-830/notes/emulator-ecosystem.md, research/adreno-830/notes/horizon.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/emulator-ecosystem.verify.md, research/adreno-830/notes/verification/horizon.verify.md, research/fps/notes/cross-android17-platform.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md
 
 ## Code the research quotes

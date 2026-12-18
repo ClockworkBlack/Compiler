@@ -6,7 +6,7 @@
 
 ## Releases
 
-- [**stockfish-dev-20261130-96b1f64e**](https://github.com/official-stockfish/Stockfish/releases/tag/stockfish-dev-20261130-96b1f64e) “Stockfish dev-20261130-96b1f64e” · 30 Nov 2026 · pre-release · 8 files
+- [**stockfish-dev-20261213-84eda064**](https://github.com/official-stockfish/Stockfish/releases/tag/stockfish-dev-20261213-84eda064) “Stockfish dev-20261213-84eda064” · 13 Dec 2026 · pre-release · 8 files
   - Precompiled binaries of the latest Stockfish development version, built automatically on every commit. \[!NOTE\] For stable, thoroughly tested builds use the official releases. Pre-releases may contain bugs. \*Some platforms ship a universal binary that automatically selects the best instruction set …
 - [**sf\_19**](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19) “Stockfish 19” · 5 Sep 2026 · 8 files
   - Today, we have the pleasure of announcing Stockfish 19, a new major release. As always, you can freely download it at \[stockfishchess.org/download\]\[1\] and use it as a drop-in replacement in the \[GUI of your choice\]\[2\] to benefit from stronger play and more accurate analysis. Whether you can spare …

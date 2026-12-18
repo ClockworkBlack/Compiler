@@ -6,6 +6,9 @@
 
 ## Tags (newest first)
 
+- [2026121600](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026121600)
+- [2026121000](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026121000)
+- [2026120600](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026120600)
 - [2026120400](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026120400)
 - [2026113000](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026113000)
 - [2026112700](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026112700)
@@ -13,6 +16,3 @@
 - [2026111300](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026111300)
 - [2026110800](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026110800)
 - [2026110700](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026110700)
-- [2026110200](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026110200)
-- [2026110100](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026110100)
-- [2026102100](https://github.com/GrapheneOS/platform_build_release/releases/tag/2026102100)

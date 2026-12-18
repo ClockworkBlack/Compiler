@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**panvk-kbase-v26.3.1**](https://github.com/sabamdarif/termux-desktop/releases/tag/panvk-kbase-v26.3.1) “PanVK-kbase 26.3.1” · 12 Dec 2026 · 5 files
+  - Built from panvk-kbase-v26.3.1. Linux guests require glibc 2.36 or newer. AArch64 and ARM32 builds are provided.
 - [**mesa-freedreno-27.0.0-devel-20261025**](https://github.com/sabamdarif/termux-desktop/releases/tag/mesa-freedreno-27.0.0-devel-20261025) “Mesa Freedreno 27.0.0-devel-20261025” · 1 Nov 2026 · 2 files
   - Mesa Freedreno 27.0.0-devel-20261025 - Turnip + Fryzek's KGSL Built from lfdevs/mesa-for-android-container at mesa-27.0.0-devel-20261025 One build for the Linux container that carry both the native Adreno Vulkan driver (Turnip) and the native Adreno OpenGL driver (Fryzek's KGSL). It install under …
 - [**freedreno-kgsl-26.3.0**](https://github.com/sabamdarif/termux-desktop/releases/tag/freedreno-kgsl-26.3.0) “Freedreno KGSL 26.3.0-devel” · 26 Sep 2026 · 4 files
@@ -24,8 +26,6 @@
   - Turnip Mesa 26.1.5 - Android Vulkan Drivers Built for Android ARM64 and ARM32 architectures Checksums plaintext 6dd84109da5f54d94f1cab5c51b2d3125b1b0381f6b9a1b804b2e67d8dd03dec turnip-26.1.5-aarch64.zip 70a58a6d6e62bba4b5f0984c3db266268526d76dae1de2975ed59a66c03e8ab1 turnip-26.1.5-arm.zip
 - [**turnip-26.1.4**](https://github.com/sabamdarif/termux-desktop/releases/tag/turnip-26.1.4) “Turnip 26.1.4” · 5 Jul 2026 · 2 files
   - Turnip Mesa 26.1.4 - Android Vulkan Drivers Built for Android ARM64 and ARM32 architectures Checksums plaintext 76d3c139a8c5f83e6c78552f8b5dd5e274718a3bf8e1d066661335f57232895b turnip-26.1.4-aarch64.zip 1e50130651b242fc96ec984377dc88f450a4aa63b03d92ec82979f7af81d5ffb turnip-26.1.4-arm.zip
-- [**turnip-26.1.3**](https://github.com/sabamdarif/termux-desktop/releases/tag/turnip-26.1.3) “Turnip 26.1.3” · 21 Jun 2026 · 2 files
-  - Turnip Mesa 26.1.3 - Android Vulkan Drivers Built for Android ARM64 and ARM32 architectures Checksums plaintext d66c0905dfcc5d0e32b0a29993aa21b2f4d719709dacee5a8b98d0a113661b50 turnip-26.1.3-aarch64.zip 41f398756a91ccd330916f123b5b3540153a7206d7a01e6f6c55701669b2a1ad turnip-26.1.3-arm.zip
 
 ## Pull requests and issues the research follows
 

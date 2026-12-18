@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**9.3.2.1**](https://github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge/releases/tag/9.3.2.1) “Ship of Harkinian 9.3.2.1 - Android Dual Screen” · 16 Dec 2026 · 2 files
+  - Ship of Harkinian 9.3.2.1 — Android Dual Screen · Official stable base: HarbourMasters/Shipwright 9.3.2, commit 682e2695c1e6d52cec35a6ff558f5361957fdaec. · Android compatibility reference: please-be-nice/Shipwright-android commit f8dc697418096324ead7420dafbceabfcc3bf8bc. · Dual-screen reference: …
 - [**9.3.1.1**](https://github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge/releases/tag/9.3.1.1) “Ship of Harkinian 9.3.1.1 - Android Dual Screen” · 25 Oct 2026 · 2 files
   - Updated the maintained Android dual-screen port to official Shipwright 9.3.1, preserving Android controls, ZIP/7z ROM import, immersive fullscreen and the secondary-display HUD/touch layer. Official extraction failure/retry handling is retained with Android worker-thread file picking. The Windows …
 - [**9.3.0.1**](https://github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge/releases/tag/9.3.0.1) “Ship of Harkinian 9.3.0.1 - Android Dual Screen” · 18 Oct 2026 · 2 files

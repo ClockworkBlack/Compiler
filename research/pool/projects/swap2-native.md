@@ -34,7 +34,6 @@
 Reports, not facts: what users or developers say, unchecked.
 
 - [#2](https://github.com/mamcjr/Swap2-Native/issues/2) “game doesn't run after boot” · open 28 Nov 2026 · matches adreno-830
-- [#4](https://github.com/mamcjr/Swap2-Native/issues/4) “Allocation failure” · closed 18 Nov 2026 · matches adreno-830
 
 ## Code the research quotes
 

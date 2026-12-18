@@ -6,11 +6,345 @@ Newest first. The pool reads every source the research relies on and lists what 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-**Last change found:** 17 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1364 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
+**Last change found:** 18 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1388 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
 
 ## Sources that could not be read
 
 - **Ph42oN/dxvk-gplasync** (gitlab.com/Ph42oN/dxvk-gplasync): robots.txt asks crawlers not to read it; never read yet
+
+## 18 December 2026
+
+### Needs a look
+
+- **GameNative** merged #2624 “Windows Media: Wine's decoders on arm64ec Proton 11; Proton 11.0-3 rebuild 4 is the default” (18 Dec 2026) [doc] · matches windows-arm, "arm64ec" https://github.com/utkarshdalal/GameNative/pull/2624
+  - *Why it matters:* Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **GameNative** merged #2626 “DXVK 3.2.1 in the manifest; its ARM64EC build is used on ARM64EC Proton” (18 Dec 2026) [doc] · matches windows-arm, "vkd3d", "arm64ec" https://github.com/utkarshdalal/GameNative/pull/2626
+  - *Why it matters:* Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **GameNative** merged #2628 “VKD3D 3.2 ARM64EC build on ARM64EC Proton; Turnip v27.0.0-R4 and Gen8 V41 in the manifest, V41 default on Adreno 83x” (18 Dec 2026) [doc] · matches d3d12-arm, windows-arm, "vkd3d", "arm64ec" https://github.com/utkarshdalal/GameNative/pull/2628
+  - *Why it matters:* Rule d3d12-arm: GTA V Enhanced runs through vkd3d-proton on ARM64EC (kit/wine/ENHANCED.md). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **GameNative proton-wine** released **proton-11.0-3-20261218** “Proton Wine 11.0-3 (proton-11.0-3-20261218)” (18 Dec 2026) · newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261218
+  - *Why it matters:* F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild (STATE open item 6, the lean build). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **GameNative proton-wine** merged #172 “android: build winedmo with FFmpeg on arm64ec” (18 Dec 2026) [doc] · matches windows-arm, "arm64ec" https://github.com/GameNative/proton-wine/pull/172
+  - *Why it matters:* Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **Digger1955/dxvk-gplall** has moved: https://github.com/Digger1955/dxvk-gplall now answers as **Digger1955/dxvk-all**. Update the registry and the citations [doc]
+- **iannitram/ACNH-Universal** is gone: https://github.com/iannitram/ACNH-Universal answers HTTP 404. The research cites it 1 times [doc]
+- **loopnull3/Hokkaido** is gone: https://github.com/loopnull3/Hokkaido answers HTTP 404. The research cites it 1 times [doc]
+- **loopnull3/loopnull2** is gone: https://github.com/loopnull3/loopnull2 answers HTTP 404. The research cites it 1 times [doc]
+- **mamcjr/Swap2-Turnip** released **v0.1.2** (pre-release) “Swap2-Turnip 0.1.2 (Mesa 2648b2059f)” (13 Dec 2026) [doc] https://github.com/mamcjr/Swap2-Turnip/releases/tag/v0.1.2
+  - *Why it matters:* Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **mihsian77/wine-proton-builder** released **proton-11.0-3-auto-20261207** (pre-release) “Proton 11.0-3 (bionic)” (7 Dec 2026) [doc] https://github.com/mihsian77/wine-proton-builder/releases/tag/proton-11.0-3-auto-20261207
+  - *Why it matters:* Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **mihsian77/wine-proton-builder** released **proton-11.0-3-20261209** “Proton 11.0-3 (bionic)” (9 Dec 2026) [doc] https://github.com/mihsian77/wine-proton-builder/releases/tag/proton-11.0-3-20261209
+  - *Why it matters:* Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **MythosOfs/Orchid** is gone: https://github.com/MythosOfs/Orchid answers HTTP 404. The research cites it 1 times [doc]
+- **ProDanTe69/GameNative67** released **v1.7-unofficial-testkey** (pre-release) “Unofficial GameNative 1.7 - Manual LSFG DLL Picker” (15 Dec 2026) [doc] https://github.com/ProDanTe69/GameNative67/releases/tag/v1.7-unofficial-testkey
+  - *Why it matters:* Rule frame-generation: Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05).
+- **sargunv/orbis** was archived (read-only): no more releases or fixes will come from it. https://github.com/sargunv/orbis [doc]
+- **The412Banner/Nightlies** released **vkd3d-proton-nightly-20261210-221844** “VKD3D-Proton Nightly Build - 2026-12-10 22:18:44 UTC” (10 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/vkd3d-proton-nightly-20261210-221844
+  - *Why it matters:* Rule d3d12-arm: GTA V Enhanced runs through vkd3d-proton on ARM64EC (kit/wine/ENHANCED.md). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **The412Banner/proton-wine** released **build-bionic-layers-20261206-wine12-rc1** (pre-release) “Wine 12.0-rc1 arm64ec — test layer: upstream Wine 12 · v19 patch set · v19 …” (6 Dec 2026) [doc] https://github.com/The412Banner/proton-wine/releases/tag/build-bionic-layers-20261206-wine12-rc1
+  - *Why it matters:* Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **The412Banner/proton-wine** released **build-bionic-layers-20261212-ogxbox-stablemac** (pre-release) “DroidDeck-Proton 11.0-14.1 arm64ec (bionic), ogxbox + stable MAC …” (12 Dec 2026) [doc] https://github.com/The412Banner/proton-wine/releases/tag/build-bionic-layers-20261212-ogxbox-stablemac
+  - *Why it matters:* Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **The412Banner/proton-wine** released **build-bionic-layers-20261212-v20** “Bionic layers v20 — arm64ec layers ~300 MB smaller · Plague Tale save fix · 6 …” (13 Dec 2026) [doc] https://github.com/The412Banner/proton-wine/releases/tag/build-bionic-layers-20261212-v20
+  - *Why it matters:* Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **thebcd69/bcd-games** released **v0.1.1009** “BCD 0.1.1009 (Beta)” (10 Dec 2026) [doc] https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1009
+  - *Why it matters:* Rule gtav-activation: GTA V Legacy is blocked at Activation Required: the account, not the code (STATE, open item 3). Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md.
+- **utkarshdalal/vkd3d-proton** released **v3.2-arm64ec** “vkd3d-proton 3.2 ARM64EC (GameNative)” (18 Dec 2026) [doc] https://github.com/utkarshdalal/vkd3d-proton/releases/tag/v3.2-arm64ec
+  - *Why it matters:* Rule d3d12-arm: GTA V Enhanced runs through vkd3d-proton on ARM64EC (kit/wine/ENHANCED.md). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (3 lines added, 3 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/
+  - added: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,510 of 5,105 sessions ( 69% ) were playable.
+  - added: - Grand Theft Auto V Legacy is rated Great or Works on 93 of 185 devices with enough data (50%); it is Unreliable on 89 and Broken on 3. Grand Theft Auto V Legacy on every device
+  - added: - On the Samsung Galaxy Z Fold7, 1,061 of 1,261 games with enough data (84%) are rated Great or Works; 153 are Unreliable and 47 are Broken. All games on the Samsung Galaxy Z Fold7
+  - removed: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,507 of 5,102 sessions ( 69% ) were playable.
+  - removed: - Grand Theft Auto V Legacy is rated Great or Works on 91 of 184 devices with enough data (49%); it is Unreliable on 90 and Broken on 3. Grand Theft Auto V Legacy on every device
+  - removed: - On the Samsung Galaxy Z Fold7, 1,062 of 1,262 games with enough data (84%) are rated Great or Works; 153 are Unreliable and 47 are Broken. All games on the Samsung Galaxy Z Fold7
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04).
+- **Will GameNative run on the Samsung Galaxy Z Fold7? 1,261 games tested** changed (49 lines added, 49 removed) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
+  - added: On the Samsung Galaxy Z Fold7, 1,061 of 1,261 games with enough data (84%) are rated Great or Works; 153 are Unreliable and 47 are Broken.
+  - added: Based on 51,884 play sessions in the 180 days up to December 17, 2026, of which 42,319 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …
+  - added: - The Sims™ 4 ! Unreliable · 47 of 200 sessions playable ( 24% )
+  - added: - Monster Hunter: World ! Unreliable · 105 of 165 sessions playable ( 64% )
+  - added: - Project Zomboid ! Unreliable · 57 of 121 sessions playable ( 47% )
+  - added: - Sleeping Dogs: Definitive Edition ! Unreliable · 52 of 75 sessions playable ( 69% )
+  - added: - Hogwarts Legacy ! Unreliable · 49 of 75 sessions playable ( 65% )
+  - added: Showing the 60 most-played of 1,261 games with at least 5 sessions on this device . Verdicts are the app's own. They can be lower than the playable share suggests (explained above). For …
+  - removed: On the Samsung Galaxy Z Fold7, 1,062 of 1,262 games with enough data (84%) are rated Great or Works; 153 are Unreliable and 47 are Broken.
+  - removed: Based on 51,709 play sessions in the 180 days up to December 17, 2026, of which 42,182 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …
+  - removed: - The Sims™ 4 ! Unreliable · 39 of 170 sessions playable ( 23% )
+  - removed: - Monster Hunter: World ! Unreliable · 107 of 167 sessions playable ( 64% )
+  - removed: - Project Zomboid ! Unreliable · 55 of 119 sessions playable ( 46% )
+  - removed: - Sleeping Dogs: Definitive Edition ! Unreliable · 55 of 80 sessions playable ( 69% )
+  - removed: - Hogwarts Legacy ! Unreliable · 52 of 79 sessions playable ( 66% )
+  - removed: Showing the 60 most-played of 1,262 games with at least 5 sessions on this device . Verdicts are the app's own. They can be lower than the playable share suggests (explained above). For …
+  - … and 82 more lines
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs).
+- **Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices** changed (15 lines added, 14 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/
+  - added: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 58 of 168 devices with enough data (35%); it is Unreliable on 103 and Broken on 7.
+  - added: Based on 8,162 play sessions in the 180 days up to December 17, 2026, of which 4,302 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …
+  - added: ## Grand Theft Auto V Enhanced by device (168)
+  - added: \| AYN Thor · Adreno 740 \| Unreliable \| 1,051 \| 54% \| 50 \|
+  - added: \| AYN Odin3 · Adreno 830 \| Works \| 426 \| 59% \| 57 \|
+  - added: \| Samsung SM-S948B · Adreno 840 \| Works \| 407 \| 67% \| 39 \|
+  - added: \| Samsung Galaxy S23 Ultra · Adreno 740 \| Unreliable \| 173 \| 49% \| 54 \|
+  - added: \| Samsung Galaxy Z Fold7 · Adreno 830 \| Works \| 137 \| 63% \| 59 \|
+  - removed: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 57 of 167 devices with enough data (34%); it is Unreliable on 103 and Broken on 7.
+  - removed: Based on 8,144 play sessions in the 180 days up to December 17, 2026, of which 4,292 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …
+  - removed: ## Grand Theft Auto V Enhanced by device (167)
+  - removed: \| AYN Thor · Adreno 740 \| Unreliable \| 1,052 \| 54% \| 50 \|
+  - removed: \| AYN Odin3 · Adreno 830 \| Works \| 428 \| 60% \| 57 \|
+  - removed: \| Samsung SM-S948B · Adreno 840 \| Works \| 400 \| 67% \| 39 \|
+  - removed: \| Samsung Galaxy S23 Ultra · Adreno 740 \| Unreliable \| 169 \| 49% \| 54 \|
+  - removed: \| Samsung Galaxy Z Fold7 · Adreno 830 \| Works \| 136 \| 63% \| 59 \|
+  - … and 13 more lines
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md. Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3.
+
+### New releases and tags
+
+- **MagicBeanDev/Longshot** released **nightly-1662-6e5bb819** (pre-release) “Longshot nightly-1662-6e5bb819” (17 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1662-6e5bb819
+- **MagicBeanDev/Longshot** released **nightly-1667-27a47cfe** (pre-release) “Longshot nightly-1667-27a47cfe” (17 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1667-27a47cfe
+- **MagicBeanDev/Longshot** released **nightly-1669-ffd5379c** (pre-release) “Longshot nightly-1669-ffd5379c” (18 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1669-ffd5379c
+- **MagicBeanDev/Longshot** released **nightly-1670-2134a0a2** (pre-release) “Longshot nightly-1670-2134a0a2” (18 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1670-2134a0a2
+- **MagicBeanDev/Longshot** released **nightly-1675-12a3b300** (pre-release) “Longshot nightly-1675-12a3b300” (18 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1675-12a3b300
+- **MagicBeanDev/Longshot** released **nightly-1676-52eda508** (pre-release) “Longshot nightly-1676-52eda508” (18 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1676-52eda508
+- **MagicBeanDev/Longshot** released **nightly-1677-8a2fe0ce** (pre-release) “Longshot nightly-1677-8a2fe0ce” (18 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1677-8a2fe0ce
+- **MagicBeanDev/Longshot** released **nightly-1679-ca22c9bd** (pre-release) “Longshot nightly-1679-ca22c9bd” (18 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1679-ca22c9bd
+- **MagicBeanDev/Longshot** released **nightly-1680-1766156b** (pre-release) “Longshot nightly-1680-1766156b” (18 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1680-1766156b
+- **MagicBeanDev/Longshot** released **nightly-1681-b890b20e** (pre-release) “Longshot nightly-1681-b890b20e” (18 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1681-b890b20e
+- **bryanthaboi/gen1recomp** released **v0.4.17** “0.4.17” (17 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.17
+- **bryanthaboi/gen1recomp** released **v0.4.18** “0.4.18” (17 Dec 2026) [doc] https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.18
+- **Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge** released **9.3.2.1** “Ship of Harkinian 9.3.2.1 - Android Dual Screen” (16 Dec 2026) [doc] https://github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge/releases/tag/9.3.2.1
+- **DeathThoughts/OneOS-test** released **oneos-build-49076703164** (pre-release) “OneOS debug build 49076703164” (13 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/oneos-build-49076703164
+- **DeathThoughts/OneOS-test** released **oneos-build-49114037949** (pre-release) “OneOS debug build 49114037949” (13 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/oneos-build-49114037949
+- **DeathThoughts/OneOS-test** released **oneos-build-49119018619** (pre-release) “OneOS debug build 49119018619” (13 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/oneos-build-49119018619
+- **DeathThoughts/OneOS-test** released **oneos-build-49144870463** (pre-release) “OneOS debug build 49144870463” (13 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/oneos-build-49144870463
+- **DeathThoughts/OneOS-test** released **oneos-build-49146344619** (pre-release) “OneOS debug build 49146344619” (13 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/oneos-build-49146344619
+- **DeathThoughts/OneOS-test** released **oneos-build-49217608002** (pre-release) “OneOS debug build 49217608002” (14 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/oneos-build-49217608002
+- **DeathThoughts/OneOS-test** released **oneos-build-49339950235** (pre-release) “OneOS debug build 49339950235” (14 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/oneos-build-49339950235
+- **DeathThoughts/OneOS-test** released **oneos-build-49652609155** (pre-release) “OneOS debug build 49652609155” (15 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/oneos-build-49652609155
+- **DeathThoughts/OneOS-test** released **evox12.4-treble-s23-experimental-20261201** (pre-release) “Evolution X 12.4 Treble — Galaxy S23 (Experimental)” (17 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/evox12.4-treble-s23-experimental-20261201
+- **DeathThoughts/OneOS-test** released **evox-dm1q-payloads-v1** (pre-release) “Fork patch payloads · evox-dm1q-payloads-v1” (17 Dec 2026) [doc] https://github.com/DeathThoughts/OneOS-test/releases/tag/evox-dm1q-payloads-v1
+- **Digger1955/dxvk-gplall** released **DXVK-ALL-2.6.10-1** “2.6.10-1” (15 Dec 2026) [doc] https://github.com/Digger1955/dxvk-all/releases/tag/DXVK-ALL-2.6.10-1
+- **Dreamucxe/GameCore** released **v5.18.0** “GameCore 5.18.0 — faster startup and clearer copy” (9 Dec 2026) [doc] https://github.com/Dreamucxe/GameCore/releases/tag/v5.18.0
+- **Dreamucxe/GameCore** released **v5.18.1** “GameCore 5.18.1 — the plugin theme arrives at once” (14 Dec 2026) [doc] https://github.com/Dreamucxe/GameCore/releases/tag/v5.18.1
+- **Droid-Deck/DroidDeck** released **0.8.0** “DroidDeck 0.8.0” (7 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck/releases/tag/0.8.0
+- **Droid-Deck/DroidDeck** released **0.8.0085** “DroidDeck 0.8.0085” (11 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck/releases/tag/0.8.0085
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Proton-11-14.5** “DroidDeck-Proton 11-14.5” (7 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.5
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Bionic-14.1-r192** (pre-release) “DroidDeck-Bionic 14.1 r192 (test build)” (9 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Bionic-14.1-r192
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Bionic-14.1-r223** (pre-release) “DroidDeck-Bionic 14.1 r223 (test build)” (10 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Bionic-14.1-r223
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Proton-11-14.6** “DroidDeck-Proton 11-14.6” (11 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.6
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Bionic-14.1-r289** (pre-release) “DroidDeck-Bionic 14.1 r289 (test build)” (12 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Bionic-14.1-r289
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Bionic-14.1-r297** (pre-release) “DroidDeck-Bionic 14.1 r297 (test build)” (12 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Bionic-14.1-r297
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Proton-11-14.7** “DroidDeck-Proton 11-14.7” (13 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.7
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Proton-11-14.8** “DroidDeck-Proton 11-14.8” (14 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.8
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Bionic-19.1-r1** “DroidDeck-Bionic 19.1 r1” (16 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Bionic-19.1-r1
+- **Droid-Deck/DroidDeck-Proton** released **DroidDeck-Proton-11-19.1** “DroidDeck-Proton 11-19.1” (16 Dec 2026) [doc] https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-19.1
+- **edde746/plezy** released **3.0.0-beta.6** (pre-release) “Plezy 3.0.0 beta 6” (9 Dec 2026) [doc] https://github.com/edde746/plezy/releases/tag/3.0.0-beta.6
+- **edde746/plezy** released **3.0.0-beta.7** (pre-release) “Plezy 3.0.0 beta 7” (11 Dec 2026) [doc] https://github.com/edde746/plezy/releases/tag/3.0.0-beta.7
+- **edde746/plezy** released **3.0.0-beta.8** (pre-release) “Plezy 3.0.0 beta 8” (12 Dec 2026) [doc] https://github.com/edde746/plezy/releases/tag/3.0.0-beta.8
+- **edde746/plezy** released **3.0.0-beta.9** (pre-release) “Plezy 3.0.0 beta 9” (14 Dec 2026) [doc] https://github.com/edde746/plezy/releases/tag/3.0.0-beta.9
+- **edde746/plezy** released **3.0.0-beta.10** (pre-release) “Plezy 3.0.0 beta 10” (15 Dec 2026) [doc] https://github.com/edde746/plezy/releases/tag/3.0.0-beta.10
+- **edde746/plezy** released **3.0.0-beta.11** (pre-release) “Plezy 3.0.0 beta 11” (17 Dec 2026) [doc] https://github.com/edde746/plezy/releases/tag/3.0.0-beta.11
+- **faux123/turnip-faux123-driver** released **v1.3.1** “turnip\_faux123 v1.3.1 turbo” (10 Dec 2026) [doc] https://github.com/faux123/turnip-faux123-driver/releases/tag/v1.3.1
+- **frankea/Whisky** released **v4.9.0-beta.1** (pre-release) “Wine Libraries v4.9.0-beta.1 (GPTK, Wine 11.23)” (13 Dec 2026) [doc] https://github.com/frankea/Whisky/releases/tag/v4.9.0-beta.1
+- **frankea/Whisky** released **app-v3.10.6** “Whisky 3.10.6” (15 Dec 2026) [doc] https://github.com/frankea/Whisky/releases/tag/app-v3.10.6
+- **ggml-org/llama.cpp** released **b13411** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13411
+- **ggml-org/llama.cpp** released **b13412** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13412
+- **ggml-org/llama.cpp** released **b13413** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13413
+- **ggml-org/llama.cpp** released **b13414** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13414
+- **ggml-org/llama.cpp** released **b13415** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13415
+- **ggml-org/llama.cpp** released **b13417** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13417
+- **ggml-org/llama.cpp** released **b13418** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13418
+- **ggml-org/llama.cpp** released **b13432** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13432
+- **ggml-org/llama.cpp** released **b13433** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13433
+- **ggml-org/llama.cpp** released **b13435** (pre-release) (17 Dec 2026) [doc] https://github.com/ggml-org/llama.cpp/releases/tag/b13435
+- **google-ai-edge/LiteRT** released **v2.4.2** (11 Dec 2026) [doc] https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.2
+- **google-ai-edge/LiteRT** released **v2.5.0** (17 Dec 2026) [doc] https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0
+- **GrapheneOS/platform_build_release** tagged **2026120600** (no date) [doc] https://github.com/GrapheneOS/platform_build_release/releases/tag/2026120600
+- **GrapheneOS/platform_build_release** tagged **2026121000** (no date) [doc] https://github.com/GrapheneOS/platform_build_release/releases/tag/2026121000
+- **GrapheneOS/platform_build_release** tagged **2026121600** (no date) [doc] https://github.com/GrapheneOS/platform_build_release/releases/tag/2026121600
+- **GrapheneOS/platform_frameworks_native** tagged **2026120600** (no date) [doc] https://github.com/GrapheneOS/platform_frameworks_native/releases/tag/2026120600
+- **GrapheneOS/platform_frameworks_native** tagged **2026121000** (no date) [doc] https://github.com/GrapheneOS/platform_frameworks_native/releases/tag/2026121000
+- **GrapheneOS/platform_frameworks_native** tagged **2026121600** (no date) [doc] https://github.com/GrapheneOS/platform_frameworks_native/releases/tag/2026121600
+- **home-assistant/android** released **2026.12.2** (pre-release) (10 Dec 2026) [doc] https://github.com/home-assistant/android/releases/tag/2026.12.2
+- **home-assistant/android** released **2026.12.3** (pre-release) (15 Dec 2026) [doc] https://github.com/home-assistant/android/releases/tag/2026.12.3
+- **hrydgard/ppsspp** released **v2.0** (9 Dec 2026) [doc] https://github.com/hrydgard/ppsspp/releases/tag/v2.0
+- **hrydgard/ppsspp** released **v2.0.1** (16 Dec 2026) [doc] https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1
+- **igawa6/peanuts-native** released **kits-0.2** (pre-release) “Build kits 0.2” (10 Dec 2026) [doc] https://github.com/igawa6/peanuts-native/releases/tag/kits-0.2
+- **igawa6/peanuts-native** released **v0.2.0-1** “Peanuts Native 0.2.0 - Peanut Butter” (10 Dec 2026) [doc] https://github.com/igawa6/peanuts-native/releases/tag/v0.2.0-1
+- **igawa6/peanuts-native** released **v0.2.1-1** “Peanuts Native 0.2.1” (12 Dec 2026) [doc] https://github.com/igawa6/peanuts-native/releases/tag/v0.2.1-1
+- **igawa6/peanuts-native** released **v0.2.2-1** (pre-release) “Peanuts Native 0.2.2 - Beta” (15 Dec 2026) [doc] https://github.com/igawa6/peanuts-native/releases/tag/v0.2.2-1
+- **igawa6/peanuts-native** released **v0.2.2.1-1** “Peanuts Native 0.2.2” (15 Dec 2026) [doc] https://github.com/igawa6/peanuts-native/releases/tag/v0.2.2.1-1
+- **jhaizhou-ops/S2Arm** released **v0.7.3** (8 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.3
+- **jhaizhou-ops/S2Arm** released **v0.7.4** (8 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.4
+- **jhaizhou-ops/S2Arm** released **impactor-v2.7.3-s2a9** (pre-release) “Impactor / plumesign v2.7.3-s2a9（S2Arm 打包用修改版）” (11 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/impactor-v2.7.3-s2a9
+- **jhaizhou-ops/S2Arm** released **v0.8.0** (13 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.0
+- **jhaizhou-ops/S2Arm** released **v0.8.1** (13 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.1
+- **jhaizhou-ops/S2Arm** released **v0.8.2** (13 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.2
+- **jhaizhou-ops/S2Arm** released **v0.8.3** (14 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.3
+- **jhaizhou-ops/S2Arm** released **harmony-jit-test-1217** (pre-release) “鸿蒙 JIT 测试包（测试版，非正式）” (17 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/harmony-jit-test-1217
+- **jhaizhou-ops/S2Arm** released **harmony-test-1218** (pre-release) “鸿蒙测试包 0bab877403（测试版，非正式）” (18 Dec 2026) [doc] https://github.com/jhaizhou-ops/S2Arm/releases/tag/harmony-test-1218
+- **KhronosGroup/Vulkan-Docs** tagged **v1.4.371** (no date) [doc] https://github.com/KhronosGroup/Vulkan-Docs/releases/tag/v1.4.371
+- **KhronosGroup/Vulkan-Docs** tagged **v1.4.372** (no date) [doc] https://github.com/KhronosGroup/Vulkan-Docs/releases/tag/v1.4.372
+- **KhronosGroup/Vulkan-Headers** tagged **vulkan-sdk-1.4.370.0** (no date) [doc] https://github.com/KhronosGroup/Vulkan-Headers/releases/tag/vulkan-sdk-1.4.370.0
+- **KhronosGroup/Vulkan-Headers** tagged **v1.4.371** (no date) [doc] https://github.com/KhronosGroup/Vulkan-Headers/releases/tag/v1.4.371
+- **KhronosGroup/Vulkan-Headers** tagged **v1.4.372** (no date) [doc] https://github.com/KhronosGroup/Vulkan-Headers/releases/tag/v1.4.372
+- **KhronosGroup/Vulkan-Loader** tagged **vulkan-sdk-1.4.370.0** (no date) [doc] https://github.com/KhronosGroup/Vulkan-Loader/releases/tag/vulkan-sdk-1.4.370.0
+- **KhronosGroup/Vulkan-Loader** tagged **v1.4.371** (no date) [doc] https://github.com/KhronosGroup/Vulkan-Loader/releases/tag/v1.4.371
+- **KhronosGroup/Vulkan-Loader** tagged **v1.4.372** (no date) [doc] https://github.com/KhronosGroup/Vulkan-Loader/releases/tag/v1.4.372
+- **lfdevs/mesa-for-android-container** released **panvk-27.0.0-devel-20261025-r1-amd64** (pre-release) “\[AMD64 BUILD\] panvk-27.0.0-devel-20261025-r1-amd64” (12 Dec 2026) [doc] https://github.com/lfdevs/mesa-for-android-container/releases/tag/panvk-27.0.0-devel-20261025-r1-amd64
+- **llvm/llvm-project** released **llvmorg-23.1.8** “LLVM 23.1.8” (15 Dec 2026) [doc] https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.8
+- **MastaG/linux-cachyos-bc250** released **test-issue20-3** (pre-release) “Test kernel for #20 (opt-in relink mode detour), 7.3.9” (17 Dec 2026) [doc] https://github.com/MastaG/linux-cachyos-bc250/releases/tag/test-issue20-3
+- **metalsharp/MetalSharp-Wine** released **v14.0** “MetalSharp Wine 14.0” (7 Dec 2026) [doc] https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v14.0
+- **metalsharp/MetalSharp-Wine** released **v15.0** “MetalSharp Wine 15.0” (13 Dec 2026) [doc] https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v15.0
+- **metalsharp/MetalSharp-Wine** released **v15.5** “MetalSharp Wine 15.5” (15 Dec 2026) [doc] https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v15.5
+- **metalsharp/MetalSharp-Wine** released **v16.0** “MetalSharp Wine 16.0” (16 Dec 2026) [doc] https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v16.0
+- **MisterAlex95/Xrecomp** released **xrecomp-v0.19.6** “XRecomp v0.19.6” (10 Dec 2026) [doc] https://github.com/MisterAlex95/Xrecomp/releases/tag/xrecomp-v0.19.6
+- **MisterAlex95/Xrecomp** released **xrecomp-v0.19.7** “XRecomp v0.19.7” (14 Dec 2026) [doc] https://github.com/MisterAlex95/Xrecomp/releases/tag/xrecomp-v0.19.7
+- **MisterAlex95/Xrecomp** released **xrecomp-v0.19.8** “XRecomp v0.19.8” (16 Dec 2026) [doc] https://github.com/MisterAlex95/Xrecomp/releases/tag/xrecomp-v0.19.8
+- **MisterAlex95/Xrecomp** released **xrecomp-v0.19.9** “XRecomp v0.19.9” (16 Dec 2026) [doc] https://github.com/MisterAlex95/Xrecomp/releases/tag/xrecomp-v0.19.9
+- **MisterAlex95/Xrecomp** released **xrecomp-v0.19.10** “XRecomp v0.19.10” (17 Dec 2026) [doc] https://github.com/MisterAlex95/Xrecomp/releases/tag/xrecomp-v0.19.10
+- **MrPurple666/purple-turnip** released **vturnip\_mrpurple\_T31-toasted.adpkg** “turnip\_mrpurple\_T31-toasted.adpkg” (10 Dec 2026) [doc] https://github.com/MrPurple666/purple-turnip/releases/tag/vturnip_mrpurple_T31-toasted.adpkg
+- **MrPurple666/purple-turnip** released **vturnip\_mrpurple\_T31v2-toasted.adpkg** “turnip\_mrpurple\_T31v2-toasted.adpkg” (11 Dec 2026) [doc] https://github.com/MrPurple666/purple-turnip/releases/tag/vturnip_mrpurple_T31v2-toasted.adpkg
+- **niceandeevee/GameNative** released **fex-2611-bp-lto** (pre-release) “FEX 2611-bp-lto” (6 Dec 2026) [doc] https://github.com/niceandeevee/GameNative/releases/tag/fex-2611-bp-lto
+- **niceandeevee/GameNative** released **fex-2611-tuned** (pre-release) “FEX 2611-tuned” (10 Dec 2026) [doc] https://github.com/niceandeevee/GameNative/releases/tag/fex-2611-tuned
+- **niceandeevee/GameNative** released **fex-2611-generic** (pre-release) “FEX 2611-generic” (11 Dec 2026) [doc] https://github.com/niceandeevee/GameNative/releases/tag/fex-2611-generic
+- **official-stockfish/Stockfish** released **stockfish-dev-20261213-84eda064** (pre-release) “Stockfish dev-20261213-84eda064” (13 Dec 2026) [doc] https://github.com/official-stockfish/Stockfish/releases/tag/stockfish-dev-20261213-84eda064
+- **OTPR26/Ocarina-ReTuned** released **v0.9.2** (pre-release) “Ocarina ReTuned Preview 0.9.2” (7 Dec 2026) [doc] https://github.com/OTPR26/Ocarina-ReTuned/releases/tag/v0.9.2
+- **PetarKirov/sparkles** released **nightly-20261214-0902f20e3** (pre-release) “Nightly 2026-12-14 (0902f20e3)” (14 Dec 2026) [doc] https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261214-0902f20e3
+- **PetarKirov/sparkles** released **nightly-20261214-02250dbdc** (pre-release) “Nightly 2026-12-14 (02250dbdc)” (14 Dec 2026) [doc] https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261214-02250dbdc
+- **PetarKirov/sparkles** released **nightly-20261217-7cbb6d62b** (pre-release) “Nightly 2026-12-17 (7cbb6d62b)” (17 Dec 2026) [doc] https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261217-7cbb6d62b
+- **PetarKirov/sparkles** released **nightly-20261217-dec5bb455** (pre-release) “Nightly 2026-12-17 (dec5bb455)” (17 Dec 2026) [doc] https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261217-dec5bb455
+- **PetarKirov/sparkles** released **nightly-20261217-4c305fbf8** (pre-release) “Nightly 2026-12-17 (4c305fbf8)” (17 Dec 2026) [doc] https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261217-4c305fbf8
+- **PetarKirov/sparkles** released **nightly-20261217-0bb000224** (pre-release) “Nightly 2026-12-17 (0bb000224)” (17 Dec 2026) [doc] https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261217-0bb000224
+- **PetarKirov/sparkles** released **nightly-20261218-64eedfcde** (pre-release) “Nightly 2026-12-18 (64eedfcde)” (18 Dec 2026) [doc] https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261218-64eedfcde
+- **phforner0/Xendroid-Plus** released **XenDroid-v222-b0faeae4** “Xendroid+ 0.5.1” (10 Dec 2026) [doc] https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v222-b0faeae4
+- **phforner0/Xendroid-Plus** released **XenDroid-v241-0d281097** “Xendroid+ 0.5.2” (14 Dec 2026) [doc] https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v241-0d281097
+- **phforner0/Xendroid-Plus** released **XenDroid-v247-b02ef697** “Xendroid+ 0.5.3” (14 Dec 2026) [doc] https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v247-b02ef697
+- **phforner0/Xendroid-Plus** released **XenDroid-v250-33a6acbe** “Xendroid+ 0.5.4” (15 Dec 2026) [doc] https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v250-33a6acbe
+- **phforner0/Xendroid-Plus** released **XenDroid-v256-88bf4d48** “Xendroid+ 0.5.5” (15 Dec 2026) [doc] https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v256-88bf4d48
+- **phforner0/Xendroid-Plus** released **XenDroid-v261-6e5400e6** “Xendroid+ 0.5.6” (15 Dec 2026) [doc] https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v261-6e5400e6
+- **PickleHik3/tlstore** released **2026.12.13-2** “tlstore 2026.12.13-2” (13 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/2026.12.13-2
+- **PickleHik3/tlstore** released **bins-2026.12.14** (pre-release) “Binaries bins-2026.12.14” (14 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/bins-2026.12.14
+- **PickleHik3/tlstore** released **bins-2026.12.15** (pre-release) “Binaries bins-2026.12.15” (15 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/bins-2026.12.15
+- **PickleHik3/tlstore** released **2026.12.15** “tlstore 2026.12.15” (15 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/2026.12.15
+- **PickleHik3/tlstore** released **bins-2026.12.17** (pre-release) “Binaries bins-2026.12.17” (17 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/bins-2026.12.17
+- **PickleHik3/tlstore** released **2026.12.17** “tlstore 2026.12.17” (17 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/2026.12.17
+- **PickleHik3/tlstore** released **bins-2026.12.17-2** (pre-release) “Binaries bins-2026.12.17-2” (17 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/bins-2026.12.17-2
+- **PickleHik3/tlstore** released **2026.12.17-2** “tlstore 2026.12.17-2” (17 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/2026.12.17-2
+- **PickleHik3/tlstore** released **bins-2026.12.17-3** (pre-release) “Binaries bins-2026.12.17-3” (17 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/bins-2026.12.17-3
+- **PickleHik3/tlstore** released **2026.12.17-3** “tlstore 2026.12.17-3” (17 Dec 2026) [doc] https://github.com/PickleHik3/tlstore/releases/tag/2026.12.17-3
+- **Pipetto-crypto/mesa** released **v0.0.3** (17 Dec 2026) [doc] https://github.com/Pipetto-crypto/mesa/releases/tag/v0.0.3
+- **pixl27/ProjectReLink** released **build-tools** (pre-release) (7 Dec 2026) [doc] https://github.com/pixl27/ProjectReLink/releases/tag/build-tools
+- **pixl27/ProjectReLink** released **v0.7.9.5-rc1** (pre-release) (7 Dec 2026) [doc] https://github.com/pixl27/ProjectReLink/releases/tag/v0.7.9.5-rc1
+- **pixl27/ProjectReLink** released **v0.7.9.5** (7 Dec 2026) [doc] https://github.com/pixl27/ProjectReLink/releases/tag/v0.7.9.5
+- **pythonlover02/DXVK-Sarek** released **v1.15.0** “1.15.0 Released” (13 Dec 2026) [doc] https://github.com/pythonlover02/dxvk-sarek/releases/tag/v1.15.0
+- **qemu/qemu** tagged **v11.2.0-rc4** (no date) [doc] https://github.com/qemu/qemu/releases/tag/v11.2.0-rc4
+- **qemu/qemu** tagged **v11.2.0** (no date) [doc] https://github.com/qemu/qemu/releases/tag/v11.2.0
+- **qualcomm-linux/kgsl** released **v2.0.4** (7 Dec 2026) [doc] https://github.com/qualcomm-linux/kgsl/releases/tag/v2.0.4
+- **sabamdarif/termux-desktop** released **panvk-kbase-v26.3.1** “PanVK-kbase 26.3.1” (12 Dec 2026) [doc] https://github.com/sabamdarif/termux-desktop/releases/tag/panvk-kbase-v26.3.1
+- **seedds/nxnative** released **gui-v1.0.202612180711** “nxnative macOS GUI 1.0.202612180711” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612180711
+- **seedds/nxnative** released **gui-v1.0.202612180718** “nxnative macOS GUI 1.0.202612180718” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612180718
+- **seedds/nxnative** released **gui-v1.0.202612180722** “nxnative macOS GUI 1.0.202612180722” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612180722
+- **seedds/nxnative** released **gui-v1.0.202612180904** “nxnative macOS GUI 1.0.202612180904” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612180904
+- **seedds/nxnative** released **gui-v1.0.202612181014** “nxnative macOS GUI 1.0.202612181014” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612181014
+- **seedds/nxnative** released **gui-v1.0.202612181232** “nxnative macOS GUI 1.0.202612181232” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612181232
+- **seedds/nxnative** released **gui-v1.0.202612181242** “nxnative macOS GUI 1.0.202612181242” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612181242
+- **seedds/nxnative** released **gui-v1.0.202612181252** “nxnative macOS GUI 1.0.202612181252” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612181252
+- **seedds/nxnative** released **gui-v1.0.202612181346** “nxnative macOS GUI 1.0.202612181346” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612181346
+- **seedds/nxnative** released **gui-v1.0.202612181541** “nxnative macOS GUI 1.0.202612181541” (18 Dec 2026) [doc] https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612181541
+- **shader-slang/slang** released **v2026.24** (11 Dec 2026) [doc] https://github.com/shader-slang/slang/releases/tag/v2026.24
+- **shader-slang/slang** released **v2026.24.1** (15 Dec 2026) [doc] https://github.com/shader-slang/slang/releases/tag/v2026.24.1
+- **shirai91/nx2android** released **v0.5.0** “nx2android v0.5.0” (7 Dec 2026) [doc] https://github.com/shirai91/nx2android/releases/tag/v0.5.0
+- **stenzek/duckstation** released **v0.1-13119** (6 Dec 2026) [doc] https://github.com/stenzek/duckstation/releases/tag/v0.1-13119
+- **stenzek/duckstation** released **v0.1-13173** (12 Dec 2026) [doc] https://github.com/stenzek/duckstation/releases/tag/v0.1-13173
+- **termux/termux-packages** released **bootstrap-2026.12.13-r1+apt.android-7** “Bootstrap archives for Termux application (apt.android-7)” (13 Dec 2026) [doc] https://github.com/termux/termux-packages/releases/tag/bootstrap-2026.12.13-r1%2Bapt.android-7
+- **The412Banner/Bannerlator** released **3.3.2** “Bannerlator 3.3.2” (13 Dec 2026) [doc] https://github.com/The412Banner/Bannerlator/releases/tag/3.3.2
+- **The412Banner/Bannerlator** released **3.4.0** “Bannerlator 3.4.0” (15 Dec 2026) [doc] https://github.com/The412Banner/Bannerlator/releases/tag/3.4.0
+- **The412Banner/Bannerlator** released **3.4.1** “Bannerlator 3.4.1” (17 Dec 2026) [doc] https://github.com/The412Banner/Bannerlator/releases/tag/3.4.1
+- **The412Banner/Nightlies** released **dxvk-3.2.1** “DXVK 3.2.1 Stable — all flavors” (8 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/dxvk-3.2.1
+- **The412Banner/Nightlies** released **nightly-20261217-152425** “Emulation Nightly Build - 2026-12-17 15:24:25 UTC” (17 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261217-152425
+- **The412Banner/Nightlies** released **nightly-20261217-161522** “Emulation Nightly Build - 2026-12-17 16:15:22 UTC” (17 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261217-161522
+- **The412Banner/Nightlies** released **nightly-20261217-205927** “Emulation Nightly Build - 2026-12-17 20:59:27 UTC” (17 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261217-205927
+- **The412Banner/Nightlies** released **nightly-20261218-000833** “Emulation Nightly Build - 2026-12-18 00:08:33 UTC” (18 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261218-000833
+- **The412Banner/Nightlies** released **nightly-20261218-061018** “Emulation Nightly Build - 2026-12-18 06:10:18 UTC” (18 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261218-061018
+- **The412Banner/Nightlies** released **nightly-20261218-133610** “Emulation Nightly Build - 2026-12-18 13:36:10 UTC” (18 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261218-133610
+- **The412Banner/Nightlies** released **nightly-20261218-152029** “Emulation Nightly Build - 2026-12-18 15:20:29 UTC” (18 Dec 2026) [doc] https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261218-152029
+- **The412Banner/proton-wine** released **build-bionic-layers-20261215-ge1119** (pre-release) “DroidDeck-Proton 11.0-19.1 (bionic), GE-Proton11-19 base (DroidDeck-Bionic test)” (16 Dec 2026) [doc] https://github.com/The412Banner/proton-wine/releases/tag/build-bionic-layers-20261215-ge1119
+- **thebcd69/bcd-games** released **v0.1.1005** “BCD 0.1.1005 (Beta)” (8 Dec 2026) [doc] https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1005
+- **thebcd69/bcd-games** released **v0.1.1012** “BCD 0.1.1012 (Beta)” (14 Dec 2026) [doc] https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1012
+- **thebcd69/bcd-games** released **v0.1.1014** “BCD 0.1.1014 (Beta)” (16 Dec 2026) [doc] https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1014
+- **torvalds/linux** tagged **v7.4-rc6** (no date) [doc] https://github.com/torvalds/linux/releases/tag/v7.4-rc6
+- **torvalds/linux** tagged **v7.4-rc7** (no date) [doc] https://github.com/torvalds/linux/releases/tag/v7.4-rc7
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-496850-20261217-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-496850-20261217-pf461d7-wf39672-d882df4-vf5210c
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-496865-20261217-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-496865-20261217-pf461d7-wf39672-d882df4-vf5210c
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-496885-20261217-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-496885-20261217-pf461d7-wf39672-d882df4-vf5210c
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-496902-20261217-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-496902-20261217-pf461d7-w4d0bb5-d882df4-vf5210c
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-497358-20261217-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-497358-20261217-pf461d7-w69ecdf-d882df4-vf5210c
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-497396-20261217-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-497396-20261217-pf461d7-w27c390-d882df4-vf5210c
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-497640-20261218-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-497640-20261218-pf461d7-w5b126e-d882df4-vf5210c
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-497650-20261218-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-497650-20261218-pf461d7-w7d4911d-d882df4-vf5210c
+- **ValveSoftware/dxvk** tagged **experimental-dxvk-bleeding-edge-11.0-497677-20261218-pf461d7 …** (no date) [doc] https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-497677-20261218-pf461d7-w7f4bef-d882df4-vf5210c
+- **YurNayt/YurNLator** released **v1.3.0** “YurNLator v1.3.0” (15 Dec 2026) [doc] https://github.com/YurNayt/YurNLator/releases/tag/v1.3.0
+- **YurNayt/YurNLator** released **v1.3.1** “YurNLator v1.3.1” (17 Dec 2026) [doc] https://github.com/YurNayt/YurNLator/releases/tag/v1.3.1
+- **ZeldaWWHDRecomp/ZeldaWWHDRecomp** released **v0.6.0** (8 Dec 2026) [doc] https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/tag/v0.6.0
+- **ZeldaWWHDRecomp/ZeldaWWHDRecomp** released **v0.6.1** (8 Dec 2026) [doc] https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/tag/v0.6.1
+- **ZeldaWWHDRecomp/ZeldaWWHDRecomp** released **v0.6.2** (10 Dec 2026) [doc] https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/tag/v0.6.2
+- **zFitness/nx2androidX** released **v0.5.0-alpha01** “nx2Arm v0.5.0-alpha01” (8 Dec 2026) [doc] https://github.com/zFitness/nx2arm/releases/tag/v0.5.0-alpha01
+- **zortos293/Lichii** released **build-596** “Lichii nx2 build 596 (bacd3ee)” (8 Dec 2026) [doc] https://github.com/zortos293/Lichii/releases/tag/build-596
+- **zortos293/Lichii** released **nightly** (pre-release) “Nightly · 18 Dec 2026 · 12:42 UTC” (10 Dec 2026) [doc] https://github.com/zortos293/Lichii/releases/tag/nightly
+- **zortos293/Lichii** released **build-650** “Lichii nx2 build 650 (4c0e80c)” (10 Dec 2026) [doc] https://github.com/zortos293/Lichii/releases/tag/build-650
+- **zortos293/Lichii** released **build-715** “Lichii 2026.12.1” (16 Dec 2026) [doc] https://github.com/zortos293/Lichii/releases/tag/build-715
+
+### Quoted code that changed
+
+- **chaotic-cx/mesa-mirror** `docs/android.rst` (main) changed: “docs/android: Use versioned target triple for bindgen” (15 Dec 2026) [doc]. Quoted in research/adreno-830/notes/verification/custom-drivers.verify.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/docs/android.rst
+- **chaotic-cx/mesa-mirror** `docs/envvars.rst` (main) changed: “anv: add debug tracking of dirty gfx bits” (16 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/docs/envvars.rst
+- **chaotic-cx/mesa-mirror** `docs/relnotes/new_features.txt` (main) changed: “pco, pvr: add support for depth clamping” (18 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/adreno-830/notes/custom-drivers.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/docs/relnotes/new_features.txt
+- **chaotic-cx/mesa-mirror** `src/freedreno/common/freedreno_dev_info.h` (main) changed: “ir3: Wire up bffmad\_mixed\_ir3” (17 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/silicon-architecture.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/common/freedreno_dev_info.h
+- **chaotic-cx/mesa-mirror** `src/freedreno/common/freedreno_dev_info.py` (main) changed: “tu/a8xx: Add and handle QCTDD11454083\_indexed\_draw\_degenerate\_prims quirk” (11 Dec 2026) [doc]. Quoted in research/adreno-830/notes/silicon-architecture.md, research/adreno-830/notes/verification/silicon-architecture.verify.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/common/freedreno_dev_info.py
+- **chaotic-cx/mesa-mirror** `src/freedreno/common/freedreno_devices.py` (main) changed: “ir3: Wire up bffmad\_mixed\_ir3” (17 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/silicon-architecture.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/silicon-architecture.verify.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/common/freedreno_devices.py
+- **chaotic-cx/mesa-mirror** `src/freedreno/ir3/ir3.c` (main) changed: “freedreno,ir3: model dual wave pair dispatch of A8XX FS” (9 Dec 2026) [doc]. Quoted in research/adreno-830/notes/silicon-architecture.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/ir3/ir3.c
+- **chaotic-cx/mesa-mirror** `src/freedreno/ir3/ir3_compiler.c` (main) changed: “ir3: Wire up bffmad\_mixed\_ir3” (17 Dec 2026) [doc]. Quoted in research/adreno-830/notes/silicon-architecture.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/ir3/ir3_compiler.c
+- **chaotic-cx/mesa-mirror** `src/freedreno/vulkan/tu_autotune.cc` (main) changed: “tu: move fence\_before helper into tu\_knl.h” (8 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/silicon-architecture.md, research/adreno-830/notes/verification/silicon-architecture.verify.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/vulkan/tu_autotune.cc
+- **chaotic-cx/mesa-mirror** `src/freedreno/vulkan/tu_cmd_buffer.cc` (main) changed: “freedreno: Document mesh shading registers” (17 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/silicon-architecture.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/vulkan/tu_cmd_buffer.cc
+- **chaotic-cx/mesa-mirror** `src/freedreno/vulkan/tu_device.cc` (main) changed: “freedreno,tu: Disable raytracing on A810/A812” (12 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/silicon-architecture.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/silicon-architecture.verify.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/vulkan/tu_device.cc
+- **chaotic-cx/mesa-mirror** `src/freedreno/vulkan/tu_pass.cc` (main) changed: “tu/lrz: Disable LRZ write when FS reads input attachments” (15 Dec 2026) [doc]. Quoted in research/adreno-830/notes/silicon-architecture.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/vulkan/tu_pass.cc
+- **chaotic-cx/mesa-mirror** `src/freedreno/vulkan/tu_util.cc` (main) changed: “tu: Check the FDM tile aspect ratio against the final tile height” (7 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/silicon-architecture.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/silicon-architecture.verify.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/src/freedreno/vulkan/tu_util.cc
+- **DeathThoughts/OneOS-test** `docs/dead-ends.md` (debug) changed: “docs: the Galaxy S23 LineageOS port, its dead ends and how a device build becomes a guest” (13 Dec 2026) [doc]. Quoted in research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, research/12-fold7-heat-fix/sources.md. https://github.com/DeathThoughts/OneOS-test/blob/debug/docs/dead-ends.md
+- **DeathThoughts/OneOS-test** `switcher/assets/fold8_coloros.sh` (debug) changed: “Add a Light performance profile like One UI's” (13 Dec 2026) [doc]. Quoted in research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, research/12-fold7-heat-fix/sources.md. https://github.com/DeathThoughts/OneOS-test/blob/debug/switcher/assets/fold8_coloros.sh
+- **DeathThoughts/OneOS-test** `switcher/assets/oneos_switch.sh` (debug) changed: “Use the battery heat cap fallback only without a SKIN sensor” (15 Dec 2026) [doc]. Quoted in research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, research/12-fold7-heat-fix/sources.md. https://github.com/DeathThoughts/OneOS-test/blob/debug/switcher/assets/oneos_switch.sh
+- **GameNative/mesa** `src/vulkan/wrapper` (HEAD) changed: “wrapper: move per-vertex built-ins into gl\_PerVertex blocks on Mali by default” (12 Dec 2026) [doc]. Quoted in research/adreno-830/notes/translation-layers.md, research/adreno-830/notes/verification/translation-layers.verify.md. https://github.com/GameNative/mesa/blob/HEAD/src/vulkan/wrapper
+- **GameNative/mesa** `src/vulkan/wrapper/wrapper_physical_device.c` (HEAD) changed: “wrapper: hide VK\_EXT\_descriptor\_buffer from vkd3d-proton on Mali” (12 Dec 2026) [doc]. Quoted in research/adreno-830/notes/verification/translation-layers.verify.md. https://github.com/GameNative/mesa/blob/HEAD/src/vulkan/wrapper/wrapper_physical_device.c
+- **google/perfetto** `CHANGELOG` (main) changed: “tp: Flag merged classes for R8 mapping format 2.4 (#9503)” (17 Dec 2026) [doc]. Quoted in chain-inbox/2026-12-05-expert-measurement-gaps/data.md, research/14-expert-measurement-gaps/README.md. https://github.com/google/perfetto/blob/main/CHANGELOG
+- **google/perfetto** `docs/data-sources/gpu.md` (main) changed: “gpu: Add standard render stage metadata (protos, TraceProcessor, docs) (#9306)” (17 Dec 2026) [doc]. Quoted in research/13-measurement-gaps/claims-ledger.md, research/13-measurement-gaps/notes/gap-gpu-clock-readers.md, research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md. https://github.com/google/perfetto/blob/main/docs/data-sources/gpu.md
+- **google/perfetto** `src/trace_processor/importers/common/tracks_common.h` (main) changed: “tp: Use sequence-independent GPU hardware queue IDs for render stages (#9465)” (17 Dec 2026) [doc]. Quoted in research/13-measurement-gaps/claims-ledger.md, research/13-measurement-gaps/notes/gap-gpu-clock-readers.md, research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md. https://github.com/google/perfetto/blob/main/src/trace_processor/importers/common/tracks_common.h
+- **hrydgard/ppsspp** `Common/GPU/Vulkan/VulkanContext.cpp` (master) changed: “Merge pull request #23438 from hrydgard/play-crash-fixes-2.0-scan2” (13 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/adreno-830/notes/emulator-ecosystem.md. https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp
+- **hrydgard/ppsspp** `Common/GPU/Vulkan/thin3d_vulkan.cpp` (master) changed: “Vulkan: Create shader modules and pipelines one at a time on PowerVR” (12 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/adreno-830/notes/emulator-ecosystem.md. https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp
+- **igawa6/peanuts-native** `AGENTS.md` (main) changed: “Docs: CONTRIBUTING and AGENTS give the contributor steps without naming Banana Native outside its …” (10 Dec 2026) [doc]. Quoted in research/09-gemini-fact-check-of-report-08.md. https://github.com/igawa6/peanuts-native/blob/main/AGENTS.md
+- **KhronosGroup/Vulkan-Docs** `ChangeLog.adoc` (main) changed: “Change log for December 18, 2026 Vulkan 1.4.372 spec update:” (18 Dec 2026) [doc]. Quoted in research/adreno-830/notes/horizon.md, research/adreno-830/notes/verification/horizon.verify.md. https://github.com/KhronosGroup/Vulkan-Docs/blob/main/ChangeLog.adoc
+- **KhronosGroup/Vulkan-Headers** `include/vulkan/vulkan_core.h` (main) changed: “Update for Vulkan-Docs 1.4.372” (18 Dec 2026) [doc]. Quoted in research/adreno-830/notes/platform-vendor-features.md, research/adreno-830/notes/verification/platform-vendor-features.verify.md. https://github.com/KhronosGroup/Vulkan-Headers/blob/main/include/vulkan/vulkan_core.h
+- **Pipetto-crypto/mesa** `src/vulkan/wrapper` (HEAD) changed: “Address comments for check\_dedicated\_allocate\_info\_for by lifting the handle check up to …” (17 Dec 2026) [doc]. Quoted in research/adreno-830/notes/translation-layers.md. https://github.com/Pipetto-crypto/mesa/blob/HEAD/src/vulkan/wrapper
+- **Pipetto-crypto/mesa** `src/vulkan/wrapper/wrapper_physical_device.c` (HEAD) changed: “Add legacy ion interface handling and non-qcom heap mask fallback by leegao” (17 Dec 2026) [doc]. Quoted in research/adreno-830/notes/verification/translation-layers.verify.md. https://github.com/Pipetto-crypto/mesa/blob/HEAD/src/vulkan/wrapper/wrapper_physical_device.c
+- **seedds/nxnative** `README.md` (main) changed: “games/star-wars-outlaws: port Star Wars Outlaws (Switch 2) with Snowdrop v43 and NVN2 fixes” (18 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/13-banana-native/design-patterns-and-engines/sources.md. https://github.com/seedds/nxnative/blob/main/README.md
+- **seedds/nxnative** `dm/games/0400486024DEC000/README.md` (main) changed: “docs/ocarina: add iPhone Duo A20 Pro Metal 4 archive measurements (#4156)” (17 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/dm/games/0400486024DEC000/README.md
+- **seedds/nxnative** `docs/reference/nvn-objects.md` (main) changed: “games/star-wars-outlaws: port Star Wars Outlaws (Switch 2) with Snowdrop v43 and NVN2 fixes” (18 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/docs/reference/nvn-objects.md
+- **seedds/nxnative** `docs/reference/rendering.md` (main) changed: “nvn/upscaler: make one MetalFX scaler per input box” (18 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/docs/reference/rendering.md
+- **The412Banner/Bannerlator** `README.md` (main) changed: “3.4.1 notes and README (controller hot fix)” (17 Dec 2026) [doc]. Quoted in research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md, research/12-fold7-heat-fix/sources.md. https://github.com/The412Banner/Bannerlator/blob/main/README.md
+- **The412Banner/Nightlies** `PROGRESS_LOG.md` (main) changed: “PROGRESS\_LOG: cross86 in the FEXCore catalog list” (13 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/09-gemini-fact-check-of-report-08.md. https://github.com/The412Banner/Nightlies/blob/main/PROGRESS_LOG.md
+- **torvalds/linux** `arch/arm64/boot/dts/qcom/sm8750.dtsi` (master) changed: “arm64: dts: qcom: sm8750: Make the ADSP remote heap no-map” (7 Nov 2026) [doc]. Quoted in research/13-fold7-firmware-and-android/sources.md, research/13-measurement-gaps/notes/gap-cpu-heat-budget.md. https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sm8750.dtsi
+- **ZeldaWWHDRecomp/ZeldaWWHDRecomp** `docs/android.md` (main) changed: “Android setup: a run Android ended is noticed, logged and capped instead of restarting silently …” (9 Dec 2026) [doc]. Quoted in research/04-native-arm64-builds-vs-avx-translation.md. https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/blob/main/docs/android.md
+
+### Issues and pull requests that match our questions
+
+- **Banana Native** #1006 “Zelda ocarina of time on galaxy s21 ultra(runs)” (open, 17 Dec 2026) [report] · matches "Samsung" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1006
+
+### Commits that match our words
+
+- **GameNative** commit 392edaa1509f “Windows Media: Wine's decoders on arm64ec Proton 11; Proton 11.0-3 rebuild 4 is the default (#2624)” (18 Dec 2026) [doc] · matches windows-arm, "arm64ec" https://github.com/utkarshdalal/GameNative/commit/392edaa1509f3e9cd5bc51e8e3a3515276653c15
+- **GameNative** commit af24bbae3e98 “DXVK 3.2.1 in the manifest; its ARM64EC build is used on ARM64EC Proton (#2626)” (18 Dec 2026) [doc] · matches windows-arm, "arm64ec" https://github.com/utkarshdalal/GameNative/commit/af24bbae3e9828987d67259fa4f0753a1a2ce85d
+- **GameNative** commit 2ff40e1829e9 “VKD3D 3.2 ARM64EC build on ARM64EC Proton; Turnip v27.0.0-R4 and Gen8 V41 in the manifest, V41 default on Adreno 83x …” (18 Dec 2026) [doc] · matches windows-arm, "vkd3d", "arm64ec" https://github.com/utkarshdalal/GameNative/commit/2ff40e1829e9002b90af8fc2a211ec580a62446d
+- **GameNative proton-wine** commit 7f5cae2098e1 “android: build winedmo with FFmpeg on arm64ec (#172)” (18 Dec 2026) [doc] · matches "arm64ec" https://github.com/GameNative/proton-wine/commit/7f5cae2098e15c5f9cb6b35e38b3f7c8007a7b6e
 
 ## 17 December 2026
 

@@ -41,7 +41,6 @@
 - [#474](https://github.com/enjoyerofslop/droidplay-core/pull/474) “Android: a pass whose colour targets are layers of one image draws into one-layer scratch images on Qualcomm's driver, so Ocarina of Time's …” · 24 Nov 2026 · matches adreno-830
 - [#473](https://github.com/enjoyerofslop/droidplay-core/pull/473) “Android: occlusion reports no longer push timestamps out of the pending render-condition list, so Ocarina of Time's water is not cleared to …” · 24 Nov 2026 · matches ocarina-picture
 - [#471](https://github.com/enjoyerofslop/droidplay-core/pull/471) “Android: a byte budget for the images (DM\_VK\_IMAGE\_BUDGET\_MB) evicts the least recently looked-up ones where memory pressure can't be read” · 24 Nov 2026 · matches memory
-- [#546](https://github.com/enjoyerofslop/droidplay-core/pull/546) “Android: the GPU-written first timestamp is off by default (it slowed Link's Awakening on a Galaxy S25 Edge from 49 to 35 fps)” · 17 Nov 2026 · matches adreno-830
 
 ## Issues and pull requests that match our questions
 
@@ -49,8 +48,6 @@ Reports, not facts: what users or developers say, unchecked.
 
 - [#514](https://github.com/enjoyerofslop/droidplay-core/pull/514) “Android: the game above, the touch controls below” · closed 20 Nov 2026 · matches firmware
 - [#480](https://github.com/enjoyerofslop/droidplay-core/issues/480) “The World Ends With You: Final Remix reportedly crashes after the opening cutscene on Android” · open 19 Nov 2026 · matches qualcomm-driver
-- [#457](https://github.com/enjoyerofslop/droidplay-core/issues/457) “Performance: Frame-time spikes, shader compilation stutters, texture streaming overhead, and inconsistent frame pacing in Tears of the …” · closed 18 Nov 2026 · matches frame-cap
-- [#510](https://github.com/enjoyerofslop/droidplay-core/issues/510) “Donkey Kong Bananza on Android reportedly corrupts the game image and drops frames on Mali-G715” · open 17 Nov 2026 · matches firmware, frame-cap
 
 ## Code the research quotes
 

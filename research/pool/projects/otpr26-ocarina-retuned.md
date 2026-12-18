@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v0.9.2**](https://github.com/OTPR26/Ocarina-ReTuned/releases/tag/v0.9.2) “Ocarina ReTuned Preview 0.9.2” · 7 Dec 2026 · pre-release · 11 files
+  - Ocarina ReTuned Preview 0.9.0 · Windows and Linux — Added Randomizer and fixed frame-rate settings. · Android — Reduced memory use during ROM preparation and improved recovery after interrupted setup. · iOS and tvOS — Default to 720p at 30 FPS. · iOS — Fixed a touch-control lockout. Settings stays …
 - [**v0.8.1**](https://github.com/OTPR26/Ocarina-ReTuned/releases/tag/v0.8.1) “Ocarina ReTuned Preview 0.8.1” · 25 Nov 2026 · pre-release · 11 files
   - Ocarina ReTuned Preview 0.8.1 · Added Randomizer on Android, Mac, iOS, tvOS, and Switch. Choose Randomizer on the startup screen to create a seed or continue a run. · For all platforms, updates to the startup menu and HUD styling. · Windows and Linux Randomizer coming soon. 0.8.1 hotfixes across …
 - [**v0.7.2**](https://github.com/OTPR26/Ocarina-ReTuned/releases/tag/v0.7.2) “Ocarina ReTuned Preview 0.7.2 — Linux Hotfix” · 20 Nov 2026 · pre-release · 11 files
@@ -24,5 +26,3 @@
   - Ocarina ReTuned Preview 0.6.6 - Mac Hotfix · Fixed Mac preparation failing to find CMake and Ninja. · Fixed Mac startup after moving the app. Mac update; other platform builds remain unchanged.
 - [**v0.6.5**](https://github.com/OTPR26/Ocarina-ReTuned/releases/tag/v0.6.5) “Ocarina ReTuned Preview 0.6.5” · 11 Nov 2026 · pre-release · 10 files
   - Ocarina ReTuned Preview 0.6.5 · Added the Remake HUD preset, with rearranged D-pad items and X-jump defaults. · Reduced Android ROM-preparation memory use. · Improved preparation progress and diagnostics. · Experimental custom Vulkan driver support for compatible Mali devices (not hardware-tested).
-- [**v0.6.4**](https://github.com/OTPR26/Ocarina-ReTuned/releases/tag/v0.6.4) “Ocarina ReTuned Preview 0.6.4” · 10 Nov 2026 · pre-release · 10 files
-  - Hotfix for android vulkan fix 0.6.3 · Custom Vulkan drivers on compatible Android devices. · Cheats for infinite health, magic, ammunition, and rupees, with ammo and rupee editing. · Added Shield to the optional dual-screen equipment panel. · Renamed Mods to Models. · Fixed incorrect save dates on …

@@ -132,6 +132,9 @@
 
 ## Merged in the last 30 days
 
+- [#2628](https://github.com/utkarshdalal/GameNative/pull/2628) “VKD3D 3.2 ARM64EC build on ARM64EC Proton; Turnip v27.0.0-R4 and Gen8 V41 in the manifest, V41 default on Adreno 83x” · 18 Dec 2026 · matches d3d12-arm, windows-arm, "vkd3d", "arm64ec"
+- [#2626](https://github.com/utkarshdalal/GameNative/pull/2626) “DXVK 3.2.1 in the manifest; its ARM64EC build is used on ARM64EC Proton” · 18 Dec 2026 · matches windows-arm, "vkd3d", "arm64ec"
+- [#2624](https://github.com/utkarshdalal/GameNative/pull/2624) “Windows Media: Wine's decoders on arm64ec Proton 11; Proton 11.0-3 rebuild 4 is the default” · 18 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2625](https://github.com/utkarshdalal/GameNative/pull/2625) “NeuralScale: upscaling is detected on download and Edit Container, no first launch needed” · 16 Dec 2026
 - [#2623](https://github.com/utkarshdalal/GameNative/pull/2623) “fix: GNAudio resume issue and more games to support” · 15 Dec 2026
 - [#2621](https://github.com/utkarshdalal/GameNative/pull/2621) “neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices …” · 15 Dec 2026 · matches "Gamescope"
@@ -159,33 +162,23 @@
 - [#2588](https://github.com/utkarshdalal/GameNative/pull/2588) “Epic: ask to accept pending terms at sign-in and before launch” · 8 Dec 2026
 - [#2564](https://github.com/utkarshdalal/GameNative/pull/2564) “Ubisoft sign-in: a failed helper download can be retried” · 4 Dec 2026
 - [#2563](https://github.com/utkarshdalal/GameNative/pull/2563) “Headless Steam: friends see the player as online and in the game” · 4 Dec 2026
-- [#2562](https://github.com/utkarshdalal/GameNative/pull/2562) “Wrapper driver: custom drivers load again on Samsung and Xiaomi” · 4 Dec 2026 · matches "Samsung"
-- [#2545](https://github.com/utkarshdalal/GameNative/pull/2545) “HTML5: RPG Maker MV games wider than the screen fit instead of showing zoomed in” · 2 Dec 2026
-- [#2544](https://github.com/utkarshdalal/GameNative/pull/2544) “HTML5: Steam playtime and in-game status” · 2 Dec 2026
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
-- [#2624](https://github.com/utkarshdalal/GameNative/pull/2624) “Windows Media: decode with Wine's decoders on arm64ec Proton 11” · open 14 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2612](https://github.com/utkarshdalal/GameNative/pull/2612) “Emulation: run cross86 in place of FEXCore on arm64ec prefixes” · open 11 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2546](https://github.com/utkarshdalal/GameNative/pull/2546) “Add Proton 11.0-3 to the component manifest” · closed 1 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2525](https://github.com/utkarshdalal/GameNative/pull/2525) “feat: raise vm.max\_map\_count on Retroid & AYN devices to support large game” · closed 29 Nov 2026 · matches memory, d3d12-arm, "vkd3d", "D3D12"
 - [#2498](https://github.com/utkarshdalal/GameNative/pull/2498) “Gamescope: the cursor follows the show-cursor setting” · open 24 Nov 2026 · matches "Gamescope"
 - [#2475](https://github.com/utkarshdalal/GameNative/pull/2475) “fix: gamescope issues in 1.4.1 (lsfg fps limit)” · closed 20 Nov 2026 · matches frame-cap, "Gamescope"
 - [#2469](https://github.com/utkarshdalal/GameNative/pull/2469) “Power control: keep the GPU floor at or above the device's own floor” · closed 19 Nov 2026 · matches "power control"
-- [#2369](https://github.com/utkarshdalal/GameNative/pull/2369) “gamescope: payload 20261107.1 and daemon from gamenative-drm#60, the shim waits for the panel's release (DXVK tearing at 60 Hz)” · closed 18 Nov 2026 · matches frame-cap, "Gamescope"
-- [#2255](https://github.com/utkarshdalal/GameNative/pull/2255) “Fix Gamescope cursor sync after guest warps” · closed 18 Nov 2026 · matches "Gamescope"
-- [#2254](https://github.com/utkarshdalal/GameNative/pull/2254) “Fix custom DXVK profiles when using VKD3D” · closed 18 Nov 2026 · matches "vkd3d", "D3D12"
-- [#2246](https://github.com/utkarshdalal/GameNative/pull/2246) “Preserve wrapper frame-rate limits at launch” · closed 18 Nov 2026 · matches "frame cap"
-- [#2244](https://github.com/utkarshdalal/GameNative/pull/2244) “Fix DXVK companion extraction for vkd3d” · closed 18 Nov 2026 · matches d3d12-arm, "vkd3d", "D3D12"
-- [#2227](https://github.com/utkarshdalal/GameNative/pull/2227) “Stop gamescope from loading libandroid.so (payload 20261023.1)” · closed 18 Nov 2026 · matches "Samsung", "Gamescope"
-- [#2224](https://github.com/utkarshdalal/GameNative/pull/2224) “gamescope: clear the boot splash for games that draw through X” · closed 18 Nov 2026 · matches "Gamescope"
-- [#2038](https://github.com/utkarshdalal/GameNative/pull/2038) “\[Decided to break this down into several PRs\] Optimize physical and overlay UI input, add Input Throttling” · closed 18 Nov 2026 · matches heat
-- [#1759](https://github.com/utkarshdalal/GameNative/pull/1759) “Implement resolution enhancements and adaptive scaling” · closed 18 Nov 2026 · matches "adaptive"
 
-## Commits that match our words (30 commits in the window)
+## Commits that match our words (33 commits in the window)
 
+- [2ff40e1829e9](https://github.com/utkarshdalal/GameNative/commit/2ff40e1829e9002b90af8fc2a211ec580a62446d) “VKD3D 3.2 ARM64EC build on ARM64EC Proton; Turnip v27.0.0-R4 and Gen8 V41 in the manifest, V41 default on Adreno 83x (#2628)” · 18 Dec 2026 · matches windows-arm, "vkd3d", "arm64ec"
+- [af24bbae3e98](https://github.com/utkarshdalal/GameNative/commit/af24bbae3e9828987d67259fa4f0753a1a2ce85d) “DXVK 3.2.1 in the manifest; its ARM64EC build is used on ARM64EC Proton (#2626)” · 18 Dec 2026 · matches windows-arm, "arm64ec"
+- [392edaa1509f](https://github.com/utkarshdalal/GameNative/commit/392edaa1509f3e9cd5bc51e8e3a3515276653c15) “Windows Media: Wine's decoders on arm64ec Proton 11; Proton 11.0-3 rebuild 4 is the default (#2624)” · 18 Dec 2026 · matches windows-arm, "arm64ec"
 - [1bcd8bd07e03](https://github.com/utkarshdalal/GameNative/commit/1bcd8bd07e032d6a1d403115fc51427d1e0a7d6e) “Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles (#2613)” · 13 Dec 2026 · matches qualcomm-driver, "Android 17", "Gamescope"
 - [b4854de66993](https://github.com/utkarshdalal/GameNative/commit/b4854de669932a1f3bd769c5604389cf614d6d4a) “wrapper-gamenative 20261212: vkd3d-proton 3.2 and DXVK 3 on Mali, PowerVR and Xclipse (#2615)” · 12 Dec 2026 · matches d3d12-arm, "vkd3d"
 - [54d010e741b1](https://github.com/utkarshdalal/GameNative/commit/54d010e741b1aa274b1fe5304a06b57fb0cf7857) “Rockstar helper archive 20261211: sign-in on Social Club 2.4.0.319 (#2609)” · 11 Dec 2026 · matches gtav-activation, "Rockstar"

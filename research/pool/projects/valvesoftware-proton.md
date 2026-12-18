@@ -30,6 +30,6 @@
 ## Pull requests and issues the research follows
 
 - [#6706](https://github.com/ValveSoftware/Proton/issues/6706) issue: **closed** 21 Apr 2023 · “Red Dead Redemption 2 via Steam, Rockstar Launcher error popup appears twice and game does not launch” · cited in kit/gamenative/README.md
-- [#8495](https://github.com/ValveSoftware/Proton/issues/8495) issue: **open** 24 Nov 2026 · “Grand Theft Auto V Enhanced (3240220)” · cited in research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md
+- [#8495](https://github.com/ValveSoftware/Proton/issues/8495) issue: **open** 13 Dec 2026 · “Grand Theft Auto V Enhanced (3240220)” · cited in research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md
 - [#10125](https://github.com/ValveSoftware/Proton/issues/10125) issue: **closed** 6 Sep 2026 · “Red Dead Redemption 2 (1174180): Rockstar Games Launcher auth fails (Code: 2) under Steam/Proton, works via plain Wine” · cited in kit/gamenative/README.md, research/fps/notes/prior-gtav.md
 - [#10236](https://github.com/ValveSoftware/Proton/issues/10236) issue: **open** 2 Dec 2026 · “Proton 11.0-3 Release Candidate testing” · cited in research/09-gemini-fact-check-of-report-08.md

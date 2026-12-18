@@ -25,4 +25,4 @@
 
 ## Pull requests and issues the research follows
 
-- [#3708](https://github.com/ggml-org/whisper.cpp/issues/3708) issue: **open** 6 Oct 2026 · “OpenCL for Adreno support” · cited in research/adreno-830/notes/stock-driver.md
+- [#3708](https://github.com/ggml-org/whisper.cpp/issues/3708) issue: **open** 13 Dec 2026 · “OpenCL for Adreno support” · cited in research/adreno-830/notes/stock-driver.md

@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**panvk-27.0.0-devel-20261025-r1-amd64**](https://github.com/lfdevs/mesa-for-android-container/releases/tag/panvk-27.0.0-devel-20261025-r1-amd64) “\[AMD64 BUILD\] panvk-27.0.0-devel-20261025-r1-amd64” · 12 Dec 2026 · pre-release · 16 files
+  - \[AMD64 BUILD\] PanVK (kbase) 27.0.0-devel-20261025 Revision 1 \[!NOTE\] This release provides PanVK (kbase) drivers for AMD64, for use in scenarios such as cross-architecture emulation. In the vast majority of cases, you should use the regular ARM64 builds: Most of patches are from zenithblue-oss's …
 - [**panvk-27.0.0-devel-20261025-r1**](https://github.com/lfdevs/mesa-for-android-container/releases/tag/panvk-27.0.0-devel-20261025-r1) · 5 Dec 2026 · pre-release · 17 files
   - PanVK (kbase) 27.0.0-devel-20261025 Revision 1 This release provides PanVK (kbase) drivers. Most of patches are from zenithblue-oss's repo: Credits: Changelog Full Changelog: https://github.com/lfdevs/mesa-for-android-container/compare/panvk-27.0.0-devel-20261025...panvk-27.0.0-devel-20261025-r1 · …
 - [**mesa-27.0.0-devel-20261129-r1**](https://github.com/lfdevs/mesa-for-android-container/releases/tag/mesa-27.0.0-devel-20261129-r1) “27.0.0-devel-20261129-r1” · 5 Dec 2026 · 17 files
@@ -24,8 +26,6 @@
   - Mesa 27.0.0-devel-20261025 Revision 1 \[!TIP\] · This version adds support for hardware video decoding and encoding through Termux:VA. You can follow this guide to try it out: Termux:VA User Guide · This version enables present wait fence by default for X11 and XWayland to prevent screen tearing in …
 - [**turnip-27.0.0-devel-20261025**](https://github.com/lfdevs/mesa-for-android-container/releases/tag/turnip-27.0.0-devel-20261025) · 25 Oct 2026 · 9 files
   - Turnip 27.0.0-devel-20261025 Important Notice This release provides unpatched Turnip drivers. If the Turnip driver from the standard release (whose title does not have the turnip- prefix) does not work properly, you may use the Turnip driver from this release—see the README for details. Please …
-- [**mesa-27.0.0-devel-20261025**](https://github.com/lfdevs/mesa-for-android-container/releases/tag/mesa-27.0.0-devel-20261025) “27.0.0-devel-20261025” · 25 Oct 2026 · 9 files
-  - Mesa 27.0.0-devel-20261025 \[!TIP\] This version adds support for hardware video decoding and encoding through Termux:VA. You can follow this guide to try it out: Termux:VA User Guide Changelog Full Changelog: …
 
 ## Pull requests and issues the research follows
 

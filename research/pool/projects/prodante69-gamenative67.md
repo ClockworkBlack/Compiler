@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v1.7-unofficial-testkey**](https://github.com/ProDanTe69/GameNative67/releases/tag/v1.7-unofficial-testkey) “Unofficial GameNative 1.7 - Manual LSFG DLL Picker” · 15 Dec 2026 · pre-release · 1 file
+  - Unofficial community build, signed with the public AOSP testkey (v2+v3 schemes). This is not an official GameNative key — the testkey is publicly known, so only install builds from a source you trust. On a normal device the testkey grants no platform/system privileges. ✅ Updates in place over …
 - [**v1.6-unofficial-testkey**](https://github.com/ProDanTe69/GameNative67/releases/tag/v1.6-unofficial-testkey) “Unofficial GameNative 1.6 - Manual LSFG DLL Picker” · 22 Nov 2026 · pre-release · 1 file
   - Unofficial community build, signed with the public AOSP testkey (v2+v3 schemes). This is not an official GameNative key — the testkey is publicly known, so only install builds from a source you trust. On a normal device the testkey grants no platform/system privileges. ✅ Updates in place over …
 - [**v1.5-unofficial-testkey**](https://github.com/ProDanTe69/GameNative67/releases/tag/v1.5-unofficial-testkey) “Unofficial GameNative 1.5 - Manual LSFG DLL Picker” · 20 Nov 2026 · pre-release · 1 file

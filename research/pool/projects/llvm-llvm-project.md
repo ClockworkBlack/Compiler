@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**llvmorg-23.1.8**](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.8) “LLVM 23.1.8” · 15 Dec 2026 · 30 files
+  - LLVM 23.1.8 Release · Linux x86\_64: xz archive (signature), zstd archive (signature) · Linux Arm64: xz archive (signature), zstd archive (signature) · Windows on Arm (ARM64): installer (signature), xz archive (signature), zstd archive (signature) Download links for common platforms will appear …
 - [**llvmorg-23.1.7**](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.7) “LLVM 23.1.7” · 2 Dec 2026 · 30 files
   - LLVM 23.1.7 Release · Linux x86\_64: xz archive (signature), zstd archive (signature) · Linux Arm64: xz archive (signature), zstd archive (signature) · Windows x64 (64-bit): installer (signature), xz archive (signature), zstd archive (signature) · Windows on Arm (ARM64): installer (signature), xz …
 - [**llvmorg-23.1.6**](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.6) “LLVM 23.1.6” · 17 Nov 2026 · 30 files
@@ -24,8 +26,6 @@
   - LLVM 23.1.0 Release · Linux x86\_64: xz archive (signature), zstd archive (signature) · Linux Arm64: xz archive (signature), zstd archive (signature) · Windows x64 (64-bit): installer (signature), xz archive (signature), zstd archive (signature) · Windows on Arm (ARM64): installer (signature), xz …
 - [**llvmorg-23.1.0-rc3**](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.0-rc3) “LLVM 23.1.0-rc3” · 12 Aug 2026 · pre-release · 27 files
   - LLVM 23.1.0-rc3 Release · Linux x86\_64: xz archive (signature), zstd archive (signature) · Linux Arm64: xz archive (signature), zstd archive (signature) · macOS Apple Silicon (ARM64): xz archive (signature), zstd archive (signature) Download links for common platforms will appear above once builds …
-- [**llvmorg-23.1.0-rc2**](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.0-rc2) “LLVM 23.1.0-rc2” · 28 Jul 2026 · pre-release · 4 files
-  - LLVM 23.1.0-rc2 Release Download links for common platforms will appear above once builds have completed, if they are available. Check the full list of release packages at the bottom of this release page if you do not find a link above. If you do not find a release package for your platform, you …
 
 ## Pull requests and issues the research follows
 

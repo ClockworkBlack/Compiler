@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v2.0.4**](https://github.com/qualcomm-linux/kgsl/releases/tag/v2.0.4) · 7 Dec 2026
+  - Full Changelog: https://github.com/qualcomm-linux/kgsl/compare/v2.0.3...v2.0.4
 - [**v2.0.3**](https://github.com/qualcomm-linux/kgsl/releases/tag/v2.0.3) · 28 Nov 2026
   - Full Changelog: https://github.com/qualcomm-linux/kgsl/compare/v2.0.2...v2.0.3
 - [**v2.0.2**](https://github.com/qualcomm-linux/kgsl/releases/tag/v2.0.2) · 19 Nov 2026
@@ -20,7 +22,6 @@
 - [**v1.0.15**](https://github.com/qualcomm-linux/kgsl/releases/tag/v1.0.15) · 22 Sep 2026
 - [**v1.0.14**](https://github.com/qualcomm-linux/kgsl/releases/tag/v1.0.14) · 4 Sep 2026
 - [**v1.0.13**](https://github.com/qualcomm-linux/kgsl/releases/tag/v1.0.13) · 28 Aug 2026
-- [**v1.0.12**](https://github.com/qualcomm-linux/kgsl/releases/tag/v1.0.12) “v.1.0.12” · 24 Aug 2026
 
 ## Code the research quotes
 

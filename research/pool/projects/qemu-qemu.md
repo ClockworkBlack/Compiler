@@ -6,6 +6,8 @@
 
 ## Tags (newest first)
 
+- [v11.2.0](https://github.com/qemu/qemu/releases/tag/v11.2.0)
+- [v11.2.0-rc4](https://github.com/qemu/qemu/releases/tag/v11.2.0-rc4)
 - [v11.2.0-rc3](https://github.com/qemu/qemu/releases/tag/v11.2.0-rc3)
 - [v11.2.0-rc2](https://github.com/qemu/qemu/releases/tag/v11.2.0-rc2)
 - [v11.2.0-rc1](https://github.com/qemu/qemu/releases/tag/v11.2.0-rc1)
@@ -14,8 +16,6 @@
 - [v11.1.3](https://github.com/qemu/qemu/releases/tag/v11.1.3)
 - [v11.1.2](https://github.com/qemu/qemu/releases/tag/v11.1.2)
 - [v11.1.1](https://github.com/qemu/qemu/releases/tag/v11.1.1)
-- [v11.1.0](https://github.com/qemu/qemu/releases/tag/v11.1.0)
-- [v11.1.0-rc3](https://github.com/qemu/qemu/releases/tag/v11.1.0-rc3)
 
 ## Code the research quotes
 

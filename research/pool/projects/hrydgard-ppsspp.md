@@ -6,6 +6,10 @@
 
 ## Releases
 
+- [**v2.0.1**](https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1) · 16 Dec 2026 · 10 files
+  - PPSSPP is a cross-platform PSP emulator. See the release announcement for what's new, and the downloads page for all platforms.
+- [**v2.0**](https://github.com/hrydgard/ppsspp/releases/tag/v2.0) · 9 Dec 2026 · 10 files
+  - PPSSPP is a cross-platform PSP emulator. See the release announcement for what's new, and the downloads page for all platforms. NOTE: It's recommended to use the official downloads on https://www.ppsspp.org/download/ instead of these. NOTE: If you still want to run the Mac DMG from here: xattr -dr …
 - [**v1.20.4**](https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4) · 16 May 2026 · 10 files
   - PPSSPP is a cross-platform PSP emulator. Visit PPSSPP official website for a full changelog as well as the downloads section for other platforms.
 - [**v1.20.3**](https://github.com/hrydgard/ppsspp/releases/tag/v1.20.3) · 15 Mar 2026 · 10 files
@@ -22,10 +26,6 @@
   - PPSSPP is a cross-platform PSP emulator. Visit PPSSPP official website for a full changelog as well as the downloads section for other platforms.
 - [**v1.19.1**](https://github.com/hrydgard/ppsspp/releases/tag/v1.19.1) · 9 Jun 2025 · 6 files
   - PPSSPP is a cross-platform PSP emulator. Visit PPSSPP official website for a full changelog as well as the downloads section for other platforms.
-- [**v1.19**](https://github.com/hrydgard/ppsspp/releases/tag/v1.19) · 6 Jun 2025 · 1 file
-  - PPSSPP is a cross-platform PSP emulator. Visit PPSSPP official website for a full changelog as well as the downloads section for other platforms.
-- [**v1.18.1**](https://github.com/hrydgard/ppsspp/releases/tag/v1.18.1) · 4 Nov 2024 · 2 files
-  - PPSSPP is a cross-platform PSP emulator. Visit PPSSPP official website for a full changelog as well as the downloads section for other platforms.
 
 ## Pull requests and issues the research follows
 
@@ -37,5 +37,5 @@
 
 The latest commit that touched each file on its branch.
 
-- [`Common/GPU/Vulkan/VulkanContext.cpp` on master](https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp): 4 Dec 2026 “Vulkan: Set the Adreno stencil discard workaround on the 7xx and 8xx” · quoted in research/adreno-830/notes/emulator-ecosystem.md
-- [`Common/GPU/Vulkan/thin3d_vulkan.cpp` on master](https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp): 5 Dec 2026 “Vulkan: Turn off per-sample shading with MSAA on Adreno 7xx, 8xx and X” · quoted in research/adreno-830/notes/emulator-ecosystem.md
+- [`Common/GPU/Vulkan/VulkanContext.cpp` on master](https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp): 13 Dec 2026 “Merge pull request #23438 from hrydgard/play-crash-fixes-2.0-scan2” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/adreno-830/notes/emulator-ecosystem.md
+- [`Common/GPU/Vulkan/thin3d_vulkan.cpp` on master](https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp): 12 Dec 2026 “Vulkan: Create shader modules and pipelines one at a time on PowerVR” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/adreno-830/notes/emulator-ecosystem.md

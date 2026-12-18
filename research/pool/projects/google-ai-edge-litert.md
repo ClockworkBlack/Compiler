@@ -6,6 +6,10 @@
 
 ## Releases
 
+- [**v2.5.0**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0) · 17 Dec 2026 · 6 files
+  - LiteRT Release Notes: Version 2.5.0 Release and packing · Desktop package: ai-edge-litert-sdk-nvidia and qwen4 support: Introducing ai-edge-litert-sdk-nvidia, the vendor SDK package for LiteRT's new NVIDIA TensorRT-RTX backend, which runs LLMs on NVIDIA RTX GPUs (RTX 30 series or newer). The …
+- [**v2.4.2**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.2) · 11 Dec 2026
+  - LiteRT Release Notes: Version 2.4.2 LiteRT Runtime Bug Fixes · Google Play services compatibility: Fixed compatibility issues with Google Play services runtimes. We recommend LiteRT in Google Play services clients using 2.4.0 or 2.4.1 upgrade to 2.4.2. · ProGuard/R8 keep rules: Added consumer keep …
 - [**litert-quantizer-v0.12.0**](https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0) “LiteRT Quantizer 0.12.0” · 4 Dec 2026
   - LiteRT Quantizer Release Notes: Version 0.12.0 · Old Revision: v0.10.0 of ai-edge-quantizer (Commit 7e6af26) · New Revision: v0.12.0 of litert-quantizer (Commit affc364 on release/2.4.0) · Repository: google-ai-edge/LiteRT, folder litert\_quantizer/ AI Edge Quantizer is now LiteRT Quantizer · New …
 - [**v2.4.1**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.1) · 28 Nov 2026 · 6 files
@@ -22,10 +26,6 @@
   - Release 2.1.6 Major Features and Improvements · CC APIs now can be used without linking Abseil · Released ARMv7 prebuilts · Expanded Accelerator Test Suite (ATS) single op coverage to 43 ops across f16 and f32 data types. Bug Fixes and Other Changes · Improved built-in kernels to support high …
 - [**v2.1.5**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.1.5) · 18 May 2026 · 3 files
   - Release 2.1.5 Major Features and Improvements · Python 3.14 Support: Added PyPI wheels for Python 3.14 · Make LiteRT C++ APIs header only · Support LiteRT environment and option APIs directly from Python · Removed libLiteRt.so dependency from GPU Accelerator and Dispatch API shared libraries. They …
-- [**v2.1.4**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.1.4) · 13 Apr 2026 · 1 file
-  - Release 2.1.4 Major Features and Improvements · Improved c/cc API surfaces to avoid using deprecated methods · Improved CMake build system’s build stability · Introduced Environment to Python Compiled Model API to allow passing options
-- [**v2.1.3**](https://github.com/google-ai-edge/LiteRT/releases/tag/v2.1.3) · 17 Mar 2026 · 1 file
-  - Release 2.1.3 Major Features and Improvements · Updated CMake build rules to support both CompiledModel and Interpreter APIs. cmake\_example/CMakeLists.txt shows how you can use both libraries. · Expanded MediaTek NPU support to all applicable Android versions (only Android 15 previously) by …
 
 ## Pull requests and issues the research follows
 

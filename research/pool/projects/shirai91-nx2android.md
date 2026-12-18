@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v0.5.0**](https://github.com/shirai91/nx2android/releases/tag/v0.5.0) “nx2android v0.5.0” · 7 Dec 2026 · 6 files
+  - Adds 38 games, among them Pokémon Violet and Shining Pearl, Fire Emblem: Three Houses, Astral Chain, Luigi's Mansion 3, Xenoblade Chronicles X: Definitive Edition, Dragon Quest XI S, Divinity: Original Sin 2 and NieR:Automata. New: mods at port time, super resolution (Snapdragon GSR), external …
 - [**v0.4.0**](https://github.com/shirai91/nx2android/releases/tag/v0.4.0) “nx2android v0.4.0” · 18 Nov 2026 · 6 files
   - Adds 33 games, among them The Legend of Zelda: Breath of the Wild and Link's Awakening, Animal Crossing: New Horizons, Pokémon Sword, Shield, Brilliant Diamond and Scarlet, Kirby and the Forgotten Land, Super Mario 3D World + Bowser's Fury, Fire Emblem Engage and Xenoblade Chronicles: Definitive …
 - [**v0.3.0**](https://github.com/shirai91/nx2android/releases/tag/v0.3.0) “nx2android v0.3.0” · 5 Nov 2026 · 2 files

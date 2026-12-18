@@ -27,4 +27,4 @@
 
 ## Pull requests and issues the research follows
 
-- [#1675](https://github.com/CodebuffAI/freebuff/issues/1675) issue: **open** 17 Nov 2026 · “AVX2 SIGILL: the desktop app is fixed, the CLI still ships Bun 1.3.14” · cited in research/04-native-arm64-builds-vs-avx-translation.md
+- [#1675](https://github.com/CodebuffAI/freebuff/issues/1675) issue: **open** 16 Dec 2026 · “AVX2 SIGILL: the desktop app is fixed, the CLI still ships Bun 1.3.14” · cited in research/04-native-arm64-builds-vs-avx-translation.md

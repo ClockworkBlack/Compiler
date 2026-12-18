@@ -6,5 +6,5 @@
 
 ## Releases
 
-- [**continuous**](https://github.com/Vita3K/Vita3K/releases/tag/continuous) “Automatic CI builds” · 6 Dec 2026 · 11 files
-  - Corresponding commit: 5a11c9604e7fb187c34f3681bc5d30a4b850629e Vita3K Build: 4539
+- [**continuous**](https://github.com/Vita3K/Vita3K/releases/tag/continuous) “Automatic CI builds” · 18 Dec 2026 · 15 files
+  - Corresponding commit: 5ff088fa064fc980226243d43b1d905e081a6486 Vita3K Build: 4693
