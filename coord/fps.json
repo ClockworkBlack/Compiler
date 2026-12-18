@@ -3,6 +3,21 @@
  "updated": "2026-12-18T17:40Z",
  "items": [
   {
+   "id": "pace.shader-stack-fit",
+   "kind": "learn",
+   "status": "testing",
+   "owner": "fps",
+   "title": "The title's programs in their best state for the stack, for speed: rank the phone's own census (spills, waves, size) with card times, try recipes that keep each program's meaning on the host F7 Turnip, and A/B a winner on the phone through VKD3D_SHADER_OVERRIDE; the speckle reading stays the driver's [VKD3D_SHADER_OVERRIDE=D:\\F7\\vkd3d-override on VKD3D-Proton 3.2 (any F7 build)]",
+   "evidence": [
+    "PMD23",
+    "PMD24",
+    "PMD25"
+   ],
+   "expect": "The long compute programs (27 to 70 loops, at the 48-register cap, spilling 512 to 1,536 B) lose spills or gain waves when their loops are kept rolled, and one override cuts its card ms on the phone with the picture unchanged; wrong if Turnip's own choice is already best for them (then the lever is the driver's compiler, not the programs)",
+   "updated": "2026-12-18T22:30Z",
+   "next": "Tools in the private workbench (rank, tune, override; notes/stack-fit.md), branch claude/hopeful-mendel-q76m7r. Waiting on run 5's VKD3D dump (the base SPIR-V) with TU_F7_SHADER_CENSUS=2, and on guest-stdout.log with each run's upload for card times. Pixel programs (250 of 334 spilling variants) need a fragment path in tu-compile: next tool step"
+  },
+  {
    "id": "pace.monitor-survey",
    "kind": "learn",
    "status": "done",
