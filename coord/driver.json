@@ -148,7 +148,7 @@
    "expect": "Blocks from reused pool textures go; wrong if new holes appear",
    "order": 2,
    "updated": "2026-12-17T23:31Z",
-   "next": "Done 23:26 UTC: no texture cleared in about 50 s in the world; the run ended in the title's streaming deadlock check (+0x2279daa, WLD58)"
+   "next": "Done 23:26 UTC: no texture cleared in about 50 s in the world; the run ended in the title's streaming deadlock check ([addr 31], WLD58)"
   },
   {
    "id": "gpu.run-compact",
@@ -234,7 +234,7 @@
    "kind": "rule",
    "status": "open",
    "owner": "any",
-   "title": "The title's crash at +0x2279daa is its streaming deadlock check: a scripted prestream waits on a full stream pool; --stream-budget 2500 sits below the automatic size (just under 4,000 MB on Series S)",
+   "title": "The title's crash at [addr 31] is its streaming deadlock check: a scripted prestream waits on a full stream pool; --stream-budget 2500 sits below the automatic size (just under 4,000 MB on Series S)",
    "evidence": [
     "MRD96",
     "WLD58"
