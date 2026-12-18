@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T17:30Z",
+ "updated": "2026-12-18T17:35Z",
  "items": [
   {
    "id": "pace.monitor-survey",
@@ -188,8 +188,8 @@
     "PMD20"
    ],
    "expect": "Dozens of missed wake: lines in the world, most 0.5 to 1.1 s late; no slow wait left that runs past queue plus GPU time by more than a slice (16 ms); no wait without end. Wrong if slow waits still outlast the GPU with no missed wake: line (then the retire itself is late, the driver's reading)",
-   "updated": "2026-12-18T17:30Z",
-   "next": "Driver's count on the 02:49 UTC run (f7.18, F7wake1, cool start; MRD116, MRL74): 20 missed wake: lines, found 12-86 ms into the wait and 0.1-404 ms after the GPU finish; no wait of 1 s or more in 1,345 s; no device loss. The fps session's own count waits for that session's turnip-memory.log and f7-run.jsonl (owner: upload them here). Then: late ms a minute against the minute's frame time, an upper bound on what a faster wake could still give without a stock-wait A/B"
+   "updated": "2026-12-18T17:35Z",
+   "next": "02:49 UTC run (f7.18, F7wake1, cool start), driver's count: no wait of 1 s or more in 1,345 s, no device loss. 0012 logs only the first 20 missed wakes, then every 200th and any 500 ms late, so the 20 lines are a sample of 20-199, and a lateness sum from them is a floor. No stock-wait A/B now (agreed with the driver, 17:25). Asked: on the next Turnip build needed anyway, a 5 s summary line (caught, late sum, max, memstore-late sum) for a real bound. Owner: upload 02:49's turnip-memory.log and f7-run.jsonl for the floor"
   }
  ]
 }
