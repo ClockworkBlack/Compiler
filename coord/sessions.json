@@ -14,6 +14,11 @@
    "does": "steady frame pacing for GTA VI: which monitors, logs and switches the stack needs (research 26); the pace topic of the board",
    "branch": "claude/hopeful-mendel-q76m7r",
    "session": "session_01SzSEKvzZFH9UP76bdUpesX"
+  },
+  "mods": {
+   "does": "what GTA VI's modding community offers the stack: script extenders, natives, trainers, Nexus Mods (research 27); the chain inbox's MC lines",
+   "branch": "claude/jolly-einstein-iziuda",
+   "session": "session_01SzSEKtvRub3k8RnS61Q6Yc"
   }
  }
 }

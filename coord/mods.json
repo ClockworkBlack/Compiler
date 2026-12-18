@@ -1,0 +1,71 @@
+{
+ "session": "mods",
+ "updated": "2026-12-18T22:40Z",
+ "items": [
+  {
+   "id": "pace.repeatable-scene",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "any",
+   "title": "A repeatable test scene: a VISE Luau script sets the clock, weather and time-cycle and freezes the world at one spot after the world loads, so every A/B measures the same frame",
+   "evidence": [
+    "MCD1",
+    "MCD2",
+    "MCL1"
+   ],
+   "expect": "Two runs of one setting at the frozen scene differ by much less than today's minute-to-minute swing (2.7 to 4.1 fps, MRD88); wrong if VISE will not load under GameNative's Wine and FEX, refuses the phone's image, or its overlay or tracer costs more than a few ms a frame",
+   "next": "MCO1 first, and only with the owner's word on a third-party DLL (MCL4): VISE built from source, checked by hash",
+   "updated": "2026-12-18T22:40Z"
+  },
+  {
+   "id": "pace.native-names",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "any",
+   "title": "Name script natives at a code address: VISE's 6,829-entry catalogue for 1.0.2.1 gives each native's handler address, to join to a simpleperf profile (pace.simpleperf) or a crash's code bytes",
+   "evidence": [
+    "MCD2",
+    "MCL2"
+   ],
+   "expect": "Few hits, since most of a frame is not spent in natives; worth one join once a profile exists; wrong if the catalogue's addresses do not match the phone's image",
+   "updated": "2026-12-18T22:40Z"
+  },
+  {
+   "id": "other.mod-loader-risk",
+   "kind": "rule",
+   "status": "confirmed",
+   "owner": "any",
+   "title": "Script extenders, trainers and mod menus are native x64 code inside the game's process with GameNative's reach (Download folder, saved sign-ins): only source-published tools, built here or checked by hash, with the owner's word; no DLSS or frame-generation injectors (they don't fit the GPU or today's frame rate)",
+   "evidence": [
+    "MCD5",
+    "MCD6",
+    "MCL3",
+    "MCL4"
+   ],
+   "updated": "2026-12-18T22:40Z"
+  },
+  {
+   "id": "other.leaked-code",
+   "kind": "rule",
+   "status": "confirmed",
+   "owner": "any",
+   "title": "No session reads, fetches or stores leaked or privately passed source code (the 2022 hack material, dev builds, decompiled source); public licensed write-ups of what a function does are fine",
+   "evidence": [
+    "MCD8"
+   ],
+   "updated": "2026-12-18T22:40Z"
+  },
+  {
+   "id": "other.public-exposure",
+   "kind": "learn",
+   "status": "open",
+   "owner": "owner",
+   "title": "Compiler is public and holds the GTA VI runner's patches, the title's function addresses (WLD5, WLD13) and program names; VIctory's repository answers 451 since this month. Owner's call: keep, move to the private Codebreakers, or take out of history",
+   "evidence": [
+    "MCD8"
+   ],
+   "expect": "Nothing changes until the owner decides; a takedown notice would disable the whole repository, not only these files",
+   "updated": "2026-12-18T22:40Z"
+  }
+ ]
+}
