@@ -340,9 +340,9 @@
     {
       "id": "speckle.vt-cut-build",
       "kind": "fix",
-      "status": "ready",
+      "status": "done",
       "owner": "owner",
-      "title": "f7.14's arm A as meant: the two programs' records cut to 60,000 threads (1,875 groups of 32) whatever their signature",
+      "title": "f7.14's arm A as meant: the two programs' records cut to 60,000 threads (1,875 groups of 32) whatever their signature — result: the 01:01 run of 18 Dec (f7.15, groups:2048 on both) converted both programs (cap=2048 divide=false parts=1) and the speckle stayed. With the drop (MRD95) and the clamp, every count was tried: the two virtual-table programs are not the colour cause",
       "switch": {
         "name": "LARP_F7_INDIRECT_CAP",
         "value": "threads:60000:5ff1c28eb25904c0,715da27a0501263f",
@@ -353,7 +353,19 @@
         "WLD155"
       ],
       "expect": "A conversion line for each program and the two cost under 1 ms; the dots near lights fade. Wrong if the dots stay (then the count is not 60,000-capped threads either, and speckle.vt-views decides)",
-      "updated": "2026-12-18T00:26Z"
+      "updated": "2026-12-18T01:15Z"
+    },
+    {
+      "id": "speckle.fsr-input",
+      "kind": "hypothesis",
+      "status": "lead",
+      "owner": "runner",
+      "title": "The title's FSR upscaler (host FSR 3.1.6, Performance, HDR, auto exposure: flags 0x29) was on in every logged run, the 01:01 one included, and was never switched off: a non-finite colour or motion texel in its input would leave lasting coloured dots and tint the frame through its auto exposure. f7.18 adds LARP_F7_FSR_GUARD (count, 1 scrub, 2 also the output) and LARP_F7_FSR_VERSION (2.3.4 or 3.1.6)",
+      "evidence": [
+        "WLD156"
+      ],
+      "expect": "With the upscaler off (game default) the dots go if FSR spreads them; the guard's count shows non-finite texels if they reach FSR. Wrong if the dots stay with the upscaler off (then FSR is not it, and the reflection guard is next)",
+      "updated": "2026-12-18T01:15Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
