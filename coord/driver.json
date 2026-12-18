@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T01:09Z",
+ "updated": "2026-12-18T01:14Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -336,8 +336,8 @@
     "MRD101"
    ],
    "expect": "The dots near lights thin out or go, the two cost well under 1 ms; wrong if the dots stay (then the table's contents, not the amount) or holes appear (too few groups). Judged apart from the compact: dots are the cut's, missing shapes the compact's",
-   "updated": "2026-12-18T00:57Z",
-   "next": "Runner read f7.15's code (00:50 UTC): groups:2048 is taken as written for both programs, min(record x, 2048) on the card, one part, unseen by the guard; each program's first converted dispatch writes a 'converted' line with the cap (a 'not converted' warning names its reason). Use f7.17 (else f7.16) in place of f7.15 if it is published and checked before the run (same arm)"
+   "updated": "2026-12-18T01:14Z",
+   "next": "On f7.17 (runner patches 0044 whole views, 0045 filtered save): this run also carries LARP_SHADER_SAVE=D:\\F7\\shaders with LARP_F7_SHADER_SAVE_ONLY=the eight hashes (16 small files, zipped from Download/F7/shaders); runtime-only on f7.17, so the warm start stays. Never set the save on f7.15 or f7.16 (part of the warm manifest's identity there). groups:2048 is taken as written: look for the two 'converted' lines"
   },
   {
    "id": "other.private-repo",
@@ -355,7 +355,7 @@
   {
    "id": "speckle.shader-save",
    "kind": "learn",
-   "status": "open",
+   "status": "testing",
    "owner": "runner",
    "title": "With the owner's word (18 Dec), save the eight speckle programs as the title gave them and as translated, to read where the allocator's 28 MiB base and its 256 stride come from",
    "evidence": [
@@ -365,8 +365,8 @@
     "MRD101"
    ],
    "expect": "The Primary allocator (75b2d419d73bf6e6) adds a value from its 560-byte constant buffer or a literal to 256 times its counter and writes that as x; then the question is whether that value or the record's place is right under translation",
-   "next": "Two routes. VKD3D-Proton's dump (MRD103) gives every program's DXIL and SPIR-V with no new build: speckle.run-capture. The runner's save (the title's own form, a manifest, card times by program, render-target writers) is asked of the runner as f7.18. The Adreno code comes from the host Turnip in the private workbench (MRD105)",
-   "updated": "2026-12-18T01:09Z"
+   "next": "Runner f7.17 (run 67): LARP_SHADER_SAVE + LARP_F7_SHADER_SAVE_ONLY, runtime-only. The .cdxil holds the console's GFX10 code, read with the runner tree's f7_sp3 example; the .dxil is what VKD3D-Proton receives. f7.18: save at creation, manifest.tsv, per-program card-time totals, LARP_F7_TARGET_WRITERS, code windows at access violations",
+   "updated": "2026-12-18T01:14Z"
   },
   {
    "id": "speckle.run-capture",
@@ -374,7 +374,7 @@
    "status": "ready",
    "owner": "owner",
    "order": 4,
-   "title": "A capture run: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (the folder made first in Download/F7; D: if Edit container › Drives gives Download that letter), load, a minute near lights, quit, zip the folder for the private workbench, then remove the variable",
+   "title": "A capture run on runner f7.18: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (folder made first in Download/F7) plus LARP_SHADER_SAVE=D:\\F7\\shaders with no filter (manifest.tsv), LARP_CARD_TIMES=1 and LARP_F7_TARGET_WRITERS=1; load, a minute near lights, one menu, quit; zip both folders for the private workbench; then remove the four variables",
    "switch": {
     "name": "VKD3D_SHADER_DUMP_PATH",
     "value": "D:\\F7\\vkd3d-dump",
@@ -387,7 +387,8 @@
     "MRD104"
    ],
    "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
-   "updated": "2026-12-18T01:09Z"
+   "updated": "2026-12-18T01:14Z",
+   "next": "Waits for f7.18 and the runner's answer on whether a VKD3D_* variable enters its warm manifest's identity. D: is Download (GameNative Container.DEFAULT_DRIVES)"
   }
  ]
 }
