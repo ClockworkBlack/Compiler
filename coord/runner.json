@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-18T00:11Z",
+  "updated": "2026-12-18T00:26Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -310,14 +310,14 @@
     {
       "id": "other.build-f7-15",
       "kind": "build",
-      "status": "open",
-      "owner": "runner",
-      "title": "Runner f7.15 (patches 0001-0042): 0041 a written cut for named programs and the signature on the program-info line; 0042 a named program's views read back from the card after its dispatch. Workflow run 50189920837 (run 60), building",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Runner f7.15 (patches 0001-0042): vodka-legacy.exe 30,086,144 bytes, SHA-256 d9e07178bee74d84e6c68826c28a28c918d079b5296f52c1b390393b4180144b, prerelease f7-runner-vodka-legacy-0.8.5-f7.15-run60; 0041 a written cut for named programs and the signature on the program-info line; 0042 named programs' views read back from the card; both off unless their variable is set; sent 18 Dec about 00:28 UTC",
       "evidence": [
         "WLD155"
       ],
       "next": "speckle.vt-views",
-      "updated": "2026-12-18T00:11Z"
+      "updated": "2026-12-18T00:26Z"
     },
     {
       "id": "speckle.vt-views",
@@ -335,13 +335,13 @@
         "WLD155"
       ],
       "expect": "The generators' UAVs show a counter or a size that grows from frame to frame or reads bytes (2 KiB steps); the two programs' line reads signature [2: 0x0 0x0 0x0]. Wrong if every counter is small (then the generators' translation)",
-      "updated": "2026-12-18T00:11Z"
+      "updated": "2026-12-18T00:26Z"
     },
     {
       "id": "speckle.vt-cut-build",
       "kind": "fix",
-      "status": "open",
-      "owner": "runner",
+      "status": "ready",
+      "owner": "owner",
       "title": "f7.14's arm A as meant: the two programs' records cut to 60,000 threads (1,875 groups of 32) whatever their signature",
       "switch": {
         "name": "LARP_F7_INDIRECT_CAP",
@@ -353,7 +353,7 @@
         "WLD155"
       ],
       "expect": "A conversion line for each program and the two cost under 1 ms; the dots near lights fade. Wrong if the dots stay (then the count is not 60,000-capped threads either, and speckle.vt-views decides)",
-      "updated": "2026-12-18T00:11Z"
+      "updated": "2026-12-18T00:26Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
