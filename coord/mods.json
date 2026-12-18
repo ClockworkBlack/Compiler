@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-18T23:10Z",
+ "updated": "2026-12-18T23:20Z",
  "items": [
   {
    "id": "pace.repeatable-scene",
@@ -15,8 +15,8 @@
     "MCL1"
    ],
    "expect": "Once cool starts hold, two runs of one setting at the frozen scene differ by much less than today's minute-to-minute swing (2.7 to 4.1 fps, MRD88); wrong if VISE will not load under GameNative's Wine (MCD11: only with WINEDLLOVERRIDES=xinput1_4=n,b), refuses the phone's image, or a no-script run raises card ms or the threads' waits for a core (MCO3)",
-   "next": "A later step (fps session, 18 Dec): stays a lead until the owner rules on a third-party DLL (MCL4) and cool starts hold. Then MCO1 (does it load), MCO3 (cost with no script), and only then frozen-scene A/Bs, for whole-frame arms such as compact and cull or the upscaler; per-program shader A/Bs (pace.shader-stack-fit) don't need it",
-   "updated": "2026-12-18T23:10Z"
+   "next": "A later step (fps session, 18 Dec): stays a lead until the owner rules on a third-party DLL (MCL4) and cool starts hold. Then MCO1 (does it load), MCO3 (cost with no script), and only then frozen-scene A/Bs, for whole-frame arms such as compact and cull or the upscaler; per-program shader A/Bs (pace.shader-stack-fit) don't need it; driver session (18 Dec): it would also make the speckle screenshots and the colour census's counts comparable, and a time-cycle override could tell lighting and exposure passes from the generators, but it stays out of the f7.21 run and every run that tests a speckle fix while the GPU hang is open",
+   "updated": "2026-12-18T23:20Z"
   },
   {
    "id": "pace.native-names",
