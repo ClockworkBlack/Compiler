@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T17:39Z",
+ "updated": "2026-12-18T18:20Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -506,7 +506,7 @@
   {
    "id": "speckle.run-leaveouts",
    "kind": "run",
-   "status": "ready",
+   "status": "testing",
    "owner": "owner",
    "order": 4,
    "title": "runner f7.18 (prerelease f7-runner-vodka-legacy-0.8.5-f7.18-run73) on F7wake1: add LARP_F7_RT_RESOLVES=0 and LARP_F7_SSR=0 to the 17:25 run's settings (keep LARP_EMULATE_BARYCENTRICS=1 and LARP_UPSCALER=off, so the start stays warm; LARP_F7_FSR_GUARD counts nothing while FSR is off); charge above half first, then unplugged and cool; screenshots in the yard and in a dark room near lights; the eight speckle programs saved on the side: LARP_SHADER_SAVE=D:\\F7\\shaders and LARP_F7_SHADER_SAVE_ONLY=5ff1c28eb25904c0,715da27a0501263f,dd300c5b7ad5fad2,00e6aef268b1ef81,75b2d419d73bf6e6,7f29f243f0128590,b0dacb40e18deaeb,da2fdff4709c3189 (runtime-only from f7.17, 16 small files, no change to the picture or the warm start); zip Download/F7/shaders with the logs; and LARP_F7_TARGET_WRITERS=1 (runtime-only, warm, one log line a minute naming every program that writes each render target; the runner's request, 18 Dec 17:38)",
@@ -519,11 +519,12 @@
     "MRL75",
     "MRL73",
     "MRO40",
-    "WLD158"
+    "WLD158",
+    "MRD120"
    ],
    "expect": "The runner counts the dropped resolve and SSR dispatches; the yard and window-lit floors come out clean, as on LumeGX's RX 5700 XT with exact barycentrics and both leave-outs. Wrong if the speckle stays: then speckle.reflection-nan-guard, speckle.spatial-filter-clear and the capture run",
-   "next": "Next run (MRO40). The dots stayed with exact barycentrics (MRL75). If both leave-outs fail, the runner's colour census (f7.19, being scoped) comes before the full capture. The runner (17:38): on a warm start the save writes the eight .cdxil (the title's own code, saved at every pipeline creation); the translated .dxil only for programs translated in that run, so most may be missing; kept warm on purpose",
-   "updated": "2026-12-18T17:39Z"
+   "next": "Ran 17:43 UTC (MRD120): warm, 12 % battery; GPU hang at 352 s (ts 28568 started, never finished; device removal 0x887A0005). 11 of 16 shader files saved. Waiting for the owner's picture verdict, screenshots, guest-stdout.log (the lists in the line) and gamenative-f7-logcat.txt (the KGSL hang line)",
+   "updated": "2026-12-18T18:20Z"
   },
   {
    "id": "speckle.run-fsr-guard",
@@ -546,6 +547,21 @@
    "expect": "The lasting dots and the magenta tint go if FSR spreads non-finite input. Wrong if they stay: then speckle.run-fsr-off (FSR out altogether)",
    "next": "Dropped: with FSR out altogether the dots and the tint stayed (MRD115), so scrubbing FSR's input cannot remove them (MRL73)",
    "updated": "2026-12-18T02:20Z"
+  },
+  {
+   "id": "speckle.view-format",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "title": "The Primary allocator reads its count through a view with a 16-bit float format, or through a half-to-float widening without the exponent-0 case: the records' x of 0x1C00000 + 256 c is exactly that (MRD121); the same fault on colour views would make over-65504 values and 2^-15 zeros",
+   "evidence": [
+    "MRD121",
+    "MRD101",
+    "MRL77",
+    "MRO41"
+   ],
+   "expect": "The runner finds a narrower host format than the console descriptor's on that view, or an emulated widening; fixed, the records read (c + 31) / 32 with LARP_F7_INDIRECT_CAP off. Wrong if the view is 32-bit and no widening exists: then the count's writer",
+   "updated": "2026-12-18T18:20Z"
   }
  ]
 }
