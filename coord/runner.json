@@ -366,6 +366,35 @@
       ],
       "expect": "With the upscaler off (game default) the dots go if FSR spreads them; the guard's count shows non-finite texels if they reach FSR. Wrong if the dots stay with the upscaler off (then FSR is not it, and the reflection guard is next)",
       "updated": "2026-12-18T01:15Z"
+    },
+    {
+      "id": "speckle.barycentrics",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Exact barycentrics in place of the runner's constant 1/3: on the phone every SV_Barycentrics read is 1/3 and every read of one vertex's value is the interpolated one (the 01:01 log: no_barycentrics=true, 'barycentrics emulation emulated=false'), so edge vectors are 0 and normalize or rsqrt give Inf/NaN. The runner's own exact path (a geometry stage on normal draws, corner outputs on emulated mesh draws) is off by default and engages with the variable on f7.15 and f7.17, no new build",
+      "switch": {
+        "name": "LARP_EMULATE_BARYCENTRICS",
+        "value": "1",
+        "build": "f7.15"
+      },
+      "evidence": [
+        "WLD158"
+      ],
+      "expect": "The dots go, as they did on the two other families without barycentrics (RDNA1, Pascal) where exact barycentrics were on; a GPU cost from the geometry stages. Wrong if the dots stay with 'emulated=true' and no refused geometry stage",
+      "updated": "2026-12-18T01:29Z"
+    },
+    {
+      "id": "speckle.rt-resolve-leave-out",
+      "kind": "fix",
+      "status": "open",
+      "owner": "runner",
+      "title": "LumeGX's leave-outs on a host without ray tracing: CS_RaytracingResolve_* (hit shading of stale hit buffers; 210 s of slow compiles on the phone) and the opaque SSR (CS_RayPrePass_Opaque_SSR, CS_ResolveScreenSpace_GBufferSSR), as LARP_F7_RT_RESOLVES=0 and LARP_F7_SSR=0 in f7.18, with the barycentric geometry stages counted",
+      "evidence": [
+        "WLD158"
+      ],
+      "expect": "Together with exact barycentrics, the window-lit floors are clean, as on LumeGX's RX 5700 XT (play60). Wrong if the dots stay with both off and barycentrics exact",
+      "updated": "2026-12-18T01:29Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"

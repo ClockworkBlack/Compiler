@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T01:29Z",
+ "updated": "2026-12-18T01:30Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -169,8 +169,8 @@
     "PMD18"
    ],
    "expect": "Mesh emulation falls from 50 to 95 ms a frame; off again if shapes go missing",
-   "order": 4,
-   "updated": "2026-12-18T01:29Z",
+   "order": 5,
+   "updated": "2026-12-18T01:30Z",
    "next": "01:16 run (warm; the fps session's reading of its guest log): compaction compiled and ran (0 drawn the old way), but cost more than the raster in all lines but three (status 3: compact 15-53 ms, raster 5-47; status 4: 148-183 against 105-147), with 47-380 million primitives declared at most per frame and live counts not read back. Asked the runner whether the passes are sized by the declared maximum, and for an append-at-write design or passes over the real output counts. A cool run of the present compact is worth little until that is answered; it stays behind speckle.run-fsr-off"
   },
   {
@@ -187,8 +187,8 @@
    "evidence": [
     "MRO25"
    ],
-   "order": 6,
-   "updated": "2026-12-18T01:18Z"
+   "order": 7,
+   "updated": "2026-12-18T01:30Z"
   },
   {
    "id": "speckle.vt-cap",
@@ -287,7 +287,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 7,
+   "order": 8,
    "title": "The fps session's adb Perfetto trace of a minute in the world (kit/tools/perfetto-pace.cfg, on the Chromebook), on any cool run after the mesh and generator runs; never commit the trace",
    "switch": {
     "name": "perfetto",
@@ -298,7 +298,7 @@
     "MRD97"
    ],
    "expect": "See the fps board's pace.perfetto-sched: what the title's threads do in the not-yet-sent gap",
-   "updated": "2026-12-18T01:18Z"
+   "updated": "2026-12-18T01:30Z"
   },
   {
    "id": "speckle.run-vt-cut",
@@ -375,7 +375,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 5,
+   "order": 6,
    "title": "A capture run on runner f7.18: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (folder made first in Download/F7) plus LARP_SHADER_SAVE=D:\\F7\\shaders with no filter (manifest.tsv), LARP_CARD_TIMES=1 and LARP_F7_TARGET_WRITERS=1; load, a minute near lights, one menu, quit; zip both folders for the private workbench; then remove the four variables",
    "switch": {
     "name": "VKD3D_SHADER_DUMP_PATH",
@@ -389,7 +389,7 @@
     "MRD104"
    ],
    "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
-   "updated": "2026-12-18T01:19Z",
+   "updated": "2026-12-18T01:30Z",
    "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download"
   },
   {
@@ -397,7 +397,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 3,
+   "order": 4,
    "title": "f7.17 (sha256 36e9dbf0…272b): LARP_UPSCALER=off (the title's own TAAU at its own scale), all else as the 01:01 run: groups:2048 on the two virtual-table programs kept (a speed setting now), LARP_F7_PROGRAM_INFO and the eight-hash save kept, no mesh switches, --stream-budget 2500; screenshots near lights and of a wide view",
    "evidence": [
     "MRO34",
@@ -405,12 +405,34 @@
     "WLD156"
    ],
    "expect": "The dots go and the colours look normal if FSR spreads a non-finite input (MRL69); fps falls (more pixels), so only the picture is judged. Wrong if the dots stay: then the reflection guard is next. Check: no 'FidelityFX upscaler context made' line in the guest log",
-   "updated": "2026-12-18T01:19Z",
+   "updated": "2026-12-18T01:30Z",
    "switch": {
     "name": "LARP_UPSCALER",
     "value": "off",
     "build": "f7.17"
-   }
+   },
+   "next": "Behind speckle.run-barycentrics (MRL70): FSR off would leave the 1/3 stand-in's non-finite values and the title's TAAU history, so it can miss; run it if the dots or the colours remain with exact barycentrics"
+  },
+  {
+   "id": "speckle.run-barycentrics",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 3,
+   "title": "f7.17 (sha256 36e9dbf0…272b), cool start: LARP_EMULATE_BARYCENTRICS=1 added, all else as the 01:01 run (FSR on, groups:2048, PROGRAM_INFO and the eight-hash save kept, no mesh switches, --stream-budget 2500); screenshots near lights and of a wide view. First start cold once (the warm manifest re-keys)",
+   "switch": {
+    "name": "LARP_EMULATE_BARYCENTRICS",
+    "value": "1",
+    "build": "f7.15"
+   },
+   "evidence": [
+    "MRO35",
+    "MRL70",
+    "MRD106",
+    "WLD158"
+   ],
+   "expect": "'host device: barycentrics emulation emulated=true' in the log; the dots near lights go and the colours settle, at a GPU cost from geometry stages. Count 'barycentric geometry stage refused' and 'emulated barycentrics require a triangle pipeline' lines (dropped draws). Wrong if the dots stay: then speckle.run-fsr-off",
+   "updated": "2026-12-18T01:30Z"
   }
  ]
 }
