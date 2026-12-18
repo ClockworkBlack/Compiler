@@ -1,0 +1,630 @@
+From 1d45f330fd361e1511ad60012308ed174340afc0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 18:53:17 +0000
+Subject: [PATCH 5/5] f7viewclass, draw, by_hash, emit: the review's fixes: one
+ read a bind, no parse or lock once said, the key tested through rules_for's
+ part, one place test, stronger tests (F7)
+
+- draw: both logs' switches are one cached flag (f7viewclass::flags),
+  read once a bind before the stage loop.
+- f7viewclass: the listed places keep their program's hash as the host
+  spells it and an AtomicBool each: a bind of a named program compares a
+  string and reads a flag once its places are said (pure::f720_first);
+  no parse, no mutex.
+- by_hash: the lowering's part of rules_for is feed_lowering; the key
+  test goes through it (fails if tag 13 is no longer fed, and checks an
+  unnamed program feeds nothing). classifier_uint's doc comment is back
+  on it. The parser takes digits only (no signs).
+- lower: Lower::fixed_place is the one place test of the uint places and
+  of the log's record; both leave waterfall loads out.
+- The 'not judged' figure is named for what it counts (binds).
+- SWITCHES keeps its order.
+- Tests: the image's class asserted (uint, read as an integer); a listed
+  typed store; a d16 load at a listed place unchanged; the host's buffer
+  format kept equal to resource::pc_format; the said-once rule between
+  threads.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs             |  24 +++--
+ crates/larp-gpu/src/f7viewclass.rs      |  81 ++++++++++----
+ crates/larp-gpu/src/f7viewclass/pure.rs |  42 ++++----
+ crates/larp-shader/src/emit/by_hash.rs  | 137 ++++++++++++++----------
+ crates/larp-shader/src/emit/lower.rs    |  94 ++++++++++++----
+ crates/larp-shader/src/lib.rs           |   2 +-
+ 6 files changed, 241 insertions(+), 139 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 6ad8158..5cc9044 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4446,6 +4446,8 @@ impl State {
+         // Hoist per-draw invariant view-heap and live-serial setup once across
+         // all stages (VS/MS + PS) instead of repeating it 2–3× per draw.
+         let list_ctx = self.list_context(list, stages.iter().any(|s| s.plan.lists));
++        // F7 (f7.20): which of `crate::f7viewclass`'s logs are on, read once a bind.
++        let f7_views = crate::f7viewclass::flags();
+         for stage in stages {
+             let t = stage.translated();
+             let plan = &stage.plan;
+@@ -4479,17 +4481,19 @@ impl State {
+             // F7 (f7.20 view mismatch, `LARP_F7_VIEW_MISMATCH`, off unless set): a typed place of
+             // the stage whose declared component type is not the class of the view the title's
+             // table holds there, counted and said once a place (`crate::f7viewclass`). Log only.
+-            // With it unset, one read.
+-            if crate::f7viewclass::on() {
++            // And (f7.20 uint places, `LARP_F7_UINT_PLACES`) each place it names for this
++            // program said once, applied or not, with the view bound there. With neither set,
++            // the one read of `f7_views` before the loop. (Said before the bind; a dispatch
++            // `LARP_F7_DROP_PROGRAMS` then refuses is said as bound all the same.)
++            if f7_views != 0 {
+                 let roots = self.roots_ref(compute_title);
+-                crate::f7viewclass::bound(stage, &|slot| f7_root(roots, slot));
+-            }
+-            // F7 (f7.20 uint places, `LARP_F7_UINT_PLACES`): each place it names for this
+-            // program said once, applied or not, with the view bound there. With it unset, one
+-            // read.
+-            if crate::f7viewclass::places_on() {
+-                let roots = self.roots_ref(compute_title);
+-                crate::f7viewclass::places_bound(stage, &|slot| f7_root(roots, slot));
++                let root = |slot: u8| f7_root(roots, slot);
++                if f7_views & crate::f7viewclass::MISMATCH != 0 {
++                    crate::f7viewclass::bound(stage, &root);
++                }
++                if f7_views & crate::f7viewclass::PLACES != 0 {
++                    crate::f7viewclass::places_bound(stage, &root);
++                }
+             }
+             if compute_title && crate::f7programs::on() {
+                 let roots = &self.compute;
+diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
+index 08716d8..c36e8c1 100644
+--- a/crates/larp-gpu/src/f7viewclass.rs
++++ b/crates/larp-gpu/src/f7viewclass.rs
+@@ -35,7 +35,7 @@
+ //! three figures on the minute line.
+ 
+ use std::collections::HashSet;
+-use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
+ use std::sync::{Mutex, OnceLock};
+ 
+ use crate::descriptor::View;
+@@ -52,8 +52,8 @@ const _: () = assert!(
+         && pure::F720_SINT == larp_shader::emit::TYPED_SINT
+ );
+ 
+-/// Distinct pairs found mismatched; binds with a mismatched place; places
+-/// whose bound view was not judged.
++/// Distinct pairs found mismatched; binds with a mismatched place; binds of
++/// a place whose bound view was not judged (counted per bind, not per place).
+ static COUNTS: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
+ /// Lines said.
+ static SAID: AtomicU64 = AtomicU64::new(0);
+@@ -146,14 +146,21 @@ pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+     }
+ }
+ 
+-/// F7 (f7.20, `LARP_F7_UINT_PLACES`): the listed places said so far.
+-static PLACES_SAID: Mutex<Option<pure::F720Once>> = Mutex::new(None);
++/// F7 (f7.20, `LARP_F7_UINT_PLACES`): a listed place, its program's hash as
++/// `crate::pipeline::Shader::hash` spells it (16 lowercase hexadecimal
++/// digits, compared without a parse at each bind), and whether it was said.
++struct Place {
++    text: String,
++    hash: u64,
++    slot: u8,
++    dword: u32,
++    said: AtomicBool,
++}
+ 
+-/// Whether `LARP_F7_UINT_PLACES` names a place (read once: the places said
+-/// then, and each entry that could not be read warned of).
+-pub(crate) fn places_on() -> bool {
+-    static ON: OnceLock<bool> = OnceLock::new();
+-    *ON.get_or_init(|| {
++/// The listed places, read once (the start line and the warnings said then).
++fn places() -> &'static [Place] {
++    static PLACES: OnceLock<Vec<Place>> = OnceLock::new();
++    PLACES.get_or_init(|| {
+         let (places, bad) = larp_shader::emit::uint_places();
+         for entry in bad {
+             tracing::warn!(
+@@ -168,24 +175,40 @@ pub(crate) fn places_on() -> bool {
+                 list.join(", ")
+             );
+         }
+-        !places.is_empty()
++        places
++            .iter()
++            .map(|&(hash, slot, dword)| Place { text: format!("{hash:016x}"), hash, slot, dword, said: AtomicBool::new(false) })
++            .collect()
+     })
+ }
+ 
++/// Whether `LARP_F7_UINT_PLACES` names a place.
++pub(crate) fn places_on() -> bool {
++    !places().is_empty()
++}
++
++/// Which of this module's logs are on ([`MISMATCH`], [`PLACES`]), read once:
++/// with neither variable set, a stage's bind costs this one read.
++pub(crate) fn flags() -> u8 {
++    static FLAGS: OnceLock<u8> = OnceLock::new();
++    *FLAGS.get_or_init(|| if on() { MISMATCH } else { 0 } | if places_on() { PLACES } else { 0 })
++}
++
++/// [`flags`]: `LARP_F7_VIEW_MISMATCH` is set ([`bound`]).
++pub(crate) const MISMATCH: u8 = 1;
++/// [`flags`]: `LARP_F7_UINT_PLACES` names a place ([`places_bound`]).
++pub(crate) const PLACES: u8 = 2;
++
+ /// At a bind of `stage`, with `LARP_F7_UINT_PLACES` set: each place the
+ /// variable names for its program, said once: whether the translation
+-/// declares it uint, and the view bound there.
++/// declares it uint, and the view bound there. Once said, a bind of the
++/// program costs a string compare and an atomic read a place.
+ pub(crate) fn places_bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+-    let (places, _) = larp_shader::emit::uint_places();
+-    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return };
+-    for &(h, slot, dword) in places.iter().filter(|p| p.0 == hash) {
+-        let first = {
+-            let mut said = PLACES_SAID.lock().unwrap_or_else(|e| e.into_inner());
+-            said.get_or_insert_with(Default::default).first((h, slot, dword))
+-        };
+-        if !first {
++    for place in places().iter().filter(|p| p.text == stage.shader.hash) {
++        if !pure::f720_first(&place.said) {
+             continue;
+         }
++        let (hash, slot, dword) = (place.hash, place.slot, place.dword);
+         let host = &stage.translated().host;
+         let declared = host.typed_views.iter().find(|t| (t.0, t.1) == (slot, dword)).map(|t| t.2);
+         let bound = match root(slot) {
+@@ -201,8 +224,8 @@ pub(crate) fn places_bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
+     let mut out = Vec::new();
+     if places_on() {
+-        let said = PLACES_SAID.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map_or(0, |s| s.len());
+-        out.push(("places LARP_F7_UINT_PLACES names", larp_shader::emit::uint_places().0.len() as u64));
++        let said = places().iter().filter(|p| p.said.load(Relaxed)).count();
++        out.push(("places LARP_F7_UINT_PLACES names", places().len() as u64));
+         out.push(("of them, their program bound and the place said (LARP_F7_UINT_PLACES)", said as u64));
+     }
+     if !on() {
+@@ -211,7 +234,7 @@ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
+     let names = [
+         "typed places whose declared component type is not the bound view's class (LARP_F7_VIEW_MISMATCH), pairs",
+         "binds with such a place (LARP_F7_VIEW_MISMATCH)",
+-        "typed places not judged: the bound view's format typeless, depth or unknown (LARP_F7_VIEW_MISMATCH)",
++        "binds of a typed place not judged: the bound view's format typeless, depth or unknown (LARP_F7_VIEW_MISMATCH)",
+     ];
+     out.extend(names.into_iter().zip(&COUNTS).map(|(n, c)| (n, c.load(Relaxed))));
+     out
+@@ -235,6 +258,18 @@ mod tests {
+         assert_eq!(larp_shader::emit::typed_class((13, 0)), None);
+     }
+ 
++    #[test]
++    fn f720_the_host_buffer_format_follows_the_hosts_own_mapping() {
++        // A copy of `resource::pc_format` (and of `typeless_as_float` for SRVs, tested in
++        // pure.rs): kept equal here.
++        for f in 0..=130 {
++            if ![1, 5, 15, 39].contains(&f) {
++                assert_eq!(pure::f720_host_buffer_format(f, false), crate::resource::pc_format(f), "{f}");
++            }
++            assert_eq!(pure::f720_host_buffer_format(f, true), crate::resource::pc_format(f), "{f}");
++        }
++    }
++
+     #[test]
+     fn f720_the_switch_is_runtime_only_and_out_of_the_translation_key() {
+         assert!(!larp_shader::SWITCHES.contains(&"LARP_F7_VIEW_MISMATCH"));
+diff --git a/crates/larp-gpu/src/f7viewclass/pure.rs b/crates/larp-gpu/src/f7viewclass/pure.rs
+index a86af6a..c61ae45 100644
+--- a/crates/larp-gpu/src/f7viewclass/pure.rs
++++ b/crates/larp-gpu/src/f7viewclass/pure.rs
+@@ -173,23 +173,12 @@ pub(crate) fn f720_start_line() -> String {
+     )
+ }
+ 
+-/// F7 (f7.20, `LARP_F7_UINT_PLACES`): which listed places have been said; each once.
+-#[derive(Default, Debug)]
+-pub(crate) struct F720Once(Vec<(u64, u8, u32)>);
+-
+-impl F720Once {
+-    /// True the first time `place` is asked for, false after.
+-    pub(crate) fn first(&mut self, place: (u64, u8, u32)) -> bool {
+-        if self.0.contains(&place) {
+-            return false;
+-        }
+-        self.0.push(place);
+-        true
+-    }
+-
+-    pub(crate) fn len(&self) -> usize {
+-        self.0.len()
+-    }
++/// F7 (f7.20, `LARP_F7_UINT_PLACES`): whether a listed place is said now:
++/// true once, at the first call for its `said` flag (also between threads),
++/// false after. A plain read once it is set: no write, no lock.
++pub(crate) fn f720_first(said: &std::sync::atomic::AtomicBool) -> bool {
++    use std::sync::atomic::Ordering::Relaxed;
++    !said.load(Relaxed) && !said.swap(true, Relaxed)
+ }
+ 
+ /// What the translation declares at a listed place: its classes there
+@@ -300,12 +289,19 @@ mod tests {
+ 
+     #[test]
+     fn f720_a_listed_place_is_said_once() {
+-        let mut once = F720Once::default();
+-        assert!(once.first((0x75b2_d419_d73b_f6e6, 1, 8)));
+-        assert!(!once.first((0x75b2_d419_d73b_f6e6, 1, 8)));
+-        assert!(once.first((0x75b2_d419_d73b_f6e6, 1, 12)));
+-        assert!(once.first((0x7f29_f243_f012_8590, 1, 8)));
+-        assert_eq!(once.len(), 3);
++        use std::sync::atomic::AtomicBool;
++        let (a, b) = (AtomicBool::new(false), AtomicBool::new(false));
++        assert!(f720_first(&a));
++        assert!(!f720_first(&a));
++        assert!(!f720_first(&a));
++        assert!(f720_first(&b));
++        // Between threads: one of them says it.
++        let c = AtomicBool::new(false);
++        let firsts = std::thread::scope(|s| {
++            let handles: Vec<_> = (0..8).map(|_| s.spawn(|| f720_first(&c))).collect();
++            handles.into_iter().map(|h| h.join().unwrap()).filter(|&f| f).count()
++        });
++        assert_eq!(firsts, 1);
+     }
+ 
+     #[test]
+diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
+index 53aa803..ca64acd 100644
+--- a/crates/larp-shader/src/emit/by_hash.rs
++++ b/crates/larp-shader/src/emit/by_hash.rs
+@@ -422,9 +422,6 @@ fn lowering_of(h: u64) -> Lowering {
+     }
+ }
+ 
+-/// Whether the classifiers' packed tile flags are typed R32_UINT
+-/// (`LARP_CLASSIFIER_UINT`, `1` on, `0` off): unset, on for an AMD host (read at each
+-/// call, after the host device says its vendor), see [`lowering_of`].
+ /// F7 (f7.20): [`rules_for`]'s tag 13, a program's `LARP_F7_UINT_PLACES` places; nothing when
+ /// it has none, so every other program's digest stays as it was.
+ fn feed_uint_places(f: &mut Feed, places: &[(u8, u32)]) {
+@@ -452,11 +449,16 @@ pub fn uint_places_parse(raw: Option<&str>) -> (Vec<(u64, u8, u32)>, Vec<String>
+     for entry in raw.split(',').map(str::trim).filter(|e| !e.is_empty()) {
+         let parsed = entry.split_once(':').and_then(|(hash, place)| {
+             let hash = hash.trim();
+-            let hash = (hash.len() == 16).then(|| u64::from_str_radix(hash, 16).ok()).flatten()?;
++            let digits = |t: &str, hex: bool| {
++                !t.is_empty() && t.chars().all(|c| if hex { c.is_ascii_hexdigit() } else { c.is_ascii_digit() })
++            };
++            let hash = (hash.len() == 16 && digits(hash, true)).then(|| u64::from_str_radix(hash, 16).ok()).flatten()?;
+             let place = place.trim();
+             let place = place.strip_prefix(['r', 'R']).unwrap_or(place);
+             let (slot, dword) = place.split_once('+')?;
+-            Some((hash, slot.trim().parse::<u8>().ok()?, dword.trim().parse::<u32>().ok()?))
++            let (slot, dword) = (slot.trim(), dword.trim());
++            (digits(slot, false) && digits(dword, false)).then_some(())?;
++            Some((hash, slot.parse::<u8>().ok()?, dword.parse::<u32>().ok()?))
+         });
+         match parsed {
+             Some(p) if !places.contains(&p) => places.push(p),
+@@ -497,6 +499,9 @@ pub fn uint_places() -> (&'static [(u64, u8, u32)], &'static [String]) {
+     (&set.1, &set.2)
+ }
+ 
++/// Whether the classifiers' packed tile flags are typed R32_UINT
++/// (`LARP_CLASSIFIER_UINT`, `1` on, `0` off): unset, on for an AMD host (read at each
++/// call, after the host device says its vendor), see [`lowering_of`].
+ fn classifier_uint() -> bool {
+     static ASKED: std::sync::OnceLock<Option<bool>> = std::sync::OnceLock::new();
+     let asked = *ASKED.get_or_init(|| {
+@@ -539,29 +544,35 @@ fn f720_uint_places_are_read_as_written() {
+     let (places, bad) = uint_places_parse(Some("75b2d419:1+8,00e6aef268b1ef81:1,00e6aef268b1ef81:256+0,x,00e6aef268b1ef81:2+4"));
+     assert_eq!(places, [(0x00e6_aef2_68b1_ef81, 2, 4)]);
+     assert_eq!(bad, ["75b2d419:1+8", "00e6aef268b1ef81:1", "00e6aef268b1ef81:256+0", "x"]);
++    // No signs: not 16 hex digits, not a dword.
++    let (places, bad) = uint_places_parse(Some("+75b2d419d73bf6e:1+8,75b2d419d73bf6e6:1++8,75b2d419d73bf6e6:-1+8"));
++    assert!(places.is_empty());
++    assert_eq!(bad.len(), 3);
+ }
+ 
+ #[test]
+ fn f720_uint_places_are_in_the_key_of_the_programs_they_name_only() {
+-    let digest = |places: &[(u8, u32)]| {
+-        let mut f = Feed(blake3::Hasher::new());
+-        f.u64(4);
+-        feed_uint_places(&mut f, places);
+-        *f.0.finalize().as_bytes()
+-    };
+-    // A program with none keeps its digest; with a place, the place is in it.
+-    let none = {
++    // Through `feed_lowering`, the part of `rules_for` a program's lowering details go
++    // through: a program the variable names is keyed on its places; one it does not name
++    // (the default details) feeds nothing, so its digest stays as it was.
++    let digest = |l: Lowering| {
+         let mut f = Feed(blake3::Hasher::new());
+-        f.u64(4);
+-        *f.0.finalize().as_bytes()
++        let fed = feed_lowering(&mut f, l);
++        (fed, *f.0.finalize().as_bytes())
+     };
+-    assert_eq!(digest(&[]), none);
+-    assert_ne!(digest(&[(1, 8)]), none);
+-    assert_ne!(digest(&[(1, 8)]), digest(&[(1, 12)]));
+-    assert_ne!(digest(&[(1, 8)]), digest(&[(2, 8)]));
+-    // A lowering with places is not the default one, so `rules_for` feeds it.
+-    let with = Lowering { uint_places: &[(1, 8)], ..Lowering::default() };
+-    assert_ne!(with, Lowering::default());
++    let empty = *blake3::Hasher::new().finalize().as_bytes();
++    assert_eq!(digest(Lowering::default()), (false, empty));
++    let named = |places: &'static [(u8, u32)]| digest(Lowering { uint_places: places, ..Lowering::default() });
++    let (fed, with) = named(&[(1, 8)]);
++    assert!(fed);
++    assert_ne!(with, empty);
++    // The places themselves are in it, not only that there are some.
++    assert_ne!(with, named(&[(1, 12)]).1);
++    assert_ne!(with, named(&[(2, 8)]).1);
++    assert_ne!(with, named(&[(1, 8), (2, 8)]).1);
++    // Another detail alone (so tag 4 is fed either way) differs from it with the places.
++    let ordered = Lowering { ordered_views: true, ..Lowering::default() };
++    assert_ne!(digest(ordered).1, digest(Lowering { uint_places: &[(1, 8)], ..ordered }).1);
+     // And the variable is one of the switches every translation's key reads.
+     assert!(crate::SWITCHES.contains(&"LARP_F7_UINT_PLACES"));
+ }
+@@ -710,43 +721,7 @@ pub fn rules_for(container: &[u8]) -> [u8; 32] {
+         any = true;
+     }
+     // the lowering lists
+-    let l = lowering_of(h);
+-    if l != Lowering::default() {
+-        let Lowering {
+-            alike, halves, batch, counted, chosen_samplers, own_barriers, ordered_views, exchanged_adds,
+-            bounded_scalar_reads, rounded_points, uint_buffer, uint_places,
+-        } = l;
+-        f.u64(4);
+-        for on in [alike, halves, batch, counted, chosen_samplers] {
+-            f.bool(on);
+-        }
+-        match own_barriers {
+-            None => f.u64(0),
+-            Some(dwords) => {
+-                f.u64(1);
+-                f.u32(dwords);
+-            }
+-        }
+-        f.bool(ordered_views);
+-        f.bool(exchanged_adds);
+-        if let Some((user_data, dword)) = uint_buffer {
+-            f.u64(8);
+-            f.u64(u64::from(user_data));
+-            f.u32(dword);
+-        }
+-        // Only when on, so that the digest of every program the list does not name stays
+-        // as it was.
+-        if bounded_scalar_reads {
+-            f.u64(9);
+-        }
+-        // Likewise (tag 10).
+-        if rounded_points {
+-            f.u64(10);
+-        }
+-        // F7 (`LARP_F7_UINT_PLACES`, tag 13): likewise, only for a program the variable names.
+-        feed_uint_places(&mut f, uint_places);
+-        any = true;
+-    }
++    any |= feed_lowering(&mut f, lowering_of(h));
+     if idle_lds_reads_of(h) {
+         f.u64(5);
+         any = true;
+@@ -773,6 +748,50 @@ pub fn rules_for(container: &[u8]) -> [u8; 32] {
+     if any { *f.0.finalize().as_bytes() } else { NO_RULES }
+ }
+ 
++/// [`rules_for`]'s part for a program's lowering details (tag 4, with tags 8, 9, 10 and 13
++/// inside): nothing, and false, for the default details, so every program that has none
++/// keeps its digest.
++fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
++    if l == Lowering::default() {
++        return false;
++    }
++    let Lowering {
++
++        alike, halves, batch, counted, chosen_samplers, own_barriers, ordered_views, exchanged_adds,
++        bounded_scalar_reads, rounded_points, uint_buffer, uint_places,
++    } = l;
++    f.u64(4);
++    for on in [alike, halves, batch, counted, chosen_samplers] {
++        f.bool(on);
++    }
++    match own_barriers {
++        None => f.u64(0),
++        Some(dwords) => {
++            f.u64(1);
++            f.u32(dwords);
++        }
++    }
++    f.bool(ordered_views);
++    f.bool(exchanged_adds);
++    if let Some((user_data, dword)) = uint_buffer {
++        f.u64(8);
++        f.u64(u64::from(user_data));
++        f.u32(dword);
++    }
++    // Only when on, so that the digest of every program the list does not name stays
++    // as it was.
++    if bounded_scalar_reads {
++        f.u64(9);
++    }
++    // Likewise (tag 10).
++    if rounded_points {
++        f.u64(10);
++    }
++    // F7 (`LARP_F7_UINT_PLACES`, tag 13): likewise, only for a program the variable names.
++    feed_uint_places(f, uint_places);
++    true
++}
++
+ fn feed_code(f: &mut Feed, len: usize, fnv: u64) -> bool {
+     let mut any = false;
+     for rule in code_rules_for_key(len, fnv, super::host_uses_wave32(), fnv == PHONE_LUX_FNV && super::sites::missed()) {
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index c312a2e..622c9d5 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -11528,7 +11528,19 @@ impl<'a> Lower<'a> {
+     /// variable names for the program being lowered (`by_hash::Lowering::uint_places`).
+     fn uint_place(&self, src: &Source) -> bool {
+         let places = super::by_hash::current_lowering().uint_places;
+-        !places.is_empty() && self.table_place(src).is_some_and(|p| places.contains(&p))
++        !places.is_empty()
++            && matches!(*src, Source::Loaded { load, first } if self.fixed_place(load, first).is_some_and(|p| places.contains(&p)))
++    }
++
++    /// F7 (f7.20): the fixed table place (root parameter, dword of the view in its table) of
++    /// a descriptor loaded at `load` from its dword `first`: a table's, at an offset the code
++    /// fixes, not a waterfall loop's load. The one test of both `LARP_F7_UINT_PLACES`
++    /// ([`Self::uint_place`]) and the places the host's log sees ([`Self::note_typed`]).
++    fn fixed_place(&self, load: Site, first: u8) -> Option<(u8, u32)> {
++        let a = self.scalar.get(&load)?;
++        let rp = self.x.native.layout.get(a.param)?;
++        (rp.root == RootType::Table && a.dynamic.is_none() && !self.x.res.waterfall.loads.contains(&load))
++            .then(|| (rp.slot, a.offset / 4 + u32::from(first)))
+     }
+ 
+     /// F7 (f7.20, `LARP_F7_VIEW_MISMATCH`'s log): the component type a
+@@ -11540,19 +11552,11 @@ impl<'a> Lower<'a> {
+             return;
+         };
+         for leaf in src.leaves() {
+-            let Source::Loaded { load, first } = leaf else {
+-                continue;
+-            };
+-            let Some(a) = self.scalar.get(load) else {
+-                continue;
+-            };
+-            let Some(rp) = self.x.native.layout.get(a.param) else {
+-                continue;
+-            };
+-            if rp.root != RootType::Table || a.dynamic.is_some() || self.x.res.waterfall.loads.contains(load) {
+-                continue;
++            if let Source::Loaded { load, first } = *leaf
++                && let Some(place) = self.fixed_place(load, first)
++            {
++                *self.typed_places.entry(place).or_insert(0) |= class;
+             }
+-            *self.typed_places.entry((rp.slot, a.offset / 4 + u32::from(*first))).or_insert(0) |= class;
+         }
+     }
+ 
+@@ -18330,26 +18334,68 @@ mod int_image_load_tests {
+         assert_eq!(dxil, emit_image_load_cs_with(image_load_2d(5, 1, 16, 1), &[vop1(0x006, 0, 256 + 5)]));
+     }
+ 
+-    /// `buffer_load_format_x v<vdata>, v<vaddr>, s[srsrc:srsrc+3] idxen`.
+-    const fn buffer_load_format_x_idx(vdata: u8, vaddr: u8, srsrc: u8) -> [u32; 2] {
++    /// The MUBUF instruction `op` with `v<vdata>`, index `v<vaddr>` (idxen) and
++    /// `s[srsrc:srsrc+3]`, at offset 0.
++    const fn mubuf_idx(op: u32, vdata: u8, vaddr: u8, srsrc: u8) -> [u32; 2] {
+         [
+-            0x38 << 26 | 1 << 13,
++            0x38 << 26 | (op >> 7 & 1) << 25 | (op & 0x7F) << 18 | 1 << 13,
+             0x80 << 24 | ((srsrc as u32 >> 2) & 0x1F) << 16 | (vdata as u32) << 8 | vaddr as u32,
+         ]
+     }
+ 
++    /// `buffer_load_format_x v<vdata>, v<vaddr>, s[srsrc:srsrc+3] idxen`.
++    const fn buffer_load_format_x_idx(vdata: u8, vaddr: u8, srsrc: u8) -> [u32; 2] {
++        mubuf_idx(0x000, vdata, vaddr, srsrc)
++    }
++
++    /// The program of [`lower_image_load_cs_with`] lowered with `LARP_F7_UINT_PLACES`'s
++    /// `places` as its lowering's.
++    fn lower_with_uint_places(places: &'static [(u8, u32)], load: [u32; 2], body: &[u32]) -> super::Lowered {
++        let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
++            uint_places: places,
++            ..Default::default()
++        });
++        lower_image_load_cs_with(load, body)
++    }
++
++    #[test]
++    fn f720_a_listed_uint_place_takes_stores_too() {
++        // A typed store (`buffer_store_format_xyzw`, all four channels) through the UAV
++        // table's view (root parameter 1, dword 0): float, and unsigned where listed. The
++        // image the program loads (root parameter 2) is not listed and keeps its class.
++        let store = mubuf_idx(0x007, 1, 1, 8);
++        let image = image_load_2d(5, 1, 16, 1);
++        let float = lower_with_uint_places(&[], image, &store);
++        let uint = lower_with_uint_places(&[(1, 0)], image, &store);
++        let image_class = float.typed_views.iter().find(|t| (t.0, t.1) == (2, 0)).map(|t| t.2);
++        assert!(float.typed_views.contains(&(1, 0, super::super::TYPED_FLOAT)), "{:?}", float.typed_views);
++        assert!(uint.typed_views.contains(&(1, 0, super::super::TYPED_UINT)), "{:?}", uint.typed_views);
++        assert_eq!(uint.typed_views.iter().find(|t| (t.0, t.1) == (2, 0)).map(|t| t.2), image_class);
++        assert_ne!(uint.dxil, float.dxil);
++    }
++
++    #[test]
++    fn f720_a_listed_place_leaves_d16_accesses_alone() {
++        // `buffer_load_format_d16_x` at a listed place: lowered as without the list (here
++        // as a half place, its 16 bits through an unsigned handle, `half_views`), so the
++        // record and the DXIL are the unlisted ones.
++        let d16 = mubuf_idx(0x080, 5, 1, 16);
++        let unlisted = lower_with_uint_places(&[], d16, &[vop1(0x001, 0, 256 + 5)]);
++        let listed = lower_with_uint_places(&[(2, 0)], d16, &[vop1(0x001, 0, 256 + 5)]);
++        assert_eq!(unlisted.typed_views, [(2, 0, super::super::TYPED_UINT)]);
++        assert_eq!(unlisted.half_views, [(2, 0)]);
++        assert_eq!(listed.half_views, unlisted.half_views);
++        assert_eq!(listed.typed_views, unlisted.typed_views);
++        assert_eq!(listed.dxil, unlisted.dxil);
++    }
++
+     #[test]
+     fn f720_a_listed_uint_place_is_declared_uint() {
+         // F7 (f7.20, `LARP_F7_UINT_PLACES`): a typed buffer load through the SRV table's view
+         // (root parameter 2, dword 0) is declared float, and unsigned when the program's
+         // lowering names that place; a place the lowering does not name stays float.
+         let lower = |places: &'static [(u8, u32)]| {
+-            let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
+-                uint_places: places,
+-                ..Default::default()
+-            });
+-            let load = buffer_load_format_x_idx(5, 1, 16);
+-            lower_image_load_cs_with(load, &[vop1(0x001, 0, 256 + 5)])
++            lower_with_uint_places(places, buffer_load_format_x_idx(5, 1, 16), &[vop1(0x001, 0, 256 + 5)])
+         };
+         let float = lower(&[]);
+         assert_eq!(float.typed_views, [(2, 0, super::super::TYPED_FLOAT)]);
+@@ -18370,7 +18416,9 @@ mod int_image_load_tests {
+         assert_eq!(lowered.typed_views.len(), 1, "{:?}", lowered.typed_views);
+         let (slot, dword, class) = lowered.typed_views[0];
+         assert_eq!((slot, dword), (2, 0));
+-        assert!(class != 0 && class & !(super::super::TYPED_FLOAT | super::super::TYPED_UINT | super::super::TYPED_SINT) == 0);
++        // The image is read by `v_cvt_f32_u32` (as an unsigned integer,
++        // `image_load_read_as_int`): its handle is declared uint.
++        assert_eq!(class, super::super::TYPED_UINT);
+     }
+ 
+     /// A pixel program that reads its four root constants (user data 0 to 3, `s0..s3`) and
+diff --git a/crates/larp-shader/src/lib.rs b/crates/larp-shader/src/lib.rs
+index 5acc552..49e6478 100644
+--- a/crates/larp-shader/src/lib.rs
++++ b/crates/larp-shader/src/lib.rs
+@@ -120,8 +120,8 @@ pub const SWITCHES: &[&str] = &[
+ 
+     "LARP_BVH_FENCES",
+     "LARP_CLASSIFIER_UINT",
+-    "LARP_F7_UINT_PLACES",
+     "LARP_F16_NATIVE",
++    "LARP_F7_UINT_PLACES",
+     "LARP_INTERP_HIGH_HALF",
+     "LARP_LOOP_REPORT",
+     "LARP_LOOP_SHAPE",
+-- 
+2.43.0
+

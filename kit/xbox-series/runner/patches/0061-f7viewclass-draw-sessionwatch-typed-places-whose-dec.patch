@@ -1,0 +1,584 @@
+From 94782d14dd0de3382d6957ea1cdbef90fbd0a1db Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 18:39:20 +0000
+Subject: [PATCH 2/5] f7viewclass, draw, sessionwatch: typed places whose
+ declared component type is not the bound view's class, logged with
+ LARP_F7_VIEW_MISMATCH (F7)
+
+Off unless set (runtime only, in RUNTIME_ONLY: the warm start is kept);
+the bind's hook is one OnceLock read then. On: at each bind, each typed
+place of the stage's translation (HostShader::typed_views) against the
+view the title's table holds there: a typed buffer by the host's format
+(pc_format, typeless 32-bit SRVs as float), a texture by the title
+view's. A mismatch is said once a (program, root slot, dword), at most 64
+lines a run, and three figures go on the minute line. Places shown as a
+16-bit unsigned twin are skipped; typeless, depth and unknown formats are
+counted as not judged. Heap-picked views, unfixed places and root views
+are not seen (the start line says so).
+
+descriptor::host::typed_buffer_format: a typed buffer view's title format.
+
+f720_ tests (pure, std only): the variable, the format classes (and their
+agreement with view_kind), the host's buffer format, the rule, the lines;
+on Windows: the translation's class bits, the switch out of the
+translation's switches.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/descriptor/host.rs   |   9 +
+ crates/larp-gpu/src/draw.rs              |   8 +
+ crates/larp-gpu/src/f7viewclass.rs       | 179 ++++++++++++++++
+ crates/larp-gpu/src/f7viewclass/pure.rs  | 261 +++++++++++++++++++++++
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ crates/larp-gpu/src/sessionwatch.rs      |   5 +
+ 7 files changed, 468 insertions(+)
+ create mode 100644 crates/larp-gpu/src/f7viewclass.rs
+ create mode 100644 crates/larp-gpu/src/f7viewclass/pure.rs
+
+diff --git a/crates/larp-gpu/src/descriptor/host.rs b/crates/larp-gpu/src/descriptor/host.rs
+index 8d030e8..aa44900 100644
+--- a/crates/larp-gpu/src/descriptor/host.rs
++++ b/crates/larp-gpu/src/descriptor/host.rs
+@@ -179,6 +179,15 @@ fn view_elements(view: &View) -> Option<(u32, bool, u32)> {
+     Some((stride, raw, format.0 as u32))
+ }
+ 
++/// F7 (f7.20, `crate::f7viewclass`): the title's format of a typed buffer
++/// view (neither raw nor structured, a format set), and whether it is an
++/// unordered access view; `None` for every other view.
++pub(crate) fn typed_buffer_format(view: &View) -> Option<(u32, bool)> {
++    let (stride, raw, format) = view_elements(view)?;
++    let unordered = matches!(view, View::Unordered(..) | View::Placed(true, ..));
++    (stride == 0 && !raw && format != 0).then_some((format, unordered))
++}
++
+ fn view_stride(view: &View) -> Option<u32> {
+     let (stride, raw, format) = view_elements(view)?;
+     Some(if stride > 0 {
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 5a77241..68f74d2 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4476,6 +4476,14 @@ impl State {
+             // in the frames left out, as the one over unbuilt structures below). With none
+             // set, one read. (What the dispatch asks is told right before its bind, in
+             // `dispatch` and `execute_indirect`: the counts are known only there.)
++            // F7 (f7.20 view mismatch, `LARP_F7_VIEW_MISMATCH`, off unless set): a typed place of
++            // the stage whose declared component type is not the class of the view the title's
++            // table holds there, counted and said once a place (`crate::f7viewclass`). Log only.
++            // With it unset, one read.
++            if crate::f7viewclass::on() {
++                let roots = self.roots_ref(compute_title);
++                crate::f7viewclass::bound(stage, &|slot| f7_root(roots, slot));
++            }
+             if compute_title && crate::f7programs::on() {
+                 let roots = &self.compute;
+                 let root = |slot: u8| match roots.get(usize::from(slot)) {
+diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
+new file mode 100644
+index 0000000..7ccc6de
+--- /dev/null
++++ b/crates/larp-gpu/src/f7viewclass.rs
+@@ -0,0 +1,179 @@
++//! F7 (f7.20 view mismatch): typed places whose declared component type is
++//! not the class of the view bound there, by variable. Nothing is looked up
++//! or said unless `LARP_F7_VIEW_MISMATCH` is set; the hook in `crate::draw`
++//! is then one read of a `OnceLock`.
++//!
++//! Why: on a Galaxy Z Fold 7, three compute programs (among them
++//! `CS_Primary_GenerateAllocatorDispatchArgs`) read a count through a typed
++//! buffer view the title made `R32_UINT`, which the translation declares
++//! with float components (`bufferLoad.f32`). Vulkan leaves a float access to
++//! an integer texel buffer undefined; on the Adreno 830 it converts. This
++//! log finds every such place the translation records.
++//!
++//! **What it compares:** the component classes the translation declares at
++//! each fixed table place (`larp_shader::emit::HostShader::typed_views`,
++//! recorded by every translation, changing no code) against the class of the
++//! view bound there at bind time ([`pure::f720_format_class`]): for a typed
++//! buffer the host's format ([`pure::f720_host_buffer_format`]), for a
++//! texture the title view's.
++//!
++//! **What it cannot see:** views a program picks from the heap at an index
++//! it computes (the virtual-table programs' atomics, for one), table places
++//! the code does not fix, root views (raw only), replacement shaders; a
++//! 16-bit place the host shows as its unsigned twin (`crate::halves`) is
++//! skipped; a view with no description or of a typeless, depth or unknown
++//! format is counted as not judged.
++//!
++//! **Bounds:** a line per pair (program, root slot, dword) once, at most
++//! [`pure::F720_LINES`] a run; pairs remembered up to [`pure::F720_PAIRS`];
++//! three figures on the minute line.
++
++use std::collections::HashSet;
++use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++use std::sync::{Mutex, OnceLock};
++
++use crate::descriptor::View;
++use crate::f7programs::RootArg;
++use crate::pipeline::host::Stage;
++
++mod pure;
++
++use pure::F720Bound;
++
++const _: () = assert!(
++    pure::F720_FLOAT == larp_shader::emit::TYPED_FLOAT
++        && pure::F720_UINT == larp_shader::emit::TYPED_UINT
++        && pure::F720_SINT == larp_shader::emit::TYPED_SINT
++);
++
++/// Distinct pairs found mismatched; binds with a mismatched place; places
++/// whose bound view was not judged.
++static COUNTS: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++/// Lines said.
++static SAID: AtomicU64 = AtomicU64::new(0);
++/// The pairs found mismatched (program hash, root slot, dword).
++static PAIRS: Mutex<Option<HashSet<(u64, u8, u32)>>> = Mutex::new(None);
++
++/// Whether `LARP_F7_VIEW_MISMATCH` is set (read once; the start line said then).
++pub(crate) fn on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = pure::f720_parse_on(std::env::var("LARP_F7_VIEW_MISMATCH").ok().as_deref());
++        if on {
++            tracing::info!("{}", pure::f720_start_line());
++        }
++        on
++    })
++}
++
++/// What a typed place's view is, for the rule: a typed buffer view's host
++/// format, or a texture view's title format; `None` when not known.
++fn bound_of(view: &View) -> Option<F720Bound> {
++    if let Some((title, unordered)) = crate::descriptor::host::typed_buffer_format(view) {
++        return Some(F720Bound {
++            kind: if unordered { "UAV" } else { "SRV" },
++            buffer: true,
++            title,
++            judged: pure::f720_host_buffer_format(title, unordered),
++        });
++    }
++    const BUFFER: u32 = 1;
++    let (kind, title) = match view {
++        View::Shader(_, Some(d)) if d[1] != BUFFER => ("SRV", d[0]),
++        View::Unordered(_, _, Some(d)) if d[1] != BUFFER => ("UAV", d[0]),
++        View::Placed(unordered, resource, d) if resource[0] != BUFFER => {
++            (if *unordered { "UAV" } else { "SRV" }, if d[0] != 0 { d[0] } else { resource[8] })
++        }
++        _ => return None,
++    };
++    (title != 0).then(|| F720Bound {
++        kind,
++        buffer: false,
++        title,
++        judged: crate::resource::pc_format(title),
++    })
++}
++
++/// At a bind of `stage` (`crate::draw` `bind_inner`, with the variable set):
++/// each typed place of its translation against the view the title's table
++/// holds there; a mismatch is counted, and said once a pair.
++pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
++    let host = &stage.translated().host;
++    if host.typed_views.is_empty() {
++        return;
++    }
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return };
++    let mut any = false;
++    for &(slot, dword, declared) in &host.typed_views {
++        if host.half_views.contains(&(slot, dword)) {
++            continue;
++        }
++        let RootArg::Table(table) = root(slot) else { continue };
++        let Some(view) = crate::descriptor::view(table + u64::from(dword) * 4) else { continue };
++        let judged = bound_of(&view).and_then(|b| {
++            pure::f720_mismatch(declared, pure::f720_format_class(b.judged)).map(|m| (m, b))
++        });
++        let Some((mismatch, b)) = judged else {
++            COUNTS[2].fetch_add(1, Relaxed);
++            continue;
++        };
++        if !mismatch {
++            continue;
++        }
++        any = true;
++        let new = {
++            let mut pairs = PAIRS.lock().unwrap_or_else(|e| e.into_inner());
++            let pairs = pairs.get_or_insert_with(HashSet::new);
++            pairs.len() < pure::F720_PAIRS && pairs.insert((hash, slot, dword))
++        };
++        if !new {
++            continue;
++        }
++        COUNTS[0].fetch_add(1, Relaxed);
++        if SAID.fetch_add(1, Relaxed) < pure::F720_LINES {
++            let name = crate::f7programs::program_name(stage.shader.container(), stage.shader.stage);
++            tracing::info!("{}", pure::f720_line(stage.shader.stage, name.as_deref(), hash, slot, dword, declared, b));
++        }
++    }
++    if any {
++        COUNTS[1].fetch_add(1, Relaxed);
++    }
++}
++
++/// The minute line's figures (none while the variable is not set).
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    if !on() {
++        return Vec::new();
++    }
++    let names = [
++        "typed places whose declared component type is not the bound view's class (LARP_F7_VIEW_MISMATCH), pairs",
++        "binds with such a place (LARP_F7_VIEW_MISMATCH)",
++        "typed places not judged: the bound view's format typeless, depth or unknown (LARP_F7_VIEW_MISMATCH)",
++    ];
++    names.into_iter().zip(&COUNTS).map(|(n, c)| (n, c.load(Relaxed))).collect()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::pure::F720Class;
++    use super::*;
++
++    #[test]
++    fn f720_declared_bits_are_the_translations() {
++        // The class bits the translation records are the ones this log reads.
++        assert_eq!(larp_shader::emit::typed_class((10, 0x409)), Some(pure::F720_FLOAT));
++        assert_eq!(larp_shader::emit::typed_class((10 | 0x1000, 0x105)), Some(pure::F720_UINT));
++        assert_eq!(larp_shader::emit::typed_class((10 | 0x1000, 0x104)), Some(pure::F720_SINT));
++        assert_eq!(larp_shader::emit::typed_class((2, 0x405)), Some(pure::F720_UINT));
++        // Raw and structured buffers, constant buffers: not typed places.
++        assert_eq!(larp_shader::emit::typed_class((11, 0)), None);
++        assert_eq!(larp_shader::emit::typed_class((11 | 0x1000, 0)), None);
++        assert_eq!(larp_shader::emit::typed_class((13, 0)), None);
++    }
++
++    #[test]
++    fn f720_the_switch_is_runtime_only_and_out_of_the_translation_key() {
++        assert!(!larp_shader::SWITCHES.contains(&"LARP_F7_VIEW_MISMATCH"));
++        assert_eq!(F720Class::Other.bit(), 0);
++    }
++}
+diff --git a/crates/larp-gpu/src/f7viewclass/pure.rs b/crates/larp-gpu/src/f7viewclass/pure.rs
+new file mode 100644
+index 0000000..079010e
+--- /dev/null
++++ b/crates/larp-gpu/src/f7viewclass/pure.rs
+@@ -0,0 +1,261 @@
++//! F7 (f7.20 view mismatch): the parts of `crate::f7viewclass` that read no
++//! device, no environment and no clock: how its variable is read, the class
++//! of a DXGI format, the host's format of a typed buffer view, the rule that
++//! judges a declared class against a bound one, and the text of its lines.
++//! Kept apart, with std alone, so that its tests also run on a machine
++//! without Windows.
++
++/// A handle declared with float components (`larp_shader::emit::TYPED_FLOAT`).
++pub(crate) const F720_FLOAT: u8 = 1;
++/// With unsigned integer components (`larp_shader::emit::TYPED_UINT`).
++pub(crate) const F720_UINT: u8 = 2;
++/// With signed integer components (`larp_shader::emit::TYPED_SINT`).
++pub(crate) const F720_SINT: u8 = 4;
++
++/// Lines said in a run at most; every pair past them is still counted.
++pub(crate) const F720_LINES: u64 = 64;
++/// Pairs (program, root slot, dword) remembered as said at most; past them
++/// a mismatch is still counted by bind, not as a pair.
++pub(crate) const F720_PAIRS: usize = 4096;
++
++/// `LARP_F7_VIEW_MISMATCH`: off when unset, empty, `0` or `off` (any case,
++/// spaces around ignored); on for anything else.
++pub(crate) fn f720_parse_on(value: Option<&str>) -> bool {
++    match value.map(str::trim) {
++        None | Some("" | "0") => false,
++        Some(v) => !v.eq_ignore_ascii_case("off"),
++    }
++}
++
++/// What a typed access through a view of a format returns: floats (float,
++/// normalized, sRGB, shared-exponent and packed float formats), unsigned or
++/// signed integers, or neither (typeless, depth, unknown and video formats:
++/// not judged).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum F720Class {
++    Float,
++    Uint,
++    Sint,
++    Other,
++}
++
++impl F720Class {
++    /// The declared class's bit ([`F720_FLOAT`], ...); 0 for `Other`.
++    pub(crate) fn bit(self) -> u8 {
++        match self {
++            F720Class::Float => F720_FLOAT,
++            F720Class::Uint => F720_UINT,
++            F720Class::Sint => F720_SINT,
++            F720Class::Other => 0,
++        }
++    }
++
++    pub(crate) fn word(self) -> &'static str {
++        match self {
++            F720Class::Float => "float",
++            F720Class::Uint => "uint",
++            F720Class::Sint => "sint",
++            F720Class::Other => "other",
++        }
++    }
++}
++
++/// The class of DXGI format `format` (its number).
++pub(crate) fn f720_format_class(format: u32) -> F720Class {
++    use F720Class::*;
++    match format {
++        // R32G32B32A32, R32G32B32, R16G16B16A16, R32G32 FLOAT/UNORM/SNORM.
++        2 | 6 | 10 | 11 | 13 | 16 => Float,
++        // R32_FLOAT_X8X24_TYPELESS (reads the float), R10G10B10A2_UNORM,
++        // R11G11B10_FLOAT, R8G8B8A8 UNORM, UNORM_SRGB, SNORM.
++        21 | 24 | 26 | 28 | 29 | 31 => Float,
++        // R16G16 FLOAT, UNORM, SNORM; R32_FLOAT; R24_UNORM_X8_TYPELESS;
++        // R8G8 UNORM, SNORM; R16 FLOAT, UNORM, SNORM; R8 UNORM, SNORM;
++        // A8_UNORM, R1_UNORM, R9G9B9E5_SHAREDEXP, the two packed 4:2:2.
++        34 | 35 | 37 | 41 | 46 | 49 | 51 | 54 | 56 | 58 | 61 | 63 | 65..=69 => Float,
++        // The block-compressed formats but their typeless ones.
++        71 | 72 | 74 | 75 | 77 | 78 | 80 | 81 | 83 | 84 => Float,
++        // B5G6R5, B5G5R5A1, B8G8R8A8, B8G8R8X8, R10G10B10_XR_BIAS_A2, their
++        // sRGB forms, BC6H and BC7, B4G4R4A4.
++        85..=89 | 91 | 93 | 95 | 96 | 98 | 99 | 115 => Float,
++        // Unsigned integers (as `descriptor::host` `view_kind` lists them,
++        // and the stencil reads X32_TYPELESS_G8X24_UINT, X24_TYPELESS_G8_UINT).
++        3 | 7 | 12 | 17 | 22 | 25 | 30 | 36 | 42 | 47 | 50 | 57 | 62 => Uint,
++        4 | 8 | 14 | 18 | 32 | 38 | 43 | 52 | 59 | 64 => Sint,
++        _ => Other,
++    }
++}
++
++/// The format the host makes a typed buffer view of the title's format in
++/// (`descriptor::host`): the console's 16-bit depth families as the PC's
++/// (`resource::pc_format`), and for a shader resource view a typeless
++/// format of 32-bit channels as its float one (`typeless_as_float`).
++pub(crate) fn f720_host_buffer_format(title: u32, unordered: bool) -> u32 {
++    let pc = match title {
++        118 => 45,
++        119 => 46,
++        120 => 47,
++        other => other,
++    };
++    match (pc, unordered) {
++        (1, false) => 2,
++        (5, false) => 6,
++        (15, false) => 16,
++        (39, false) => 41,
++        (other, _) => other,
++    }
++}
++
++/// The verdict on a typed place: `None` when the bound class is not judged
++/// ([`F720Class::Other`]) or nothing is declared; else whether a declared
++/// class (bits) is not the bound one.
++pub(crate) fn f720_mismatch(declared: u8, bound: F720Class) -> Option<bool> {
++    if bound == F720Class::Other || declared == 0 {
++        return None;
++    }
++    Some(declared & !bound.bit() != 0)
++}
++
++/// The declared classes as words: `float`, `uint`, `sint`, joined by `+`.
++pub(crate) fn f720_declared_text(declared: u8) -> String {
++    let words: Vec<&str> = [(F720_FLOAT, "float"), (F720_UINT, "uint"), (F720_SINT, "sint")]
++        .into_iter()
++        .filter(|(bit, _)| declared & bit != 0)
++        .map(|(_, w)| w)
++        .collect();
++    if words.is_empty() { "nothing".to_owned() } else { words.join("+") }
++}
++
++/// What was bound at a typed place, for a line.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct F720Bound {
++    /// "SRV" or "UAV".
++    pub(crate) kind: &'static str,
++    /// A buffer (else a texture).
++    pub(crate) buffer: bool,
++    /// The title's DXGI format.
++    pub(crate) title: u32,
++    /// The format judged: the host's for a buffer, the title view's (after
++    /// `pc_format`) for a texture.
++    pub(crate) judged: u32,
++}
++
++/// One mismatch's line.
++#[allow(clippy::too_many_arguments)]
++pub(crate) fn f720_line(stage: &str, name: Option<&str>, hash: u64, slot: u8, dword: u32, declared: u8, bound: F720Bound) -> String {
++    let class = f720_format_class(bound.judged);
++    let what = if bound.buffer { "typed buffer" } else { "texture" };
++    let host = if bound.buffer {
++        format!("host view format {}", bound.judged)
++    } else {
++        "texture judged by the title view's format".to_owned()
++    };
++    format!(
++        "view mismatch (LARP_F7_VIEW_MISMATCH): {stage} program {} {hash:016x}: r{slot}+{dword} {} {what} declared {} (component type), bound DXGI format {} ({}; {host})",
++        name.unwrap_or("(no name)"),
++        bound.kind,
++        f720_declared_text(declared),
++        bound.title,
++        class.word(),
++    )
++}
++
++/// The run's start line.
++pub(crate) fn f720_start_line() -> String {
++    format!(
++        "view mismatch (LARP_F7_VIEW_MISMATCH=1, f7.20): each typed place (texture or typed buffer) a program loads \
++         from a fixed table place whose declared component type (float, uint, sint) is not the class of the view \
++         bound there is said once a place (program, root slot, dword), at most {F720_LINES} lines a run, and counted \
++         on the minute line; nothing is changed. Not seen: views a program picks from the heap by an index it \
++         computes, table places its code does not fix, root views, replacement shaders; a 16-bit place shown its \
++         unsigned twin is skipped; a typeless, depth or unknown format is counted as not judged; a texture is judged \
++         by the title view's format (the host may make it in another)"
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f720_the_variable_is_read_as_written() {
++        assert!(!f720_parse_on(None));
++        assert!(!f720_parse_on(Some("")));
++        assert!(!f720_parse_on(Some(" 0 ")));
++        assert!(!f720_parse_on(Some("OFF")));
++        assert!(!f720_parse_on(Some("off")));
++        assert!(f720_parse_on(Some("1")));
++        assert!(f720_parse_on(Some(" yes ")));
++    }
++
++    #[test]
++    fn f720_format_classes_follow_the_number_format() {
++        use F720Class::*;
++        for (format, class) in [
++            (2, Float), (3, Uint), (4, Sint), (1, Other), // R32G32B32A32
++            (41, Float), (42, Uint), (43, Sint), (39, Other), (40, Other), // R32
++            (10, Float), (11, Float), (12, Uint), (13, Float), (14, Sint), // R16G16B16A16
++            (26, Float), (28, Float), (29, Float), (30, Uint), (32, Sint), (27, Other),
++            (54, Float), (57, Uint), (59, Sint), (55, Other), // R16, D16
++            (61, Float), (62, Uint), (64, Sint), (67, Float), (87, Float), (0, Other), (118, Other),
++        ] {
++            assert_eq!(f720_format_class(format), class, "format {format}");
++        }
++    }
++
++    #[test]
++    fn f720_integer_classes_agree_with_the_hosts_kind_table() {
++        // `descriptor::host` `view_kind`: VIEW_INTEGER, and VIEW_SIGNED with it.
++        for f in [3, 7, 12, 17, 25, 30, 36, 42, 50, 57, 62] {
++            assert_eq!(f720_format_class(f), F720Class::Uint, "format {f}");
++        }
++        for f in [4, 8, 14, 18, 32, 38, 43, 52, 59, 64] {
++            assert_eq!(f720_format_class(f), F720Class::Sint, "format {f}");
++        }
++    }
++
++    #[test]
++    fn f720_the_hosts_buffer_format_is_the_titles_but_typeless_srvs() {
++        assert_eq!(f720_host_buffer_format(42, false), 42);
++        assert_eq!(f720_host_buffer_format(42, true), 42);
++        assert_eq!(f720_host_buffer_format(39, false), 41);
++        assert_eq!(f720_host_buffer_format(39, true), 39);
++        assert_eq!(f720_host_buffer_format(1, false), 2);
++        assert_eq!(f720_host_buffer_format(5, false), 6);
++        assert_eq!(f720_host_buffer_format(15, false), 16);
++        assert_eq!(f720_host_buffer_format(119, false), 46);
++        assert_eq!(f720_format_class(f720_host_buffer_format(39, true)), F720Class::Other);
++    }
++
++    #[test]
++    fn f720_declared_against_bound_class() {
++        use F720Class::*;
++        // The allocators' count view: float declared, R32_UINT bound.
++        assert_eq!(f720_mismatch(F720_FLOAT, f720_format_class(42)), Some(true));
++        assert_eq!(f720_mismatch(F720_FLOAT, Float), Some(false));
++        assert_eq!(f720_mismatch(F720_UINT, Uint), Some(false));
++        assert_eq!(f720_mismatch(F720_UINT, Sint), Some(true));
++        assert_eq!(f720_mismatch(F720_SINT, Sint), Some(false));
++        // Two classes at one place: one of them differs.
++        assert_eq!(f720_mismatch(F720_FLOAT | F720_UINT, Uint), Some(true));
++        assert_eq!(f720_mismatch(F720_FLOAT, Other), None);
++        assert_eq!(f720_mismatch(0, Float), None);
++    }
++
++    #[test]
++    fn f720_lines_say_the_program_place_and_formats() {
++        let bound = F720Bound { kind: "UAV", buffer: true, title: 42, judged: 42 };
++        let line = f720_line("compute", Some("CS_Primary_GenerateAllocatorDispatchArgs"), 0x75b2_d419_d73b_f6e6, 3, 8, F720_FLOAT, bound);
++        assert_eq!(
++            line,
++            "view mismatch (LARP_F7_VIEW_MISMATCH): compute program CS_Primary_GenerateAllocatorDispatchArgs \
++             75b2d419d73bf6e6: r3+8 UAV typed buffer declared float (component type), bound DXGI format 42 (uint; \
++             host view format 42)"
++        );
++        let texture = F720Bound { kind: "SRV", buffer: false, title: 28, judged: 28 };
++        let line = f720_line("pixel", None, 1, 0, 0, F720_UINT | F720_FLOAT, texture);
++        assert!(line.contains("(no name) 0000000000000001: r0+0 SRV texture declared float+uint"), "{line}");
++        assert!(line.ends_with("(float; texture judged by the title view's format)"), "{line}");
++        assert!(f720_start_line().contains("at most 64 lines"));
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 99e6b09..c339e23 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -118,6 +118,8 @@ mod f7fsrguard;
+ mod f7leftout;
+ /// F7 (f7.19 colour census): non-finite and out-of-range texels counted at named points of a frame, by variable.
+ mod f7census;
++/// F7 (f7.20 view mismatch): typed places whose declared component type is not the bound view's class, logged by variable.
++mod f7viewclass;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index cead075..802bc0b 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -278,6 +278,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_COLOUR_CENSUS",
+     "LARP_F7_COLOUR_CENSUS_BRIGHT",
+     "LARP_F7_COLOUR_CENSUS_AT",
++    // F7 (f7.20 view mismatch): log lines only, from what the translation already records
++    // (`HostShader::typed_views`); no translated pipeline is described by it.
++    "LARP_F7_VIEW_MISMATCH",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -854,6 +857,7 @@ mod tests {
+             "LARP_F7_RT_RESOLVES", "LARP_F7_SSR", // F7 (f7.18d left out): compute programs only.
+             // F7 (f7.19 colour census): our own counting passes and log lines only.
+             "LARP_F7_COLOUR_CENSUS", "LARP_F7_COLOUR_CENSUS_BRIGHT", "LARP_F7_COLOUR_CENSUS_AT",
++            "LARP_F7_VIEW_MISMATCH", // F7 (f7.20 view mismatch): log lines only.
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index b5399b0..3d9bec3 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -536,6 +536,11 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::f7leftout::figures() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.20 view mismatch): `LARP_F7_VIEW_MISMATCH`, typed places whose declared component
++    // type is not the bound view's class, since the start (none while it is not set).
++    for (name, count) in crate::f7viewclass::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
+     // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
+     // process's commit above), and the two figures of streamed memory that
+-- 
+2.43.0
+

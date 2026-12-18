@@ -1,0 +1,314 @@
+From c13001f124a98a9e38fb5bff13342ca53d16f3f8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 18:39:20 +0000
+Subject: [PATCH 1/5] emit, shader_cache: the component class each fixed table
+ place's typed handles declare, recorded as HostShader::typed_views (F7)
+
+For the host's diagnostic LARP_F7_VIEW_MISMATCH (f7.20) alone: every
+translation notes, in Lower::listed, the class (float, uint, sint;
+emit::typed_class from the handle's DXIL props) of each typed handle
+(textures, typed buffers) it makes of a view it loads from a fixed table
+place. No code changes; the translation's key changes with the sources,
+as for any change of the translator. Kept in the shader cache's entry;
+cleared for replacement shaders, empty for the stubs.
+
+f720_ tests: a lowered image load records its place and class; the
+shader cache keeps the list.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/pipeline.rs         |  2 +-
+ crates/larp-gpu/src/shader_cache.rs     | 22 ++++++++++++
+ crates/larp-gpu/src/shader_replace.rs   |  4 +++
+ crates/larp-shader/src/emit/host.rs     |  1 +
+ crates/larp-shader/src/emit/lower.rs    | 46 +++++++++++++++++++++++++
+ crates/larp-shader/src/emit/mod.rs      | 40 +++++++++++++++++++++
+ crates/larp-shader/src/emit/rayquery.rs |  1 +
+ 7 files changed, 115 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index 30e4463..30f0d4e 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -1620,7 +1620,7 @@ mod shed_tests {
+     use super::*;
+     // Ported from DarlingLucia 03ad2d8 (LARP_SHED_DXIL).
+     fn host_shader(dxil: Vec<u8>) -> larp_shader::emit::HostShader {
+-        larp_shader::emit::HostShader { stage: larp_shader::HwStage::Ps, dxil, user_data: Vec::new(), samplers: Vec::new(), static_samplers: Vec::new(), root_cbvs: Vec::new(), root_srvs: Vec::new(), root_uavs: Vec::new(), root_indexed_views: Vec::new(), half_views: Vec::new(), half_accesses: 0, lds_meetings: [0; 2], constant_reads: Vec::new(), slot_views: Vec::new(), mesh_emu: None }
++        larp_shader::emit::HostShader { stage: larp_shader::HwStage::Ps, dxil, user_data: Vec::new(), samplers: Vec::new(), static_samplers: Vec::new(), root_cbvs: Vec::new(), root_srvs: Vec::new(), root_uavs: Vec::new(), root_indexed_views: Vec::new(), half_views: Vec::new(), half_accesses: 0, typed_views: Vec::new(), lds_meetings: [0; 2], constant_reads: Vec::new(), slot_views: Vec::new(), mesh_emu: None }
+     }
+     fn translated(dxil: Vec<u8>, replaced: bool) -> Translated {
+         let mut t = Translated { host: host_shader(dxil), used: Vec::new(), stores: false, stores_by_address: false, stores_images: false, threads: None, replaced, dxil: Mutex::new(None), plan: OnceLock::new() };
+diff --git a/crates/larp-gpu/src/shader_cache.rs b/crates/larp-gpu/src/shader_cache.rs
+index 62a4c3f..34a37b8 100644
+--- a/crates/larp-gpu/src/shader_cache.rs
++++ b/crates/larp-gpu/src/shader_cache.rs
+@@ -716,6 +716,13 @@ fn encode(s: &HostShader) -> Vec<u8> {
+         word(&mut out, dword);
+     }
+     word(&mut out, s.half_accesses);
++    // F7 (f7.20): the typed places' declared classes (`HostShader::typed_views`).
++    word(&mut out, s.typed_views.len() as u32);
++    for &(slot, dword, class) in &s.typed_views {
++        for value in [u32::from(slot), dword, u32::from(class)] {
++            word(&mut out, value);
++        }
++    }
+     for n in s.lds_meetings {
+         word(&mut out, n);
+     }
+@@ -840,6 +847,11 @@ fn decode(bytes: &[u8]) -> Option<HostShader> {
+         half_views.push((u8::try_from(r.word()?).ok()?, r.word()?));
+     }
+     let half_accesses = r.word()?;
++    let n = r.word()? as usize;
++    let mut typed_views = Vec::with_capacity(n.min(256));
++    for _ in 0..n {
++        typed_views.push((u8::try_from(r.word()?).ok()?, r.word()?, u8::try_from(r.word()?).ok()?));
++    }
+     let lds_meetings = [r.word()?, r.word()?];
+     let n = r.word()? as usize;
+     let mut constant_reads = Vec::with_capacity(n.min(256));
+@@ -916,6 +928,7 @@ fn decode(bytes: &[u8]) -> Option<HostShader> {
+         root_indexed_views,
+         half_views,
+         half_accesses,
++        typed_views,
+         lds_meetings,
+         constant_reads,
+         slot_views,
+@@ -964,4 +977,13 @@ mod tests {
+             Strips { vignette: true, gradient: true, dof: true, heat_haze: true }
+         );
+     }
++
++    #[test]
++    fn f720_typed_places_are_kept_with_the_translation() {
++        let mut s = larp_shader::emit::host::stub_ps();
++        s.typed_views = vec![(3, 8, larp_shader::emit::TYPED_FLOAT), (0, 16, larp_shader::emit::TYPED_UINT | larp_shader::emit::TYPED_FLOAT)];
++        assert_eq!(decode(&encode(&s)), Some(s.clone()));
++        s.typed_views.clear();
++        assert_eq!(decode(&encode(&s)), Some(s));
++    }
+ }
+diff --git a/crates/larp-gpu/src/shader_replace.rs b/crates/larp-gpu/src/shader_replace.rs
+index f575abc..21f9cea 100644
+--- a/crates/larp-gpu/src/shader_replace.rs
++++ b/crates/larp-gpu/src/shader_replace.rs
+@@ -893,6 +893,9 @@ pub fn apply(hash: &str, stage: &str, host: &mut HostShader) -> Option<&'static
+     // shown an unsigned twin for it (`crate::halves`).
+     host.half_views.clear();
+     host.half_accesses = 0;
++    // F7 (f7.20): its own code declares its handles' types; the
++    // translation's are not its (`crate::f7viewclass`).
++    host.typed_views.clear();
+     // And it takes every entry of its tables as a view's slot alone: none
+     // is named by its bytes' place for it
+     // (`larp_shader::emit::BYTES_IN_HEAP`).
+@@ -994,6 +997,7 @@ pub fn without_translation(hash: &str, stage: &str, native: &NativeProgram) -> O
+         root_indexed_views: Vec::new(),
+         half_views: Vec::new(),
+         half_accesses: 0,
++        typed_views: Vec::new(),
+         lds_meetings: [0; 2],
+         constant_reads: Vec::new(),
+         slot_views: Vec::new(),
+diff --git a/crates/larp-shader/src/emit/host.rs b/crates/larp-shader/src/emit/host.rs
+index c34536d..72316d3 100644
+--- a/crates/larp-shader/src/emit/host.rs
++++ b/crates/larp-shader/src/emit/host.rs
+@@ -627,6 +627,7 @@ fn stub(pixel: bool, outputs: Vec<SigElement>) -> HostShader {
+         root_indexed_views: Vec::new(),
+         half_views: Vec::new(),
+         half_accesses: 0,
++        typed_views: Vec::new(),
+         lds_meetings: [0; 2],
+         constant_reads: Vec::new(),
+         slot_views: Vec::new(),
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index ca8b5b0..c710bd3 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -456,6 +456,8 @@ pub(crate) struct Lowered {
+     pub half_views: Vec<(u8, u32)>,
+     /// See [`super::HostShader::half_accesses`].
+     pub half_accesses: u32,
++    /// See [`super::HostShader::typed_views`].
++    pub typed_views: Vec<(u8, u32, u8)>,
+     /// See [`super::HostShader::constant_reads`].
+     pub constant_reads: Vec<(u8, u32, u32, u32)>,
+     /// See [`super::HostShader::slot_views`].
+@@ -1333,6 +1335,10 @@ struct Lower<'a> {
+     /// accesses lowered so.
+     half_views: std::collections::BTreeSet<(u8, u32)>,
+     half_accesses: u32,
++    /// F7 (f7.20): the component types the code declares its typed handles
++    /// with, by fixed table place ([`super::HostShader::typed_views`]), as
++    /// lowered so far.
++    typed_places: BTreeMap<(u8, u32), u8>,
+     /// Tables' constant views read, by table place
+     /// ([`super::HostShader::constant_reads`]): the end of the bytes read
+     /// at fixed offsets, and the reads at computed ones.
+@@ -4318,6 +4324,7 @@ impl<'a> Lower<'a> {
+             user_reads: BTreeMap::new(),
+             half_views: Default::default(),
+             half_accesses: 0,
++            typed_places: BTreeMap::new(),
+             constant_reads: BTreeMap::new(),
+             slot_entries: Default::default(),
+             halves_only: Default::default(),
+@@ -5295,6 +5302,7 @@ impl<'a> Lower<'a> {
+             root_uavs,
+             half_views: std::mem::take(&mut self.half_views).into_iter().collect(),
+             half_accesses: self.half_accesses,
++            typed_views: std::mem::take(&mut self.typed_places).into_iter().map(|((slot, dword), c)| (slot, dword, c)).collect(),
+             lds_meetings: self.lds_counts,
+             constant_reads: self.constant_reads.iter().map(|(&(slot, dword), &(end, computed))| (slot, dword, end, computed)).collect(),
+             slot_views: std::mem::take(&mut self.slot_entries).into_iter().collect(),
+@@ -11451,6 +11459,7 @@ impl<'a> Lower<'a> {
+         }
+         if props != (11, 0) {
+             self.note_slot(src);
++            self.note_typed(src, props);
+             return index;
+         }
+         if self.through_tables(src, false) { self.in_heap(index).1 } else { index }
+@@ -11513,6 +11522,31 @@ impl<'a> Lower<'a> {
+         }
+     }
+ 
++    /// F7 (f7.20, `LARP_F7_VIEW_MISMATCH`'s log): the component type a
++    /// typed handle with `props` declares (a texture's or a typed buffer's,
++    /// [`super::typed_class`]), noted for each fixed table place `src` may
++    /// load from ([`super::HostShader::typed_views`]). Changes no code.
++    fn note_typed(&mut self, src: &Source, props: (u32, u32)) {
++        let Some(class) = super::typed_class(props) else {
++            return;
++        };
++        for leaf in src.leaves() {
++            let Source::Loaded { load, first } = leaf else {
++                continue;
++            };
++            let Some(a) = self.scalar.get(load) else {
++                continue;
++            };
++            let Some(rp) = self.x.native.layout.get(a.param) else {
++                continue;
++            };
++            if rp.root != RootType::Table || a.dynamic.is_some() || self.x.res.waterfall.loads.contains(load) {
++                continue;
++            }
++            *self.typed_places.entry((rp.slot, a.offset / 4 + u32::from(*first))).or_insert(0) |= class;
++        }
++    }
++
+     /// A table list's word `entry` read either way, in the current block:
+     /// whether its top bit says the bytes lie in the heap view
+     /// ([`super::shader::CONSTANTS_IN_HEAP`],
+@@ -18281,6 +18315,18 @@ mod int_image_load_tests {
+         assert_eq!(dxil, emit_image_load_cs_with(image_load_2d(5, 1, 16, 1), &[vop1(0x006, 0, 256 + 5)]));
+     }
+ 
++    #[test]
++    fn f720_a_typed_place_records_its_declared_class() {
++        // F7 (f7.20): the image the program loads from its SRV table (root parameter 2, dword
++        // 0) is a typed place, recorded with the class its handle declares; the raw store
++        // through the UAV table (root parameter 1) is none.
++        let lowered = lower_image_load_cs_with(image_load_2d(5, 1, 16, 1), &[vop1(0x006, 0, 256 + 5)]);
++        assert_eq!(lowered.typed_views.len(), 1, "{:?}", lowered.typed_views);
++        let (slot, dword, class) = lowered.typed_views[0];
++        assert_eq!((slot, dword), (2, 0));
++        assert!(class != 0 && class & !(super::super::TYPED_FLOAT | super::super::TYPED_UINT | super::super::TYPED_SINT) == 0);
++    }
++
+     /// A pixel program that reads its four root constants (user data 0 to 3, `s0..s3`) and
+     /// writes them to its target, lowered on a host that is NVIDIA's (`nvidia`) or not: the
+     /// stage and vendor go through [`super::user_zero_wanted`] as on a real host.
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
+index c870bb0..5582648 100644
+--- a/crates/larp-shader/src/emit/mod.rs
++++ b/crates/larp-shader/src/emit/mod.rs
+@@ -453,6 +453,16 @@ pub struct HostShader {
+     pub half_views: Vec<(u8, u32)>,
+     /// The accesses lowered so, for the log.
+     pub half_accesses: u32,
++    /// F7 (f7.20): the typed handles (textures and typed buffers) the
++    /// program makes of a view it loads from a fixed table place: (root
++    /// parameter, dword of the view in its table, the component classes
++    /// its handles there declare: [`TYPED_FLOAT`], [`TYPED_UINT`],
++    /// [`TYPED_SINT`], or-ed). For the host's diagnostic alone
++    /// (`LARP_F7_VIEW_MISMATCH`: a declared class that is not the bound
++    /// view's); nothing is bound by it. Views the program picks from the
++    /// heap at an index it computes, and places it does not fix, are not
++    /// in it.
++    pub typed_views: Vec<(u8, u32, u8)>,
+     /// A console wave64 compute program run as two host waves of 32 that meet at a group
+     /// barrier around its LDS accesses (`lower::Lower::split_lds`): the meetings made, and
+     /// those left out where no LDS write can lie since the halves last met
+@@ -486,6 +496,34 @@ pub struct HostShader {
+ /// its table.
+ pub const EVERY_ENTRY: u32 = u32::MAX;
+ 
++/// [`HostShader::typed_views`]: a handle declared with float components
++/// (also 16-bit and normalized floats).
++pub const TYPED_FLOAT: u8 = 1;
++/// [`HostShader::typed_views`]: with unsigned integer components.
++pub const TYPED_UINT: u8 = 2;
++/// [`HostShader::typed_views`]: with signed integer components.
++pub const TYPED_SINT: u8 = 4;
++
++/// The class ([`TYPED_FLOAT`], [`TYPED_UINT`], [`TYPED_SINT`]) of the
++/// components a handle with DXIL `props` declares, for a typed one (a
++/// texture, kinds 1 to 9, or a typed buffer, kind 10); `None` for every
++/// other handle (raw and structured buffers, constant buffers, samplers)
++/// and an unknown component type.
++pub fn typed_class(props: (u32, u32)) -> Option<u8> {
++    if !(1..=10).contains(&(props.0 & 0xff)) {
++        return None;
++    }
++    // DXIL component types: I16 2, U16 3, I32 4, U32 5, I64 6, U64 7, F16 8,
++    // F32 9, F64 10, SNormF16 11, UNormF16 12, SNormF32 13, UNormF32 14,
++    // SNormF64 15, UNormF64 16.
++    match props.1 & 0xff {
++        2 | 4 | 6 => Some(TYPED_SINT),
++        3 | 5 | 7 => Some(TYPED_UINT),
++        8..=16 => Some(TYPED_FLOAT),
++        _ => None,
++    }
++}
++
+ impl HostShader {
+     /// Size of the user-data buffer the shader declares, in dwords (a
+     /// multiple of 4; 0 when it reads none). Root constants must cover it.
+@@ -675,6 +713,7 @@ pub fn quad_mask_ps(first: &[u8]) -> Result<HostShader, ShaderError> {
+         root_indexed_views: Vec::new(),
+         half_views: Vec::new(),
+         half_accesses: 0,
++        typed_views: Vec::new(),
+         constant_reads: Vec::new(),
+         slot_views: Vec::new(),
+         lds_meetings: [0; 2],
+@@ -1867,6 +1906,7 @@ fn emit_program(
+         root_indexed_views: res.root_indexed_views.clone(),
+         half_views: l.half_views,
+         half_accesses: l.half_accesses,
++        typed_views: l.typed_views,
+         lds_meetings: l.lds_meetings,
+         constant_reads: l.constant_reads,
+         slot_views: l.slot_views,
+diff --git a/crates/larp-shader/src/emit/rayquery.rs b/crates/larp-shader/src/emit/rayquery.rs
+index 6712363..8e7e410 100644
+--- a/crates/larp-shader/src/emit/rayquery.rs
++++ b/crates/larp-shader/src/emit/rayquery.rs
+@@ -770,6 +770,7 @@ mod tests {
+             root_indexed_views: Vec::new(),
+             half_views: Vec::new(),
+             half_accesses: 0,
++            typed_views: Vec::new(),
+             lds_meetings: [0; 2],
+             constant_reads: Vec::new(),
+             slot_views: Vec::new(),
+-- 
+2.43.0
+

@@ -438,6 +438,23 @@
         "value": "1 (LARP_F7_COLOUR_CENSUS_AT=<name part> for one more point)",
         "build": "f7.19"
       }
+    },
+    {
+      "id": "speckle.view-format",
+      "kind": "hypothesis",
+      "status": "ready",
+      "owner": "runner",
+      "title": "The translation declares typed buffer access as float while the bound view is R32_UINT: the Adreno converts instead of handing over the raw bits (allocator counts read as 0x38000000+(c<<13)). f7.20: LARP_F7_VIEW_MISMATCH=1 logs each mismatched fixed table place; LARP_F7_UINT_PLACES=75b2d419d73bf6e6:1+8,7f29f243f0128590:1+8,00e6aef268b1ef81:1+8 declares those places uint (cold once)",
+      "evidence": [
+        "WLD161"
+      ],
+      "expect": "The allocator's record x reads (c+31)>>5, a small number under the 2,048 cap, and the word after the count reads c; the mismatch log names how many other places (colour passes included) declare float on an integer view. The dots may or may not clear: the allocators size mesh work, so a fix there changes the picture only if the wrong sizes cause it. Wrong if the allocator's x stays 0x1C00000+... with the places listed (the declaration is not what the driver reads)",
+      "updated": "2026-12-18T19:05Z",
+      "switch": {
+        "name": "LARP_F7_UINT_PLACES",
+        "value": "75b2d419d73bf6e6:1+8,7f29f243f0128590:1+8,00e6aef268b1ef81:1+8",
+        "build": "f7.20"
+      }
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"

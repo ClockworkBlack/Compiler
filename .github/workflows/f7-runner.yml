@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.19"
+        default: "f7.20"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.19' }}
+  LABEL: ${{ inputs.label || 'f7.20' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -164,6 +164,11 @@ jobs:
           # Patches 0055 and after (f7.19): the colour census (its shaders compile with FXC here).
           cargo test --locked -p larp-gpu --lib -- f719_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0060 and after (f7.20): typed buffer views' declared type against the bound view's, and the uint places.
+          cargo test --locked -p larp-gpu --lib -- f720_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p larp-shader --lib -- f720_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
         shell: bash
@@ -210,7 +215,8 @@ jobs:
           # f7.18: the colour fix's switches and the diagnosis run's
           for name in LARP_F7_FSR_GUARD LARP_F7_FSR_VERSION LARP_F7_RT_RESOLVES LARP_F7_SSR LARP_F7_MESH_LIVE \
                       LARP_F7_TARGET_WRITERS LARP_F7_SHADER_SAVE_ONLY \
-                      LARP_F7_COLOUR_CENSUS LARP_F7_COLOUR_CENSUS_BRIGHT LARP_F7_COLOUR_CENSUS_AT; do
+                      LARP_F7_COLOUR_CENSUS LARP_F7_COLOUR_CENSUS_BRIGHT LARP_F7_COLOUR_CENSUS_AT \
+                      LARP_F7_UINT_PLACES LARP_F7_VIEW_MISMATCH; do
             grep -a -c "$name" out/vodka-legacy.exe
           done
           cp compiler/kit/xbox-series/runner/patches/*.patch out/

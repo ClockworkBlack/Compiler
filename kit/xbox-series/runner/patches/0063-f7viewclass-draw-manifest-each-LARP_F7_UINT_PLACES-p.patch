@@ -1,0 +1,253 @@
+From 4e5782056af741425e097d2c24aaf8b921404d5b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 18:45:34 +0000
+Subject: [PATCH 4/5] f7viewclass, draw, manifest: each LARP_F7_UINT_PLACES
+ place said once at its program's first bind, applied or not (F7)
+
+At the first bind of a named program, each of its places is said once:
+applied (the translation declares uint there), applied in part, or NOT
+APPLIED (no typed access at the place: a wrong place, a heap-picked view
+or a replacement shader), with the program's name and the view the
+title's table holds there; a float view under a uint declaration is said
+as the new mismatch. Entries that cannot be read are warned of once; the
+places named and said go on the minute line. The variable stays in the
+warm manifest's identity (asserted in its test).
+
+f720_ pure tests: the said-once rule and the lines.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs              |  7 ++
+ crates/larp-gpu/src/f7viewclass.rs       | 68 +++++++++++++++++++-
+ crates/larp-gpu/src/f7viewclass/pure.rs  | 81 ++++++++++++++++++++++++
+ crates/larp-gpu/src/pipeline/manifest.rs |  1 +
+ 4 files changed, 155 insertions(+), 2 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 68f74d2..6ad8158 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4484,6 +4484,13 @@ impl State {
+                 let roots = self.roots_ref(compute_title);
+                 crate::f7viewclass::bound(stage, &|slot| f7_root(roots, slot));
+             }
++            // F7 (f7.20 uint places, `LARP_F7_UINT_PLACES`): each place it names for this
++            // program said once, applied or not, with the view bound there. With it unset, one
++            // read.
++            if crate::f7viewclass::places_on() {
++                let roots = self.roots_ref(compute_title);
++                crate::f7viewclass::places_bound(stage, &|slot| f7_root(roots, slot));
++            }
+             if compute_title && crate::f7programs::on() {
+                 let roots = &self.compute;
+                 let root = |slot: u8| match roots.get(usize::from(slot)) {
+diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
+index 7ccc6de..08716d8 100644
+--- a/crates/larp-gpu/src/f7viewclass.rs
++++ b/crates/larp-gpu/src/f7viewclass.rs
+@@ -24,6 +24,12 @@
+ //! skipped; a view with no description or of a typeless, depth or unknown
+ //! format is counted as not judged.
+ //!
++//! **`LARP_F7_UINT_PLACES`** (f7.20, translation; `larp_shader::emit::uint_places`): the
++//! places it names are declared uint by the translation (`by_hash::Lowering::uint_places`,
++//! keyed in the shader cache and the warm manifest). Here each is said once at its
++//! program's first bind ([`places_bound`]): applied or not (no typed access there is said,
++//! with the program's name), and the view the title's table holds there.
++//!
+ //! **Bounds:** a line per pair (program, root slot, dword) once, at most
+ //! [`pure::F720_LINES`] a run; pairs remembered up to [`pure::F720_PAIRS`];
+ //! three figures on the minute line.
+@@ -140,17 +146,75 @@ pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+     }
+ }
+ 
++/// F7 (f7.20, `LARP_F7_UINT_PLACES`): the listed places said so far.
++static PLACES_SAID: Mutex<Option<pure::F720Once>> = Mutex::new(None);
++
++/// Whether `LARP_F7_UINT_PLACES` names a place (read once: the places said
++/// then, and each entry that could not be read warned of).
++pub(crate) fn places_on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let (places, bad) = larp_shader::emit::uint_places();
++        for entry in bad {
++            tracing::warn!(
++                "uint places (LARP_F7_UINT_PLACES): entry `{entry}` is not <hash16>:<root slot>+<dword>; left out"
++            );
++        }
++        if !places.is_empty() {
++            let list: Vec<String> = places.iter().map(|(h, s, d)| format!("{h:016x}:r{s}+{d}")).collect();
++            tracing::info!(
++                "uint places (LARP_F7_UINT_PLACES, f7.20): the typed buffer loads and stores at {} are declared \
++                 uint and move the bits as they are; each place is said once at its program's first bind",
++                list.join(", ")
++            );
++        }
++        !places.is_empty()
++    })
++}
++
++/// At a bind of `stage`, with `LARP_F7_UINT_PLACES` set: each place the
++/// variable names for its program, said once: whether the translation
++/// declares it uint, and the view bound there.
++pub(crate) fn places_bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
++    let (places, _) = larp_shader::emit::uint_places();
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return };
++    for &(h, slot, dword) in places.iter().filter(|p| p.0 == hash) {
++        let first = {
++            let mut said = PLACES_SAID.lock().unwrap_or_else(|e| e.into_inner());
++            said.get_or_insert_with(Default::default).first((h, slot, dword))
++        };
++        if !first {
++            continue;
++        }
++        let host = &stage.translated().host;
++        let declared = host.typed_views.iter().find(|t| (t.0, t.1) == (slot, dword)).map(|t| t.2);
++        let bound = match root(slot) {
++            RootArg::Table(table) => crate::descriptor::view(table + u64::from(dword) * 4).as_ref().and_then(bound_of),
++            _ => None,
++        };
++        let name = crate::f7programs::program_name(stage.shader.container(), stage.shader.stage);
++        tracing::info!("{}", pure::f720_place_line(stage.shader.stage, name.as_deref(), hash, slot, dword, declared, bound));
++    }
++}
++
+ /// The minute line's figures (none while the variable is not set).
+ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    let mut out = Vec::new();
++    if places_on() {
++        let said = PLACES_SAID.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map_or(0, |s| s.len());
++        out.push(("places LARP_F7_UINT_PLACES names", larp_shader::emit::uint_places().0.len() as u64));
++        out.push(("of them, their program bound and the place said (LARP_F7_UINT_PLACES)", said as u64));
++    }
+     if !on() {
+-        return Vec::new();
++        return out;
+     }
+     let names = [
+         "typed places whose declared component type is not the bound view's class (LARP_F7_VIEW_MISMATCH), pairs",
+         "binds with such a place (LARP_F7_VIEW_MISMATCH)",
+         "typed places not judged: the bound view's format typeless, depth or unknown (LARP_F7_VIEW_MISMATCH)",
+     ];
+-    names.into_iter().zip(&COUNTS).map(|(n, c)| (n, c.load(Relaxed))).collect()
++    out.extend(names.into_iter().zip(&COUNTS).map(|(n, c)| (n, c.load(Relaxed))));
++    out
+ }
+ 
+ #[cfg(test)]
+diff --git a/crates/larp-gpu/src/f7viewclass/pure.rs b/crates/larp-gpu/src/f7viewclass/pure.rs
+index 079010e..a86af6a 100644
+--- a/crates/larp-gpu/src/f7viewclass/pure.rs
++++ b/crates/larp-gpu/src/f7viewclass/pure.rs
+@@ -173,6 +173,62 @@ pub(crate) fn f720_start_line() -> String {
+     )
+ }
+ 
++/// F7 (f7.20, `LARP_F7_UINT_PLACES`): which listed places have been said; each once.
++#[derive(Default, Debug)]
++pub(crate) struct F720Once(Vec<(u64, u8, u32)>);
++
++impl F720Once {
++    /// True the first time `place` is asked for, false after.
++    pub(crate) fn first(&mut self, place: (u64, u8, u32)) -> bool {
++        if self.0.contains(&place) {
++            return false;
++        }
++        self.0.push(place);
++        true
++    }
++
++    pub(crate) fn len(&self) -> usize {
++        self.0.len()
++    }
++}
++
++/// What the translation declares at a listed place: its classes there
++/// (`HostShader::typed_views`), or `None` when it has no typed access there.
++pub(crate) fn f720_place_verdict(declared: Option<u8>) -> &'static str {
++    match declared {
++        None => {
++            "NOT APPLIED: the translation has no typed access at this place (a wrong place, a view the \
++             program picks from the heap, or a replacement shader); nothing changed for it"
++        }
++        Some(F720_UINT) => "applied: every typed access there is declared uint",
++        Some(c) if c & F720_UINT != 0 => "applied in part: some typed access there is declared other than uint (a texture or a d16 access)",
++        Some(_) => "NOT APPLIED: the typed accesses there are declared other than uint (a texture or a d16 access)",
++    }
++}
++
++/// A listed place's line, said once at the program's first bind with the
++/// variable set. `bound`: the view the title's table holds there, if one.
++pub(crate) fn f720_place_line(stage: &str, name: Option<&str>, hash: u64, slot: u8, dword: u32, declared: Option<u8>, bound: Option<F720Bound>) -> String {
++    let view = match bound {
++        Some(b) => {
++            let class = f720_format_class(b.judged);
++            let what = if b.buffer { "typed buffer" } else { "texture" };
++            let warn = if class == F720Class::Float && declared.is_some_and(|c| c & F720_UINT != 0) {
++                "; the view is float, so the uint declaration is now the mismatch"
++            } else {
++                ""
++            };
++            format!("bound {} {what} of DXGI format {} ({}){warn}", b.kind, b.title, class.word())
++        }
++        None => "no typed view described there at this bind".to_owned(),
++    };
++    format!(
++        "uint places (LARP_F7_UINT_PLACES): {stage} program {} {hash:016x} r{slot}+{dword}: {}; {view}",
++        name.unwrap_or("(no name)"),
++        f720_place_verdict(declared),
++    )
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -242,6 +298,31 @@ mod tests {
+         assert_eq!(f720_mismatch(0, Float), None);
+     }
+ 
++    #[test]
++    fn f720_a_listed_place_is_said_once() {
++        let mut once = F720Once::default();
++        assert!(once.first((0x75b2_d419_d73b_f6e6, 1, 8)));
++        assert!(!once.first((0x75b2_d419_d73b_f6e6, 1, 8)));
++        assert!(once.first((0x75b2_d419_d73b_f6e6, 1, 12)));
++        assert!(once.first((0x7f29_f243_f012_8590, 1, 8)));
++        assert_eq!(once.len(), 3);
++    }
++
++    #[test]
++    fn f720_a_listed_place_without_a_typed_access_is_said_with_the_program() {
++        let line = f720_place_line("compute", Some("CS_X"), 0x00e6_aef2_68b1_ef81, 1, 4, None, None);
++        assert!(line.starts_with("uint places (LARP_F7_UINT_PLACES): compute program CS_X 00e6aef268b1ef81 r1+4: NOT APPLIED"), "{line}");
++        let count = F720Bound { kind: "UAV", buffer: true, title: 42, judged: 42 };
++        let line = f720_place_line("compute", Some("CS_Primary_GenerateAllocatorDispatchArgs"), 0x75b2_d419_d73b_f6e6, 1, 8, Some(F720_UINT), Some(count));
++        assert!(line.ends_with("r1+8: applied: every typed access there is declared uint; bound UAV typed buffer of DXGI format 42 (uint)"), "{line}");
++        // A float view under a uint declaration is said as the new mismatch.
++        let float = F720Bound { kind: "SRV", buffer: true, title: 41, judged: 41 };
++        let line = f720_place_line("compute", None, 1, 1, 8, Some(F720_UINT), Some(float));
++        assert!(line.ends_with("(float); the view is float, so the uint declaration is now the mismatch"), "{line}");
++        assert!(f720_place_verdict(Some(F720_UINT | F720_FLOAT)).starts_with("applied in part"));
++        assert!(f720_place_verdict(Some(F720_FLOAT)).starts_with("NOT APPLIED"));
++    }
++
+     #[test]
+     fn f720_lines_say_the_program_place_and_formats() {
+         let bound = F720Bound { kind: "UAV", buffer: true, title: 42, judged: 42 };
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 802bc0b..9aac044 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -879,6 +879,7 @@ mod tests {
+         for key in [
+             "LARP_INPUT_SCRIPT_2", "LARP_DS_UNKNOWN", "LARP_MIP_BIAS", "LARP_SHADER_REPLACE", "LARP_DLSS_INT8",
+             "LARP_MFG_UNLOCKER", "LARP_RT", "LARP_AMD_GLASS_PREPASS", "VKD3D_CONFIG",
++            "LARP_F7_UINT_PLACES", // F7 (f7.20): changes the DXIL of the programs it names.
+         ] {
+             assert!(with(key).is_none(), "{key} must stay in the identity");
+         }
+-- 
+2.43.0
+
