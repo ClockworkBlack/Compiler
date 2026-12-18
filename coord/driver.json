@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T00:02Z",
+ "updated": "2026-12-18T00:05Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -269,6 +269,24 @@
    "expect": "Program-info lines name what each generator reads and its translation notes",
    "updated": "2026-12-18T00:02Z",
    "next": "Waits for f7.15 (the runner's read-back of named programs' views on direct dispatches); F7_RUNLOG=1 rides on it. All six writers ran in the 23:42 run (none dropped)"
+  },
+  {
+   "id": "gpu.run-perfetto",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 6,
+   "title": "The fps session's adb Perfetto trace of a minute in the world (kit/tools/perfetto-pace.cfg, on the Chromebook), on any cool run after the mesh and generator runs; never commit the trace",
+   "switch": {
+    "name": "perfetto",
+    "value": "kit/tools/perfetto-pace.cfg",
+    "build": "adb on the Chromebook, any build"
+   },
+   "evidence": [
+    "MRD97"
+   ],
+   "expect": "See the fps board's pace.perfetto-sched: what the title's threads do in the not-yet-sent gap",
+   "updated": "2026-12-18T00:05Z"
   }
  ]
 }
