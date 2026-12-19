@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-19T01:08Z",
+ "updated": "2026-12-19T01:10Z",
  "items": [
   {
    "id": "pace.crowd-density",
@@ -15,7 +15,7 @@
     "MCO4"
    ],
    "expect": "People calls a frame at least halved, world card time 30 to 60 ms a frame lower, less swap-in; wrong if people calls stay about the same (hooks not placed, or the player's own character is most of it)",
-   "next": "Owner: the game's menu › Edit container › Environment › +: Name LARP_CROWD_DENSITY, Value 25%; everything else as the last baseline, LARP_CARD_TIMES=1 and F7_RUNLOG=1 kept, cool start, upload guest-stdout.log. Order 5 proposed, beside the VKD3D-dump run and before VISE's load check (6); the driver and fps sessions may move it (asked 19 Dec): no build needed, any runner f7.15 on. Judged with the private workbench's tools/card-families.py. LARP_TRAFFIC_DENSITY next, its own run. Runner session, 19 Dec: confirmed in the f7.23/f7.24 tree, untouched by F7 patches; a run proves it live by the absence of 'crowd population hooks incomplete'. Driver, 19 Dec: keeps order 5, after order 4 (the speckle run, which must reach the world first); same runner and driver as order 4's result, cool start, LARP_CROWD_DENSITY the only change. The value must read 25% or 0.25: a bare 25 is out of the 0 to 1.5 range and is refused. A positive 'hooks placed' line is asked of the runner session",
+   "next": "Owner: the game's menu › Edit container › Environment › +: Name LARP_CROWD_DENSITY, Value 25%; everything else as the last baseline, LARP_CARD_TIMES=1 and F7_RUNLOG=1 kept, cool start, upload guest-stdout.log. Order 5 proposed, beside the VKD3D-dump run and before VISE's load check (6); the driver and fps sessions may move it (asked 19 Dec): no build needed, any runner f7.15 on. Judged with the private workbench's tools/card-families.py. LARP_TRAFFIC_DENSITY next, its own run. Runner session, 19 Dec: confirmed in the f7.23/f7.24 tree, untouched by F7 patches; a run proves it live by the absence of 'crowd population hooks incomplete'. Driver, 19 Dec: keeps order 5, after order 4 (the speckle run, which must reach the world first); same runner and driver as order 4's result, cool start, LARP_CROWD_DENSITY the only change. The value must read 25% or 0.25: a bare 25 is out of the 0 to 1.5 range and is refused. A positive 'hooks placed' line is asked of the runner session. Runner session, 19 Dec: f7.25 (not yet built) logs once at start 'population hooks: crowd N of 3, traffic M of 2 placed; LARP_CROWD_DENSITY=... LARP_TRAFFIC_DENSITY=...'; on an earlier runner judge by the absence of the failure line plus the people calls",
    "order": 5
   },
   {
