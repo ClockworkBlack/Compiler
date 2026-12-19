@@ -735,8 +735,8 @@
     "MRL89"
    ],
    "expect": "A frame graph of two world frames (writers and readers of every target) about 30 s into the world, those two frames very slow by design; the census, now over 64 table views and with per-channel min and max, counts the spatial filter's colour input r1+64 at last. Wrong if the .jsonl is missing or the census still skips r1+64",
-   "next": "Waiting on f7.37's build (driver checks it) and on run 3; mods adds a 'graph' profile once the variables are fixed; then pace.mesh-arms on f7.37",
-   "updated": "2026-12-19T18:36Z"
+   "next": "f7.37 checked by driver (18:55): release f7-runner-vodka-legacy-0.8.5-f7.37-run128, vodka-legacy.exe 31,508,480 bytes, SHA-256 4b1fe34b…9fce, build line v0.8.5-vodka-f7.37, carries LARP_F7_FRAME_GRAPH, LARP_F7_MESH_SCANLESS and LARP_F7_MESH_INDEXED (no ONEPASS, no rays-blocked mode). Waiting on run 3; mods adds the 'graph' profile (run 2's variables + LARP_F7_FRAME_GRAPH=2)",
+   "updated": "2026-12-19T18:55Z"
   },
   {
    "id": "speckle.rays-blocked",
