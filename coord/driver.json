@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T21:08Z",
+ "updated": "2026-12-19T21:54Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -812,7 +812,7 @@
     "MRL91"
    ],
    "expect": "Everything re-translates once (a long load, its fps not judged); the picture already shows whether the view fixes take the pink haze and the wall streaks away, judged against run 3's screenshots at the same places; the speckle is judged too, but its other leads (the ray-miss probes, the frame graph) come in the phase session. Wrong if the haze and streaks look as in run 3: then the conversions are not their cause",
-   "next": "Runner f7.41 = run 144, vodka-legacy.exe 31,637,504 bytes, SHA-256 14c749125052c880864ff93a8d3c9feeb81e6643a379dca566ee1f581b6d5307 (driver checked against the release, 20:53). Sheet checked at Codebreakers 3766fa96: f741-warmup = run 3 + VIEW_CLASS, FLOAT_TWINS, MESH_COMPACT, INDEXED, ONEPASS, SCANLESS = 1, PHASES compact:3600;compact+onepass+scanless+indexed:1, UINT_PLACES removed, nothing else changed; f741-phases differs only in runtime-only PHASES, PHASES_START, FRAME_GRAPH and DROP_PROGRAMS. Goes to the owner once gpu's part 2 compile verdict on this translator is in. gpu's verdict GO (21:07): every program translates as before and compiles on Turnip; about +2 to +3.5 ms a frame of card time at worst. Exe and sheet sent to the owner 21:08"
+   "next": "Runner f7.41 = run 144, vodka-legacy.exe 31,637,504 bytes, SHA-256 14c749125052c880864ff93a8d3c9feeb81e6643a379dca566ee1f581b6d5307 (driver checked against the release, 20:53). Sheet checked at Codebreakers 3766fa96: f741-warmup = run 3 + VIEW_CLASS, FLOAT_TWINS, MESH_COMPACT, INDEXED, ONEPASS, SCANLESS = 1, PHASES compact:3600;compact+onepass+scanless+indexed:1, UINT_PLACES removed, nothing else changed; f741-phases differs only in runtime-only PHASES, PHASES_START, FRAME_GRAPH and DROP_PROGRAMS. Goes to the owner once gpu's part 2 compile verdict on this translator is in. gpu's verdict GO (21:07): every program translates as before and compiles on Turnip; about +2 to +3.5 ms a frame of card time at worst. Exe and sheet sent to the owner 21:08. First warm-up ran 21:23Z (runner's reading: both fixes on, twins self-test passed, ~17.5 min loading, ~500 pipelines left in the world at thermal 4, quit 21:47; the 1 s phase was rejected, so every mesh path drew at once and its picture is not judged). Sheet fixed to ...indexed:10 (Codebreakers cd654c0f, checked: the only change) and sent 21:54. Next: a second warm-up, in the world until 'being made' reaches 0, then judge the picture"
   }
  ]
 }
