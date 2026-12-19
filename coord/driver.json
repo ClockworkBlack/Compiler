@@ -736,8 +736,8 @@
     "MRL89"
    ],
    "expect": "A frame graph of two world frames (writers and readers of every target) about 30 s into the world, those two frames very slow by design; the census, now over 64 table views and with per-channel min and max, counts the spatial filter's colour input r1+64 at last. Wrong if the .jsonl is missing or the census still skips r1+64",
-   "next": "Waiting on f7.38 (driver checks it) and on run 3; the sheet (Codebreakers e5257e9f, checked: run 3 + LARP_F7_FRAME_GRAPH=2) then moves its runner line to f7.38",
-   "updated": "2026-12-19T19:00Z"
+   "next": "f7.38 checked by driver (19:18): release f7-runner-vodka-legacy-0.8.5-f7.38-run130, vodka-legacy.exe 31,518,720 bytes, SHA-256 9709852a…d67e, build line v0.8.5-vodka-f7.38, carries FRAME_GRAPH, SCANLESS, INDEXED and ONEPASS. The sheet's graph run (Codebreakers e5257e9f, checked) moves its runner line to f7.38; then the owner runs it",
+   "updated": "2026-12-19T19:18Z"
   },
   {
    "id": "speckle.rays-blocked",
