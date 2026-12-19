@@ -1,0 +1,460 @@
+From 8f2ef9e6f3ed940402443d24e1437a30bf713892 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 23:59:23 +0000
+Subject: [PATCH] runner f7.44: narrow probe at start, a narrow phase lever,
+ census lines carry the phase
+
+- At start, with float twins asked, a probe reads one texel of bytes 0, 1, 128,
+  255 through a float declaration from an R8G8B8A8_UINT view and from its UNORM
+  twin, by load and by point sample, and says what this driver hands back:
+  the integers' bits, the integers converted, or the bytes normalized.
+- LARP_F7_PHASES takes a narrow lever: the narrow textures' normalized twins
+  only in its phases, the 32-bit twins as before. A twin held back keeps its
+  table out of the twin-free cache, so the next phase sees it.
+- The colour census's sample lines carry the phase.
+---
+ crates/larp-gpu/src/draw.rs         |   9 +-
+ crates/larp-gpu/src/f7census.rs     |   8 +-
+ crates/larp-gpu/src/f7phases.rs     |  14 +-
+ crates/larp-gpu/src/f7twins.rs      | 201 +++++++++++++++++++++++++++-
+ crates/larp-gpu/src/f7twins/pure.rs |  79 +++++++++++
+ 5 files changed, 302 insertions(+), 9 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index c2cb704..722cb3f 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -8573,8 +8573,10 @@ impl State {
+             if stood.is_some() && floats_now {
+                 let before = twins.len();
+                 let records = persistent.then(|| snapshot.halves.get(table_plan.half_dwords.len()..).unwrap_or_default());
+-                float_twins(heap, &self.live, table, &table_plan.floats, records, twins);
+-                built.floated = (table_plan_ptr, twins.len() > before);
++                // F7 (f7.44): a twin the phase held back keeps the table from the twin-free cache.
++                let mut held = false;
++                float_twins(heap, &self.live, table, &table_plan.floats, records, twins, &mut held);
++                built.floated = (table_plan_ptr, twins.len() > before || held);
+             } else {
+                 // Not looked at in this build: no bind may take it as twin-free.
+                 built.floated = (0, false);
+@@ -10936,6 +10938,7 @@ fn float_twins(
+     floats: &[u32],
+     snapshot: Option<&[[u64; 4]]>,
+     twins: &mut Vec<(u32, View, View)>,
++    held: &mut bool,
+ ) {
+     for (i, &dword) in floats.iter().enumerate() {
+         let k = dword / 8;
+@@ -10960,7 +10963,7 @@ fn float_twins(
+         } else {
+             decoded_view(decoded)
+         };
+-        if let Some(twin) = crate::f7twins::looked(view.as_ref())
++        if let Some(twin) = crate::f7twins::looked(view.as_ref(), held)
+             && let Some(view) = view
+         {
+             twins.push((k, view, twin));
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 97bf3da..5fd0a0d 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -1000,7 +1000,13 @@ pub(crate) fn landed(backs: Vec<Back>) {
+         if pure::f719_due(last.map(|t| now.duration_since(t).as_secs_f64()), bad, said.first_bad) {
+             said.last.get_or_insert_with(Default::default).insert(key, now);
+             said.first_bad |= bad;
+-            tracing::info!("{}{}", pure::f719_sample_line(&row, back.frame, &counts, bright), pure::f737_range_text(range));
++            // F7 (f7.44): the phase it was read in, so arms of one session can be told apart.
++            tracing::info!(
++                "{}{}{}",
++                pure::f719_sample_line(&row, back.frame, &counts, bright),
++                pure::f737_range_text(range),
++                crate::f7phases::tag()
++            );
+         }
+         said.minute.get_or_insert_with(F719Minute::default).add(&row, back.frame, &counts);
+         let began = *said.began.get_or_insert(now);
+diff --git a/crates/larp-gpu/src/f7phases.rs b/crates/larp-gpu/src/f7phases.rs
+index b788fcc..3f46a77 100644
+--- a/crates/larp-gpu/src/f7phases.rs
++++ b/crates/larp-gpu/src/f7phases.rs
+@@ -13,7 +13,9 @@
+ //!   made when the variable is set for the run);
+ //! - `drop`: `LARP_F7_DROP_PROGRAMS`'s programs dropped;
+ //! - `graph`: the frame graph (`LARP_F7_FRAME_GRAPH`) captured in the phase;
+-//! - `twins` (f7.41): `LARP_F7_FLOAT_TWINS`'s float twins shown (`crate::f7twins`).
++//! - `twins` (f7.41): `LARP_F7_FLOAT_TWINS`'s float twins shown (`crate::f7twins`);
++//! - `narrow` (f7.44): of them, only the narrow integer textures' normalized twins
++//!   (`LARP_F7_FLOAT_TWINS=narrow`), the 32-bit twins staying as `twins` says.
+ //!
+ //! A lever no phase names stays as its variable says; a lever some phase names is on only in the
+ //! phases that name it (and its variable must be set for it to do anything). Before the first
+@@ -39,9 +41,11 @@ pub(crate) enum Lever {
+     Graph = 32,
+     /// F7 (f7.41): `LARP_F7_FLOAT_TWINS`'s float twins.
+     Twins = 64,
++    /// F7 (f7.44): `LARP_F7_FLOAT_TWINS=narrow`'s normalized twins only.
++    Narrow = 128,
+ }
+ 
+-const LEVERS: [(&str, Lever, &str); 7] = [
++const LEVERS: [(&str, Lever, &str); 8] = [
+     ("compact", Lever::Compact, "LARP_F7_MESH_COMPACT"),
+     ("onepass", Lever::Onepass, "LARP_F7_MESH_ONEPASS"),
+     ("scanless", Lever::Scanless, "LARP_F7_MESH_SCANLESS"),
+@@ -49,6 +53,7 @@ const LEVERS: [(&str, Lever, &str); 7] = [
+     ("drop", Lever::Drop, "LARP_F7_DROP_PROGRAMS"),
+     ("graph", Lever::Graph, "LARP_F7_FRAME_GRAPH"),
+     ("twins", Lever::Twins, "LARP_F7_FLOAT_TWINS"),
++    ("narrow", Lever::Narrow, "LARP_F7_FLOAT_TWINS"),
+ ];
+ 
+ /// One phase of the plan.
+@@ -110,7 +115,7 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Option<Plan>, String> {
+             let (_, lever, _) = LEVERS
+                 .iter()
+                 .find(|(n, _, _)| *n == word)
+-                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins)"))?;
++                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins, narrow)"))?;
+             levers |= *lever as u32;
+             names.push(word);
+         }
+@@ -341,6 +346,9 @@ mod tests {
+         assert_eq!(plan.cycle(), 315);
+         assert!(parse(Some("compact")).is_err());
+         assert!(parse(Some("warp:60")).is_err());
++        let narrow = parse(Some("narrow:40;base:40")).unwrap().unwrap();
++        assert_eq!(narrow.phases[0].levers, Lever::Narrow as u32);
++        assert_eq!(narrow.named, 128);
+         assert!(parse(Some("compact:5")).is_err());
+         assert!(parse(Some(";")).is_err());
+     }
+diff --git a/crates/larp-gpu/src/f7twins.rs b/crates/larp-gpu/src/f7twins.rs
+index cd78e2b..014ade3 100644
+--- a/crates/larp-gpu/src/f7twins.rs
++++ b/crates/larp-gpu/src/f7twins.rs
+@@ -83,6 +83,11 @@ pub(crate) fn mode() -> Mode {
+     *MODE.get_or_init(|| match self_test(&host.device) {
+         Ok(()) => {
+             tracing::info!("{}", pure::start_line(asked, crate::formatviews::casting().is_some()));
++            // F7 (f7.44): what an integer texture read as float gives on this driver, and its twin.
++            match narrow_probe(&host.device) {
++                Ok(words) => tracing::info!("{}", pure::probe_line(&words)),
++                Err(why) => tracing::warn!("narrow probe (LARP_F7_FLOAT_TWINS, f7.44): did not run: {why}"),
++            }
+             asked
+         }
+         Err(why) => {
+@@ -110,8 +115,10 @@ const UNTWINNED: usize = 3;
+ const NO_SLOT: usize = 4;
+ 
+ /// The twin of `view`, an integer view at a place declared float, or `None` (not a typed view,
+-/// not a 32-bit integer format, or a texture view with `=buffers`).
+-pub(crate) fn looked(view: Option<&View>) -> Option<View> {
++/// not a 32-bit integer format, or a texture view with `=buffers`). `held` is set when a
++/// narrow texture's normalized twin was held back by the phase (`f7phases`'s `narrow` lever,
++/// f7.44): its table may then not be kept as twin-free, the next phase may want the twin.
++pub(crate) fn looked(view: Option<&View>, held: &mut bool) -> Option<View> {
+     COUNTS[LOOKED].fetch_add(1, Relaxed);
+     let view = view?;
+     let (desc, buffer, unordered) = match view {
+@@ -128,6 +135,13 @@ pub(crate) fn looked(view: Option<&View>) -> Option<View> {
+         COUNTS[UNTWINNED].fetch_add(1, Relaxed);
+         return None;
+     }
++    // F7 (f7.44): a narrow texture's normalized twin only in the phases with `narrow` (all of
++    // them when no phase names it).
++    if !buffer && twin_format(format).is_none() && !crate::f7phases::on(crate::f7phases::Lever::Narrow) {
++        *held = true;
++        COUNTS[UNTWINNED].fetch_add(1, Relaxed);
++        return None;
++    }
+     let mut out = view.clone();
+     match &mut out {
+         View::Shader(_, Some(desc)) | View::Unordered(_, _, Some(desc)) => desc[0] = twin,
+@@ -325,3 +339,186 @@ fn self_test(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device) -> Res
+         pure::judge(&words[0..pure::PATTERNS.len()], &words[64..64 + pure::PATTERNS.len()])
+     }
+ }
++
++/// F7 (f7.44 probe): what this driver hands a program that reads an `R8G8B8A8_UINT` view through
++/// a float declaration, and what the view's `R8G8B8A8_UNORM` twin hands it (`pure::PROBE_SOURCE`):
++/// the 16 words, or why it could not run. A texture of `R8G8B8A8_TYPELESS` takes both views.
++fn narrow_probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device) -> Result<Vec<u32>, String> {
++    use windows::Win32::Foundation::CloseHandle;
++    use windows::Win32::Graphics::Direct3D12::*;
++    use windows::Win32::Graphics::Dxgi::Common::*;
++    use windows::Win32::System::Threading::{CreateEventW, WaitForSingleObject};
++    use windows::core::{Interface, s};
++
++    fn e(what: &'static str) -> impl Fn(windows::core::Error) -> String {
++        move |err| format!("{what}: {err}")
++    }
++    let code = crate::host::compile(pure::PROBE_SOURCE, s!("main"), s!("cs_5_1")).map_err(e("its program does not compile"))?;
++    let made = |heap: D3D12_HEAP_TYPE, desc: &D3D12_RESOURCE_DESC, state: D3D12_RESOURCE_STATES| {
++        let heap = D3D12_HEAP_PROPERTIES { Type: heap, ..Default::default() };
++        let mut made: Option<ID3D12Resource> = None;
++        // SAFETY: plain creation of a committed resource.
++        unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, desc, state, None, &mut made) }
++            .map_err(e("a resource"))?;
++        made.ok_or_else(|| "a resource: none made".to_owned())
++    };
++    let buffer_desc = |bytes: u64, flags: D3D12_RESOURCE_FLAGS| D3D12_RESOURCE_DESC {
++        Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
++        Width: bytes,
++        Height: 1,
++        DepthOrArraySize: 1,
++        MipLevels: 1,
++        SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++        Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
++        Flags: flags,
++        ..Default::default()
++    };
++    let upload = made(D3D12_HEAP_TYPE_UPLOAD, &buffer_desc(256, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_GENERIC_READ)?;
++    let raw = made(
++        D3D12_HEAP_TYPE_DEFAULT,
++        &buffer_desc(256, D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS),
++        D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
++    )?;
++    let back = made(D3D12_HEAP_TYPE_READBACK, &buffer_desc(256, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let texture = made(
++        D3D12_HEAP_TYPE_DEFAULT,
++        &D3D12_RESOURCE_DESC {
++            Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
++            Width: 2,
++            Height: 1,
++            DepthOrArraySize: 1,
++            MipLevels: 1,
++            Format: DXGI_FORMAT_R8G8B8A8_TYPELESS,
++            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++            Layout: D3D12_TEXTURE_LAYOUT_UNKNOWN,
++            Flags: D3D12_RESOURCE_FLAG_NONE,
++            ..Default::default()
++        },
++        D3D12_RESOURCE_STATE_COPY_DEST,
++    )?;
++    // SAFETY: the upload buffer is mapped whole and written inside: texel 0 the probe's bytes,
++    // texel 1 the same bytes reversed.
++    unsafe {
++        let mut data = std::ptr::null_mut();
++        upload.Map(0, None, Some(&mut data)).map_err(e("its upload buffer"))?;
++        if data.is_null() {
++            return Err("its upload buffer maps to nothing".to_owned());
++        }
++        let mut bytes = [0u8; 8];
++        bytes[..4].copy_from_slice(&pure::PROBE_BYTES);
++        let mut reversed = pure::PROBE_BYTES;
++        reversed.reverse();
++        bytes[4..].copy_from_slice(&reversed);
++        std::ptr::copy_nonoverlapping(bytes.as_ptr(), data.cast::<u8>(), bytes.len());
++        upload.Unmap(0, None);
++    }
++    // SAFETY: standalone objects on the host device, used only here; every descriptor written
++    // names a live resource of this function.
++    unsafe {
++        let root: ID3D12RootSignature = device.CreateRootSignature(0, &code).map_err(e("its root signature"))?;
++        let pipeline: ID3D12PipelineState = device
++            .CreateComputePipelineState(&D3D12_COMPUTE_PIPELINE_STATE_DESC {
++                pRootSignature: std::mem::transmute_copy(&root),
++                CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++                ..Default::default()
++            })
++            .map_err(e("its pipeline"))?;
++        let heap: ID3D12DescriptorHeap = device
++            .CreateDescriptorHeap(&D3D12_DESCRIPTOR_HEAP_DESC {
++                Type: D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
++                NumDescriptors: 2,
++                Flags: D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
++                NodeMask: 0,
++            })
++            .map_err(e("its view heap"))?;
++        let step = device.GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV) as usize;
++        let cpu = heap.GetCPUDescriptorHandleForHeapStart();
++        for (i, format) in [DXGI_FORMAT_R8G8B8A8_UINT, DXGI_FORMAT_R8G8B8A8_UNORM].into_iter().enumerate() {
++            device.CreateShaderResourceView(
++                &texture,
++                Some(&D3D12_SHADER_RESOURCE_VIEW_DESC {
++                    Format: format,
++                    ViewDimension: D3D12_SRV_DIMENSION_TEXTURE2D,
++                    Shader4ComponentMapping: D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING,
++                    Anonymous: D3D12_SHADER_RESOURCE_VIEW_DESC_0 {
++                        Texture2D: D3D12_TEX2D_SRV { MostDetailedMip: 0, MipLevels: 1, PlaneSlice: 0, ResourceMinLODClamp: 0.0 },
++                    },
++                }),
++                D3D12_CPU_DESCRIPTOR_HANDLE { ptr: cpu.ptr + i * step },
++            );
++        }
++        let queue: ID3D12CommandQueue = device
++            .CreateCommandQueue(&D3D12_COMMAND_QUEUE_DESC { Type: D3D12_COMMAND_LIST_TYPE_DIRECT, ..Default::default() })
++            .map_err(e("its queue"))?;
++        let allocator: ID3D12CommandAllocator =
++            device.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT).map_err(e("its allocator"))?;
++        let list: ID3D12GraphicsCommandList =
++            device.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, &allocator, None).map_err(e("its list"))?;
++        let fence: ID3D12Fence = device.CreateFence(0, D3D12_FENCE_FLAG_NONE).map_err(e("its fence"))?;
++        let transition = |resource: &ID3D12Resource, before: D3D12_RESOURCE_STATES, after: D3D12_RESOURCE_STATES| D3D12_RESOURCE_BARRIER {
++            Type: D3D12_RESOURCE_BARRIER_TYPE_TRANSITION,
++            Flags: D3D12_RESOURCE_BARRIER_FLAG_NONE,
++            Anonymous: D3D12_RESOURCE_BARRIER_0 {
++                Transition: std::mem::ManuallyDrop::new(D3D12_RESOURCE_TRANSITION_BARRIER {
++                    pResource: std::mem::transmute_copy(resource),
++                    Subresource: D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES,
++                    StateBefore: before,
++                    StateAfter: after,
++                }),
++            },
++        };
++        let dst = D3D12_TEXTURE_COPY_LOCATION {
++            pResource: std::mem::transmute_copy(&texture),
++            Type: D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
++            Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { SubresourceIndex: 0 },
++        };
++        let src = D3D12_TEXTURE_COPY_LOCATION {
++            pResource: std::mem::transmute_copy(&upload),
++            Type: D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT,
++            Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 {
++                PlacedFootprint: D3D12_PLACED_SUBRESOURCE_FOOTPRINT {
++                    Offset: 0,
++                    Footprint: D3D12_SUBRESOURCE_FOOTPRINT {
++                        Format: DXGI_FORMAT_R8G8B8A8_TYPELESS,
++                        Width: 2,
++                        Height: 1,
++                        Depth: 1,
++                        RowPitch: 256,
++                    },
++                },
++            },
++        };
++        list.CopyTextureRegion(&dst, 0, 0, 0, &src, None);
++        list.ResourceBarrier(&[transition(&texture, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE)]);
++        list.SetDescriptorHeaps(&[Some(heap.clone())]);
++        list.SetComputeRootSignature(&root);
++        list.SetPipelineState(&pipeline);
++        list.SetComputeRootDescriptorTable(0, heap.GetGPUDescriptorHandleForHeapStart());
++        list.SetComputeRootUnorderedAccessView(1, raw.GetGPUVirtualAddress());
++        list.Dispatch(1, 1, 1);
++        list.ResourceBarrier(&[transition(&raw, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
++        list.CopyBufferRegion(&back, 0, &raw, 0, 256);
++        list.Close().map_err(e("its list closing"))?;
++        queue.ExecuteCommandLists(&[Some(list.cast().map_err(e("its list"))?)]);
++        queue.Signal(&fence, 1).map_err(e("its signal"))?;
++        let event = CreateEventW(None, false, false, None).map_err(e("its event"))?;
++        fence.SetEventOnCompletion(1, event).map_err(e("its wait"))?;
++        let waited = WaitForSingleObject(event, 5_000);
++        // The copy locations hold their resources without a count: forgotten, not released.
++        std::mem::forget((dst, src));
++        if waited.0 != 0 || fence.GetCompletedValue() < 1 {
++            // The card may still use them: they are kept for the run, never freed.
++            std::mem::forget((queue, allocator, list, fence, heap, root, pipeline, upload, texture, raw, back));
++            return Err("its work did not finish in 5 s".to_owned());
++        }
++        let _ = CloseHandle(event);
++        let mut data = std::ptr::null_mut();
++        back.Map(0, Some(&D3D12_RANGE { Begin: 0, End: 64 }), Some(&mut data)).map_err(e("its read-back"))?;
++        if data.is_null() {
++            return Err("its read-back maps to nothing".to_owned());
++        }
++        let words = std::slice::from_raw_parts(data.cast::<u32>(), 16).to_vec();
++        back.Unmap(0, Some(&D3D12_RANGE::default()));
++        Ok(words)
++    }
++}
+diff --git a/crates/larp-gpu/src/f7twins/pure.rs b/crates/larp-gpu/src/f7twins/pure.rs
+index f0cd4bb..d3d5c95 100644
+--- a/crates/larp-gpu/src/f7twins/pure.rs
++++ b/crates/larp-gpu/src/f7twins/pure.rs
+@@ -79,6 +79,68 @@ pub(crate) fn texture_twin(format: u32, mode: Mode) -> Option<u32> {
+     }
+ }
+ 
++/// F7 (f7.44 probe): the four bytes of the probe's first texel, in red, green, blue, alpha.
++pub(crate) const PROBE_BYTES: [u8; 4] = [0, 1, 128, 255];
++
++/// F7 (f7.44 probe): its program. One texel of an `R8G8B8A8` texture, read through a float
++/// declaration from an `R8G8B8A8_UINT` view (t0) and from its `R8G8B8A8_UNORM` twin (t1), each by
++/// a load and by a point sample, its bits written raw: 16 words, in that order.
++pub(crate) const PROBE_SOURCE: &str = r#"
++#define RS "DescriptorTable(SRV(t0, numDescriptors=2)), UAV(u0), StaticSampler(s0, filter=FILTER_MIN_MAG_MIP_POINT, addressU=TEXTURE_ADDRESS_CLAMP, addressV=TEXTURE_ADDRESS_CLAMP)"
++Texture2D<float4> g_int : register(t0);
++Texture2D<float4> g_norm : register(t1);
++SamplerState g_point : register(s0);
++RWByteAddressBuffer g_raw : register(u0);
++
++[RootSignature(RS)]
++[numthreads(1, 1, 1)]
++void main() {
++    float2 uv = float2(0.25, 0.5);
++    g_raw.Store4(0, asuint(g_int.Load(int3(0, 0, 0))));
++    g_raw.Store4(16, asuint(g_int.SampleLevel(g_point, uv, 0)));
++    g_raw.Store4(32, asuint(g_norm.Load(int3(0, 0, 0))));
++    g_raw.Store4(48, asuint(g_norm.SampleLevel(g_point, uv, 0)));
++}
++"#;
++
++/// F7 (f7.44 probe): what four words read back from [`PROBE_BYTES`] are: the integers' bits as
++/// they are (what the console's texture unit hands a shader for an integer view), the integers
++/// converted to floats (0 to 255), the bytes normalized (0 to 1), or something else (its words).
++pub(crate) fn reading(words: &[u32]) -> String {
++    let bytes = PROBE_BYTES.map(u32::from);
++    if words == bytes {
++        return "the integers' bits as they are (0, 1, 128, 255 as bit patterns: tiny denormal floats, 0 where \
++                denormals are flushed)"
++            .to_owned();
++    }
++    let floats: Vec<f32> = words.iter().map(|&w| f32::from_bits(w)).collect();
++    let near = |want: [f32; 4]| floats.len() == 4 && floats.iter().zip(want).all(|(g, w)| (g - w).abs() <= 1e-3 * w.abs().max(1e-3));
++    if near(bytes.map(|b| b as f32)) {
++        return "the integers converted to floats (0.0, 1.0, 128.0, 255.0)".to_owned();
++    }
++    if near(bytes.map(|b| b as f32 / 255.0)) {
++        return "the bytes normalized (0, 0.0039, 0.502, 1.0)".to_owned();
++    }
++    let hex: Vec<String> = words.iter().map(|w| format!("{w:#010x}")).collect();
++    let shown: Vec<String> = floats.iter().map(|f| format!("{f}")).collect();
++    format!("something else: {} (as floats {})", hex.join(" "), shown.join(", "))
++}
++
++/// F7 (f7.44 probe): its line from the 16 words.
++pub(crate) fn probe_line(words: &[u32]) -> String {
++    let part = |i: usize| reading(words.get(i * 4..i * 4 + 4).unwrap_or_default());
++    format!(
++        "narrow probe (LARP_F7_FLOAT_TWINS, f7.44): one texel of bytes 0, 1, 128, 255, read by a program through a \
++         float declaration, on this driver: from an R8G8B8A8_UINT view, by a load {}; by a point sample {}; from \
++         its R8G8B8A8_UNORM twin, by a load {}; by a point sample {}. The title's material programs read such a view \
++         as a 0-to-1 value (a normal: times 2 minus 1)",
++        part(0),
++        part(1),
++        part(2),
++        part(3)
++    )
++}
++
+ /// The bit patterns the self-test moves: zero, one, five, the largest denormal, a signalling
+ /// NaN with a payload, a quiet NaN with a payload, all ones, a negative denormal.
+ pub(crate) const PATTERNS: [u32; 8] = [0, 1, 5, 0x007F_FFFF, 0x7F80_0001, 0xFFC0_0001, 0xFFFF_FFFF, 0x8000_0001];
+@@ -206,6 +268,23 @@ mod tests {
+         assert!(start_line(Mode::Narrow, true).contains("normalized twin"));
+     }
+ 
++    #[test]
++    fn f744_probe_tells_bits_conversion_and_normalizing_apart() {
++        assert!(reading(&[0, 1, 128, 255]).starts_with("the integers' bits"));
++        assert!(reading(&[0.0f32, 1.0, 128.0, 255.0].map(f32::to_bits)).starts_with("the integers converted"));
++        assert!(reading(&[0.0f32, 1.0 / 255.0, 128.0 / 255.0, 1.0].map(f32::to_bits)).starts_with("the bytes normalized"));
++        assert!(reading(&[7, 7, 7, 7]).starts_with("something else: 0x00000007"));
++        assert!(reading(&[]).starts_with("something else"));
++        let mut words = vec![0.0f32, 1.0, 128.0, 255.0].into_iter().map(f32::to_bits).collect::<Vec<_>>();
++        words.extend_from_slice(&words.clone());
++        words.extend([0.0f32, 1.0 / 255.0, 128.0 / 255.0, 1.0].map(f32::to_bits));
++        words.extend([0.0f32, 1.0 / 255.0, 128.0 / 255.0, 1.0].map(f32::to_bits));
++        let line = probe_line(&words);
++        assert!(line.contains("by a load the integers converted"), "{line}");
++        assert!(line.contains("twin, by a load the bytes normalized"), "{line}");
++        assert!(PROBE_SOURCE.contains("[RootSignature(RS)]"));
++    }
++
+     #[test]
+     fn f741_float_twins_self_test_judges_every_bit() {
+         assert!(judge(&PATTERNS, &PATTERNS).is_ok());
+-- 
+2.43.0
+
