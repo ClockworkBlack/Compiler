@@ -147,6 +147,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Checked.** 0116 sits on 0115 (1.4.30), versionCode 60. 74 of 74 tests pass in F7GraphicsRulesTest, F7GamescopeRulesTest (new: `build10KeepsThePipelines`) and F7GameModeRulesTest, compiled with the rule files they use. Build 10's two packages were checked against the release's `SHA256SUMS`; each `d3d12core.dll` holds `F7: build 3.2-f7host10` and `VKD3D_F7_OVERRIDE_DIR`, and the x64 one carries build 5's number. Nothing has run on the phone.
 
+**Built (19 Dec, run 136).** `GameNative-F7-8d7b6dc-app-modern-release.apk` (1.4.31, `app.gamenative.f7`), 169,886,195 bytes, SHA-256 `ffc90ca5feb1af1ddd2e186c905f15b5783de987fbed01c391e5f0e1413d67ba`, matching the hand-over's `SHA256SUMS` (on `refs/builds/gamenative-f7`, commit `dbd4c204`, two parts). Checked: the manifest's version and package, a v2 signing block, and the app's code holds `VKD3D_F7_OVERRIDE_DIR`, `VKD3D_F7_OVERRIDE_HASHES`, both `d3d12core.dll` keys and build 10's x64 SHA-256. Handed to the owner; not yet run on the phone. Install it over 1.4.30; never uninstall first (that deletes the containers).
+
 ## VKD3D-Proton build 9, a dump of only the programs named, version 1.4.30: patch 0115 (19 Dec 2026)
 
 **Why.** The speckle work needs the SPIR-V of a few of the title's programs. `VKD3D_SHADER_DUMP_PATH` dumps every program and translates every one again. In the 03:06 UTC run of 19 Dec that made pipeline creation about 200 times slower, and the title crashed at world entry (the gpu session's reading) [F7]. VKD3D-Proton build 9 (`kit/vkd3d`, run 41) dumps only the programs named. Without this patch the app puts build 7 back at every start, so build 9 could not be used.
