@@ -690,6 +690,20 @@
    "expect": "A single-size wave has twice the registers per thread, so the spills shrink or vanish and waves rise; wrong if ir3 already falls back to single size when the double one spills (then the lever is register allocation)",
    "next": "Answered from the F7 Turnip source (ir3_ra.c, ir3_ra.h) [doc]: the 48-register cap is the ISA's (r0 to r47, RA_FULL_SIZE = 48 vec4 a thread) at either wave size; wave size only sets how many waves fit, and lowers the cap only when a program demands 128-wide. So 64-wide cannot cut these spills. Left: ir3's pre-RA scheduling (modest, unmeasured), half precision (a colour risk, after the colour work), or running them less often",
    "updated": "2026-12-19T06:20Z"
+  },
+  {
+   "id": "pace.mesh-compact-off",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 2,
+   "title": "After runs 2 and 3: the same runner (f7.34), app, driver and every variable as run 3, with LARP_F7_MESH_COMPACT taken out; cool start, unplugged; a warm-up first if the runner says the switch re-keys the warm manifest",
+   "evidence": [
+    "MRD137"
+   ],
+   "expect": "Mesh emulation falls from about 220 ms a world frame by up to the 74 ms of compaction, less any rise in raster (48 ms now); judged on the per-minute world fps and frame interval, not card time alone (compaction may save memory). Wrong if the world gets slower: then compaction pays for itself",
+   "next": "Agreed by fps (17:49 UTC); waiting on the runner's answer on the warm manifest and on runs 2 and 3",
+   "updated": "2026-12-19T16:32Z"
   }
  ]
 }
