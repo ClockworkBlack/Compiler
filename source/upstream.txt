@@ -1,0 +1,1 @@
+16ff748bd71a8662ac993fdf66f79370357608c4 Fri Dec 4 12:20:09 2026 +0100 vkd3d: Treat CACHED_BIT as an optional type flag too.

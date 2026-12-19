@@ -1,0 +1,252 @@
+From d23d2434efd884661f75888b6a21c945cd89438d Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 04:45:00 +0000
+Subject: [PATCH] F7: build 10: override only the programs in
+ VKD3D_F7_OVERRIDE_DIR, and translate only them again
+
+VKD3D_SHADER_OVERRIDE turns on pipeline_library_ignore_spirv for every program, as VKD3D_SHADER_DUMP_PATH does,
+which made pipeline creation about 200 times slower on the Fold 7 (19 Dec 03:06 UTC run). VKD3D_F7_OVERRIDE_DIR
+names a folder of replacement SPIR-V, each file named <16-digit hash>.spv (the dump's names); the programs found
+there, or those VKD3D_F7_OVERRIDE_HASHES names if it is set, skip the pipeline library's SPIR-V and take the file.
+Every other program loads as before. One ERR line at start lists them, and one per override taken
+("F7: override <hash> (.spv, N bytes)"); a file missing or under 16 bytes logs an ERR line and the translation is
+used. Build line 3.2-f7host10.
+---
+ include/vkd3d_shader.h                |   6 ++
+ libs/vkd3d-shader/vkd3d_shader_main.c | 137 ++++++++++++++++++++++++++
+ libs/vkd3d/device.c                   |   2 +-
+ libs/vkd3d/state.c                    |   8 +-
+ 4 files changed, 148 insertions(+), 5 deletions(-)
+
+diff --git a/include/vkd3d_shader.h b/include/vkd3d_shader.h
+index 7c7d716e..42e43f51 100644
+--- a/include/vkd3d_shader.h
++++ b/include/vkd3d_shader.h
+@@ -129,6 +129,12 @@ vkd3d_shader_hash_t vkd3d_shader_hash(const struct vkd3d_shader_code *shader);
+ /* F7 (build 9): VKD3D_F7_DUMP_HASHES names programs to dump and translate again. */
+ bool vkd3d_shader_f7_dump_wanted(vkd3d_shader_hash_t hash);
+ bool vkd3d_shader_f7_dump_active(void);
++/* F7 (build 10): VKD3D_F7_OVERRIDE_DIR (and VKD3D_F7_OVERRIDE_HASHES) names programs to replace and translate again. */
++bool vkd3d_shader_f7_override_wanted(vkd3d_shader_hash_t hash);
++bool vkd3d_shader_f7_override_active(void);
++/* Dumped or overridden: such a program skips the pipeline library's SPIR-V. */
++bool vkd3d_shader_f7_retranslate_wanted(vkd3d_shader_hash_t hash);
++bool vkd3d_shader_f7_retranslate_active(void);
+ 
+ enum vkd3d_shader_descriptor_type
+ {
+diff --git a/libs/vkd3d-shader/vkd3d_shader_main.c b/libs/vkd3d-shader/vkd3d_shader_main.c
+index e363f6bb..c6f4226d 100644
+--- a/libs/vkd3d-shader/vkd3d_shader_main.c
++++ b/libs/vkd3d-shader/vkd3d_shader_main.c
+@@ -26,6 +26,7 @@
+ 
+ #include <stdio.h>
+ #include <inttypes.h>
++#include <dirent.h>
+ 
+ #include "spirv/unified1/spirv.h"
+ 
+@@ -124,6 +125,129 @@ static void vkd3d_f7_dump_named(vkd3d_shader_hash_t hash, const void *data, size
+     }
+ }
+ 
++/* F7 (build 10): VKD3D_SHADER_OVERRIDE turns on pipeline_library_ignore_spirv
++ * for every program, as VKD3D_SHADER_DUMP_PATH does, so every program is
++ * translated again. VKD3D_F7_OVERRIDE_DIR names a folder of replacement
++ * SPIR-V, each named <16-digit hash>.spv; only the programs found there (or
++ * those VKD3D_F7_OVERRIDE_HASHES names, if it is set) are translated again
++ * and take the file; everything else still loads from the pipeline library. */
++#define VKD3D_F7_OVERRIDE_MAX 64
++static vkd3d_shader_hash_t vkd3d_f7_override_list[VKD3D_F7_OVERRIDE_MAX];
++static unsigned int vkd3d_f7_override_count;
++static char vkd3d_f7_override_dir[VKD3D_PATH_MAX];
++static bool vkd3d_f7_override_from_hashes;
++static pthread_once_t vkd3d_f7_override_once = PTHREAD_ONCE_INIT;
++
++static bool vkd3d_f7_parse_hash_name(const char *name, vkd3d_shader_hash_t *hash)
++{
++    unsigned int i;
++    char *end;
++
++    for (i = 0; i < 16; i++)
++        if (!((name[i] >= '0' && name[i] <= '9') || (name[i] >= 'a' && name[i] <= 'f') ||
++                (name[i] >= 'A' && name[i] <= 'F')))
++            return false;
++    if (strcmp(name + 16, ".spv") && strcmp(name + 16, ".SPV"))
++        return false;
++    *hash = strtoull(name, &end, 16);
++    return end == name + 16;
++}
++
++static void vkd3d_f7_override_add(vkd3d_shader_hash_t hash)
++{
++    unsigned int i;
++
++    for (i = 0; i < vkd3d_f7_override_count; i++)
++        if (vkd3d_f7_override_list[i] == hash)
++            return;
++    if (vkd3d_f7_override_count < VKD3D_F7_OVERRIDE_MAX)
++        vkd3d_f7_override_list[vkd3d_f7_override_count++] = hash;
++}
++
++static void vkd3d_f7_override_init(void)
++{
++    char list[4096], names[1100];
++    struct dirent *entry;
++    vkd3d_shader_hash_t hash;
++    unsigned int i;
++    size_t len;
++    const char *p;
++    char *end;
++    DIR *dir;
++
++    if (!vkd3d_get_env_var("VKD3D_F7_OVERRIDE_DIR", vkd3d_f7_override_dir, sizeof(vkd3d_f7_override_dir)))
++        return;
++
++    if (vkd3d_get_env_var("VKD3D_F7_OVERRIDE_HASHES", list, sizeof(list)))
++    {
++        vkd3d_f7_override_from_hashes = true;
++        for (p = list; *p && vkd3d_f7_override_count < VKD3D_F7_OVERRIDE_MAX; )
++        {
++            while (*p == ',' || *p == ' ' || *p == ';')
++                p++;
++            if (!*p)
++                break;
++            hash = strtoull(p, &end, 16);
++            if (end == p)
++            {
++                ERR("F7: VKD3D_F7_OVERRIDE_HASHES: cannot read '%s'.\n", p);
++                break;
++            }
++            vkd3d_f7_override_add(hash);
++            p = end;
++        }
++    }
++    else if ((dir = opendir(vkd3d_f7_override_dir)))
++    {
++        while ((entry = readdir(dir)))
++        {
++            if (strlen(entry->d_name) == 20 && vkd3d_f7_parse_hash_name(entry->d_name, &hash))
++                vkd3d_f7_override_add(hash);
++        }
++        closedir(dir);
++    }
++    else
++    {
++        ERR("F7: VKD3D_F7_OVERRIDE_DIR: cannot open %s; nothing is overridden.\n", vkd3d_f7_override_dir);
++        return;
++    }
++
++    names[0] = 0;
++    for (i = 0, len = 0; i < vkd3d_f7_override_count && len + 18 < sizeof(names); i++)
++        len += snprintf(names + len, sizeof(names) - len, "%s%016"PRIx64, i ? " " : "", vkd3d_f7_override_list[i]);
++    ERR("F7: overriding %u named programs from %s (%s); only they are translated again: %s.\n",
++            vkd3d_f7_override_count, vkd3d_f7_override_dir,
++            vkd3d_f7_override_from_hashes ? "VKD3D_F7_OVERRIDE_HASHES" : "the folder's <hash>.spv files",
++            vkd3d_f7_override_count ? names : "none");
++}
++
++bool vkd3d_shader_f7_override_wanted(vkd3d_shader_hash_t hash)
++{
++    unsigned int i;
++
++    pthread_once(&vkd3d_f7_override_once, vkd3d_f7_override_init);
++    for (i = 0; i < vkd3d_f7_override_count; i++)
++        if (vkd3d_f7_override_list[i] == hash)
++            return true;
++    return false;
++}
++
++bool vkd3d_shader_f7_override_active(void)
++{
++    pthread_once(&vkd3d_f7_override_once, vkd3d_f7_override_init);
++    return vkd3d_f7_override_count != 0;
++}
++
++bool vkd3d_shader_f7_retranslate_active(void)
++{
++    return vkd3d_shader_f7_dump_active() || vkd3d_shader_f7_override_active();
++}
++
++bool vkd3d_shader_f7_retranslate_wanted(vkd3d_shader_hash_t hash)
++{
++    return vkd3d_shader_f7_dump_wanted(hash) || vkd3d_shader_f7_override_wanted(hash);
++}
++
+ static bool vkd3d_shader_replace_path(const char *filename, vkd3d_shader_hash_t hash, const void **data, size_t *size)
+ {
+     void *buffer = NULL;
+@@ -166,6 +290,19 @@ bool vkd3d_shader_replace(vkd3d_shader_hash_t hash, const void **data, size_t *s
+     char path[VKD3D_PATH_MAX];
+     char filename[1024];
+ 
++    if (vkd3d_shader_f7_override_wanted(hash))
++    {
++        snprintf(filename, ARRAY_SIZE(filename), "%s/%016"PRIx64".spv", vkd3d_f7_override_dir, hash);
++        if (vkd3d_shader_replace_path(filename, hash, data, size))
++        {
++            ERR("F7: override %016"PRIx64" (.spv, %zu bytes) from %s.\n", hash, *size, vkd3d_f7_override_dir);
++            return true;
++        }
++        ERR("F7: override %016"PRIx64": cannot read %s (missing, or under 16 bytes); the translation is used.\n",
++                hash, filename);
++        return false;
++    }
++
+     if (!enabled)
+         return false;
+ 
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index 8ad19b4e..2e690006 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -10463,7 +10463,7 @@ static void d3d12_device_f7_ray_query_policy(struct d3d12_device *device)
+         device->workarounds.quirks.global_quirks |= VKD3D_SHADER_QUIRK_STUB_RAY_QUERY;
+ 
+     /* F7 build 4: at ERR, as GameNative runs VKD3D-Proton at VKD3D_DEBUG=err and an INFO line never shows. */
+-    ERR("F7: build 3.2-f7host9, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
++    ERR("F7: build 3.2-f7host10, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
+             device->d3d12_caps.options7.MeshShaderTier,
+             device->device_info.mesh_shader_features.meshShader ? 1u : 0u,
+             device->device_info.mesh_shader_features.taskShader ? 1u : 0u,
+diff --git a/libs/vkd3d/state.c b/libs/vkd3d/state.c
+index 1dc3cc15..d51c9262 100644
+--- a/libs/vkd3d/state.c
++++ b/libs/vkd3d/state.c
+@@ -3035,12 +3035,12 @@ static bool vkd3d_f7_dump_wanted_bytecode(const D3D12_SHADER_BYTECODE *code)
+ {
+     struct vkd3d_shader_code dxbc;
+ 
+-    if (!code->pShaderBytecode || !code->BytecodeLength || !vkd3d_shader_f7_dump_active())
++    if (!code->pShaderBytecode || !code->BytecodeLength || !vkd3d_shader_f7_retranslate_active())
+         return false;
+     memset(&dxbc, 0, sizeof(dxbc));
+     dxbc.code = code->pShaderBytecode;
+     dxbc.size = code->BytecodeLength;
+-    return vkd3d_shader_f7_dump_wanted(vkd3d_shader_hash(&dxbc));
++    return vkd3d_shader_f7_retranslate_wanted(vkd3d_shader_hash(&dxbc));
+ }
+ 
+ static HRESULT vkd3d_load_spirv_from_cached_state(struct d3d12_device *device,
+@@ -3811,7 +3811,7 @@ static HRESULT d3d12_pipeline_state_init_compute(struct d3d12_pipeline_state *st
+     shader_interface.flags |= vkd3d_descriptor_debug_get_shader_interface_flags(
+             device->descriptor_qa_global_info, desc->cs.pShaderBytecode, desc->cs.BytecodeLength);
+ 
+-    /* F7 (build 9): a program named in VKD3D_F7_DUMP_HASHES is translated again, so it is dumped. */
++    /* F7 (builds 9, 10): a program named in VKD3D_F7_DUMP_HASHES or VKD3D_F7_OVERRIDE_DIR is translated again, so it is dumped or replaced. */
+     if (!vkd3d_f7_dump_wanted_bytecode(&desc->cs))
+         vkd3d_load_spirv_from_cached_state(device, cached_pso,
+                 VK_SHADER_STAGE_COMPUTE_BIT, &state->compute.code,
+@@ -5047,7 +5047,7 @@ static void d3d12_pipeline_state_graphics_load_spirv_from_cached_state(
+     struct d3d12_graphics_pipeline_state *graphics = &state->graphics;
+     unsigned int i, j;
+ 
+-    /* F7 (build 9): if a stage is named in VKD3D_F7_DUMP_HASHES, translate them all again, so it is dumped. */
++    /* F7 (builds 9, 10): if a stage is named for a dump or an override, translate them all again. */
+     for (i = 0; i < graphics->stage_count; i++)
+         if (vkd3d_f7_dump_wanted_bytecode(&graphics->cached_desc.bytecode[i]))
+             return;
+-- 
+2.43.0
+
