@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T16:32Z",
+ "updated": "2026-12-19T19:50Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -721,7 +721,7 @@
     "MRD138"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time",
+   "next": "Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan",
    "updated": "2026-12-19T19:35Z"
   },
   {
@@ -773,7 +773,7 @@
   {
    "id": "other.uint-places-arm",
    "kind": "run",
-   "status": "open",
+   "status": "out",
    "owner": "owner",
    "order": 3,
    "title": "f7.39's warm-up session (13+ min in the world, the phase plan running) carries gpu's buffer arm: LARP_F7_UINT_PLACES set to gpu's 39 buffer places (Codebreakers notes/uint-places-f738.txt) in place of the 3-place value; screenshots at run 3's places",
@@ -782,8 +782,22 @@
     "MRL90"
    ],
    "expect": "On the Adreno 830 a float-declared read or write of an integer view converts the number instead of moving its bits (gpu, from Turnip's source and the runner's f7.20 measurement). With the 39 buffer places read as integers the decal streaks and the meshlet culling change; the haze does not (its volumes are textures, which need code); the speckle is judged by speckle.gather-replace. Wrong if the streaks look as in run 3",
-   "next": "gpu agreed (19:21). From the runner's source (gpu's reading): LARP_F7_UINT_PLACES's value is in the global shader-cache hash and the warm manifest's identity, so a change re-translates every program and voids the manifest: the warm-up will be a cold translation (a long first load, expect more heat), the phase session must carry the exact same 840-character string, and if the arm harms the picture the phase session becomes a warm-up again (fallback: warm-up + phase). Asked the runner to key f7.39's automatic places and images per program and keep them off by default",
+   "next": "Out for the next run (19:50, gpu, from the runner's source: the owner wants no shader or pipeline rebuild, and LARP_F7_UINT_PLACES's value is in every translation's cache key, so the 39-place list re-translates everything). The next run keeps run 3's exact value from its launch trace: 75b2d419d73bf6e6:1+8,7f29f243f0128590:1+8,00e6aef268b1ef81:1+8. The buffer and texture places go instead to gpu's runtime-only 'float twins' (asked of the runner as f7.41); the 7 places with 8-bit or stencil views still need a translator change and one full warm-up",
    "updated": "2026-12-19T19:35Z"
+  },
+  {
+   "id": "other.no-rebuild",
+   "kind": "rule",
+   "status": "open",
+   "owner": "driver",
+   "order": 1,
+   "title": "The next run gathers the data and fixes the graphics with no shader or pipeline rebuild (the owner, via gpu, 19:50). The run sheet holds until the runner answers which phase levers make new pipelines and whether f7.41 (f7.39 + float twins) is built",
+   "evidence": [
+    "MRD139",
+    "MRD140"
+   ],
+   "expect": "Translations come from the cache as in runs 2 and 3 (6,897 and 6 made afresh; 6,749 and 2 made afresh), and only a new exe's warm manifest is rebuilt, which run 2 showed costs nothing at the world load. Wrong if the runner logs a re-translation of thousands of programs: then a variable in the translation key changed",
+   "next": "Sheet rules (gpu's reading of shader_cache.rs): every translation-key variable exactly as in run 3, LARP_F7_UINT_PLACES at its 3-place value, STORE_GUARD and MISS_WALKS unchanged, no VIEW_CLASS; runtime-only and free: FRAME_GRAPH, PHASES, DROP_PROGRAMS, COLOUR_CENSUS, VIEW_MISMATCH, CARD_TIMES, GPU_TIMES, PROGRAM_INFO, BIND_VA. Gather-replace makes exactly one new pipeline (the replacement); the owner decides whether it rides along"
   }
  ]
 }
