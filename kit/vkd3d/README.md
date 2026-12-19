@@ -161,6 +161,8 @@ A new release under another tag needs a new patch to the app's pins.
 - **Checked.** The three changed files compile without a warning under VKD3D-Proton's own flags (`-Wall -Wextra -Wdeclaration-after-statement`). The override code, run alone with a folder of test files, listed the right hashes, took the named file, left other programs alone, and fell back on a file under 16 bytes [other: this container].
 - **The cache.** A replaced program is not stored in VKD3D-Proton's cache (`cache.c` skips `META_FLAG_REPLACED`), and its SPIR-V differs, so Turnip compiles it once and keeps it under its own key; every other pipeline keeps its blob [inferred from the code].
 
+**Published (run 44, 19 Dec):** prerelease `f7-vkd3d-v3.2-f7host10-9330-run44`. Both packages were downloaded and checked (`sha256sum -c`): x64 `vkd3d-proton-3.2-f7host10-x64-9330.wcp` `bc5680ad660d84fe1638fd898879f9cdb2abd199afe68cbe12db98d17b64e330`, ARM64X `661ff702bcbbae0d07d3273b9729daef91862852031a7479d645600707908b13`. Each `d3d12core.dll` holds `F7: build 3.2-f7host10`, `VKD3D_F7_OVERRIDE_DIR` and `VKD3D_F7_DUMP_HASHES`, and the x64 one carries build 5's number (seven `movabs $0x103f65795a857990`). `d3d12core.dll`'s SHA-256 begins x64 `439b2fe63be4f944`, ARM64X `syswow64` `0031d498ab527e39`; app 1.4.31 (patch 0116) keys them as build 5's. Run 43, a push build with the default label, was cancelled. Not yet run on the phone.
+
 ## Build 9: dump only the programs named (19 Dec 2026)
 
 `patches-3.2/0008`, on top of 0001–0007 (build 8, the barycentric key change, was never published and is not in it). Version `3.2-f7host9`, versionCode 9329, the same pinned `vkd3d_build` as builds 5–7, so the saved pipelines stay.
