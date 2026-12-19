@@ -720,8 +720,8 @@
     "MRD138"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "fps's ONEPASS patch is with the runner (fps calls it 0088, a number the runner's frame-graph patch also uses: to be renumbered); f7.37 (run 128) carries SCANLESS and INDEXED only",
-   "updated": "2026-12-19T18:45Z"
+   "next": "ONEPASS is runner patch 0089 (rebased on f7.37, in review), so E and F wait for the build after f7.37; B and C are not run on f7.37 meanwhile, to spare the owner's cool starts. Every arm is judged on one measure, the one the runner names (LARP_F7_GPU_TIMES or the world-only card-time line); compaction was 25 to 29 % of the mesh emulation's time in run 2",
+   "updated": "2026-12-19T18:47Z"
   },
   {
    "id": "other.frame-graph-run",
