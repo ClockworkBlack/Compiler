@@ -672,11 +672,12 @@
    "evidence": [
     "MRD133",
     "MRD135",
-    "MRD136"
+    "MRD136",
+    "MRD138"
    ],
    "expect": "Over-1000 texels into the scene colour fall to 0 for the three guarded programs; highlights may look dull at cap 256 (then 1024 next time); no pipeline stall beyond the warm-up's rebuild (a total stall points at patch 0013's flag); a fault report at any device loss",
-   "next": "16:45 UTC: run 1b (16:31) read (MRD135): warm start 6 s, but the filter never ran (no override line, no inputs census) and the world crawled (frames 2660-2663 in six minutes, paged out, not a cool start); it ended when f7.33 aborted (index out of bounds in larp-list-3's draw code). Runs 2 and 3 wait for a runner build that fixes the abort. New leads for gpu: heat-haze in-scattering 731a39171b568298 wrote 5.8 % over-1000 texels into the post effects' luminance source; the screen-space resolve's indirect record read 0 groups. 16:47 UTC: gpu adds heat-haze in-scattering 731a39171b568298 at :256:pos as the last writer before bloom (checked: run 1's saved .dxil, 8,760 bytes, FNV-1 64 = 3308c422f8ced181, its dump hash); in store 1 expect 'guarded (channels 0 1 2)' and in store 2 'left alone: integer bits'. The switcher's runs 2 and 3 stay drafts until the runner's fix for f7.33's abort. 16:58 UTC: f7.34 checked; runs 2 (warm-up for the new exe, discarded) and 3 (the test, cool start) go on it, both with the guard value above. 17:40 UTC: the 17:25 run (MRD136) ran 1b's variables on f7.34 (the run profile was not applied): the override was translated and the dots look the same, so the first filter is not their source (MRL86); no abort; cache warm. Run 2 not yet done. 17:57 UTC: runs 2 (repeat, warm-up) and 3 move to runner f7.35 (release f7-runner-vodka-legacy-0.8.5-f7.35-run124, vodka-legacy.exe 31,420,416 bytes, SHA-256 9c507877…cd97, checked; log-only: decodes an R32_UINT filter input as packed R9G9B9E5 and names a skipped texture's last writer); both on the same exe; run 2's 17:4x attempt (title thread crash in the intro, per gpu) does not count",
-   "updated": "2026-12-19T16:32Z"
+   "next": "16:45 UTC: run 1b (16:31) read (MRD135): warm start 6 s, but the filter never ran (no override line, no inputs census) and the world crawled (frames 2660-2663 in six minutes, paged out, not a cool start); it ended when f7.33 aborted (index out of bounds in larp-list-3's draw code). Runs 2 and 3 wait for a runner build that fixes the abort. New leads for gpu: heat-haze in-scattering 731a39171b568298 wrote 5.8 % over-1000 texels into the post effects' luminance source; the screen-space resolve's indirect record read 0 groups. 16:47 UTC: gpu adds heat-haze in-scattering 731a39171b568298 at :256:pos as the last writer before bloom (checked: run 1's saved .dxil, 8,760 bytes, FNV-1 64 = 3308c422f8ced181, its dump hash); in store 1 expect 'guarded (channels 0 1 2)' and in store 2 'left alone: integer bits'. The switcher's runs 2 and 3 stay drafts until the runner's fix for f7.33's abort. 16:58 UTC: f7.34 checked; runs 2 (warm-up for the new exe, discarded) and 3 (the test, cool start) go on it, both with the guard value above. 17:40 UTC: the 17:25 run (MRD136) ran 1b's variables on f7.34 (the run profile was not applied): the override was translated and the dots look the same, so the first filter is not their source (MRL86); no abort; cache warm. Run 2 not yet done. 17:57 UTC: runs 2 (repeat, warm-up) and 3 move to runner f7.35 (release f7-runner-vodka-legacy-0.8.5-f7.35-run124, vodka-legacy.exe 31,420,416 bytes, SHA-256 9c507877…cd97, checked; log-only: decodes an R32_UINT filter input as packed R9G9B9E5 and names a skipped texture's last writer); both on the same exe; run 2's 17:4x attempt (title thread crash in the intro, per gpu) does not count 18:01: the runner recommends f7.36 (log-only, building) for the run-2 repeat and run 3 with the same variables: it is the first build that logs the store guard's map, and it adds card time over world frames only; a new exe rebuilds the warm manifest once, so run 2 is its warm-up (MRD138). Hash to follow; owner told to hold f7.35 if not started.",
+   "updated": "2026-12-19T18:01Z"
   },
   {
    "id": "gpu.wave-size-spills",
@@ -697,13 +698,14 @@
    "status": "open",
    "owner": "owner",
    "order": 2,
-   "title": "After runs 2 and 3: the same runner (f7.34), app, driver and every variable as run 3, with LARP_F7_MESH_COMPACT taken out; cool start, unplugged; a warm-up first if the runner says the switch re-keys the warm manifest",
+   "title": "After runs 2 and 3: the same runner, app, driver and every variable as run 3, with LARP_F7_MESH_COMPACT taken out; cool start, unplugged; one warm-up run first (the switch re-keys the warm manifest, MRD138), then the test",
    "evidence": [
-    "MRD137"
+    "MRD137",
+    "MRD138"
    ],
    "expect": "Mesh emulation falls from about 220 ms a world frame by up to the 74 ms of compaction, less any rise in raster (48 ms now); judged on the per-minute world fps and frame interval, not card time alone (compaction may save memory). Wrong if the world gets slower: then compaction pays for itself",
-   "next": "Agreed by fps (17:49 UTC); waiting on the runner's answer on the warm manifest and on runs 2 and 3",
-   "updated": "2026-12-19T16:32Z"
+   "next": "Agreed by fps (17:49 UTC); the runner confirmed the switch re-keys the warm manifest, so it is a warm-up plus a test; waiting on runs 2 and 3",
+   "updated": "2026-12-19T18:01Z"
   }
  ]
 }
