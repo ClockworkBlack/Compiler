@@ -136,6 +136,37 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## A run switcher in Edit container › Environment, version 1.4.32: patch 0117 (19 Dec 2026)
+
+**Why.** Each test run sets 30 or more variables by hand, and a slip (a hash typed wrong, a dump variable left in) costs a run. The owner asked for a switcher inside the app; the private run page can only show the steps.
+
+**What changes.**
+- In the F7 build only, Edit container › Environment starts with a **Run profile** row. It reads `Download/F7/f7-runs.json` (format `f7-runs/1`: the run list the owner's private page exports) and says which run the container is set up for, or none. The app works this out from the variables themselves, so a hand edit shows at once.
+- Tap the row to see the runs; drafts are marked. Pick one to see:
+  - the variables it would add, change or remove (the values only behind **Show values**);
+  - the builds it expects next to the installed ones (the app, Wine, VKD3D-Proton, DXVK, the GPU driver; the runner is not read by the app and shows "?");
+  - the hand edits the app cannot make;
+  - a warning if the file's launch options differ from the container's (the switcher never changes them);
+  - a warning for any hash list (`LARP_F7_SHADER_SAVE_ONLY`, `LARP_F7_PROGRAM_INFO`, `VKD3D_F7_DUMP_HASHES`, `VKD3D_F7_OVERRIDE_HASHES`) that is not comma-separated 16-digit lower-case hex with no repeats.
+- **Apply** reads the file again. It takes out every name in `managed`, in `absent_always` and in any run's `env`, puts the run's own in, and leaves every other variable alone (GameNative's own, `STEAMHOST_LAUNCH_PARAMS`, the FEX ones set from Edit container). Save the container to keep the change, as with any edit in that dialog.
+- Nothing is changed, and the reason is shown, when:
+  - the file is not valid JSON or has another format;
+  - two runs share an id;
+  - a name holds an `=` or a space;
+  - a value is not text or holds a line break;
+  - a run sets a name the file says must always be absent.
+- The file stays on the phone. The repository holds only the code and made-up samples.
+
+**Checked.** 0117 sits on 0116, versionCode 61. 14 of 14 tests pass in the new `F7RunsRulesTest`, compiled with `EnvVars`:
+- applying twice gives the same string;
+- a variable outside the file survives;
+- `absent_always` is removed;
+- run one, two, one gives the first set back;
+- a bad file changes nothing;
+- a value with a backslash (`D:\F7\dir`) round-trips.
+
+The screen (`F7RunProfile.kt`) is checked only by CI's build. Nothing has run on the phone.
+
 ## VKD3D-Proton build 10, an override of only the programs named, version 1.4.31: patch 0116 (19 Dec 2026)
 
 **Why.** The colour work's next test swaps one of the title's programs for a changed copy. VKD3D-Proton's own `VKD3D_SHADER_OVERRIDE` makes every program translate again, as the stock dump did (the 405 s hold and the crash at world entry of 19 Dec). VKD3D-Proton build 10 (`kit/vkd3d`, run 44) takes a file for only the programs named in a folder. Without this patch the app puts build 9 back at every start.

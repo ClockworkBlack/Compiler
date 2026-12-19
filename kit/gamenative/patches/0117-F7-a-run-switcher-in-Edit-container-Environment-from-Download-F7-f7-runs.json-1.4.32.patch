@@ -1,0 +1,661 @@
+From 6f1018b006008a8f0da560b33777003e41aac90e Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 15:55:00 +0000
+Subject: [PATCH] F7: a run switcher in Edit container > Environment, from
+ Download/F7/f7-runs.json (1.4.32)
+
+---
+ app/build.gradle.kts                          |   4 +-
+ .../java/app/gamenative/f7/F7RunsRules.kt     | 205 ++++++++++++++++
+ .../ui/component/dialog/EnvironmentTab.kt     |   2 +
+ .../ui/component/dialog/F7RunProfile.kt       | 227 ++++++++++++++++++
+ .../java/app/gamenative/f7/F7RunsRulesTest.kt | 163 +++++++++++++
+ 5 files changed, 599 insertions(+), 2 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7RunsRules.kt
+ create mode 100644 app/src/main/java/app/gamenative/ui/component/dialog/F7RunProfile.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7RunsRulesTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index fcf3776..64c11b5 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 60
+-        versionName = "1.4.31"
++        versionCode = 61
++        versionName = "1.4.32"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7RunsRules.kt b/app/src/main/java/app/gamenative/f7/F7RunsRules.kt
+new file mode 100644
+index 0000000..598916a
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7RunsRules.kt
+@@ -0,0 +1,205 @@
++package app.gamenative.f7
++
++import com.winlator.core.envvars.EnvVars
++import org.json.JSONArray
++import org.json.JSONException
++import org.json.JSONObject
++
++/**
++ * The run switcher's rules (Edit container › Environment › Run profile, F7 build only): no Android in here, so the
++ * JVM tests cover all of it.
++ *
++ * The owner keeps a list of runs in Download/F7/f7-runs.json (format "f7-runs/1"): for each run, the variables it
++ * sets, the builds it expects and hand edits the app cannot make. Picking a run rewrites only the variables the file
++ * manages: every name in "managed", in "absent_always" and in any run's "env" is taken out, then the run's own are
++ * put in. Every other variable (GameNative's own, STEAMHOST_LAUNCH_PARAMS, the FEX_* set from Edit container) is left
++ * as it was. The whole file is read and the new string built before anything is written; a bad file changes nothing.
++ * Which run a container is set up for is worked out from its variables, not stored, so a hand edit shows at once.
++ */
++object F7RunsRules {
++    const val FORMAT = "f7-runs/1"
++    const val FILE_NAME = "f7-runs.json"
++
++    /** Lists of 16-digit program hashes the runner and VKD3D-Proton F7 read; a slip in one is silent on the phone. */
++    val HASH_LISTS = listOf(
++        "LARP_F7_SHADER_SAVE_ONLY", "LARP_F7_PROGRAM_INFO", "VKD3D_F7_DUMP_HASHES", "VKD3D_F7_OVERRIDE_HASHES",
++    )
++
++    data class Run(
++        val id: String,
++        val name: String,
++        val short: String,
++        val draft: Boolean,
++        val builds: Map<String, String>,
++        val env: Map<String, String>,
++        val files: List<String>,
++    )
++
++    data class RunsFile(
++        val updated: String,
++        val launch: String?,
++        val managed: List<String>,
++        val absentAlways: List<String>,
++        val runs: List<Run>,
++    ) {
++        /** Every name a pick may change: managed, absent_always and each run's own, so run A, B, A gives A back. */
++        val owned: Set<String> by lazy {
++            LinkedHashSet<String>().apply {
++                addAll(managed); addAll(absentAlways); runs.forEach { addAll(it.env.keys) }
++            }
++        }
++
++        fun run(id: String): Run? = runs.firstOrNull { it.id == id }
++    }
++
++    sealed class Parsed {
++        data class Ok(val file: RunsFile, val notes: List<String>) : Parsed()
++        data class Bad(val why: String) : Parsed()
++    }
++
++    enum class Kind { ADD, CHANGE, REMOVE }
++
++    data class Change(val name: String, val kind: Kind, val old: String?, val new: String?)
++
++    fun parse(text: String): Parsed = try {
++        parseOrThrow(text)
++    } catch (e: JSONException) {
++        Parsed.Bad("The file is not valid JSON: ${e.message}")
++    } catch (e: BadFile) {
++        Parsed.Bad(e.message ?: "The file is not usable.")
++    }
++
++    private class BadFile(message: String) : Exception(message)
++
++    private fun parseOrThrow(text: String): Parsed {
++        val root = JSONObject(text)
++        val format = root.optString("format", "")
++        if (format != FORMAT) throw BadFile("The file's format is \"$format\"; this app reads \"$FORMAT\".")
++        val notes = mutableListOf<String>()
++        val managed = names(root.optJSONArray("managed"), "managed")
++        val absent = names(root.optJSONArray("absent_always"), "absent_always")
++        val runsJson = root.optJSONArray("runs") ?: throw BadFile("The file has no \"runs\" list.")
++        val runs = mutableListOf<Run>()
++        val ids = HashSet<String>()
++        for (i in 0 until runsJson.length()) {
++            val r = runsJson.optJSONObject(i) ?: throw BadFile("Run ${i + 1} is not an object.")
++            val id = r.optString("id", "").trim()
++            if (id.isEmpty()) throw BadFile("Run ${i + 1} has no id.")
++            if (!ids.add(id)) throw BadFile("Two runs have the id \"$id\".")
++            val env = LinkedHashMap<String, String>()
++            val envJson = r.optJSONObject("env") ?: JSONObject()
++            for (name in envJson.keys()) {
++                checkName(name, "run \"$id\"")
++                val value = envJson.get(name)
++                if (value !is String) throw BadFile("In run \"$id\", $name's value is not text (put it in quotes).")
++                if (value.contains('\n') || value.contains('\r')) throw BadFile("In run \"$id\", $name's value has a line break.")
++                if (name in absent) throw BadFile("Run \"$id\" sets $name, which the file says must always be absent.")
++                env[name] = value
++            }
++            val builds = LinkedHashMap<String, String>()
++            r.optJSONObject("builds")?.let { b -> for (k in b.keys()) builds[k] = b.optString(k, "") }
++            val files = mutableListOf<String>()
++            r.optJSONArray("files")?.let { f -> for (j in 0 until f.length()) files += f.optString(j, "") }
++            runs += Run(
++                id = id,
++                name = r.optString("name", id).ifBlank { id },
++                short = r.optString("short", "").ifBlank { r.optString("name", id).ifBlank { id } },
++                draft = r.optBoolean("draft", false),
++                builds = builds,
++                env = env,
++                files = files.filter { it.isNotBlank() },
++            )
++        }
++        if (runs.isEmpty()) throw BadFile("The file's \"runs\" list is empty.")
++        val file = RunsFile(
++            updated = root.optString("updated", ""),
++            launch = if (root.has("launch") && !root.isNull("launch")) root.optString("launch") else null,
++            managed = managed,
++            absentAlways = absent,
++            runs = runs,
++        )
++        val unlisted = runs.flatMap { it.env.keys }.filter { it !in managed }.distinct()
++        if (unlisted.isNotEmpty()) {
++            notes += "Not in \"managed\", so treated as managed too: ${unlisted.joinToString(", ")}."
++        }
++        return Parsed.Ok(file, notes)
++    }
++
++    private fun names(arr: JSONArray?, what: String): List<String> {
++        if (arr == null) return emptyList()
++        val out = mutableListOf<String>()
++        for (i in 0 until arr.length()) {
++            val n = arr.optString(i, "")
++            checkName(n, "\"$what\"")
++            if (n !in out) out += n
++        }
++        return out
++    }
++
++    private fun checkName(name: String, where: String) {
++        if (name.isEmpty()) throw BadFile("An empty variable name in $where.")
++        if (name.contains('=') || name.any { it.isWhitespace() }) {
++            throw BadFile("The variable name \"$name\" in $where has an = or a space.")
++        }
++    }
++
++    /** The container's new variables for [run]: the file's names out, the run's in, everything else as it was. */
++    fun apply(envVars: String, file: RunsFile, run: Run): String {
++        val env = EnvVars(envVars)
++        for (name in file.owned) env.remove(name)
++        for ((name, value) in run.env) env.put(name, value)
++        return env.toString()
++    }
++
++    /** What a pick would do, in the run's order, then the removals. */
++    fun changes(envVars: String, file: RunsFile, run: Run): List<Change> {
++        val env = EnvVars(envVars)
++        val out = mutableListOf<Change>()
++        for ((name, value) in run.env) {
++            when {
++                !env.has(name) -> out += Change(name, Kind.ADD, null, value)
++                env.get(name) != value -> out += Change(name, Kind.CHANGE, env.get(name), value)
++            }
++        }
++        for (name in file.owned) {
++            if (name !in run.env && env.has(name)) out += Change(name, Kind.REMOVE, env.get(name), null)
++        }
++        return out
++    }
++
++    /** The runs this container is set up for now (a pick would change nothing); empty when none matches. */
++    fun matching(envVars: String, file: RunsFile): List<Run> = file.runs.filter { changes(envVars, file, it).isEmpty() }
++
++    /** Warnings, never refusals: hash lists that are not comma-separated 16-digit lower-case hex with no repeats. */
++    fun warnings(run: Run): List<String> {
++        val out = mutableListOf<String>()
++        for (name in HASH_LISTS) {
++            val value = run.env[name] ?: continue
++            if (value.isEmpty()) continue
++            val parts = value.split(',')
++            val bad = parts.filter { !HEX16.matches(it) }
++            if (bad.isNotEmpty()) {
++                out += "$name: ${bad.size} entr${if (bad.size == 1) "y is" else "ies are"} not 16 lower-case hex digits " +
++                    "(${bad.take(3).joinToString(", ") { "\"$it\"" }}${if (bad.size > 3) ", …" else ""})."
++            }
++            val repeats = parts.groupingBy { it }.eachCount().filter { it.value > 1 }.keys
++            if (repeats.isNotEmpty()) out += "$name: ${repeats.size} hash${if (repeats.size == 1) "" else "es"} listed twice."
++        }
++        return out
++    }
++
++    private val HEX16 = Regex("[0-9a-f]{16}")
++
++    /** The launch-options warning, or null when the file names none or they match. */
++    fun launchWarning(file: RunsFile, execArgs: String): String? {
++        val want = file.launch?.trim() ?: return null
++        val have = execArgs.trim()
++        if (want == have) return null
++        return "The file's launch options are \"$want\"; this container's are \"${have.ifEmpty { "(none)" }}\". " +
++            "This switcher does not change them: set them under Edit container › General if the run needs them."
++    }
++
++    /** True when [installed] carries [expected] (case ignored); null when the app cannot read that build. */
++    fun buildMatches(expected: String, installed: String?): Boolean? =
++        installed?.let { expected.isBlank() || it.contains(expected.trim(), ignoreCase = true) }
++}
+diff --git a/app/src/main/java/app/gamenative/ui/component/dialog/EnvironmentTab.kt b/app/src/main/java/app/gamenative/ui/component/dialog/EnvironmentTab.kt
+index 465c275..f7630d8 100644
+--- a/app/src/main/java/app/gamenative/ui/component/dialog/EnvironmentTab.kt
++++ b/app/src/main/java/app/gamenative/ui/component/dialog/EnvironmentTab.kt
+@@ -51,6 +51,8 @@ fun EnvironmentTabContent(state: ContainerConfigState) {
+     val config = state.config.value
+     val envVars = EnvVars(config.envVars)
+     SettingsGroup() {
++        // F7: the run switcher (F7 build only; draws nothing in the official app)
++        F7RunProfileRow(state)
+         if (config.envVars.isNotEmpty()) {
+             SettingsEnvVars(
+                 colors = settingsTileColors(),
+diff --git a/app/src/main/java/app/gamenative/ui/component/dialog/F7RunProfile.kt b/app/src/main/java/app/gamenative/ui/component/dialog/F7RunProfile.kt
+new file mode 100644
+index 0000000..d3a03ae
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/ui/component/dialog/F7RunProfile.kt
+@@ -0,0 +1,227 @@
++package app.gamenative.ui.component.dialog
++
++import android.os.Environment
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Text
++import androidx.compose.material3.TextButton
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.text.style.TextAlign
++import androidx.compose.ui.unit.dp
++import app.gamenative.BuildConfig
++import app.gamenative.f7.F7RunsRules
++import app.gamenative.f7.F7RunsRules.Kind
++import app.gamenative.f7.F7Trace
++import app.gamenative.ui.component.settings.SettingsMenuLink
++import app.gamenative.ui.theme.PluviaTheme
++import app.gamenative.ui.theme.ThemedAlertDialog
++import app.gamenative.ui.theme.settingsTileColors
++import app.gamenative.ui.util.SnackbarManager
++import com.winlator.container.ContainerData
++import com.winlator.core.KeyValueSet
++import java.io.File
++
++/**
++ * F7: the run switcher, the first row of Edit container › Environment in the F7 build only. It reads the owner's
++ * Download/F7/f7-runs.json and, on Apply, rewrites only the variables that file manages (F7RunsRules). The container
++ * keeps the change when the owner saves it, as with any other edit in this dialog.
++ */
++private fun runsFile(): File =
++    File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "F7/${F7RunsRules.FILE_NAME}")
++
++private fun readRuns(): F7RunsRules.Parsed {
++    val f = runsFile()
++    if (!f.exists()) return F7RunsRules.Parsed.Bad("No Download/F7/${F7RunsRules.FILE_NAME} on the phone.")
++    if (!f.canRead()) return F7RunsRules.Parsed.Bad("This app cannot read Download/F7/${F7RunsRules.FILE_NAME} (storage permission).")
++    return try {
++        F7RunsRules.parse(f.readText())
++    } catch (e: Exception) {
++        F7RunsRules.Parsed.Bad("Could not read Download/F7/${F7RunsRules.FILE_NAME}: ${e.message}")
++    }
++}
++
++/** What the app can read of a build the file names; null when it cannot read that one (the runner, for one). */
++private fun installed(key: String, config: ContainerData): String? {
++    val dx = KeyValueSet(config.dxwrapperConfig)
++    return when (key.trim().lowercase()) {
++        "app", "gamenative", "gamenative f7" -> BuildConfig.VERSION_NAME
++        "wine", "proton", "f7 wine" -> config.wineVersion
++        "vkd3d", "vkd3d-proton" -> dx.get("vkd3dVersion")
++        "dxvk" -> dx.get("version")
++        "turnip", "driver", "gpu driver" ->
++            config.graphicsDriverVersion.ifEmpty { KeyValueSet(config.graphicsDriverConfig).get("version") }
++        else -> null
++    }
++}
++
++@Composable
++fun F7RunProfileRow(state: ContainerConfigState) {
++    val context = LocalContext.current
++    if (!context.packageName.endsWith(".f7")) return
++    var refresh by remember { mutableIntStateOf(0) }
++    val parsed = remember(refresh) { readRuns() }
++    val config = state.config.value
++    var showList by remember { mutableStateOf(false) }
++    var picked by remember { mutableStateOf<String?>(null) }
++    var showValues by remember { mutableStateOf(false) }
++
++    val subtitle = when (parsed) {
++        is F7RunsRules.Parsed.Bad -> "Set up for: none · ${parsed.why}"
++        is F7RunsRules.Parsed.Ok -> {
++            val m = F7RunsRules.matching(config.envVars, parsed.file)
++            if (m.isEmpty()) "Set up for: none of the ${parsed.file.runs.size} runs in the file"
++            else "Set up for: " + m.joinToString(" / ") { it.name + if (it.draft) " (draft)" else "" }
++        }
++    }
++    SettingsMenuLink(
++        colors = settingsTileColors(),
++        title = { Text("Run profile") },
++        subtitle = { Text(subtitle) },
++        onClick = {
++            refresh++
++            showList = true
++        },
++    )
++
++    if (showList) {
++        val p = parsed
++        ThemedAlertDialog(
++            onDismissRequest = { showList = false },
++            title = { Text("Pick a run") },
++            text = {
++                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
++                    when (p) {
++                        is F7RunsRules.Parsed.Bad -> Text(p.why + "\n\nNothing was changed.")
++                        is F7RunsRules.Parsed.Ok -> {
++                            if (p.file.updated.isNotBlank()) Text("File of ${p.file.updated}", style = MaterialTheme.typography.labelSmall)
++                            p.notes.forEach { Text(it, style = MaterialTheme.typography.labelSmall) }
++                            val here = F7RunsRules.matching(config.envVars, p.file).map { it.id }.toSet()
++                            p.file.runs.forEach { run ->
++                                TextButton(
++                                    onClick = { picked = run.id; showValues = false; showList = false },
++                                    modifier = Modifier.fillMaxWidth(),
++                                ) {
++                                    Text(
++                                        (if (run.id in here) "✓ " else "") + run.name + if (run.draft) "  (draft)" else "",
++                                        modifier = Modifier.fillMaxWidth(),
++                                        textAlign = TextAlign.Start,
++                                    )
++                                }
++                            }
++                        }
++                    }
++                }
++            },
++            confirmButton = { TextButton(onClick = { showList = false }) { Text("Close") } },
++            containerColor = PluviaTheme.dialogContainerColor,
++            titleContentColor = PluviaTheme.dialogTitleColor,
++            textContentColor = PluviaTheme.dialogTextColor,
++        )
++    }
++
++    val pickedId = picked
++    val ok = parsed as? F7RunsRules.Parsed.Ok
++    val run = pickedId?.let { ok?.file?.run(it) }
++    if (pickedId != null && (ok == null || run == null)) picked = null
++    if (ok != null && run != null) {
++        val file = ok.file
++        val changes = F7RunsRules.changes(config.envVars, file, run)
++        ThemedAlertDialog(
++            onDismissRequest = { picked = null },
++            title = { Text(run.name + if (run.draft) " (draft)" else "") },
++            text = {
++                Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(vertical = 4.dp)) {
++                    if (run.draft) Text("A draft: not a run to judge yet.", fontWeight = FontWeight.Bold)
++                    F7RunsRules.launchWarning(file, config.execArgs)?.let { Text("⚠ $it") }
++                    F7RunsRules.warnings(run).forEach { Text("⚠ $it") }
++                    Text("Variables", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
++                    if (changes.isEmpty()) Text("Nothing to change: this container is set up for this run.")
++                    for (k in listOf(Kind.ADD, Kind.CHANGE, Kind.REMOVE)) {
++                        val these = changes.filter { it.kind == k }
++                        if (these.isEmpty()) continue
++                        val head = when (k) { Kind.ADD -> "Add"; Kind.CHANGE -> "Change"; Kind.REMOVE -> "Remove" }
++                        Text("$head (${these.size})", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
++                        these.forEach { c ->
++                            val v = when {
++                                !showValues -> ""
++                                k == Kind.ADD -> " = ${c.new}"
++                                k == Kind.CHANGE -> ": ${c.old} → ${c.new}"
++                                else -> " (was ${c.old})"
++                            }
++                            Text("  ${c.name}$v", style = MaterialTheme.typography.bodySmall)
++                        }
++                    }
++                    if (changes.isNotEmpty()) {
++                        TextButton(onClick = { showValues = !showValues }) { Text(if (showValues) "Hide values" else "Show values") }
++                    }
++                    if (run.builds.isNotEmpty()) {
++                        Text("Builds", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
++                        run.builds.forEach { (k, want) ->
++                            val have = installed(k, config)
++                            val mark = when (F7RunsRules.buildMatches(want, have)) {
++                                true -> "✓"
++                                false -> "✗"
++                                null -> "?"
++                            }
++                            Text(
++                                "  $mark $k: wants $want" + (have?.let { "; here ${it.ifEmpty { "(none)" }}" } ?: "; not read by this app, check it by hand"),
++                                style = MaterialTheme.typography.bodySmall,
++                            )
++                        }
++                    }
++                    if (run.files.isNotEmpty()) {
++                        Text("By hand (this app cannot do these)", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
++                        run.files.forEach { Text("  • $it", style = MaterialTheme.typography.bodySmall) }
++                    }
++                    Text(
++                        "Apply changes only the variables the file manages, here in this dialog; save the container to keep them.",
++                        style = MaterialTheme.typography.labelSmall,
++                        modifier = Modifier.padding(top = 8.dp),
++                    )
++                }
++            },
++            dismissButton = { TextButton(onClick = { picked = null }) { Text("Cancel") } },
++            confirmButton = {
++                TextButton(
++                    enabled = changes.isNotEmpty(),
++                    onClick = {
++                        // Read the file again: it may have changed since the list opened. Nothing is written unless
++                        // the whole file still parses and still has this run.
++                        when (val again = readRuns()) {
++                            is F7RunsRules.Parsed.Bad -> SnackbarManager.show("Not applied: ${again.why}")
++                            is F7RunsRules.Parsed.Ok -> {
++                                val r = again.file.run(run.id)
++                                if (r == null) {
++                                    SnackbarManager.show("Not applied: the file no longer has the run \"${run.id}\".")
++                                } else {
++                                    val now = state.config.value
++                                    val env = F7RunsRules.apply(now.envVars, again.file, r)
++                                    state.config.value = now.copy(envVars = env)
++                                    F7Trace.step("F7RunProfile", "run profile \"${r.id}\" applied to the dialog: ${F7RunsRules.changes(now.envVars, again.file, r).size} variables")
++                                    SnackbarManager.show("Set up for ${r.short}. Save the container to keep it.")
++                                }
++                            }
++                        }
++                        picked = null
++                        refresh++
++                    },
++                ) { Text("Apply") }
++            },
++            containerColor = PluviaTheme.dialogContainerColor,
++            titleContentColor = PluviaTheme.dialogTitleColor,
++            textContentColor = PluviaTheme.dialogTextColor,
++        )
++    }
++}
+diff --git a/app/src/test/java/app/gamenative/f7/F7RunsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7RunsRulesTest.kt
+new file mode 100644
+index 0000000..f015e67
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7RunsRulesTest.kt
+@@ -0,0 +1,163 @@
++package app.gamenative.f7
++
++import com.winlator.core.envvars.EnvVars
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7RunsRulesTest {
++    private val sample = """
++        {"format":"f7-runs/1","updated":"sample","launch":"--example 1",
++         "managed":["EXAMPLE_A","EXAMPLE_B","EXAMPLE_C","VKD3D_SHADER_DUMP_PATH"],
++         "absent_always":["VKD3D_SHADER_DUMP_PATH"],
++         "runs":[
++          {"id":"one","name":"Sample one","short":"One","draft":false,"builds":{"App":"1.0"},
++           "env":{"EXAMPLE_A":"1","EXAMPLE_B":"x,y"},"files":[]},
++          {"id":"two","name":"Sample two (draft)","short":"Two","draft":true,"builds":{"App":"1.1"},
++           "env":{"EXAMPLE_A":"2","EXAMPLE_C":"D:\\F7\\dir"},"files":["Edit a file by hand."]}]}
++    """.trimIndent()
++
++    private val start = "WRAPPER_MAX_IMAGE_COUNT=0 EXAMPLE_B=old VKD3D_SHADER_DUMP_PATH=D:\\\\x STEAMHOST_LAUNCH_PARAMS=-a\\ -b"
++
++    private fun file(text: String = sample) = (F7RunsRules.parse(text) as F7RunsRules.Parsed.Ok).file
++
++    private fun bad(text: String) = F7RunsRules.parse(text) is F7RunsRules.Parsed.Bad
++
++    private fun map(s: String): Map<String, String> = EnvVars(s).associateWith { EnvVars(s).get(it) }
++
++    @Test
++    fun parsesTheSample() {
++        val f = file()
++        assertEquals(2, f.runs.size)
++        assertTrue(f.run("two")!!.draft)
++        assertEquals("D:\\F7\\dir", f.run("two")!!.env["EXAMPLE_C"])
++        assertEquals(listOf("Edit a file by hand."), f.run("two")!!.files)
++        assertEquals("--example 1", f.launch)
++    }
++
++    @Test
++    fun applyTwiceGivesTheSameString() {
++        val f = file()
++        val once = F7RunsRules.apply(start, f, f.run("one")!!)
++        assertEquals(once, F7RunsRules.apply(once, f, f.run("one")!!))
++        assertTrue(F7RunsRules.changes(once, f, f.run("one")!!).isEmpty())
++    }
++
++    @Test
++    fun variablesOutsideTheFileSurvive() {
++        val f = file()
++        val m = map(F7RunsRules.apply(start, f, f.run("one")!!))
++        assertEquals("0", m["WRAPPER_MAX_IMAGE_COUNT"])
++        assertEquals("-a -b", m["STEAMHOST_LAUNCH_PARAMS"])
++        assertEquals("x,y", m["EXAMPLE_B"])
++        assertEquals("1", m["EXAMPLE_A"])
++    }
++
++    @Test
++    fun absentAlwaysIsRemoved() {
++        val f = file()
++        assertFalse(map(F7RunsRules.apply(start, f, f.run("two")!!)).containsKey("VKD3D_SHADER_DUMP_PATH"))
++    }
++
++    @Test
++    fun oneTwoOneReturnsTheFirstString() {
++        val f = file()
++        val a = F7RunsRules.apply(start, f, f.run("one")!!)
++        val b = F7RunsRules.apply(a, f, f.run("two")!!)
++        assertFalse(map(b).containsKey("EXAMPLE_B"))
++        assertEquals("D:\\F7\\dir", map(b)["EXAMPLE_C"])
++        val c = F7RunsRules.apply(b, f, f.run("one")!!)
++        assertEquals(map(a), map(c))
++    }
++
++    @Test
++    fun aBackslashValueRoundTrips() {
++        val f = file()
++        val b = F7RunsRules.apply("", f, f.run("two")!!)
++        assertEquals("D:\\F7\\dir", EnvVars(b).get("EXAMPLE_C"))
++        assertEquals(listOf("two"), F7RunsRules.matching(b, f).map { it.id })
++    }
++
++    @Test
++    fun aRunNameNotInManagedIsStillTakenOutOnTheNextPick() {
++        val text = sample.replace("\"EXAMPLE_C\":\"D:", "\"EXTRA_X\":\"7\",\"EXAMPLE_C\":\"D:")
++        val p = F7RunsRules.parse(text) as F7RunsRules.Parsed.Ok
++        assertTrue(p.notes.single().contains("EXTRA_X"))
++        val b = F7RunsRules.apply(start, p.file, p.file.run("two")!!)
++        assertEquals("7", map(b)["EXTRA_X"])
++        assertFalse(map(F7RunsRules.apply(b, p.file, p.file.run("one")!!)).containsKey("EXTRA_X"))
++    }
++
++    @Test
++    fun badFilesAreRefused() {
++        assertTrue(bad("{not json"))
++        assertTrue(bad(sample.replace("f7-runs/1", "f7-runs/2")))
++        assertTrue(bad(sample.replace("\"EXAMPLE_B\":\"x,y\"", "\"EXAMPLE B\":\"x,y\"")))
++        assertTrue(bad(sample.replace("\"EXAMPLE_B\":\"x,y\"", "\"EXAMPLE=B\":\"x,y\"")))
++        assertTrue(bad(sample.replace("\"x,y\"", "\"x\\ny\"")))
++        assertTrue(bad(sample.replace("\"x,y\"", "5")))
++        assertTrue(bad(sample.replace("\"id\":\"two\"", "\"id\":\"one\"")))
++        assertTrue(bad(sample.replace("\"EXAMPLE_B\":\"x,y\"", "\"VKD3D_SHADER_DUMP_PATH\":\"x\"")))
++        assertTrue(bad("""{"format":"f7-runs/1","runs":[]}"""))
++    }
++
++    @Test
++    fun aBadFileLeavesTheStringAlone() {
++        // The switcher only calls apply on a parsed file, so a refused file never reaches the container.
++        val before = start
++        val p = F7RunsRules.parse("{broken")
++        val after = if (p is F7RunsRules.Parsed.Ok) F7RunsRules.apply(before, p.file, p.file.runs[0]) else before
++        assertEquals(before, after)
++    }
++
++    @Test
++    fun changesNameWhatMoves() {
++        val f = file()
++        val c = F7RunsRules.changes(start, f, f.run("one")!!).associateBy { it.name }
++        assertEquals(F7RunsRules.Kind.ADD, c["EXAMPLE_A"]!!.kind)
++        assertEquals(F7RunsRules.Kind.CHANGE, c["EXAMPLE_B"]!!.kind)
++        assertEquals("old", c["EXAMPLE_B"]!!.old)
++        assertEquals(F7RunsRules.Kind.REMOVE, c["VKD3D_SHADER_DUMP_PATH"]!!.kind)
++        assertNull(c["WRAPPER_MAX_IMAGE_COUNT"])
++    }
++
++    @Test
++    fun matchingFindsTheRunAndAHandEditBreaksIt() {
++        val f = file()
++        assertTrue(F7RunsRules.matching(start, f).isEmpty())
++        val a = F7RunsRules.apply(start, f, f.run("one")!!)
++        assertEquals(listOf("one"), F7RunsRules.matching(a, f).map { it.id })
++        assertTrue(F7RunsRules.matching("$a EXAMPLE_C=1", f).isEmpty())
++    }
++
++    @Test
++    fun hashListsAreCheckedButNotRefused() {
++        val good = "0123456789abcdef,fedcba9876543210"
++        fun warn(v: String) = F7RunsRules.warnings(
++            F7RunsRules.Run("r", "r", "r", false, emptyMap(), mapOf("LARP_F7_SHADER_SAVE_ONLY" to v), emptyList()),
++        )
++        assertTrue(warn(good).isEmpty())
++        assertEquals(1, warn("0123456789ABCDEF").size)
++        assertEquals(1, warn("0123456789abcdef, fedcba9876543210").size)
++        assertEquals(1, warn("0123456789abcdef,0123456789abcdef").size)
++        assertEquals(1, warn("0123456789abcde").size)
++    }
++
++    @Test
++    fun launchOptionsAreOnlyWarned() {
++        val f = file()
++        assertNull(F7RunsRules.launchWarning(f, " --example 1 "))
++        assertTrue(F7RunsRules.launchWarning(f, "")!!.contains("(none)"))
++        assertNull(F7RunsRules.launchWarning(f.copy(launch = null), "anything"))
++    }
++
++    @Test
++    fun buildsCompareByContaining() {
++        assertEquals(true, F7RunsRules.buildMatches("1.4.32", "1.4.32"))
++        assertEquals(true, F7RunsRules.buildMatches("f7host10", "3.2-f7host10"))
++        assertEquals(false, F7RunsRules.buildMatches("1.4.32", "1.4.31"))
++        assertNull(F7RunsRules.buildMatches("f7.32", null))
++    }
++}
+-- 
+2.43.0
+
