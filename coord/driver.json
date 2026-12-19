@@ -769,6 +769,21 @@
    "expect": "The speckle on skin, hair and clothes far less or gone; the wall streaks and the pink haze unchanged (separate defects). Wrong if the speckle stays as it was. Stop and report if the world load stalls past the usual hold or the runner logs a ray-query build of b58eb3ca: then the replacement was not used and the 8-site form is being made",
    "next": "Needs: the runner to confirm the replacement file is picked for this hash with the skip removed and that it ends the ray-query build, and mods to supply the file and the profile. Slot: right after the frame-graph run, before speckle.rays-blocked",
    "updated": "2026-12-19T19:15Z"
+  },
+  {
+   "id": "other.uint-places-arm",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 3,
+   "title": "f7.39's warm-up session carries gpu's buffer arm (colour.view-class): run 3's variables with LARP_F7_UINT_PLACES set to gpu's 39 buffer places (Codebreakers notes/uint-places-f738.txt) in place of the 3-place value; screenshots at run 3's places",
+   "evidence": [
+    "MRD140",
+    "MRL90"
+   ],
+   "expect": "On the Adreno 830 a float-declared read or write of an integer view converts the number instead of moving its bits (gpu, from Turnip's source and the runner's f7.20 measurement). With the 39 buffer places read as integers the decal streaks and the meshlet culling change; the haze does not (its volumes are textures, which need code); the speckle is judged by speckle.gather-replace. Wrong if the streaks look as in run 3",
+   "next": "Proposed to gpu and runner 19:25; needs the runner to confirm LARP_F7_UINT_PLACES is runtime-only and whether the full fix (automatic places plus images) is off by default in f7.39",
+   "updated": "2026-12-19T19:25Z"
   }
  ]
 }
