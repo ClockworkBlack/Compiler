@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T01:08Z",
+ "updated": "2026-12-19T05:10Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -615,6 +615,20 @@
    "expect": "vise.log shows the proxy loaded and the build matched; card ms a frame and per-thread waits within the run-to-run noise of run 5. Wrong if it will not load or costs more than a few ms a frame",
    "next": "22:25: VISE v0.8.0 built and inspected by the mods session, never run, in the private Codebreakers repo (branch claude/jolly-einstein-iziuda, vise/dist): six files go beside vodka-legacy.exe, no subfolders; xinput1_4.dll 704,232 B sha256 38e36042…a090; vise_core.dll 6,275,220 B 4b42a539…e23c; vise-luau.asi 5,331,479 B 728166e4…c5f5; vise.ini 407 B a4586e2e…c731 (overlay, DevBridge and tracer off); two data files. The load is NOT to use a container-wide WINEDLLOVERRIDES (the runner: it may displace GameNative's own list; Wine skips a game-folder xinput1_4 by default): use f7.22's one-line 'VISE:' start line and LARP_F7_VISE_ORDER=1 (the rule for the runner exe only, then restart). Steps for the owner are written once f7.22 is published and after runs 4 and 5. 22:36: f7.22 published (run 86, vodka-legacy.exe 31,262,720 B, SHA-256 757f613a…e8bb, downloaded and checked): it is f7.21 plus the VISE line and LARP_F7_VISE_ORDER=1. Steps written for the owner in chat; this run still follows runs 4 and 5.",
    "updated": "2026-12-19T01:08Z"
+  },
+  {
+   "id": "speckle.vkd3d-override",
+   "kind": "build",
+   "status": "ready",
+   "owner": "driver",
+   "title": "VKD3D-Proton F7 build 10 (prerelease f7-vkd3d-v3.2-f7host10-9330-run44, x64 wcp SHA-256 bc5680ad…e330) and GameNative F7 1.4.31 (patch 0116) to carry it: VKD3D_F7_OVERRIDE_DIR names a folder of <16-hex hash>.spv files and only those programs take the file and translate again; every other pipeline keeps its blob; build 9's named dump kept",
+   "evidence": [
+    "MRD130",
+    "MRD131"
+   ],
+   "expect": "Hold and world entry as on build 9 (about 6.4-6.9 s for about 390 queued); one 'F7: override <hash> (.spv, N bytes)' line per file taken; wrong if the hold grows to minutes (then every program is translated again)",
+   "next": "For the gpu session's first override (the reflection filter's R11G11B10 clamp, VKD3D hash 57764250488c0fd3): the owner puts the .spv in Download/F7/override and sets VKD3D_F7_OVERRIDE_DIR=D:\\F7\\override. App 1.4.31 build: run 136",
+   "updated": "2026-12-19T05:10Z"
   }
  ]
 }
