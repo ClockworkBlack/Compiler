@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T05:36Z",
+ "updated": "2026-12-19T05:52Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -635,7 +635,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 4,
+   "order": 5,
    "title": "After the budget run: the same set-up plus FEX_VECTORTSOENABLED=1 and FEX_MEMCPYSETTSOENABLED=1 in Edit container › Environment (the Intermediate preset keeps scalar TSO on but vector and memcpy/memset ordering off); nothing else changed. Proof the variables reached the game: fex-runtime.log's vodka-legacy.exe line reads fex_vtso \"1\"",
    "evidence": [
     "MRD130",
@@ -644,7 +644,7 @@
    ],
    "expect": "If the world-entry crash (a null first field read on the title thread, 1 of 3 loads, warm starts) is a store-ordering race under FEX, it stops; judged on 3 or more cool world entries per arm, with crash count and world-entry time (the slower vector code's cost). Wrong if it still crashes with fex_vtso 1 (then not ordering)",
    "next": "Agreed with the runner session 19 Dec 05:10 UTC; the app passes container FEX_* variables to every process (BionicProgramLauncherComponent), so no build is needed",
-   "updated": "2026-12-19T05:36Z"
+   "updated": "2026-12-19T05:52Z"
   },
   {
    "id": "gpu.run-clamp",
@@ -652,7 +652,7 @@
    "status": "ready",
    "owner": "owner",
    "order": 1,
-   "title": "The clamp run: app 1.4.31 (VKD3D build 10), runner f7.31, Turnip F7passes1, the 04:52 run's switches unchanged (MISS_WALKS=1, --card-budget 3500 --stream-budget 1800, TU_F7_FAULT_INFO=0 kept), plus VKD3D_F7_OVERRIDE_DIR=D:\\F7\\override holding the gpu session's 57764250488c0fd3.spv (SHA-256 86c11922…3140), LARP_F7_SHADER_SAVE_ONLY on the gpu session's ten programs, and two logging switches for fps (LARP_HITCH_MS=1000, LARP_CARD_TIMES=1); dump variables removed; battery over 50 %, cool start",
+   "title": "The clamp run: app 1.4.31 (VKD3D build 10), runner f7.31, Turnip F7passes1, the 04:52 run's switches unchanged (MISS_WALKS=1, --card-budget 3500 --stream-budget 1800, TU_F7_FAULT_INFO=0 kept), plus VKD3D_F7_OVERRIDE_DIR=D:\\F7\\override holding the gpu session's 57764250488c0fd3.spv (SHA-256 86c11922…3140), LARP_F7_SHADER_SAVE_ONLY on the gpu session's ten programs, and the runner's log-only switches (LARP_CARD_TIMES=1, LARP_F7_GPU_TIMES=1, LARP_F7_TARGET_WRITERS=1, LARP_F7_MESH_LIVE=1, LARP_F7_VIEW_MISMATCH=1, LARP_F7_BIND_VA=1, LARP_F7_PROGRAM_INFO, LARP_F7_COLOUR_CENSUS=1; LARP_HITCH_MS is on by default), TU_F7_SHADER_CENSUS=2 and F7_RUNLOG=1; never VKD3D_SHADER_DUMP_PATH (stock, global); dump variables removed; battery over 50 %, cool start",
    "evidence": [
     "MRD131",
     "MRD132",
@@ -660,7 +660,7 @@
    ],
    "expect": "'F7: override 57764250488c0fd3 (.spv, 53956 bytes)' once; hold near 7-8 s; the coloured dots fewer or gone if the reflection filter's bright output is their source; wrong if they look the same (then the source is upstream of that filter)",
    "next": "Agreed by runner, fps and gpu sessions 19 Dec 05:35 UTC",
-   "updated": "2026-12-19T05:36Z"
+   "updated": "2026-12-19T05:52Z"
   },
   {
    "id": "gpu.run-fault-info",
@@ -668,13 +668,13 @@
    "status": "open",
    "owner": "owner",
    "order": 2,
-   "title": "The clamp run's set-up with TU_F7_FAULT_INFO removed, nothing else changed",
+   "title": "Runner f7.32's warm-up start (LARP_F7_STORE_GUARD on the gpu session's list; discarded for speed and colour) with TU_F7_FAULT_INFO removed; then f7.32's cool test on the same list, TU_F7_FAULT_INFO still removed",
    "evidence": [
     "MRD133"
    ],
    "expect": "No pipeline stall (the 18 Dec stall cleared in a run that also set it to 0, so the flag is not cleared); at any device loss turnip-memory.log gets 'fault report:' lines; wrong if pipeline making stalls again (then patch 0013's flag)",
-   "next": "If the clamp run or this one loses the device on a charged, cool phone: bisect LARP_F7_DIRECT=2, the shader-replace folder, then LARP_F7_DIRECT_HEAP=1, one per run",
-   "updated": "2026-12-19T05:36Z"
+   "next": "Order agreed with the runner 19 Dec 05:52 UTC: (1) clamp on f7.31, (2) f7.32 warm-up, (3) f7.32 cool test. A pipeline stall in the warm-up beyond the rebuild (no burst of pipelines at all) points at patch 0013's flag. Bisect DIRECT=2, the replace folder, DIRECT_HEAP only on a loss on a charged, cool phone",
+   "updated": "2026-12-19T05:52Z"
   }
  ]
 }
