@@ -26,9 +26,13 @@ on:
       official_tag:
         description: "Official GameNative release the install check installs first"
         default: "v1.4.1"
+      publish_release:
+        description: "Also attach the APK, whole, to a prerelease of this repository: one download link for the phone"
+        type: boolean
+        default: true
 
 permissions:
-  contents: write   # only for the hand-over ref below (refs/builds/gamenative-f7), never a branch
+  contents: write   # only for the hand-over ref below (refs/builds/gamenative-f7) and the prerelease, never a branch
 
 jobs:
   build:
@@ -223,6 +227,23 @@ jobs:
         with:
           name: gamenative-f7-apk
           path: out
+      - name: Publish the APK whole, as a prerelease (one download link)
+        if: ${{ inputs.build_apk && inputs.publish_release }}
+        # Release assets take files of up to 2 GB, so the phone gets one file; the parts above stay for the signing session.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          APK="$(ls out/*.apk | head -1)"
+          VER="$("$BT/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)"
+          TAG="gamenative-f7-${VER}-$(git -C gn rev-parse --short HEAD)-run${{ github.run_number }}"
+          { echo "GameNative F7 ${VER}: the kit's patches on GameNative ${{ inputs.upstream_ref }}, built from ${{ github.sha }}."; \
+            echo "Install it over the earlier F7 app; never uninstall first (that deletes the containers). Test build."; \
+            echo; echo "SHA-256:"; cat out/SHA256SUMS; } > notes.txt
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "GameNative F7 ${VER} (run ${{ github.run_number }}, test build)" --notes-file notes.txt out/*.apk out/SHA256SUMS
+          echo "Published: https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
       - name: Keep the logs and test reports
         if: always()
         uses: actions/upload-artifact@v4
