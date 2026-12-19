@@ -1,0 +1,483 @@
+From c9c8c911296957e94e3a3a359baee457454c1a89 Mon Sep 17 00:00:00 2001
+From: F7 fps <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 18:39:44 +0000
+Subject: [PATCH] f7mesh, mesh_emu, manifest: LARP_F7_MESH_ONEPASS=1 compacts
+ each item in one dispatch of one group, which tests, numbers in order and
+ writes its live triangles round by round (same indices, order and count as
+ the three passes); a direct item needs no header pass; with the ordered,
+ shared-vertex path on, its items whose pixel shader does not read
+ SV_PrimitiveID are culled and compacted too, keeping their shared vertices
+ (F7)
+
+---
+ crates/larp-gpu/src/f7mesh.rs            | 226 +++++++++++++++++++++++
+ crates/larp-gpu/src/mesh_emu.rs          | 127 ++++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   2 +
+ 3 files changed, 350 insertions(+), 5 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7mesh.rs b/crates/larp-gpu/src/f7mesh.rs
+index 988f3c3..740c180 100644
+--- a/crates/larp-gpu/src/f7mesh.rs
++++ b/crates/larp-gpu/src/f7mesh.rs
+@@ -748,6 +748,165 @@ pub(crate) fn sources() -> [String; 3] {
+     [MASK_MAIN, SCAN_MAIN, WRITE_MAIN].map(|main| format!("{COMMON}{main}"))
+ }
+ 
++/// `LARP_F7_MESH_ONEPASS`: the threads of its one group, which walks an
++/// item's declared primitives in order, this many at a time.
++pub(crate) const ONEPASS_THREADS: u32 = 1024;
++/// The constants of `LARP_F7_MESH_ONEPASS`'s program: [`CONSTANTS`]'s
++/// eleven, then the finiteness guard's vertex stride and position offset
++/// (an ordered item's `indexed_guard`; 0 for none) and whether the indices
++/// are the ordered path's shared vertices (1) or the unpack's corners (0).
++pub(crate) const ONEPASS_CONSTANTS: u32 = 14;
++
++/// `LARP_F7_MESH_ONEPASS`'s program: one group an item, no other pass and
++/// no barrier. Each round of [`ONEPASS_THREADS`] declared primitives tests
++/// them as pass 1 does (the same helpers), numbers the live ones in order
++/// from the running count, as passes 2 and 3 do (the round's live bits set
++/// in group memory by `InterlockedOr`, which `cs_5_0` has; one barrier a
++/// round), and writes their indices:
++/// the unpack's corners (`3 * tri + k`), or, for an ordered item, its
++/// shared vertices (`g * max_vertices + 1 + idx`, as the ordered index
++/// pass writes them, a triangle with a vertex not finite at the guard
++/// dropped as that pass makes it zero-area). The index count goes in the
++/// header at the end; for a direct item the whole header, as the header
++/// pass would have written it, so a direct item needs none. Same indices,
++/// order and count as the three passes (the mirror [`compact_onepass`]).
++/// `max_blocks` and `max_indices` bound it as they bound the passes.
++pub(crate) const ONEPASS_MAIN: &str = r#"
++groupshared uint sh_words[96];
++
++[numthreads(1024, 1, 1)]
++void main(uint3 gtid : SV_GroupThreadID) {
++    uint tid = gtid.x;
++    uint total = declared();
++    uint limit = min(total, max_blocks * 128u);
++    if (tid < 32u) sh_words[tid] = 0u;
++    GroupMemoryBarrierWithGroupSync();
++    uint base = 0u;
++    uint set = 0u;
++    for (uint first = 0u; first < limit; first += 1024u) {
++        uint tri = first + tid;
++        uint live = 0u;
++        uint g = 0u;
++        uint3 idx = uint3(0u, 0u, 0u);
++        if (tri < limit) {
++            g = tri / max_primitives;
++            uint p = tri - g * max_primitives;
++            uint gb = g * group_bytes;
++            uint packed = mesh_out.Load(gb + p * 4u);
++            idx = uint3(packed & 511u, (packed >> 10u) & 511u, (packed >> 20u) & 511u);
++            if ((packed & 0x80000000u) == 0u && idx.x < max_vertices && idx.y < max_vertices && idx.z < max_vertices) {
++                live = 1u;
++                if (cull != 0u) {
++                    uint4 ra = mesh_out.Load4(gb + position_offset + idx.x * vertex_stride);
++                    uint4 rb = mesh_out.Load4(gb + position_offset + idx.y * vertex_stride);
++                    uint4 rc = mesh_out.Load4(gb + position_offset + idx.z * vertex_stride);
++                    if (culled(ra, rb, rc)) live = 0u;
++                }
++                if (live != 0u && guard_stride != 0u) {
++                    uint4 ga = mesh_out.Load4(gb + guard_offset + idx.x * guard_stride);
++                    uint4 gb4 = mesh_out.Load4(gb + guard_offset + idx.y * guard_stride);
++                    uint4 gc = mesh_out.Load4(gb + guard_offset + idx.z * guard_stride);
++                    if (!finite4(ga) || !finite4(gb4) || !finite4(gc)) live = 0u;
++                }
++            }
++        }
++        // Three sets of the round's 32 words in turn: this round's is set
++        // `set`; the next round's is cleared now, as every thread read it
++        // two rounds ago, before last round's barrier, and none sets a bit
++        // in it before this round's barrier: one barrier a round.
++        uint next = set == 64u ? 0u : set + 32u;
++        if (tid < 32u) sh_words[next + tid] = 0u;
++        if (live != 0u) {
++            uint ignored;
++            InterlockedOr(sh_words[set + (tid >> 5u)], 1u << (tid & 31u), ignored);
++        }
++        GroupMemoryBarrierWithGroupSync();
++        uint w = tid >> 5u;
++        uint local = popc(sh_words[set + w] & ((1u << (tid & 31u)) - 1u));
++        uint round_live = 0u;
++        for (uint k = 0u; k < 32u; ++k) {
++            uint c = popc(sh_words[set + k]);
++            if (k < w) local += c;
++            round_live += c;
++        }
++        if (live != 0u) {
++            uint dst = (base + local) * 3u;
++            if (dst + 3u <= max_indices) {
++                uint3 r;
++                if (ordered != 0u) {
++                    r = g * max_vertices + 1u + idx;
++                } else {
++                    uint v0 = tri * 3u;
++                    r = uint3(v0, v0 + 1u, v0 + 2u);
++                }
++                out_comp.Store3(32u + dst * 4u, r);
++            }
++        }
++        base += round_live;
++        set = set == 64u ? 0u : set + 32u;
++    }
++    if (tid == 0u) {
++        uint count = min(base * 3u, max_indices);
++        if (direct_prims != 0u) {
++            out_comp.Store4(0u, uint4(count, 1u, 0u, 0u));
++            out_comp.Store3(16u, uint3(0u, total, 0u));
++        } else {
++            out_comp.Store(0u, count);
++        }
++    }
++}
++"#;
++
++/// `LARP_F7_MESH_ONEPASS`'s program's source: [`COMMON`] with its three
++/// more constants, pass 1's culling helpers as they are, then its main.
++pub(crate) fn onepass_source() -> String {
++    let common = COMMON.replacen(
++        "    uint max_indices;\n};",
++        "    uint max_indices;\n    uint guard_stride;\n    uint guard_offset;\n    uint ordered;\n};",
++        1,
++    );
++    let helpers = MASK_MAIN.split("groupshared uint sh_live[128];").next().unwrap_or("");
++    format!("{common}{helpers}{ONEPASS_MAIN}")
++}
++
++/// `LARP_F7_MESH_ONEPASS`'s program as it runs: rounds of
++/// [`ONEPASS_THREADS`] over the first `max_blocks` blocks' primitives,
++/// each live one given `index_of(tri)` at the running count; the index
++/// count and the indices (`u32::MAX` where none was written, as the
++/// passes' mirrors leave them).
++#[cfg(test)]
++pub(crate) fn compact_onepass(live: &[bool], max_blocks: u32, max_indices: u32, index_of: impl Fn(u32) -> [u32; 3]) -> (u32, Vec<u32>) {
++    let total = live.len() as u32;
++    let limit = total.min(max_blocks.saturating_mul(BLOCK));
++    let mut base = 0u32;
++    let mut out = vec![u32::MAX; max_indices as usize];
++    let mut first = 0u32;
++    while first < limit {
++        let flags: Vec<u32> = (0..ONEPASS_THREADS).map(|tid| {
++            let tri = first + tid;
++            u32::from(tri < limit && live[tri as usize])
++        }).collect();
++        let words: Vec<u32> = (0..ONEPASS_THREADS as usize / 32).map(|w| (0..32).fold(0u32, |word, i| word | (flags[w * 32 + i] << i))).collect();
++        let round_live: u32 = words.iter().map(|&w| popc(w)).sum();
++        for tid in 0..ONEPASS_THREADS {
++            if flags[tid as usize] == 0 {
++                continue;
++            }
++            let w = (tid >> 5) as usize;
++            let local = popc(words[w] & ((1u32 << (tid & 31)) - 1)) + words[..w].iter().map(|&x| popc(x)).sum::<u32>();
++            let dst = (base + local) * 3;
++            if dst + 3 <= max_indices {
++                out[dst as usize..dst as usize + 3].copy_from_slice(&index_of(first + tid));
++            }
++        }
++        base += round_live;
++        first += ONEPASS_THREADS;
++    }
++    let count = (base * 3).min(max_indices);
++    out.truncate(count as usize);
++    (count, out)
++}
++
+ /// F7 (f718e live): seconds between two read-backs of
+ /// `LARP_F7_MESH_LIVE=1`, at the earliest.
+ pub(crate) const LIVE_EVERY_SECS: u64 = 10;
+@@ -961,6 +1120,73 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f736_mesh_onepass_gives_the_three_passes_indices_and_count() {
++        let mut seed = 23;
++        let layout = Layout::for_output(8 << 20);
++        let corners = |tri: u32| [tri * 3, tri * 3 + 1, tri * 3 + 2];
++        for total in [0usize, 1, 2, 31, 32, 127, 128, 129, 511, 512, 513, 1000, 1024, 1342, 128 * 128 + 1, 9_216, 40_000, 66_432] {
++            for density in [0u32, 1, 30, 60, 78, 97, 100] {
++                let live: Vec<bool> = (0..total).map(|_| lcg(&mut seed) % 100 < density).collect();
++                let (_, _, count, indices) = compact(&live, layout.max_blocks as u32);
++                let (count2, indices2) = compact_onepass(&live, layout.max_blocks as u32, layout.max_indices(), corners);
++                assert_eq!(count2, count, "{total} {density}");
++                assert_eq!(indices2, indices, "{total} {density}");
++            }
++        }
++        // A cut index buffer and fewer blocks allowed: as the passes.
++        let live = vec![true; 1000];
++        let (count, indices) = compact_onepass(&live, 100, 300, corners);
++        assert_eq!(count, 300);
++        assert_eq!(indices, (0..300).collect::<Vec<u32>>());
++        let (count, _) = compact_onepass(&live, 2, 30_000, corners);
++        assert_eq!(count, 256 * 3);
++        let (count, _) = compact_onepass(&live, 5, 30_000, corners);
++        assert_eq!(count, 640 * 3);
++    }
++
++    #[test]
++    fn f736_mesh_onepass_ordered_keeps_the_live_triangles_shared_vertices_in_order() {
++        // An ordered item: the ordered pass writes every triangle at its
++        // place, a culled one as (0, 0, 0); the one pass writes the live
++        // ones only, in the same order, with the same three indices.
++        let mut seed = 5;
++        let (max_primitives, max_vertices) = (124u32, 64u32);
++        for total in [0u32, 1, 124, 600, 5_000] {
++            let live: Vec<bool> = (0..total).map(|_| lcg(&mut seed) % 100 < 60).collect();
++            let tri_idx = |tri: u32| [tri % 61, (tri * 7) % 63, (tri * 13) % 64];
++            let shared = |tri: u32| {
++                let g = tri / max_primitives;
++                tri_idx(tri).map(|i| g * max_vertices + 1 + i)
++            };
++            let ordered: Vec<u32> = (0..total).flat_map(|tri| if live[tri as usize] { shared(tri) } else { [0; 3] }).collect();
++            let expected: Vec<u32> = ordered.chunks(3).filter(|t| t != &[0, 0, 0]).flatten().copied().collect();
++            let (count, indices) = compact_onepass(&live, u32::MAX / BLOCK, 1 << 20, shared);
++            assert_eq!(count as usize, expected.len());
++            assert_eq!(indices, expected);
++        }
++    }
++
++    #[test]
++    fn f736_mesh_onepass_source() {
++        let src = onepass_source();
++        assert!(src.contains("    uint max_indices;\n    uint guard_stride;\n    uint guard_offset;\n    uint ordered;\n};"));
++        assert_eq!(src.matches("void main(").count(), 1);
++        assert!(src.contains("bool culled(") && src.contains("bool finite4("));
++        assert!(src.contains("[numthreads(1024, 1, 1)]") && src.contains("sh_words[96]"));
++        assert_eq!(ONEPASS_THREADS, 1024);
++        // One barrier before the rounds and one a round.
++        assert_eq!(ONEPASS_MAIN.matches("GroupMemoryBarrierWithGroupSync").count(), 2);
++        // The cbuffer's words: the eleven of COMMON and three more.
++        let cb = src.split("cbuffer F7Args : register(b0) {").nth(1).unwrap().split("};").next().unwrap();
++        assert_eq!(cb.matches(';').count() as u32, ONEPASS_CONSTANTS);
++        for missing in ["countbits", "Wave", "start_offset + ", "mask_offset + "] {
++            assert!(!ONEPASS_MAIN.contains(missing), "{missing}");
++        }
++        // Pass 1 itself is unchanged by the split.
++        assert!(MASK_MAIN.contains("groupshared uint sh_live[128];"));
++    }
++
+     #[test]
+     fn f78_mesh_scan_runs_cover_every_block_once() {
+         for groups in [0u32, 1, 255, 256, 257, 511, 512, 513, 5462, 65535] {
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 8cc4f5f..eb9d3a5 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -213,6 +213,32 @@ fn f7_draw_of(p: &crate::pipeline::host::HostPipeline, emu: &crate::pipeline::ho
+     }
+ }
+ 
++/// F7 (f7.36 one pass): `LARP_F7_MESH_ONEPASS=1`, which acts only with
++/// `LARP_F7_MESH_COMPACT=1`: every compacted item is compacted by one group
++/// in one dispatch ([`f7mesh::ONEPASS_MAIN`]), with no other pass and no
++/// barrier between passes, and a direct one needs no header pass; with
++/// `LARP_F7_MESH_INDEXED=1` (or upstream's `LARP_MESH_EMU_INDEXED=1`) too,
++/// an ordered item whose pixel shader does not read `SV_PrimitiveID` is
++/// drawn with only its live triangles, still with its shared vertices.
++/// Before `LARP_F7_MESH_SCANLESS` when both are set.
++fn f7_onepass_enabled() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = f7_compact_enabled()
++            && f7mesh::parse_switch(std::env::var("LARP_F7_MESH_ONEPASS").ok().as_deref()).unwrap_or(false);
++        if on {
++            tracing::info!(
++                "mesh emulation: LARP_F7_MESH_ONEPASS: each compacted item in one dispatch of one group of {} threads, \
++                 which tests, numbers in order and writes its live triangles round by round (same indices, order and \
++                 count as the three passes); a direct item without the header pass; with the ordered, shared-vertex \
++                 path on, its items whose pixel shader does not read SV_PrimitiveID are culled and compacted too",
++                f7mesh::ONEPASS_THREADS
++            );
++        }
++        on
++    })
++}
++
+ /// F7 (f7.8 mesh): the compaction programs and the layout of a slot's
+ /// compaction buffer they write.
+ pub(crate) struct F7Programs {
+@@ -222,6 +248,9 @@ pub(crate) struct F7Programs {
+     /// F7 (f7.36 scanless): the summed write pass, when
+     /// `LARP_F7_MESH_SCANLESS=1` and it was made.
+     summed: Option<(ID3D12RootSignature, ID3D12PipelineState)>,
++    /// F7 (f7.36 one pass): the one-pass program, when
++    /// `LARP_F7_MESH_ONEPASS=1` and it was made.
++    onepass: Option<(ID3D12RootSignature, ID3D12PipelineState)>,
+ }
+ 
+ fn f7_programs(device: &ID3D12Device, output_bytes: u64) -> Option<F7Programs> {
+@@ -242,6 +271,15 @@ fn f7_programs(device: &ID3D12Device, output_bytes: u64) -> Option<F7Programs> {
+         } else {
+             None
+         },
++        onepass: if f7_onepass_enabled() {
++            let onepass = create_compact_pipeline(device, &f7mesh::onepass_source(), f7mesh::ONEPASS_CONSTANTS);
++            if onepass.is_none() {
++                tracing::warn!("mesh emulation: LARP_F7_MESH_ONEPASS: the one-pass program could not be made; every item keeps the passes");
++            }
++            onepass
++        } else {
++            None
++        },
+     })
+ }
+ 
+@@ -264,6 +302,10 @@ static F7_PRIMS: [AtomicU64; 6] = [const { AtomicU64::new(0) }; 6];
+ static F7_CULLED: AtomicU64 = AtomicU64::new(0);
+ /// F7 (f7.36 scanless): compacted items done in two passes.
+ static F7_SCANLESS: AtomicU64 = AtomicU64::new(0);
++/// F7 (f7.36 one pass): compacted items done in one pass, and of them the
++/// ordered ones (drawn with their shared vertices) and the direct ones
++/// (no header pass).
++static F7_ONEPASS: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
+ 
+ fn f7_count(items: &[PendingMeshDraw], layout: Option<f7mesh::Layout>, compacted: impl Fn(&PendingMeshDraw) -> bool, indexed: impl Fn(&PendingMeshDraw) -> bool) {
+     static SAID: [std::sync::atomic::AtomicBool; 6] = [const { std::sync::atomic::AtomicBool::new(false) }; 6];
+@@ -383,14 +425,83 @@ fn f7_report(frames: f64) {
+             per(scanless)
+         );
+     }
++    let onepass = F7_ONEPASS.each_ref().map(|n| n.swap(0, Ordering::Relaxed));
++    if f7_onepass_enabled() {
++        tracing::info!(
++            "mesh_emu/f7 per frame (LARP_F7_MESH_ONEPASS): {:.1} items compacted in one pass ({:.1} of them ordered \
++             items drawn with their shared vertices, {:.1} direct with no header pass)",
++            per(onepass[0]),
++            per(onepass[1]),
++            per(onepass[2])
++        );
++    }
+ }
+ 
+ /// The three passes of `LARP_F7_MESH_COMPACT` over the items it compacts
+ /// ([`crate::f7mesh`]), after their headers are made and their output is
+ /// readable; their compaction buffers are left as unordered access.
+-fn f7_passes(list: &crate::host::HostList, bufs: &Buffers, f7: &F7Programs, items: &[PendingMeshDraw], compacted: impl Fn(&PendingMeshDraw) -> bool) {
++fn f7_passes(
++    list: &crate::host::HostList,
++    bufs: &Buffers,
++    f7: &F7Programs,
++    items: &[PendingMeshDraw],
++    compacted: impl Fn(&PendingMeshDraw) -> bool,
++    onepass_ordered: impl Fn(&PendingMeshDraw) -> bool,
++) {
+     let l = &list.list;
+     let layout = f7.layout;
++    // F7 (f7.36 one pass): every compacted item, and each ordered item it
++    // takes, in one dispatch of one group; nothing between them, as each
++    // writes only its own slot's compaction buffer.
++    let one = |item: &PendingMeshDraw| f7.onepass.is_some() && (compacted(item) || onepass_ordered(item));
++    if let Some((root, pso)) = f7.onepass.as_ref() && items.iter().any(one) {
++        let ordered_indices = ((bufs.compact_bytes - COMPACT_IB_OFFSET) / 4 / 3 * 3) as u32;
++        // SAFETY: an open compute-capable list; every view lives in `bufs`.
++        unsafe {
++            l.SetComputeRootSignature(root);
++            l.SetPipelineState(pso);
++            for item in items.iter().filter(|item| one(item)) {
++                let slot = bufs.slot(item.slot_index);
++                let ordered = !compacted(item);
++                let direct_prims = item.direct_groups.saturating_mul(item.max_primitives);
++                let (guard_stride, guard_offset) = if ordered { item.indexed_guard.unwrap_or((0, 0)) } else { (0, 0) };
++                let consts: [u32; f7mesh::ONEPASS_CONSTANTS as usize] = [
++                    item.max_primitives,
++                    item.group_bytes,
++                    item.max_vertices,
++                    direct_prims,
++                    item.f7.vertex_stride,
++                    item.f7.position_offset,
++                    item.f7.cull,
++                    0,
++                    0,
++                    if ordered { u32::MAX / f7mesh::BLOCK } else { layout.max_blocks as u32 },
++                    if ordered { ordered_indices } else { layout.max_indices() },
++                    guard_stride,
++                    guard_offset,
++                    u32::from(ordered),
++                ];
++                l.SetComputeRoot32BitConstants(0, f7mesh::ONEPASS_CONSTANTS, consts.as_ptr().cast(), 0);
++                l.SetComputeRootShaderResourceView(1, slot.output_va);
++                l.SetComputeRootUnorderedAccessView(2, slot.compact_va);
++                note_dred(list, || format!(
++                    "mesh_emu f7 compact one pass{} slot={} out={:#x} comp={:#x} {}",
++                    if ordered { " ordered" } else { "" },
++                    slot.index, slot.output_va, slot.compact_va,
++                    item.dred_label.as_deref().unwrap_or("")
++                ));
++                l.Dispatch(1, 1, 1);
++                F7_ONEPASS[0].fetch_add(1, Ordering::Relaxed);
++                if ordered {
++                    F7_ONEPASS[1].fetch_add(1, Ordering::Relaxed);
++                }
++                if item.direct_groups != 0 {
++                    F7_ONEPASS[2].fetch_add(1, Ordering::Relaxed);
++                }
++            }
++        }
++    }
++    let compacted = |item: &PendingMeshDraw| compacted(item) && !one(item);
+     // F7 (f7.36 scanless): which items take the summed write in place of the
+     // scan and the write; the rest keep the three passes.
+     let scanless = |item: &PendingMeshDraw| {
+@@ -1331,12 +1442,18 @@ pub(crate) fn flush_batch(
+     };
+     let legacy_compact = f7.is_none() && bufs.prep_compact.is_some() && bufs.compact.is_some() && items.iter().all(fits);
+     let indexed_draw = |item: &PendingMeshDraw| ordered(item) || f7_item(item) || legacy_compact;
++    // F7 (f7.36 one pass): `LARP_F7_MESH_ONEPASS` takes every compacted item
++    // and the ordered items whose pixel shader does not read SV_PrimitiveID;
++    // a direct one writes its whole header itself.
++    let onepass_on = f7.is_some_and(|f7| f7.onepass.is_some());
++    let onepass_ordered = |item: &PendingMeshDraw| onepass_on && ordered(item) && item.f7.why == F7_COMPACT;
++    let onepass_direct = |item: &PendingMeshDraw| onepass_on && item.direct_groups != 0 && (f7_item(item) || onepass_ordered(item));
+     if f7_compact_enabled() {
+         f7_count(items, f7.map(|f7| f7.layout), f7_item, |item| ordered(item) || item.fused_index_param.is_some());
+         f7_tick();
+     }
+     let use_compact = items.iter().any(indexed_draw);
+-    let needs_prep = |item: &PendingMeshDraw| item.direct_groups == 0 || (indexed_draw(item) && !ordered(item));
++    let needs_prep = |item: &PendingMeshDraw| item.direct_groups == 0 || (indexed_draw(item) && !ordered(item) && !onepass_direct(item));
+     let needs_compact_prep = |item: &PendingMeshDraw| indexed_draw(item) && needs_prep(item);
+     let has_compact_prep = items.iter().any(|item| needs_compact_prep(item));
+     let (mut output, mut indirect, mut compact) = (0u64, 0u64, 0u64);
+@@ -1651,7 +1768,7 @@ pub(crate) fn flush_batch(
+         let max_compact_indices = ((bufs.compact_bytes - COMPACT_IB_OFFSET) / 4) as u32;
+         unsafe {
+             let mut previous_ordered = None;
+-            for item in items.iter().filter(|item| indexed_draw(item) && item.fused_index_param.is_none() && !f7_item(item)) {
++            for item in items.iter().filter(|item| indexed_draw(item) && item.fused_index_param.is_none() && !f7_item(item) && !onepass_ordered(item)) {
+                 let is_ordered = ordered(item);
+                 if previous_ordered != Some(is_ordered) {
+                     let (root, pso) = if is_ordered {
+@@ -1702,8 +1819,8 @@ pub(crate) fn flush_batch(
+                 }
+             }
+         }
+-        if let Some(f7) = f7 && items.iter().any(f7_item) {
+-            f7_passes(list, bufs, f7, items, f7_item);
++        if let Some(f7) = f7 && items.iter().any(|item| f7_item(item) || onepass_ordered(item)) {
++            f7_passes(list, bufs, f7, items, f7_item, onepass_ordered);
+         }
+         // F7 (f718e live): with `LARP_F7_MESH_LIVE=1`, where the headers of
+         // the first compacted items go, when a sample is open or due.
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 7a367cc..c7b8f97 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -245,6 +245,7 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+     // compiled at run time and named nowhere (`crate::f7mesh`).
+     "LARP_F7_MESH_SCANLESS",
++    "LARP_F7_MESH_ONEPASS",
+     // F7 (f7.37 frame graph): a few frames' passes and their textures' counts to a file;
+     // logging only.
+     "LARP_F7_FRAME_GRAPH",
+@@ -867,6 +868,7 @@ mod tests {
+             "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES", "LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL",
+             "LARP_F7_MESH_LIVE", // F7 (f718e live): log lines only.
+             "LARP_F7_MESH_SCANLESS", // F7 (f7.36 scanless): the same compaction, two passes.
++            "LARP_F7_MESH_ONEPASS", // F7 (f7.36 one pass): the same compaction, one pass.
+             "LARP_F7_FRAME_GRAPH", "LARP_F7_FRAME_GRAPH_DIR", // F7 (f7.37 frame graph): a file only.
+             "LARP_F7_INDIRECT_THREADS",
+             // F7 (f7.13 alias clear): changes barriers and clears only.
+-- 
+2.43.0
+
