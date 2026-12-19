@@ -1525,3 +1525,5 @@ The owner (19 Dec): the pad gives no button input on the first start after a cha
 - No automatic reconnect: one during play could pause a game that watches for the pad leaving.
 
 Not run on the phone. Cause not proven: the first start after a runner or driver change is also a cold start that can freeze for minutes while the game builds its programs, and a title that is not polling input would ignore buttons for that reason alone. If the reconnect brings the pad back in a first start, the pad was missed; if it does not, the game was not reading.
+
+**Built (19 Dec, run 134):** APK `GameNative-F7-c961202-app-modern-release.apk` on `refs/builds/gamenative-f7` (two parts), 169,884,775 bytes, SHA-256 `9137c20a54a0f8a1cb21decc0ad63b149fcebc4c99d18ab735c054c34731e2d6`, matching the build's `SHA256SUMS`. Checked: the manifest names `app.gamenative.f7` and 1.4.29; the code holds `F7PadHint`, the note's text and the no-session trace; the APK carries a v2 signing block. Handed to the owner, to install over 1.4.28, never after an uninstall (which deletes the containers). Not run on the phone.
