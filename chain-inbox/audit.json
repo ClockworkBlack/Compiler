@@ -7859,57 +7859,66 @@
    ]
   },
   {
-   "id": "CHL1",
-   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:36",
+   "id": "CHD17",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:31",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [
+    "no link named"
+   ]
   },
   {
-   "id": "CHL2",
+   "id": "CHL1",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:37",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHL3",
+   "id": "CHL2",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:38",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHL4",
+   "id": "CHL3",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:39",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHO1",
-   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:45",
+   "id": "CHL4",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:40",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHO2",
+   "id": "CHO1",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:46",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHO3",
+   "id": "CHO2",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:47",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHO4",
+   "id": "CHO3",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "CHO4",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:49",
    "ok": true,
    "problems": [],
    "notes": []
