@@ -152,6 +152,15 @@ A new release under another tag needs a new patch to the app's pins.
 **Not run on the phone.**
 
 
+## Build 10: override only the programs in a folder (19 Dec 2026)
+
+`patches-3.2/0009`, on top of 0001–0008. Version `3.2-f7host10`, the same pinned `vkd3d_build` as builds 5–9, so the saved pipelines stay.
+
+- **Why.** VKD3D-Proton's own `VKD3D_SHADER_OVERRIDE` has the same trap as the dump: it turns on `pipeline_library_ignore_spirv` for every program (`device_workarounds.c`), which would bring back the 03:06 run's 405 s hold and its world-entry crash. The speckle fix is a replacement for one or a few programs.
+- **What it does.** `VKD3D_F7_OVERRIDE_DIR` names a folder of replacement SPIR-V, each file named `<16-digit hash>.spv` (the dump's names). The programs found there skip the pipeline library and take the file; `VKD3D_F7_OVERRIDE_HASHES`, if set, names them instead of the folder's listing. Every other program loads as before. Lines at ERR: `F7: overriding N named programs from <dir> (...): <hashes>` once, `F7: override <hash> (.spv, N bytes) from <dir>` for each one taken, and `F7: override <hash>: cannot read …; the translation is used` when a file is missing or under 16 bytes. With `VKD3D_SHADER_OVERRIDE` set, the stock path also runs, as before. The dump of build 9 is kept and works beside it. The build line reads `F7: build 3.2-f7host10`.
+- **Checked.** The three changed files compile without a warning under VKD3D-Proton's own flags (`-Wall -Wextra -Wdeclaration-after-statement`). The override code, run alone with a folder of test files, listed the right hashes, took the named file, left other programs alone, and fell back on a file under 16 bytes [other: this container].
+- **The cache.** A replaced program is not stored in VKD3D-Proton's cache (`cache.c` skips `META_FLAG_REPLACED`), and its SPIR-V differs, so Turnip compiles it once and keeps it under its own key; every other pipeline keeps its blob [inferred from the code].
+
 ## Build 9: dump only the programs named (19 Dec 2026)
 
 `patches-3.2/0008`, on top of 0001–0007 (build 8, the barycentric key change, was never published and is not in it). Version `3.2-f7host9`, versionCode 9329, the same pinned `vkd3d_build` as builds 5–7, so the saved pipelines stay.
@@ -167,7 +176,7 @@ A new release under another tag needs a new patch to the app's pins.
 | `vkd3d-proton-3.2-f7host9-x64-9329.wcp` (versionName `3.2-f7host9`) | 2,143,224 | `ae1481bebafd9afb8cc81fb92f1b78f3106b8ffcba11dfe1865d1745da8cdf8e` |
 | `vkd3d-proton-3.2-f7host9-arm64x-9329.wcp` (versionName `3.2-f7host9-arm64x`) | 4,335,425 | `7250688fa91e2840b6afa351bd1af40dad86cadfd6da5ea9b235caa1cd172093` |
 
-**Not run on the phone.**
+**Ran on the phone** (19 Dec). At 04:03 UTC the build and start lines were there, every pipeline was kept and the hold was 6.9 s, but the title crashed in the load before any named program was made. At 04:17 UTC all eight were dumped (16 files) at world entry, with a 6.4 s hold and every pipeline kept [F7].
 
 ## Build 7: each shader's hash beside its SPIR-V module (17 Dec 2026)
 
