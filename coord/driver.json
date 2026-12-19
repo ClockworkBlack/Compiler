@@ -816,7 +816,7 @@
   },
   {
    "id": "speckle.rgba8uint",
-   "kind": "lead",
+   "kind": "hypothesis",
    "status": "lead",
    "owner": "gpu",
    "order": 1,
