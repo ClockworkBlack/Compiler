@@ -714,14 +714,14 @@
    "status": "open",
    "owner": "owner",
    "order": 3,
-   "title": "Four arms on the mesh emulation, once a runner build carries fps's patches 0086 (LARP_F7_MESH_SCANLESS=1: compaction in two dispatches an item instead of three) and 0087 (LARP_F7_MESH_INDEXED=1: shared-vertex indexed draws, one pass an item): A baseline (COMPACT=1), B + SCANLESS=1, C + INDEXED=1, D COMPACT unset; each a cool start, unplugged, one change from A, with LARP_CARD_MESH_PIPELINES=1 on all four (runtime-only, safe beside the guard and census: runner 18:20); arms A, B, D need no warm-up, arm C (INDEXED adds pipelines) needs one warm-up before it",
+   "title": "Mesh emulation arms on a runner build carrying fps's SCANLESS, INDEXED and ONEPASS patches, after the frame-graph run: A today's settings, E A + LARP_F7_MESH_ONEPASS=1 (one one-workgroup dispatch per compacted draw instead of three), F A + ONEPASS=1 + INDEXED=1; in that order, each a cool start, unplugged, LARP_CARD_MESH_PIPELINES=1 on all; F needs one warm-up first (INDEXED adds pipelines and re-keys the warm manifest: runner 18:20). B (SCANLESS), C (INDEXED alone) and D (compaction off) only if E or F surprise",
    "evidence": [
     "MRD137",
     "MRD138"
    ],
-   "expect": "Most of compaction's 74 ms a world frame is dispatch overhead (about 8,600 dispatches a frame) [inferred by fps], so B cuts it by about a third and C more, with raster unchanged or lower; D tells whether compaction pays at all, given the world's 59.6 % live share (17:25 run, frame 2656). Wrong if B or C leave the per-minute mesh ms unchanged, or the picture loses geometry",
-   "next": "The runner is building f7.37 (run 128) with 0086 and 0087; arms after the frame-graph run, which warms f7.37's manifest",
-   "updated": "2026-12-19T18:36Z"
+   "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
+   "next": "fps's ONEPASS patch is with the runner (fps calls it 0088, a number the runner's frame-graph patch also uses: to be renumbered); f7.37 (run 128) carries SCANLESS and INDEXED only",
+   "updated": "2026-12-19T18:45Z"
   },
   {
    "id": "other.frame-graph-run",
