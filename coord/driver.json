@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T20:00Z",
+ "updated": "2026-12-19T20:56Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -802,7 +802,7 @@
   {
    "id": "other.f741-warmup",
    "kind": "run",
-   "status": "open",
+   "status": "ready",
    "owner": "owner",
    "order": 1,
    "title": "f7.41's one warm-up (the owner accepted a rebuild, 19:56): LARP_F7_VIEW_CLASS=1 and LARP_F7_FLOAT_TWINS=1 together, every translation-keyed change that is waiting in the same run (mesh INDEXED), UINT_PLACES as the runner rules (unset or run 3's 3-place value), then the phase session on the same exe and variables",
@@ -812,7 +812,7 @@
     "MRL91"
    ],
    "expect": "Everything re-translates once (a long load, its fps not judged); the picture already shows whether the view fixes take the pink haze and the wall streaks away, judged against run 3's screenshots at the same places; the speckle is judged too, but its other leads (the ray-miss probes, the frame graph) come in the phase session. Wrong if the haze and streaks look as in run 3: then the conversions are not their cause",
-   "next": "gpu checks offline that every saved program translates and compiles on Turnip with view class on before the exe goes to the owner; then runner gives f7.41's run, size and SHA; mods makes the warm-up and phases profiles; driver checks the sheet and sends both"
+   "next": "Runner f7.41 = run 144, vodka-legacy.exe 31,637,504 bytes, SHA-256 14c749125052c880864ff93a8d3c9feeb81e6643a379dca566ee1f581b6d5307 (driver checked against the release, 20:53). Sheet checked at Codebreakers 3766fa96: f741-warmup = run 3 + VIEW_CLASS, FLOAT_TWINS, MESH_COMPACT, INDEXED, ONEPASS, SCANLESS = 1, PHASES compact:3600;compact+onepass+scanless+indexed:1, UINT_PLACES removed, nothing else changed; f741-phases differs only in runtime-only PHASES, PHASES_START, FRAME_GRAPH and DROP_PROGRAMS. Goes to the owner once gpu's part 2 compile verdict on this translator is in"
   }
  ]
 }
