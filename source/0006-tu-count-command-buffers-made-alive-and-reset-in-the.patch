@@ -1,0 +1,73 @@
+From bb5ce0ab6b500b07c8fdb0b1938b995c52f5a628 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 04:06:32 +0000
+Subject: [PATCH] tu: count command buffers made, alive and reset in the memory
+ census
+
+The command-stream BOs grow by about 85 MB a minute in some runs. Count
+command buffers made and alive now, and their resets (those that ask to
+release resources apart), so the census shows whether that growth is
+more command buffers or bigger ones.
+---
+ src/freedreno/vulkan/tu_cmd_buffer.cc | 8 +++++++-
+ src/freedreno/vulkan/tu_device.cc     | 9 +++++++--
+ src/freedreno/vulkan/tu_device.h      | 4 ++++
+ 3 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 7bb6e707620..b288735063f 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -4383,2 +4383,4 @@ tu_create_cmd_buffer(struct vk_command_pool *pool,
+ 
++   p_atomic_inc(&device->f7_mem.cmdbuf_made);
++   p_atomic_inc(&device->f7_mem.cmdbuf_live);
+    *cmd_buffer_out = &cmd_buffer->vk;
+@@ -4459,2 +4461,3 @@ tu_cmd_buffer_destroy(struct vk_command_buffer *vk_cmd_buffer)
+ 
++   p_atomic_dec(&cmd_buffer->device->f7_mem.cmdbuf_live);
+    vk_command_buffer_finish(&cmd_buffer->vk);
+@@ -4465,3 +4468,3 @@ static void
+ tu_reset_cmd_buffer(struct vk_command_buffer *vk_cmd_buffer,
+-                    UNUSED VkCommandBufferResetFlags flags)
++                    VkCommandBufferResetFlags flags)
+ {
+@@ -4469,2 +4472,5 @@ tu_reset_cmd_buffer(struct vk_command_buffer *vk_cmd_buffer,
+       container_of(vk_cmd_buffer, struct tu_cmd_buffer, vk);
++   p_atomic_inc(&cmd_buffer->device->f7_mem.cmdbuf_resets);
++   if (flags & VK_COMMAND_BUFFER_RESET_RELEASE_RESOURCES_BIT)
++      p_atomic_inc(&cmd_buffer->device->f7_mem.cmdbuf_released);
+ 
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index b22a7fff0db..982c6aef690 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -4809,3 +4809,4 @@ tu_f7_mem_report(struct tu_device *dev, bool now)
+                  "per-fiber layout %u B, per-wave %u B; cs BOs made %d, "
+-                 "freed %d",
++                 "freed %d; command buffers made %d, live %d, resets %d "
++                 "(%d releasing)",
+                  (t - mem->start_ns) / 1e9, (long long) (total >> 20), bos,
+@@ -4818,3 +4819,7 @@ tu_f7_mem_report(struct tu_device *dev, bool now)
+                  p_atomic_read(&mem->made[TU_F7_MEM_CS]) -
+-                    count[TU_F7_MEM_CS]);
++                    count[TU_F7_MEM_CS],
++                 p_atomic_read(&mem->cmdbuf_made),
++                 p_atomic_read(&mem->cmdbuf_live),
++                 p_atomic_read(&mem->cmdbuf_resets),
++                 p_atomic_read(&mem->cmdbuf_released));
+ }
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index f6f5a28f6c3..18e3a049b89 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -333,2 +333,6 @@ struct tu_f7_mem {
+    int32_t made[TU_F7_MEM_KINDS];
++   /* F7 patch 0006: command buffers made and alive now, and their resets
++    * since the device was made, those asked to release resources apart.
++    */
++   int32_t cmdbuf_made, cmdbuf_live, cmdbuf_resets, cmdbuf_released;
+    /* What pipeline_suballoc's pieces hold now, against its BOs' size. */
+-- 
+2.43.0
+

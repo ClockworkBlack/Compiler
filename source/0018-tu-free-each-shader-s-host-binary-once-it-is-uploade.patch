@@ -1,0 +1,194 @@
+From 256fb8df27c2358d939b53210e309e6d115d5788 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 03:00:00 +0000
+Subject: [PATCH] tu: free each shader's host binary once it is uploaded (F7
+ 0018)
+
+F7 patch 0018. After tu_upload_shader copies a variant's binary into the
+shader's GPU buffer, the host copy (variant->bin) is only read again to
+serialize the shader into a pipeline cache. On the Fold 7 (Adreno 830,
+19 Dec 02:47 UTC run) 5,126 live shaders kept 175.6 MB of them while the
+game had 4.7 GB in swap. Free each host copy and point variant->bin at the
+shader's own GPU buffer, which stays mapped for the shader's life; a later
+serialize reads the same bytes from there. Patch 0016's line now counts the
+shaders and bytes freed and the read-backs. TU_F7_KEEP_SHADER_BIN=1 keeps the
+host copies.
+---
+ src/freedreno/vulkan/tu_device.h  |  3 ++
+ src/freedreno/vulkan/tu_shader.cc | 85 +++++++++++++++++++++++++++++--
+ src/freedreno/vulkan/tu_shader.h  |  4 ++
+ 3 files changed, 87 insertions(+), 5 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 2e7b737..23a1f7b 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -349,6 +349,9 @@ struct tu_f7_mem {
+    int32_t shaders_live;
+    int64_t shader_bin_bytes;
+    int32_t pipelines_no_cache, pipelines_app_cache;
++   /* F7 patch 0018: host copies freed after the upload (bytes, shaders). */
++   int64_t shader_bin_dropped;
++   int32_t shaders_dropped;
+    /* F7 patch 0017: render passes recorded since the last minute's line,
+     * by how each renders (GMEM with or without binning, or sysmem) and why.
+     */
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 5624fcd..8eb3430 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -4072,6 +4072,63 @@ tu_f7_shader_name(const struct tu_shader *shader,
+    tu_f7_shader_census(shader, name);
+ }
+ 
++/* F7 (kit/turnip patch 0018): once a shader's variants are copied into its
++ * GPU buffer, the host copies (variant->bin) are only read again to write the
++ * shader into a pipeline cache (vkGetPipelineCacheData, Mesa's disk cache).
++ * On the Fold 7 (Adreno 830, 19 Dec 02:47 UTC run) 5,126 live shaders kept
++ * 175.6 MB of them while the game had 4.7 GB in swap. So free each host copy
++ * and point variant->bin at the shader's own GPU buffer, which stays mapped
++ * for the shader's life: a later serialize reads the binary from there
++ * (write-combined memory, slower to read but the same bytes). Patch 0016's
++ * line counts what was dropped and what was read back.
++ * TU_F7_KEEP_SHADER_BIN=1 keeps the host copies (the stock behaviour).
++ */
++/* Serializations that read a binary back from a shader's GPU buffer. */
++static int32_t tu_f7_bin_readbacks;
++static int64_t tu_f7_bin_readback_bytes;
++
++static void
++tu_f7_drop_bins(struct tu_device *dev, struct tu_shader *shader,
++                const struct ir3_shader_variant *const vars[4],
++                const uint64_t iovas[4])
++{
++   static int keep = -1;
++   if (p_atomic_read(&keep) < 0) {
++      const char *e = getenv("TU_F7_KEEP_SHADER_BIN");
++      p_atomic_set(&keep, e && *e && atoi(e) != 0 ? 1 : 0);
++   }
++   if (keep)
++      return;
++
++   const uint32_t *done[4] = {};
++   for (unsigned i = 0; i < 4; i++) {
++      struct ir3_shader_variant *var = (struct ir3_shader_variant *) vars[i];
++      if (!var || !iovas[i] || !var->bin)
++         continue;
++      bool seen = false;
++      for (unsigned j = 0; j < i; j++)
++         seen |= vars[j] == var || done[j] == var->bin;
++      if (seen)
++         continue;
++      void *map = (char *) tu_suballoc_bo_map(&shader->bo) +
++                  (iovas[i] - shader->bo.iova);
++      if ((void *) var->bin == map)
++         continue;
++      done[i] = var->bin;
++      ralloc_free(var->bin);
++      var->bin = (uint32_t *) map;
++      shader->f7_bin_dropped += var->info.size;
++   }
++
++   if (shader->f7_bin_dropped) {
++      p_atomic_add(&dev->f7_mem.shader_bin_bytes,
++                   -(int64_t) shader->f7_bin_dropped);
++      p_atomic_add(&dev->f7_mem.shader_bin_dropped,
++                   (int64_t) shader->f7_bin_dropped);
++      p_atomic_inc(&dev->f7_mem.shaders_dropped);
++   }
++}
++
+ static VkResult
+ tu_upload_shader(struct tu_device *dev,
+                  struct tu_shader *shader)
+@@ -4252,6 +4309,12 @@ tu_upload_shader(struct tu_device *dev,
+       }
+    }
+ 
++   const struct ir3_shader_variant *f7_vars[4] = {
++      v, binning, safe_const, safe_const_binning };
++   const uint64_t f7_iovas[4] = {
++      iova, binning_iova, safe_const_iova, safe_const_binning_iova };
++   tu_f7_drop_bins(dev, shader, f7_vars, f7_iovas);
++
+    return VK_SUCCESS;
+ }
+ 
+@@ -4357,6 +4420,12 @@ tu_shader_serialize(struct vk_pipeline_cache_object *object, struct blob *blob)
+ {
+    struct tu_shader *shader = container_of(object, struct tu_shader, base);
+ 
++   if (shader->f7_bin_dropped) {
++      p_atomic_inc(&tu_f7_bin_readbacks);
++      p_atomic_add(&tu_f7_bin_readback_bytes,
++                   (int64_t) shader->f7_bin_dropped);
++   }
++
+    blob_write_uint32(blob, shader->embedded_sampler_count);
+ 
+    for (unsigned i = 0; i < shader->embedded_sampler_count; i++) {
+@@ -5482,7 +5551,7 @@ tu_shader_destroy(struct tu_device *dev,
+    if (shader->f7_bin_bytes) {
+       p_atomic_dec(&dev->f7_mem.shaders_live);
+       p_atomic_add(&dev->f7_mem.shader_bin_bytes,
+-                   -(int64_t) shader->f7_bin_bytes);
++                   -(int64_t) (shader->f7_bin_bytes - shader->f7_bin_dropped));
+    }
+    tu_cs_finish(&shader->cs);
+    TU_RMV(resource_destroy, dev, &shader->bo);
+@@ -5531,13 +5600,13 @@ tu_f7_cache_visit(const struct vk_pipeline_cache *cache,
+       const struct tu_shader *shader =
+          container_of(object, struct tu_shader, base);
+       c->shaders[i]++;
+-      c->shader_bytes[i] += shader->f7_bin_bytes;
++      c->shader_bytes[i] += (shader->f7_bin_bytes - shader->f7_bin_dropped);
+       /* The cache's own reference is the only one: no pipeline (and no
+        * other cache) uses the shader now. A weak cache holds none.
+        */
+       if (!cache->weak_ref && p_atomic_read(&object->ref_cnt) == 1) {
+          c->alone[i]++;
+-         c->alone_bytes[i] += shader->f7_bin_bytes;
++         c->alone_bytes[i] += (shader->f7_bin_bytes - shader->f7_bin_dropped);
+       }
+    } else if (object->ops == &vk_raw_data_cache_object_ops) {
+       const struct vk_raw_data_cache_object *raw =
+@@ -5571,7 +5640,9 @@ tu_f7_cache_report(struct tu_device *dev)
+       "entries not yet read (%.1f MB), %u NIR, %u other; the driver's own "
+       "cache: %u shaders (%.1f MB), %u held by it alone (%.1f MB), %u raw "
+       "(%.1f MB), %u NIR, %u other; shaders alive in all %d, their binaries "
+-      "in host memory %.1f MB (and again on the GPU)",
++      "in host memory %.1f MB (and again on the GPU); freed after upload "
++      "(patch 0018) so far: %d shaders, %.1f MB; read back from the GPU "
++      "copy to save a cache: %d times, %.1f MB",
+       p_atomic_read(&dev->f7_mem.pipelines_app_cache),
+       p_atomic_read(&dev->f7_mem.pipelines_no_cache),
+       c.app_caches, app_made, initial * mb, unread,
+@@ -5580,5 +5651,9 @@ tu_f7_cache_report(struct tu_device *dev)
+       c.shaders[0], c.shader_bytes[0] * mb, c.alone[0], c.alone_bytes[0] * mb,
+       c.raw[0], c.raw_bytes[0] * mb, c.nir[0], c.other[0],
+       p_atomic_read(&dev->f7_mem.shaders_live),
+-      p_atomic_read(&dev->f7_mem.shader_bin_bytes) * mb);
++      p_atomic_read(&dev->f7_mem.shader_bin_bytes) * mb,
++      p_atomic_read(&dev->f7_mem.shaders_dropped),
++      p_atomic_read(&dev->f7_mem.shader_bin_dropped) * mb,
++      p_atomic_read(&tu_f7_bin_readbacks),
++      p_atomic_read(&tu_f7_bin_readback_bytes) * mb);
+ }
+diff --git a/src/freedreno/vulkan/tu_shader.h b/src/freedreno/vulkan/tu_shader.h
+index 1c54ac0..e8d949e 100644
+--- a/src/freedreno/vulkan/tu_shader.h
++++ b/src/freedreno/vulkan/tu_shader.h
+@@ -88,6 +88,10 @@ struct tu_shader
+     * counted in dev->f7_mem.shader_bin_bytes at its upload.
+     */
+    uint32_t f7_bin_bytes;
++   /* F7 patch 0018: of those, the bytes freed after the upload (the
++    * variants' bin then points into this shader's GPU buffer).
++    */
++   uint32_t f7_bin_dropped;
+ 
+    /* The dynamic buffer descriptor size for descriptor sets that we know
+     * about. This is used when linking to piece together the sizes and from
+-- 
+2.43.0
+

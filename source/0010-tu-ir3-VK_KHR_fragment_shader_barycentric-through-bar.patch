@@ -1,0 +1,226 @@
+From 2d8566d1b8a1201dfc0189f2713af54754a5c508 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:44:43 +0000
+Subject: [PATCH] tu,ir3: VK_KHR_fragment_shader_barycentric through bary.f at
+ the corners
+
+Offered only with TU_F7_BARYCENTRIC=1, so the build reports what the build
+before it did until the variable is set.
+
+ir3's bary.f interpolates a varying from whatever (i, j) pair it is given,
+and the result is affine in (i, j). At the corner pairs (0,0), (1,0) and
+(0,1) it returns the three vertex values, and the weights that go with them
+are (1-i-j, i, j) from the hardware's own pair. Both come from the same map,
+so sum(w[k] * v[k]) is exactly what bary.f gives at (i, j): the per-vertex
+values, the weights and ordinary interpolation agree.
+
+- load_barycentric_coord_{pixel,centroid,sample,at_sample,at_offset} become
+  (1-i-j, i, j) of the matching load_barycentric_*, when I/O is lowered.
+- load_input_vertex becomes load_interpolated_input at the corner pair,
+  after the stages are linked (nir_opt_varyings knows load_input_vertex but
+  wants a barycentric intrinsic under every load_interpolated_input).
+
+Not proven: which hardware vertex sits at (0,0) against the API's vertex
+order and the provoking vertex (triStripVertexOrderIndependentOfProvokingVertex
+is false), and points and lines, whose weights follow the hardware's (i, j).
+Shaders that use neither intrinsic compile to the same code as before.
+---
+ src/freedreno/ir3/ir3_nir.c       | 109 ++++++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_device.cc |  26 +++++++
+ 2 files changed, 135 insertions(+)
+
+diff --git a/src/freedreno/ir3/ir3_nir.c b/src/freedreno/ir3/ir3_nir.c
+index 753d645..e97c4e3 100644
+--- a/src/freedreno/ir3/ir3_nir.c
++++ b/src/freedreno/ir3/ir3_nir.c
+@@ -1110,6 +1110,111 @@ ir3_nir_lower_subgroup_id_cs(nir_shader *nir, struct ir3_shader *shader)
+                                         lower_subgroup_id, shader);
+ }
+ 
++/* F7 0010: VK_KHR_fragment_shader_barycentric.
++ *
++ * bary.f interpolates a varying from whatever (i, j) pair it is given, and
++ * the result is affine in (i, j).  So at the corner pairs (0,0), (1,0) and
++ * (0,1) it returns the three vertex values, and the weights that go with
++ * them are (1-i-j, i, j).  Because both come from the same map,
++ * w0*v0 + w1*v1 + w2*v2 is exactly what bary.f gives at (i, j): the
++ * per-vertex values and the barycentric weights agree with each other and
++ * with ordinary interpolation.  Which hardware vertex sits at (0,0) against
++ * the API's vertex order and the provoking vertex is not proven, so
++ * triStripVertexOrderIndependentOfProvokingVertex stays false.  Triangles
++ * only: for points and lines the weights follow the hardware's (i, j).
++ */
++static nir_def *
++f7_bary_corner(nir_builder *b, unsigned k)
++{
++   return nir_imm_vec2(b, k == 1 ? 1.0f : 0.0f, k == 2 ? 1.0f : 0.0f);
++}
++
++static bool
++f7_lower_fs_barycentric_instr(nir_builder *b, nir_intrinsic_instr *intr,
++                              void *data)
++{
++   const bool per_vertex = *(const bool *)data;
++   b->cursor = nir_before_instr(&intr->instr);
++
++   if (intr->intrinsic == nir_intrinsic_load_input_vertex) {
++      if (!per_vertex)
++         return false;
++
++      nir_def *v[3];
++      for (unsigned k = 0; k < 3; k++) {
++         v[k] = nir_load_interpolated_input(
++            b, intr->def.num_components, intr->def.bit_size,
++            f7_bary_corner(b, k), intr->src[1].ssa,
++            .base = nir_intrinsic_base(intr),
++            .component = nir_intrinsic_component(intr),
++            .dest_type = nir_intrinsic_dest_type(intr),
++            .io_semantics = nir_intrinsic_io_semantics(intr));
++      }
++
++      nir_def *res;
++      if (nir_src_is_const(intr->src[0])) {
++         res = v[MIN2(nir_src_as_uint(intr->src[0]), 2)];
++      } else {
++         nir_def *vtx = intr->src[0].ssa;
++         res = nir_bcsel(b, nir_ieq_imm(b, vtx, 1), v[1],
++                         nir_bcsel(b, nir_ieq_imm(b, vtx, 2), v[2], v[0]));
++      }
++      nir_def_replace(&intr->def, res);
++      return true;
++   }
++
++   nir_def *ij;
++   switch (intr->intrinsic) {
++   case nir_intrinsic_load_barycentric_coord_pixel:
++      ij = nir_load_barycentric_pixel(
++         b, 32, .interp_mode = nir_intrinsic_interp_mode(intr));
++      break;
++   case nir_intrinsic_load_barycentric_coord_centroid:
++      ij = nir_load_barycentric_centroid(
++         b, 32, .interp_mode = nir_intrinsic_interp_mode(intr));
++      break;
++   case nir_intrinsic_load_barycentric_coord_sample:
++      ij = nir_load_barycentric_sample(
++         b, 32, .interp_mode = nir_intrinsic_interp_mode(intr));
++      break;
++   case nir_intrinsic_load_barycentric_coord_at_sample:
++      ij = nir_load_barycentric_at_sample(
++         b, 32, intr->src[0].ssa,
++         .interp_mode = nir_intrinsic_interp_mode(intr));
++      break;
++   case nir_intrinsic_load_barycentric_coord_at_offset:
++      ij = nir_load_barycentric_at_offset(
++         b, 32, intr->src[0].ssa,
++         .interp_mode = nir_intrinsic_interp_mode(intr));
++      break;
++   default:
++      return false;
++   }
++   if (per_vertex)
++      return false;
++
++   nir_def *i = nir_channel(b, ij, 0);
++   nir_def *j = nir_channel(b, ij, 1);
++   nir_def *w0 = nir_fsub(b, nir_fsub_imm(b, 1.0f, i), j);
++   nir_def_replace(&intr->def, nir_vec3(b, w0, i, j));
++   return true;
++}
++
++/* Two steps: the weights when I/O is lowered (they are system values), the
++ * per-vertex loads only after the stages are linked, as nir_opt_varyings
++ * knows load_input_vertex but wants every load_interpolated_input to take a
++ * barycentric intrinsic, not a constant pair.
++ */
++static bool
++f7_lower_fs_barycentric(nir_shader *s, bool per_vertex)
++{
++   if (s->info.stage != MESA_SHADER_FRAGMENT)
++      return false;
++
++   return nir_shader_intrinsics_pass(s, f7_lower_fs_barycentric_instr,
++                                     nir_metadata_control_flow, &per_vertex);
++}
++
+ /**
+  * Call nir_lower_io with the appropriate arguments.
+  */
+@@ -1120,6 +1225,7 @@ ir3_nir_lower_io(nir_shader *s)
+             ir3_glsl_type_size,
+             nir_lower_io_lower_64bit_to_32 |
+                nir_lower_io_use_interpolated_input_intrinsics);
++   NIR_PASS(_, s, f7_lower_fs_barycentric, false);
+    NIR_PASS(_, s, nir_opt_dce);
+    NIR_PASS(_, s, nir_remove_dead_variables,
+             nir_var_shader_in | nir_var_shader_out,
+@@ -1145,6 +1251,9 @@ ir3_nir_post_finalize(struct ir3_shader *shader)
+    MESA_TRACE_FUNC();
+ 
+    if (s->info.stage == MESA_SHADER_FRAGMENT) {
++      /* F7 0010: per-vertex inputs, now that the stages are linked. */
++      NIR_PASS(_, s, f7_lower_fs_barycentric, true);
++
+       /* NOTE: nir_opt_barycentric comes first, since it
+        * produces load_barycentric_at_offset:
+        */
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 5de18b0..ca53b1e 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -250,6 +250,23 @@ tu_has_malu(const struct tu_physical_device *device)
+           device->has_malu;
+ }
+ 
++/* F7 0010: VK_KHR_fragment_shader_barycentric is offered only when the
++ * environment has TU_F7_BARYCENTRIC=1 (the container's Environment), so a
++ * build with the patch reports what the build before it did until the owner
++ * asks for it: VKD3D-Proton then sets D3D12 OPTIONS3.BarycentricsSupported
++ * and adds its barycentric shader extension.
++ */
++static bool
++tu_f7_barycentric(void)
++{
++   static int on = -1;
++   if (on < 0) {
++      const char *v = os_get_option("TU_F7_BARYCENTRIC");
++      on = v && !strcmp(v, "1");
++   }
++   return on;
++}
++
+ static void
+ get_device_extensions(const struct tu_physical_device *device,
+                       struct vk_device_extension_table *ext)
+@@ -293,6 +310,7 @@ get_device_extensions(const struct tu_physical_device *device,
+       .KHR_external_semaphore = true,
+       .KHR_external_semaphore_fd = true,
+       .KHR_format_feature_flags2 = true,
++      .KHR_fragment_shader_barycentric = tu_f7_barycentric(),
+       .KHR_fragment_shading_rate = device->info->props.has_attachment_shading_rate,
+       .KHR_get_memory_requirements2 = true,
+       .KHR_global_priority = true,
+@@ -669,6 +687,9 @@ tu_get_features(struct tu_physical_device *pdevice,
+    /* VK_KHR_dynamic_rendering_local_read */
+    features->dynamicRenderingLocalRead = true;
+ 
++   /* VK_KHR_fragment_shader_barycentric (F7 0010) */
++   features->fragmentShaderBarycentric = tu_f7_barycentric();
++
+    /* VK_KHR_fragment_shading_rate */
+    features->pipelineFragmentShadingRate = pdevice->info->props.has_attachment_shading_rate;
+    features->primitiveFragmentShadingRate = pdevice->info->props.has_primitive_shading_rate;
+@@ -1456,6 +1477,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
+    props->cooperativeMatrixSupportedStages =
+       tu_has_malu(pdevice) ? VK_SHADER_STAGE_COMPUTE_BIT : 0;
+ 
++   /* VK_KHR_fragment_shader_barycentric (F7 0010): the hardware vertex at
++    * (i, j) = (0, 0) is not proven to follow the API order.
++    */
++   props->triStripVertexOrderIndependentOfProvokingVertex = false;
++
+    /* VK_KHR_fragment_shading_rate */
+    if (pdevice->info->props.has_attachment_shading_rate) {
+       props->minFragmentShadingRateAttachmentTexelSize = {8, 8};
+-- 
+2.43.0
+

@@ -1,0 +1,355 @@
+From 49447eb79f38e489ac3412602cfc527c6827cf83 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 01:56:13 +0000
+Subject: [PATCH] ir3: barycentrics with the provoking vertex first (F7 0011)
+
+Which corner the hardware puts at (i, j) = (0, 0) is not documented, and
+programs written for D3D or Vulkan's first-vertex rule expect vertex 0 to be
+the provoking vertex: they mix per-vertex values with flat ones, which come
+from it. Each per-vertex row the program reads is now also read flat (a second
+input on the same varying, which the VPC fills from the provoking vertex), and
+the corner nearest to it, summed over every float row, is taken as vertex 0.
+Values and weights turn by the same step, so they still pair; the order of the
+other two stays the hardware's (as AMD's own is not stable either).
+
+Integer per-vertex rows: bary.f is float arithmetic and does not keep their
+bits, so vertex 0 comes from the flat read and is exact; 1 and 2 are not.
+
+The weights are now lowered after linking, with the per-vertex reads, so both
+use the same turn. Shaders that use neither still compile to the same code.
+---
+ src/freedreno/ir3/ir3_nir.c | 279 ++++++++++++++++++++++++++----------
+ 1 file changed, 207 insertions(+), 72 deletions(-)
+
+diff --git a/src/freedreno/ir3/ir3_nir.c b/src/freedreno/ir3/ir3_nir.c
+index e97c4e3..a455d7f 100644
+--- a/src/freedreno/ir3/ir3_nir.c
++++ b/src/freedreno/ir3/ir3_nir.c
+@@ -1118,10 +1118,20 @@ ir3_nir_lower_subgroup_id_cs(nir_shader *nir, struct ir3_shader *shader)
+  * them are (1-i-j, i, j).  Because both come from the same map,
+  * w0*v0 + w1*v1 + w2*v2 is exactly what bary.f gives at (i, j): the
+  * per-vertex values and the barycentric weights agree with each other and
+- * with ordinary interpolation.  Which hardware vertex sits at (0,0) against
+- * the API's vertex order and the provoking vertex is not proven, so
+- * triStripVertexOrderIndependentOfProvokingVertex stays false.  Triangles
+- * only: for points and lines the weights follow the hardware's (i, j).
++ * with ordinary interpolation.  Triangles only: for points and lines the
++ * weights follow the hardware's (i, j).
++ *
++ * F7 0011: vertex 0 is the provoking vertex.  Which corner the hardware puts
++ * at (0,0) is not documented, and programs written for D3D (and Vulkan's
++ * first-vertex rule) mix per-vertex values with flat ones, which come from
++ * the provoking vertex.  So each per-vertex row the program reads is also
++ * read flat (a second input on the same varying; the VPC writes it from the
++ * provoking vertex), and the corner nearest to it, summed over every float
++ * row, is taken as the provoking one.  Values and weights are turned by the
++ * same step, so they still pair.  The order of the other two vertices stays
++ * the hardware's.  With no float per-vertex row there is nothing to compare
++ * and corner (0,0) stays vertex 0.  Integer rows: bary.f is float arithmetic,
++ * so only vertex 0 (from the flat read) is exact for them.
+  */
+ static nir_def *
+ f7_bary_corner(nir_builder *b, unsigned k)
+@@ -1130,89 +1140,213 @@ f7_bary_corner(nir_builder *b, unsigned k)
+ }
+ 
+ static bool
+-f7_lower_fs_barycentric_instr(nir_builder *b, nir_intrinsic_instr *intr,
+-                              void *data)
++f7_is_bary_coord(const nir_intrinsic_instr *intr)
+ {
+-   const bool per_vertex = *(const bool *)data;
+-   b->cursor = nir_before_instr(&intr->instr);
+-
+-   if (intr->intrinsic == nir_intrinsic_load_input_vertex) {
+-      if (!per_vertex)
+-         return false;
+-
+-      nir_def *v[3];
+-      for (unsigned k = 0; k < 3; k++) {
+-         v[k] = nir_load_interpolated_input(
+-            b, intr->def.num_components, intr->def.bit_size,
+-            f7_bary_corner(b, k), intr->src[1].ssa,
+-            .base = nir_intrinsic_base(intr),
+-            .component = nir_intrinsic_component(intr),
+-            .dest_type = nir_intrinsic_dest_type(intr),
+-            .io_semantics = nir_intrinsic_io_semantics(intr));
+-      }
+-
+-      nir_def *res;
+-      if (nir_src_is_const(intr->src[0])) {
+-         res = v[MIN2(nir_src_as_uint(intr->src[0]), 2)];
+-      } else {
+-         nir_def *vtx = intr->src[0].ssa;
+-         res = nir_bcsel(b, nir_ieq_imm(b, vtx, 1), v[1],
+-                         nir_bcsel(b, nir_ieq_imm(b, vtx, 2), v[2], v[0]));
+-      }
+-      nir_def_replace(&intr->def, res);
+-      return true;
+-   }
+-
+-   nir_def *ij;
+    switch (intr->intrinsic) {
+    case nir_intrinsic_load_barycentric_coord_pixel:
+-      ij = nir_load_barycentric_pixel(
+-         b, 32, .interp_mode = nir_intrinsic_interp_mode(intr));
+-      break;
+    case nir_intrinsic_load_barycentric_coord_centroid:
+-      ij = nir_load_barycentric_centroid(
+-         b, 32, .interp_mode = nir_intrinsic_interp_mode(intr));
+-      break;
+    case nir_intrinsic_load_barycentric_coord_sample:
+-      ij = nir_load_barycentric_sample(
+-         b, 32, .interp_mode = nir_intrinsic_interp_mode(intr));
+-      break;
+    case nir_intrinsic_load_barycentric_coord_at_sample:
+-      ij = nir_load_barycentric_at_sample(
+-         b, 32, intr->src[0].ssa,
+-         .interp_mode = nir_intrinsic_interp_mode(intr));
+-      break;
+    case nir_intrinsic_load_barycentric_coord_at_offset:
+-      ij = nir_load_barycentric_at_offset(
+-         b, 32, intr->src[0].ssa,
+-         .interp_mode = nir_intrinsic_interp_mode(intr));
+-      break;
++      return true;
+    default:
+       return false;
+    }
+-   if (per_vertex)
+-      return false;
++}
+ 
+-   nir_def *i = nir_channel(b, ij, 0);
+-   nir_def *j = nir_channel(b, ij, 1);
+-   nir_def *w0 = nir_fsub(b, nir_fsub_imm(b, 1.0f, i), j);
+-   nir_def_replace(&intr->def, nir_vec3(b, w0, i, j));
+-   return true;
++static bool
++f7_is_float_row(const nir_intrinsic_instr *intr)
++{
++   return nir_alu_type_get_base_type(nir_intrinsic_dest_type(intr)) ==
++          nir_type_float;
++}
++
++/* The same row read flat: a load_input under a driver location of its own. */
++static nir_def *
++f7_flat_copy(nir_builder *b, nir_shader *s, nir_intrinsic_instr *intr)
++{
++   nir_io_semantics sem = nir_intrinsic_io_semantics(intr);
++   sem.interp_explicit_strict = false;
++   unsigned base = s->num_inputs++;
++   return nir_load_input(b, intr->def.num_components, intr->def.bit_size,
++                         nir_imm_int(b, 0), .base = base,
++                         .component = nir_intrinsic_component(intr),
++                         .dest_type = nir_intrinsic_dest_type(intr),
++                         .io_semantics = sem);
++}
++
++static nir_def *
++f7_corner_load(nir_builder *b, nir_intrinsic_instr *intr, unsigned k)
++{
++   return nir_load_interpolated_input(
++      b, intr->def.num_components, intr->def.bit_size, f7_bary_corner(b, k),
++      intr->src[1].ssa, .base = nir_intrinsic_base(intr),
++      .component = nir_intrinsic_component(intr),
++      .dest_type = nir_intrinsic_dest_type(intr),
++      .io_semantics = nir_intrinsic_io_semantics(intr));
++}
++
++/* v[(p + k) % 3], p the provoking corner (0, 1 or 2, as is_p1 / is_p2). */
++static nir_def *
++f7_turn(nir_builder *b, nir_def *v[3], unsigned k, nir_def *is_p1,
++        nir_def *is_p2)
++{
++   if (!is_p1)
++      return v[k];
++   return nir_bcsel(b, is_p1, v[(k + 1) % 3],
++                    nir_bcsel(b, is_p2, v[(k + 2) % 3], v[k]));
++}
++
++static nir_def *
++f7_pick(nir_builder *b, nir_def *v[3], nir_def *vtx)
++{
++   return nir_bcsel(b, nir_ieq_imm(b, vtx, 1), v[1],
++                    nir_bcsel(b, nir_ieq_imm(b, vtx, 2), v[2], v[0]));
+ }
+ 
+-/* Two steps: the weights when I/O is lowered (they are system values), the
+- * per-vertex loads only after the stages are linked, as nir_opt_varyings
+- * knows load_input_vertex but wants every load_interpolated_input to take a
+- * barycentric intrinsic, not a constant pair.
+- */
+ static bool
+-f7_lower_fs_barycentric(nir_shader *s, bool per_vertex)
++f7_lower_fs_barycentric(nir_shader *s)
+ {
+    if (s->info.stage != MESA_SHADER_FRAGMENT)
+       return false;
+ 
+-   return nir_shader_intrinsics_pass(s, f7_lower_fs_barycentric_instr,
+-                                     nir_metadata_control_flow, &per_vertex);
++   nir_function_impl *impl = nir_shader_get_entrypoint(s);
++   bool any = false;
++   nir_foreach_block (block, impl) {
++      nir_foreach_instr (instr, block) {
++         if (instr->type != nir_instr_type_intrinsic)
++            continue;
++         nir_intrinsic_instr *intr = nir_instr_as_intrinsic(instr);
++         if (intr->intrinsic == nir_intrinsic_load_input_vertex ||
++             f7_is_bary_coord(intr))
++            any = true;
++      }
++   }
++   if (!any) {
++      nir_progress(false, impl, nir_metadata_all);
++      return false;
++   }
++
++   nir_builder b = nir_builder_at(nir_before_impl(impl));
++
++   /* Which corner is the provoking vertex: compare each float row read with
++    * a constant offset, once, at the top. */
++   nir_def *dist[3] = {NULL, NULL, NULL};
++   struct {
++      unsigned base, component, ncomp, offset;
++   } seen[32];
++   unsigned nseen = 0;
++   nir_foreach_block (block, impl) {
++      nir_foreach_instr (instr, block) {
++         if (instr->type != nir_instr_type_intrinsic)
++            continue;
++         nir_intrinsic_instr *intr = nir_instr_as_intrinsic(instr);
++         if (intr->intrinsic != nir_intrinsic_load_input_vertex ||
++             !f7_is_float_row(intr) || !nir_src_is_const(intr->src[1]))
++            continue;
++         unsigned base = nir_intrinsic_base(intr);
++         unsigned comp = nir_intrinsic_component(intr);
++         unsigned ncomp = intr->def.num_components;
++         unsigned off = nir_src_as_uint(intr->src[1]);
++         bool dup = false;
++         for (unsigned i = 0; i < nseen; i++)
++            dup |= seen[i].base == base && seen[i].component == comp &&
++                   seen[i].ncomp == ncomp && seen[i].offset == off;
++         if (dup || nseen == ARRAY_SIZE(seen))
++            continue;
++         seen[nseen].base = base;
++         seen[nseen].component = comp;
++         seen[nseen].ncomp = ncomp;
++         seen[nseen].offset = off;
++         nseen++;
++
++         nir_def *flat = f7_flat_copy(&b, s, intr);
++         if (flat->bit_size != 32)
++            flat = nir_f2f32(&b, flat);
++         for (unsigned k = 0; k < 3; k++) {
++            nir_def *c = f7_corner_load(&b, intr, k);
++            if (c->bit_size != 32)
++               c = nir_f2f32(&b, c);
++            nir_def *d = nir_fabs(&b, nir_fsub(&b, c, flat));
++            nir_def *sum = nir_channel(&b, d, 0);
++            for (unsigned i = 1; i < d->num_components; i++)
++               sum = nir_fadd(&b, sum, nir_channel(&b, d, i));
++            dist[k] = dist[k] ? nir_fadd(&b, dist[k], sum) : sum;
++         }
++      }
++   }
++
++   nir_def *is_p1 = NULL, *is_p2 = NULL;
++   if (dist[0]) {
++      /* Corner 0 unless another is strictly nearer (a NaN keeps corner 0). */
++      is_p1 = nir_iand(&b, nir_flt(&b, dist[1], dist[0]),
++                       nir_fge(&b, dist[2], dist[1]));
++      is_p2 = nir_iand(&b, nir_inot(&b, is_p1),
++                       nir_iand(&b, nir_flt(&b, dist[2], dist[0]),
++                                nir_flt(&b, dist[2], dist[1])));
++   }
++
++   nir_foreach_block_safe (block, impl) {
++      nir_foreach_instr_safe (instr, block) {
++         if (instr->type != nir_instr_type_intrinsic)
++            continue;
++         nir_intrinsic_instr *intr = nir_instr_as_intrinsic(instr);
++         b.cursor = nir_before_instr(&intr->instr);
++
++         if (intr->intrinsic == nir_intrinsic_load_input_vertex) {
++            nir_def *c[3], *v[3];
++            for (unsigned k = 0; k < 3; k++)
++               c[k] = f7_corner_load(&b, intr, k);
++            for (unsigned k = 0; k < 3; k++)
++               v[k] = f7_turn(&b, c, k, is_p1, is_p2);
++            /* Integer rows: bary.f's float arithmetic does not keep their
++             * bits, so vertex 0 comes from the flat read. */
++            if (!f7_is_float_row(intr))
++               v[0] = f7_flat_copy(&b, s, intr);
++            nir_def *res = nir_src_is_const(intr->src[0])
++                              ? v[MIN2(nir_src_as_uint(intr->src[0]), 2)]
++                              : f7_pick(&b, v, intr->src[0].ssa);
++            nir_def_replace(&intr->def, res);
++            continue;
++         }
++
++         if (!f7_is_bary_coord(intr))
++            continue;
++
++         nir_def *ij;
++         enum glsl_interp_mode mode =
++            (enum glsl_interp_mode)nir_intrinsic_interp_mode(intr);
++         switch (intr->intrinsic) {
++         case nir_intrinsic_load_barycentric_coord_pixel:
++            ij = nir_load_barycentric_pixel(&b, 32, .interp_mode = mode);
++            break;
++         case nir_intrinsic_load_barycentric_coord_centroid:
++            ij = nir_load_barycentric_centroid(&b, 32, .interp_mode = mode);
++            break;
++         case nir_intrinsic_load_barycentric_coord_sample:
++            ij = nir_load_barycentric_sample(&b, 32, .interp_mode = mode);
++            break;
++         case nir_intrinsic_load_barycentric_coord_at_sample:
++            ij = nir_load_barycentric_at_sample(&b, 32, intr->src[0].ssa,
++                                                .interp_mode = mode);
++            break;
++         default:
++            ij = nir_load_barycentric_at_offset(&b, 32, intr->src[0].ssa,
++                                                .interp_mode = mode);
++            break;
++         }
++         nir_def *i = nir_channel(&b, ij, 0);
++         nir_def *j = nir_channel(&b, ij, 1);
++         nir_def *w[3] = {nir_fsub(&b, nir_fsub_imm(&b, 1.0f, i), j), i, j};
++         nir_def *res[3];
++         for (unsigned k = 0; k < 3; k++)
++            res[k] = f7_turn(&b, w, k, is_p1, is_p2);
++         nir_def_replace(&intr->def, nir_vec(&b, res, 3));
++      }
++   }
++
++   nir_progress(true, impl, nir_metadata_control_flow);
++   return true;
+ }
+ 
+ /**
+@@ -1225,7 +1359,6 @@ ir3_nir_lower_io(nir_shader *s)
+             ir3_glsl_type_size,
+             nir_lower_io_lower_64bit_to_32 |
+                nir_lower_io_use_interpolated_input_intrinsics);
+-   NIR_PASS(_, s, f7_lower_fs_barycentric, false);
+    NIR_PASS(_, s, nir_opt_dce);
+    NIR_PASS(_, s, nir_remove_dead_variables,
+             nir_var_shader_in | nir_var_shader_out,
+@@ -1251,8 +1384,10 @@ ir3_nir_post_finalize(struct ir3_shader *shader)
+    MESA_TRACE_FUNC();
+ 
+    if (s->info.stage == MESA_SHADER_FRAGMENT) {
+-      /* F7 0010: per-vertex inputs, now that the stages are linked. */
+-      NIR_PASS(_, s, f7_lower_fs_barycentric, true);
++      /* F7 0010/0011: barycentrics and per-vertex inputs, after linking:
++       * nir_opt_varyings knows load_input_vertex but wants a barycentric
++       * intrinsic under every load_interpolated_input. */
++      NIR_PASS(_, s, f7_lower_fs_barycentric);
+ 
+       /* NOTE: nir_opt_barycentric comes first, since it
+        * produces load_barycentric_at_offset:
+-- 
+2.43.0
+
