@@ -1,19 +1,20 @@
-From f4557fce1bbb6e17815152bf4109f44a139623c3 Mon Sep 17 00:00:00 2001
+From 85074a6e8f0dbab96c3527da87d4b6ef83bdc260 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 05:45:39 +0000
 Subject: [PATCH] store_guard, lower, by_hash, pipeline host:
- LARP_F7_STORE_GUARD makes named programs' float texture, typed buffer and
- colour target stores finite and capped (F7, f7.32)
+ LARP_F7_STORE_GUARD makes named programs' float-made texture, typed buffer
+ and colour target stores finite and capped, store=N picks stores, the log
+ notes each store (F7, f7.32)
 
 ---
  crates/larp-gpu/src/host.rs                |   1 +
- crates/larp-gpu/src/pipeline/host.rs       |  81 +++++++++++++
- crates/larp-shader/src/emit/by_hash.rs     |  13 ++-
- crates/larp-shader/src/emit/lower.rs       |  98 +++++++++++++++-
+ crates/larp-gpu/src/pipeline/host.rs       |  89 +++++
+ crates/larp-shader/src/emit/by_hash.rs     |  14 +-
+ crates/larp-shader/src/emit/lower.rs       | 194 ++++++++++-
  crates/larp-shader/src/emit/mod.rs         |   2 +
- crates/larp-shader/src/emit/store_guard.rs | 130 +++++++++++++++++++++
+ crates/larp-shader/src/emit/store_guard.rs | 373 +++++++++++++++++++++
  crates/larp-shader/src/lib.rs              |   5 +-
- 7 files changed, 325 insertions(+), 5 deletions(-)
+ 7 files changed, 674 insertions(+), 4 deletions(-)
  create mode 100644 crates/larp-shader/src/emit/store_guard.rs
 
 diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
@@ -29,10 +30,10 @@ index bd5d571..177a514 100644
  }
  
 diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
-index d7a1a78..f2b1ebb 100644
+index d7a1a78..7cefacc 100644
 --- a/crates/larp-gpu/src/pipeline/host.rs
 +++ b/crates/larp-gpu/src/pipeline/host.rs
-@@ -1253,6 +1253,85 @@ fn f78_f64_as_f32_start_line_only_when_set() {
+@@ -1253,6 +1253,93 @@ fn f78_f64_as_f32_start_line_only_when_set() {
      assert!(f64_as_f32_text(&parse(Some("d0600000"))).unwrap().is_err());
  }
  
@@ -54,13 +55,19 @@ index d7a1a78..f2b1ebb 100644
 +             as it is, unguarded (take it out of the replacements to guard the translation)"
 +        );
 +    } else {
++        let stores = u64::from_str_radix(&shader.hash, 16)
++            .ok()
++            .and_then(larp_shader::emit::store_guard::report)
++            .unwrap_or_else(|| "a kept translation: its stores were said on the run that made it".into());
 +        tracing::info!(
 +            hash = %shader.hash,
 +            stage = shader.stage,
 +            cap = guard.cap(),
 +            colour_at_least_0 = guard.pos,
++            stores = %stores,
 +            "host pipeline: a program's float stores are guarded (LARP_F7_STORE_GUARD; untested on the phone): \
-+             a NaN or infinity is stored as 0, every value held within the cap"
++             where a float operation made the value, a NaN or infinity is stored as 0 and every value held \
++             within the cap; stores of integer bits are left alone"
 +        );
 +    }
 +}
@@ -85,20 +92,22 @@ index d7a1a78..f2b1ebb 100644
 +        Ok(Some(named)) => {
 +            let names = named
 +                .iter()
-+                .map(|(h, g)| format!("{h:016x}:{}{}", g.cap(), if g.pos { ":pos" } else { "" }))
++                .map(|(h, g)| format!("{h:016x}:{}{}{}", g.cap(), if g.pos { ":pos" } else { "" }, g.stores_text()))
 +                .collect::<Vec<_>>()
 +                .join(",");
 +            Some(Ok(format!(
 +                "host pipeline: LARP_F7_STORE_GUARD names {} program(s) (untested on the phone): {names}; each \
-+                 float value they store through a typed view is made finite (a NaN or infinity becomes 0) and \
-+                 held within its cap (colour channels at 0 or more with :pos). Each named program is translated \
-+                 again once; every other program, and any replacement, is as it was",
++                 float value they store through a typed view or write to a colour target, where a float operation \
++                 made it, is made finite (a NaN or infinity becomes 0) and held within its cap (colour channels at \
++                 0 or more with :pos; only the stores store=N names, where it is given); integer bits are left \
++                 alone. Each named program is translated again once; every other program, and any replacement, \
++                 is as it was",
 +                named.len()
 +            )))
 +        }
 +        Err(why) => Some(Err(format!(
 +            "host pipeline: LARP_F7_STORE_GUARD is not understood and is off ({why}; programs' hashes of 16 hex \
-+             digits, each optionally :<cap> and :pos, with commas between)"
++             digits, each optionally :<cap>, :pos and :store=N, with commas between)"
 +        ))),
 +    }
 +}
@@ -108,9 +117,9 @@ index d7a1a78..f2b1ebb 100644
 +    use larp_shader::emit::store_guard::parse;
 +    assert_eq!(store_guard_text(&Ok(None)), None);
 +    assert_eq!(store_guard_text(&parse(None)), None);
-+    let named = store_guard_text(&parse(Some("d060000000000006, D090000000000009:8:pos"))).unwrap().unwrap();
++    let named = store_guard_text(&parse(Some("d060000000000006, D090000000000009:8:pos:store=3"))).unwrap().unwrap();
 +    assert!(named.contains("names 2 program(s)"), "{named}");
-+    assert!(named.contains("d060000000000006:64,d090000000000009:8:pos;"), "{named}");
++    assert!(named.contains("d060000000000006:64,d090000000000009:8:pos:store=3;"), "{named}");
 +    assert!(store_guard_text(&parse(Some("d0600000"))).unwrap().is_err());
 +    assert!(store_guard_text(&parse(Some("d060000000000006:-1"))).unwrap().is_err());
 +}
@@ -118,7 +127,7 @@ index d7a1a78..f2b1ebb 100644
  impl HostPipeline {
      /// A host pipeline for vertex and pixel shaders with the graphics
      /// state `g`, or for one compute shader. With `quad`, the quad mask
-@@ -1396,6 +1475,8 @@ impl HostPipeline {
+@@ -1396,6 +1483,8 @@ impl HostPipeline {
                      plan: Plan::of(translated).into(),
                  };
                  f64_as_f32_said(shader, translated);
@@ -128,7 +137,7 @@ index d7a1a78..f2b1ebb 100644
                      t, visibility, params, ranges, samplers,
                      &mut stage.user_data, &mut stage.root_cbvs, &mut stage.root_srvs, &mut stage.root_uavs,
 diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
-index a96668c..51d62aa 100644
+index a96668c..3a8df03 100644
 --- a/crates/larp-shader/src/emit/by_hash.rs
 +++ b/crates/larp-shader/src/emit/by_hash.rs
 @@ -391,6 +391,9 @@ pub(super) struct Lowering {
@@ -166,7 +175,7 @@ index a96668c..51d62aa 100644
      } = l;
      f.u64(4);
      for on in [alike, halves, batch, counted, chosen_samplers] {
-@@ -789,6 +794,12 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+@@ -789,6 +794,13 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
      }
      // F7 (`LARP_F7_UINT_PLACES`, tag 13): likewise, only for a program the variable names.
      feed_uint_places(f, uint_places);
@@ -175,15 +184,34 @@ index a96668c..51d62aa 100644
 +        f.u64(14);
 +        f.u32(g.cap_bits);
 +        f.bool(g.pos);
++        f.u64(g.stores);
 +    }
      true
  }
  
 diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
-index 622c9d5..f18fdc9 100644
+index 622c9d5..74ca01b 100644
 --- a/crates/larp-shader/src/emit/lower.rs
 +++ b/crates/larp-shader/src/emit/lower.rs
-@@ -8996,6 +8996,35 @@ impl<'a> Lower<'a> {
+@@ -1307,6 +1307,9 @@ struct Lower<'a> {
+     lane_fail: HashMap<Value, Why>,
+     vals: HashMap<Value, Val>,
+     floats: HashMap<Value, V>,
++    /// F7 (f7.32): the program's writers and stores, for `LARP_F7_STORE_GUARD`, made at its
++    /// first guarded store ([`Self::guard_site`]).
++    guard_ir: Option<Box<super::store_guard::Ir>>,
+     /// DXIL block per IR block (unreachable: none).
+     block: Vec<Option<usize>>,
+     cur: usize,
+@@ -4307,6 +4310,7 @@ impl<'a> Lower<'a> {
+             lane_fail: HashMap::new(),
+             vals: HashMap::new(),
+             floats: HashMap::new(),
++            guard_ir: None,
+             block: vec![None; p.blocks.len()],
+             cur: 0,
+             bools: HashMap::new(),
+@@ -8996,6 +9000,57 @@ impl<'a> Lower<'a> {
          mine
      }
  
@@ -192,16 +220,38 @@ index 622c9d5..f18fdc9 100644
 +    /// becomes 0 (`dx.op.isSpecialFloat` IsFinite), then the value is held to the cap
 +    /// (`FMin`) and to `-cap`, or 0 for channels 0 to 2 with `pos` (`FMax`). Unchanged where
 +    /// it is not named.
-+    fn guard_stores(&mut self, vals: Vec<V>) -> Vec<V> {
-+        vals.into_iter().enumerate().map(|(k, v)| self.guard_store(v, k as u8)).collect()
++    fn guard_stores(&mut self, vals: Vec<V>, g: super::store_guard::Guard) -> Vec<V> {
++        vals.into_iter().enumerate().map(|(k, v)| self.guard_store(v, k as u8, g)).collect()
++    }
++
++    /// F7 (f7.32): whether the store `inst` of the program being lowered, storing the console
++    /// values `values` (16-bit halves with `d16`), is guarded, and with what: the variable
++    /// names the program, its `store=` takes this store, and a float operation made the
++    /// values and no integer one did ([`super::store_guard::Ir::origin`]). What the store got
++    /// is noted ([`super::store_guard::report`]).
++    fn guard_site(&mut self, inst: &Inst, values: &[Value], d16: bool) -> Option<super::store_guard::Guard> {
++        use super::store_guard::{Ir, Note, Origin};
++        let g = super::by_hash::current_lowering().store_guard?;
++        let p = self.x.p;
++        let ir = self.guard_ir.get_or_insert_with(|| Box::new(Ir::of(p)));
++        let at = inst.machine.offset;
++        let number = ir.number(at);
++        let got = if !g.selects(number) {
++            Note::NotNamed
++        } else {
++            match ir.origin(p, values, d16) {
++                Origin::Float => Note::Guarded,
++                Origin::Int => Note::IntegerBits,
++                Origin::Neither => Note::NoFloatSource,
++            }
++        };
++        super::store_guard::note(super::by_hash::current_hash(), at, number, got);
++        (got == Note::Guarded).then_some(g)
 +    }
 +
 +    /// F7 (f7.32): [`Self::guard_stores`] of one float value `v`, channel `k` (0 to 3) of what
-+    /// is stored: unchanged where the program is not named.
-+    fn guard_store(&mut self, v: V, k: u8) -> V {
-+        let Some(g) = super::by_hash::current_lowering().store_guard else {
-+            return v;
-+        };
++    /// is stored, with the guard `g`.
++    fn guard_store(&mut self, v: V, k: u8, g: super::store_guard::Guard) -> V {
 +        let c = self.cur;
 +        let (f32t, i1) = (self.s.t.f32, self.s.t.i1);
 +        let zero = self.s.m.f32(0f32.to_bits());
@@ -219,43 +269,69 @@ index 622c9d5..f18fdc9 100644
      /// The float value of a register value.
      fn float_of(&mut self, v: Value) -> Result<V, Why> {
          if let Some(&f) = self.floats.get(&v) {
-@@ -15155,6 +15184,8 @@ impl<'a> Lower<'a> {
+@@ -15155,6 +15210,13 @@ impl<'a> Lower<'a> {
                      self.float_of(v)?
                  });
              }
 +            // F7 (f7.32, `LARP_F7_STORE_GUARD`): a named program's values made finite and capped.
-+            let vals = self.guard_stores(vals);
++            let regs = if *d16 { 2 } else { 4 };
++            let sources: Vec<Value> = (0..regs).filter_map(|r| inst.read(Reg::V(reg + r))).collect();
++            let vals = match self.guard_site(inst, &sources, *d16) {
++                Some(g) => self.guard_stores(vals, g),
++                None => vals,
++            };
              let h = self.handle(site, src, false, props)?;
              let at = self.begin_guarded(guard);
              let mut args = vec![h];
-@@ -16377,9 +16408,9 @@ impl<'a> Lower<'a> {
+@@ -16377,8 +16439,17 @@ impl<'a> Lower<'a> {
                  } else {
                      args.push(self.handle(site, src, false, (10 | u, 0x409))?);
                      args.extend([index.unwrap_or(self.s.m.i32(0)), iu]);
 -                    for x in vals {
 -                        args.push(self.as_float(x));
--                    }
 +                    let floats: Vec<V> = vals.into_iter().map(|x| self.as_float(x)).collect();
 +                    // F7 (f7.32, `LARP_F7_STORE_GUARD`): likewise for a typed float store.
-+                    args.extend(self.guard_stores(floats));
++                    let sources: Vec<Value> = match data {
++                        Some(Operand::Vector { reg, .. }) => {
++                            (0..regs as u8).filter_map(|r| inst.read(Reg::V(reg + r))).collect()
++                        }
++                        _ => Vec::new(),
++                    };
++                    match self.guard_site(inst, &sources, d16) {
++                        Some(g) => args.extend(self.guard_stores(floats, g)),
++                        None => args.extend(floats),
+                     }
                      (69, "bufferStore.f32")
                  }
-             } else {
-@@ -16775,6 +16806,13 @@ impl<'a> Lower<'a> {
+@@ -16732,6 +16803,14 @@ impl<'a> Lower<'a> {
+         } else {
+             None
+         };
++        // F7 (f7.32, `LARP_F7_STORE_GUARD`): a named pixel program's float colour outputs.
++        let colour_guard = if self.s.pixel && matches!(e.target, Target::Color(_)) {
++            let inst = &self.x.p.blocks[b].insts[i];
++            let sources: Vec<Value> = e.values.iter().flatten().copied().collect();
++            self.guard_site(inst, &sources, false)
++        } else {
++            None
++        };
+         let (name, opcode) = match (mesh, primitive) {
+             (false, _) => ("storeOutput", 5),
+             (true, false) => ("storeVertexOutput", 171),
+@@ -16775,6 +16854,12 @@ impl<'a> Lower<'a> {
              } else {
                  x
              };
 +            // F7 (f7.32, `LARP_F7_STORE_GUARD`): a named pixel program's float colour outputs
 +            // made finite and capped, as its texture stores are.
-+            let x = if self.s.pixel && matches!(e.target, Target::Color(_)) && suffix == ".f32" {
-+                self.guard_store(x, col)
-+            } else {
-+                x
++            let x = match colour_guard {
++                Some(g) if suffix == ".f32" => self.guard_store(x, col, g),
++                _ => x,
 +            };
              let mut args = vec![
                  self.s.m.i32(id as u32),
                  self.s.m.i32(0),
-@@ -18374,6 +18412,60 @@ mod int_image_load_tests {
+@@ -18374,6 +18459,102 @@ mod int_image_load_tests {
          assert_ne!(uint.dxil, float.dxil);
      }
  
@@ -272,50 +348,110 @@ index 622c9d5..f18fdc9 100644
 +
 +    #[test]
 +    fn f732_a_guarded_program_s_float_stores_are_made_finite_and_capped() {
-+        // F7 (f7.32, `LARP_F7_STORE_GUARD`): the typed float store (`buffer_store_format_xyzw`
-+        // through root parameter 1) of a named program goes through IsFinite, FMin and FMax
-+        // (more code, another translation); without the guard it is as it was.
-+        let store = mubuf_idx(0x007, 1, 1, 8);
++        // F7 (f7.32, `LARP_F7_STORE_GUARD`): the typed float store (`buffer_store_format_xyzw
++        // v2..v5` through root parameter 1) of a named program goes through IsFinite, FMin and
++        // FMax (more code, another translation) where `v_cvt_f32_u32` (a float operation) made
++        // its values; without the guard it is as it was.
++        use super::super::store_guard::{Guard, Note, report};
 +        let image = image_load_2d(5, 1, 16, 1);
-+        let guard = super::super::store_guard::Guard { cap_bits: 64f32.to_bits(), pos: false };
-+        let plain = lower_with_store_guard(None, &[], image, &store);
-+        let guarded = lower_with_store_guard(Some(guard), &[], image, &store);
++        let body = |op: u16| {
++            let mut w: Vec<u32> = (0..4u8).map(|k| vop1(op, 2 + k, 256 + 5)).collect();
++            w.extend(mubuf_idx(0x007, 2, 1, 8));
++            w
++        };
++        let float = body(0x006); // v_cvt_f32_u32
++        let guard = Guard { cap_bits: 64f32.to_bits(), pos: false, stores: 0 };
++        let plain = lower_with_store_guard(None, &[], image, &float);
++        let guarded = lower_with_store_guard(Some(guard), &[], image, &float);
 +        assert_ne!(plain.dxil, guarded.dxil);
 +        assert!(guarded.dxil.len() > plain.dxil.len());
 +        // Another cap is another translation.
-+        let other = super::super::store_guard::Guard { cap_bits: 8f32.to_bits(), pos: false };
-+        assert_ne!(lower_with_store_guard(Some(other), &[], image, &store).dxil, guarded.dxil);
++        let other = Guard { cap_bits: 8f32.to_bits(), ..guard };
++        assert_ne!(lower_with_store_guard(Some(other), &[], image, &float).dxil, guarded.dxil);
 +        // `pos` changes the floor of channels 0 to 2: another translation.
-+        let pos = lower_with_store_guard(Some(super::super::store_guard::Guard { pos: true, ..guard }), &[], image, &store);
++        let pos = lower_with_store_guard(Some(Guard { pos: true, ..guard }), &[], image, &float);
 +        assert_ne!(pos.dxil, guarded.dxil);
 +        // An unsigned store (a `LARP_F7_UINT_PLACES` place) is bits, not a colour: untouched.
-+        let uint = lower_with_store_guard(None, &[(1, 0)], image, &store);
-+        let uint_guarded = lower_with_store_guard(Some(guard), &[(1, 0)], image, &store);
++        let uint = lower_with_store_guard(None, &[(1, 0)], image, &float);
++        let uint_guarded = lower_with_store_guard(Some(guard), &[(1, 0)], image, &float);
 +        assert_eq!(uint.dxil, uint_guarded.dxil);
++        // Values an integer operation made (`v_cvt_u32_f32`: packed bits kept in a float
++        // target) are left alone, as are values no operation made (the loaded texel as it is).
++        let int = body(0x007);
++        assert_eq!(lower_with_store_guard(None, &[], image, &int).dxil,
++            lower_with_store_guard(Some(guard), &[], image, &int).dxil);
++        let copied = body(0x001); // v_mov_b32
++        assert_eq!(lower_with_store_guard(None, &[], image, &copied).dxil,
++            lower_with_store_guard(Some(guard), &[], image, &copied).dxil);
++        // `store=1` names no store of this program (its one store is store 0): untouched.
++        let other_store = Guard { stores: 0b10, ..guard };
++        assert_eq!(plain.dxil, lower_with_store_guard(Some(other_store), &[], image, &float).dxil);
++        let only = Guard { stores: 0b1, ..guard };
++        assert_eq!(guarded.dxil, lower_with_store_guard(Some(only), &[], image, &float).dxil);
++        // The notes, under a hash of this test's own: the program's one store, guarded; then
++        // left alone as integer bits.
++        let hash = 0xf732_0000_0000_0001;
++        {
++            let _h = super::super::by_hash::enter_hash(hash);
++            lower_with_store_guard(Some(guard), &[], image, &float);
++        }
++        let said = report(hash).expect("a report");
++        assert!(said.starts_with("1 of 1 stores guarded; store 0 at 0x"), "{said}");
++        assert!(said.ends_with(" guarded"), "{said}");
++        {
++            let _h = super::super::by_hash::enter_hash(hash);
++            lower_with_store_guard(Some(guard), &[], image, &int);
++        }
++        let said = report(hash).expect("a report");
++        assert!(said.starts_with("0 of 1 stores guarded; store 0 at 0x"), "{said}");
++        assert!(said.ends_with(" left alone: integer bits"), "{said}");
++        assert_eq!(report(0xf732_0000_0000_0002), None);
++        let _ = Note::Guarded;
 +    }
 +
 +    #[test]
 +    fn f732_a_guarded_pixel_program_s_colour_outputs_are_made_finite_and_capped() {
 +        // F7 (f7.32): a named pixel program's float colour export (`exp mrt0`) goes through the
-+        // guard too; without the guard its DXIL is as it was, and `pos` is another translation.
-+        let lower = |guard| {
++        // guard too where a float operation made its values; without the guard its DXIL is as
++        // it was, and `pos` is another translation. Plain moves of root constants are left alone.
++        use super::super::store_guard::Guard;
++        let lower = |guard, then| {
 +            let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
 +                store_guard: guard,
 +                ..Default::default()
 +            });
-+            lower_user_data_ps(false)
++            lower_user_data_ps_then(false, then)
 +        };
-+        let guard = super::super::store_guard::Guard { cap_bits: 64f32.to_bits(), pos: false };
-+        let plain = lower(None);
-+        assert_eq!(plain.dxil, lower_user_data_ps(false).dxil);
-+        let guarded = lower(Some(guard));
++        let guard = Guard { cap_bits: 64f32.to_bits(), pos: false, stores: 0 };
++        let plain = lower(None, Some(0x006));
++        let guarded = lower(Some(guard), Some(0x006));
 +        assert!(guarded.dxil.len() > plain.dxil.len());
-+        assert_ne!(lower(Some(super::super::store_guard::Guard { pos: true, ..guard })).dxil, guarded.dxil);
++        assert_ne!(lower(Some(Guard { pos: true, ..guard }), Some(0x006)).dxil, guarded.dxil);
++        assert_eq!(lower(None, None).dxil, lower(Some(guard), None).dxil);
++        assert_eq!(lower(None, Some(0x007)).dxil, lower(Some(guard), Some(0x007)).dxil);
 +    }
 +
      #[test]
      fn f720_a_listed_place_leaves_d16_accesses_alone() {
          // `buffer_load_format_d16_x` at a listed place: lowered as without the list (here
+@@ -18425,8 +18606,17 @@ mod int_image_load_tests {
+     /// writes them to its target, lowered on a host that is NVIDIA's (`nvidia`) or not: the
+     /// stage and vendor go through [`super::user_zero_wanted`] as on a real host.
+     fn lower_user_data_ps(nvidia: bool) -> super::Lowered {
++        lower_user_data_ps_then(nvidia, None)
++    }
++
++    /// [`lower_user_data_ps`], with each of v4..v7 then made by the VOP1 opcode `then` from
++    /// itself before the export (F7, f7.32).
++    fn lower_user_data_ps_then(nvidia: bool, then: Option<u16>) -> super::Lowered {
+         // v_mov_b32 v4..v7, s0..s3; exp mrt0 v4, v5, v6, v7 done vm
+         let mut words: Vec<u32> = (0..4u8).map(|i| vop1(0x001, 4 + i, i as u16)).collect();
++        if let Some(op) = then {
++            words.extend((0..4u8).map(|i| vop1(op, 4 + i, 256 + 4 + u16::from(i))));
++        }
+         words.extend_from_slice(&[0xF800_180F, 0x0706_0504, S_ENDPGM]);
+         let native = NativeProgram {
+             stage: HwStage::Ps,
 diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
 index 65040fc..68ef4b3 100644
 --- a/crates/larp-shader/src/emit/mod.rs
@@ -331,10 +467,10 @@ index 65040fc..68ef4b3 100644
  pub mod host;
 diff --git a/crates/larp-shader/src/emit/store_guard.rs b/crates/larp-shader/src/emit/store_guard.rs
 new file mode 100644
-index 0000000..e244b9a
+index 0000000..21b320d
 --- /dev/null
 +++ b/crates/larp-shader/src/emit/store_guard.rs
-@@ -0,0 +1,130 @@
+@@ -0,0 +1,373 @@
 +//! F7: `LARP_F7_STORE_GUARD` (programs by hash; off unless set). Every float value a named
 +//! program stores through a typed view (an image store, a typed buffer store of float
 +//! components), and each float colour a named pixel program writes to its targets, is made
@@ -351,10 +487,18 @@ index 0000000..e244b9a
 +//! frame. Integer stores (`LARP_F7_UINT_PLACES`, scalar unsigned views, half views) and raw
 +//! buffer stores are not touched: their values are bits, not colours.
 +//!
-+//! **`LARP_F7_STORE_GUARD=<hash>[:<cap>[:pos]][,...]`**: 16 hex digits each, any case; `cap` a
-+//! positive finite number (default [`DEFAULT_CAP`]); `pos` also raises channels 0 to 2 of an
-+//! image store to at least 0 (a colour target's red, green and blue; the fourth channel keeps
-+//! `-cap`). Unset, empty or `0`/`off`/`false`/`no`: off. Anything else is an error (off;
++//! **`LARP_F7_STORE_GUARD=<hash>[:<cap>][:pos][:store=N]...[,...]`**: 16 hex digits each, any
++//! case, then any of, separated by `:`: a cap, a positive finite number (default
++//! [`DEFAULT_CAP`]); `pos`, which also raises channels 0 to 2 to at least 0 (a colour target's
++//! red, green and blue; the fourth channel keeps `-cap`); `store=N`, once or more, which
++//! guards only the program's stores numbered `N` (0 to 63, counted in code order over its
++//! image stores, typed buffer stores and exports; without it, every store).
++//!
++//! **Only values computed as floats are guarded.** Each stored value is traced back through
++//! the console program (moves, selects and joins): a store whose value comes from integer or
++//! bit operations (packed integers, a `0xffffffff` sentinel kept in a float target), or that
++//! no float operation made (a plain copy of a loaded value, a constant), is left alone, as
++//! its bits are not a colour ([`Origin`]). What each store got is noted ([`report`]). Unset, empty or `0`/`off`/`false`/`no`: off. Anything else is an error (off;
 +//! `larp-gpu` says so at the start). A program the variable names is translated again once
 +//! (the shader cache keys it on its entry, tag 14 of [`super::rules_for`]); every other
 +//! program's key and translation are as they were. A program that has a replacement
@@ -369,11 +513,23 @@ index 0000000..e244b9a
 +pub struct Guard {
 +    pub cap_bits: u32,
 +    pub pos: bool,
++    /// The stores guarded, by number (bit N); 0: every store.
++    pub stores: u64,
 +}
 +
 +impl Guard {
 +    pub fn cap(self) -> f32 {
 +        f32::from_bits(self.cap_bits)
++    }
++
++    /// Whether the store numbered `n` is guarded.
++    pub fn selects(self, n: usize) -> bool {
++        self.stores == 0 || (n < 64 && self.stores >> n & 1 == 1)
++    }
++
++    /// The `store=` part of an entry as written (empty for every store).
++    pub fn stores_text(self) -> String {
++        (0..64).filter(|n| self.stores >> n & 1 == 1).map(|n| format!(":store={n}")).collect()
 +    }
 +}
 +
@@ -392,23 +548,29 @@ index 0000000..e244b9a
 +            return Err(format!("{hash:?} is not a program's 16 hex digits"));
 +        }
 +        let hash = u64::from_str_radix(hash, 16).map_err(|e| format!("{hash:?}: {e}"))?;
-+        let cap = match parts.next() {
-+            None | Some("") => DEFAULT_CAP,
-+            Some(c) => match c.parse::<f32>() {
-+                Ok(c) if c.is_finite() && c > 0.0 => c,
-+                _ => return Err(format!("{c:?} is not a positive finite cap")),
-+            },
-+        };
-+        let pos = match parts.next() {
-+            None => false,
-+            Some(p) if p.eq_ignore_ascii_case("pos") => true,
-+            Some(p) => return Err(format!("{p:?} is not `pos`")),
-+        };
-+        if let Some(more) = parts.next() {
-+            return Err(format!("{more:?}: an entry is <hash>[:<cap>[:pos]]"));
++        let (mut cap, mut pos, mut stores) = (None, false, 0u64);
++        for part in parts {
++            if part.is_empty() {
++                continue;
++            }
++            if part.eq_ignore_ascii_case("pos") {
++                pos = true;
++            } else if let Some(n) = part.strip_prefix("store=") {
++                match n.trim().parse::<u32>() {
++                    Ok(n) if n < 64 => stores |= 1 << n,
++                    _ => return Err(format!("{part:?}: a store is numbered 0 to 63")),
++                }
++            } else {
++                match part.parse::<f32>() {
++                    Ok(c) if c.is_finite() && c > 0.0 && cap.is_none() => cap = Some(c),
++                    Ok(_) if cap.is_some() => return Err(format!("{entry:?} has two caps")),
++                    _ => return Err(format!("{part:?} is not a positive finite cap, `pos` or `store=N`")),
++                }
++            }
 +        }
++        let cap = cap.unwrap_or(DEFAULT_CAP);
 +        if !named.iter().any(|n| n.0 == hash) {
-+            named.push((hash, Guard { cap_bits: cap.to_bits(), pos }));
++            named.push((hash, Guard { cap_bits: cap.to_bits(), pos, stores }));
 +        }
 +    }
 +    if named.is_empty() {
@@ -440,6 +602,213 @@ index 0000000..e244b9a
 +    crate::Container::parse(container).ok().and_then(|c| of(super::by_hash::hash(&c)))
 +}
 +
++/// Where a stored value's bits come from, traced back through the console program.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Origin {
++    /// A float operation made them (and no integer or bit operation did): guarded.
++    Float,
++    /// An integer or bit operation made them, on some path: left alone.
++    Int,
++    /// Neither: loads, constants, the program's inputs. Left alone.
++    Neither,
++}
++
++/// What a store of a named program got ([`report`]).
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum Note {
++    Guarded,
++    /// Its value comes from integer or bit operations.
++    IntegerBits,
++    /// No float operation made its value.
++    NoFloatSource,
++    /// `store=` names other stores.
++    NotNamed,
++}
++
++impl Note {
++    fn text(self) -> &'static str {
++        match self {
++            Note::Guarded => "guarded",
++            Note::IntegerBits => "left alone: integer bits",
++            Note::NoFloatSource => "left alone: no float operation made it",
++            Note::NotNamed => "left alone: not named by store=",
++        }
++    }
++}
++
++/// How an instruction's result is taken.
++enum Kind {
++    /// It passes a value on: look at what it reads (`vgprs_only`: its vector registers only, as
++    /// for a select whose mask is in scalar registers).
++    Passes { vgprs_only: bool },
++    Made(Origin),
++}
++
++/// The kind of instruction `name`'s result, for a store of 16-bit halves (`d16`) or not.
++fn kind(name: &str, d16: bool) -> Kind {
++    use Origin::{Float, Int, Neither};
++    let n = name;
++    let halves = if d16 { Float } else { Int };
++    let made = Kind::Made;
++    if matches!(n, "v_mov_b32" | "s_mov_b32" | "s_cselect_b32" | "v_movrels_b32" | "v_movreld_b32" | "v_movrelsd_b32")
++        || n.starts_with("v_readfirstlane")
++        || n.starts_with("v_readlane")
++    {
++        return Kind::Passes { vgprs_only: false };
++    }
++    if n.starts_with("v_cndmask_b32") {
++        return Kind::Passes { vgprs_only: true };
++    }
++    if n.starts_with("v_cmp") || n.starts_with("s_movk") {
++        return made(Neither);
++    }
++    for load in ["buffer_", "tbuffer_", "s_load", "s_buffer_load", "ds_", "global_", "flat_", "scratch_"] {
++        if n.starts_with(load) {
++            return made(Neither);
++        }
++    }
++    if n.starts_with("image_sample") || n.starts_with("image_gather") || n.starts_with("v_interp") {
++        return made(Float);
++    }
++    if n.starts_with("image_") {
++        return made(Neither);
++    }
++    if n.starts_with("v_cvt_pkrtz") || n.starts_with("v_pack_b32_f16") {
++        return made(halves);
++    }
++    if n.starts_with("v_cvt_pk") || n.starts_with("v_frexp_exp") {
++        return made(Int);
++    }
++    if let Some(to) = n.strip_prefix("v_cvt_") {
++        return made(if to.starts_with("f32") || to.starts_with("off_f32") {
++            Float
++        } else if to.starts_with("f16") {
++            halves
++        } else {
++            Int
++        });
++    }
++    if n.starts_with("v_pk_") {
++        return made(if n.contains("_f16") { halves } else { Int });
++    }
++    if n.contains("_f32") || n.contains("_legacy") {
++        return made(Float);
++    }
++    if n.contains("_f16") {
++        return made(halves);
++    }
++    let int_names = ["_b32", "_u32", "_i32", "_b16", "_u16", "_i16", "_u24", "_i24", "_b64", "_u64", "_i64"];
++    let int_ops = ["v_perm", "v_align", "v_bfe", "v_bfi", "v_bfm", "v_lshl", "v_lshr", "v_ashr", "v_mbcnt",
++        "v_bcnt", "v_ffb", "v_sad", "v_msad", "v_lerp_u8", "v_xad", "v_xor3", "v_or3", "v_and_or", "v_add3",
++        "v_not", "v_bfrev", "s_"];
++    if int_names.iter().any(|s| n.contains(s)) || int_ops.iter().any(|s| n.starts_with(s)) {
++        return made(Int);
++    }
++    made(Neither)
++}
++
++/// What the console program's values are made by, for tracing stored values back
++/// ([`Ir::origin`]), and its stores in code order ([`Ir::number`]).
++pub(crate) struct Ir {
++    /// Each value's writer: (block, index, is a join).
++    defs: std::collections::HashMap<crate::ir::Value, (usize, usize, bool)>,
++    /// The byte offsets of the stores a guard may take, in code order.
++    stores: Vec<usize>,
++}
++
++impl Ir {
++    pub(crate) fn of(p: &crate::ir::Program) -> Ir {
++        let mut defs = std::collections::HashMap::new();
++        let mut stores = Vec::new();
++        for (b, block) in p.blocks.iter().enumerate() {
++            for (k, phi) in block.phis.iter().enumerate() {
++                defs.insert(phi.value, (b, k, true));
++            }
++            for (i, inst) in block.insts.iter().enumerate() {
++                for &(_, v) in &inst.writes {
++                    defs.insert(v, (b, i, false));
++                }
++                let n = inst.name();
++                if n.starts_with("image_store") || n.starts_with("buffer_store_format") || n.starts_with("tbuffer_store_format")
++                    || n == "exp"
++                {
++                    stores.push(inst.machine.offset);
++                }
++            }
++        }
++        stores.sort_unstable();
++        stores.dedup();
++        Ir { defs, stores }
++    }
++
++    /// The number of the store at byte offset `at` (code order).
++    pub(crate) fn number(&self, at: usize) -> usize {
++        self.stores.partition_point(|&s| s < at)
++    }
++
++    /// Where the bits of `values` come from, together: [`Origin::Int`] where any comes from
++    /// an integer or bit operation, else [`Origin::Float`] where any float operation made
++    /// one, else [`Origin::Neither`].
++    pub(crate) fn origin(&self, p: &crate::ir::Program, values: &[crate::ir::Value], d16: bool) -> Origin {
++        use crate::ir::{EXEC, M0, Reg, VCC};
++        let mut seen = std::collections::HashSet::new();
++        let mut work: Vec<crate::ir::Value> = values.to_vec();
++        let mut float = false;
++        while let Some(v) = work.pop() {
++            if !seen.insert(v) || seen.len() > 4096 {
++                continue;
++            }
++            let Some(&(b, i, join)) = self.defs.get(&v) else { continue };
++            if join {
++                work.extend(p.blocks[b].phis[i].args.iter().copied());
++                continue;
++            }
++            let inst = &p.blocks[b].insts[i];
++            match kind(inst.name(), d16) {
++                Kind::Passes { vgprs_only } => work.extend(inst.reads.iter().filter_map(|&(r, x)| {
++                    let special = match r {
++                        Reg::Scc => true,
++                        Reg::S(s) => vgprs_only || [VCC, VCC + 1, M0, EXEC, EXEC + 1].contains(&s),
++                        Reg::V(_) => false,
++                    };
++                    (!special).then_some(x)
++                })),
++                Kind::Made(Origin::Int) => return Origin::Int,
++                Kind::Made(Origin::Float) => float = true,
++                Kind::Made(Origin::Neither) => {}
++            }
++        }
++        if float { Origin::Float } else { Origin::Neither }
++    }
++}
++
++/// What each store of each named program got, by program and byte offset: (number, note).
++static NOTES: std::sync::Mutex<std::collections::BTreeMap<u64, std::collections::BTreeMap<usize, (usize, Note)>>> =
++    std::sync::Mutex::new(std::collections::BTreeMap::new());
++
++/// Notes what the store numbered `number` at byte offset `at` of program `hash` got.
++pub(crate) fn note(hash: u64, at: usize, number: usize, got: Note) {
++    let mut notes = NOTES.lock().unwrap_or_else(|e| e.into_inner());
++    notes.entry(hash).or_default().insert(at, (number, got));
++}
++
++/// What the stores of program `hash` got where this run translated it: how many were guarded
++/// and each store's number, offset and note (at most 24 listed). `None`: not translated in
++/// this run (a kept translation), or the variable does not name it.
++pub fn report(hash: u64) -> Option<String> {
++    let notes = NOTES.lock().unwrap_or_else(|e| e.into_inner());
++    let stores = notes.get(&hash)?;
++    let guarded = stores.values().filter(|s| s.1 == Note::Guarded).count();
++    let mut text = format!("{guarded} of {} stores guarded", stores.len());
++    for (at, (n, got)) in stores.iter().take(24) {
++        text.push_str(&format!("; store {n} at 0x{at:x} {}", got.text()));
++    }
++    if stores.len() > 24 {
++        text.push_str("; ...");
++    }
++    Some(text)
++}
++
 +#[cfg(test)]
 +mod tests {
 +    use super::{DEFAULT_CAP, Guard, parse};
@@ -452,15 +821,25 @@ index 0000000..e244b9a
 +        for asked in [None, Some(""), Some("0"), Some("off"), Some("No"), Some(" false ")] {
 +            assert_eq!(parse(asked), Ok(None), "{asked:?}");
 +        }
-+        let g = |cap: f32, pos| Guard { cap_bits: cap.to_bits(), pos };
++        let g = |cap: f32, pos| Guard { cap_bits: cap.to_bits(), pos, stores: 0 };
 +        assert_eq!(parse(Some("d060000000000006")), Ok(Some(vec![(A, g(DEFAULT_CAP, false))])));
 +        assert_eq!(
 +            parse(Some("d060000000000006:16, D090000000000009:8.5:pos, d060000000000006:2")),
 +            Ok(Some(vec![(A, g(16.0, false)), (B, g(8.5, true))]))
 +        );
 +        assert_eq!(parse(Some("d060000000000006::pos")), Ok(Some(vec![(A, g(DEFAULT_CAP, true))])));
++        // Parts in any order; `store=` once or more.
++        assert_eq!(
++            parse(Some("d060000000000006:pos:store=2:8:store=0")),
++            Ok(Some(vec![(A, Guard { cap_bits: 8f32.to_bits(), pos: true, stores: 0b101 })]))
++        );
++        let one = Guard { cap_bits: 1f32.to_bits(), pos: false, stores: 0b100 };
++        assert!(one.selects(2) && !one.selects(0) && !one.selects(70));
++        assert_eq!(one.stores_text(), ":store=2");
++        assert!(g(1.0, false).selects(63) && g(1.0, false).selects(70));
 +        for bad in ["d0600000", "d060000000000006:0", "d060000000000006:-1", "d060000000000006:inf",
-+            "d060000000000006:nan", "d060000000000006:4:neg", "d060000000000006:4:pos:x", ",", "zz"] {
++            "d060000000000006:nan", "d060000000000006:4:neg", "d060000000000006:4:pos:x", ",", "zz",
++            "d060000000000006:4:8", "d060000000000006:store=64", "d060000000000006:store=x"] {
 +            assert!(parse(Some(bad)).is_err(), "{bad:?}");
 +        }
 +    }
