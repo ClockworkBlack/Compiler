@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-19T15:47Z",
+ "updated": "2026-12-19T16:24Z",
  "items": [
   {
    "id": "pace.full-capture",
@@ -124,7 +124,7 @@
     "MCD14"
    ],
    "expect": "Switching run 1 to run 2 takes two taps and one confirmation instead of about 20 hand edits; the container's variables outside the named set are left exactly as they were",
-   "next": "Driver built it 19 Dec: GameNative F7 patch 0117, app 1.4.32 (versionCode 61), CI run 137 building. Reads Download/F7/f7-runs.json (f7-runs/1); the row works out 'Set up for' from the variables; names in any run's env count as managed; 14 JVM tests pass; the screen is checked only by CI. Owner: once the APK is handed over, put the private page's 'Copy f7-runs.json' text in that file."
+   "next": "Driver built it 19 Dec: GameNative F7 patch 0117, app 1.4.32 (versionCode 61), CI run 137 building. Reads Download/F7/f7-runs.json (f7-runs/1); the row works out 'Set up for' from the variables; names in any run's env count as managed; 14 JVM tests pass; the screen is checked only by CI. Owner: once the APK is handed over, put the private page's 'Copy f7-runs.json' text in that file. 19 Dec 16:23 UTC: app 1.4.32 is up as one prerelease file (run 138; APK sha256 starts 1fbaafb0); the driver checked its checksum list, manifest, signature and the switcher's texts, and sent it to the owner. Not yet run on the phone: the switcher's screen is checked only by CI."
   }
  ]
 }
