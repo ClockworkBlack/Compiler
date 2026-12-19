@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 19 Dec: the runner's colour speckle, the fourth f7.34 run, run 2 on f7.36, and runner builds f7.35 to f7.38
-- **Labels used:** [F7] [doc]
+- **Labels used:** [F7] [other] [doc]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
