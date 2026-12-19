@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T05:58Z",
+ "updated": "2026-12-19T06:02Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -668,13 +668,13 @@
    "status": "open",
    "owner": "owner",
    "order": 2,
-   "title": "Runner f7.32's warm-up start (LARP_F7_STORE_GUARD on the gpu session's list; discarded for speed and colour) with TU_F7_FAULT_INFO removed; then f7.32's cool test on the same list, TU_F7_FAULT_INFO still removed",
+   "title": "Runner f7.32's warm-up start, then its cool test, both with LARP_F7_STORE_GUARD=a944b2f732760372:256:pos,70f21bca39f8ad66:256:pos,4eb407bd8e8d0223:256:pos (the gpu session's list of 19 Dec 05:53: the tiled-lighting pixel program, its twin, and the biggest over-1000 writer into the 853x480 scene colour) and TU_F7_FAULT_INFO removed; the warm-up is discarded for speed and colour. The clamp override stays, plus a second one for ff6fdf23ce0b9048 (the non-Std spatial filter) if the gpu session makes it from run 1's save; never guard the ray-tracing hit and irradiance programs, the two spatial filters, the main blur, the opaque resolve, the log-luminance writers or the 5x1 data buffer (the gpu session's never-guard list)",
    "evidence": [
     "MRD133"
    ],
-   "expect": "No pipeline stall (the 18 Dec stall cleared in a run that also set it to 0, so the flag is not cleared); at any device loss turnip-memory.log gets 'fault report:' lines; wrong if pipeline making stalls again (then patch 0013's flag)",
+   "expect": "Over-1000 texels into the scene colour fall to 0 for the three guarded programs; highlights may look dull at cap 256 (then 1024 next time); no pipeline stall beyond the warm-up's rebuild (a total stall points at patch 0013's flag); a fault report at any device loss",
    "next": "Order agreed with the runner 19 Dec 05:52 UTC: (1) clamp on f7.31, (2) f7.32 warm-up, (3) f7.32 cool test. A pipeline stall in the warm-up beyond the rebuild (no burst of pipelines at all) points at patch 0013's flag. Bisect DIRECT=2, the replace folder, DIRECT_HEAP only on a loss on a charged, cool phone",
-   "updated": "2026-12-19T05:52Z"
+   "updated": "2026-12-19T06:02Z"
   }
  ]
 }
