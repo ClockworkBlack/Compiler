@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T23:40Z",
+ "updated": "2026-12-20T00:05Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -817,16 +817,18 @@
   {
    "id": "speckle.rgba8uint",
    "kind": "hypothesis",
-   "status": "open",
+   "status": "testing",
    "owner": "any",
    "order": 1,
    "title": "85 programs read an R8G8B8A8_UINT texture as float at the same place, unadapted by view class (run 21:54Z's mismatch file)",
    "evidence": [
     "MRD145",
-    "MRL92"
+    "MRL92",
+    "MRD148",
+    "MRL93"
    ],
    "expect": "If they are the material passes, a translator fix that keeps the integer bits removes the coloured patches on lit surfaces. Wrong if the patches stay after the fix",
-   "next": "Weakened (22:37, gpu and runner): samples feeding float maths in the G-buffer material writers, bound most likely to a 1x1 dummy. Kept open until the census run: if the speckle survives it, runner f7.42 adds texture size and address to the mismatch file (no retranslation); a full-size texture there would call for a host view-format change, not a translator one"
+   "next": "Back as the leading cause (runner, 23:54): ~60 material pixel programs sample an 8-bit integer texture and decode it as a normal; runner f7.43 (patch 0095) adds LARP_F7_FLOAT_TWINS=narrow (runtime-only, no warm-up). Test: the 23:34Z run's variables with =narrow, same place, screenshots; then one run with =1 for comparison. gpu to reconcile with its 1x1-dummy reading (is the sampled texture real?)"
   },
   {
    "id": "speckle.census-haze",
