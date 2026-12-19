@@ -1,0 +1,638 @@
+From 7f60d850c5f240dd17cf6ef1e02759e100acb021 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 19:20:59 +0000
+Subject: [PATCH] runner f7.39: phases (LARP_F7_PHASES), several A/B arms in
+ one session
+
+Runtime levers (compaction, one-pass, scanless, shared-vertex draws, the
+drop list, the frame graph) switched on and off by time from 30 s into
+the world, in a plan that repeats. Each phase is said as it begins and
+summed as it ends, one full-size picture of its middle is written as a
+PNG without the capture folder, and the 5 s GPU time lines carry the
+phase. Runtime only; the shader cache and warm manifest are untouched.
+---
+ crates/larp-gpu/src/capture.rs           |  18 +-
+ crates/larp-gpu/src/cardzones.rs         |   2 +
+ crates/larp-gpu/src/f7gputime.rs         |   3 +-
+ crates/larp-gpu/src/f7graph.rs           |   4 +
+ crates/larp-gpu/src/f7phases.rs          | 355 +++++++++++++++++++++++
+ crates/larp-gpu/src/f7programs.rs        |   4 +-
+ crates/larp-gpu/src/host.rs              |   1 +
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/mesh_emu.rs          |  36 ++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   5 +
+ 10 files changed, 419 insertions(+), 11 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7phases.rs
+
+diff --git a/crates/larp-gpu/src/capture.rs b/crates/larp-gpu/src/capture.rs
+index 98e56fd..1350990 100644
+--- a/crates/larp-gpu/src/capture.rs
++++ b/crates/larp-gpu/src/capture.rs
+@@ -265,7 +265,8 @@ pub(crate) fn wanted(n: u64) -> bool {
+     });
+     let first = WORLD.load(std::sync::atomic::Ordering::Relaxed);
+     let in_world = world_on() && first != u64::MAX && n > first && (n - first).is_multiple_of(every);
+-    folder().is_some() && (n.is_power_of_two() || listed(n) || before_world || in_world)
++    // F7 (f7.39 phases): a phase's picture, without a capture folder.
++    crate::f7phases::shot(n) || folder().is_some() && (n.is_power_of_two() || listed(n) || before_world || in_world)
+ }
+ 
+ /// Saves 8-bit RGBA or BGRA rows (`pitch` bytes apart) as frame `n`.
+@@ -279,7 +280,12 @@ pub(crate) fn save(n: u64, width: u32, height: u32, pitch: usize, bgra: bool, ro
+ /// 8th frame saved: a run's profile).
+ fn save_as(name: &str, width: u32, height: u32, pitch: usize, bgra: bool, rows: &[u8]) {
+     let Some(folder) = folder() else { return };
+-    let step = if full_res() { 1usize } else { 2usize };
++    save_in(folder, name, full_res(), width, height, pitch, bgra, rows);
++}
++
++#[allow(clippy::too_many_arguments)]
++fn save_in(folder: &std::path::Path, name: &str, full: bool, width: u32, height: u32, pitch: usize, bgra: bool, rows: &[u8]) {
++    let step = if full { 1usize } else { 2usize };
+     let (w, h) = ((width / step as u32).max(1), (height / step as u32).max(1));
+     // Filter byte 0 per row, then RGB of every `step`-th pixel of every `step`-th row.
+     let mut raw = Vec::with_capacity((w as usize * 3 + 1) * h as usize);
+@@ -447,7 +453,13 @@ pub(crate) fn save_read_back(
+         }
+         let len = f.RowPitch as usize * f.Height as usize;
+         let rows = std::slice::from_raw_parts(data.cast::<u8>(), len);
+-        save(frame, f.Width, f.Height, f.RowPitch as usize, bgra, rows);
++        // F7 (f7.39 phases): a phase's picture, full size, in the phases' folder.
++        if let Some((dir, name)) = crate::f7phases::shot_name(frame) {
++            save_in(&dir, &name, true, f.Width, f.Height, f.RowPitch as usize, bgra, rows);
++        }
++        if folder().is_some() {
++            save(frame, f.Width, f.Height, f.RowPitch as usize, bgra, rows);
++        }
+         buffer.Unmap(0, None);
+     }
+ }
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index c4f8f92..3897883 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -155,6 +155,8 @@ pub(crate) fn frame() {
+     }
+     // F7 (f7.6 gpu time): its frames are counted here too.
+     crate::f7gputime::frame();
++    // F7 (f7.39 phases): the phase's clock and frames.
++    crate::f7phases::frame();
+ }
+ 
+ thread_local! {
+diff --git a/crates/larp-gpu/src/f7gputime.rs b/crates/larp-gpu/src/f7gputime.rs
+index ed570c9..b15f504 100644
+--- a/crates/larp-gpu/src/f7gputime.rs
++++ b/crates/larp-gpu/src/f7gputime.rs
+@@ -769,8 +769,9 @@ impl Totals {
+             );
+         }
+         let mut text = format!(
+-            "GPU time between timestamps (LARP_F7_GPU_TIMES), ms a frame over {} frames whose lists have landed (each \
++            "GPU time between timestamps (LARP_F7_GPU_TIMES){}, ms a frame over {} frames whose lists have landed (each \
+              figure its sum over them divided by {}): {} {:.1}, {} {:.1}, {} {:.1}, {} {:.1}",
++            crate::f7phases::tag(),
+             self.frames,
+             self.frames,
+             TITLE[0],
+diff --git a/crates/larp-gpu/src/f7graph.rs b/crates/larp-gpu/src/f7graph.rs
+index 7c58ecc..c76e772 100644
+--- a/crates/larp-gpu/src/f7graph.rs
++++ b/crates/larp-gpu/src/f7graph.rs
+@@ -288,6 +288,10 @@ pub(crate) fn mesh_seen() {
+ }
+ 
+ fn start_come(start: Start) -> bool {
++    // F7 (f7.39): a phase plan that names `graph` says when.
++    if crate::f7phases::names(crate::f7phases::Lever::Graph) {
++        return crate::f7phases::on(crate::f7phases::Lever::Graph);
++    }
+     match start {
+         Start::World => MESH_AT.get().is_some_and(|t| t.elapsed() >= WORLD_SETTLE),
+         Start::Secs(s) => DEVICE_AT.get().is_some_and(|t| t.elapsed() >= Duration::from_secs(s)),
+diff --git a/crates/larp-gpu/src/f7phases.rs b/crates/larp-gpu/src/f7phases.rs
+new file mode 100644
+index 0000000..f3d9b85
+--- /dev/null
++++ b/crates/larp-gpu/src/f7phases.rs
+@@ -0,0 +1,355 @@
++//! F7 (f7.39 phases): one session that takes the data of several A/B arms at once.
++//!
++//! `LARP_F7_PHASES=<levers>:<secs>[;<levers>:<secs>...]` switches runtime levers on and off by
++//! time, from `LARP_F7_PHASES_START` seconds (default 30) after the mesh stand-in first runs
++//! (the world). The plan repeats until the run ends, so arms alternate and the phone's heat
++//! drifts over all of them alike. `<levers>` is `base` (none) or levers joined by `+`:
++//!
++//! - `compact`: `LARP_F7_MESH_COMPACT`'s compaction (its programs and buffers are made when the
++//!   variable is set; off, every item is drawn as without it);
++//! - `onepass`, `scanless`: `LARP_F7_MESH_ONEPASS`'s and `LARP_F7_MESH_SCANLESS`'s ways of
++//!   compacting (with `compact` only);
++//! - `indexed`: the ordered, shared-vertex draws of `LARP_F7_MESH_INDEXED` (its pipelines are
++//!   made when the variable is set for the run);
++//! - `drop`: `LARP_F7_DROP_PROGRAMS`'s programs dropped;
++//! - `graph`: the frame graph (`LARP_F7_FRAME_GRAPH`) captured in the phase.
++//!
++//! A lever no phase names stays as its variable says; a lever some phase names is on only in the
++//! phases that name it (and its variable must be set for it to do anything). Before the first
++//! phase the first phase's levers hold. Each phase is said when it begins and summed when it ends
++//! (frames, frames a second, mean and longest interval), and one full-size picture of its middle
++//! is written to `LARP_F7_PHASES_DIR` (default `D:\F7\phases`) as a PNG. The 5 s GPU time lines
++//! carry the phase. Runtime only: the warm manifest and the shader cache stay as they are.
++
++use std::sync::atomic::Ordering::Relaxed;
++use std::sync::atomic::{AtomicU32, AtomicU64};
++use std::sync::{Mutex, OnceLock};
++use std::time::{Duration, Instant};
++
++/// A lever's bit.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[repr(u32)]
++pub(crate) enum Lever {
++    Compact = 1,
++    Onepass = 2,
++    Scanless = 4,
++    Indexed = 8,
++    Drop = 16,
++    Graph = 32,
++}
++
++const LEVERS: [(&str, Lever, &str); 6] = [
++    ("compact", Lever::Compact, "LARP_F7_MESH_COMPACT"),
++    ("onepass", Lever::Onepass, "LARP_F7_MESH_ONEPASS"),
++    ("scanless", Lever::Scanless, "LARP_F7_MESH_SCANLESS"),
++    ("indexed", Lever::Indexed, "LARP_F7_MESH_INDEXED"),
++    ("drop", Lever::Drop, "LARP_F7_DROP_PROGRAMS"),
++    ("graph", Lever::Graph, "LARP_F7_FRAME_GRAPH"),
++];
++
++/// One phase of the plan.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct Phase {
++    pub(crate) levers: u32,
++    pub(crate) label: String,
++    pub(crate) secs: u64,
++}
++
++/// The plan: its phases and the levers any of them names.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct Plan {
++    pub(crate) phases: Vec<Phase>,
++    pub(crate) named: u32,
++}
++
++impl Plan {
++    pub(crate) fn cycle(&self) -> u64 {
++        self.phases.iter().map(|p| p.secs).sum()
++    }
++
++    /// The phase at `t` seconds into the plan: its number counted over the repeats, its index in
++    /// the plan, and the seconds into it.
++    pub(crate) fn at(&self, t: f64) -> (u64, usize, f64) {
++        let cycle = self.cycle().max(1) as f64;
++        let round = (t / cycle).floor().max(0.0);
++        let mut into = t - round * cycle;
++        for (i, p) in self.phases.iter().enumerate() {
++            if into < p.secs as f64 || i + 1 == self.phases.len() {
++                return (round as u64 * self.phases.len() as u64 + i as u64, i, into);
++            }
++            into -= p.secs as f64;
++        }
++        (0, 0, 0.0)
++    }
++}
++
++/// `LARP_F7_PHASES` as it is written. `Ok(None)`: off.
++pub(crate) fn parse(value: Option<&str>) -> Result<Option<Plan>, String> {
++    let Some(said) = value.map(str::trim).filter(|s| !s.is_empty()) else { return Ok(None) };
++    if matches!(said.to_ascii_lowercase().as_str(), "0" | "off" | "false" | "no") {
++        return Ok(None);
++    }
++    let mut phases = Vec::new();
++    let mut named = 0;
++    for part in said.split(';').map(str::trim).filter(|p| !p.is_empty()) {
++        let (levers_text, secs) = part.rsplit_once(':').ok_or_else(|| format!("{part:?} has no ':<seconds>'"))?;
++        let secs: u64 = secs.trim().parse().map_err(|_| format!("{part:?}: {secs:?} is not whole seconds"))?;
++        if !(10..=3600).contains(&secs) {
++            return Err(format!("{part:?}: a phase lasts 10 to 3600 seconds"));
++        }
++        let mut levers = 0;
++        let mut names = Vec::new();
++        for word in levers_text.split('+').map(|w| w.trim().to_ascii_lowercase()).filter(|w| !w.is_empty()) {
++            if word == "base" {
++                continue;
++            }
++            let (_, lever, _) = LEVERS
++                .iter()
++                .find(|(n, _, _)| *n == word)
++                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph)"))?;
++            levers |= *lever as u32;
++            names.push(word);
++        }
++        named |= levers;
++        let label = if names.is_empty() { "base".to_owned() } else { names.join("+") };
++        phases.push(Phase { levers, label, secs });
++    }
++    if phases.is_empty() {
++        return Err(format!("{said:?} names no phase"));
++    }
++    Ok(Some(Plan { phases, named }))
++}
++
++fn plan() -> Option<&'static Plan> {
++    static PLAN: OnceLock<Option<Plan>> = OnceLock::new();
++    PLAN.get_or_init(|| match parse(std::env::var("LARP_F7_PHASES").ok().as_deref()) {
++        Ok(Some(plan)) => {
++            let text: Vec<String> = plan.phases.iter().map(|p| format!("{} {} s", p.label, p.secs)).collect();
++            tracing::info!(
++                "phases (LARP_F7_PHASES, f7.39): from {} s after the world is first drawn, in turn and again: {}; each \
++                 phase said as it begins and summed as it ends, one picture of its middle in {}; levers no phase names \
++                 stay as their variables say",
++                start_secs(),
++                text.join(", "),
++                dir()
++            );
++            for (name, lever, var) in LEVERS {
++                if plan.named & lever as u32 != 0 && std::env::var(var).map_or(true, |v| v.trim().is_empty() || v.trim() == "0") {
++                    tracing::warn!("phases (LARP_F7_PHASES): the lever {name} does nothing: {var} is not set for the run");
++                }
++            }
++            MASK.store(plan.phases[0].levers, Relaxed);
++            Some(plan)
++        }
++        Ok(None) => None,
++        Err(why) => {
++            tracing::warn!("phases (LARP_F7_PHASES): {why}; off");
++            None
++        }
++    })
++    .as_ref()
++}
++
++fn start_secs() -> u64 {
++    std::env::var("LARP_F7_PHASES_START").ok().and_then(|s| s.trim().parse().ok()).unwrap_or(30)
++}
++
++fn dir() -> String {
++    std::env::var("LARP_F7_PHASES_DIR").ok().filter(|d| !d.trim().is_empty()).unwrap_or_else(|| r"D:\F7\phases".into())
++}
++
++/// The levers on now (of those the plan names).
++static MASK: AtomicU32 = AtomicU32::new(0);
++/// When the world was first drawn.
++static WORLD_AT: OnceLock<Instant> = OnceLock::new();
++/// The frame whose picture is taken, `u64::MAX` for none.
++static SHOT: AtomicU64 = AtomicU64::new(u64::MAX);
++static SHOT_NAME: Mutex<String> = Mutex::new(String::new());
++
++/// Whether the lever is on: as its variable says where no phase names it, else as the phase now.
++#[inline]
++pub(crate) fn on(lever: Lever) -> bool {
++    match plan() {
++        None => true,
++        Some(plan) => plan.named & lever as u32 == 0 || MASK.load(Relaxed) & lever as u32 != 0,
++    }
++}
++
++/// Whether the plan names the lever (so that the phase, not the variable, says when it runs).
++pub(crate) fn names(lever: Lever) -> bool {
++    plan().is_some_and(|p| p.named & lever as u32 != 0)
++}
++
++/// Each time the mesh stand-in records its work: the world is seen (the first time counts).
++#[inline]
++pub(crate) fn world() {
++    if WORLD_AT.get().is_none() && plan().is_some() {
++        WORLD_AT.get_or_init(Instant::now);
++    }
++}
++
++/// The phase now as the 5 s lines carry it ("" when off or not begun).
++pub(crate) fn tag() -> String {
++    if plan().is_none() {
++        return String::new();
++    }
++    let cur = CUR.lock().unwrap_or_else(|e| e.into_inner());
++    match &*cur {
++        Some(c) => format!(" [phase {} {}]", c.number + 1, c.label),
++        None => String::new(),
++    }
++}
++
++struct Cur {
++    number: u64,
++    label: String,
++    secs: u64,
++    began: Instant,
++    world_secs: f64,
++    frames: u64,
++    last: Instant,
++    longest: Duration,
++    shot_at: Instant,
++    shot: bool,
++}
++
++static CUR: Mutex<Option<Cur>> = Mutex::new(None);
++
++fn say_end(c: &Cur) {
++    let took = c.began.elapsed().as_secs_f64();
++    let fps = c.frames as f64 / took.max(1e-3);
++    let mean = if c.frames == 0 { 0.0 } else { took * 1e3 / c.frames as f64 };
++    tracing::info!(
++        "phase {} {} ended (LARP_F7_PHASES): {} frames in {:.1} s, {:.2} fps, {:.0} ms a frame on average, longest {:.0} ms",
++        c.number + 1,
++        c.label,
++        c.frames,
++        took,
++        fps,
++        mean,
++        c.longest.as_secs_f64() * 1e3
++    );
++}
++
++/// At each frame presented: the phase now, begun and ended as its time comes, and its picture
++/// asked for at its middle.
++pub(crate) fn frame() {
++    let Some(plan) = plan() else { return };
++    let Some(world) = WORLD_AT.get() else { return };
++    let now = Instant::now();
++    let since = now.duration_since(*world).as_secs_f64();
++    let t = since - start_secs() as f64;
++    if t < 0.0 {
++        return;
++    }
++    let (number, index, into) = plan.at(t);
++    let phase = &plan.phases[index];
++    let mut cur = CUR.lock().unwrap_or_else(|e| e.into_inner());
++    if cur.as_ref().is_none_or(|c| c.number != number) {
++        if let Some(c) = cur.as_ref() {
++            say_end(c);
++        }
++        MASK.store(phase.levers, Relaxed);
++        let left = (phase.secs as f64 - into).max(0.0);
++        let half = Duration::from_secs_f64((phase.secs as f64 / 2.0 - into).max(0.0));
++        tracing::info!(
++            "phase {} {} begins (LARP_F7_PHASES): {:.0} s into the world, for {:.0} s; levers on: {}",
++            number + 1,
++            phase.label,
++            since,
++            left,
++            if phase.levers == 0 { "none".to_owned() } else { phase.label.clone() }
++        );
++        *cur = Some(Cur {
++            number,
++            label: phase.label.clone(),
++            secs: phase.secs,
++            began: now,
++            world_secs: since,
++            frames: 0,
++            last: now,
++            longest: Duration::ZERO,
++            shot_at: now + half,
++            shot: false,
++        });
++    }
++    let Some(c) = cur.as_mut() else { return };
++    if c.frames > 0 {
++        c.longest = c.longest.max(now.duration_since(c.last));
++    }
++    c.frames += 1;
++    c.last = now;
++    if !c.shot && now >= c.shot_at {
++        c.shot = true;
++        let frame = crate::queue::presented() + 2;
++        *SHOT_NAME.lock().unwrap_or_else(|e| e.into_inner()) = format!(
++            "phase-{:03}-{}-world{:.0}s-frame{frame}",
++            c.number + 1,
++            c.label.replace('+', "_"),
++            c.world_secs + c.secs as f64 / 2.0
++        );
++        SHOT.store(frame, Relaxed);
++    }
++}
++
++/// Whether frame `n`'s picture is a phase's.
++#[inline]
++pub(crate) fn shot(n: u64) -> bool {
++    SHOT.load(Relaxed) == n
++}
++
++/// The folder and the name of frame `n`'s picture, if it is a phase's (taken once).
++pub(crate) fn shot_name(n: u64) -> Option<(std::path::PathBuf, String)> {
++    if SHOT.compare_exchange(n, u64::MAX, Relaxed, Relaxed).is_err() {
++        return None;
++    }
++    let name = std::mem::take(&mut *SHOT_NAME.lock().unwrap_or_else(|e| e.into_inner()));
++    let dir = std::path::PathBuf::from(dir());
++    if let Err(e) = std::fs::create_dir_all(&dir) {
++        tracing::warn!("phases (LARP_F7_PHASES): {} could not be made ({e}); no picture", dir.display());
++        return None;
++    }
++    Some((dir, name))
++}
++
++/// At the run's end: the phase in hand summed.
++pub(crate) fn finish() {
++    if let Some(c) = CUR.lock().unwrap_or_else(|e| e.into_inner()).take() {
++        say_end(&c);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f739_phases_parse_levers_and_seconds() {
++        assert_eq!(parse(None), Ok(None));
++        assert_eq!(parse(Some("0")), Ok(None));
++        let plan = parse(Some("graph+compact:60; compact:90;compact+onepass:90; base:30; compact+drop:45")).unwrap().unwrap();
++        assert_eq!(plan.phases.len(), 5);
++        assert_eq!(plan.phases[0].levers, Lever::Graph as u32 | Lever::Compact as u32);
++        assert_eq!(plan.phases[0].label, "graph+compact");
++        assert_eq!(plan.phases[3].levers, 0);
++        assert_eq!(plan.phases[3].label, "base");
++        assert_eq!(plan.named, 1 | 2 | 16 | 32);
++        assert_eq!(plan.cycle(), 315);
++        assert!(parse(Some("compact")).is_err());
++        assert!(parse(Some("warp:60")).is_err());
++        assert!(parse(Some("compact:5")).is_err());
++        assert!(parse(Some(";")).is_err());
++    }
++
++    #[test]
++    fn f739_phases_repeat_in_turn() {
++        let plan = parse(Some("compact:60;base:30")).unwrap().unwrap();
++        assert_eq!(plan.at(0.0), (0, 0, 0.0));
++        assert_eq!(plan.at(59.0), (0, 0, 59.0));
++        assert_eq!(plan.at(60.0), (1, 1, 0.0));
++        assert_eq!(plan.at(89.5), (1, 1, 29.5));
++        assert_eq!(plan.at(90.0), (2, 0, 0.0));
++        assert_eq!(plan.at(185.0), (4, 0, 5.0));
++        assert_eq!(plan.at(155.0), (3, 1, 5.0));
++    }
++}
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 798c1ab..4b3ed30 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -2165,7 +2165,9 @@ pub(crate) fn bound(p: &HostPipeline, stage: &Stage, root: &dyn Fn(u8) -> RootAr
+     let verdict = if set.every.is_empty() && set.drop.is_empty() {
+         Verdict::Free
+     } else {
+-        paced(set, hash, verdict(hash, crate::queue::presented(), &set.drop, &set.every))
++        // F7 (f7.39 phases): the drop list only in the phases that name `drop`, where a plan does.
++        let drop: &[u64] = if crate::f7phases::on(crate::f7phases::Lever::Drop) { &set.drop } else { &[] };
++        paced(set, hash, verdict(hash, crate::queue::presented(), drop, &set.every))
+     };
+     count(set, hash, verdict);
+     if set.info.as_ref().is_some_and(|info| named(info, hash)) {
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index eea3994..39b2d2e 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -17090,6 +17090,7 @@ fn window_gone(hwnd: HWND) {
+     crate::cardzones::f718_say_run();
+     // F7 (f7.37 frame graph): a capture still open closed, so its file ends whole.
+     crate::f7graph::finish();
++    crate::f7phases::finish(); // F7 (f7.39 phases): the phase in hand summed
+     match ON_WINDOW_GONE.get() {
+         Some(end) => end(),
+         None => {
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 335c217..670e1e1 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -124,6 +124,8 @@ mod f7leftout;
+ mod f7census;
+ /// F7 (f7.37 frame graph): a few frames' every pass, with its programs, its textures and their counts, to a file, by variable.
+ mod f7graph;
++/// F7 (f7.39 phases): runtime levers switched by time in one session, each phase summed and pictured, by variable.
++mod f7phases;
+ /// F7 (f7.21 bind VA): the host's GPU addresses of the named programs' views and indirect records, logged by variable.
+ mod f7bindva;
+ /// F7 (f7.20 view mismatch): typed places whose declared component type is not the bound view's class, logged by variable.
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index eb9d3a5..42f623b 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -239,6 +239,22 @@ fn f7_onepass_enabled() -> bool {
+     })
+ }
+ 
++/// F7 (f7.39 phases): the mesh levers of one batch ([`crate::f7phases`]); all on without a plan.
++#[derive(Clone, Copy)]
++struct F7Phase {
++    compact: bool,
++    onepass: bool,
++    scanless: bool,
++    indexed: bool,
++}
++
++impl F7Phase {
++    fn now() -> Self {
++        use crate::f7phases::{Lever, on};
++        Self { compact: on(Lever::Compact), onepass: on(Lever::Onepass), scanless: on(Lever::Scanless), indexed: on(Lever::Indexed) }
++    }
++}
++
+ /// F7 (f7.8 mesh): the compaction programs and the layout of a slot's
+ /// compaction buffer they write.
+ pub(crate) struct F7Programs {
+@@ -447,13 +463,14 @@ fn f7_passes(
+     items: &[PendingMeshDraw],
+     compacted: impl Fn(&PendingMeshDraw) -> bool,
+     onepass_ordered: impl Fn(&PendingMeshDraw) -> bool,
++    phase: F7Phase,
+ ) {
+     let l = &list.list;
+     let layout = f7.layout;
+     // F7 (f7.36 one pass): every compacted item, and each ordered item it
+     // takes, in one dispatch of one group; nothing between them, as each
+     // writes only its own slot's compaction buffer.
+-    let one = |item: &PendingMeshDraw| f7.onepass.is_some() && (compacted(item) || onepass_ordered(item));
++    let one = |item: &PendingMeshDraw| phase.onepass && f7.onepass.is_some() && (compacted(item) || onepass_ordered(item));
+     if let Some((root, pso)) = f7.onepass.as_ref() && items.iter().any(one) {
+         let ordered_indices = ((bufs.compact_bytes - COMPACT_IB_OFFSET) / 4 / 3 * 3) as u32;
+         // SAFETY: an open compute-capable list; every view lives in `bufs`.
+@@ -505,7 +522,7 @@ fn f7_passes(
+     // F7 (f7.36 scanless): which items take the summed write in place of the
+     // scan and the write; the rest keep the three passes.
+     let scanless = |item: &PendingMeshDraw| {
+-        f7.summed.is_some() && {
++        phase.scanless && f7.summed.is_some() && {
+             let groups = if item.direct_groups == 0 { item.cap } else { item.direct_groups };
+             f7mesh::scanless_fits(groups, item.max_primitives)
+         }
+@@ -1432,12 +1449,18 @@ pub(crate) fn flush_batch(
+         let groups = if item.direct_groups == 0 { item.cap } else { item.direct_groups };
+         compact_fits(bufs.compact_bytes, groups, item.max_primitives)
+     };
+-    let ordered = |item: &PendingMeshDraw| bufs.ordered_index.is_some() && item.indexed_pso.is_some() && fits(item);
++    // F7 (f7.39 phases): the levers of this batch, read once, so that a phase that turns while it
++    // is recorded cannot split it.
++    let phase = F7Phase::now();
++    let ordered = |item: &PendingMeshDraw| {
++        phase.indexed && bufs.ordered_index.is_some() && item.indexed_pso.is_some() && fits(item)
++    };
+     // F7 (f7.8 mesh): each item on its own, never the whole batch.
+     let f7 = bufs.f7.as_ref();
+     let f7_item = |item: &PendingMeshDraw| {
+         let groups = if item.direct_groups == 0 { item.cap } else { item.direct_groups };
+-        f7.is_some_and(|f7| item.f7.why == F7_COMPACT && f7.layout.fits(groups, item.max_primitives))
++        phase.compact
++            && f7.is_some_and(|f7| item.f7.why == F7_COMPACT && f7.layout.fits(groups, item.max_primitives))
+             && item.fused_index_param.is_none() && !ordered(item)
+     };
+     let legacy_compact = f7.is_none() && bufs.prep_compact.is_some() && bufs.compact.is_some() && items.iter().all(fits);
+@@ -1445,7 +1468,7 @@ pub(crate) fn flush_batch(
+     // F7 (f7.36 one pass): `LARP_F7_MESH_ONEPASS` takes every compacted item
+     // and the ordered items whose pixel shader does not read SV_PrimitiveID;
+     // a direct one writes its whole header itself.
+-    let onepass_on = f7.is_some_and(|f7| f7.onepass.is_some());
++    let onepass_on = phase.onepass && f7.is_some_and(|f7| f7.onepass.is_some());
+     let onepass_ordered = |item: &PendingMeshDraw| onepass_on && ordered(item) && item.f7.why == F7_COMPACT;
+     let onepass_direct = |item: &PendingMeshDraw| onepass_on && item.direct_groups != 0 && (f7_item(item) || onepass_ordered(item));
+     if f7_compact_enabled() {
+@@ -1652,6 +1675,7 @@ pub(crate) fn flush_batch(
+     // Phase 2: All emulated mesh compute dispatches back-to-back.
+     crate::cardzones::own(list, "mesh emulation compute");
+     crate::f7graph::mesh_seen(); // F7 (f7.37 frame graph): the world is drawn
++    crate::f7phases::world(); // F7 (f7.39 phases): likewise
+     let mut cur_cs_root = 0usize;
+     let mut cur_cs_pso = 0usize;
+     let mut prev_cs: Option<&PendingMeshDraw> = None;
+@@ -1820,7 +1844,7 @@ pub(crate) fn flush_batch(
+             }
+         }
+         if let Some(f7) = f7 && items.iter().any(|item| f7_item(item) || onepass_ordered(item)) {
+-            f7_passes(list, bufs, f7, items, f7_item, onepass_ordered);
++            f7_passes(list, bufs, f7, items, f7_item, onepass_ordered, phase);
+         }
+         // F7 (f718e live): with `LARP_F7_MESH_LIVE=1`, where the headers of
+         // the first compacted items go, when a sample is open or due.
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index c7b8f97..f43b7bb 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -250,6 +250,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     // logging only.
+     "LARP_F7_FRAME_GRAPH",
+     "LARP_F7_FRAME_GRAPH_DIR",
++    // F7 (f7.39 phases): runtime levers switched by time; logging and pictures.
++    "LARP_F7_PHASES",
++    "LARP_F7_PHASES_START",
++    "LARP_F7_PHASES_DIR",
+     // F7: indirect dispatches whose records count threads run from a copy our own pass writes
+     // (`crate::f7threads`); the title's pipelines are made as ever.
+     "LARP_F7_INDIRECT_THREADS",
+@@ -870,6 +874,7 @@ mod tests {
+             "LARP_F7_MESH_SCANLESS", // F7 (f7.36 scanless): the same compaction, two passes.
+             "LARP_F7_MESH_ONEPASS", // F7 (f7.36 one pass): the same compaction, one pass.
+             "LARP_F7_FRAME_GRAPH", "LARP_F7_FRAME_GRAPH_DIR", // F7 (f7.37 frame graph): a file only.
++            "LARP_F7_PHASES", "LARP_F7_PHASES_START", "LARP_F7_PHASES_DIR", // F7 (f7.39 phases).
+             "LARP_F7_INDIRECT_THREADS",
+             // F7 (f7.13 alias clear): changes barriers and clears only.
+             "LARP_F7_ALIAS_CLEAR", "LARP_F7_INDIRECT_CAP",
+-- 
+2.43.0
+

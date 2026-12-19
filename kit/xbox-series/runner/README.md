@@ -575,3 +575,26 @@ Logging only. The translator and the shader cache are untouched, so the cached t
 `LARP_F7_MESH_ONEPASS=1`, only together with `LARP_F7_MESH_COMPACT=1`, packs each item's surviving triangles with one group of 1,024 threads in one dispatch. That replaces the three passes (mark, count, write) and the waits between them. The group walks the item's triangles in order, 1,024 at a time, numbers the live ones from a running count and writes their indices, so the indices, their order and their count are the same as before. An item whose size is known when it is recorded also writes its own draw record, so it skips the header pass. With `LARP_F7_MESH_INDEXED=1` on too, the shared-vertex items are culled and packed the same way and keep their shared vertices.
 
 Why: in the world frames of 19 Dec the stand-in packed about 3,780 items a frame in 228 batches, about 20 µs an item [F7, read by the fps session]. That cost is the passes' overhead, not the work. The fps session checked it at the desk: its program gives the same result as the three passes in 12 of 12 cases on a software Vulkan driver, and on Turnip built for this GPU it uses 12 registers with no spills. Not run on the phone. Off unless set; ONEPASS takes precedence over SCANLESS when both are set. It is runtime-only, so the shader cache and the warm manifest are untouched.
+
+## Patch 0090: several A/B tests in one session (f7.39)
+
+**Why.** The owner asked to take every waiting test at once. Most of the waiting tests switch something on or off that the runner can change while the game runs: the mesh stand-in's compaction and its one-pass, two-pass and shared-vertex forms, the dropped ray programs, and the frame graph. One run can carry them all, standing at one place in the world, if the runner changes them on a timer.
+
+**How.** `LARP_F7_PHASES` is a plan of phases, `<levers>:<seconds>` with `;` between them. From 30 s after the world is first drawn (`LARP_F7_PHASES_START` changes it), the runner goes through the phases in turn and then starts again. Repeating alternates the arms, so the phone's warming falls on all of them alike instead of on the last one. A phase's levers are `base` (none) or names joined by `+`:
+- `compact`, `onepass`, `scanless` and `indexed` for the mesh stand-in;
+- `drop` for the programs `LARP_F7_DROP_PROGRAMS` names;
+- `graph` to capture the frame graph in that phase.
+
+A lever no phase names stays as its variable says. A lever that some phase names is on only in those phases. Its variable still has to be set for the run, or the lever does nothing, and the start line warns of that.
+
+**What it writes.**
+- A line when each phase begins.
+- A line when it ends: frames, frames a second, the mean and the longest frame.
+- One full-size picture from the middle of each phase, in `D:\F7\phases` (`LARP_F7_PHASES_DIR` changes it), named by phase, levers and seconds into the world.
+- The phase in every 5 s GPU-time line (`LARP_F7_GPU_TIMES`).
+
+The pictures do not use `LARP_CAPTURE`, which would turn off barrier folding for the whole run and re-key the warm start.
+
+**Suggested plan for the waiting tests:** `graph+compact:60;compact:90;compact+onepass:90;compact+onepass+indexed:90;compact+scanless:90;compact+indexed:90;base:90;compact+drop:90`. Set `LARP_F7_MESH_COMPACT=1`, `LARP_F7_MESH_ONEPASS=1`, `LARP_F7_MESH_SCANLESS=1`, `LARP_F7_MESH_INDEXED=1`, `LARP_F7_DROP_PROGRAMS=` the three ray programs, `LARP_F7_FRAME_GRAPH=2` and `LARP_F7_GPU_TIMES=1` with the usual census and card-time variables. One cycle takes 11.5 minutes; two cycles give each arm twice. `LARP_F7_MESH_INDEXED` re-keys the warm start, so that start is cold once.
+
+**Limits.** Compare phases on the frame rate and GPU-time lines, and judge the pictures only between phases taken at the same place. Moving the camera changes the frame rate more than any lever does. A shader replacement, FEX's settings, a DLL like VISE and the driver cannot change mid-run, so their tests stay separate. Runtime only: the shader cache and the warm manifest are untouched by the phase variables.
