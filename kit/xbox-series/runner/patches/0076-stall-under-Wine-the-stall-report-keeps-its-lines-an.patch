@@ -1,0 +1,83 @@
+From bfb82a085b850cdd6f6380ccf78037e30e0d2ad3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 02:07:16 +0000
+Subject: [PATCH] stall: under Wine the stall report keeps its lines and skips
+ the threads' stacks unless LARP_STALL_STACKS=1 (F7, f7.27)
+
+---
+ crates/larp-gpu/src/pipeline/manifest.rs |  3 +++
+ crates/larp-gpu/src/stall.rs             | 33 ++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index d906328..ab12ecc 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -269,6 +269,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_VISE_ORDER",
+     // F7 (f7.25): how long a dispatch waits for its compute pipeline; what is made is the same.
+     "LARP_F7_COMPUTE_WAIT_MS",
++    // F7 (f7.26): whether a stall report dumps the threads' stacks; logging only.
++    "LARP_STALL_STACKS",
+     // F7 (f7.18c FSR guard): a pass of our own around FSR's dispatch, compiled at run time, and
+     // the FSR version the runtime is asked for; no translated pipeline is described by either.
+     "LARP_F7_FSR_GUARD",
+@@ -865,6 +867,7 @@ mod tests {
+             "VKD3D_SHADER_OVERRIDE", // F7 (f7.22 override): files only, ignore_spirv enforced as for the dump.
+             "LARP_F7_VISE_ORDER", // F7 (f7.22 VISE): a registry rule for xinput1_4 only.
+             "LARP_F7_COMPUTE_WAIT_MS", // F7 (f7.25): a wait limit only.
++            "LARP_STALL_STACKS", // F7 (f7.26): logging only.
+             // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
+             "LARP_F7_FSR_GUARD", "LARP_F7_FSR_VERSION",
+             "LARP_F7_RT_RESOLVES", "LARP_F7_SSR", // F7 (f7.18d left out): compute programs only.
+diff --git a/crates/larp-gpu/src/stall.rs b/crates/larp-gpu/src/stall.rs
+index 9925a74..2668d7d 100644
+--- a/crates/larp-gpu/src/stall.rs
++++ b/crates/larp-gpu/src/stall.rs
+@@ -312,10 +312,43 @@ fn stacks(why: &str) {
+     if DONE.swap(true, Relaxed) {
+         return;
+     }
++    if !stacks_allowed() {
++        tracing::warn!(
++            "stall: {why}; every thread's stack is not dumped under Wine (LARP_STALL_STACKS=1 dumps them; one dump \
++             faulted in the system's unwinder on the phone and ended the run)"
++        );
++        return;
++    }
+     tracing::warn!("stall: {why}; every thread's stack follows (said once)");
+     dump();
+ }
+ 
++/// F7 (f7.26): whether the stall report dumps every thread's stack:
++/// `LARP_STALL_STACKS=1` or `0`; unset, on except under Wine. On the
++/// phone (Wine, FEX, arm64ec) one dump faulted in `RtlVirtualUnwind` on a
++/// suspended thread's context and ended a run that might have recovered;
++/// thirteen earlier ones finished.
++fn stacks_allowed() -> bool {
++    stacks_allowed_from(std::env::var("LARP_STALL_STACKS").ok().as_deref(), crate::host::on_wine())
++}
++
++fn stacks_allowed_from(value: Option<&str>, on_wine: bool) -> bool {
++    match value.map(str::trim) {
++        Some("1") => true,
++        Some("0") => false,
++        _ => !on_wine,
++    }
++}
++
++#[test]
++fn f726_stall_stacks_off_under_wine_unless_asked() {
++    assert!(!stacks_allowed_from(None, true));
++    assert!(stacks_allowed_from(None, false));
++    assert!(stacks_allowed_from(Some("1"), true));
++    assert!(!stacks_allowed_from(Some("0"), false));
++    assert!(!stacks_allowed_from(Some("yes"), true));
++}
++
+ /// The name a thread was given (`SetThreadDescription`), if any.
+ fn name_of(thread: u32) -> String {
+     use windows_sys::Win32::Foundation::CloseHandle;
+-- 
+2.43.0
+

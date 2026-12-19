@@ -459,3 +459,9 @@ Same rules: one change per run, cool start, unplugged, **Export AI Diagnosticsâ€
   - its first reading with a button pressed, or a stick or trigger past 0.3;
   - every pad connection or removal, with how many of the title's callbacks were told (the app's Select+Start replug).
 - **Log only:** nothing changes what is drawn, and nothing changes the warm cache.
+
+## Patch 0076: the stall report no longer dumps stacks under Wine (f7.27)
+
+The 01:42 run of 19 Dec (f7.24) ended inside the runner's own stall report. While printing every thread's stack, the system's stack unwinder read an address outside the process and faulted [F7]. Thirteen earlier dumps had finished. From f7.27, under Wine the report keeps its lines but skips the stacks; `LARP_STALL_STACKS=1` turns them back on, and `LARP_STALL_STACKS=0` turns them off anywhere. `LARP_STALL_S=0` is no longer needed to keep a run safe. The switch is runtime-only.
+
+The same runs also showed where the world-entry wait goes [F7, read by the gpu and driver sessions]. Turnip loaded 1,460 of 1,500 compute pipelines from the runner's blobs, and compiled only 40, in 186 ms in all. The long waits follow the game's major page faults: its own memory was mostly in swap (over 5 GB), and it was being read back in. The wait is memory, not compiling.
