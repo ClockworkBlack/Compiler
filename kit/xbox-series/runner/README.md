@@ -613,7 +613,7 @@ The host already keeps a table by heap slot for buffer views; it now fills it fo
 
 Unchanged: samples and gathers (sampling an integer view is not allowed anyway), 16-bit accesses, patch 0060's listed places and the 16-bit buffer places.
 
-**Cost.** Every program is translated again when the variable is on, so the first run with it is a warm-up (the shader cache and warm start are keyed on it only when it is on, so turning it off returns to the old caches). Each covered access adds one table read and a short branch.
+**Cost.** Corrected 19 Dec: f7.40 changes the translator's source, and the shader cache's key hashes that source, so **every program is translated again with f7.40 whether the variable is on or off**. The first run of f7.40 is a full warm-up even with the variable unset (an earlier version of this paragraph said the old caches stayed valid with it off: wrong). Each covered access adds one table read and a short branch. f7.41 (patch 0092) holds this translator part back, so f7.40 is not the next run's exe.
 
 **What shows it worked.**
 - At the first bind, the start line `view class (LARP_F7_VIEW_CLASS=1, f7.40)`.
@@ -626,3 +626,30 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 - The haze, the decal streaks and part of the speckle change.
 - Whatever stays is the gather program and the light rays (their own tests).
 - A run with it off is the comparison.
+
+## Patch 0092: float twins, with no shader or pipeline rebuilt (f7.41)
+
+**Why.** The owner asked that the next run rebuild no shaders or pipelines, and still fix the colours and gather all the data. f7.40's fix (patch 0091) lives in the translator, so it retranslates every program. f7.41 fixes the same fault from the other side, at the bind, with the translator left exactly as in f7.36 to f7.39.
+
+**What it does.** The fault (patch 0091's section): a program declares a place float, the bound view is a 32-bit integer one, and Turnip converts the number where the console moves the bits. With `LARP_F7_FLOAT_TWINS=1`, such a place is shown the view's **float twin**: the same memory in the 32-bit float format of the same layout (R32_UINT and R32_SINT become R32_FLOAT; the same for two, three and four channels). A float load or store through a float view moves the 32 bits unchanged, so the program gets the bits the console would give it. The title's own slot keeps its format for the programs that read it as integers. This is how patch 0011's half twins already work for 16-bit places.
+
+- Typed buffer views: always.
+- Textures: with `=1` or `=all` (not with `=buffers`), host textures of those integer formats are made castable to their twin when they are created. The gpu session read in Turnip's source that a {R32_UINT, R32_FLOAT} list keeps the Adreno 830's lossless compression. A texture made before the variable took effect, or without the host's format casting, keeps its own format (no change, no harm).
+- Not covered: places a program declares both float and integer, 16- and 8-bit formats, places the program picks at a computed index, and samples or gathers through samplers.
+
+**The start self-test.** At device creation, before any twin, a small program on a queue of its own reads eight bit patterns through an R32_FLOAT view of integer memory and stores them through another: zero, one, five, the largest denormal, a signalling NaN and a quiet NaN with payloads, all ones, and a negative denormal. If any comes back changed (a flushed denormal, a quieted NaN), the twins stay **off** for the run and the log says which. A conversion that kept them all is what the fix needs.
+
+**Cost.** Nothing is translated again: `git diff` of `crates/larp-shader` and `shader_cache.rs` against f7.36's tree is empty. No pipeline is made anew, and the variable is runtime-only, so the warm manifest's identity is unchanged by it. As with any new exe, the warm manifest is rebuilt once from the pipelines on disk. Binding: a table with float places checks its views once, then keeps its fast path while no twin is needed.
+
+**Phases.** `twins` is a phase lever (`LARP_F7_PHASES`), so one session can alternate twins on and off; the variable must be set for the run.
+
+**What shows it worked.**
+- The start line `float twins (LARP_F7_FLOAT_TWINS, f7.41): on, ...; the self-test moved all 8 bit patterns ... unchanged`. Or `OFF for this run, the start self-test failed: ...`.
+- One line for each integer format the first time a place of it is shown its twin.
+- Once a minute: places looked at, buffer twins, texture twins, integer views left as they are, and whether the phase now has the lever.
+- `LARP_F7_VIEW_MISMATCH=1` still judges the title's view, before the twin, so its counts do not fall. The pictures and the colour census show the effect.
+
+**What we expect.** If the speckle, haze and decal streaks come from float reads of integer views, they change in the phases with `twins` and not in the others. Whatever stays is the gather program (its replacement is its own test) and the light rays.
+
+Patch 0092 also reverts patch 0091's translator part. Its other parts stay: the mismatch file, the texture classes in the slot table, and 65,536 pairs.
+

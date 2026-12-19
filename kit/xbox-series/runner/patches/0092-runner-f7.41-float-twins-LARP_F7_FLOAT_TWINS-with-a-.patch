@@ -1,0 +1,1370 @@
+From 91254a2e7aec5a9a17bce89d95d34880edba8778 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 20:05:41 +0000
+Subject: [PATCH] runner f7.41: float twins (LARP_F7_FLOAT_TWINS) with a start
+ self-test; the translator as f7.39 (0091's translator part held back)
+
+A place a program declares float, bound to a 32-bit integer view, is shown
+the view's float twin in a single slot of the stage's own list (typed
+buffer views; with =1 or =all also textures, made castable to the twin).
+A start self-test moves eight bit patterns through R32_FLOAT views of
+integer memory and turns the twins off if any comes back changed. The
+phases get a twins lever. Runtime only: crates/larp-shader and
+shader_cache.rs are byte for byte f7.36's, so no program is translated
+again and no pipeline is made anew.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/copystat.rs          |   1 +
+ crates/larp-gpu/src/device.rs            |   2 +
+ crates/larp-gpu/src/draw.rs              |  63 ++++-
+ crates/larp-gpu/src/f7phases.rs          |  10 +-
+ crates/larp-gpu/src/f7twins.rs           | 306 +++++++++++++++++++++
+ crates/larp-gpu/src/f7twins/pure.rs      | 160 +++++++++++
+ crates/larp-gpu/src/f7viewclass.rs       |   4 -
+ crates/larp-gpu/src/formatviews.rs       |   8 +
+ crates/larp-gpu/src/lib.rs               |   1 +
+ crates/larp-gpu/src/pipeline/host.rs     |  20 ++
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ crates/larp-shader/src/emit/by_hash.rs   |  43 +--
+ crates/larp-shader/src/emit/lower.rs     | 335 +----------------------
+ crates/larp-shader/src/emit/mod.rs       |   6 +-
+ 14 files changed, 580 insertions(+), 383 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7twins.rs
+ create mode 100644 crates/larp-gpu/src/f7twins/pure.rs
+
+diff --git a/crates/larp-gpu/src/copystat.rs b/crates/larp-gpu/src/copystat.rs
+index 0c42f9c..6d3a855 100644
+--- a/crates/larp-gpu/src/copystat.rs
++++ b/crates/larp-gpu/src/copystat.rs
+@@ -1380,6 +1380,7 @@ pub(crate) fn log(frames: f64) {
+     crate::texevents::report(frames);
+     crate::formatviews::report(frames);
+     crate::halves::report(frames);
++    crate::f7twins::report();
+     crate::copyback::report(frames);
+     // What is compared after submissions, largest first, and how much of
+     // it shaders had written.
+diff --git a/crates/larp-gpu/src/device.rs b/crates/larp-gpu/src/device.rs
+index d11f02c..482469d 100644
+--- a/crates/larp-gpu/src/device.rs
++++ b/crates/larp-gpu/src/device.rs
+@@ -137,6 +137,8 @@ pub extern "system" fn create(
+     // SAFETY: checked non-null; the title passes its parameters and an id.
+     let (version, iid) = unsafe { (parameters.read(), &*iid) };
+     tracing::info!(version = format_args!("{version:#x}"), "device: D3D12.X device made");
++    // F7 (f7.41): the float twins' start self-test, once, before any bind.
++    let _ = crate::f7twins::mode();
+     if version != CHECKED_VERSION {
+         tracing::warn!(
+             version = format_args!("{version:#x}"),
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 9b1e453..4451207 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -1273,6 +1273,11 @@ struct Built {
+     /// entries the build found anew, a bit by the entry's slot of the table
+     /// (their work was done by the build; the carried ones' is owed work).
+     found: Vec<u64>,
++    /// F7 (f7.41 float twins): the table plan (its address) the list's
++    /// float places were last looked at for, and whether any was shown a
++    /// twin: a bind of the same plan with none may take the list as it
++    /// stands.
++    floated: (usize, bool),
+ }
+ 
+ /// The counts a list's entries were walked under ([`Built`]):
+@@ -8461,6 +8466,7 @@ impl State {
+                 && built.writes == writes
+                 && built.counts.moved == now.moved
+                 && table_plan.half_dwords.is_empty()
++                && (table_plan.floats.is_empty() || built.floated == (table_plan_ptr, false) || !crate::f7twins::now())
+                 && reach as usize <= built.words.len()
+                 && (built.counts == now || built.lasts_mask & built.counts.dirty_mask(now) == 0)
+                 && (built.owed == 0
+@@ -8536,9 +8542,12 @@ impl State {
+             let reads = Reads { named: &table_plan.named, bits: &table_plan.named_bits, picks, slot_bits: (!table_plan.every_slot).then_some(table_plan.slot_bits.as_slice()) };
+             let lent = self.lent.take().unwrap_or_default();
+             let mut built = std::mem::replace(self.built_mut(compute, at), lent);
++            // F7 (f7.41): with float twins now, the snapshot takes the float
++            // places' records after the half places'.
++            let floats_now = !table_plan.floats.is_empty() && crate::f7twins::now();
+             let stood = self.stand(
+                 list, host, heap, heap_key, staged_here, (table, first, described), now, reads,
+-                &mut built, snapshot, &table_plan.half_dwords,
++                &mut built, snapshot, if floats_now { &table_plan.twin_dwords } else { &table_plan.half_dwords },
+             );
+             // Extract standing-list metadata directly from `built` before
+             // putting it back, avoiding a redundant third `built_ref` lookup.
+@@ -8548,6 +8557,13 @@ impl State {
+             if stood.is_some() && !table_plan.half_dwords.is_empty() {
+                 half_twins(heap, &self.live, table, &table_plan.half_dwords, persistent.then_some(snapshot.halves.as_slice()), twins);
+             }
++            // F7 (f7.41): the float places' integer views, shown their twins.
++            if stood.is_some() && floats_now {
++                let before = twins.len();
++                let records = persistent.then(|| snapshot.halves.get(table_plan.half_dwords.len()..).unwrap_or_default());
++                float_twins(heap, &self.live, table, &table_plan.floats, records, twins);
++                built.floated = (table_plan_ptr, twins.len() > before);
++            }
+             viewed.clear();
+             // Plan::of grows slot_bits only when it sets a bit.
+             let takes_slots = stood.is_some()
+@@ -10883,6 +10899,51 @@ fn half_twins(
+     }
+ }
+ 
++/// F7 (f7.41 float twins, `crate::f7twins`). For the table at `table`, the
++/// entries at the shader's float places there (`floats`, their dwords)
++/// whose view is a 32-bit integer view with a float twin: (entry, view,
++/// twin), none already in `twins` (a half place's). `snapshot`, for a
++/// persistent table: the records of `floats`, in order, taken by the
++/// snapshot (`TableSnapshot::halves` after the half places').
++fn float_twins(
++    heap: &crate::descriptor::Heap,
++    live: &crate::descriptor::stage::Live,
++    table: u64,
++    floats: &[u32],
++    snapshot: Option<&[[u64; 4]]>,
++    twins: &mut Vec<(u32, View, View)>,
++) {
++    for (i, &dword) in floats.iter().enumerate() {
++        let k = dword / 8;
++        if twins.iter().any(|w: &(u32, View, View)| w.0 == k) {
++            continue;
++        }
++        let handle = table + u64::from(k) * 32;
++        // (An entry past the heap's end has no record: the list names the null slot.)
++        let words = match snapshot {
++            Some(records) => match records.get(i) {
++                Some(&words) => words,
++                None => continue,
++            },
++            None if heap.index(handle).is_some() => crate::descriptor::record_words(handle),
++            None => continue,
++        };
++        let decoded = crate::descriptor::record_from_words(words);
++        let view = if let Some(DecodedRecord::Staged(r)) = decoded
++            && let Some(taken) = crate::descriptor::stage::find(&r, live)
++        {
++            Some(taken.view().clone())
++        } else {
++            decoded_view(decoded)
++        };
++        if let Some(twin) = crate::f7twins::looked(view.as_ref())
++            && let Some(view) = view
++        {
++            twins.push((k, view, twin));
++        }
++    }
++}
++
+ /// The kind a list's entry is made readable as: its class in the table's
+ /// layout ([`Built::entries`]).
+ fn entry_kind(entry: u32) -> ResourceType {
+diff --git a/crates/larp-gpu/src/f7phases.rs b/crates/larp-gpu/src/f7phases.rs
+index f3d9b85..b788fcc 100644
+--- a/crates/larp-gpu/src/f7phases.rs
++++ b/crates/larp-gpu/src/f7phases.rs
+@@ -12,7 +12,8 @@
+ //! - `indexed`: the ordered, shared-vertex draws of `LARP_F7_MESH_INDEXED` (its pipelines are
+ //!   made when the variable is set for the run);
+ //! - `drop`: `LARP_F7_DROP_PROGRAMS`'s programs dropped;
+-//! - `graph`: the frame graph (`LARP_F7_FRAME_GRAPH`) captured in the phase.
++//! - `graph`: the frame graph (`LARP_F7_FRAME_GRAPH`) captured in the phase;
++//! - `twins` (f7.41): `LARP_F7_FLOAT_TWINS`'s float twins shown (`crate::f7twins`).
+ //!
+ //! A lever no phase names stays as its variable says; a lever some phase names is on only in the
+ //! phases that name it (and its variable must be set for it to do anything). Before the first
+@@ -36,15 +37,18 @@ pub(crate) enum Lever {
+     Indexed = 8,
+     Drop = 16,
+     Graph = 32,
++    /// F7 (f7.41): `LARP_F7_FLOAT_TWINS`'s float twins.
++    Twins = 64,
+ }
+ 
+-const LEVERS: [(&str, Lever, &str); 6] = [
++const LEVERS: [(&str, Lever, &str); 7] = [
+     ("compact", Lever::Compact, "LARP_F7_MESH_COMPACT"),
+     ("onepass", Lever::Onepass, "LARP_F7_MESH_ONEPASS"),
+     ("scanless", Lever::Scanless, "LARP_F7_MESH_SCANLESS"),
+     ("indexed", Lever::Indexed, "LARP_F7_MESH_INDEXED"),
+     ("drop", Lever::Drop, "LARP_F7_DROP_PROGRAMS"),
+     ("graph", Lever::Graph, "LARP_F7_FRAME_GRAPH"),
++    ("twins", Lever::Twins, "LARP_F7_FLOAT_TWINS"),
+ ];
+ 
+ /// One phase of the plan.
+@@ -106,7 +110,7 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Option<Plan>, String> {
+             let (_, lever, _) = LEVERS
+                 .iter()
+                 .find(|(n, _, _)| *n == word)
+-                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph)"))?;
++                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins)"))?;
+             levers |= *lever as u32;
+             names.push(word);
+         }
+diff --git a/crates/larp-gpu/src/f7twins.rs b/crates/larp-gpu/src/f7twins.rs
+new file mode 100644
+index 0000000..1c526d5
+--- /dev/null
++++ b/crates/larp-gpu/src/f7twins.rs
+@@ -0,0 +1,306 @@
++//! F7 (f7.41 float twins). Turnip takes a typed access's type from the
++//! program's declaration, so a place a program declares as float, bound to
++//! a 32-bit integer view (`R32_UINT`, `R32G32_SINT`...), is read and written
++//! through a conversion where the console and desktop drivers move the bits
++//! (`crate::f7viewclass`'s mismatches). With `LARP_F7_FLOAT_TWINS=1` such a
++//! place is shown the view's float twin, the 32-bit float format of the same
++//! layout, in a single slot of the stage's own list (`crate::draw`
++//! `float_twins`, as `crate::halves` does for half places): a float load or
++//! store of a float view moves the 32 bits as they are, the title's slot
++//! keeps its format for the programs that read it as integers.
++//!
++//! - Buffers: a typed buffer view of the same memory in the twin format.
++//! - Textures (`=1` or `=all`, not `=buffers`): the host texture of an
++//!   integer format is made castable to its twin (`crate::formatviews`
++//!   `casts_for`), for every non-depth single-sample texture of those
++//!   formats; a twin view of a texture made before, or without the host's
++//!   answer, is made in the texture's own format (no change).
++//!
++//! Before the first twin, a start self-test on a queue of its own stores
++//! eight bit patterns (zero, one, five, the largest denormal, a signalling
++//! and a quiet NaN with payloads, all ones, a negative denormal) through an
++//! `R32_FLOAT` view of an `R32_UINT` buffer's memory, reads them back through
++//! one, and compares the bits: if any differs the twins stay off for the run
++//! and it says why. Runtime only: no translation, pipeline, cache or warm
++//! manifest changes (`pipeline::manifest`'s `RUNTIME_ONLY`); the phases'
++//! `twins` lever (`crate::f7phases`) switches it by time.
++
++use std::sync::OnceLock;
++use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++
++use crate::descriptor::View;
++
++pub(crate) mod pure;
++
++pub(crate) use pure::{Mode, parse, twin_format};
++
++/// The mode the variable asks for, read once (a value it cannot read is said, and is off).
++pub(crate) fn asked() -> Mode {
++    static ASKED: OnceLock<Mode> = OnceLock::new();
++    *ASKED.get_or_init(|| {
++        let value = std::env::var("LARP_F7_FLOAT_TWINS").ok();
++        parse(value.as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("float twins (LARP_F7_FLOAT_TWINS): {why}; off");
++            Mode::Off
++        })
++    })
++}
++
++/// Whether host textures of an integer format are made castable to their twin
++/// (`crate::formatviews::casts_for`): as asked, before the self-test (castability alone
++/// changes no value).
++pub(crate) fn textures_asked() -> bool {
++    asked() == Mode::All
++}
++
++/// The mode in force: as asked, once the start self-test passed (it runs at the first call
++/// with the host device made). Off before that.
++pub(crate) fn mode() -> Mode {
++    static MODE: OnceLock<Mode> = OnceLock::new();
++    if let Some(&mode) = MODE.get() {
++        return mode;
++    }
++    let asked = asked();
++    if asked == Mode::Off {
++        return Mode::Off;
++    }
++    let Some(host) = crate::host::host() else { return Mode::Off };
++    *MODE.get_or_init(|| match self_test(&host.device) {
++        Ok(()) => {
++            tracing::info!("{}", pure::start_line(asked, crate::formatviews::casting().is_some()));
++            asked
++        }
++        Err(why) => {
++            tracing::warn!("{}", pure::failed_line(&why));
++            Mode::Off
++        }
++    })
++}
++
++/// Whether twins are made now: in force, and the phase now has the `twins` lever (or no phase
++/// names it).
++#[inline]
++pub(crate) fn now() -> bool {
++    mode() != Mode::Off && crate::f7phases::on(crate::f7phases::Lever::Twins)
++}
++
++/// Counts since the start: places looked at, twins made (buffers, textures), and places whose
++/// view was an integer one with no twin (another layout, or a texture view in the resource's
++/// own format).
++static COUNTS: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
++const LOOKED: usize = 0;
++const BUFFER_TWINS: usize = 1;
++const TEXTURE_TWINS: usize = 2;
++const UNTWINNED: usize = 3;
++
++/// The twin of `view`, an integer view at a place declared float, or `None` (not a typed view,
++/// not a 32-bit integer format, or a texture view with `=buffers`).
++pub(crate) fn looked(view: Option<&View>) -> Option<View> {
++    COUNTS[LOOKED].fetch_add(1, Relaxed);
++    let view = view?;
++    let (desc, buffer) = match view {
++        View::Shader(_, Some(desc)) | View::Unordered(_, _, Some(desc)) => (desc.as_slice(), desc[1] == 1),
++        View::Placed(_, resource, desc) => (desc.as_slice(), resource[0] == 1),
++        _ => return None,
++    };
++    let format = desc[0];
++    let twin = twin_format(format)?;
++    if !buffer && mode() != Mode::All {
++        COUNTS[UNTWINNED].fetch_add(1, Relaxed);
++        return None;
++    }
++    let mut out = view.clone();
++    match &mut out {
++        View::Shader(_, Some(desc)) | View::Unordered(_, _, Some(desc)) => desc[0] = twin,
++        View::Placed(_, _, desc) => desc[0] = twin,
++        _ => return None,
++    }
++    COUNTS[if buffer { BUFFER_TWINS } else { TEXTURE_TWINS }].fetch_add(1, Relaxed);
++    note_place(format);
++    Some(out)
++}
++
++/// Says once for each integer format the first time a place of it is twinned.
++fn note_place(format: u32) {
++    static SAID: std::sync::Mutex<u64> = std::sync::Mutex::new(0);
++    let bit = 1u64 << (format % 64);
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if *said & bit == 0 {
++        *said |= bit;
++        tracing::info!(
++            "float twins (LARP_F7_FLOAT_TWINS): a place declared float is first shown a view of format {format} as its \
++             float twin {} (said once for each format)",
++            twin_format(format).unwrap_or(0)
++        );
++    }
++}
++
++/// The minute's line (`crate::f7viewclass` minute report), when twins are on.
++pub(crate) fn minute_line() -> Option<String> {
++    (mode() != Mode::Off).then(|| {
++        pure::minute_line([0, 1, 2, 3].map(|i| COUNTS[i].load(Relaxed)), crate::f7phases::on(crate::f7phases::Lever::Twins))
++    })
++}
++
++/// Once a minute, the minute's line (from `crate::copystat`'s report).
++pub(crate) fn report() {
++    static LAST: std::sync::Mutex<Option<std::time::Instant>> = std::sync::Mutex::new(None);
++    let Some(line) = (asked() != Mode::Off).then(minute_line).flatten() else { return };
++    let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
++    if last.is_some_and(|t| t.elapsed().as_secs() < 60) {
++        return;
++    }
++    *last = Some(std::time::Instant::now());
++    tracing::info!("{line}");
++}
++
++/// The start self-test (module notes): Ok if every pattern came back as it was stored.
++fn self_test(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device) -> Result<(), String> {
++    use windows::Win32::Foundation::CloseHandle;
++    use windows::Win32::Graphics::Direct3D12::*;
++    use windows::Win32::Graphics::Dxgi::Common::*;
++    use windows::Win32::System::Threading::{CreateEventW, WaitForSingleObject};
++    use windows::core::{Interface, s};
++
++    fn e(what: &'static str) -> impl Fn(windows::core::Error) -> String {
++        move |err| format!("{what}: {err}")
++    }
++    let code = crate::host::compile(pure::SELF_TEST_SOURCE, s!("main"), s!("cs_5_1")).map_err(e("its program does not compile"))?;
++    let buffer = |heap: D3D12_HEAP_TYPE, bytes: u64, flags: D3D12_RESOURCE_FLAGS, state: D3D12_RESOURCE_STATES| {
++        let heap = D3D12_HEAP_PROPERTIES { Type: heap, ..Default::default() };
++        let desc = D3D12_RESOURCE_DESC {
++            Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
++            Width: bytes,
++            Height: 1,
++            DepthOrArraySize: 1,
++            MipLevels: 1,
++            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++            Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
++            Flags: flags,
++            ..Default::default()
++        };
++        let mut made: Option<ID3D12Resource> = None;
++        // SAFETY: plain creation of a buffer.
++        unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut made) }
++            .map_err(e("a buffer"))?;
++        made.ok_or_else(|| "a buffer: none made".to_owned())
++    };
++    let n = pure::PATTERNS.len() as u64;
++    let uav = D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS;
++    let upload = buffer(D3D12_HEAP_TYPE_UPLOAD, 256, D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_GENERIC_READ)?;
++    // The source (read through an R32_FLOAT view), the store target (stored through one), and
++    // the raw results.
++    let source = buffer(D3D12_HEAP_TYPE_DEFAULT, 256, D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let stored = buffer(D3D12_HEAP_TYPE_DEFAULT, 256, uav, D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
++    let raw = buffer(D3D12_HEAP_TYPE_DEFAULT, 256, uav, D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
++    let back = buffer(D3D12_HEAP_TYPE_READBACK, 512, D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_COPY_DEST)?;
++    // SAFETY: the upload buffer is mapped whole and written inside.
++    unsafe {
++        let mut data = std::ptr::null_mut();
++        upload.Map(0, None, Some(&mut data)).map_err(e("its upload buffer"))?;
++        if data.is_null() {
++            return Err("its upload buffer maps to nothing".to_owned());
++        }
++        std::ptr::copy_nonoverlapping(pure::PATTERNS.as_ptr().cast::<u8>(), data.cast::<u8>(), pure::PATTERNS.len() * 4);
++        upload.Unmap(0, None);
++    }
++    // SAFETY: standalone objects on the host device, used only here; every
++    // descriptor written names a live resource of this function.
++    unsafe {
++        let root: ID3D12RootSignature = device.CreateRootSignature(0, &code).map_err(e("its root signature"))?;
++        let pipeline: ID3D12PipelineState = device
++            .CreateComputePipelineState(&D3D12_COMPUTE_PIPELINE_STATE_DESC {
++                pRootSignature: std::mem::transmute_copy(&root),
++                CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++                ..Default::default()
++            })
++            .map_err(e("its pipeline"))?;
++        let heap: ID3D12DescriptorHeap = device
++            .CreateDescriptorHeap(&D3D12_DESCRIPTOR_HEAP_DESC {
++                Type: D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
++                NumDescriptors: 2,
++                Flags: D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
++                NodeMask: 0,
++            })
++            .map_err(e("its view heap"))?;
++        let step = u64::from(device.GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV));
++        let cpu = heap.GetCPUDescriptorHandleForHeapStart();
++        device.CreateShaderResourceView(
++            &source,
++            Some(&D3D12_SHADER_RESOURCE_VIEW_DESC {
++                Format: DXGI_FORMAT_R32_FLOAT,
++                ViewDimension: D3D12_SRV_DIMENSION_BUFFER,
++                Shader4ComponentMapping: D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING,
++                Anonymous: D3D12_SHADER_RESOURCE_VIEW_DESC_0 {
++                    Buffer: D3D12_BUFFER_SRV { FirstElement: 0, NumElements: n as u32, StructureByteStride: 0, Flags: D3D12_BUFFER_SRV_FLAG_NONE },
++                },
++            }),
++            cpu,
++        );
++        device.CreateUnorderedAccessView(
++            &stored,
++            None,
++            Some(&D3D12_UNORDERED_ACCESS_VIEW_DESC {
++                Format: DXGI_FORMAT_R32_FLOAT,
++                ViewDimension: D3D12_UAV_DIMENSION_BUFFER,
++                Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 {
++                    Buffer: D3D12_BUFFER_UAV { FirstElement: 0, NumElements: n as u32, StructureByteStride: 0, CounterOffsetInBytes: 0, Flags: D3D12_BUFFER_UAV_FLAG_NONE },
++                },
++            }),
++            D3D12_CPU_DESCRIPTOR_HANDLE { ptr: cpu.ptr + step as usize },
++        );
++        let queue: ID3D12CommandQueue = device
++            .CreateCommandQueue(&D3D12_COMMAND_QUEUE_DESC { Type: D3D12_COMMAND_LIST_TYPE_DIRECT, ..Default::default() })
++            .map_err(e("its queue"))?;
++        let allocator: ID3D12CommandAllocator =
++            device.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT).map_err(e("its allocator"))?;
++        let list: ID3D12GraphicsCommandList =
++            device.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, &allocator, None).map_err(e("its list"))?;
++        let fence: ID3D12Fence = device.CreateFence(0, D3D12_FENCE_FLAG_NONE).map_err(e("its fence"))?;
++        let transition = |resource: &ID3D12Resource, before: D3D12_RESOURCE_STATES, after: D3D12_RESOURCE_STATES| D3D12_RESOURCE_BARRIER {
++            Type: D3D12_RESOURCE_BARRIER_TYPE_TRANSITION,
++            Flags: D3D12_RESOURCE_BARRIER_FLAG_NONE,
++            Anonymous: D3D12_RESOURCE_BARRIER_0 {
++                Transition: std::mem::ManuallyDrop::new(D3D12_RESOURCE_TRANSITION_BARRIER {
++                    pResource: std::mem::transmute_copy(resource),
++                    Subresource: D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES,
++                    StateBefore: before,
++                    StateAfter: after,
++                }),
++            },
++        };
++        list.CopyBufferRegion(&source, 0, &upload, 0, 256);
++        list.ResourceBarrier(&[transition(&source, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE)]);
++        list.SetDescriptorHeaps(&[Some(heap.clone())]);
++        list.SetComputeRootSignature(&root);
++        list.SetPipelineState(&pipeline);
++        list.SetComputeRoot32BitConstants(0, n as u32, pure::PATTERNS.as_ptr().cast(), 0);
++        list.SetComputeRootDescriptorTable(1, heap.GetGPUDescriptorHandleForHeapStart());
++        list.SetComputeRootUnorderedAccessView(2, raw.GetGPUVirtualAddress());
++        list.Dispatch(1, 1, 1);
++        list.ResourceBarrier(&[
++            transition(&stored, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE),
++            transition(&raw, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE),
++        ]);
++        list.CopyBufferRegion(&back, 0, &raw, 0, 256);
++        list.CopyBufferRegion(&back, 256, &stored, 0, 256);
++        list.Close().map_err(e("its list closing"))?;
++        queue.ExecuteCommandLists(&[Some(list.cast().map_err(e("its list"))?)]);
++        queue.Signal(&fence, 1).map_err(e("its signal"))?;
++        let event = CreateEventW(None, false, false, None).map_err(e("its event"))?;
++        fence.SetEventOnCompletion(1, event).map_err(e("its wait"))?;
++        let waited = WaitForSingleObject(event, 5_000);
++        let _ = CloseHandle(event);
++        if waited.0 != 0 || fence.GetCompletedValue() < 1 {
++            return Err("its work did not finish in 5 s".to_owned());
++        }
++        let mut data = std::ptr::null_mut();
++        back.Map(0, Some(&D3D12_RANGE { Begin: 0, End: 512 }), Some(&mut data)).map_err(e("its read-back"))?;
++        if data.is_null() {
++            return Err("its read-back maps to nothing".to_owned());
++        }
++        let words = std::slice::from_raw_parts(data.cast::<u32>(), 128).to_vec();
++        back.Unmap(0, Some(&D3D12_RANGE::default()));
++        pure::judge(&words[0..pure::PATTERNS.len()], &words[64..64 + pure::PATTERNS.len()])
++    }
++}
+diff --git a/crates/larp-gpu/src/f7twins/pure.rs b/crates/larp-gpu/src/f7twins/pure.rs
+new file mode 100644
+index 0000000..f11c7c0
+--- /dev/null
++++ b/crates/larp-gpu/src/f7twins/pure.rs
+@@ -0,0 +1,160 @@
++//! The float twins' pure parts (`crate::f7twins`): the switch, the twin formats, the self-test's
++//! program and verdict, and the lines.
++
++/// What `LARP_F7_FLOAT_TWINS` asks for.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Mode {
++    Off,
++    /// Typed buffer views only.
++    Buffers,
++    /// Buffers and textures (`1`, `all`).
++    All,
++}
++
++/// Reads the variable: unset, empty or `0` is off; `1` or `all` buffers and textures; `buffers`
++/// buffer views only.
++pub(crate) fn parse(value: Option<&str>) -> Result<Mode, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(Mode::Off),
++        Some("1" | "all") => Ok(Mode::All),
++        Some("buffers") => Ok(Mode::Buffers),
++        Some(other) => Err(format!("{other:?} is not 0, 1, all or buffers")),
++    }
++}
++
++/// The 32-bit float format of the same layout as a 32-bit integer format (DXGI numbers):
++/// R32G32B32A32 (3, 4 to 2), R32G32B32 (7, 8 to 6), R32G32 (17, 18 to 16), R32 (42, 43 to 41).
++pub(crate) fn twin_format(format: u32) -> Option<u32> {
++    match format {
++        3 | 4 => Some(2),
++        7 | 8 => Some(6),
++        17 | 18 => Some(16),
++        42 | 43 => Some(41),
++        _ => None,
++    }
++}
++
++/// The bit patterns the self-test moves: zero, one, five, the largest denormal, a signalling
++/// NaN with a payload, a quiet NaN with a payload, all ones, a negative denormal.
++pub(crate) const PATTERNS: [u32; 8] = [0, 1, 5, 0x007F_FFFF, 0x7F80_0001, 0xFFC0_0001, 0xFFFF_FFFF, 0x8000_0001];
++
++/// The self-test's program: thread i reads pattern i through an `R32_FLOAT` view of an integer
++/// buffer's memory and writes its bits raw (`asuint`), and stores pattern i (from the root
++/// constants) through an `R32_FLOAT` view of another buffer (`asfloat`).
++pub(crate) const SELF_TEST_SOURCE: &str = r#"
++#define RS "RootConstants(num32BitConstants=8, b0), DescriptorTable(SRV(t0), UAV(u1)), UAV(u0)"
++cbuffer Patterns : register(b0) { uint4 g_patterns[2]; };
++Buffer<float> g_read : register(t0);
++RWByteAddressBuffer g_raw : register(u0);
++RWBuffer<float> g_store : register(u1);
++
++[RootSignature(RS)]
++[numthreads(8, 1, 1)]
++void main(uint3 tid : SV_DispatchThreadID) {
++    uint i = tid.x;
++    uint4 four = g_patterns[i >> 2];
++    uint j = i & 3u;
++    uint pattern = j == 0u ? four.x : (j == 1u ? four.y : (j == 2u ? four.z : four.w));
++    g_raw.Store(i * 4u, asuint(g_read[i]));
++    g_store[i] = asfloat(pattern);
++}
++"#;
++
++/// Ok if the patterns read (`read`) and stored (`stored`) are [`PATTERNS`], else which differ.
++pub(crate) fn judge(read: &[u32], stored: &[u32]) -> Result<(), String> {
++    let mut wrong = Vec::new();
++    for (what, got) in [("read", read), ("stored", stored)] {
++        for (i, (&want, &got)) in PATTERNS.iter().zip(got.iter()).enumerate() {
++            if want != got {
++                wrong.push(format!("{what} {i}: {want:#010x} came back {got:#010x}"));
++            }
++        }
++        if got.len() < PATTERNS.len() {
++            wrong.push(format!("{what}: {} of {} patterns came back", got.len(), PATTERNS.len()));
++        }
++    }
++    if wrong.is_empty() { Ok(()) } else { Err(wrong.join("; ")) }
++}
++
++/// The start line, the self-test passed.
++pub(crate) fn start_line(mode: Mode, casting: bool) -> String {
++    let what = match mode {
++        Mode::Buffers => "typed buffer views only".to_owned(),
++        _ if casting => "typed buffer views, and textures made castable to their twin".to_owned(),
++        _ => "typed buffer views (textures stay as they are: the host has no relaxed format casting)".to_owned(),
++    };
++    format!(
++        "float twins (LARP_F7_FLOAT_TWINS, f7.41): on, {what}; the self-test moved all {} bit patterns through float \
++         views unchanged (denormals and NaN payloads kept); a place a program declares float, bound to a 32-bit \
++         integer view, is shown the view's float twin",
++        PATTERNS.len()
++    )
++}
++
++/// The line when the self-test failed: the twins stay off.
++pub(crate) fn failed_line(why: &str) -> String {
++    format!("float twins (LARP_F7_FLOAT_TWINS, f7.41): OFF for this run, the start self-test failed: {why}")
++}
++
++/// The minute's line: places looked at, twins made (buffers, textures), integer views left as
++/// they are, and whether the phase now has the lever.
++pub(crate) fn minute_line(counts: [u64; 4], lever_on: bool) -> String {
++    format!(
++        "float twins (LARP_F7_FLOAT_TWINS) since the start: {} float places' views looked at, {} shown a buffer twin, \
++         {} a texture twin, {} integer views left as they are; now {}",
++        counts[0],
++        counts[1],
++        counts[2],
++        counts[3],
++        if lever_on { "on" } else { "off (this phase)" }
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f741_float_twins_switch_reads() {
++        assert_eq!(parse(None), Ok(Mode::Off));
++        assert_eq!(parse(Some("0")), Ok(Mode::Off));
++        assert_eq!(parse(Some(" 1 ")), Ok(Mode::All));
++        assert_eq!(parse(Some("all")), Ok(Mode::All));
++        assert_eq!(parse(Some("buffers")), Ok(Mode::Buffers));
++        assert!(parse(Some("yes")).is_err());
++    }
++
++    #[test]
++    fn f741_float_twins_formats_keep_the_layout() {
++        for (int, float) in [(3, 2), (4, 2), (7, 6), (8, 6), (17, 16), (18, 16), (42, 41), (43, 41)] {
++            assert_eq!(twin_format(int), Some(float));
++        }
++        // Floats, 16- and 8-bit integers, R9G9B9E5 and depth have none.
++        for f in [2, 41, 12, 57, 62, 67, 40, 45] {
++            assert_eq!(twin_format(f), None);
++        }
++    }
++
++    #[test]
++    fn f741_float_twins_self_test_judges_every_bit() {
++        assert!(judge(&PATTERNS, &PATTERNS).is_ok());
++        let mut flushed = PATTERNS;
++        flushed[3] = 0;
++        let why = judge(&flushed, &PATTERNS).unwrap_err();
++        assert!(why.contains("read 3: 0x007fffff came back 0x00000000"), "{why}");
++        let mut quieted = PATTERNS;
++        quieted[4] = 0x7FC0_0001;
++        assert!(judge(&PATTERNS, &quieted).unwrap_err().contains("stored 4"));
++        assert!(judge(&PATTERNS[..4], &PATTERNS).is_err());
++        assert!(SELF_TEST_SOURCE.contains("[RootSignature(RS)]"));
++    }
++
++    #[test]
++    fn f741_float_twins_lines_say_what_they_do() {
++        assert!(start_line(Mode::All, true).contains("textures made castable"));
++        assert!(start_line(Mode::All, false).contains("no relaxed format casting"));
++        assert!(start_line(Mode::Buffers, true).contains("buffer views only"));
++        assert!(failed_line("read 3").contains("OFF for this run"));
++        assert!(minute_line([5, 2, 1, 1], false).ends_with("off (this phase)"));
++    }
++}
+diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
+index 55d8af4..1f60c7f 100644
+--- a/crates/larp-gpu/src/f7viewclass.rs
++++ b/crates/larp-gpu/src/f7viewclass.rs
+@@ -50,7 +50,6 @@ const _: () = assert!(
+     pure::F720_FLOAT == larp_shader::emit::TYPED_FLOAT
+         && pure::F720_UINT == larp_shader::emit::TYPED_UINT
+         && pure::F720_SINT == larp_shader::emit::TYPED_SINT
+-        && pure::F740_ADAPTS == larp_shader::emit::TYPED_ADAPTS
+ );
+ 
+ /// Distinct pairs found mismatched; binds with a mismatched place; binds of
+@@ -250,9 +249,6 @@ pub(crate) fn places_on() -> bool {
+ pub(crate) fn flags() -> u8 {
+     static FLAGS: OnceLock<u8> = OnceLock::new();
+     *FLAGS.get_or_init(|| {
+-        if larp_shader::emit::view_class_on() {
+-            tracing::info!("{}", pure::F740_START);
+-        }
+         (if on() { MISMATCH } else { 0 }) | if places_on() { PLACES } else { 0 }
+     })
+ }
+diff --git a/crates/larp-gpu/src/formatviews.rs b/crates/larp-gpu/src/formatviews.rs
+index 363660c..7d93441 100644
+--- a/crates/larp-gpu/src/formatviews.rs
++++ b/crates/larp-gpu/src/formatviews.rs
+@@ -59,6 +59,14 @@ pub(crate) fn casts_for(format: u32, flags: u32, samples: u32, title: &[u32]) ->
+     } else {
+         Vec::new()
+     };
++    // F7 (f7.41): a texture of a 32-bit integer format, made castable to
++    // its float twin (`crate::f7twins`), shader-written or not.
++    if flags & DEPTH == 0 && samples <= 1 && crate::f7twins::textures_asked()
++        && let Some(twin) = crate::f7twins::twin_format(format)
++        && !casts.contains(&twin)
++    {
++        casts.push(twin);
++    }
+     for f in title.iter().map(|&f| crate::resource::pc_format(f)) {
+         if f != 0 && f != format && !casts.contains(&f) {
+             casts.push(f);
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 670e1e1..67437a0 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -126,6 +126,7 @@ mod f7census;
+ mod f7graph;
+ /// F7 (f7.39 phases): runtime levers switched by time in one session, each phase summed and pictured, by variable.
+ mod f7phases;
++mod f7twins;
+ /// F7 (f7.21 bind VA): the host's GPU addresses of the named programs' views and indirect records, logged by variable.
+ mod f7bindva;
+ /// F7 (f7.20 view mismatch): typed places whose declared component type is not the bound view's class, logged by variable.
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index 449d2f0..c6927a3 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -618,6 +618,13 @@ pub(crate) struct TablePlan {
+     /// each once; and their dwords as the shader gives them.
+     pub(crate) halves: Vec<u32>,
+     pub(crate) half_dwords: Vec<u32>,
++    /// F7 (f7.41 float twins, `LARP_F7_FLOAT_TWINS`): the dwords of the
++    /// table places the shader declares float alone (`typed_views`), not
++    /// half places, each once; empty with the twins not asked for. And
++    /// the half places' dwords then these, which a persistent table's
++    /// snapshot takes the records of while twins are made.
++    pub(crate) floats: Vec<u32>,
++    pub(crate) twin_dwords: Vec<u32>,
+     /// The entries whose dword the shader takes as a view's slot alone
+     /// (`slot_views`), as bits (entry k is bit k % 64 of word k / 64);
+     /// `every_slot`: every entry of the table. At the others a buffer
+@@ -678,6 +685,17 @@ impl Plan {
+                 let mut halves: Vec<u32> = half_dwords.iter().map(|d| d / 8).collect();
+                 halves.sort_unstable();
+                 halves.dedup();
++                let mut floats: Vec<u32> = if crate::f7twins::asked() == crate::f7twins::Mode::Off {
++                    Vec::new()
++                } else {
++                    host.typed_views
++                        .iter()
++                        .filter(|v| v.0 == slot && v.2 == larp_shader::emit::TYPED_FLOAT && !half_dwords.contains(&v.1))
++                        .map(|v| v.1)
++                        .collect()
++                };
++                floats.sort_unstable();
++                floats.dedup_by_key(|d| *d / 8);
+                 TablePlan {
+                     slot,
+                     used,
+@@ -685,7 +703,9 @@ impl Plan {
+                     named_bits,
+                     indexed: host.root_indexed_views.iter().filter(|v| v.table_slot == slot).copied().collect(),
+                     halves,
++                    twin_dwords: if floats.is_empty() { Vec::new() } else { half_dwords.iter().chain(&floats).copied().collect() },
+                     half_dwords,
++                    floats,
+                     slot_bits: {
+                         let mut bits = Vec::new();
+                         for v in host.slot_views.iter().filter(|v| v.0 == slot && v.1 != larp_shader::emit::EVERY_ENTRY) {
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index c55ba6a..3350994 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -306,6 +306,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // (`HostShader::typed_views`); no translated pipeline is described by it.
+     "LARP_F7_VIEW_MISMATCH",
+     "LARP_F7_VIEW_MISMATCH_DIR",
++    // F7 (f7.41 float twins): views of the same memory in another format, made at a bind, and
++    // host textures made castable to them; no translated pipeline is described by it.
++    "LARP_F7_FLOAT_TWINS",
+     // F7 (f7.21 bind VA): log lines only; no translated pipeline is described by it.
+     "LARP_F7_BIND_VA",
+ ];
+@@ -895,6 +898,7 @@ mod tests {
+             "LARP_F7_COLOUR_CENSUS", "LARP_F7_COLOUR_CENSUS_BRIGHT", "LARP_F7_COLOUR_CENSUS_AT",
+             "LARP_F7_VIEW_MISMATCH", // F7 (f7.20 view mismatch): log lines only.
+             "LARP_F7_VIEW_MISMATCH_DIR", // F7 (f7.40): where the mismatch file goes.
++            "LARP_F7_FLOAT_TWINS", // F7 (f7.41): views and castable textures only.
+             "LARP_F7_BIND_VA", // F7 (f7.21 bind VA): log lines only.
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
+index 946dc60..9938adf 100644
+--- a/crates/larp-shader/src/emit/by_hash.rs
++++ b/crates/larp-shader/src/emit/by_hash.rs
+@@ -394,10 +394,6 @@ pub(super) struct Lowering {
+     /// F7 (f7.32, `LARP_F7_STORE_GUARD`): its float stores through typed views made finite
+     /// and capped ([`super::store_guard`]).
+     pub store_guard: Option<super::store_guard::Guard>,
+-    /// F7 (f7.40, `LARP_F7_VIEW_CLASS`): its typed image loads, stores and atomics and typed
+-    /// buffer loads and stores through heap views take the class of the bound view at run
+-    /// time ([`view_class_on`]).
+-    pub view_class: bool,
+ }
+ 
+ /// The lowering details of the program in `c`.
+@@ -427,24 +423,9 @@ fn lowering_of(h: u64) -> Lowering {
+             .then_some((4, 480)),
+         uint_places: uint_places_of(h),
+         store_guard: super::store_guard::of(h),
+-        view_class: view_class_on(),
+     }
+ }
+ 
+-/// F7 (f7.40) `LARP_F7_VIEW_CLASS`: `1`, `on`, `true` or `yes` (any case) turns it on for
+-/// every program; unset or anything else, off.
+-pub fn view_class_parse(raw: Option<&str>) -> bool {
+-    raw.map(str::trim).is_some_and(|v| ["1", "on", "true", "yes"].iter().any(|w| v.eq_ignore_ascii_case(w)))
+-}
+-
+-/// Whether `LARP_F7_VIEW_CLASS` is on (read once). Not one of [`crate::SWITCHES`]: it keys
+-/// every program by [`rules_for`]'s tag 15 only when on, so with it unset every key stays
+-/// as it was.
+-pub fn view_class_on() -> bool {
+-    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+-    *ON.get_or_init(|| view_class_parse(std::env::var("LARP_F7_VIEW_CLASS").ok().as_deref()))
+-}
+-
+ /// F7 (f7.20): [`rules_for`]'s tag 13, a program's `LARP_F7_UINT_PLACES` places; nothing when
+ /// it has none, so every other program's digest stays as it was.
+ fn feed_uint_places(f: &mut Feed, places: &[(u8, u32)]) {
+@@ -600,23 +581,6 @@ fn f720_uint_places_are_in_the_key_of_the_programs_they_name_only() {
+     assert!(crate::SWITCHES.contains(&"LARP_F7_UINT_PLACES"));
+ }
+ 
+-#[test]
+-fn f740_view_class_switch_reads_and_keys_only_when_on() {
+-    for (raw, on) in [(None, false), (Some(""), false), (Some("0"), false), (Some("off"), false), (Some("1"), true),
+-        (Some(" ON "), true), (Some("yes"), true), (Some("2"), false)] {
+-        assert_eq!(view_class_parse(raw), on, "{raw:?}");
+-    }
+-    assert!(!crate::SWITCHES.contains(&"LARP_F7_VIEW_CLASS"));
+-    // Off, the default details: nothing fed. On: a digest of its own.
+-    let mut off = Feed(blake3::Hasher::new());
+-    assert!(!feed_lowering(&mut off, Lowering::default()));
+-    let mut on = Feed(blake3::Hasher::new());
+-    assert!(feed_lowering(&mut on, Lowering { view_class: true, ..Lowering::default() }));
+-    let mut guard = Feed(blake3::Hasher::new());
+-    feed_lowering(&mut guard, Lowering { rounded_points: true, ..Lowering::default() });
+-    assert_ne!(on.0.finalize(), guard.0.finalize());
+-}
+-
+ thread_local! {
+     /// The lowering details of the program being emitted on this thread ([`enter_lowering`]).
+     static LOWERING: std::cell::Cell<Lowering> =
+@@ -634,7 +598,6 @@ thread_local! {
+             uint_buffer: None,
+             uint_places: &[],
+             store_guard: None,
+-            view_class: false,
+         }) };
+ }
+ 
+@@ -800,7 +763,7 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+     let Lowering {
+ 
+         alike, halves, batch, counted, chosen_samplers, own_barriers, ordered_views, exchanged_adds,
+-        bounded_scalar_reads, rounded_points, uint_buffer, uint_places, store_guard, view_class,
++        bounded_scalar_reads, rounded_points, uint_buffer, uint_places, store_guard,
+     } = l;
+     f.u64(4);
+     for on in [alike, halves, batch, counted, chosen_samplers] {
+@@ -839,10 +802,6 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+         f.u64(g.stores);
+         f.bool(g.map);
+     }
+-    // F7 (`LARP_F7_VIEW_CLASS`, tag 15): only when on.
+-    if view_class {
+-        f.u64(15);
+-    }
+     true
+ }
+ 
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index 14c70f6..862e09d 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -1297,20 +1297,6 @@ fn pack_offsets(sigs: &[SigElement]) -> (Vec<u32>, u32) {
+     (offsets, next)
+ }
+ 
+-/// F7 (f7.40, [`Lower::view_class`]): the class of the view at a heap slot, read at run
+-/// time, and the slot.
+-#[derive(Clone, Copy)]
+-struct ViewClass {
+-    /// Whether the view is of an integer format.
+-    int: V,
+-    /// With `int`: whether of a signed one.
+-    signed: V,
+-    /// The heap slot.
+-    index: V,
+-    /// Whether the slot may differ between lanes.
+-    per_lane: bool,
+-}
+-
+ struct Lower<'a> {
+     s: Shader,
+     mesh_emu: Option<MeshEmuState>,
+@@ -1376,10 +1362,6 @@ struct Lower<'a> {
+     color_outputs: [Option<usize>; 8],
+     interps: HashMap<Site, &'a Interp>,
+     handles: HashMap<(usize, Site, u8, bool, (u32, u32)), V>,
+-    /// F7 (f7.40, `LARP_F7_VIEW_CLASS`): the heap index and non-uniformity of each view
+-    /// handle [`Self::handle`] made from the heap, by handle, so that an access can make the
+-    /// same view's handle of another component class ([`Self::view_class`]).
+-    handle_heap: HashMap<V, (V, bool)>,
+     /// Element strides read from the host's table by heap slot
+     /// ([`super::shader::SLOT_STRIDES`]), by block and descriptor load.
+     strides: HashMap<(usize, Site, u8), V>,
+@@ -4376,7 +4358,6 @@ impl<'a> Lower<'a> {
+                 m
+             },
+             handles: HashMap::new(),
+-            handle_heap: HashMap::new(),
+             strides: HashMap::new(),
+             shifts: HashMap::new(),
+             constants: HashMap::new(),
+@@ -11333,9 +11314,6 @@ impl<'a> Lower<'a> {
+                     .s
+                     .heap_handle(self.cur, index, sampler, per_lane, props);
+                 self.handles.insert(key, h);
+-                if !sampler {
+-                    self.handle_heap.insert(h, (index, per_lane));
+-                }
+                 Ok(h)
+             }
+             Source::Constant(words) if sampler => {
+@@ -11408,11 +11386,7 @@ impl<'a> Lower<'a> {
+                 };
+                 let phi = self.descriptor_phi(*block, args, sampler, 8)?;
+                 let phi = self.listed(src, phi, sampler, props);
+-                let h = self.s.heap_handle(self.cur, phi, sampler, per_lane, props);
+-                if !sampler {
+-                    self.handle_heap.insert(h, (phi, per_lane));
+-                }
+-                Ok(h)
++                Ok(self.s.heap_handle(self.cur, phi, sampler, per_lane, props))
+             }
+             Source::Select { scc, args } => {
+                 let Some(per_lane) = self.split_join(src) else {
+@@ -11420,11 +11394,7 @@ impl<'a> Lower<'a> {
+                 };
+                 let index = self.select_index(*scc, args, sampler)?;
+                 let index = self.listed(src, index, sampler, props);
+-                let h = self.s.heap_handle(self.cur, index, sampler, per_lane, props);
+-                if !sampler {
+-                    self.handle_heap.insert(h, (index, per_lane));
+-                }
+-                Ok(h)
++                Ok(self.s.heap_handle(self.cur, index, sampler, per_lane, props))
+             }
+             Source::Fetched { .. } | Source::Lanes { .. } | Source::LanePhi { .. } => {
+                 // A descriptor each lane has its own of (a waterfall loop
+@@ -11432,11 +11402,7 @@ impl<'a> Lower<'a> {
+                 // index, non-uniform.
+                 let index = self.lane_heap_index(src, sampler)?;
+                 let index = self.listed(src, index, sampler, props);
+-                let h = self.s.heap_handle(self.cur, index, sampler, true, props);
+-                if !sampler {
+-                    self.handle_heap.insert(h, (index, true));
+-                }
+-                Ok(h)
++                Ok(self.s.heap_handle(self.cur, index, sampler, true, props))
+             }
+         }
+     }
+@@ -11975,84 +11941,6 @@ impl<'a> Lower<'a> {
+         Ok(Some((int, signed)))
+     }
+ 
+-    /// F7 (f7.40, `LARP_F7_VIEW_CLASS`): for a typed view handle `h` that [`Self::handle`]
+-    /// made from the heap, in a program the variable turns it on for: whether the view the
+-    /// host holds at its slot is of an integer format, and of a signed one, as the host's
+-    /// table by heap slot marks it ([`super::shader::VIEW_INTEGER`],
+-    /// [`super::shader::VIEW_SIGNED`]; textures and typed buffers alike, `descriptor::host`
+-    /// `view_kind`), with the slot and its non-uniformity to make the view's handle of that
+-    /// class. `None`: the variable is off, or `h` is no heap handle (a root view).
+-    ///
+-    /// Why: Vulkan leaves a float access to an integer view undefined. Desktop drivers move
+-    /// the bits; Turnip on the Adreno 830 takes the instruction's type from the declared
+-    /// component type and converts, so a count of 5 read through a float handle of an
+-    /// `R32_UINT` view comes back as the bits of 5.0. The console takes the number format
+-    /// from the descriptor at run time; this does the same.
+-    fn view_class(&mut self, h: V) -> Option<ViewClass> {
+-        if !super::by_hash::current_lowering().view_class {
+-            return None;
+-        }
+-        let &(index, per_lane) = self.handle_heap.get(&h)?;
+-        let c = self.cur;
+-        // Inside the table whatever the index, as [`Self::slot_word`] (unsigned minimum).
+-        let last = self.s.m.i32(super::shader::SLOT_STRIDES_COUNT - 1);
+-        let i32t = self.s.t.i32;
+-        let slot = self.s.op(c, "binary.i32", Attr::ReadNone, i32t, 40, &[index, last]);
+-        let two = self.s.m.i32(2);
+-        let byte = self.s.m.bin(c, Bin::Shl, slot, two);
+-        let word = self.host_table_dword(super::shader::SLOT_STRIDES, byte);
+-        let zero = self.s.m.i32(0);
+-        let [int, signed] = [super::shader::VIEW_INTEGER, super::shader::VIEW_SIGNED].map(|bit| {
+-            let bit = self.s.m.i32(bit);
+-            let x = self.s.m.bin(c, Bin::And, word, bit);
+-            self.s.m.cmp(c, pred::NE, x, zero)
+-        });
+-        Some(ViewClass { int, signed, index, per_lane })
+-    }
+-
+-    /// F7 (f7.40): the access in three blocks, by the class [`Self::view_class`] read: float
+-    /// (component type `0x409`), unsigned (`0x405`) and signed (`0x404`) integers; `each` runs
+-    /// in each with [`Self::cur`] set there and gives its values, which meet as phis in the
+-    /// join, where [`Self::cur`] is left (none for a store).
+-    fn by_class(
+-        &mut self,
+-        vc: ViewClass,
+-        each: &mut dyn FnMut(&mut Self, u32) -> Result<Vec<V>, Why>,
+-    ) -> Result<Vec<V>, Why> {
+-        let [on_int, on_float, on_uint, on_sint, join] = [(); 5].map(|()| self.s.m.new_block());
+-        self.s.m.terminate(self.cur, Term::CondBr(vc.int, on_int, on_float));
+-        self.s.m.terminate(on_int, Term::CondBr(vc.signed, on_sint, on_uint));
+-        let mut ends: Vec<(Vec<V>, usize)> = Vec::new();
+-        for (block, component) in [(on_float, 0x409), (on_uint, 0x405), (on_sint, 0x404)] {
+-            self.cur = block;
+-            let values = each(self, component)?;
+-            ends.push((values, self.cur));
+-            self.s.m.terminate(self.cur, Term::Br(join));
+-        }
+-        self.cur = join;
+-        let mut out = Vec::new();
+-        for k in 0..ends[0].0.len() {
+-            let ty = self.s.m.type_of(ends[0].0[k]);
+-            let phi = self.s.m.phi(join, ty);
+-            self.s.m.set_phi(phi, ends.iter().map(|(v, b)| (v[k], *b)).collect());
+-            out.push(phi);
+-        }
+-        Ok(out)
+-    }
+-
+-    /// F7 (f7.40): notes each fixed table place `src` may load from as one whose typed
+-    /// accesses take the bound view's class at run time ([`super::TYPED_ADAPTS`] in
+-    /// [`super::HostShader::typed_views`], for the host's mismatch log).
+-    fn note_adapts(&mut self, src: &Source) {
+-        for leaf in src.leaves() {
+-            if let Source::Loaded { load, first } = *leaf
+-                && let Some(place) = self.fixed_place(load, first)
+-            {
+-                *self.typed_places.entry(place).or_insert(0) |= super::TYPED_ADAPTS;
+-            }
+-        }
+-    }
+-
+     /// The host's dword for the buffer view `src` names, if the program
+     /// picks it from the view heap: its stride and kind
+     /// ([`super::shader::SLOT_STRIDES`]), in the current block.
+@@ -15260,13 +15148,6 @@ impl<'a> Lower<'a> {
+                 original
+             };
+             let h = self.handle(site, src, false, (kind | 0x1000, component))?;
+-            // F7 (f7.40, `LARP_F7_VIEW_CLASS`): a 32-bit atomic through a signed view takes a
+-            // signed handle ("Component Type Expected: UINT, Component Type In Descriptor:
+-            // SINT"); a float view keeps the unsigned one, as before.
+-            let vc = if wide { None } else { self.view_class(h) };
+-            if vc.is_some() {
+-                self.note_adapts(src);
+-            }
+             let mut args = vec![h];
+             let (intrinsic, opcode) = if compare {
+                 let comparand = if wide {
+@@ -15296,19 +15177,9 @@ impl<'a> Lower<'a> {
+                 )
+             };
+             let at = self.begin_guarded(guard);
+-            let r = match vc {
+-                None => self.s.op(self.cur, intrinsic, Attr::NoUnwind, ty, opcode, &args),
+-                Some(vc) => {
+-                    let rest = args[1..].to_vec();
+-                    self.by_class(vc, &mut |l, class| {
+-                        let component = if class == 0x404 { 0x104 } else { 0x105 };
+-                        let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (kind | 0x1000, component));
+-                        let mut a = vec![hh];
+-                        a.extend(&rest);
+-                        Ok(vec![l.s.op(l.cur, intrinsic, Attr::NoUnwind, ty, opcode, &a)])
+-                    })?[0]
+-                }
+-            };
++            let r = self
++                .s
++                .op(self.cur, intrinsic, Attr::NoUnwind, ty, opcode, &args);
+             if cache.glc {
+                 let old = self.end_guarded(at, &[(r, original)])[0];
+                 if wide {
+@@ -15366,37 +15237,6 @@ impl<'a> Lower<'a> {
+                 None => vals,
+             };
+             let h = self.handle(site, src, false, props)?;
+-            // F7 (f7.40, `LARP_F7_VIEW_CLASS`): the store by the bound view's class: the floats
+-            // through a float view, the registers' bits through an integer one (the console
+-            // converts by the view's number format; Turnip would convert a float store to an
+-            // integer view by the declared type).
+-            if !*d16 && let Some(vc) = self.view_class(h) {
+-                self.note_adapts(src);
+-                let mut bits = Vec::new();
+-                for k in 0..4u8 {
+-                    let v = inst.read(Reg::V(reg + k)).ok_or("image store data")?;
+-                    bits.push(self.i32_of(v)?);
+-                }
+-                let at = self.begin_guarded(guard);
+-                self.by_class(vc, &mut |l, class| {
+-                    let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (props.0, class));
+-                    let mut args = vec![hh];
+-                    args.extend(&cs);
+-                    let name = if class == 0x409 {
+-                        args.extend(&vals);
+-                        "textureStore.f32"
+-                    } else {
+-                        args.extend(&bits);
+-                        "textureStore.i32"
+-                    };
+-                    args.push(l.s.m.i8(0xF));
+-                    let void = l.s.t.void;
+-                    l.s.op(l.cur, name, Attr::NoUnwind, void, 67, &args);
+-                    Ok(Vec::new())
+-                })?;
+-                self.end_guarded(at, &[]);
+-                return Ok(());
+-            }
+             let at = self.begin_guarded(guard);
+             let mut args = vec![h];
+             args.extend(cs);
+@@ -15476,51 +15316,6 @@ impl<'a> Lower<'a> {
+         let h = self.handle(site, src, false, load_props)?;
+         let fu = self.s.m.undef(self.s.t.f32);
+         let iu = self.s.m.undef(self.s.t.i32);
+-        // F7 (f7.40, `LARP_F7_VIEW_CLASS`): a plain load by the bound view's class: through a
+-        // float handle and its floats' bits for a float view, through an unsigned or signed
+-        // handle for an integer one, whatever the program does with the value
+-        // (`image_load_read_as_int` guesses that from the uses; a float view read so would be
+-        // converted the other way).
+-        if !sample && !*d16 && let Some(vc) = self.view_class(h) {
+-            self.note_adapts(src);
+-            let mut cs = vec![iu; 3];
+-            for (k, slot) in cs.iter_mut().enumerate().take(coords) {
+-                *slot = addr_val(self, k)?;
+-            }
+-            let mip = if name == "image_load_mip" {
+-                addr_val(self, coords)?
+-            } else if uav {
+-                self.s.flags |= flags::TYPED_UAV_LOADS;
+-                iu
+-            } else {
+-                self.s.m.i32(0)
+-            };
+-            let Operand::Vector { reg, .. } = *data else {
+-                return Err("an image result");
+-            };
+-            let channels: Vec<u32> = (0..4).filter(|ch| dmask >> ch & 1 != 0).collect();
+-            let xs = self.by_class(vc, &mut |l, class| {
+-                let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (props.0, class));
+-                let mut args = vec![hh, mip];
+-                args.extend(&cs);
+-                args.extend([iu, iu, iu]);
+-                let b = l.cur;
+-                Ok(if class == 0x409 {
+-                    let ret = l.s.t.res_ret;
+-                    let r = l.s.op(b, "textureLoad.f32", Attr::ReadOnly, ret, 66, &args);
+-                    channels.iter().map(|&ch| { let x = l.s.m.extract(b, r, ch); l.as_int(x) }).collect()
+-                } else {
+-                    let i32t = l.s.t.i32;
+-                    let ret = l.s.m.named_struct("dx.types.ResRet.i32", vec![i32t; 5]);
+-                    let r = l.s.op(b, "textureLoad.i32", Attr::ReadOnly, ret, 66, &args);
+-                    channels.iter().map(|&ch| l.s.m.extract(b, r, ch)).collect()
+-                })
+-            })?;
+-            for (k, x) in xs.into_iter().enumerate() {
+-                self.write(inst, Reg::V(reg + k as u8), x, guard);
+-            }
+-            return Ok(());
+-        }
+         // A gather at a named level, done as four texel reads (below).
+         let mut gathered: Option<[V; 4]> = None;
+         // The results to take the channels from: one, or one per sampler a branch chooses
+@@ -16661,42 +16456,7 @@ impl<'a> Lower<'a> {
+                     args.extend(vals);
+                     (69, "bufferStore.i32")
+                 } else {
+-                    let h = self.handle(site, src, false, (10 | u, 0x409))?;
+-                    // F7 (f7.40, `LARP_F7_VIEW_CLASS`): by the bound view's class, as an image
+-                    // store: the registers' bits through an integer view.
+-                    let vc = if d16 { None } else { self.view_class(h) };
+-                    if let Some(vc) = vc {
+-                        self.note_adapts(src);
+-                        let element = index.unwrap_or(self.s.m.i32(0));
+-                        let floats: Vec<V> = vals.iter().map(|&x| self.as_float(x)).collect();
+-                        let channels: Vec<Option<Value>> = match data {
+-                            Some(Operand::Vector { reg, .. }) => (0..4u8).map(|k| inst.read(Reg::V(reg + k))).collect(),
+-                            _ => Vec::new(),
+-                        };
+-                        let floats = match self.guard_site(inst, &channels, false) {
+-                            Some(g) => self.guard_stores(floats, g),
+-                            None => floats,
+-                        };
+-                        let at = self.begin_guarded(guard);
+-                        self.by_class(vc, &mut |l, class| {
+-                            let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (10 | u, class));
+-                            let mut a = vec![hh, element, iu];
+-                            let name = if class == 0x409 {
+-                                a.extend(&floats);
+-                                "bufferStore.f32"
+-                            } else {
+-                                a.extend(&vals);
+-                                "bufferStore.i32"
+-                            };
+-                            a.push(l.s.m.i8(0xF));
+-                            let void = l.s.t.void;
+-                            l.s.op(l.cur, name, Attr::NoUnwind, void, 69, &a);
+-                            Ok(Vec::new())
+-                        })?;
+-                        self.end_guarded(at, &[]);
+-                        return Ok(());
+-                    }
+-                    args.push(h);
++                    args.push(self.handle(site, src, false, (10 | u, 0x409))?);
+                     args.extend([index.unwrap_or(self.s.m.i32(0)), iu]);
+                     let floats: Vec<V> = vals.into_iter().map(|x| self.as_float(x)).collect();
+                     // F7 (f7.32, `LARP_F7_STORE_GUARD`): likewise for a typed float store.
+@@ -16771,32 +16531,6 @@ impl<'a> Lower<'a> {
+                 r
+             } else {
+                 let h = self.handle(site, src, false, (10 | u, 0x409))?;
+-                // F7 (f7.40, `LARP_F7_VIEW_CLASS`): by the bound view's class, as an image load.
+-                let vc = if d16 || uav && self.s.coherent_views { None } else { self.view_class(h) };
+-                if let Some(vc) = vc {
+-                    self.note_adapts(src);
+-                    let Some(Operand::Vector { reg, .. }) = *data else {
+-                        return Err("a buffer result");
+-                    };
+-                    let xs = self.by_class(vc, &mut |l, class| {
+-                        let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (10 | u, class));
+-                        let b = l.cur;
+-                        Ok(if class == 0x409 {
+-                            let ret = l.s.t.res_ret;
+-                            let r = l.s.op(b, "bufferLoad.f32", Attr::ReadOnly, ret, 68, &[hh, index, iu]);
+-                            (0..count).map(|k| { let x = l.s.m.extract(b, r, k); l.as_int(x) }).collect()
+-                        } else {
+-                            let i32t = l.s.t.i32;
+-                            let ret = l.s.m.named_struct("dx.types.ResRet.i32", vec![i32t; 5]);
+-                            let r = l.s.op(b, "bufferLoad.i32", Attr::ReadOnly, ret, 68, &[hh, index, iu]);
+-                            (0..count).map(|k| l.s.m.extract(b, r, k)).collect()
+-                        })
+-                    })?;
+-                    for (k, x) in xs.into_iter().enumerate() {
+-                        self.write(inst, Reg::V(reg + k as u8), x, guard);
+-                    }
+-                    return Ok(());
+-                }
+                 let r = self.s.op(
+                     c,
+                     "bufferLoad.f32",
+@@ -18746,61 +18480,6 @@ mod int_image_load_tests {
+         assert_ne!(uint.dxil, float.dxil);
+     }
+ 
+-    /// The program of [`lower_image_load_cs_with`] lowered with `LARP_F7_VIEW_CLASS` on or off.
+-    fn lower_with_view_class(on: bool, load: [u32; 2], body: &[u32]) -> super::Lowered {
+-        let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
+-            view_class: on,
+-            ..Default::default()
+-        });
+-        lower_image_load_cs_with(load, body)
+-    }
+-
+-    #[test]
+-    fn f740_view_class_loads_by_the_bound_view_s_class() {
+-        // F7 (f7.40, `LARP_F7_VIEW_CLASS`): a plain image load (root parameter 2, dword 0),
+-        // its value copied: off, one float load as before; on, the host's table by heap slot
+-        // read (`rawBufferLoad` of `SLOT_STRIDES`) and a float, an unsigned and a signed load
+-        // under a branch on it, the place noted as adapting.
+-        let body = [vop1(0x001, 0, 256 + 5)]; // v_mov_b32 v0, v5
+-        let image = image_load_2d(5, 1, 16, 1);
+-        let off = lower_with_view_class(false, image, &body);
+-        let on = lower_with_view_class(true, image, &body);
+-        let (n_off, n_on) = (dxil_names(&off.dxil), dxil_names(&on.dxil));
+-        assert!(!n_off.iter().any(|n| n == "dx.op.textureLoad.i32"), "{n_off:?}");
+-        for name in ["dx.op.textureLoad.i32", "dx.op.textureLoad.f32", "dx.op.rawBufferLoad.i32"] {
+-            assert!(n_on.iter().any(|n| n == name), "{name}: {n_on:?}");
+-        }
+-        assert!(on.root_srvs.contains(&super::super::shader::SLOT_STRIDES));
+-        let adapts = |l: &super::Lowered| l.typed_views.iter().any(|t| (t.0, t.1) == (2, 0) && t.2 & super::super::TYPED_ADAPTS != 0);
+-        assert!(adapts(&on) && !adapts(&off), "{:?} / {:?}", on.typed_views, off.typed_views);
+-        // An integer-used load (`v_cvt_f32_u32`) takes the same three ways when on.
+-        let int = [vop1(0x006, 0, 256 + 5)];
+-        let int_on = dxil_names(&lower_with_view_class(true, image, &int).dxil);
+-        assert!(int_on.iter().any(|n| n == "dx.op.textureLoad.f32"), "{int_on:?}");
+-    }
+-
+-    #[test]
+-    fn f740_view_class_stores_by_the_bound_view_s_class() {
+-        // A typed buffer store (`buffer_store_format_xyzw v2..v5` through root parameter 1):
+-        // off, a float store; on, a float and an integer store under the branch.
+-        let store = mubuf_idx(0x007, 2, 1, 8);
+-        let image = image_load_2d(5, 1, 16, 1);
+-        let off = dxil_names(&lower_with_view_class(false, image, &store).dxil);
+-        let on = dxil_names(&lower_with_view_class(true, image, &store).dxil);
+-        assert!(!off.iter().any(|n| n == "dx.op.bufferStore.i32"), "{off:?}");
+-        for name in ["dx.op.bufferStore.i32", "dx.op.bufferStore.f32"] {
+-            assert!(on.iter().any(|n| n == name), "{name}: {on:?}");
+-        }
+-        // A listed uint place stays the f7.20 unsigned store, with no branch.
+-        let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
+-            view_class: true,
+-            uint_places: &[(1, 0)],
+-            ..Default::default()
+-        });
+-        let listed = dxil_names(&lower_image_load_cs_with(image, &store).dxil);
+-        assert!(!listed.iter().any(|n| n == "dx.op.bufferStore.f32"), "{listed:?}");
+-    }
+-
+     fn lower_with_store_guard(
+         guard: Option<super::super::store_guard::Guard>, places: &'static [(u8, u32)], load: [u32; 2], body: &[u32],
+     ) -> super::Lowered {
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
+index 6ad5cd8..68ef4b3 100644
+--- a/crates/larp-shader/src/emit/mod.rs
++++ b/crates/larp-shader/src/emit/mod.rs
+@@ -102,7 +102,7 @@ mod bitcode;
+ #[cfg(test)]
+ mod widen_tests;
+ pub(crate) mod by_hash;
+-pub use by_hash::{code_key, rules_for, uint_places, uint_places_parse, view_class_on, view_class_parse};
++pub use by_hash::{code_key, rules_for, uint_places, uint_places_parse};
+ pub mod sites;
+ mod container;
+ mod bary_gs;
+@@ -505,10 +505,6 @@ pub const TYPED_FLOAT: u8 = 1;
+ pub const TYPED_UINT: u8 = 2;
+ /// [`HostShader::typed_views`]: with signed integer components.
+ pub const TYPED_SINT: u8 = 4;
+-/// F7 (f7.40, `LARP_F7_VIEW_CLASS`): [`HostShader::typed_views`]: typed accesses there
+-/// take the class of the bound view at run time (`lower` `view_class`), whatever class the
+-/// handle the place is noted with declares.
+-pub const TYPED_ADAPTS: u8 = 8;
+ 
+ /// The class ([`TYPED_FLOAT`], [`TYPED_UINT`], [`TYPED_SINT`]) of the
+ /// components a handle with DXIL `props` declares, for a typed one (a
+-- 
+2.43.0
+
