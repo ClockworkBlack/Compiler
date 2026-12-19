@@ -71,7 +71,7 @@ Reports, not facts: what users or developers say, unchecked.
 - [#148](https://github.com/GameNative/proton-wine/pull/148) “ntdll: log Drop Duchy remote thread startup addresses” · open 23 Nov 2026 · matches "launcher"
 - [#144](https://github.com/GameNative/proton-wine/pull/144) “ws2\_32: Clear canonical-name pointer when packing DNS results” · open 20 Nov 2026 · matches windows-arm, "arm64ec"
 
-## Commits that match our words (13 commits in the window)
+## Commits that match our words (12 commits in the window)
 
 - [7f5cae2098e1](https://github.com/GameNative/proton-wine/commit/7f5cae2098e15c5f9cb6b35e38b3f7c8007a7b6e) “android: build winedmo with FFmpeg on arm64ec (#172)” · 18 Dec 2026 · matches "arm64ec"
 - [4e69a3f34c93](https://github.com/GameNative/proton-wine/commit/4e69a3f34c9346413f864108fe83e39688c3ca04) “android: x86-64 Linux Wine uses the server's userspace ntsync region (#158)” · 3 Dec 2026 · matches "ntsync"

@@ -47,7 +47,6 @@
 Reports, not facts: what users or developers say, unchecked.
 
 - [#514](https://github.com/enjoyerofslop/droidplay-core/pull/514) “Android: the game above, the touch controls below” · closed 20 Nov 2026 · matches firmware
-- [#480](https://github.com/enjoyerofslop/droidplay-core/issues/480) “The World Ends With You: Final Remix reportedly crashes after the opening cutscene on Android” · open 19 Nov 2026 · matches qualcomm-driver
 
 ## Code the research quotes
 

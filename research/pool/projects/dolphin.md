@@ -56,7 +56,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#15030](https://github.com/dolphin-emu/dolphin/pull/15030) “Externals: Update liblzma to 5.8.4 and make it use FetchContent” · open 27 Nov 2026 · matches "Android"
 - [#14671](https://github.com/dolphin-emu/dolphin/pull/14671) “Android: Add RetroAchievements host override receiver” · open 23 Nov 2026 · matches "Android"
 - [#14935](https://github.com/dolphin-emu/dolphin/pull/14935) “USBGecko: Reduce idle CPU usage” · closed 20 Nov 2026 · matches heat
-- [#14605](https://github.com/dolphin-emu/dolphin/pull/14605) “Android: GBA systems added” · open 18 Nov 2026 · matches "Android"
 
 ## Code the research quotes
 

@@ -132,6 +132,11 @@
 
 ## Merged in the last 30 days
 
+- [#2635](https://github.com/utkarshdalal/GameNative/pull/2635) “Async follows the DXVK that is loaded, not the stored keys” · 19 Dec 2026
+- [#2634](https://github.com/utkarshdalal/GameNative/pull/2634) “Best config request sends the app version name” · 19 Dec 2026
+- [#2633](https://github.com/utkarshdalal/GameNative/pull/2633) “A vkd3d container with an old DXVK loads the default DXVK” · 19 Dec 2026 · matches "vkd3d"
+- [#2632](https://github.com/utkarshdalal/GameNative/pull/2632) “Known configs on Adreno 6xx keep their DXVK version” · 19 Dec 2026
+- [#2631](https://github.com/utkarshdalal/GameNative/pull/2631) “DXVK 3.2.1, VKD3D 3.2 and Turnip v27.0.0-R4 defaults” · 19 Dec 2026 · matches qualcomm-driver, "vkd3d"
 - [#2628](https://github.com/utkarshdalal/GameNative/pull/2628) “VKD3D 3.2 ARM64EC build on ARM64EC Proton; Turnip v27.0.0-R4 and Gen8 V41 in the manifest, V41 default on Adreno 83x” · 18 Dec 2026 · matches d3d12-arm, windows-arm, "vkd3d", "arm64ec"
 - [#2626](https://github.com/utkarshdalal/GameNative/pull/2626) “DXVK 3.2.1 in the manifest; its ARM64EC build is used on ARM64EC Proton” · 18 Dec 2026 · matches windows-arm, "vkd3d", "arm64ec"
 - [#2624](https://github.com/utkarshdalal/GameNative/pull/2624) “Windows Media: Wine's decoders on arm64ec Proton 11; Proton 11.0-3 rebuild 4 is the default” · 18 Dec 2026 · matches windows-arm, "arm64ec"
@@ -157,25 +162,22 @@
 - [#2598](https://github.com/utkarshdalal/GameNative/pull/2598) “Epic: launch the executable and arguments the manifest names” · 10 Dec 2026
 - [#2595](https://github.com/utkarshdalal/GameNative/pull/2595) “Save upload waits for a connection after an offline exit” · 9 Dec 2026
 - [#2593](https://github.com/utkarshdalal/GameNative/pull/2593) “x64 guest runtime 20261209 and gamescope payload 20261209” · 9 Dec 2026 · matches "Gamescope"
-- [#2591](https://github.com/utkarshdalal/GameNative/pull/2591) “x64 guest runtime 20261208” · 8 Dec 2026
-- [#2590](https://github.com/utkarshdalal/GameNative/pull/2590) “Proton 11.0-3 rebuild 2 in the manifest and the default for new containers” · 8 Dec 2026 · matches windows-arm, "arm64ec"
-- [#2588](https://github.com/utkarshdalal/GameNative/pull/2588) “Epic: ask to accept pending terms at sign-in and before launch” · 8 Dec 2026
-- [#2564](https://github.com/utkarshdalal/GameNative/pull/2564) “Ubisoft sign-in: a failed helper download can be retried” · 4 Dec 2026
-- [#2563](https://github.com/utkarshdalal/GameNative/pull/2563) “Headless Steam: friends see the player as online and in the game” · 4 Dec 2026
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#2630](https://github.com/utkarshdalal/GameNative/pull/2630) “DX wrapper: one DXVK + VKD3D entry” · open 19 Dec 2026 · matches "vkd3d", "D3D12"
 - [#2612](https://github.com/utkarshdalal/GameNative/pull/2612) “Emulation: run cross86 in place of FEXCore on arm64ec prefixes” · open 11 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2546](https://github.com/utkarshdalal/GameNative/pull/2546) “Add Proton 11.0-3 to the component manifest” · closed 1 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2525](https://github.com/utkarshdalal/GameNative/pull/2525) “feat: raise vm.max\_map\_count on Retroid & AYN devices to support large game” · closed 29 Nov 2026 · matches memory, d3d12-arm, "vkd3d", "D3D12"
 - [#2498](https://github.com/utkarshdalal/GameNative/pull/2498) “Gamescope: the cursor follows the show-cursor setting” · open 24 Nov 2026 · matches "Gamescope"
 - [#2475](https://github.com/utkarshdalal/GameNative/pull/2475) “fix: gamescope issues in 1.4.1 (lsfg fps limit)” · closed 20 Nov 2026 · matches frame-cap, "Gamescope"
-- [#2469](https://github.com/utkarshdalal/GameNative/pull/2469) “Power control: keep the GPU floor at or above the device's own floor” · closed 19 Nov 2026 · matches "power control"
 
-## Commits that match our words (33 commits in the window)
+## Commits that match our words (38 commits in the window)
 
+- [9b4ea3a16bce](https://github.com/utkarshdalal/GameNative/commit/9b4ea3a16bceee345d20036cd366a92455008a47) “A vkd3d container with an old DXVK loads the default DXVK (#2633)” · 19 Dec 2026 · matches "vkd3d"
+- [ebfc85ecb85c](https://github.com/utkarshdalal/GameNative/commit/ebfc85ecb85c26d7116757ff67c9b782d61be40c) “DXVK 3.2.1, VKD3D 3.2 and Turnip v27.0.0-R4 defaults (#2631)” · 19 Dec 2026 · matches "vkd3d"
 - [2ff40e1829e9](https://github.com/utkarshdalal/GameNative/commit/2ff40e1829e9002b90af8fc2a211ec580a62446d) “VKD3D 3.2 ARM64EC build on ARM64EC Proton; Turnip v27.0.0-R4 and Gen8 V41 in the manifest, V41 default on Adreno 83x (#2628)” · 18 Dec 2026 · matches windows-arm, "vkd3d", "arm64ec"
 - [af24bbae3e98](https://github.com/utkarshdalal/GameNative/commit/af24bbae3e9828987d67259fa4f0753a1a2ce85d) “DXVK 3.2.1 in the manifest; its ARM64EC build is used on ARM64EC Proton (#2626)” · 18 Dec 2026 · matches windows-arm, "arm64ec"
 - [392edaa1509f](https://github.com/utkarshdalal/GameNative/commit/392edaa1509f3e9cd5bc51e8e3a3515276653c15) “Windows Media: Wine's decoders on arm64ec Proton 11; Proton 11.0-3 rebuild 4 is the default (#2624)” · 18 Dec 2026 · matches windows-arm, "arm64ec"

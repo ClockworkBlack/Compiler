@@ -2197,8 +2197,18 @@
   },
   "banana-native": {
    "commits": {
-    "count": 30,
-    "matches": []
+    "count": 44,
+    "matches": [
+     {
+      "date": "2026-12-19",
+      "sha": "028232c0a683",
+      "title": "Merge pull request 'Skip a pipeline cache save whose blob is the file already written, and save after prewarm' (#851) from cr1stian/BananaNative:pr/pcache-skip into android",
+      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/028232c0a6833dd86317e241b39002640f8f31b9",
+      "why": [
+       "\"pipeline cache\""
+      ]
+     }
+    ]
    },
    "files": {
     "android:.github/ISSUE_TEMPLATE/android_bug.yml": {
@@ -3373,7 +3383,7 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "date": "2026-12-17",
+     "date": "2026-12-19",
      "kind": "issue",
      "state": "open",
      "title": "Ocarina of Time on AYN Thor (Adreno 740, Turnip): ~9 fps GPU-bound, white streaks from mesh-through-compute; per-setting test results",
@@ -3384,9 +3394,9 @@
       "research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md",
       "research/12-fold7-heat-fix/sources.md"
      ],
-     "date": "2026-11-21",
+     "date": "2026-12-19",
      "kind": "issue",
-     "state": "open",
+     "state": "closed",
      "title": "Low clocks low fps even at 480p",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/224"
     },
@@ -3422,9 +3432,9 @@
       "research/fps/03-ocarina-of-time-in-banana-native.md",
       "research/fps/08-claims-ledger.md"
      ],
-     "date": "2026-11-21",
+     "date": "2026-12-19",
      "kind": "issue",
-     "state": "open",
+     "state": "closed",
      "title": "Cpu gpu clock going up when in menu and dropping when playing ocerina of time",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/264"
     },
@@ -4312,9 +4322,9 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "date": "2026-12-15",
+     "date": "2026-12-19",
      "kind": "issue",
-     "state": "open",
+     "state": "closed",
      "title": "No update of banana native???",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/792"
     },
@@ -4587,7 +4597,7 @@
       "chain-inbox/pool/README.md",
       "chain-inbox/pool/pool.json"
      ],
-     "date": "2026-12-06",
+     "date": "2026-12-19",
      "kind": "issue",
      "state": "open",
      "title": "Donkey Kong Bananza white screen",
@@ -4609,9 +4619,9 @@
       "chain-inbox/pool/README.md",
       "chain-inbox/pool/pool.json"
      ],
-     "date": "2026-12-06",
+     "date": "2026-12-19",
      "kind": "pull",
-     "state": "open",
+     "state": "merged",
      "title": "Skip a pipeline cache save whose blob is the file already written, and save after prewarm",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/851"
     },
@@ -4773,41 +4783,7 @@
    "label": "doc",
    "matches": [
     {
-     "date": "2026-12-17",
-     "key": "#981",
-     "kind": "pull",
-     "state": "open",
-     "title": "vk_android: the host's pipeline cache for pipelines made without one, where a profile asks",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/981",
-     "why": [
-      "\"pipeline cache\""
-     ]
-    },
-    {
-     "date": "2026-12-17",
-     "key": "#1006",
-     "kind": "issue",
-     "state": "open",
-     "title": "Zelda ocarina of time on galaxy s21 ultra(runs)",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1006",
-     "why": [
-      "\"Samsung\""
-     ]
-    },
-    {
-     "date": "2026-12-13",
-     "key": "#932",
-     "kind": "pull",
-     "state": "open",
-     "title": "vk_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932",
-     "why": [
-      "frame-generation",
-      "\"frame generation\""
-     ]
-    },
-    {
-     "date": "2026-12-12",
+     "date": "2026-12-19",
      "key": "#930",
      "kind": "pull",
      "state": "open",
@@ -4819,6 +4795,209 @@
       "\"thermal\"",
       "\"GPU clock\"",
       "\"clock floor\"",
+      "\"frame generation\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#638",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Runs with no crashes but lags",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/638",
+     "why": [
+      "\"Samsung\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#632",
+     "kind": "issue",
+     "state": "open",
+     "title": "Hyrule Warriors: Age of imprisonment crashing after first loading screen",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/632",
+     "why": [
+      "\"low memory\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#514",
+     "kind": "issue",
+     "state": "closed",
+     "title": "*DK Bananza* slow controls",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/514",
+     "why": [
+      "firmware",
+      "adreno-830",
+      "\"8 Elite\"",
+      "\"Samsung\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#474",
+     "kind": "issue",
+     "state": "closed",
+     "title": "All games don't work",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/474",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#439",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Stuck on build",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/439",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#372",
+     "kind": "issue",
+     "state": "open",
+     "title": "Underclock switch 2 games log",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/372",
+     "why": [
+      "\"Samsung\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#334",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Mario Kart World - Black Screen, HUD/Map working",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/334",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#306",
+     "kind": "issue",
+     "state": "closed",
+     "title": "MKW performance very low last version Banana",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/306",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\"",
+      "\"Samsung\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#289",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Random Black Bars With Frame Generation",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/289",
+     "why": [
+      "frame-generation",
+      "\"frame generation\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#287",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Add cheats to Fortune Weave",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/287",
+     "why": [
+      "\"gold\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#207",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Donkey Kong Bananza skips drawing some shaders + the game randomly speeds up",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/207",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#177",
+     "kind": "issue",
+     "state": "closed",
+     "title": "[Pokopia] Proposal: optional Link Play with PC (Wi-Fi / Tailscale)",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/177",
+     "why": [
+      "the-phone",
+      "adreno-830",
+      "\"Adreno 830\"",
+      "\"Fold 7\"",
+      "\"Samsung\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#1011",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android: run Lossless Scaling 4's DXBC frame generation",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1011",
+     "why": [
+      "\"frame generation\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#1006",
+     "kind": "issue",
+     "state": "open",
+     "title": "Zelda ocarina of time on galaxy s21 ultra(runs)",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1006",
+     "why": [
+      "\"Samsung\""
+     ]
+    },
+    {
+     "date": "2026-12-18",
+     "key": "#1010",
+     "kind": "issue",
+     "state": "open",
+     "title": "Mario Kart World on Mali-G1-Ultra (PanVK): killed for low memory while the race loads, game process at 10 GB rss",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1010",
+     "why": [
+      "\"RAM saver\"",
+      "\"low memory\""
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "key": "#981",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android: the host's pipeline cache for pipelines made without one, where a profile asks",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/981",
+     "why": [
+      "\"pipeline cache\""
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "key": "#932",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932",
+     "why": [
+      "frame-generation",
       "\"frame generation\""
      ]
     },
@@ -4861,6 +5040,48 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-19",
+     "key": "#997",
+     "title": "Keep per-location interpolation on indexed Vulkan fragment inputs",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/997"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#996",
+     "title": "Reduce Ampere jump-table branches and fold redundant shader min/max operations",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/996"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#993",
+     "title": "Update Ryujinx shader sources for Ampere AL2P and SURED and Maxwell PIXLD coverage",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/993"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#965",
+     "title": "Demote early OpKill selections ahead of implicit derivatives in fragment shaders",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/965"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#961",
+     "title": "Add the ELDEN RING Tarnished Edition Switch 2 profile",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/961"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#891",
+     "title": "nn::codec: VP8 / VP9 on the phone's hardware decoder (Android MediaCodec), libvpx after a failure",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/891"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#842",
+     "title": "Docs: Fast Fusion's GRAPHICS modes take effect once confirmed with A; all five measured on the AYN Odin 3 Ultra",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/842"
+    },
     {
      "date": "2026-12-17",
      "key": "#999",
@@ -5004,48 +5225,6 @@
      "key": "#969",
      "title": "Raise submission command-buffer slot ring to 64 (DM_VK_SUB_SLOTS)",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/969"
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#966",
-     "title": "Route whole depth/stencil clears through a render pass on Qualcomm",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/966"
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#964",
-     "title": "Count sampled cube-view layer ranges in cubes on Android Vulkan",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/964"
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#962",
-     "title": "Charge SetHeapSize against used_beside_heap() consistently",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/962"
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#960",
-     "title": "Support FromSoftware CSFlipper frame-time table unlocking on Android",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/960"
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#957",
-     "title": "Report NVN1 and NVN2 texture storage classes from GetStorageClass",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/957"
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#929",
-     "title": "vk_android: let vka_tex_gw_read skip the lock and the scan when no pending write reaches the read",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/929"
-    },
-    {
-     "date": "2026-12-13",
-     "key": "#892",
-     "title": "Xenoblade Chronicles X: Definitive Edition - Nintendo Switch 2 Edition on Android",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/892"
     }
    ],
    "name": "Banana Native",
@@ -8107,17 +8286,6 @@
      "why": [
       "heat"
      ]
-    },
-    {
-     "date": "2026-11-18",
-     "key": "#14605",
-     "kind": "pull",
-     "state": "open",
-     "title": "Android: GBA systems added",
-     "url": "https://github.com/dolphin-emu/dolphin/pull/14605",
-     "why": [
-      "\"Android\""
-     ]
     }
    ],
    "merged": [
@@ -9109,17 +9277,6 @@
      "url": "https://github.com/enjoyerofslop/droidplay-core/pull/514",
      "why": [
       "firmware"
-     ]
-    },
-    {
-     "date": "2026-11-19",
-     "key": "#480",
-     "kind": "issue",
-     "state": "open",
-     "title": "The World Ends With You: Final Remix reportedly crashes after the opening cutscene on Android",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/issues/480",
-     "why": [
-      "qualcomm-driver"
      ]
     }
    ],
@@ -11378,8 +11535,26 @@
   },
   "gamenative": {
    "commits": {
-    "count": 33,
+    "count": 38,
     "matches": [
+     {
+      "date": "2026-12-19",
+      "sha": "9b4ea3a16bce",
+      "title": "A vkd3d container with an old DXVK loads the default DXVK (#2633)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/9b4ea3a16bceee345d20036cd366a92455008a47",
+      "why": [
+       "\"vkd3d\""
+      ]
+     },
+     {
+      "date": "2026-12-19",
+      "sha": "ebfc85ecb85c",
+      "title": "DXVK 3.2.1, VKD3D 3.2 and Turnip v27.0.0-R4 defaults (#2631)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/ebfc85ecb85c26d7116757ff67c9b782d61be40c",
+      "why": [
+       "\"vkd3d\""
+      ]
+     },
      {
       "date": "2026-12-18",
       "sha": "2ff40e1829e9",
@@ -12979,6 +13154,18 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-19",
+     "key": "#2630",
+     "kind": "pull",
+     "state": "open",
+     "title": "DX wrapper: one DXVK + VKD3D entry",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2630",
+     "why": [
+      "\"vkd3d\"",
+      "\"D3D12\""
+     ]
+    },
+    {
      "date": "2026-12-11",
      "key": "#2612",
      "kind": "pull",
@@ -13038,20 +13225,46 @@
       "frame-cap",
       "\"Gamescope\""
      ]
-    },
-    {
-     "date": "2026-11-19",
-     "key": "#2469",
-     "kind": "pull",
-     "state": "closed",
-     "title": "Power control: keep the GPU floor at or above the device's own floor",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2469",
-     "why": [
-      "\"power control\""
-     ]
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-19",
+     "key": "#2635",
+     "title": "Async follows the DXVK that is loaded, not the stored keys",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2635"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#2634",
+     "title": "Best config request sends the app version name",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2634"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#2633",
+     "title": "A vkd3d container with an old DXVK loads the default DXVK",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2633",
+     "why": [
+      "\"vkd3d\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#2632",
+     "title": "Known configs on Adreno 6xx keep their DXVK version",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2632"
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#2631",
+     "title": "DXVK 3.2.1, VKD3D 3.2 and Turnip v27.0.0-R4 defaults",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2631",
+     "why": [
+      "qualcomm-driver",
+      "\"vkd3d\""
+     ]
+    },
     {
      "date": "2026-12-18",
      "key": "#2628",
@@ -13260,40 +13473,6 @@
      "why": [
       "\"Gamescope\""
      ]
-    },
-    {
-     "date": "2026-12-08",
-     "key": "#2591",
-     "title": "x64 guest runtime 20261208",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2591"
-    },
-    {
-     "date": "2026-12-08",
-     "key": "#2590",
-     "title": "Proton 11.0-3 rebuild 2 in the manifest and the default for new containers",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2590",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-12-08",
-     "key": "#2588",
-     "title": "Epic: ask to accept pending terms at sign-in and before launch",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2588"
-    },
-    {
-     "date": "2026-12-04",
-     "key": "#2564",
-     "title": "Ubisoft sign-in: a failed helper download can be retried",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2564"
-    },
-    {
-     "date": "2026-12-04",
-     "key": "#2563",
-     "title": "Headless Steam: friends see the player as online and in the game",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2563"
     }
    ],
    "name": "GameNative",
@@ -22100,7 +22279,7 @@
   },
   "proton-wine": {
    "commits": {
-    "count": 13,
+    "count": 12,
     "matches": [
      {
       "date": "2026-12-18",
