@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-19",
+ "updated": "2026-12-19T15:47Z",
  "items": [
   {
    "id": "pace.full-capture",
@@ -117,14 +117,14 @@
   {
    "id": "pace.run-switcher-app",
    "kind": "build",
-   "status": "ready",
+   "status": "testing",
    "owner": "driver",
    "title": "A Run profile row in the F7 app's Edit container › Environment, so the owner can switch the container between test runs without typing each variable",
    "evidence": [
     "MCD14"
    ],
    "expect": "Switching run 1 to run 2 takes two taps and one confirmation instead of about 20 hand edits; the container's variables outside the named set are left exactly as they were",
-   "next": "Owner asked 19 Dec for a switcher inside GameNative. Spec sent to driver by message: one file, Download/F7/f7-runs.json (format f7-runs/1: managed names, absent_always, runs with env, builds, files); apply = remove every managed name, then put the run's variables; atomic, touches nothing outside the set; remembers the run id; warns on malformed hash lists. The real file holds program hashes and stays on the phone; a made-up sample goes with the message. Needs the app's CI, so driver builds it. Without it the web page's copy buttons already work."
+   "next": "Driver built it 19 Dec: GameNative F7 patch 0117, app 1.4.32 (versionCode 61), CI run 137 building. Reads Download/F7/f7-runs.json (f7-runs/1); the row works out 'Set up for' from the variables; names in any run's env count as managed; 14 JVM tests pass; the screen is checked only by CI. Owner: once the APK is handed over, put the private page's 'Copy f7-runs.json' text in that file."
   }
  ]
 }
