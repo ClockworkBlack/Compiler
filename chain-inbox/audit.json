@@ -7718,6 +7718,113 @@
    "notes": []
   },
   {
+   "id": "CHD1",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "CHD2",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "CHD3",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "CHD4",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "CHD5",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "CHD6",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "CHD7",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "CHD8",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "CHL1",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "CHL2",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "CHL3",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "CHO1",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "CHO2",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -12638,6 +12745,11 @@
   "chain-inbox/2026-12-17-shader-census": {
    "ready": 3,
    "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-19-runner-colour-hunt": {
+   "ready": 1,
+   "needs a label": 2,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {

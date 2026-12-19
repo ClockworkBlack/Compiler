@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1697; pass: 1697; fail: 0.
-- Lines that touch an existing chain line (compare them first): 42.
+- Staged lines: 1710; pass: 1710; fail: 0.
+- Lines that touch an existing chain line (compare them first): 43.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -52,6 +52,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | UD16 | `chain-inbox/2026-12-14-usb-gameplay-icu/README.md:32` | touches D17.16: compare before folding in |
 | WLD2 | `chain-inbox/2026-12-15-wrapper-loader-console/README.md:20` | touches D16.23, O16.5: compare before folding in |
 | MRD13 | `chain-inbox/2026-12-16-memory-research/README.md:28` | touches D10.17, D10.55: compare before folding in |
+| CHD2 | `chain-inbox/2026-12-19-runner-colour-hunt/README.md:16` | touches C5.1: compare before folding in |
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
@@ -117,5 +118,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-15-xstate-fault | 2 | 1 | 0 |
 | chain-inbox/2026-12-16-memory-research | 3 | 0 | 0 |
 | chain-inbox/2026-12-17-shader-census | 3 | 0 | 0 |
+| chain-inbox/2026-12-19-runner-colour-hunt | 1 | 2 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1723 | 1028 | 247 |
+| all | 1724 | 1030 | 247 |
