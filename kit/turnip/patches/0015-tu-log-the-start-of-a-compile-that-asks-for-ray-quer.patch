@@ -1,24 +1,51 @@
-From 5fcf89593dd46f767562b77a1e15f18820e83b79 Mon Sep 17 00:00:00 2001
+From dca021bf8566d42de9901dccfbf14c046852c8f1 Mon Sep 17 00:00:00 2001
 From: F7 kit <f7kit@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 01:20:00 +0000
 Subject: [PATCH] tu: log the start of a compile that asks for ray queries, and
  long compiles (F7 0015)
 
-Turnip lowers each rayQueryProceed to a whole BVH walk, so a compute
-shader with many ray-query sites can compile for a very long time. A
-'compile start' line for any pipeline whose SPIR-V declares RayQueryKHR,
-and a 'compile end' (or 'compile failed') line with its time for those and
-for any compile of 1 s or more, tell 'compiling' from 'never asked'.
-TU_F7_COMPILE_LOG=0 turns the lines off. Log only; nothing else changes.
+Turnip lowers each rayQueryProceed to a whole BVH walk, so a shader with
+many ray-query sites can compile for a long time. A 'compile start' line
+for any pipeline stage whose SPIR-V declares RayQueryKHR, and a 'compile
+end' (or 'compile failed') line with its time for those and for any
+compile of 1 s or more, tell 'compiling' from 'never asked'. Graphics
+pipelines (tu_compile_shaders) and compute pipelines
+(tu_compute_pipeline_create) both log. TU_F7_COMPILE_LOG=0 turns the
+lines off. Log only; nothing else changes.
 ---
- src/freedreno/vulkan/tu_shader.cc | 99 +++++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
+ src/freedreno/vulkan/tu_pipeline.cc |   5 ++
+ src/freedreno/vulkan/tu_shader.cc   | 112 ++++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_shader.h    |  20 +++++
+ 3 files changed, 137 insertions(+)
 
+diff --git a/src/freedreno/vulkan/tu_pipeline.cc b/src/freedreno/vulkan/tu_pipeline.cc
+index 55a6864..071afe7 100644
+--- a/src/freedreno/vulkan/tu_pipeline.cc
++++ b/src/freedreno/vulkan/tu_pipeline.cc
+@@ -5208,6 +5208,10 @@ tu_compute_pipeline_create(VkDevice device,
+       struct ir3_shader_key ir3_key = {};
+       struct vk_sampler_state_array embedded_samplers = {};
+ 
++      /* F7 (kit/turnip patch 0015): compute compiles are logged too. */
++      struct tu_f7_compile f7c;
++      tu_f7_compile_begin(&f7c, &stage_info, 1);
++
+       nir_shader *nir = tu_spirv_to_nir(dev, pipeline_mem_ctx, flags,
+                                         stage_info, &key, &embedded_samplers,
+                                         MESA_SHADER_COMPUTE);
+@@ -5221,6 +5225,7 @@ tu_compute_pipeline_create(VkDevice device,
+                                 pipeline_blake3, sizeof(pipeline_blake3), layout,
+                                 executable_info);
+       vk_sampler_state_array_finish(&embedded_samplers);
++      tu_f7_compile_end(&f7c, shader ? VK_SUCCESS : result);
+       if (!shader) {
+          goto fail;
+       }
 diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
-index 6e4b20d..658a30a 100644
+index 6e4b20d..db037ed 100644
 --- a/src/freedreno/vulkan/tu_shader.cc
 +++ b/src/freedreno/vulkan/tu_shader.cc
-@@ -4927,6 +4927,65 @@ tu_lower_mesh_pipeline(struct tu_device *dev, nir_shader **nir,
+@@ -4927,6 +4927,112 @@ tu_lower_mesh_pipeline(struct tu_device *dev, nir_shader **nir,
                                io.writes_primitive_id);
  }
  
@@ -81,67 +108,111 @@ index 6e4b20d..658a30a 100644
 +   return false;
 +}
 +
++void
++tu_f7_compile_begin(struct tu_f7_compile *c,
++                    const VkPipelineShaderStageCreateInfo *const *stage_infos,
++                    unsigned count)
++{
++   c->t0 = os_time_get_nano();
++   c->rq = false;
++   snprintf(c->hex, sizeof(c->hex), "-");
++   c->stage = "";
++   if (!f7_compile_log_on())
++      return;
++   for (unsigned stage = 0; stage < count; stage++) {
++      if (!stage_infos[stage])
++         continue;
++      char hex[17];
++      uint32_t words = 0;
++      const bool rq = f7_stage_ray_query(stage_infos[stage], hex, &words);
++      if (!c->rq || rq) {
++         memcpy(c->hex, hex, sizeof(c->hex));
++         c->stage = _mesa_shader_stage_to_abbrev(
++            vk_to_mesa_shader_stage(stage_infos[stage]->stage));
++      }
++      if (rq) {
++         c->rq = true;
++         tu_f7_mem_log("compile start: %s module %s asks for ray queries "
++                       "(SPIR-V %u words); each rayQueryProceed becomes a "
++                       "whole BVH walk (TU_F7_COMPILE_LOG=0 for none)",
++                       c->stage, c->hex, words);
++      }
++   }
++}
++
++void
++tu_f7_compile_end(const struct tu_f7_compile *c, VkResult result)
++{
++   if (!f7_compile_log_on())
++      return;
++   const long long ms = (long long) ((os_time_get_nano() - c->t0) / 1000000);
++   if (result != VK_SUCCESS)
++      tu_f7_mem_log("compile failed: %s module %s%s after %lld ms (VkResult %d)",
++                    c->stage, c->hex, c->rq ? " (ray queries)" : "", ms,
++                    (int) result);
++   else if (c->rq || ms >= 1000)
++      tu_f7_mem_log("compile end: %s module %s%s compiled in %lld ms",
++                    c->stage, c->hex, c->rq ? " (ray queries)" : "", ms);
++}
++
  VkResult
  tu_compile_shaders(struct tu_device *device,
                     VkPipelineCreateFlags2KHR pipeline_flags,
-@@ -4948,6 +5007,33 @@ tu_compile_shaders(struct tu_device *device,
+@@ -4948,6 +5054,9 @@ tu_compile_shaders(struct tu_device *device,
     struct vk_sampler_state_array embedded_samplers[ARRAY_SIZE(info)] = {};
     void *mem_ctx = ralloc_context(NULL);
  
-+   const int64_t f7_t0 = os_time_get_nano();
-+   bool f7_rq = false;
-+   char f7_hex[17] = "-";
-+   const char *f7_stage = "";
-+   if (f7_compile_log_on()) {
-+      for (mesa_shader_stage stage = MESA_SHADER_VERTEX;
-+           stage < MESA_SHADER_MESH_STAGES;
-+           stage = static_cast<mesa_shader_stage>(stage + 1)) {
-+         if (!stage_infos[stage])
-+            continue;
-+         char hex[17];
-+         uint32_t words = 0;
-+         const bool rq = f7_stage_ray_query(stage_infos[stage], hex, &words);
-+         if (!f7_rq || rq) {
-+            memcpy(f7_hex, hex, sizeof(f7_hex));
-+            f7_stage = _mesa_shader_stage_to_abbrev(stage);
-+         }
-+         if (rq) {
-+            f7_rq = true;
-+            tu_f7_mem_log("compile start: %s module %s asks for ray queries "
-+                          "(SPIR-V %u words); each rayQueryProceed becomes a "
-+                          "whole BVH walk (TU_F7_COMPILE_LOG=0 for none)",
-+                          f7_stage, f7_hex, words);
-+         }
-+      }
-+   }
++   struct tu_f7_compile f7c;
++   tu_f7_compile_begin(&f7c, stage_infos, MESA_SHADER_MESH_STAGES);
 +
     for (mesa_shader_stage stage = MESA_SHADER_VERTEX;
          stage < MESA_SHADER_MESH_STAGES;
          stage = static_cast<mesa_shader_stage>(stage + 1)) {
-@@ -5118,10 +5204,23 @@ tu_compile_shaders(struct tu_device *device,
+@@ -5118,10 +5227,13 @@ tu_compile_shaders(struct tu_device *device,
  
     ralloc_free(mem_ctx);
  
-+   if (f7_compile_log_on()) {
-+      const long long ms = (long long) ((os_time_get_nano() - f7_t0) / 1000000);
-+      if (f7_rq || ms >= 1000)
-+         tu_f7_mem_log("compile end: %s module %s%s compiled in %lld ms",
-+                       f7_stage, f7_hex,
-+                       f7_rq ? " (ray queries)" : "", ms);
-+   }
++   tu_f7_compile_end(&f7c, VK_SUCCESS);
 +
     return VK_SUCCESS;
  
  fail:
     ralloc_free(mem_ctx);
-+   if (f7_compile_log_on())
-+      tu_f7_mem_log("compile failed: %s module %s%s after %lld ms (VkResult %d)",
-+                    f7_stage, f7_hex, f7_rq ? " (ray queries)" : "",
-+                    (long long) ((os_time_get_nano() - f7_t0) / 1000000),
-+                    (int) result);
++   tu_f7_compile_end(&f7c, result);
  
     for (mesa_shader_stage stage = MESA_SHADER_VERTEX;
          stage < MESA_SHADER_MESH_STAGES;
+diff --git a/src/freedreno/vulkan/tu_shader.h b/src/freedreno/vulkan/tu_shader.h
+index 03f8f12..b35e8c8 100644
+--- a/src/freedreno/vulkan/tu_shader.h
++++ b/src/freedreno/vulkan/tu_shader.h
+@@ -163,6 +163,26 @@ tu_f7_pipeline_cache_verdict(struct tu_device *dev,
+                              const struct tu_shader *shader,
+                              int source, int64_t ns);
+ 
++/* F7 (kit/turnip patch 0015): a "compile start:" line when a stage's SPIR-V
++ * declares RayQueryKHR, and a "compile end:" / "compile failed:" line with
++ * the time for those and for any compile of 1 s or more, for graphics and
++ * compute pipelines alike (TU_F7_COMPILE_LOG=0 for none).
++ */
++struct tu_f7_compile {
++   int64_t t0;
++   bool rq;
++   char hex[17];
++   const char *stage;
++};
++
++void
++tu_f7_compile_begin(struct tu_f7_compile *c,
++                    const VkPipelineShaderStageCreateInfo *const *stage_infos,
++                    unsigned count);
++
++void
++tu_f7_compile_end(const struct tu_f7_compile *c, VkResult result);
++
+ struct tu_shader_key {
+    unsigned multiview_mask;
+    uint16_t read_only_input_attachments;
 -- 
 2.43.0
 
