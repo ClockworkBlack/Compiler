@@ -1,25 +1,69 @@
-From 8ca65eae8e9a4de4f0c6999a0d6f7c68734abf51 Mon Sep 17 00:00:00 2001
+From a2e41c56f36faa2658793c1dcc50ee5e7f9af590 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 05:06:42 +0000
-Subject: [PATCH] f7cpu, host, stall: once a minute, the busiest threads' CPU
- time per frame and the frame interval; LARP_F7_THREAD_CPU=0 turns it off (F7,
- f7.31)
+Subject: [PATCH] f7cpu, host, stall, barriers: once a minute, the busiest
+ threads' CPU time per frame and the host barriers a frame by origin;
+ LARP_F7_THREAD_CPU=0 turns it off (F7, f7.31)
 
 ---
- crates/larp-gpu/src/f7cpu.rs             | 194 +++++++++++++++++++++++
+ crates/larp-gpu/src/barriers.rs          |  11 +
+ crates/larp-gpu/src/f7cpu.rs             | 290 +++++++++++++++++++++++
  crates/larp-gpu/src/host.rs              |   2 +
  crates/larp-gpu/src/lib.rs               |   2 +
  crates/larp-gpu/src/pipeline/manifest.rs |   3 +
  crates/larp-gpu/src/stall.rs             |   2 +-
- 5 files changed, 202 insertions(+), 1 deletion(-)
+ 6 files changed, 309 insertions(+), 1 deletion(-)
  create mode 100644 crates/larp-gpu/src/f7cpu.rs
 
+diff --git a/crates/larp-gpu/src/barriers.rs b/crates/larp-gpu/src/barriers.rs
+index 5ec20b0..7044541 100644
+--- a/crates/larp-gpu/src/barriers.rs
++++ b/crates/larp-gpu/src/barriers.rs
+@@ -1342,6 +1342,13 @@ pub(crate) fn wait(list: &HostList, wait: Wait) {
+     crate::passes::by(wait.site());
+     list.note_gpu_barrier_work();
+     list.bump_indirect_epoch();
++    crate::f7cpu::barrier(match wait {
++        Wait::CopyBefore => crate::f7cpu::Barrier::CopyBefore,
++        Wait::CopyBetween => crate::f7cpu::Barrier::CopyBetween,
++        Wait::CopyAfter => crate::f7cpu::Barrier::CopyAfter,
++        #[cfg(feature = "diagnostics")]
++        Wait::Dump => crate::f7cpu::Barrier::Other,
++    });
+     record(&list.list7, &[wait.global()], &[]);
+ }
+ 
+@@ -1611,6 +1618,8 @@ pub(crate) fn title_groups(list: &HostList, count: u32, groups: *const u8) -> bo
+             }
+             list.bump_indirect_epoch();
+             if read.zeroed.is_empty() {
++                // F7 (f7.31): counted for the minute line (`crate::f7cpu`).
++                crate::f7cpu::title_barrier(read.kept.len(), read.textures.len());
+                 record(&list.list7, &read.kept, &read.textures);
+             } else {
+                 zero_textures(list, read);
+@@ -1836,6 +1845,7 @@ pub(crate) fn sync_wait(list: &HostList) {
+     crate::passes::by(stats::SITE_SYNC);
+     list.note_barriers(&[FULL], &[]);
+     list.bump_indirect_epoch();
++    crate::f7cpu::barrier(crate::f7cpu::Barrier::TitleWait);
+     record(&list.list7, &[FULL], &[]);
+     #[cfg(feature = "diagnostics")]
+     recorded(list, stats::SITE_SYNC);
+@@ -1843,6 +1853,7 @@ pub(crate) fn sync_wait(list: &HostList) {
+ 
+ /// The title's wait for earlier work as [`sync_wait`] records it.
+ pub(crate) fn sync_on(list: &ID3D12GraphicsCommandList7) {
++    crate::f7cpu::barrier(crate::f7cpu::Barrier::TitleWaitAgain);
+     record(list, &[FULL], &[]);
+ }
+ 
 diff --git a/crates/larp-gpu/src/f7cpu.rs b/crates/larp-gpu/src/f7cpu.rs
 new file mode 100644
-index 0000000..0bb6fc9
+index 0000000..193e924
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7cpu.rs
-@@ -0,0 +1,194 @@
+@@ -0,0 +1,290 @@
 +//! F7 (f7.31 thread CPU): once a minute, where the processors' time went
 +//! by thread, per frame. On unless `LARP_F7_THREAD_CPU=0`.
 +//!
@@ -40,6 +84,17 @@ index 0000000..0bb6fc9
 +//! (`GetThreadDescription`), its time per frame and its share of one
 +//! processor ([`line`]). One reading costs a thread snapshot and an open,
 +//! a query and a close per thread: once a minute.
++//!
++//! A second line, from the same reading, says the host barriers recorded a
++//! frame by where they come from ([`Barrier`], [`barrier_line`]): the
++//! title's barrier calls (with their global and texture entries), its
++//! waits for earlier work (pipeline sync 0x420, each a global barrier that
++//! waits for everything before it) and those repeated in a submission's
++//! prelude, and the layer's own waits around a copy on the card, of which
++//! the one before waits for everything before it as well. A global barrier
++//! of all to all empties the card's pipe on a tiler, so these say how many
++//! times a frame the card drains, and whose doing each is. One relaxed
++//! add per barrier call.
 +
 +use std::sync::Mutex;
 +use std::sync::atomic::{AtomicU64, Ordering};
@@ -58,9 +113,74 @@ index 0000000..0bb6fc9
 +    at: Instant,
 +    frames: u64,
 +    threads: Vec<(u32, u64)>,
++    barriers: [u64; 9],
 +}
 +
 +static LAST: Mutex<Option<Reading>> = Mutex::new(None);
++
++/// F7 (f7.31): where a host barrier comes from, for [`barrier`].
++#[derive(Clone, Copy)]
++pub(crate) enum Barrier {
++    /// The title's wait for earlier work (pipeline sync 0x420).
++    TitleWait,
++    /// The same wait, recorded again in a submission's prelude.
++    TitleWaitAgain,
++    /// The layer's wait before a copy on the card (waits for all before).
++    CopyBefore,
++    /// Between the two copies through a list buffer.
++    CopyBetween,
++    /// After a copy on the card.
++    CopyAfter,
++    /// Any other wait of the layer's.
++    #[allow(dead_code)]
++    Other,
++}
++
++/// F7 (f7.31): barrier counts since the start: the title's calls, their
++/// global and texture entries, then one per [`Barrier`].
++static BARRIERS: [AtomicU64; 9] = [const { AtomicU64::new(0) }; 9];
++const TITLE_CALLS: usize = 0;
++const TITLE_GLOBALS: usize = 1;
++const TITLE_TEXTURES: usize = 2;
++
++/// F7 (f7.31): a barrier call of the title's with `globals` global and
++/// `textures` texture entries is recorded on the host.
++pub(crate) fn title_barrier(globals: usize, textures: usize) {
++    BARRIERS[TITLE_CALLS].fetch_add(1, Ordering::Relaxed);
++    BARRIERS[TITLE_GLOBALS].fetch_add(globals as u64, Ordering::Relaxed);
++    BARRIERS[TITLE_TEXTURES].fetch_add(textures as u64, Ordering::Relaxed);
++}
++
++/// F7 (f7.31): a host barrier of the kind `kind` is recorded.
++pub(crate) fn barrier(kind: Barrier) {
++    BARRIERS[3 + kind as usize].fetch_add(1, Ordering::Relaxed);
++}
++
++fn barrier_counts() -> [u64; 9] {
++    std::array::from_fn(|i| BARRIERS[i].load(Ordering::Relaxed))
++}
++
++/// F7 (f7.31): the barrier line from the counts `before` and `now`, over
++/// `frames` frames.
++fn barrier_line(frames: u64, before: &[u64; 9], now: &[u64; 9]) -> String {
++    let per = frames.max(1) as f64;
++    let d = |i: usize| now[i].saturating_sub(before[i]) as f64 / per;
++    format!(
++        "barriers (f7.31): a frame, over {frames} frames: the title's barrier calls {:.0} ({:.0} global entries, {:.0} \
++         texture entries); its waits for all earlier work (sync 0x420) {:.0}, again in preludes {:.0}; the layer's own \
++         waits around copies on the card: before (waits for all earlier work) {:.0}, between {:.0}, after {:.0}, other \
++         {:.0}",
++        d(TITLE_CALLS),
++        d(TITLE_GLOBALS),
++        d(TITLE_TEXTURES),
++        d(3 + Barrier::TitleWait as usize),
++        d(3 + Barrier::TitleWaitAgain as usize),
++        d(3 + Barrier::CopyBefore as usize),
++        d(3 + Barrier::CopyBetween as usize),
++        d(3 + Barrier::CopyAfter as usize),
++        d(3 + Barrier::Other as usize),
++    )
++}
 +
 +/// `LARP_F7_THREAD_CPU` as `asked`: off only for `0`, `off`, `false` or `no`.
 +fn on_from(asked: Option<&str>) -> bool {
@@ -98,9 +218,11 @@ index 0000000..0bb6fc9
 +                &crate::stall::name_of,
 +            );
 +            tracing::info!("{text}");
-+            *last = Some(Reading { at: now, frames, threads });
++            let barriers = barrier_counts();
++            tracing::info!("{}", barrier_line(frames.saturating_sub(before.frames), &before.barriers, &barriers));
++            *last = Some(Reading { at: now, frames, threads, barriers });
 +        }
-+        None => *last = Some(Reading { at: now, frames, threads: threads() }),
++        None => *last = Some(Reading { at: now, frames, threads: threads(), barriers: barrier_counts() }),
 +    }
 +}
 +
@@ -194,6 +316,24 @@ index 0000000..0bb6fc9
 +        for on in [None, Some(""), Some("1"), Some("yes")] {
 +            assert!(on_from(on), "{on:?}");
 +        }
++    }
++
++    #[test]
++    fn f731_the_barrier_line_counts_a_frame() {
++        let before = [0u64; 9];
++        let mut now = [0u64; 9];
++        now[TITLE_CALLS] = 300;
++        now[TITLE_GLOBALS] = 600;
++        now[TITLE_TEXTURES] = 30;
++        now[3 + Barrier::TitleWait as usize] = 90;
++        now[3 + Barrier::CopyBefore as usize] = 1500;
++        now[3 + Barrier::CopyAfter as usize] = 1500;
++        let text = barrier_line(3, &before, &now);
++        assert!(text.starts_with("barriers (f7.31): a frame, over 3 frames: the title's barrier calls 100 (200 global entries, 10 texture"), "{text}");
++        assert!(text.contains("(sync 0x420) 30, again in preludes 0;"), "{text}");
++        assert!(text.contains("before (waits for all earlier work) 500, between 0, after 500, other 0"), "{text}");
++        // No frames: per frame as one.
++        assert!(barrier_line(0, &before, &now).contains("calls 300"));
 +    }
 +
 +    #[test]
