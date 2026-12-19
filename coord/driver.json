@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T22:40Z",
+ "updated": "2026-12-19T22:39Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -840,7 +840,7 @@
     "MRD140"
    ],
    "expect": "The census at the heat haze's own dispatch shows whether its input already holds the per-channel spikes (red up to 1,269, blue 256 against green 2.9 at the downsample) or whether it makes them; that names the pass to chase next. Wrong if the spikes vanish at that point: then they are made after it",
-   "next": "mods: a profile 'census-haze' = f741-warmup + the two variables; driver checks and sends it"
+   "next": "Profile published (Codebreakers 02e68639), checked: differs from f741-warmup only in the two census variables; sent to the owner 22:39"
   }
  ]
 }
