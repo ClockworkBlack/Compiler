@@ -1,4 +1,4 @@
-From bec99ff391c54355720f139450e3163f95766517 Mon Sep 17 00:00:00 2001
+From 922e65106b39d89fde2a7dbc6d12823aaa0c3cc5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 20:05:41 +0000
 Subject: [PATCH] runner f7.41: float twins (LARP_F7_FLOAT_TWINS) with a start
@@ -18,15 +18,15 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
 ---
  crates/larp-gpu/src/copystat.rs          |   1 +
  crates/larp-gpu/src/device.rs            |   2 +
- crates/larp-gpu/src/draw.rs              |  66 ++++-
+ crates/larp-gpu/src/draw.rs              |  81 +++++-
  crates/larp-gpu/src/f7phases.rs          |  10 +-
- crates/larp-gpu/src/f7twins.rs           | 306 +++++++++++++++++++++++
- crates/larp-gpu/src/f7twins/pure.rs      | 160 ++++++++++++
+ crates/larp-gpu/src/f7twins.rs           | 321 +++++++++++++++++++++++
+ crates/larp-gpu/src/f7twins/pure.rs      | 162 ++++++++++++
  crates/larp-gpu/src/formatviews.rs       |   8 +
  crates/larp-gpu/src/lib.rs               |   1 +
  crates/larp-gpu/src/pipeline/host.rs     |  24 ++
  crates/larp-gpu/src/pipeline/manifest.rs |   4 +
- 10 files changed, 578 insertions(+), 4 deletions(-)
+ 10 files changed, 608 insertions(+), 6 deletions(-)
  create mode 100644 crates/larp-gpu/src/f7twins.rs
  create mode 100644 crates/larp-gpu/src/f7twins/pure.rs
 
@@ -56,7 +56,7 @@ index d11f02c..482469d 100644
          tracing::warn!(
              version = format_args!("{version:#x}"),
 diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
-index 9b1e453..2399e87 100644
+index 9b1e453..16f64a7 100644
 --- a/crates/larp-gpu/src/draw.rs
 +++ b/crates/larp-gpu/src/draw.rs
 @@ -1273,6 +1273,11 @@ struct Built {
@@ -93,11 +93,13 @@ index 9b1e453..2399e87 100644
              );
              // Extract standing-list metadata directly from `built` before
              // putting it back, avoiding a redundant third `built_ref` lookup.
-@@ -8548,6 +8557,16 @@ impl State {
+@@ -8548,6 +8557,18 @@ impl State {
              if stood.is_some() && !table_plan.half_dwords.is_empty() {
                  half_twins(heap, &self.live, table, &table_plan.half_dwords, persistent.then_some(snapshot.halves.as_slice()), twins);
              }
-+            // F7 (f7.41): the float places' integer views, shown their twins.
++            // F7 (f7.41): the float places' integer views, shown their twins
++            // (after the half places' in `twins`).
++            let half_count = twins.len();
 +            if stood.is_some() && floats_now {
 +                let before = twins.len();
 +                let records = persistent.then(|| snapshot.halves.get(table_plan.half_dwords.len()..).unwrap_or_default());
@@ -110,7 +112,30 @@ index 9b1e453..2399e87 100644
              viewed.clear();
              // Plan::of grows slot_bits only when it sets a bit.
              let takes_slots = stood.is_some()
-@@ -10883,6 +10902,51 @@ fn half_twins(
+@@ -8594,11 +8615,20 @@ impl State {
+                 if !twins.is_empty() {
+                     crate::halves::add(crate::halves::N::Fresh, 1);
+                 }
+-                for ((k, view, twin), &kind) in twins.iter().zip(kinds.iter()) {
++                for (i, ((k, view, twin), &kind)) in twins.iter().zip(kinds.iter()).enumerate() {
+                     let Some(kind) = kind else {
+                         continue;
+                     };
+-                    let word = self.twin_entry(list, host, heap_key, view, twin, kind)?;
++                    // F7 (f7.41): a float twin with no single slot free keeps
++                    // the title's own entry (the draw is not dropped for it).
++                    let word = if i < half_count {
++                        self.twin_entry(list, host, heap_key, view, twin, kind)?
++                    } else if let Some(word) = self.twin_entry(list, host, heap_key, view, twin, kind) {
++                        word
++                    } else {
++                        crate::f7twins::no_slot();
++                        continue;
++                    };
+                     if let Some(w) = words.get_mut(start + *k as usize) {
+                         *w = word;
+                     }
+@@ -10883,6 +10913,51 @@ fn half_twins(
      }
  }
  
@@ -207,10 +232,10 @@ index f3d9b85..b788fcc 100644
          }
 diff --git a/crates/larp-gpu/src/f7twins.rs b/crates/larp-gpu/src/f7twins.rs
 new file mode 100644
-index 0000000..1c526d5
+index 0000000..23460be
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7twins.rs
-@@ -0,0 +1,306 @@
+@@ -0,0 +1,321 @@
 +//! F7 (f7.41 float twins). Turnip takes a typed access's type from the
 +//! program's declaration, so a place a program declares as float, bound to
 +//! a 32-bit integer view (`R32_UINT`, `R32G32_SINT`...), is read and written
@@ -259,17 +284,26 @@ index 0000000..1c526d5
 +    })
 +}
 +
++/// The mode in force, once the start self-test has run ([`mode`]).
++static MODE: OnceLock<Mode> = OnceLock::new();
++
 +/// Whether host textures of an integer format are made castable to their twin
-+/// (`crate::formatviews::casts_for`): as asked, before the self-test (castability alone
-+/// changes no value).
-+pub(crate) fn textures_asked() -> bool {
-+    asked() == Mode::All
++/// (`crate::formatviews::casts_for`): only once the self-test passed with textures asked
++/// for. The cast holds for the texture's life, whatever the phase: a title's own float view
++/// of the same family is then made in float, as asked, where before it was made in the
++/// texture's integer format.
++pub(crate) fn textures_on() -> bool {
++    MODE.get() == Some(&Mode::All)
++}
++
++/// A float twin found no single slot free: the title's entry was kept.
++pub(crate) fn no_slot() {
++    COUNTS[NO_SLOT].fetch_add(1, Relaxed);
 +}
 +
 +/// The mode in force: as asked, once the start self-test passed (it runs at the first call
 +/// with the host device made). Off before that.
 +pub(crate) fn mode() -> Mode {
-+    static MODE: OnceLock<Mode> = OnceLock::new();
 +    if let Some(&mode) = MODE.get() {
 +        return mode;
 +    }
@@ -300,25 +334,29 @@ index 0000000..1c526d5
 +/// Counts since the start: places looked at, twins made (buffers, textures), and places whose
 +/// view was an integer one with no twin (another layout, or a texture view in the resource's
 +/// own format).
-+static COUNTS: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
++static COUNTS: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
 +const LOOKED: usize = 0;
 +const BUFFER_TWINS: usize = 1;
 +const TEXTURE_TWINS: usize = 2;
 +const UNTWINNED: usize = 3;
++const NO_SLOT: usize = 4;
 +
 +/// The twin of `view`, an integer view at a place declared float, or `None` (not a typed view,
 +/// not a 32-bit integer format, or a texture view with `=buffers`).
 +pub(crate) fn looked(view: Option<&View>) -> Option<View> {
 +    COUNTS[LOOKED].fetch_add(1, Relaxed);
 +    let view = view?;
-+    let (desc, buffer) = match view {
-+        View::Shader(_, Some(desc)) | View::Unordered(_, _, Some(desc)) => (desc.as_slice(), desc[1] == 1),
-+        View::Placed(_, resource, desc) => (desc.as_slice(), resource[0] == 1),
++    let (desc, buffer, unordered) = match view {
++        View::Shader(_, Some(desc)) => (desc.as_slice(), desc[1] == 1, false),
++        View::Unordered(_, _, Some(desc)) => (desc.as_slice(), desc[1] == 1, true),
++        View::Placed(unordered, resource, desc) => (desc.as_slice(), resource[0] == 1 && desc[1] == 1, *unordered),
 +        _ => return None,
 +    };
 +    let format = desc[0];
 +    let twin = twin_format(format)?;
-+    if !buffer && mode() != Mode::All {
++    // A texture's unordered view is made in the texture's own format
++    // (`descriptor::host`'s unordered path takes no casts): no twin there.
++    if !buffer && (mode() != Mode::All || unordered) {
 +        COUNTS[UNTWINNED].fetch_add(1, Relaxed);
 +        return None;
 +    }
@@ -351,7 +389,7 @@ index 0000000..1c526d5
 +/// The minute's line (`crate::f7viewclass` minute report), when twins are on.
 +pub(crate) fn minute_line() -> Option<String> {
 +    (mode() != Mode::Off).then(|| {
-+        pure::minute_line([0, 1, 2, 3].map(|i| COUNTS[i].load(Relaxed)), crate::f7phases::on(crate::f7phases::Lever::Twins))
++        pure::minute_line([0, 1, 2, 3, 4].map(|i| COUNTS[i].load(Relaxed)), crate::f7phases::on(crate::f7phases::Lever::Twins))
 +    })
 +}
 +
@@ -503,10 +541,12 @@ index 0000000..1c526d5
 +        let event = CreateEventW(None, false, false, None).map_err(e("its event"))?;
 +        fence.SetEventOnCompletion(1, event).map_err(e("its wait"))?;
 +        let waited = WaitForSingleObject(event, 5_000);
-+        let _ = CloseHandle(event);
 +        if waited.0 != 0 || fence.GetCompletedValue() < 1 {
++            // The card may still use them: they are kept for the run, never freed.
++            std::mem::forget((queue, allocator, list, fence, heap, root, pipeline, upload, source, stored, raw, back));
 +            return Err("its work did not finish in 5 s".to_owned());
 +        }
++        let _ = CloseHandle(event);
 +        let mut data = std::ptr::null_mut();
 +        back.Map(0, Some(&D3D12_RANGE { Begin: 0, End: 512 }), Some(&mut data)).map_err(e("its read-back"))?;
 +        if data.is_null() {
@@ -519,10 +559,10 @@ index 0000000..1c526d5
 +}
 diff --git a/crates/larp-gpu/src/f7twins/pure.rs b/crates/larp-gpu/src/f7twins/pure.rs
 new file mode 100644
-index 0000000..f11c7c0
+index 0000000..a351232
 --- /dev/null
 +++ b/crates/larp-gpu/src/f7twins/pure.rs
-@@ -0,0 +1,160 @@
+@@ -0,0 +1,162 @@
 +//! The float twins' pure parts (`crate::f7twins`): the switch, the twin formats, the self-test's
 +//! program and verdict, and the lines.
 +
@@ -623,14 +663,16 @@ index 0000000..f11c7c0
 +
 +/// The minute's line: places looked at, twins made (buffers, textures), integer views left as
 +/// they are, and whether the phase now has the lever.
-+pub(crate) fn minute_line(counts: [u64; 4], lever_on: bool) -> String {
++pub(crate) fn minute_line(counts: [u64; 5], lever_on: bool) -> String {
 +    format!(
 +        "float twins (LARP_F7_FLOAT_TWINS) since the start: {} float places' views looked at, {} shown a buffer twin, \
-+         {} a texture twin, {} integer views left as they are; now {}",
++         {} a texture twin, {} integer views left as they are, {} twins with no slot free (the title's entry kept); \
++         now {}",
 +        counts[0],
 +        counts[1],
 +        counts[2],
 +        counts[3],
++        counts[4],
 +        if lever_on { "on" } else { "off (this phase)" }
 +    )
 +}
@@ -680,11 +722,11 @@ index 0000000..f11c7c0
 +        assert!(start_line(Mode::All, false).contains("no relaxed format casting"));
 +        assert!(start_line(Mode::Buffers, true).contains("buffer views only"));
 +        assert!(failed_line("read 3").contains("OFF for this run"));
-+        assert!(minute_line([5, 2, 1, 1], false).ends_with("off (this phase)"));
++        assert!(minute_line([5, 2, 1, 1, 0], false).ends_with("off (this phase)"));
 +    }
 +}
 diff --git a/crates/larp-gpu/src/formatviews.rs b/crates/larp-gpu/src/formatviews.rs
-index 363660c..7d93441 100644
+index 363660c..3c4d81f 100644
 --- a/crates/larp-gpu/src/formatviews.rs
 +++ b/crates/larp-gpu/src/formatviews.rs
 @@ -59,6 +59,14 @@ pub(crate) fn casts_for(format: u32, flags: u32, samples: u32, title: &[u32]) ->
@@ -693,7 +735,7 @@ index 363660c..7d93441 100644
      };
 +    // F7 (f7.41): a texture of a 32-bit integer format, made castable to
 +    // its float twin (`crate::f7twins`), shader-written or not.
-+    if flags & DEPTH == 0 && samples <= 1 && crate::f7twins::textures_asked()
++    if flags & DEPTH == 0 && samples <= 1 && crate::f7twins::textures_on()
 +        && let Some(twin) = crate::f7twins::twin_format(format)
 +        && !casts.contains(&twin)
 +    {
