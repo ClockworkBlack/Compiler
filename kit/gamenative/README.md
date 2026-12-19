@@ -136,6 +136,17 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## VKD3D-Proton build 10, an override of only the programs named, version 1.4.31: patch 0116 (19 Dec 2026)
+
+**Why.** The colour work's next test swaps one of the title's programs for a changed copy. VKD3D-Proton's own `VKD3D_SHADER_OVERRIDE` makes every program translate again, as the stock dump did (the 405 s hold and the crash at world entry of 19 Dec). VKD3D-Proton build 10 (`kit/vkd3d`, run 44) takes a file for only the programs named in a folder. Without this patch the app puts build 9 back at every start.
+
+**What changes.**
+- The app's VKD3D-Proton for the F7 runner set-ups is now `3.2-f7host10` (`f7-vkd3d-v3.2-f7host10-9330-run44`: x64 SHA-256 `bc5680ad…e330`, ARM64X `661ff702…b13`), labelled **F7 build 10**. It carries build 5's `vkd3d_build`, and its `d3d12core.dll` (x64 `439b2fe6…`, ARM64X's `syswow64` copy `0031d498…`) is keyed as build 5's, so the pipelines stay.
+- The environment editor describes `VKD3D_F7_OVERRIDE_DIR` (a folder of `<16-hex hash>.spv` files, e.g. `D:\F7\override`, which is Download/F7/override) and `VKD3D_F7_OVERRIDE_HASHES` (optional: only those hashes).
+- Build 10 keeps build 9's named dump.
+
+**Checked.** 0116 sits on 0115 (1.4.30), versionCode 60. 74 of 74 tests pass in F7GraphicsRulesTest, F7GamescopeRulesTest (new: `build10KeepsThePipelines`) and F7GameModeRulesTest, compiled with the rule files they use. Build 10's two packages were checked against the release's `SHA256SUMS`; each `d3d12core.dll` holds `F7: build 3.2-f7host10` and `VKD3D_F7_OVERRIDE_DIR`, and the x64 one carries build 5's number. Nothing has run on the phone.
+
 ## VKD3D-Proton build 9, a dump of only the programs named, version 1.4.30: patch 0115 (19 Dec 2026)
 
 **Why.** The speckle work needs the SPIR-V of a few of the title's programs. `VKD3D_SHADER_DUMP_PATH` dumps every program and translates every one again. In the 03:06 UTC run of 19 Dec that made pipeline creation about 200 times slower, and the title crashed at world entry (the gpu session's reading) [F7]. VKD3D-Proton build 9 (`kit/vkd3d`, run 41) dumps only the programs named. Without this patch the app puts build 7 back at every start, so build 9 could not be used.
