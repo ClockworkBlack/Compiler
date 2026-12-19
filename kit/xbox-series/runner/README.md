@@ -498,11 +498,11 @@ On this phone's tiled GPU, a wait for all earlier work drains the GPU. The gpu s
 
 The colour census of 19 Dec counted thousands of texels brighter than 1,000 a frame in the output of the reflections' spatial filter [F7], and the run with the missed-ray path changed (f7.29) left that count as it was [F7]: the bad values come from the lit-surface path, not from rays that miss. A temporal pass then reads last frame's picture, so one bad texel stays and spreads: the speckle and the neon blotches. The gpu session's fix replaces one program at a time with a hand-made copy, through the driver's override folder; that needs each program captured and rebuilt off the phone.
 
-From f7.32, `LARP_F7_STORE_GUARD` lists programs by their 16-digit hash (the same names the runner logs). For each one, the runner's own translation makes every float value the program writes to a texture or a typed buffer safe before it is written:
+From f7.32, `LARP_F7_STORE_GUARD` lists programs by their 16-digit hash (the same names the runner logs). For each one, the runner's own translation makes every float value the program writes safe before it is written: to a texture or a typed buffer (compute programs), and to its colour targets (pixel programs):
 - a value that is not a number, or infinite, becomes 0;
 - every value is held between minus the cap and the cap (64 unless an entry says otherwise);
 - with `:pos`, the first three channels (red, green, blue) are held at 0 or more.
 
 Form: `LARP_F7_STORE_GUARD=<hash>[:<cap>[:pos]],<hash>...`, for example `<hash>:64:pos`. Integer and raw stores are left alone, as their values are bits, not colours, so name only programs that write colour or light. Each named program is translated again once, at the next start that reaches it; every other program is as it was. A program that has a replacement in the override or `shader_replace` folders runs the replacement, and the log warns that the guard does not reach it. At the start the log says what the variable holds, or warns and turns it off when an entry is wrong, and it says once for each guarded program that it is guarded.
 
-The translator's source list changed (it now holds two files it missed), so the first start on f7.32 translates every program again: a warm-up run, not a test. Untested on the phone.
+The translator changed, and its source list now holds two files it missed, so the first start on f7.32 translates every program again and rebuilds the warm start: a warm-up run, not a test. Setting or changing `LARP_F7_STORE_GUARD` does the same once (the warm start is keyed on it, as on `LARP_F7_UINT_PLACES`), so set the list on the warm-up run and keep it for the test runs. Untested on the phone.

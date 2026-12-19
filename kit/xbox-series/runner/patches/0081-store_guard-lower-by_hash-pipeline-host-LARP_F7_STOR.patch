@@ -1,19 +1,19 @@
-From a35d5184a43c7429a6888ef5c28a0c0842a568c2 Mon Sep 17 00:00:00 2001
+From f4557fce1bbb6e17815152bf4109f44a139623c3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 05:45:39 +0000
 Subject: [PATCH] store_guard, lower, by_hash, pipeline host:
- LARP_F7_STORE_GUARD makes named programs' float typed stores finite and
- capped (F7, f7.32)
+ LARP_F7_STORE_GUARD makes named programs' float texture, typed buffer and
+ colour target stores finite and capped (F7, f7.32)
 
 ---
  crates/larp-gpu/src/host.rs                |   1 +
  crates/larp-gpu/src/pipeline/host.rs       |  81 +++++++++++++
  crates/larp-shader/src/emit/by_hash.rs     |  13 ++-
- crates/larp-shader/src/emit/lower.rs       |  71 +++++++++++-
+ crates/larp-shader/src/emit/lower.rs       |  98 +++++++++++++++-
  crates/larp-shader/src/emit/mod.rs         |   2 +
- crates/larp-shader/src/emit/store_guard.rs | 129 +++++++++++++++++++++
+ crates/larp-shader/src/emit/store_guard.rs | 130 +++++++++++++++++++++
  crates/larp-shader/src/lib.rs              |   5 +-
- 7 files changed, 297 insertions(+), 5 deletions(-)
+ 7 files changed, 325 insertions(+), 5 deletions(-)
  create mode 100644 crates/larp-shader/src/emit/store_guard.rs
 
 diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
@@ -180,10 +180,10 @@ index a96668c..51d62aa 100644
  }
  
 diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
-index 622c9d5..051a097 100644
+index 622c9d5..f18fdc9 100644
 --- a/crates/larp-shader/src/emit/lower.rs
 +++ b/crates/larp-shader/src/emit/lower.rs
-@@ -8996,6 +8996,34 @@ impl<'a> Lower<'a> {
+@@ -8996,6 +8996,35 @@ impl<'a> Lower<'a> {
          mine
      }
  
@@ -193,32 +193,33 @@ index 622c9d5..051a097 100644
 +    /// (`FMin`) and to `-cap`, or 0 for channels 0 to 2 with `pos` (`FMax`). Unchanged where
 +    /// it is not named.
 +    fn guard_stores(&mut self, vals: Vec<V>) -> Vec<V> {
++        vals.into_iter().enumerate().map(|(k, v)| self.guard_store(v, k as u8)).collect()
++    }
++
++    /// F7 (f7.32): [`Self::guard_stores`] of one float value `v`, channel `k` (0 to 3) of what
++    /// is stored: unchanged where the program is not named.
++    fn guard_store(&mut self, v: V, k: u8) -> V {
 +        let Some(g) = super::by_hash::current_lowering().store_guard else {
-+            return vals;
++            return v;
 +        };
 +        let c = self.cur;
 +        let (f32t, i1) = (self.s.t.f32, self.s.t.i1);
 +        let zero = self.s.m.f32(0f32.to_bits());
 +        let cap = self.s.m.f32(g.cap_bits);
 +        let low = self.s.m.f32((-g.cap()).to_bits());
-+        vals.into_iter()
-+            .enumerate()
-+            .map(|(k, v)| {
-+                // `dx.op.isSpecialFloat`: IsFinite is 10.
-+                let finite = self.s.op(c, "isSpecialFloat.f32", Attr::ReadNone, i1, 10, &[v]);
-+                let v = self.s.m.select(c, finite, v, zero);
-+                // `dx.op.binary`: FMin 36, FMax 35.
-+                let v = self.s.op(c, "binary.f32", Attr::ReadNone, f32t, 36, &[v, cap]);
-+                let floor = if g.pos && k < 3 { zero } else { low };
-+                self.s.op(c, "binary.f32", Attr::ReadNone, f32t, 35, &[v, floor])
-+            })
-+            .collect()
++        // `dx.op.isSpecialFloat`: IsFinite is 10.
++        let finite = self.s.op(c, "isSpecialFloat.f32", Attr::ReadNone, i1, 10, &[v]);
++        let v = self.s.m.select(c, finite, v, zero);
++        // `dx.op.binary`: FMin 36, FMax 35.
++        let v = self.s.op(c, "binary.f32", Attr::ReadNone, f32t, 36, &[v, cap]);
++        let floor = if g.pos && k < 3 { zero } else { low };
++        self.s.op(c, "binary.f32", Attr::ReadNone, f32t, 35, &[v, floor])
 +    }
 +
      /// The float value of a register value.
      fn float_of(&mut self, v: Value) -> Result<V, Why> {
          if let Some(&f) = self.floats.get(&v) {
-@@ -15155,6 +15183,8 @@ impl<'a> Lower<'a> {
+@@ -15155,6 +15184,8 @@ impl<'a> Lower<'a> {
                      self.float_of(v)?
                  });
              }
@@ -227,7 +228,7 @@ index 622c9d5..051a097 100644
              let h = self.handle(site, src, false, props)?;
              let at = self.begin_guarded(guard);
              let mut args = vec![h];
-@@ -16377,9 +16407,9 @@ impl<'a> Lower<'a> {
+@@ -16377,9 +16408,9 @@ impl<'a> Lower<'a> {
                  } else {
                      args.push(self.handle(site, src, false, (10 | u, 0x409))?);
                      args.extend([index.unwrap_or(self.s.m.i32(0)), iu]);
@@ -240,7 +241,21 @@ index 622c9d5..051a097 100644
                      (69, "bufferStore.f32")
                  }
              } else {
-@@ -18374,6 +18404,41 @@ mod int_image_load_tests {
+@@ -16775,6 +16806,13 @@ impl<'a> Lower<'a> {
+             } else {
+                 x
+             };
++            // F7 (f7.32, `LARP_F7_STORE_GUARD`): a named pixel program's float colour outputs
++            // made finite and capped, as its texture stores are.
++            let x = if self.s.pixel && matches!(e.target, Target::Color(_)) && suffix == ".f32" {
++                self.guard_store(x, col)
++            } else {
++                x
++            };
+             let mut args = vec![
+                 self.s.m.i32(id as u32),
+                 self.s.m.i32(0),
+@@ -18374,6 +18412,60 @@ mod int_image_load_tests {
          assert_ne!(uint.dxil, float.dxil);
      }
  
@@ -279,6 +294,25 @@ index 622c9d5..051a097 100644
 +        assert_eq!(uint.dxil, uint_guarded.dxil);
 +    }
 +
++    #[test]
++    fn f732_a_guarded_pixel_program_s_colour_outputs_are_made_finite_and_capped() {
++        // F7 (f7.32): a named pixel program's float colour export (`exp mrt0`) goes through the
++        // guard too; without the guard its DXIL is as it was, and `pos` is another translation.
++        let lower = |guard| {
++            let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
++                store_guard: guard,
++                ..Default::default()
++            });
++            lower_user_data_ps(false)
++        };
++        let guard = super::super::store_guard::Guard { cap_bits: 64f32.to_bits(), pos: false };
++        let plain = lower(None);
++        assert_eq!(plain.dxil, lower_user_data_ps(false).dxil);
++        let guarded = lower(Some(guard));
++        assert!(guarded.dxil.len() > plain.dxil.len());
++        assert_ne!(lower(Some(super::super::store_guard::Guard { pos: true, ..guard })).dxil, guarded.dxil);
++    }
++
      #[test]
      fn f720_a_listed_place_leaves_d16_accesses_alone() {
          // `buffer_load_format_d16_x` at a listed place: lowered as without the list (here
@@ -297,13 +331,14 @@ index 65040fc..68ef4b3 100644
  pub mod host;
 diff --git a/crates/larp-shader/src/emit/store_guard.rs b/crates/larp-shader/src/emit/store_guard.rs
 new file mode 100644
-index 0000000..cc25672
+index 0000000..e244b9a
 --- /dev/null
 +++ b/crates/larp-shader/src/emit/store_guard.rs
-@@ -0,0 +1,129 @@
+@@ -0,0 +1,130 @@
 +//! F7: `LARP_F7_STORE_GUARD` (programs by hash; off unless set). Every float value a named
 +//! program stores through a typed view (an image store, a typed buffer store of float
-+//! components) is made safe before the store: a NaN or an infinity becomes 0, then the value
++//! components), and each float colour a named pixel program writes to its targets, is made
++//! safe before the store: a NaN or an infinity becomes 0, then the value
 +//! is held between `-cap` and `cap` (or `0` and `cap` for the colour channels with `:pos`).
 +//!
 +//! Why: on a Galaxy Z Fold 7 the picture shows coloured speckle and neon blotches, and the
