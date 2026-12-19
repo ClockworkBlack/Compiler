@@ -1,0 +1,113 @@
+From 2a941387a913281bcd56780c5dd83ad0b01b7d35 Mon Sep 17 00:00:00 2001
+From: F7 fps <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 18:16:51 +0000
+Subject: [PATCH 87/88] mesh_emu, pipeline host: LARP_F7_MESH_INDEXED=1 turns
+ on LARP_MESH_EMU_INDEXED=1's ordered, shared-vertex draws under Wine, and
+ lets their unpack vertex program go unvalidated when dxil.dll cannot be
+ loaded (F7)
+
+Upstream proves the ordered index path on Windows AMD and NVIDIA only and leaves it off under Wine.
+On the Fold 7 every emulated mesh draw is drawn by corner: about 2,860 items a world frame, each
+vertex's unpack program run once per corner that uses it (about six times in a meshlet), and each
+compacted item takes two or three passes. The ordered path keeps every primitive slot and its order
+(culled and dead triangles become (0, 0, 0)), takes one compute pass an item, and draws indexed by
+vertex, so the hardware's vertex reuse runs each vertex's unpack program about once. Items it takes
+are not compacted (f7_item already excludes them); pipelines whose pixel inputs need per-primitive
+values or a corner fall back as upstream does. Not runtime-only: it adds pipelines, so the warm
+manifest is made again once. Checked: cargo check for x86_64-pc-windows-msvc; the switch test.
+Untested on any GPU: an A/B on the phone decides (geometry, card ms of compute and raster).
+---
+ crates/larp-gpu/src/mesh_emu.rs      | 47 ++++++++++++++++++++++++++--
+ crates/larp-gpu/src/pipeline/host.rs | 11 +++++--
+ 2 files changed, 53 insertions(+), 5 deletions(-)
+
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 90d36ea..b5cb4d6 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -1097,8 +1097,42 @@ fn indexed_unpack_enabled_for(value: Option<&str>, batch: bool, compact: bool, w
+ 
+ pub(crate) fn indexed_unpack_enabled() -> bool {
+     static ON: OnceLock<bool> = OnceLock::new();
+-    *ON.get_or_init(|| indexed_unpack_enabled_for(std::env::var("LARP_MESH_EMU_INDEXED").ok().as_deref(),
+-        batch_enabled(), compact_enabled(), crate::host::on_wine()))
++    *ON.get_or_init(|| {
++        let upstream = indexed_unpack_enabled_for(std::env::var("LARP_MESH_EMU_INDEXED").ok().as_deref(),
++            batch_enabled(), compact_enabled(), crate::host::on_wine());
++        let f7 = f7_indexed_for(f7_indexed_asked(), batch_enabled(), crate::host::on_wine());
++        if f7 && !upstream {
++            tracing::info!(
++                "mesh emulation: LARP_F7_MESH_INDEXED: batched mesh draws whose pixel inputs allow it are drawn \
++                 indexed with their shared vertices (the ordered index pass, one dispatch an item), under Wine; \
++                 their unpack vertex program is not run through dxil.dll when it cannot be loaded"
++            );
++        }
++        upstream || f7
++    })
++}
++
++/// F7 (f7.36 indexed): `LARP_F7_MESH_INDEXED=1`.
++pub(crate) fn f7_indexed_asked() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| f7mesh::parse_switch(std::env::var("LARP_F7_MESH_INDEXED").ok().as_deref()).unwrap_or(false))
++}
++
++/// F7 (f7.36 indexed): `LARP_MESH_EMU_INDEXED=1`'s ordered, shared-vertex
++/// path under Wine, where upstream leaves it off (it was proven on Windows
++/// AMD and NVIDIA only): asked, and the draws batched, as upstream needs.
++fn f7_indexed_for(asked: bool, batch: bool, wine: bool) -> bool {
++    asked && batch && wine
++}
++
++/// F7 (f7.36 indexed): whether an indexed unpack vertex program may be
++/// used without `dxil.dll`'s validation when the validator cannot be
++/// loaded: under Wine with `LARP_F7_MESH_INDEXED=1` only. VKD3D-Proton
++/// reads the DXIL without checking a signature, and the container's hash
++/// is the runner's own (`larp_shader::emit::container::hash`), as for the
++/// plain unpack vertex program every emulated mesh draw already uses.
++pub(crate) fn f7_indexed_unvalidated() -> bool {
++    f7_indexed_asked() && crate::host::on_wine()
+ }
+ 
+ fn fused_index_enabled_for(value: Option<&str>, batch: bool, wine: bool, clear: bool) -> bool {
+@@ -3023,6 +3057,15 @@ mod tests {
+         assert!(!mesh_pool_allowed(128 << 20, 64 << 10, 32, 0));
+     }
+ 
++    #[test]
++    fn f736_mesh_indexed_under_wine_only_when_asked_and_batched() {
++        assert!(f7_indexed_for(true, true, true));
++        assert!(!f7_indexed_for(false, true, true));
++        assert!(!f7_indexed_for(true, false, true));
++        // Off Wine upstream's own switch decides.
++        assert!(!f7_indexed_for(true, true, false));
++    }
++
+     #[test]
+     fn mesh_switch_matrix() {
+         for batch in [false, true] {
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index b362105..449d2f0 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -1772,9 +1772,14 @@ impl HostPipeline {
+                     return None;
+                 }
+                 let mut vs = larp_shader::emit::unpack_vertex_shader_indexed(&emu_meta, ps_dxil).ok()?;
+-                let mut validator = larp_shader::emit::validator::Validator::load(
+-                    larp_shader::emit::validator::Validator::default_path().as_deref()).ok()?;
+-                validator.validate(&mut vs).ok()?;
++                match larp_shader::emit::validator::Validator::load(
++                    larp_shader::emit::validator::Validator::default_path().as_deref()) {
++                    Ok(mut validator) => validator.validate(&mut vs).ok()?,
++                    // F7 (f7.36 indexed): under Wine with LARP_F7_MESH_INDEXED=1, as the
++                    // plain unpack vertex program, unvalidated (`mesh_emu::f7_indexed_unvalidated`).
++                    Err(_) if crate::mesh_emu::f7_indexed_unvalidated() => {}
++                    Err(_) => return None,
++                }
+                 gfx_desc.VS = D3D12_SHADER_BYTECODE {
+                     pShaderBytecode: vs.as_ptr().cast(),
+                     BytecodeLength: vs.len(),
+-- 
+2.43.0
+

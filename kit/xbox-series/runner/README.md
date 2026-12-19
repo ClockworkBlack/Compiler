@@ -547,3 +547,25 @@ A second gap: a program's store map is noted while it is translated, and a warm 
 **The world's card time, by itself.** `LARP_CARD_TIMES`'s line by program counts since the start, so thousands of menu frames swamp the hundred or so world frames. From f7.36, once a minute, a second line counts only the five-second report windows in which the mesh stand-in ran (the world, not the menus): `card time over the world's frames only ... this minute`, with the stand-in's time by stage and the 30 heaviest programs as milliseconds and calls a world frame.
 
 Logging only, as before. Neither the translator nor the shader cache changed, so the cached translations stay valid. Any new exe resets the warm manifest once, since it is keyed on the exe's hash: f7.35 and f7.36 each do.
+
+## Patch 0086: the mesh stand-in's compaction in two passes (f7.37, from the fps session)
+
+`LARP_F7_MESH_SCANLESS=1` makes the mesh stand-in pack each item's surviving triangles in two GPU passes instead of three. Each block's group adds up the live bits of the blocks before it itself, so the separate one-group scan pass goes. The indices, their order and their count are the same as before. Items so large that they are capped keep the three-pass scan. Its program is compiled at run time, so the switch does not touch the shader cache or the warm manifest. Off unless set. It is an fps-session A/B arm, not part of the colour hunt.
+
+## Patch 0087: shared-vertex mesh draws under Wine (f7.37, from the fps session)
+
+`LARP_F7_MESH_INDEXED=1` turns on the stand-in's ordered, shared-vertex draws (`LARP_MESH_EMU_INDEXED=1`) on this phone. Under Wine the DirectX validator (`dxil.dll`) cannot be loaded, which used to stop those draws. With this switch their small unpacking vertex program is allowed to run unvalidated in that case. Off unless set; an fps-session A/B arm.
+
+## Patch 0088: the frame graph, and the census's value ranges (f7.37)
+
+**What it is for.** The coloured speckle starts in some pass before the reflections' filter and bloom. The census counts bad texels only at a few named points and within a small budget, so it cannot say which pass first makes them. The frame graph records a few whole frames instead.
+
+**The frame graph.** `LARP_F7_FRAME_GRAPH=<frames>` (1 to 8) records every draw and dispatch the layer makes over that many frames. Each pass is written as one line of a JSON-lines file: its programs (stage, hash and the name the program holds), every texture it reads and writes through tables, the program that last wrote each texture it reads, and its render targets. The census's counting pass then counts the float textures each pass reads (before it runs) and each dispatch writes (after it runs): texels, NaN, infinity, negative, over 65,504 and bright, with each channel's least and greatest finite value. These counts go to the file, outside the census's budget and in read-back places of their own. A texture it cannot count gets a `skip` line saying why.
+
+By default the capture starts 30 s after the mesh stand-in first runs, so it lands in the world with streaming settled. `LARP_F7_FRAME_GRAPH=2:90` starts it 90 s after the device is made instead. The file is `D:\F7\framegraph\<session or run-time>.jsonl`; `LARP_F7_FRAME_GRAPH_DIR` names another folder. The gpu session's `tools/framegraph` reads the file and finds the first pass whose output goes bad.
+
+The captured frames are very slow, since every pass is counted, and the frame rate is meaningless for them. Use 2 frames unless asked for more. The variable turns on the census's passes; the census's own minute lines stay off unless `LARP_F7_COLOUR_CENSUS` is set too.
+
+**The census sees more.** It used to look only at the first 16 textures a program binds through tables. The reflections' filter's colour input sits past them, which is most likely why no run so far counted it (patch 0085's last paragraph is withdrawn on that point). From f7.37 it looks at the first 64. Every census row now ends with each channel's least and greatest finite value, so a texture's real range shows, not only how many texels cross a line.
+
+Logging only. The translator and the shader cache are untouched, so the cached translations stay valid; the warm manifest is rebuilt once, as with any new runner. Both variables are left out of the warm manifest's key.

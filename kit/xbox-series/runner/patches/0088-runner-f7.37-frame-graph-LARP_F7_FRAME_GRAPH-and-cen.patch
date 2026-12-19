@@ -1,0 +1,1459 @@
+From c8da0545c0c119198d8d7e3b687ed22f043e162c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 18:31:23 +0000
+Subject: [PATCH] runner f7.37: frame graph (LARP_F7_FRAME_GRAPH) and census
+ value ranges
+
+A few frames' every draw and dispatch written to a JSON-lines file with
+its programs, the textures it reads and writes, each read's last writer,
+and the colour census's counts of them (before a pass what it reads,
+after a dispatch what it writes), in the frame graph's own read-back
+places outside the census's budget. The census now also keeps each
+channel's least and greatest finite value, and looks at the first 64
+table views of a program instead of 16. Logging only; the shader cache
+and the warm manifest are untouched.
+---
+ crates/larp-gpu/src/draw.rs              | 131 +++++-
+ crates/larp-gpu/src/f7census.rs          | 288 ++++++++++--
+ crates/larp-gpu/src/f7census/pure.rs     |  60 +++
+ crates/larp-gpu/src/f7graph.rs           | 561 +++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs              |   2 +
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/mesh_emu.rs          |   1 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   5 +
+ 8 files changed, 995 insertions(+), 55 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7graph.rs
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index ffdd032..9b1e453 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5620,8 +5620,11 @@ impl State {
+             self.ambient_after_dispatch(list, p);
+             // F7 (f7.19 colour census): after the dispatch (and the stand-in's pass), by variable.
+             if crate::f7census::on() {
+-                self.f7_census_dispatch(list, p);
++                self.f7_census_dispatch(list, p, Some([x, y, z]));
+             }
++        } else if crate::f7census::on() {
++            // F7 (f7.37): an empty dispatch: its look before's `seq` let go.
++            crate::f7graph::take();
+         }
+     }
+ 
+@@ -5629,15 +5632,25 @@ impl State {
+     /// `p`, the textures it writes noted against its program and, at a
+     /// census point within the frame's budget, counted
+     /// (`crate::f7census::sample`); the compute state is then set anew at
+-    /// the next bind.
+-    fn f7_census_dispatch(&mut self, list: &HostList, p: &HostPipeline) {
++    /// the next bind. F7 (f7.37 frame graph): in a captured frame, the dispatch's `seq` taken from
++    /// its look before it, its groups recorded (`groups`: None for an indirect one) and what it
++    /// wrote counted.
++    fn f7_census_dispatch(&mut self, list: &HostList, p: &HostPipeline, groups: Option<[u32; 3]>) {
++        let seq = crate::f7graph::take();
+         let Some(stage) = p.stages.first() else { return };
+         let point = crate::f7census::point_of(stage, true).filter(|&at| crate::f7census::open(at));
+-        let (written, images) = self.f7_census_views(stage, true, ResourceType::Uav, point.is_some());
++        let (written, _, images) = self.f7_census_views(stage, true, ResourceType::Uav, point.is_some() || seq.is_some());
+         crate::f7census::wrote(written, stage, true);
+-        if let Some(point) = point
+-            && crate::f7census::sample(list, point, stage, true, &images)
+-        {
++        let mut sampled = false;
++        if let Some(seq) = seq {
++            crate::f7graph::dispatched(seq, groups);
++            let tag = crate::f7graph::Tag { seq, after: true };
++            sampled |= crate::f7census::sample_graph(list, tag, stage, true, &images);
++        }
++        if let Some(point) = point {
++            sampled |= crate::f7census::sample(list, point, stage, true, &images);
++        }
++        if sampled {
+             list.bump_indirect_epoch();
+             self.host_roots[1] = 0;
+             self.host_pipeline = 0;
+@@ -5651,13 +5664,44 @@ impl State {
+     /// each with the program that last wrote it. Whether it sampled: the compute state is then the
+     /// census pass's, and the caller binds the dispatch again. (f7.33 looked before the bind, through
+     /// tables not built since the list's start: index out of bounds, the panic that aborted run 1b.)
++    /// F7 (f7.37 frame graph): in a captured frame, every dispatch's record written (its program,
++    /// what it reads and writes, each read's last writer), its `seq` kept for its look after
++    /// ([`crate::f7graph::hold`]) and the float textures it reads counted.
+     fn f7_census_before_dispatch(&mut self, list: &HostList, p: &HostPipeline) -> bool {
+-        let Some(stage) = p.stages.first() else { return false };
+-        if !crate::f7census::spatial_inputs(stage) || !crate::f7census::open(crate::f7census::F719Point::SpatialIn) {
++        let Some(stage) = p.stages.first() else {
++            crate::f7graph::hold(None);
+             return false;
++        };
++        let mut sampled = false;
++        let mut read_images = None;
++        let seq = if crate::f7graph::capturing() {
++            let (_, reads, images) = self.f7_census_views(stage, true, ResourceType::Srv, true);
++            let (_, writes, out) = self.f7_census_views(stage, true, ResourceType::Uav, true);
++            let name = crate::f7census::program_name(stage);
++            let programs = [crate::f7graph::Program { stage: stage.shader.stage, hash: &stage.shader.hash, name }];
++            let seq = crate::f7graph::pass(
++                list.list.as_raw() as usize,
++                "dispatch",
++                &programs,
++                &crate::f7census::graph_bounds(&reads, &images, true),
++                &crate::f7census::graph_bounds(&writes, &out, false),
++                &[],
++            );
++            if let Some(seq) = seq {
++                let tag = crate::f7graph::Tag { seq, after: false };
++                sampled |= crate::f7census::sample_graph(list, tag, stage, true, &images);
++            }
++            read_images = Some(images);
++            seq
++        } else {
++            None
++        };
++        crate::f7graph::hold(seq);
++        if crate::f7census::spatial_inputs(stage) && crate::f7census::open(crate::f7census::F719Point::SpatialIn) {
++            let images = read_images.unwrap_or_else(|| self.f7_census_views(stage, true, ResourceType::Srv, true).2);
++            sampled |= crate::f7census::sample(list, crate::f7census::F719Point::SpatialIn, stage, true, &images);
+         }
+-        let (_, images) = self.f7_census_views(stage, true, ResourceType::Srv, true);
+-        if crate::f7census::sample(list, crate::f7census::F719Point::SpatialIn, stage, true, &images) {
++        if sampled {
+             list.bump_indirect_epoch();
+             self.host_roots[1] = 0;
+             self.host_pipeline = 0;
+@@ -5673,12 +5717,57 @@ impl State {
+     /// (`crate::f7census::sample`), and the draw's pipeline set again; then
+     /// its render targets noted against its pixel program.
+     fn f7_census_draw(&mut self, list: &HostList, p: &HostPipeline) {
+-        let Some(stage) = p.stages.iter().find(|s| s.shader.stage == "pixel") else { return };
++        // F7 (f7.37 frame graph): in a captured frame, every draw's record written (its programs,
++        // what its pixel program reads, its render targets) and what the pixel program reads counted.
++        let mut sampled = false;
++        let pixel = p.stages.iter().find(|s| s.shader.stage == "pixel");
++        if crate::f7graph::capturing() {
++            let (reads, images) = match pixel {
++                Some(stage) => {
++                    let (_, reads, images) = self.f7_census_views(stage, false, ResourceType::Srv, true);
++                    (reads, images)
++                }
++                None => (Vec::new(), Vec::new()),
++            };
++            let names: Vec<Option<String>> = p.stages.iter().map(crate::f7census::program_name).collect();
++            let programs: Vec<crate::f7graph::Program<'_>> = p
++                .stages
++                .iter()
++                .zip(names)
++                .map(|(s, name)| crate::f7graph::Program { stage: s.shader.stage, hash: &s.shader.hash, name })
++                .collect();
++            let targets: Vec<usize> = self.target_views.iter().map(|r| r.resource as usize).collect();
++            let seq = crate::f7graph::pass(
++                list.list.as_raw() as usize,
++                "draw",
++                &programs,
++                &crate::f7census::graph_bounds(&reads, &images, true),
++                &[],
++                &targets,
++            );
++            if let (Some(seq), Some(stage)) = (seq, pixel) {
++                let tag = crate::f7graph::Tag { seq, after: false };
++                sampled |= crate::f7census::sample_graph(list, tag, stage, false, &images);
++            }
++        }
++        let Some(stage) = pixel else {
++            if sampled {
++                // SAFETY: as below.
++                unsafe { list.list.SetPipelineState(&p.pso) };
++                list.bump_indirect_epoch();
++                self.host_roots[1] = 0;
++                self.sent.begin(true);
++            }
++            return;
++        };
+         if let Some(point) = crate::f7census::point_of(stage, false)
+             && crate::f7census::open(point)
+         {
+-            let (_, images) = self.f7_census_views(stage, false, ResourceType::Srv, true);
+-            if crate::f7census::sample(list, point, stage, false, &images) {
++            let (_, _, images) = self.f7_census_views(stage, false, ResourceType::Srv, true);
++            sampled |= crate::f7census::sample(list, point, stage, false, &images);
++        }
++        {
++            if sampled {
+                 // SAFETY: an open list; the draw's pipeline, which the bind
+                 // just set (`host_pipeline`) and the list keeps.
+                 unsafe { list.list.SetPipelineState(&p.pso) };
+@@ -5704,7 +5793,7 @@ impl State {
+         compute: bool,
+         kind: ResourceType,
+         images: bool,
+-    ) -> (Vec<usize>, Vec<crate::f7census::Image>) {
++    ) -> (Vec<usize>, Vec<(String, usize)>, Vec<crate::f7census::Image>) {
+         let t = stage.translated();
+         let mut used: Vec<&UsedResource> =
+             t.used.iter().filter(|u| u.kind == kind && u.root == RootType::Table).collect();
+@@ -5715,8 +5804,10 @@ impl State {
+             .flatten();
+         let unordered = kind == ResourceType::Uav;
+         let mut resources = Vec::new();
++        let mut labels = Vec::new();
+         let mut out = Vec::new();
+-        for u in used.into_iter().take(16) {
++        // F7 (f7.37): 64, not 16: the spatial filter's colour input sat past the first 16.
++        for u in used.into_iter().take(64) {
+             let Some(&Root::Table(table)) = self.roots_ref(compute).get(usize::from(u.slot)) else { continue };
+             let title_handle = table + u64::from(u.table_offset_dwords) * 4;
+             let Some(view) = crate::descriptor::view(title_handle) else { continue };
+@@ -5727,6 +5818,8 @@ impl State {
+                 _ => continue,
+             };
+             resources.push(resource);
++            let binding = format!("{} r{}+{}", if unordered { "UAV" } else { "SRV" }, u.slot, u.table_offset_dwords);
++            labels.push((binding.clone(), resource));
+             let Some(host_heap) = host_heap else { continue };
+             // (Views of a texture array, a cube or a volume are not read: the pass reads a 2D view.)
+             if words.is_some_and(|d| d[1] != 4) {
+@@ -5779,7 +5872,7 @@ impl State {
+             };
+             let Some(handle) = handle else { continue };
+             out.push(crate::f7census::Image {
+-                binding: format!("{} r{}+{}", if unordered { "UAV" } else { "SRV" }, u.slot, u.table_offset_dwords),
++                binding,
+                 resource,
+                 desc,
+                 format,
+@@ -5787,7 +5880,7 @@ impl State {
+                 unordered,
+             });
+         }
+-        (resources, out)
++        (resources, labels, out)
+     }
+ 
+     fn ambient_after_dispatch(&mut self, list: &HostList, p: &HostPipeline) {
+@@ -10487,7 +10580,7 @@ impl State {
+             }
+             // F7 (f7.19 colour census): as in `dispatch`, by variable; also behind a counted execution.
+             if crate::f7census::on() {
+-                self.f7_census_dispatch(list, p);
++                self.f7_census_dispatch(list, p, None);
+             }
+         } else {
+             inc_drawn();
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index ae382f6..0a1cd11 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -87,9 +87,10 @@ use windows::Win32::Graphics::Dxgi::Common::*;
+ 
+ use crate::host::HostList;
+ 
+-mod pure;
++pub(crate) mod pure;
+ pub(crate) use pure::F719Point;
+ use pure::{F719Budget, F719Counts, F719Minute, F719Read, F719Row};
++use crate::f7graph;
+ 
+ const _: () = {
+     assert!(DXGI_FORMAT_R32G32B32A32_TYPELESS.0 as u32 == pure::fmt::R32G32B32A32_TYPELESS);
+@@ -113,6 +114,8 @@ const _: () = {
+ /// What the variables ask, read once: on, the bright limit, the name part.
+ struct Asked {
+     on: bool,
++    /// F7 (f7.37): the census itself asked (`on` may be the frame graph's alone).
++    census: bool,
+     bright: f32,
+     at: Option<String>,
+ }
+@@ -121,9 +124,11 @@ fn asked() -> &'static Asked {
+     static ASKED: OnceLock<Asked> = OnceLock::new();
+     ASKED.get_or_init(|| {
+         let var = |name: &str| std::env::var(name).ok();
+-        let on = pure::f719_parse_on(var("LARP_F7_COLOUR_CENSUS").as_deref());
++        // F7 (f7.37): the frame graph counts with the census's pass, so it turns the census on too.
++        let census = pure::f719_parse_on(var("LARP_F7_COLOUR_CENSUS").as_deref());
++        let on = census || f7graph::asked_on();
+         if !on {
+-            return Asked { on, bright: pure::F719_BRIGHT_DEFAULT, at: None };
++            return Asked { on, census, bright: pure::F719_BRIGHT_DEFAULT, at: None };
+         }
+         let bright = pure::f719_parse_bright(var("LARP_F7_COLOUR_CENSUS_BRIGHT").as_deref()).unwrap_or_else(|why| {
+             tracing::warn!("colour census (LARP_F7_COLOUR_CENSUS_BRIGHT): {why}");
+@@ -134,7 +139,7 @@ fn asked() -> &'static Asked {
+             None
+         });
+         tracing::info!("{}", pure::f719_start_line(bright, at.as_deref()));
+-        Asked { on, bright, at }
++        Asked { on, census, bright, at }
+     })
+ }
+ 
+@@ -202,7 +207,7 @@ static BUDGET: Mutex<F719Budget> = Mutex::new(F719Budget { frame: 0, calls: [0;
+ /// ([`F719Budget::open`]); nothing is spent until [`sample`] finds a
+ /// texture it counts.
+ pub(crate) fn open(point: F719Point) -> bool {
+-    BUDGET.lock().unwrap_or_else(|e| e.into_inner()).open(crate::queue::presented(), point)
++    asked().census && BUDGET.lock().unwrap_or_else(|e| e.into_inner()).open(crate::queue::presented(), point)
+ }
+ 
+ /// The format of the host view bound for a title view
+@@ -225,6 +230,8 @@ static UNFORMATTED: AtomicU64 = AtomicU64::new(0);
+ /// creation (`crate::host`), with the census asked, so that no compile
+ /// falls in a frame.
+ pub(crate) fn prepare(device: &ID3D12Device) {
++    // F7 (f7.37): the frame graph's clock of `<secs>` starts with the device.
++    f7graph::device_made();
+     if !asked().on {
+         return;
+     }
+@@ -277,14 +284,37 @@ pub(crate) struct Image {
+ 
+ /// Read-back places, a bit each.
+ const SLOTS: u32 = 64;
+-/// Bytes of a place ([`pure::F719_WORDS`] words, rounded up).
+-const SLOT_BYTES: u64 = 64;
++/// Bytes of a place ([`pure::F719_WORDS`] words, then f7.37's eight of each channel's least and
++/// greatest finite value ([`pure::f737_range`]), rounded up).
++const SLOT_BYTES: u64 = 128;
++/// Words a place's read-back copies.
++const WORDS_READ: usize = pure::F737_WORDS;
++/// F7 (f7.37 frame graph): the frame graph's own places, many, as it counts every pass's
++/// textures in a few frames and a place is free again only once its list has run.
++const GRAPH_SLOTS: u32 = 16384;
++const GRAPH_BYTES: u64 = GRAPH_SLOTS as u64 * SLOT_BYTES;
++static GRAPH_BUSY: [AtomicU64; GRAPH_SLOTS as usize / 64] = [const { AtomicU64::new(0) }; GRAPH_SLOTS as usize / 64];
+ const COUNT_BYTES: u64 = SLOTS as u64 * SLOT_BYTES;
+ const GROUP_DIM: u32 = 8;
+ 
+ static BUSY: AtomicU64 = AtomicU64::new(0);
+ static UNCOUNTED: AtomicU64 = AtomicU64::new(0);
+ 
++/// F7 (f7.37): a free place of the frame graph's.
++fn take_graph_slot() -> Option<u32> {
++    for (w, word) in GRAPH_BUSY.iter().enumerate() {
++        let mut busy = word.load(Relaxed);
++        while busy != u64::MAX {
++            let free = (!busy).trailing_zeros();
++            match word.compare_exchange_weak(busy, busy | (1 << free), Relaxed, Relaxed) {
++                Ok(_) => return Some(w as u32 * 64 + free),
++                Err(now) => busy = now,
++            }
++        }
++    }
++    None
++}
++
+ fn take_slot() -> Option<u32> {
+     let mut busy = BUSY.load(Relaxed);
+     loop {
+@@ -325,6 +355,15 @@ cbuffer C : register(b0) {
+ #define C_BRIGHT 16u
+ 
+ groupshared uint s_counts[7];
++// F7 (f7.37): each channel's greatest finite value, and its least (kept as the greatest of the
++// complement), as order keys: a float's bits with the sign flipped, or all of them when negative.
++groupshared uint s_hi[4];
++groupshared uint s_lo[4];
++
++uint order_key(float x) {
++    uint u = asuint(x);
++    return ((u & 0x80000000u) != 0u) ? ~u : (u | 0x80000000u);
++}
+ 
+ // By the bits, so that no compiler takes a NaN test away.
+ uint classify(float x) {
+@@ -357,6 +396,10 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+     if (gi < 7u) {
+         s_counts[gi] = 0u;
+     }
++    if (gi < 4u) {
++        s_hi[gi] = 0u;
++        s_lo[gi] = 0u;
++    }
+     GroupMemoryBarrierWithGroupSync();
+     uint w, h;
+     g_src.GetDimensions(w, h);
+@@ -377,12 +420,25 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+         if ((c & C_BIG) != 0u) { InterlockedAdd(s_counts[4], 1u, was); }
+         if ((c & C_BRIGHT) != 0u) { InterlockedAdd(s_counts[5], 1u, was); }
+         if ((c & (C_NAN | C_INF | C_NEG | C_BIG)) != 0u) { InterlockedAdd(s_counts[6], 1u, was); }
++        [unroll] for (uint k = 0u; k < 4u; ++k) {
++            uint u = asuint(v[k]);
++            if ((u & 0x7f800000u) != 0x7f800000u) {
++                uint key = order_key(v[k]);
++                InterlockedMax(s_hi[k], key, was);
++                InterlockedMax(s_lo[k], ~key, was);
++            }
++        }
+     }
+     GroupMemoryBarrierWithGroupSync();
+     if (gi < 7u && s_counts[gi] != 0u) {
+         uint was;
+         g_counts.InterlockedAdd(g_at + gi * 4u, s_counts[gi], was);
+     }
++    if (gi < 4u) {
++        uint was;
++        if (s_hi[gi] != 0u) { g_counts.InterlockedMax(g_at + 36u + gi * 4u, s_hi[gi], was); }
++        if (s_lo[gi] != 0u) { g_counts.InterlockedMax(g_at + 52u + gi * 4u, s_lo[gi], was); }
++    }
+     if (tid.x == 0u && tid.y == 0u) {
+         g_counts.Store2(g_at + 28u, uint2(w, h));
+     }
+@@ -434,6 +490,8 @@ struct Pass {
+     back: ID3D12Resource,
+     /// Formats by whether shaders can load them through a typed UAV.
+     typed_load: Mutex<HashMap<u32, bool>>,
++    /// F7 (f7.37 frame graph): its places' counting and read-back buffers, made at its first count.
++    graph: OnceLock<Option<(ID3D12Resource, ID3D12Resource)>>,
+ }
+ 
+ // SAFETY: D3D12 objects are free-threaded.
+@@ -496,9 +554,37 @@ impl Pass {
+             zeros,
+             back,
+             typed_load: Mutex::new(HashMap::new()),
++            graph: OnceLock::new(),
+         })
+     }
+ 
++    /// F7 (f7.37): the frame graph's counting and read-back buffers, made once.
++    fn graph(&self, device: &ID3D12Device) -> Option<&(ID3D12Resource, ID3D12Resource)> {
++        self.graph
++            .get_or_init(|| {
++                let made = buffer(
++                    device,
++                    D3D12_HEAP_TYPE_DEFAULT,
++                    GRAPH_BYTES,
++                    D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++                    D3D12_RESOURCE_STATE_COMMON,
++                )
++                .and_then(|counts| {
++                    let back = buffer(
++                        device,
++                        D3D12_HEAP_TYPE_READBACK,
++                        GRAPH_BYTES,
++                        D3D12_RESOURCE_FLAG_NONE,
++                        D3D12_RESOURCE_STATE_COPY_DEST,
++                    )?;
++                    Ok((counts, back))
++                });
++                made.map_err(|e| tracing::warn!("frame graph (LARP_F7_FRAME_GRAPH): its count buffers could not be made ({e}); nothing is counted"))
++                    .ok()
++            })
++            .as_ref()
++    }
++
+     /// The pipeline of `kind`, made at its first ask; one that cannot be
+     /// made is said once and that kind alone is off for the run.
+     fn pipeline(&self, device: &ID3D12Device, kind: Kind) -> Option<&(ID3D12RootSignature, ID3D12PipelineState)> {
+@@ -579,11 +665,17 @@ pub(crate) struct Back {
+     slot: u32,
+     frame: u64,
+     row: F719Row,
++    /// F7 (f7.37): a frame graph's count (its pass and when, and the texture), in its own places.
++    graph: Option<(f7graph::Tag, f7graph::Bound)>,
+ }
+ 
+ impl Drop for Back {
+     fn drop(&mut self) {
+-        BUSY.fetch_and(!(1u64 << self.slot), Relaxed);
++        if self.graph.is_some() {
++            GRAPH_BUSY[self.slot as usize / 64].fetch_and(!(1u64 << (self.slot % 64)), Relaxed);
++        } else {
++            BUSY.fetch_and(!(1u64 << self.slot), Relaxed);
++        }
+     }
+ }
+ 
+@@ -613,6 +705,80 @@ pub(crate) fn sample(
+     stage: &crate::pipeline::host::Stage,
+     compute: bool,
+     images: &[Image],
++) -> bool {
++    sample_with(list, point, stage, compute, images, None)
++}
++
++/// F7 (f7.37 frame graph): as [`sample`], for a pass the frame graph captures: every texture of
++/// `images` it can (up to [`GRAPH_PER_CALL`]), outside the census's budget, into the frame graph's
++/// own places, each landing as a `census` record of the pass `seq` ([`f7graph::census`]).
++pub(crate) fn sample_graph(
++    list: &HostList,
++    tag: f7graph::Tag,
++    stage: &crate::pipeline::host::Stage,
++    compute: bool,
++    images: &[Image],
++) -> bool {
++    // The census's point where the program has one (the R32_UINT it unpacks is the temporal
++    // resolve's), else a plain one.
++    let point = point_of(stage, compute).unwrap_or(F719Point::Named);
++    sample_with(list, point, stage, compute, images, Some(tag))
++}
++
++/// F7 (f7.37): the most textures of one pass the frame graph counts.
++const GRAPH_PER_CALL: usize = 24;
++
++/// F7 (f7.37 frame graph): the name the program of `stage` holds, if one.
++pub(crate) fn program_name(stage: &crate::pipeline::host::Stage) -> Option<String> {
++    let prefix: &[u8] = match stage.shader.stage {
++        "compute" => b"CS_",
++        "pixel" => b"PS_",
++        "vertex" => b"VS_",
++        "geometry" => b"GS_",
++        "hull" => b"HS_",
++        "domain" => b"DS_",
++        _ => return None,
++    };
++    pure::f719_names(stage.shader.container(), prefix).first().map(|n| (*n).to_owned())
++}
++
++/// F7 (f7.37 frame graph): the bound textures of a captured pass, every one the program binds
++/// through tables (`views`: binding and title resource), with the format and size of those the
++/// census can read (`images`) and, for what it reads, the program that last wrote each.
++pub(crate) fn graph_bounds(views: &[(String, usize)], images: &[Image], reads: bool) -> Vec<f7graph::Bound> {
++    views
++        .iter()
++        .map(|(binding, resource)| match images.iter().find(|i| i.binding == *binding) {
++            Some(image) => graph_bound(image, image.format),
++            None => f7graph::Bound {
++                binding: binding.clone(),
++                resource: *resource,
++                format: None,
++                size: None,
++                writer: if reads { writer_of(*resource) } else { None },
++            },
++        })
++        .collect()
++}
++
++/// F7 (f7.37): a captured pass's texture as the frame graph's records say it.
++pub(crate) fn graph_bound(image: &Image, format: Option<u32>) -> f7graph::Bound {
++    f7graph::Bound {
++        binding: image.binding.clone(),
++        resource: image.resource,
++        format,
++        size: Some([image.desc.Width.min(u64::from(u32::MAX)) as u32, image.desc.Height]),
++        writer: if image.unordered { None } else { writer_of(image.resource) },
++    }
++}
++
++fn sample_with(
++    list: &HostList,
++    point: F719Point,
++    stage: &crate::pipeline::host::Stage,
++    compute: bool,
++    images: &[Image],
++    graph: Option<f7graph::Tag>,
+ ) -> bool {
+     if !on() {
+         return false;
+@@ -621,34 +787,58 @@ pub(crate) fn sample(
+     let device = &host.device;
+     let Some(pass) = pass(device) else { return false };
+     let Some((_, program)) = known(stage, compute) else { return false };
++    // F7 (f7.37): the frame graph's places and buffers, or the census's.
++    let graph_buffers = match graph {
++        Some(_) => match pass.graph(device) {
++            Some(b) => Some(b),
++            None => return false,
++        },
++        None => None,
++    };
++    let (counts_buf, back_buf) = graph_buffers.map_or((&pass.counts, &pass.back), |(c, b)| (c, b));
++    let per_call = if graph.is_some() { GRAPH_PER_CALL } else { pure::F719_PER_CALL };
++    let skip = |image: &Image, format: Option<u32>, why: &str| {
++        if let Some(tag) = graph {
++            f7graph::skipped(tag, &graph_bound(image, format), why);
++        }
++    };
+     let frame = crate::queue::presented();
+     let bright = asked().bright;
+     let mut recorded = false;
+     let mut counted = 0;
+     for image in images {
+-        if counted >= pure::F719_PER_CALL {
++        if counted >= per_call {
+             break;
+         }
+         let d = &image.desc;
+         let (w, h) = (d.Width, d.Height);
+         let Some(format) = image.format else {
+-            UNFORMATTED.fetch_add(1, Relaxed);
+-            not_read(point, 0, "its host view's format is not known");
++            if graph.is_none() {
++                UNFORMATTED.fetch_add(1, Relaxed);
++                not_read(point, 0, "its host view's format is not known");
++            }
++            skip(image, None, "its host view's format is not known");
+             continue;
+         };
+         if w == 0 || h == 0 || w.saturating_mul(u64::from(h)) > pure::F719_MOST_TEXELS {
+-            not_read(point, format, "it is empty or larger than 4096x4096");
++            if graph.is_none() {
++                not_read(point, format, "it is empty or larger than 4096x4096");
++            }
++            skip(image, Some(format), "empty or larger than 4096x4096");
+             continue;
+         }
+         let read = match pure::f719_read_of(format, point, image.unordered) {
+             Ok(read) => read,
+             Err(why) => {
+-                UNFORMATTED.fetch_add(1, Relaxed);
+-                let why = match (image.unordered, writer_of(image.resource)) {
+-                    (false, Some(writer)) => format!("{why}; last written by {writer}"),
+-                    _ => why,
+-                };
+-                not_read(point, format, &why);
++                if graph.is_none() {
++                    UNFORMATTED.fetch_add(1, Relaxed);
++                    let why = match (image.unordered, writer_of(image.resource)) {
++                        (false, Some(writer)) => format!("{why}; last written by {writer}"),
++                        _ => why,
++                    };
++                    not_read(point, format, &why);
++                }
++                skip(image, Some(format), "not a float format");
+                 continue;
+             }
+         };
+@@ -658,17 +848,23 @@ pub(crate) fn sample(
+             (true, F719Read::Float) => Kind::Float,
+         };
+         if kind == Kind::Float && !pass.loads(device, format) {
+-            not_read(point, format, "this host cannot load it through a typed unordered access view");
++            if graph.is_none() {
++                not_read(point, format, "this host cannot load it through a typed unordered access view");
++            }
++            skip(image, Some(format), "no typed unordered-access load of its format on this host");
+             continue;
+         }
+         let Some((root, pipeline)) = pass.pipeline(device, kind) else { continue };
+-        // The call is spent with its first countable texture ([`F719Budget::take`]).
+-        if !BUDGET.lock().unwrap_or_else(|e| e.into_inner()).take(frame, point, counted == 0) {
++        // The call is spent with its first countable texture ([`F719Budget::take`]); the frame
++        // graph's counts are outside the budget.
++        if graph.is_none() && !BUDGET.lock().unwrap_or_else(|e| e.into_inner()).take(frame, point, counted == 0) {
+             break;
+         }
+         counted += 1;
+-        let Some(slot) = take_slot() else {
++        let slot = if graph.is_some() { take_graph_slot() } else { take_slot() };
++        let Some(slot) = slot else {
+             UNCOUNTED.fetch_add(1, Relaxed);
++            skip(image, Some(format), "no free read-back place");
+             continue;
+         };
+         let writer = if image.unordered { None } else { writer_of(image.resource) };
+@@ -683,6 +879,7 @@ pub(crate) fn sample(
+                 program: program.label.clone(),
+                 writer,
+             },
++            graph: graph.map(|tag| (tag, graph_bound(image, Some(format)))),
+         };
+         let base = u64::from(slot) * SLOT_BYTES;
+         if !recorded {
+@@ -695,27 +892,27 @@ pub(crate) fn sample(
+         let uav = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
+         let source = D3D12_RESOURCE_STATE_COPY_SOURCE;
+         let constants = [base as u32, bright.to_bits(), w as u32, h];
+-        transition(l, &pass.counts, common, dest);
++        transition(l, counts_buf, common, dest);
+         // SAFETY: an open list with the title's heap set (the caller's);
+         // our buffers, the ranges inside them; our root signature and
+         // pipeline live for the process; the view is the title's, of a live
+         // texture the title's call uses.
+         unsafe {
+-            l.CopyBufferRegion(&pass.counts, base, &pass.zeros, 0, SLOT_BYTES);
+-            transition(l, &pass.counts, dest, uav);
++            l.CopyBufferRegion(counts_buf, base, &pass.zeros, 0, SLOT_BYTES);
++            transition(l, counts_buf, dest, uav);
+             uav_barrier(l);
+             l.SetComputeRootSignature(root);
+             l.SetPipelineState(pipeline);
+             l.SetComputeRoot32BitConstants(0, constants.len() as u32, constants.as_ptr().cast(), 0);
+             l.SetComputeRootDescriptorTable(1, image.handle);
+-            l.SetComputeRootUnorderedAccessView(2, pass.counts.GetGPUVirtualAddress());
++            l.SetComputeRootUnorderedAccessView(2, counts_buf.GetGPUVirtualAddress());
+             l.Dispatch((w as u32).div_ceil(GROUP_DIM), h.div_ceil(GROUP_DIM), 1);
+             uav_barrier(l);
+-            transition(l, &pass.counts, uav, source);
+-            l.CopyBufferRegion(&pass.back, base, &pass.counts, base, SLOT_BYTES);
+-            transition(l, &pass.counts, source, common);
++            transition(l, counts_buf, uav, source);
++            l.CopyBufferRegion(back_buf, base, counts_buf, base, SLOT_BYTES);
++            transition(l, counts_buf, source, common);
+         }
+-        list.keep(&pass.counts);
++        list.keep(counts_buf);
+         list.defer_f7_colour_census(back);
+     }
+     if recorded {
+@@ -738,20 +935,29 @@ static LINES: Mutex<Said> = Mutex::new(Said { last: [None; F719Point::ALL.len()]
+ /// The read-backs of a list that has run (`crate::host` `read_backs`): each
+ /// texture's counts, said as [`pure::f719_due`] asks, and the minute's lines.
+ pub(crate) fn landed(backs: Vec<Back>) {
+-    let Some(pass) = crate::host::host().and_then(|h| pass(&h.device)) else { return };
++    let Some(host) = crate::host::host() else { return };
++    let Some(pass) = pass(&host.device) else { return };
+     let bright = asked().bright;
+     for back in backs {
++        let back_buf = if back.graph.is_some() {
++            match pass.graph(&host.device) {
++                Some((_, b)) => b,
++                None => continue,
++            }
++        } else {
++            &pass.back
++        };
+         let begin = u64::from(back.slot) * SLOT_BYTES;
+         let range = D3D12_RANGE { Begin: begin as usize, End: (begin + SLOT_BYTES) as usize };
+         let mut data = std::ptr::null_mut();
+-        let mut words = [0u32; pure::F719_WORDS];
++        let mut words = [0u32; WORDS_READ];
+         // SAFETY: our read-back buffer, which the list's run wrote; the read
+         // stays inside the range mapped.
+         let read = unsafe {
+-            if pass.back.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
++            if back_buf.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
+                 let from = data.cast::<u8>().add(begin as usize);
+-                std::ptr::copy_nonoverlapping(from, words.as_mut_ptr().cast::<u8>(), 4 * pure::F719_WORDS);
+-                pass.back.Unmap(0, Some(&D3D12_RANGE::default()));
++                std::ptr::copy_nonoverlapping(from, words.as_mut_ptr().cast::<u8>(), 4 * WORDS_READ);
++                back_buf.Unmap(0, Some(&D3D12_RANGE::default()));
+                 true
+             } else {
+                 false
+@@ -765,6 +971,16 @@ pub(crate) fn landed(backs: Vec<Back>) {
+             continue;
+         }
+         let counts = F719Counts::from_words(&words);
++        // F7 (f7.37): each channel's least and greatest finite value.
++        let range = pure::f737_range(&words);
++        if let Some((tag, bound)) = &back.graph {
++            let mut bound = bound.clone();
++            if counts.size != [0, 0] {
++                bound.size = Some(counts.size);
++            }
++            f7graph::census(*tag, back.frame, &bound, &counts, range);
++            continue;
++        }
+         let mut row = back.row.clone();
+         if counts.size != [0, 0] {
+             row.size = counts.size;
+@@ -776,7 +992,7 @@ pub(crate) fn landed(backs: Vec<Back>) {
+         if pure::f719_due(said.last[at].map(|t| now.duration_since(t).as_secs_f64()), bad, said.first_bad) {
+             said.last[at] = Some(now);
+             said.first_bad |= bad;
+-            tracing::info!("{}", pure::f719_sample_line(&row, back.frame, &counts, bright));
++            tracing::info!("{}{}", pure::f719_sample_line(&row, back.frame, &counts, bright), pure::f737_range_text(range));
+         }
+         said.minute.get_or_insert_with(F719Minute::default).add(&row, back.frame, &counts);
+         let began = *said.began.get_or_insert(now);
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index b200538..df2988d 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -380,6 +380,49 @@ pub(crate) struct F719Counts {
+ 
+ /// Words of a sample's place: the seven counts, then the width and height.
+ pub(crate) const F719_WORDS: usize = 9;
++/// F7 (f7.37): the place's words with each channel's greatest and least finite value after
++/// them (four order keys each, [`f737_range`]).
++pub(crate) const F737_WORDS: usize = F719_WORDS + 8;
++
++/// F7 (f7.37): the float of an order key the census's pass keeps (a float's bits with the sign
++/// flipped, or all of them flipped when it is negative).
++pub(crate) fn f737_key_value(key: u32) -> f32 {
++    if key & 0x8000_0000 != 0 { f32::from_bits(key ^ 0x8000_0000) } else { f32::from_bits(!key) }
++}
++
++/// F7 (f7.37): each channel's least and greatest finite value from a place's words (after
++/// the counts and the size: four greatest keys, then four least keys as their complements);
++/// None when no texel had a finite value in any channel.
++pub(crate) fn f737_range(words: &[u32]) -> Option<([f32; 4], [f32; 4])> {
++    let hi: Vec<u32> = (0..4).map(|k| words.get(F719_WORDS + k).copied().unwrap_or(0)).collect();
++    let lo: Vec<u32> = (0..4).map(|k| words.get(F719_WORDS + 4 + k).copied().unwrap_or(0)).collect();
++    if hi.iter().all(|&k| k == 0) {
++        return None;
++    }
++    let mut least = [f32::NAN; 4];
++    let mut most = [f32::NAN; 4];
++    for k in 0..4 {
++        if hi[k] != 0 {
++            most[k] = f737_key_value(hi[k]);
++            least[k] = f737_key_value(!lo[k]);
++        }
++    }
++    Some((least, most))
++}
++
++/// F7 (f7.37): the range's text behind a sample's line.
++pub(crate) fn f737_range_text(range: Option<([f32; 4], [f32; 4])>) -> String {
++    let Some((lo, hi)) = range else { return String::new() };
++    let mut s = String::from("; finite values by channel (least to greatest):");
++    for (k, c) in ["r", "g", "b", "a"].iter().enumerate() {
++        if hi[k].is_nan() {
++            let _ = write!(s, " {c} none");
++        } else {
++            let _ = write!(s, " {c} {} to {}", lo[k], hi[k]);
++        }
++    }
++    s
++}
+ 
+ impl F719Counts {
+     pub(crate) fn from_words(w: &[u32]) -> Self {
+@@ -755,6 +798,23 @@ mod tests {
+         assert_eq!(f719_read_of(42, F719Point::Temporal, true), Ok(F719Read::Packed));
+         assert!(f719_read_of(42, F719Point::Miss, true).is_err());
+         assert!(f719_read_of(42, F719Point::Temporal, false).is_err());
++        // f7.37: the order keys of the pass's least and greatest value give the floats back.
++        let key = |x: f32| {
++            let u = x.to_bits();
++            if u & 0x8000_0000 != 0 { !u } else { u | 0x8000_0000 }
++        };
++        for x in [0.0f32, -0.0, 1.5, -2.25, 65504.0, -1e-30, 3.4e38] {
++            assert_eq!(f737_key_value(key(x)).to_bits(), x.to_bits());
++        }
++        assert!(key(-3.0) < key(-1.0) && key(-1.0) < key(0.0) && key(0.0) < key(2.0));
++        let mut words = vec![0u32; F737_WORDS];
++        assert_eq!(f737_range(&words), None);
++        words[F719_WORDS] = key(5.0);
++        words[F719_WORDS + 4] = !key(-1.0);
++        let (lo, hi) = f737_range(&words).unwrap();
++        assert_eq!((lo[0], hi[0]), (-1.0, 5.0));
++        assert!(hi[1].is_nan() && lo[1].is_nan());
++        assert_eq!(f737_range_text(Some((lo, hi))), "; finite values by channel (least to greatest): r -1 to 5 g none b none a none");
+         // f7.36: the spatial filter's R32_UINT input is bit fields (two of 12 bits, one of 8), not a colour: not counted.
+         assert!(f719_read_of(42, F719Point::SpatialIn, false).is_err());
+         assert!(f719_read_of(28, F719Point::Composite, false).unwrap_err().contains("format 28"));
+diff --git a/crates/larp-gpu/src/f7graph.rs b/crates/larp-gpu/src/f7graph.rs
+new file mode 100644
+index 0000000..7c58ecc
+--- /dev/null
++++ b/crates/larp-gpu/src/f7graph.rs
+@@ -0,0 +1,561 @@
++//! F7 (f7.37 frame graph, `LARP_F7_FRAME_GRAPH`): a few whole frames of the world, written down
++//! pass by pass, for `tools/framegraph` (the gpu session's; spec in Codebreakers
++//! `notes/framegraph-spec.md`) to join with the program atlas and find the first pass whose
++//! outputs hold NaN, infinities, negative or very bright values while its inputs do not.
++//!
++//! `LARP_F7_FRAME_GRAPH=<frames>[:<start>]`: `<frames>` consecutive frames (1 to 8), from
++//! `<start>`: `world` (the default: 30 s after the mesh stand-in first ran, which it does in the
++//! world and not in the menus) or a number of seconds from the device's creation. While the
++//! frames last, every draw and dispatch the layer records is one `pass` record, in the order the
++//! lists record them (`seq`, with the list's address), with its programs (stage, hash, name where
++//! the program's bytes hold one), the title textures its programs read and write through tables
++//! (binding, title resource, host format, size, the program that last wrote it) and a draw's
++//! render targets. The float textures a pass reads are counted before it, and those a dispatch
++//! writes after it, by the colour census's own pass (`crate::f7census`), each a `census` record
++//! with its NaN, Inf, negative, over-65,504 and over-bright counts and each channel's least and
++//! greatest finite value. A `frame` record marks each frame's start, an `end` record the end.
++//!
++//! It writes one file, `D:\F7\framegraph\<session or time>.jsonl` (`LARP_F7_FRAME_GRAPH_DIR`
++//! for another folder), and changes no translation and no title work: the shader cache and the
++//! warm manifest are untouched (the variable is runtime-only). The census passes cost GPU time
++//! in the frames captured, about a millisecond for each texture counted; nothing outside them.
++//! Not yet: copies, clears, the title's constant buffers, and views reached without a table
++//! (bindless reads through the heap by index), which the spec asks for later.
++
++use std::collections::HashSet;
++use std::io::Write;
++use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
++use std::sync::{Mutex, OnceLock};
++use std::time::{Duration, Instant};
++
++/// Where a pass's count belongs: the pass's `seq`, and whether it was taken after the pass
++/// (what a dispatch wrote) or before it (what the pass reads).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct Tag {
++    pub(crate) seq: u64,
++    pub(crate) after: bool,
++}
++
++/// When the capture starts.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Start {
++    /// 30 s after the mesh stand-in first ran.
++    World,
++    /// Seconds from the device's creation.
++    Secs(u64),
++}
++
++/// The most frames one capture takes.
++pub(crate) const MOST_FRAMES: u64 = 8;
++/// How long after the world is first seen the capture starts, so that streaming settles.
++pub(crate) const WORLD_SETTLE: Duration = Duration::from_secs(30);
++
++/// `LARP_F7_FRAME_GRAPH`: None unset, empty or `0`; Err for anything not understood.
++pub(crate) fn parse(value: Option<&str>) -> Result<Option<(u64, Start)>, String> {
++    let Some(v) = value.map(str::trim).filter(|v| !v.is_empty() && *v != "0") else { return Ok(None) };
++    let mut parts = v.split(':').map(str::trim);
++    let frames = parts.next().unwrap_or("");
++    let frames: u64 = frames
++        .parse()
++        .ok()
++        .filter(|n| (1..=MOST_FRAMES).contains(n))
++        .ok_or_else(|| format!("`{v}`: the frames, before any `:`, must be a number from 1 to {MOST_FRAMES}"))?;
++    let start = match parts.next() {
++        None | Some("" | "world") => Start::World,
++        Some(s) => Start::Secs(s.parse().map_err(|_| format!("`{v}`: the start must be `world` or a number of seconds"))?),
++    };
++    if let Some(more) = parts.next() {
++        return Err(format!("`{v}`: `{more}` is not understood (frames, then a start)"));
++    }
++    Ok(Some((frames, start)))
++}
++
++/// A JSON string of `s`.
++pub(crate) fn json_str(s: &str) -> String {
++    let mut out = String::with_capacity(s.len() + 2);
++    out.push('"');
++    for c in s.chars() {
++        match c {
++            '"' => out.push_str("\\\""),
++            '\\' => out.push_str("\\\\"),
++            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
++            c => out.push(c),
++        }
++    }
++    out.push('"');
++    out
++}
++
++/// A float in JSON: finite as is, else null.
++pub(crate) fn json_f32(x: f32) -> String {
++    if x.is_finite() { format!("{x}") } else { "null".into() }
++}
++
++/// A texture a pass binds, as the record says it.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Bound {
++    pub(crate) binding: String,
++    pub(crate) resource: usize,
++    /// The host view's format, where the census found it.
++    pub(crate) format: Option<u32>,
++    pub(crate) size: Option<[u32; 2]>,
++    pub(crate) writer: Option<String>,
++}
++
++fn bound_json(b: &Bound) -> String {
++    let mut s = format!("{{\"b\":{},\"res\":\"{:x}\"", json_str(&b.binding), b.resource);
++    if let Some(f) = b.format {
++        s.push_str(&format!(",\"fmt\":{f}"));
++    }
++    if let Some([w, h]) = b.size {
++        s.push_str(&format!(",\"w\":{w},\"h\":{h}"));
++    }
++    if let Some(w) = &b.writer {
++        s.push_str(&format!(",\"writer\":{}", json_str(w)));
++    }
++    s.push('}');
++    s
++}
++
++/// A program of a pass: its stage, hash and name (None: its bytes hold none).
++pub(crate) struct Program<'a> {
++    pub(crate) stage: &'a str,
++    pub(crate) hash: &'a str,
++    pub(crate) name: Option<String>,
++}
++
++/// A `pass` record's line.
++pub(crate) fn pass_json(
++    frame: u64,
++    seq: u64,
++    list: usize,
++    kind: &str,
++    programs: &[Program<'_>],
++    reads: &[Bound],
++    writes: &[Bound],
++    targets: &[usize],
++) -> String {
++    let progs: Vec<String> = programs
++        .iter()
++        .map(|p| {
++            let name = p.name.as_deref().map_or("null".into(), json_str);
++            format!("{{\"stage\":{},\"hash\":{},\"name\":{name}}}", json_str(p.stage), json_str(p.hash))
++        })
++        .collect();
++    let list_of = |b: &[Bound]| b.iter().map(bound_json).collect::<Vec<_>>().join(",");
++    let targets: Vec<String> = targets.iter().map(|t| format!("\"{t:x}\"")).collect();
++    format!(
++        "{{\"t\":\"pass\",\"f\":{frame},\"seq\":{seq},\"list\":\"{list:x}\",\"kind\":{},\"programs\":[{}],\"reads\":[{}],\
++         \"writes\":[{}],\"targets\":[{}]}}",
++        json_str(kind),
++        progs.join(","),
++        list_of(reads),
++        list_of(writes),
++        targets.join(",")
++    )
++}
++
++/// A `census` record's line: the counts of one texture at a pass, and each channel's least and
++/// greatest finite value (None: no finite value).
++#[allow(clippy::too_many_arguments)]
++pub(crate) fn census_json(
++    tag: Tag,
++    frame: u64,
++    b: &Bound,
++    counts: &crate::f7census::pure::F719Counts,
++    range: Option<([f32; 4], [f32; 4])>,
++) -> String {
++    let (lo, hi) = match range {
++        Some((lo, hi)) => (
++            format!("[{}]", lo.iter().map(|x| json_f32(*x)).collect::<Vec<_>>().join(",")),
++            format!("[{}]", hi.iter().map(|x| json_f32(*x)).collect::<Vec<_>>().join(",")),
++        ),
++        None => ("null".into(), "null".into()),
++    };
++    format!(
++        "{{\"t\":\"census\",\"seq\":{},\"when\":\"{}\",\"f\":{frame},\"at\":{},\"texels\":{},\"nan\":{},\"inf\":{},\
++         \"neg\":{},\"over65504\":{},\"bright\":{},\"bad\":{},\"min\":{lo},\"max\":{hi}}}",
++        tag.seq,
++        if tag.after { "after" } else { "before" },
++        bound_json(b),
++        counts.texels,
++        counts.nan,
++        counts.inf,
++        counts.negative,
++        counts.big,
++        counts.bright,
++        counts.any
++    )
++}
++
++/// The window of frames: when it begins, given the frame now, whether its start has come.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Window {
++    pub(crate) first: Option<u64>,
++    pub(crate) frames: u64,
++    pub(crate) done: bool,
++}
++
++/// What a call at `frame` does with the window: `Open` it at the next frame, `In` it, `Close`
++/// it (it has passed), or nothing (`Wait`).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Step {
++    Wait,
++    Open(u64),
++    In,
++    Close,
++}
++
++impl Window {
++    pub(crate) fn step(&self, frame: u64, start_come: bool) -> Step {
++        if self.done {
++            return Step::Wait;
++        }
++        match self.first {
++            None if start_come => Step::Open(frame + 1),
++            None => Step::Wait,
++            Some(first) if frame < first => Step::Wait,
++            Some(first) if frame < first + self.frames => Step::In,
++            Some(_) => Step::Close,
++        }
++    }
++}
++
++struct State {
++    window: Window,
++    file: Option<std::io::BufWriter<std::fs::File>>,
++    path: String,
++    seq: u64,
++    last_frame: Option<u64>,
++    passes: u64,
++    counted: u64,
++    resources: HashSet<usize>,
++}
++
++static STATE: Mutex<Option<State>> = Mutex::new(None);
++static ON: AtomicBool = AtomicBool::new(false);
++static DEVICE_AT: OnceLock<Instant> = OnceLock::new();
++static MESH_AT: OnceLock<Instant> = OnceLock::new();
++
++fn asked() -> Option<(u64, Start)> {
++    static ASKED: OnceLock<Option<(u64, Start)>> = OnceLock::new();
++    *ASKED.get_or_init(|| match parse(std::env::var("LARP_F7_FRAME_GRAPH").ok().as_deref()) {
++        Ok(Some((frames, start))) => {
++            tracing::info!(
++                "frame graph (LARP_F7_FRAME_GRAPH, f7.37): {frames} frame(s) from {}, every draw and dispatch the layer \
++                 records with its programs and the textures they bind, and the float textures each reads (before it) \
++                 and a dispatch writes (after it) counted by the colour census's pass; written to a .jsonl file in \
++                 {}; logging only",
++                match start {
++                    Start::World => "30 s after the mesh stand-in first runs (the world)".to_owned(),
++                    Start::Secs(s) => format!("{s} s after the device's creation"),
++                },
++                dir()
++            );
++            ON.store(true, Relaxed);
++            Some((frames, start))
++        }
++        Ok(None) => None,
++        Err(why) => {
++            tracing::warn!("frame graph (LARP_F7_FRAME_GRAPH): {why}; off");
++            None
++        }
++    })
++}
++
++/// Whether the variable asks for a capture (it also turns the colour census's passes on).
++pub(crate) fn asked_on() -> bool {
++    asked().is_some()
++}
++
++fn dir() -> String {
++    std::env::var("LARP_F7_FRAME_GRAPH_DIR").ok().filter(|d| !d.trim().is_empty()).unwrap_or_else(|| r"D:\F7\framegraph".into())
++}
++
++/// At the host device's creation: the clock of `<start>` seconds begins.
++pub(crate) fn device_made() {
++    if asked().is_some() {
++        DEVICE_AT.get_or_init(Instant::now);
++    }
++}
++
++/// Each time the mesh stand-in records its work: the world is seen (the first time counts).
++#[inline]
++pub(crate) fn mesh_seen() {
++    if ON.load(Relaxed) && MESH_AT.get().is_none() {
++        MESH_AT.get_or_init(Instant::now);
++    }
++}
++
++fn start_come(start: Start) -> bool {
++    match start {
++        Start::World => MESH_AT.get().is_some_and(|t| t.elapsed() >= WORLD_SETTLE),
++        Start::Secs(s) => DEVICE_AT.get().is_some_and(|t| t.elapsed() >= Duration::from_secs(s)),
++    }
++}
++
++fn open_file() -> Option<(std::io::BufWriter<std::fs::File>, String)> {
++    let dir = dir();
++    let stem = std::env::var("F7_SESSION_ID").ok().filter(|s| !s.is_empty()).unwrap_or_else(|| {
++        let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
++        format!("run-{secs}")
++    });
++    let path = format!("{}\\{stem}.jsonl", dir.trim_end_matches(['\\', '/']));
++    let made = std::fs::create_dir_all(&dir).and_then(|()| std::fs::File::create(&path));
++    match made {
++        Ok(file) => Some((std::io::BufWriter::with_capacity(1 << 20, file), path)),
++        Err(e) => {
++            tracing::warn!("frame graph (LARP_F7_FRAME_GRAPH): {path} could not be made ({e}); nothing is captured");
++            None
++        }
++    }
++}
++
++fn write_line(state: &mut State, line: &str) {
++    if let Some(file) = &mut state.file
++        && writeln!(file, "{line}").is_err()
++    {
++        tracing::warn!("frame graph (LARP_F7_FRAME_GRAPH): writing {} failed; the capture stops", state.path);
++        state.file = None;
++        state.window.done = true;
++    }
++}
++
++fn close(state: &mut State, why: &str) {
++    let line = format!(
++        "{{\"t\":\"end\",\"passes\":{},\"counted\":{},\"resources\":{},\"why\":{}}}",
++        state.passes,
++        state.counted,
++        state.resources.len(),
++        json_str(why)
++    );
++    write_line(state, &line);
++    if let Some(mut file) = state.file.take() {
++        let _ = file.flush();
++    }
++    state.window.done = true;
++    tracing::info!(
++        "frame graph (LARP_F7_FRAME_GRAPH): done ({why}): {} passes, {} textures counted, {} title resources, in {}",
++        state.passes,
++        state.counted,
++        state.resources.len(),
++        state.path
++    );
++}
++
++/// Whether the frame being recorded is one the capture takes; opens and closes the window as
++/// the frames pass.
++pub(crate) fn capturing() -> bool {
++    if !ON.load(Relaxed) {
++        return false;
++    }
++    let Some((frames, start)) = asked() else { return false };
++    let frame = crate::queue::presented();
++    let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    let state = guard.get_or_insert_with(|| State {
++        window: Window { first: None, frames, done: false },
++        file: None,
++        path: String::new(),
++        seq: 0,
++        last_frame: None,
++        passes: 0,
++        counted: 0,
++        resources: HashSet::new(),
++    });
++    match state.window.step(frame, start_come(start)) {
++        Step::Wait => false,
++        Step::Open(first) => {
++            match open_file() {
++                Some((file, path)) => {
++                    state.file = Some(file);
++                    state.path = path;
++                    state.window.first = Some(first);
++                    tracing::info!(
++                        "frame graph (LARP_F7_FRAME_GRAPH): capturing frames {first} to {} into {}",
++                        first + frames - 1,
++                        state.path
++                    );
++                }
++                None => state.window.done = true,
++            }
++            false
++        }
++        Step::In => {
++            if state.last_frame != Some(frame) {
++                state.last_frame = Some(frame);
++                write_line(state, &format!("{{\"t\":\"frame\",\"f\":{frame}}}"));
++                if let Some(file) = &mut state.file {
++                    let _ = file.flush();
++                }
++            }
++            state.file.is_some()
++        }
++        Step::Close => {
++            close(state, "its frames have passed");
++            false
++        }
++    }
++}
++
++thread_local! {
++    /// A dispatch's `seq` between its look before and its look after (one list records on one
++    /// thread at a time).
++    static PENDING: std::cell::Cell<Option<u64>> = const { std::cell::Cell::new(None) };
++}
++
++/// A pass recorded: its record written; its `seq` (None: not capturing).
++pub(crate) fn pass(
++    list: usize,
++    kind: &str,
++    programs: &[Program<'_>],
++    reads: &[Bound],
++    writes: &[Bound],
++    targets: &[usize],
++) -> Option<u64> {
++    let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    let state = guard.as_mut()?;
++    state.file.as_ref()?;
++    let frame = crate::queue::presented();
++    state.seq += 1;
++    state.passes += 1;
++    let seq = state.seq;
++    for b in reads.iter().chain(writes) {
++        state.resources.insert(b.resource);
++    }
++    state.resources.extend(targets.iter().copied());
++    let line = pass_json(frame, seq, list, kind, programs, reads, writes, targets);
++    write_line(state, &line);
++    Some(seq)
++}
++
++/// A dispatch's `seq` kept for its look after it.
++pub(crate) fn hold(seq: Option<u64>) {
++    PENDING.with(|p| p.set(seq));
++}
++
++/// The `seq` [`hold`] kept, taken.
++pub(crate) fn take() -> Option<u64> {
++    PENDING.with(|p| p.take())
++}
++
++/// A dispatch's groups, after it (None: an indirect one, whose record the card reads).
++pub(crate) fn dispatched(seq: u64, groups: Option<[u32; 3]>) {
++    let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    let Some(state) = guard.as_mut() else { return };
++    let groups = groups.map_or("null".into(), |[x, y, z]| format!("[{x},{y},{z}]"));
++    write_line(state, &format!("{{\"t\":\"dispatched\",\"seq\":{seq},\"groups\":{groups}}}"));
++}
++
++/// A census count landed for a texture of a captured pass.
++pub(crate) fn census(
++    tag: Tag,
++    frame: u64,
++    b: &Bound,
++    counts: &crate::f7census::pure::F719Counts,
++    range: Option<([f32; 4], [f32; 4])>,
++) {
++    let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    let Some(state) = guard.as_mut() else { return };
++    state.counted += 1;
++    let line = census_json(tag, frame, b, counts, range);
++    // Counts land after the window may have closed: they still belong to its passes.
++    if state.file.is_none() && state.window.done {
++        static SAID: AtomicBool = AtomicBool::new(false);
++        if !SAID.swap(true, Relaxed) {
++            tracing::info!("frame graph (LARP_F7_FRAME_GRAPH): counts that landed after the file was closed are said here instead (said once)");
++        }
++        tracing::info!("frame graph late count: {line}");
++        return;
++    }
++    write_line(state, &line);
++}
++
++/// A texture of a captured pass not counted, and why.
++pub(crate) fn skipped(tag: Tag, b: &Bound, why: &str) {
++    let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    let Some(state) = guard.as_mut() else { return };
++    let line = format!(
++        "{{\"t\":\"skip\",\"seq\":{},\"when\":\"{}\",\"at\":{},\"why\":{}}}",
++        tag.seq,
++        if tag.after { "after" } else { "before" },
++        bound_json(b),
++        json_str(why)
++    );
++    write_line(state, &line);
++}
++
++/// At the run's end (the window closed): a capture still open is closed.
++pub(crate) fn finish() {
++    let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    if let Some(state) = guard.as_mut()
++        && state.file.is_some()
++    {
++        close(state, "the run ended");
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f737_graph_variable_reads_frames_and_start() {
++        assert_eq!(parse(None), Ok(None));
++        assert_eq!(parse(Some("")), Ok(None));
++        assert_eq!(parse(Some("0")), Ok(None));
++        assert_eq!(parse(Some("2")), Ok(Some((2, Start::World))));
++        assert_eq!(parse(Some("2:world")), Ok(Some((2, Start::World))));
++        assert_eq!(parse(Some(" 3 : 240 ")), Ok(Some((3, Start::Secs(240)))));
++        assert!(parse(Some("9")).is_err());
++        assert!(parse(Some("x")).is_err());
++        assert!(parse(Some("2:soon")).is_err());
++        assert!(parse(Some("2:240:census")).is_err());
++    }
++
++    #[test]
++    fn f737_graph_window_opens_at_the_next_frame_and_closes_after_its_frames() {
++        let mut w = Window { first: None, frames: 2, done: false };
++        assert_eq!(w.step(10, false), Step::Wait);
++        assert_eq!(w.step(10, true), Step::Open(11));
++        w.first = Some(11);
++        assert_eq!(w.step(10, true), Step::Wait);
++        assert_eq!(w.step(11, true), Step::In);
++        assert_eq!(w.step(12, true), Step::In);
++        assert_eq!(w.step(13, true), Step::Close);
++        w.done = true;
++        assert_eq!(w.step(14, true), Step::Wait);
++    }
++
++    #[test]
++    fn f737_graph_records_are_json_lines() {
++        let read = Bound {
++            binding: "SRV r1+64".into(),
++            resource: 0xabc,
++            format: Some(26),
++            size: Some([853, 480]),
++            writer: Some("CS_X \"q\" 00".into()),
++        };
++        let line = pass_json(
++            7,
++            3,
++            0x1000,
++            "dispatch",
++            &[Program { stage: "compute", hash: "0123456789abcdef", name: Some("CS_Test".into()) }],
++            &[read.clone()],
++            &[Bound { binding: "UAV r1+72".into(), resource: 0xdef, ..Default::default() }],
++            &[],
++        );
++        assert_eq!(
++            line,
++            "{\"t\":\"pass\",\"f\":7,\"seq\":3,\"list\":\"1000\",\"kind\":\"dispatch\",\"programs\":[{\"stage\":\"compute\",\
++             \"hash\":\"0123456789abcdef\",\"name\":\"CS_Test\"}],\"reads\":[{\"b\":\"SRV r1+64\",\"res\":\"abc\",\
++             \"fmt\":26,\"w\":853,\"h\":480,\"writer\":\"CS_X \\\"q\\\" 00\"}],\"writes\":[{\"b\":\"UAV r1+72\",\"res\":\"def\"}],\
++             \"targets\":[]}"
++        );
++        let counts = crate::f7census::pure::F719Counts { texels: 4, nan: 1, any: 1, ..Default::default() };
++        let c = census_json(Tag { seq: 3, after: false }, 7, &read, &counts, Some(([0.0, -1.5, 0.0, 1.0], [2.0, f32::INFINITY, 0.5, 1.0])));
++        assert!(c.starts_with("{\"t\":\"census\",\"seq\":3,\"when\":\"before\",\"f\":7,\"at\":{\"b\":\"SRV r1+64\""), "{c}");
++        assert!(c.ends_with("\"texels\":4,\"nan\":1,\"inf\":0,\"neg\":0,\"over65504\":0,\"bright\":0,\"bad\":1,\"min\":[0,-1.5,0,1],\"max\":[2,null,0.5,1]}"), "{c}");
++        assert_eq!(json_str("a\nb"), "\"a\\u000ab\"");
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 1b23120..eea3994 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -17088,6 +17088,8 @@ fn window_gone(hwnd: HWND) {
+     tracing::error!(?hwnd, "present: game window handle is no longer valid; ending the title");
+     // F7 (f7.18 card times): the run's card time by program, before the end.
+     crate::cardzones::f718_say_run();
++    // F7 (f7.37 frame graph): a capture still open closed, so its file ends whole.
++    crate::f7graph::finish();
+     match ON_WINDOW_GONE.get() {
+         Some(end) => end(),
+         None => {
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 21f20fb..335c217 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -122,6 +122,8 @@ mod f7fsrguard;
+ mod f7leftout;
+ /// F7 (f7.19 colour census): non-finite and out-of-range texels counted at named points of a frame, by variable.
+ mod f7census;
++/// F7 (f7.37 frame graph): a few frames' every pass, with its programs, its textures and their counts, to a file, by variable.
++mod f7graph;
+ /// F7 (f7.21 bind VA): the host's GPU addresses of the named programs' views and indirect records, logged by variable.
+ mod f7bindva;
+ /// F7 (f7.20 view mismatch): typed places whose declared component type is not the bound view's class, logged by variable.
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index b5cb4d6..8cc4f5f 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -1534,6 +1534,7 @@ pub(crate) fn flush_batch(
+ 
+     // Phase 2: All emulated mesh compute dispatches back-to-back.
+     crate::cardzones::own(list, "mesh emulation compute");
++    crate::f7graph::mesh_seen(); // F7 (f7.37 frame graph): the world is drawn
+     let mut cur_cs_root = 0usize;
+     let mut cur_cs_pso = 0usize;
+     let mut prev_cs: Option<&PendingMeshDraw> = None;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index eb70166..7a367cc 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -245,6 +245,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+     // compiled at run time and named nowhere (`crate::f7mesh`).
+     "LARP_F7_MESH_SCANLESS",
++    // F7 (f7.37 frame graph): a few frames' passes and their textures' counts to a file;
++    // logging only.
++    "LARP_F7_FRAME_GRAPH",
++    "LARP_F7_FRAME_GRAPH_DIR",
+     // F7: indirect dispatches whose records count threads run from a copy our own pass writes
+     // (`crate::f7threads`); the title's pipelines are made as ever.
+     "LARP_F7_INDIRECT_THREADS",
+@@ -863,6 +867,7 @@ mod tests {
+             "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES", "LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL",
+             "LARP_F7_MESH_LIVE", // F7 (f718e live): log lines only.
+             "LARP_F7_MESH_SCANLESS", // F7 (f7.36 scanless): the same compaction, two passes.
++            "LARP_F7_FRAME_GRAPH", "LARP_F7_FRAME_GRAPH_DIR", // F7 (f7.37 frame graph): a file only.
+             "LARP_F7_INDIRECT_THREADS",
+             // F7 (f7.13 alias clear): changes barriers and clears only.
+             "LARP_F7_ALIAS_CLEAR", "LARP_F7_INDIRECT_CAP",
+-- 
+2.43.0
+

@@ -1,0 +1,433 @@
+From ba7706b41587a15db6a3d6d909fbefe0f98032f6 Mon Sep 17 00:00:00 2001
+From: F7 fps <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 18:14:13 +0000
+Subject: [PATCH 86/88] f7mesh, mesh_emu, manifest: LARP_F7_MESH_SCANLESS=1
+ compacts an item in two passes, not three: each block's group of the write
+ sums the live bits of the blocks before it, in place of the one-group scan;
+ same indices, order and count; items over 2,048 blocks at their cap keep the
+ scan (F7)
+
+On a Fold 7 world frame about 2,860 items are compacted (19 Dec 05:11, mesh_emu/f7), each pass a
+dispatch per item: the scan is about 2,860 one-group dispatches and one barrier per batch, small work
+whose cost is the dispatch. With the switch, most items take two dispatches and a batch one barrier.
+Runtime-only (no warm manifest change). Checked: the Rust mirror against the three passes (f7mesh
+tests), the HLSL on Mesa lavapipe against the three passes' output (10 cases, direct and indirect,
+cut index buffer, empty and full), the program on the host F7 Turnip (12 registers, 16 waves, no
+spill), and cargo check for x86_64-pc-windows-msvc.
+---
+ crates/larp-gpu/src/f7mesh.rs            | 193 +++++++++++++++++++++++
+ crates/larp-gpu/src/mesh_emu.rs          |  94 ++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ 3 files changed, 287 insertions(+), 4 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7mesh.rs b/crates/larp-gpu/src/f7mesh.rs
+index 3145680..988f3c3 100644
+--- a/crates/larp-gpu/src/f7mesh.rs
++++ b/crates/larp-gpu/src/f7mesh.rs
+@@ -40,6 +40,19 @@
+ //! **`LARP_F7_MESH_CULL=1`** (with `LARP_F7_MESH_COMPACT=1`): pass 1 also
+ //! drops a live triangle the rasterizer produces no sample for ([`cull_triangle`]).
+ //!
++//! **`LARP_F7_MESH_SCANLESS=1`** (with `LARP_F7_MESH_COMPACT=1`): an item
++//! whose blocks, at its group cap, are at most [`SCANLESS_MOST_BLOCKS`] is
++//! compacted in two passes, not three: [`MASK_MAIN`], then
++//! [`WRITE_SUMMED_MAIN`], whose groups each sum the live bits of the blocks
++//! before their own (128 threads, a 16-byte read each per 128 blocks) in
++//! place of reading the start the scan wrote, and whose last block writes
++//! the draw's index count. The indices, their order and the count are the
++//! three passes' ([`compact_summed`]). Why: on the Fold 7 a world frame
++//! compacts about 2,860 items (19 Dec 05:11, `mesh_emu/f7`), and each pass
++//! is one dispatch per item, so the scan alone is about 2,860 one-group
++//! dispatches a frame and a barrier per batch; its work is small, so its
++//! cost is the dispatch, not the sum.
++//!
+ //! **`LARP_F7_MESH_LIVE=1`** (with `LARP_F7_MESH_COMPACT=1`; logging only):
+ //! once every [`LIVE_EVERY_SECS`] at the earliest, the [`HEADER`] of each of
+ //! one frame's first [`LIVE_ITEMS`] compacted items is copied, after pass 3,
+@@ -133,6 +146,20 @@ pub(crate) fn blocks(total: u32) -> u32 {
+     total.div_ceil(BLOCK)
+ }
+ 
++/// The most blocks an item may have, at its group cap, to be compacted
++/// without the scan (`LARP_F7_MESH_SCANLESS`): block `b`'s group reads the
++/// live bits of the `b` blocks before it, so an item of `n` blocks reads
++/// `n * (n - 1) / 2` sixteen-byte words in all; at 2,048 blocks (262,144
++/// declared primitives) that is at most 32 MiB, when the item's indirect
++/// count reaches its cap, and far less at the item's real count.
++pub(crate) const SCANLESS_MOST_BLOCKS: u64 = 2048;
++
++/// Whether an item of `groups` groups (its cap, when indirect) of
++/// `max_primitives` declared primitives is compacted without the scan.
++pub(crate) fn scanless_fits(groups: u32, max_primitives: u32) -> bool {
++    (u64::from(groups) * u64::from(max_primitives)).div_ceil(u64::from(BLOCK)) <= SCANLESS_MOST_BLOCKS
++}
++
+ /// The rasterizer state a pipeline was made with, as the runner's
+ /// description of it (`HostPipeline::state`: `D3D12_RASTERIZER_DESC`'s
+ /// `Debug`) gives it. None when a field is not found as expected.
+@@ -411,6 +438,77 @@ pub(crate) fn compact(live: &[bool], max_blocks: u32) -> (Vec<[u32; 4]>, Vec<u32
+     (masks, starts, count, indices)
+ }
+ 
++/// The two passes of `LARP_F7_MESH_SCANLESS` as the programs run them:
++/// [`compact`]'s pass 1, then each block's group summing the blocks before
++/// it ([`WRITE_SUMMED_MAIN`]); the index count (0 with no block) and the
++/// indices, as [`compact`] gives them. `max_indices` caps both, as the
++/// programs' constant does.
++#[cfg(test)]
++pub(crate) fn compact_summed(live: &[bool], max_blocks: u32, max_indices: u32) -> (u32, Vec<u32>) {
++    let total = live.len() as u32;
++    let groups = blocks(total).min(max_blocks);
++    let masks: Vec<[u32; 4]> = (0..groups)
++        .map(|block| {
++            let mut words = [0u32; 4];
++            for (w, word) in words.iter_mut().enumerate() {
++                for i in 0..32u32 {
++                    let tri = block * BLOCK + w as u32 * 32 + i;
++                    if live.get(tri as usize).copied().unwrap_or(false) {
++                        *word |= 1 << i;
++                    }
++                }
++            }
++            words
++        })
++        .collect();
++    let sum = |m: &[u32; 4]| m.iter().map(|&w| popc(w)).sum::<u32>();
++    let mut count = 0u32;
++    let mut out = vec![u32::MAX; max_indices as usize];
++    for block in 0..groups {
++        // The group's 128 threads, each over every 128th block before it,
++        // then the halving sum of their partial sums.
++        let mut partial = [0u32; BLOCK as usize];
++        for (tid, p) in partial.iter_mut().enumerate() {
++            let mut j = tid as u32;
++            while j < block {
++                *p += sum(&masks[j as usize]);
++                j += BLOCK;
++            }
++        }
++        let mut half = BLOCK as usize / 2;
++        while half > 0 {
++            for tid in 0..half {
++                partial[tid] += partial[tid + half];
++            }
++            half /= 2;
++        }
++        let start = partial[0];
++        let m = masks[block as usize];
++        if block + 1 == groups {
++            count = ((start + sum(&m)) * 3).min(max_indices);
++        }
++        for tid in 0..BLOCK {
++            let w = (tid >> 5) as usize;
++            let bit = 1u32 << (tid & 31);
++            if m[w] & bit == 0 {
++                continue;
++            }
++            let mut local = popc(m[w] & (bit - 1));
++            for earlier in &m[..w] {
++                local += popc(*earlier);
++            }
++            let dst = (start + local) * 3;
++            if dst + 3 > max_indices {
++                continue;
++            }
++            let v0 = (block * BLOCK + tid) * 3;
++            out[dst as usize..dst as usize + 3].copy_from_slice(&[v0, v0 + 1, v0 + 2]);
++        }
++    }
++    out.truncate(count as usize);
++    (count, out)
++}
++
+ /// The constants all three programs take (`F7Args`), in order.
+ pub(crate) const CONSTANTS: u32 = 11;
+ 
+@@ -590,6 +688,61 @@ void main(uint3 gid : SV_GroupID, uint3 gtid : SV_GroupThreadID) {
+ }
+ "#;
+ 
++/// `LARP_F7_MESH_SCANLESS`'s second and last pass, shaped as pass 3: each
++/// group sums the live bits of the blocks before its own, which is the
++/// start the scan would have written; the last block's group writes the
++/// draw's index count, as the scan did (the header pass left it 0, so an
++/// item with no block draws nothing). `blocks` is the scan's: the declared
++/// primitives' blocks, at most `max_blocks`; a group past it does nothing,
++/// as the whole group returns before its first barrier.
++pub(crate) const WRITE_SUMMED_MAIN: &str = r#"
++groupshared uint sh_sum[128];
++
++uint block_live4(uint4 m) {
++    return popc(m.x) + popc(m.y) + popc(m.z) + popc(m.w);
++}
++
++[numthreads(128, 1, 1)]
++void main(uint3 gid : SV_GroupID, uint3 gtid : SV_GroupThreadID) {
++    uint tid = gtid.x;
++    uint block = gid.x;
++    uint blocks = min((declared() + 127u) / 128u, max_blocks);
++    if (block >= blocks) return;
++    uint sum = 0u;
++    for (uint j = tid; j < block; j += 128u) {
++        sum += block_live4(out_comp.Load4(mask_offset + j * 16u));
++    }
++    sh_sum[tid] = sum;
++    GroupMemoryBarrierWithGroupSync();
++    for (uint half_n = 64u; half_n > 0u; half_n >>= 1u) {
++        if (tid < half_n) sh_sum[tid] += sh_sum[tid + half_n];
++        GroupMemoryBarrierWithGroupSync();
++    }
++    uint start = sh_sum[0];
++    uint4 m = out_comp.Load4(mask_offset + block * 16u);
++    if (tid == 0u && block + 1u == blocks) {
++        out_comp.Store(0u, min((start + block_live4(m)) * 3u, max_indices));
++    }
++    uint w = tid >> 5u;
++    uint bit = 1u << (tid & 31u);
++    uint word = w == 0u ? m.x : (w == 1u ? m.y : (w == 2u ? m.z : m.w));
++    if ((word & bit) == 0u) return;
++    uint local = popc(word & (bit - 1u));
++    if (w > 0u) local += popc(m.x);
++    if (w > 1u) local += popc(m.y);
++    if (w > 2u) local += popc(m.z);
++    uint dst = (start + local) * 3u;
++    if (dst + 3u > max_indices) return;
++    uint v0 = (block * 128u + tid) * 3u;
++    out_comp.Store3(32u + dst * 4u, uint3(v0, v0 + 1u, v0 + 2u));
++}
++"#;
++
++/// `LARP_F7_MESH_SCANLESS`'s second pass's source.
++pub(crate) fn summed_source() -> String {
++    format!("{COMMON}{WRITE_SUMMED_MAIN}")
++}
++
+ /// The three programs' sources, in pass order.
+ pub(crate) fn sources() -> [String; 3] {
+     [MASK_MAIN, SCAN_MAIN, WRITE_MAIN].map(|main| format!("{COMMON}{main}"))
+@@ -768,6 +921,46 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f736_mesh_scanless_gives_the_three_passes_indices_and_count() {
++        let mut seed = 11;
++        let layout = Layout::for_output(8 << 20);
++        for total in [0usize, 1, 2, 31, 32, 127, 128, 129, 255, 256, 257, 1000, 128 * 128, 128 * 128 + 1, 128 * 129 + 5, 9_216, 40_000] {
++            for density in [0u32, 1, 30, 78, 97, 100] {
++                let live: Vec<bool> = (0..total).map(|_| lcg(&mut seed) % 100 < density).collect();
++                let (_, _, count, indices) = compact(&live, layout.max_blocks as u32);
++                let (count2, indices2) = compact_summed(&live, layout.max_blocks as u32, layout.max_indices());
++                assert_eq!(count2, count, "{total} {density}");
++                assert_eq!(indices2, indices, "{total} {density}");
++            }
++        }
++        // A cut index buffer: the count and the indices stop where the scan's do.
++        let live = vec![true; 1000];
++        let (count, indices) = compact_summed(&live, 100, 300);
++        assert_eq!(count, 300);
++        assert_eq!(indices, (0..300).collect::<Vec<u32>>());
++        // Fewer blocks allowed than declared: as the scan, only the first ones.
++        let (count, _) = compact_summed(&live, 2, 30_000);
++        assert_eq!(count, 256 * 3);
++    }
++
++    #[test]
++    fn f736_mesh_scanless_bound() {
++        assert!(scanless_fits(0, 256));
++        assert!(scanless_fits(1024, 256));
++        assert!(!scanless_fits(1025, 256));
++        assert!(scanless_fits(2048, 128));
++        assert!(!scanless_fits(4096, 256));
++        assert!(scanless_fits(u32::MAX, 0));
++        let summed = summed_source();
++        assert!(summed.starts_with(COMMON));
++        assert_eq!(summed.matches("void main(").count(), 1);
++        assert!(summed.contains("[numthreads(128, 1, 1)]") && summed.contains("sh_sum[128]"));
++        for missing in ["Interlocked", "countbits", "Wave", "start_offset"] {
++            assert!(!WRITE_SUMMED_MAIN.contains(missing), "{missing}");
++        }
++    }
++
+     #[test]
+     fn f78_mesh_scan_runs_cover_every_block_once() {
+         for groups in [0u32, 1, 255, 256, 257, 511, 512, 513, 5462, 65535] {
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index aaafb7c..90d36ea 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -98,6 +98,28 @@ fn f7_cull_enabled() -> bool {
+     f7_compact_enabled() && f7_cull_asked()
+ }
+ 
++/// F7 (f7.36 scanless): `LARP_F7_MESH_SCANLESS=1`, which acts only with
++/// `LARP_F7_MESH_COMPACT=1`: items of at most [`f7mesh::SCANLESS_MOST_BLOCKS`]
++/// blocks at their group cap are compacted in two passes, not three
++/// ([`f7mesh::WRITE_SUMMED_MAIN`]).
++fn f7_scanless_enabled() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = f7_compact_enabled()
++            && f7mesh::parse_switch(std::env::var("LARP_F7_MESH_SCANLESS").ok().as_deref()).unwrap_or(false);
++        if on {
++            tracing::info!(
++                "mesh emulation: LARP_F7_MESH_SCANLESS: items of at most {} blocks of {} declared primitives at their \
++                 group cap are compacted in two passes (live bits, then the indices with each block's start summed by \
++                 its own group); larger ones keep the scan",
++                f7mesh::SCANLESS_MOST_BLOCKS,
++                f7mesh::BLOCK
++            );
++        }
++        on
++    })
++}
++
+ /// What `LARP_F7_MESH_COMPACT` may do with a pipeline's batched draws
+ /// ([`PendingMeshDraw::f7`]; 0 while it is not set).
+ const F7_COMPACT: u8 = 1;
+@@ -197,6 +219,9 @@ pub(crate) struct F7Programs {
+     layout: f7mesh::Layout,
+     /// Root signature and pipeline of each pass, in order.
+     passes: [(ID3D12RootSignature, ID3D12PipelineState); 3],
++    /// F7 (f7.36 scanless): the summed write pass, when
++    /// `LARP_F7_MESH_SCANLESS=1` and it was made.
++    summed: Option<(ID3D12RootSignature, ID3D12PipelineState)>,
+ }
+ 
+ fn f7_programs(device: &ID3D12Device, output_bytes: u64) -> Option<F7Programs> {
+@@ -208,6 +233,15 @@ fn f7_programs(device: &ID3D12Device, output_bytes: u64) -> Option<F7Programs> {
+             create_compact_pipeline(device, &scan, f7mesh::CONSTANTS)?,
+             create_compact_pipeline(device, &write, f7mesh::CONSTANTS)?,
+         ],
++        summed: if f7_scanless_enabled() {
++            let summed = create_compact_pipeline(device, &f7mesh::summed_source(), f7mesh::CONSTANTS);
++            if summed.is_none() {
++                tracing::warn!("mesh emulation: LARP_F7_MESH_SCANLESS: the summed write program could not be made; every item keeps the scan");
++            }
++            summed
++        } else {
++            None
++        },
+     })
+ }
+ 
+@@ -228,6 +262,8 @@ static F7_ITEMS: [AtomicU64; 6] = [const { AtomicU64::new(0) }; 6];
+ static F7_PRIMS: [AtomicU64; 6] = [const { AtomicU64::new(0) }; 6];
+ /// Compacted items that are culled too.
+ static F7_CULLED: AtomicU64 = AtomicU64::new(0);
++/// F7 (f7.36 scanless): compacted items done in two passes.
++static F7_SCANLESS: AtomicU64 = AtomicU64::new(0);
+ 
+ fn f7_count(items: &[PendingMeshDraw], layout: Option<f7mesh::Layout>, compacted: impl Fn(&PendingMeshDraw) -> bool, indexed: impl Fn(&PendingMeshDraw) -> bool) {
+     static SAID: [std::sync::atomic::AtomicBool; 6] = [const { std::sync::atomic::AtomicBool::new(false) }; 6];
+@@ -340,6 +376,13 @@ fn f7_report(frames: f64) {
+         per(items[F7_ITEM_NO_PROGRAMS]),
+         per(unbatched),
+     );
++    let scanless = F7_SCANLESS.swap(0, Ordering::Relaxed);
++    if f7_scanless_enabled() {
++        tracing::info!(
++            "mesh_emu/f7 per frame (LARP_F7_MESH_SCANLESS): {:.1} of the compacted items in two passes, the rest with the scan",
++            per(scanless)
++        );
++    }
+ }
+ 
+ /// The three passes of `LARP_F7_MESH_COMPACT` over the items it compacts
+@@ -348,8 +391,50 @@ fn f7_report(frames: f64) {
+ fn f7_passes(list: &crate::host::HostList, bufs: &Buffers, f7: &F7Programs, items: &[PendingMeshDraw], compacted: impl Fn(&PendingMeshDraw) -> bool) {
+     let l = &list.list;
+     let layout = f7.layout;
+-    for (pass, (root, pso)) in f7.passes.iter().enumerate() {
+-        if pass > 0 {
++    // F7 (f7.36 scanless): which items take the summed write in place of the
++    // scan and the write; the rest keep the three passes.
++    let scanless = |item: &PendingMeshDraw| {
++        f7.summed.is_some() && {
++            let groups = if item.direct_groups == 0 { item.cap } else { item.direct_groups };
++            f7mesh::scanless_fits(groups, item.max_primitives)
++        }
++    };
++    let summed_items = items.iter().filter(|item| compacted(item) && scanless(item)).count();
++    let scanned_items = items.iter().filter(|item| compacted(item)).count() - summed_items;
++    F7_SCANLESS.fetch_add(summed_items as u64, Ordering::Relaxed);
++    // The passes in order: the live bits for every item; then the scan for
++    // the three-pass items and the summed write for the others (they read
++    // only what the first pass wrote); then the write for the three-pass ones.
++    // `(program, which items, pass)`: pass 1 is the scan's one group.
++    let summed = f7.summed.as_ref();
++    let steps: [(Option<&(ID3D12RootSignature, ID3D12PipelineState)>, usize); 4] = [
++        (Some(&f7.passes[0]), 0),
++        (Some(&f7.passes[1]), 1),
++        (summed, 2),
++        (Some(&f7.passes[2]), 2),
++    ];
++    for (step, &(program, pass)) in steps.iter().enumerate() {
++        let Some((root, pso)) = program else { continue };
++        // Step 0 serves every item; steps 1 and 3 the three-pass items; step 2 the two-pass ones.
++        let wanted = |item: &PendingMeshDraw| {
++            compacted(item) && match step {
++                0 => true,
++                2 => scanless(item),
++                _ => !scanless(item),
++            }
++        };
++        let count = match step {
++            0 => summed_items + scanned_items,
++            2 => summed_items,
++            _ => scanned_items,
++        };
++        if count == 0 {
++            continue;
++        }
++        // A barrier before each pass but the first; the summed write runs
++        // beside the scan, after the same barrier, so none comes before it
++        // when the scan ran.
++        if step > 0 && !(step == 2 && scanned_items > 0) {
+             if scoped_barriers_enabled() {
+                 scoped_uav_barriers(l, items.iter().filter(|item| compacted(item)).map(|item| &bufs.slot(item.slot_index).compact));
+                 STAT_SCOPED_BARRIERS.fetch_add(1, Ordering::Relaxed);
+@@ -362,7 +447,7 @@ fn f7_passes(list: &crate::host::HostList, bufs: &Buffers, f7: &F7Programs, item
+         unsafe {
+             l.SetComputeRootSignature(root);
+             l.SetPipelineState(pso);
+-            for item in items.iter().filter(|item| compacted(item)) {
++            for item in items.iter().filter(|item| wanted(item)) {
+                 let slot = bufs.slot(item.slot_index);
+                 let direct_prims = item.direct_groups.saturating_mul(item.max_primitives);
+                 let consts: [u32; f7mesh::CONSTANTS as usize] = [
+@@ -382,7 +467,8 @@ fn f7_passes(list: &crate::host::HostList, bufs: &Buffers, f7: &F7Programs, item
+                 l.SetComputeRootShaderResourceView(1, slot.output_va);
+                 l.SetComputeRootUnorderedAccessView(2, slot.compact_va);
+                 note_dred(list, || format!(
+-                    "mesh_emu f7 compact pass={pass} slot={} out={:#x} comp={:#x} {}",
++                    "mesh_emu f7 compact pass={pass}{} slot={} out={:#x} comp={:#x} {}",
++                    if step == 2 { " summed" } else { "" },
+                     slot.index, slot.output_va, slot.compact_va,
+                     item.dred_label.as_deref().unwrap_or("")
+                 ));
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 54d856b..eb70166 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -242,6 +242,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_MESH_CULL",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
++    // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
++    // compiled at run time and named nowhere (`crate::f7mesh`).
++    "LARP_F7_MESH_SCANLESS",
+     // F7: indirect dispatches whose records count threads run from a copy our own pass writes
+     // (`crate::f7threads`); the title's pipelines are made as ever.
+     "LARP_F7_INDIRECT_THREADS",
+@@ -859,6 +862,7 @@ mod tests {
+             "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO", "LARP_F7_DROP_PROGRAMS", "LARP_F7_DISPATCH_EVERY",
+             "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES", "LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL",
+             "LARP_F7_MESH_LIVE", // F7 (f718e live): log lines only.
++            "LARP_F7_MESH_SCANLESS", // F7 (f7.36 scanless): the same compaction, two passes.
+             "LARP_F7_INDIRECT_THREADS",
+             // F7 (f7.13 alias clear): changes barriers and clears only.
+             "LARP_F7_ALIAS_CLEAR", "LARP_F7_INDIRECT_CAP",
+-- 
+2.43.0
+
