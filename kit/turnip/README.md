@@ -16,6 +16,7 @@
 | `patches/0013-tu-kgsl-read-KGSL-s-fault-report-at-a-device-loss-F7.patch` | Mesa `src/freedreno/vulkan/tu_knl_kgsl.cc`: creates each GPU context with KGSL's fault-info flag (`TU_F7_FAULT_INFO=0` leaves it out) and, at a device loss, writes `fault report:` lines to `turnip-memory.log`: each GPU page fault KGSL kept (address, read or write, kind, the buffer it falls in) or that there was none, and KGSL's reset status; also a `missed wake 5 s:` summary line. **Not run on a device** |
 | `patches/0014-tu-name-a-shader-made-at-a-freed-shader-s-address-F7.patch` | Mesa `src/freedreno/vulkan/tu_shader.cc`: patch 0008's name line no longer skips a shader made at the address of one already freed (a shader leaves the named set when it is freed). Logging only. **Not run on a device** |
 | `patches/0015-tu-log-the-start-of-a-compile-that-asks-for-ray-quer.patch` | Mesa `src/freedreno/vulkan/tu_shader.cc`: a `compile start:` line for any pipeline whose SPIR-V declares ray queries (Turnip turns each `rayQueryProceed` into a whole BVH walk), and a `compile end:` or `compile failed:` line with its time for those and for any compile of 1 s or more, for graphics and compute pipelines (the first version, in F7compile1, missed compute); `TU_F7_COMPILE_LOG=0` turns them off. Logging only. **Not run on a device** |
+| `patches/0016-tu-say-what-the-pipeline-caches-hold-and-the-shader-.patch` | Mesa `src/vulkan/runtime/vk_pipeline_cache.c` and `src/freedreno/vulkan/tu_shader.cc`: with the memory census line, every 30 s, a `pipeline caches:` line: pipelines created with a cache of the app's and with none; for the app's caches and the driver's own one, the shaders held, the bytes of their binaries, those no pipeline uses any more, raw entries not yet read; and every shader alive with the binaries it keeps in host memory after the upload. Logging only. **Not run on a device** |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
 
@@ -308,3 +309,22 @@ In the 00:56 run of 19 Dec (runner f7.24) a compute program the runner translate
 
 
 **Published (run 57, 19 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7compile2-run57`, zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7compile2.zip`, 2,688,616 bytes, SHA-256 `6674270c111c326274d59d316a1cc0cba3f5150fb45854040cd65f85876880c7`. Checked: `meta.json` declares the pinned `tuBuildId` and patches 0001–0015; the pinned ID's first 16 bytes are in the driver at offset 728,912; the library holds `compile start`, `compile failed` and `TU_F7_COMPILE_LOG`. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7compile2**. It replaces F7compile1. **Not run on the phone.** Run 56, a push build without the pin, was cancelled.
+
+## Patch 0016: what the pipeline caches hold (19 Dec, not run on the phone)
+
+**Why.** The 01:42 run of 19 Dec showed that the world-entry stalls are paging, not compiles: 1,460 of 1,500 compute pipelines came from the runner's saved blobs, and 40 were compiled in 186 ms in all. So the next question is memory. Turnip keeps each shader's binary in the phone's memory after copying it to the GPU, for as long as the shader lives. A pipeline cache holds its shaders alive even after their pipelines are destroyed. The driver's own cache, which Turnip uses when an app creates a pipeline with no cache, lives as long as the device, so every shader made that way stays until the game exits. For the title's 54,000–67,000-instruction compute shaders, that is about half a megabyte each, kept twice: once in memory and once on the GPU.
+
+**What it says.** One line with each 30-second memory census in `turnip-memory.log`:
+- `pipeline caches: pipelines created with a cache of the app's N, with none M`: which cache VKD3D-Proton passes;
+- for the app's caches: how many are live and how many were made, the initial data given, the shaders they hold and their binaries' MB, those held by a cache alone (no pipeline uses them any more), raw entries not yet read, NIR copies;
+- the same for the driver's own cache;
+- `shaders alive in all N, their binaries in host memory X MB`.
+
+What it decides, agreed with the gpu session:
+- under 150 MB of binaries: nothing to cut;
+- a large share held by a cache alone, or in the driver's own cache: the fix is how the runner and VKD3D-Proton keep their caches, or a Turnip change so that its own cache stops holding shaders alive (Mesa's weak references);
+- otherwise, dropping each binary after the upload is the driver-side cut.
+
+**How.** Mesa's common pipeline cache puts every cache on one list, and a walker visits each cache's objects under that cache's lock (a cache made externally synchronized is counted, not walked). Turnip counts each shader's binary bytes at its upload and at its destruction, and counts pipeline creates with and without a cache. Nothing is freed or changed.
+
+**Checked on the host build** (Adreno 830 target) with the runner's no-ray-query translation of the ray-query program, using a test that creates a pipeline with no cache, then one in an app cache, then one in a second cache made from the first's data, and destroys two of them. The line read: 2 pipelines with an app cache and 1 with none; 2 app caches live; 2 shaders in them, 1 held by its cache alone; the driver's own cache holding 1 shader alone, after its pipeline was destroyed.
