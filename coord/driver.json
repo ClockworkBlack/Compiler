@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-18T22:35Z",
+ "updated": "2026-12-19T01:08Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -376,7 +376,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 5,
+   "order": 6,
    "title": "A capture run on runner f7.18: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (folder made first in Download/F7) plus LARP_SHADER_SAVE=D:\\F7\\shaders with no filter (manifest.tsv), LARP_CARD_TIMES=1, LARP_F7_TARGET_WRITERS=1 and LARP_F7_MESH_LIVE=1 (live of declared primitives, log only); load, a minute near lights, one menu, quit; zip both folders for the private workbench; then remove the four variables",
    "switch": {
     "name": "VKD3D_SHADER_DUMP_PATH",
@@ -390,7 +390,7 @@
     "MRD104"
    ],
    "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
-   "updated": "2026-12-18T21:51Z",
+   "updated": "2026-12-19T01:08Z",
    "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download. Runner, 18 Dec 02:10: f7.18 is out and the capture can ride on any of the f7.18 arms; kept apart from the barycentrics run, whose cold start is heavy already. 18 Dec 17:40: moved up to straight after the leave-outs run (barycentrics and FSR are out, MRL75); no game program is in the private workbench yet, the eight ride on the leave-outs run 21:35: its program save rides on speckle.run-raw-views; this run keeps only VKD3D_SHADER_DUMP_PATH (VKD3D-Proton's SPIR-V of every program), after it. With TU_F7_SHADER_CENSUS=2 (every shader in the census; the fps session's ask, 21:50) and guest-stdout.log in the upload."
   },
   {
@@ -584,15 +584,15 @@
     "MRD124"
    ],
    "expect": "No change to the picture or the frame rate. At the next GPU hang: either page faults with an address in or near a named buffer (a shader reads or writes out of range, or a freed buffer), or 'no GPU page fault recorded' (a hang: a shader that does not end, or a wait on the GPU). Wrong if KGSL answers EINVAL on a lost context (the flag is not kept on this kernel)",
-   "next": "F7fault2 (run 53, SHA-256 885ad559…dfea, checked) replaces F7fault1: patch 0014 adds the name line for a shader made at a freed shader's address (MRL80). Rides on speckle.run-raw-views.",
-   "updated": "2026-12-18T22:04Z"
+   "next": "F7compile1 (F7fault2 + patch 0015: compile start/end lines for ray-query and long compiles), run 55 pinned; used after a world run, with LARP_SKIP_PIPELINES removed, to time the ray-query compute program's build",
+   "updated": "2026-12-19T01:08Z"
   },
   {
    "id": "pace.run-frozen-scene",
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 7,
+   "order": 8,
    "title": "After the f7.21 speckle run and the VKD3D-dump run (order 5): one run with VISE (MIT script extender, built from source or hash-checked by the mods session, in its own folder) freezing clock, weather and time-cycle at one spot, through WINEDLLOVERRIDES=xinput1_4=n,b; nothing else changed from the run before it",
    "evidence": [
     "MRD118",
@@ -600,21 +600,21 @@
    ],
    "expect": "VISE loads under GameNative's Wine and FEX and costs a few ms a frame at most; two runs at the frozen scene differ much less than today's 2.7 to 4.1 fps swing, and the speckle screenshots and colour census become comparable run to run. Wrong if it will not load, or its own cost hides the difference",
    "next": "Owner's word on running a verified third-party DLL given 18 Dec (relayed by the runner session). Waits for the mods session's verified build and the two runs before it; kept out of the speckle runs, which test the count fix while a GPU hang is open. 22:06: run 6 is VISE's load-and-cost check (pace.run-vise-load); this freeze run follows only if the cost is within noise. The mods session builds VISE once the owner confirms in its own session.",
-   "updated": "2026-12-18T22:06Z"
+   "updated": "2026-12-19T01:08Z"
   },
   {
    "id": "pace.run-vise-load",
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 6,
+   "order": 7,
    "title": "VISE loaded with no script, overlay and tracer off, on the run-5 settings (WINEDLLOVERRIDES=xinput1_4=n,b, LARP_CARD_TIMES=1, F7_RUNLOG=1); nothing else changed",
    "evidence": [
     "MRD118"
    ],
    "expect": "vise.log shows the proxy loaded and the build matched; card ms a frame and per-thread waits within the run-to-run noise of run 5. Wrong if it will not load or costs more than a few ms a frame",
    "next": "22:25: VISE v0.8.0 built and inspected by the mods session, never run, in the private Codebreakers repo (branch claude/jolly-einstein-iziuda, vise/dist): six files go beside vodka-legacy.exe, no subfolders; xinput1_4.dll 704,232 B sha256 38e36042…a090; vise_core.dll 6,275,220 B 4b42a539…e23c; vise-luau.asi 5,331,479 B 728166e4…c5f5; vise.ini 407 B a4586e2e…c731 (overlay, DevBridge and tracer off); two data files. The load is NOT to use a container-wide WINEDLLOVERRIDES (the runner: it may displace GameNative's own list; Wine skips a game-folder xinput1_4 by default): use f7.22's one-line 'VISE:' start line and LARP_F7_VISE_ORDER=1 (the rule for the runner exe only, then restart). Steps for the owner are written once f7.22 is published and after runs 4 and 5. 22:36: f7.22 published (run 86, vodka-legacy.exe 31,262,720 B, SHA-256 757f613a…e8bb, downloaded and checked): it is f7.21 plus the VISE line and LARP_F7_VISE_ORDER=1. Steps written for the owner in chat; this run still follows runs 4 and 5.",
-   "updated": "2026-12-18T22:35Z"
+   "updated": "2026-12-19T01:08Z"
   }
  ]
 }
