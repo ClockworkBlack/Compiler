@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-18T17:40Z",
+ "updated": "2026-12-19T18:40Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -16,8 +16,8 @@
     "PMD28"
    ],
    "expect": "Desk result 19 Dec (PMD28): Turnip's own choice is best for 127 of 132 world-time programs and no rewrite cuts spills, so the spilling programs' lever is the driver's compiler or their call count (crowd density); 5 programs gain waves (about 21 ms a world frame, the 16 ms crowd skinning program 4 -> 6). Next expect: on the phone's own SPIR-V the same 5 gain the same waves, and the skinning override cuts its card ms on a cool A/B with the picture unchanged; wrong if waves rise but card ms do not (then occupancy is not what limits it)",
-   "updated": "2026-12-19T16:15Z",
-   "next": "19 Dec 16:15Z: the five recipe programs' phone DXIL (run 1's save) gives the same wave gains at the desk as the offline route did; their VKD3D hashes are known. Done at the desk 19 Dec: every dumped program compiled (compute and pixel), the heavy world programs rebuilt through the runner's translator, the world table joined, recipes tried on 132 programs (PMD28). Needs: a capture in the world near people with LARP_SHADER_SAVE and VKD3D_SHADER_DUMP_PATH, so the 5 winners have the phone's own SPIR-V and their VKD3D hash; then one override per cool run, the skinning program first. Stock VKD3D_SHADER_OVERRIDE translates every program again at load: an override run wants a VKD3D that does so only for named programs (driver/gpu). Run plan (driver): run 1's save maps the five to VKD3D hashes, run 2's named dump (VKD3D_F7_DUMP_HASHES) gives their phone SPIR-V, VKD3D F7 build 10's VKD3D_F7_OVERRIDE_DIR loads only named programs. Spills: wave size cannot help (the 48-register cap is the ISA's, driver session); left are ir3 pre-RA scheduling (parked), half precision (a colour risk) and call counts (mods' pace.crowd-density)"
+   "updated": "2026-12-19T18:40Z",
+   "next": "19 Dec 18:40Z: title compute closed at the desk: the five recipe programs are the whole picture-safe set at SPIR-V level (no rewrite cuts any program's spills; mesh programs gain nothing either, pace.mesh-emulation). Left: run 2's named dump of the five, then one override per cool run, the skinning program first (gpu session builds them). Beyond that, the title's compute shrinks only through picture changes the owner accepts (hair first by ms), call counts (mods' pace.crowd-density) or the driver's compiler (ir3 pre-RA scheduling, parked). 19 Dec 16:15Z: the five recipe programs' phone DXIL (run 1's save) gives the same wave gains at the desk as the offline route did; their VKD3D hashes are known. Done at the desk 19 Dec: every dumped program compiled (compute and pixel), the heavy world programs rebuilt through the runner's translator, the world table joined, recipes tried on 132 programs (PMD28). Needs: a capture in the world near people with LARP_SHADER_SAVE and VKD3D_SHADER_DUMP_PATH, so the 5 winners have the phone's own SPIR-V and their VKD3D hash; then one override per cool run, the skinning program first. Stock VKD3D_SHADER_OVERRIDE translates every program again at load: an override run wants a VKD3D that does so only for named programs (driver/gpu). Run plan (driver): run 1's save maps the five to VKD3D hashes, run 2's named dump (VKD3D_F7_DUMP_HASHES) gives their phone SPIR-V, VKD3D F7 build 10's VKD3D_F7_OVERRIDE_DIR loads only named programs. Spills: wave size cannot help (the 48-register cap is the ISA's, driver session); left are ir3 pre-RA scheduling (parked), half precision (a colour risk) and call counts (mods' pace.crowd-density)"
   },
   {
    "id": "pace.monitor-survey",
@@ -208,6 +208,21 @@
    "expect": "Dozens of missed wake: lines in the world, most 0.5 to 1.1 s late; no slow wait left that runs past queue plus GPU time by more than a slice (16 ms); no wait without end. Wrong if slow waits still outlast the GPU with no missed wake: line (then the retire itself is late, the driver's reading)",
    "updated": "2026-12-18T21:36Z",
    "next": "02:49 (cool, F7wake1): no wait of 1 s or more, 20 missed wakes caught, no device loss. 17:25 (warm, battery 18 to 15 %, driver's MRD118/MRL76): 13 caught but 58 waits of 1 s or more (median 1.1 s, longest 9.8 s); the longest caught was found retired 6.4 s after the profile's GPU end, so the late part sits before the memstore write, where no slice reaches, and grows with heat or a low battery. The 16 ms slice fixes the freeze, not the lateness. The fps floor count waits for turnip-memory.log (only 17:25's f7-run.jsonl reached this session, PMD21). 17:43 (warm, status 2 at start, battery 12 %, f7.18 leave-outs, PMD22): 20 caught (the cap), the late part grew from tens of ms to 0.3 to 1.5 s after 17:47 as the phone heated, as at 17:25 these are late retires, not lost wakes. But it ended in a device loss at 352 s: ts 28568 started on the GPU, never finished, and the kernel failed the waits about 2 s later with -4 (runner 0x887A0005). That is a GPU stall, not a missed wake, and F7wake1 cannot touch it. The 5 s summary is in Turnip patch 0013 (F7fault1, published as the driver's run 51, SHA-256 19a2c6c5…7ce1, gpu.turnip-fault): 'missed wake 5.0 s: N caught, late sum S ms, max M ms, of which already late when the wait began P ms', written only in windows with a catch, so a gap means zero. Count it on the first F7fault1 run, beside its 'fault report:' lines at any device loss"
+  },
+  {
+   "id": "pace.mesh-emulation",
+   "kind": "learn",
+   "status": "testing",
+   "owner": "fps",
+   "title": "The runner's mesh emulation (220 ms of a ~540 ms world frame at 17:25) in its best state for the stack: structure, not programs. Patches 0086 (LARP_F7_MESH_SCANLESS=1, two-pass compaction) and 0087 (LARP_F7_MESH_INDEXED=1, the indexed shared-vertex path under Wine), handed to the runner; arms A-D on the driver's sheet (pace.mesh-arms)",
+   "evidence": [
+    "PMD29",
+    "PML8",
+    "PMO8"
+   ],
+   "expect": "B (scanless) cuts world compaction ms by about a third; C (indexed) cuts compaction and drawing more, culled triangles kept as zero-area; D (compaction off) loses on drawing (about 1.7x the triangles, world live share 59.6 %) what it gains on compaction. Wrong if B or C leave compaction ms unchanged (passes work-bound) or C drops geometry",
+   "updated": "2026-12-19T18:40Z",
+   "next": "Runner: review and merge 0086 and 0087 and name the build; confirm LARP_CARD_MESH_PIPELINES and LARP_F7_MESH_SCANLESS are runtime-only (0087's switch re-keys: it adds pipelines). Driver: arms A-D after runs 2 and 3, each a cool start, judged per minute. Desk done 19 Dec: all 4,195 mesh programs compiled on the host F7 Turnip with the phone's mapping, no recipe beats Turnip's choice on any of the 381 heaviest (PMD29)"
   }
  ]
 }
