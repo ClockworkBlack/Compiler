@@ -510,3 +510,12 @@ Only values made by a float calculation are guarded, channel by channel. The run
 A program that has a replacement in the override or `shader_replace` folders runs the replacement, and the log warns that the guard does not reach it. The guard changes the program, so the driver's override for its old hash no longer matches: use one or the other for each program. At the start the log says what the variable holds, or warns and turns it off when an entry is wrong.
 
 The translator changed, and its source list now holds two files it missed. So the first start on f7.32 translates every program again and rebuilds the warm start: a warm-up run, not a test. Setting or changing `LARP_F7_STORE_GUARD` does the same once, as the warm start is keyed on it (as on `LARP_F7_UINT_PLACES`). Set the list on the warm-up run and keep it for the test runs. Untested on the phone.
+
+## Patch 0082: what goes into the reflections' filter (f7.33)
+
+The gpu session worked through the reflections' spatial filter's maths (19 Dec) and simulated 300,000 sets of extreme inputs: no output channel ever came out brighter than the brightest input sample [inferred, from the program's code]. The filter cannot make the over-1,000 texels the colour census finds in its output, so they are already in what it reads. With the missed-ray path changed (f7.29), the miss pass's output stayed clean [F7]. The bright values therefore come from another program that writes the filter's input.
+
+From f7.33, with `LARP_F7_COLOUR_CENSUS=1`, the census has a new point before each of the filter's first two dispatches a frame (its alpha layer's included). There it counts the float textures the filter reads, as it already does for the composite pass's inputs, and each line names the program that last wrote each texture. One run then names the program whose output holds the bright texels. Nothing in the picture changes, and the census adds only its own small counting passes.
+
+Any new runner build resets the warm start once, as the warm start is keyed on the runner itself. Untested on the phone.
+

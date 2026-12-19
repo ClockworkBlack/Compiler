@@ -1,0 +1,258 @@
+From 28c5290274aa6fef0791ab20d6e847eefd0daf56 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 15:46:50 +0000
+Subject: [PATCH] f7census, draw: a census point before the reflections'
+ spatial filter counts the float textures it reads, each with its last writer
+ (F7, f7.33)
+
+---
+ crates/larp-gpu/src/draw.rs          | 30 ++++++++++++++++++-
+ crates/larp-gpu/src/f7census.rs      | 21 ++++++++++---
+ crates/larp-gpu/src/f7census/pure.rs | 45 ++++++++++++++++++++++++----
+ 3 files changed, 86 insertions(+), 10 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 59284a3..7fe845a 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5545,6 +5545,10 @@ impl State {
+         if let Some(w) = &mut who {
+             w.binding();
+         }
++        // F7 (f7.33 colour census): the reflections' spatial filter's inputs, before its bind.
++        if crate::f7census::on() {
++            self.f7_census_before_dispatch(list, p);
++        }
+         if !self.bind(list, p, true) {
+             DROPPED.fetch_add(1, Ordering::Relaxed);
+             crate::benchmark::dropped_draw();
+@@ -5637,6 +5641,24 @@ impl State {
+         }
+     }
+ 
++    /// F7 (f7.33 colour census, `LARP_F7_COLOUR_CENSUS`): before the bind of a dispatch of `p`,
++    /// where it is the reflections' spatial filter, at the point's turn within the frame's
++    /// budget: the float textures it reads counted (`crate::f7census::sample`), each with the
++    /// program that last wrote it; the compute state is then set anew by the bind.
++    fn f7_census_before_dispatch(&mut self, list: &HostList, p: &HostPipeline) {
++        let Some(stage) = p.stages.first() else { return };
++        if !crate::f7census::spatial_inputs(stage) || !crate::f7census::open(crate::f7census::F719Point::SpatialIn) {
++            return;
++        }
++        let (_, images) = self.f7_census_views(stage, true, ResourceType::Srv, true);
++        if crate::f7census::sample(list, crate::f7census::F719Point::SpatialIn, stage, true, &images) {
++            list.bump_indirect_epoch();
++            self.host_roots[1] = 0;
++            self.host_pipeline = 0;
++            self.sent.begin(true);
++        }
++    }
++
+     /// F7 (f7.19 colour census, `LARP_F7_COLOUR_CENSUS`): after the bind of
+     /// a draw of `p`, before the draw: at a census point within the frame's
+     /// budget, the textures its pixel program reads counted
+@@ -10276,7 +10298,13 @@ impl State {
+         let ran = match exec_kind {
+             DRAW | INDEXED => self.prepare_with(list, p, exec_kind == INDEXED),
+             MESH => self.prepare_with(list, p, false),
+-            DISPATCH => self.bind(list, p, true),
++            DISPATCH => {
++                // F7 (f7.33 colour census): as for a direct dispatch.
++                if crate::f7census::on() {
++                    self.f7_census_before_dispatch(list, p);
++                }
++                self.bind(list, p, true)
++            }
+             _ => false,
+         };
+         if !ran {
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 7e9ad2e..9e399dd 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -21,6 +21,10 @@
+ //!   textures it writes (its unordered access views), read through the
+ //!   title's own views right after it (and after `crate::ambient`'s pass
+ //!   behind it, if one ran: what the next pass reads);
++//! - F7 (f7.33): before each of the first two dispatches a frame of the
++//!   reflections' spatial filter (its alpha layer's included): the 2D float
++//!   textures it reads (its shader resource views), each with the program
++//!   that last wrote it, in the state the title left them in for it;
+ //! - before each of the first two draws a frame of the composite pass: the 2D
+ //!   float textures it reads (its shader resource views), which hold the
+ //!   scene's colour before tone mapping, and any bloom or exposure input
+@@ -153,6 +157,8 @@ fn give_up(why: String) {
+ #[derive(Clone)]
+ struct Known {
+     point: Option<F719Point>,
++    /// F7 (f7.33): the reflections' spatial filter, whose inputs are counted before it.
++    inputs: bool,
+     label: String,
+ }
+ 
+@@ -170,8 +176,9 @@ fn known(stage: &crate::pipeline::host::Stage, compute: bool) -> Option<(u64, Kn
+     let container = stage.shader.container();
+     let names = pure::f719_names(container, prefix);
+     let point = pure::f719_point_of(compute, &names, asked().at.as_deref());
++    let inputs = pure::f719_spatial_inputs(compute, &names);
+     let label = format!("{} {hash:016x}", names.first().copied().unwrap_or("(no name)"));
+-    let k = Known { point, label };
++    let k = Known { point, inputs, label };
+     all.insert(hash, k.clone());
+     Some((hash, k))
+ }
+@@ -182,8 +189,14 @@ pub(crate) fn point_of(stage: &crate::pipeline::host::Stage, compute: bool) -> O
+     known(stage, compute).and_then(|(_, k)| k.point)
+ }
+ 
++/// F7 (f7.33): whether the compute program of `stage` is the reflections' spatial filter (its
++/// alpha layer's included), whose inputs are counted before it ([`F719Point::SpatialIn`]).
++pub(crate) fn spatial_inputs(stage: &crate::pipeline::host::Stage) -> bool {
++    known(stage, true).is_some_and(|(_, k)| k.inputs)
++}
++
+ /// The frame's budget.
+-static BUDGET: Mutex<F719Budget> = Mutex::new(F719Budget { frame: 0, calls: [0; 7], textures: 0 });
++static BUDGET: Mutex<F719Budget> = Mutex::new(F719Budget { frame: 0, calls: [0; F719Point::ALL.len()], textures: 0 });
+ 
+ /// Whether a call of `point` may still be sampled this frame
+ /// ([`F719Budget::open`]); nothing is spent until [`sample`] finds a
+@@ -710,13 +723,13 @@ pub(crate) fn sample(
+ /// When each point's line was last said, whether a bad sample was, and the
+ /// minute's rows since it began.
+ struct Said {
+-    last: [Option<Instant>; 7],
++    last: [Option<Instant>; F719Point::ALL.len()],
+     first_bad: bool,
+     minute: Option<F719Minute>,
+     began: Option<Instant>,
+ }
+ 
+-static LINES: Mutex<Said> = Mutex::new(Said { last: [None; 7], first_bad: false, minute: None, began: None });
++static LINES: Mutex<Said> = Mutex::new(Said { last: [None; F719Point::ALL.len()], first_bad: false, minute: None, began: None });
+ 
+ /// The read-backs of a list that has run (`crate::host` `read_backs`): each
+ /// texture's counts, said as [`pure::f719_due`] asks, and the minute's lines.
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index 28e5047..8ecb876 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -20,6 +20,9 @@ use crate::f7digest::F7Name;
+ pub(crate) enum F719Point {
+     /// After a dispatch of the reflections' ray-miss pass: the colour it writes.
+     Miss,
++    /// F7 (f7.33): before a dispatch of the reflections' spatial filter (its alpha layer's
++    /// too): the float textures it reads, with the program that last wrote each.
++    SpatialIn,
+     /// After a dispatch of the reflections' spatial filter (not its alpha layer's).
+     Spatial,
+     /// After a dispatch of the reflections' temporal resolve with `Opaque` in its name.
+@@ -39,8 +42,9 @@ pub(crate) enum F719Point {
+ 
+ impl F719Point {
+     /// Every point, in the frame order assumed.
+-    pub(crate) const ALL: [F719Point; 7] = [
++    pub(crate) const ALL: [F719Point; 8] = [
+         F719Point::Miss,
++        F719Point::SpatialIn,
+         F719Point::Spatial,
+         F719Point::Temporal,
+         F719Point::Exposure,
+@@ -58,6 +62,7 @@ impl F719Point {
+             F719Point::Pattern => 4,
+             F719Point::Named => 5,
+             F719Point::Composite => 6,
++            F719Point::SpatialIn => 7,
+         }
+     }
+ 
+@@ -65,6 +70,7 @@ impl F719Point {
+     pub(crate) const fn label(self) -> &'static str {
+         match self {
+             F719Point::Miss => "reflections' miss",
++            F719Point::SpatialIn => "reflections' spatial filter's inputs, before it",
+             F719Point::Spatial => "reflections' spatial filter",
+             F719Point::Temporal => "reflections' temporal resolve (opaque)",
+             F719Point::Exposure => "local exposure grid",
+@@ -199,6 +205,17 @@ const F719_KNOWN: F719Known = F719Known {
+     composite: F7Name::known(12, 0x1e82_366c_c83b_5290),
+ };
+ 
++/// F7 (f7.33): whether a compute program of `names` is the reflections' spatial filter, its
++/// alpha layer's included: its inputs are counted before each of its first dispatches a
++/// frame ([`F719Point::SpatialIn`]).
++pub(crate) fn f719_spatial_inputs(compute: bool, names: &[&str]) -> bool {
++    f719_spatial_inputs_in(&F719_KNOWN, compute, names)
++}
++
++fn f719_spatial_inputs_in(known: &F719Known, compute: bool, names: &[&str]) -> bool {
++    compute && names.iter().any(|n| known.spatial.starts(n))
++}
++
+ /// [`f719_point_of`] with the names known as `known` says.
+ fn f719_point_in(known: &F719Known, compute: bool, names: &[&str], at: Option<&str>) -> Option<F719Point> {
+     let any = |f: &dyn Fn(&str) -> bool| names.iter().any(|n| f(n));
+@@ -403,7 +420,7 @@ pub(crate) struct F719Row {
+ impl F719Row {
+     fn text(&self) -> String {
+         let writer = match (&self.writer, self.point) {
+-            (_, p) if !matches!(p, F719Point::Composite) && self.binding.starts_with("UAV") => {
++            (_, p) if !matches!(p, F719Point::Composite | F719Point::SpatialIn) && self.binding.starts_with("UAV") => {
+                 "written by it".to_owned()
+             }
+             (Some(w), _) => format!("last written by {w}"),
+@@ -548,8 +565,8 @@ impl F719Minute {
+ /// a bad texel in the minute: the summary line, with the points sampled
+ /// and those that had none, and what was not counted.
+ pub(crate) fn f719_first_line(m: &F719Minute) -> String {
+-    let mut sampled = [false; 7];
+-    let mut bad = [0u64; 7];
++    let mut sampled = [false; F719Point::ALL.len()];
++    let mut bad = [0u64; F719Point::ALL.len()];
+     for (row, t) in &m.rows {
+         sampled[row.point.index()] = true;
+         bad[row.point.index()] += t.bad_frames;
+@@ -605,7 +622,7 @@ pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
+ #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+ pub(crate) struct F719Budget {
+     pub(crate) frame: u64,
+-    pub(crate) calls: [u8; 7],
++    pub(crate) calls: [u8; F719Point::ALL.len()],
+     pub(crate) textures: u8,
+ }
+ 
+@@ -669,6 +686,18 @@ mod tests {
+         assert!(f719_parse_at(Some("a b c")).is_err());
+     }
+ 
++    #[test]
++    fn f733_every_point_has_its_own_index_below_the_count() {
++        // F7 (f7.33): the arrays by point are `F719Point::ALL.len()` long; each index once.
++        let mut seen = [false; F719Point::ALL.len()];
++        for p in F719Point::ALL {
++            assert!(p.index() < F719Point::ALL.len(), "{p:?}");
++            assert!(!std::mem::replace(&mut seen[p.index()], true), "{p:?}");
++        }
++        assert_eq!(F719Point::ALL[1], F719Point::SpatialIn);
++        assert_eq!(F719Point::SpatialIn.label(), "reflections' spatial filter's inputs, before it");
++    }
++
+     #[test]
+     fn f719_names_are_the_containers_words_with_the_prefix() {
+         let c = b"\x00CS_ProgMiss_0a0a0a01\x00xCS_Nope CS_Shrt CS_ProgMiss_0a0a0a01\x00CS_ProgFilter_0a0a0a02.pdb";
+@@ -694,6 +723,12 @@ mod tests {
+         assert_eq!(p(true, &["CS_ProgMiss_0a0a0a01"], None), Some(F719Point::Miss));
+         assert_eq!(p(true, &["CS_ProgFilter_0a0a0a02"], None), Some(F719Point::Spatial));
+         assert_eq!(p(true, &["CS_ProgFilterAlt_1234"], None), None);
++        // F7 (f7.33): the filter's inputs, its alpha layer's included; not a pixel program's.
++        assert!(f719_spatial_inputs_in(&known, true, &["CS_ProgFilter_0a0a0a02"]));
++        assert!(f719_spatial_inputs_in(&known, true, &["CS_ProgFilterAlt_1234"]));
++        assert!(!f719_spatial_inputs_in(&known, false, &["CS_ProgFilter_0a0a0a02"]));
++        assert!(!f719_spatial_inputs_in(&known, true, &["CS_ProgMiss_0a0a0a01"]));
++        assert!(!f719_spatial_inputs(true, &["CS_ProgFilter_0a0a0a02"]));
+         assert_eq!(p(true, &["CS_ProgTemporal2_Opaque_Stats"], None), Some(F719Point::Temporal));
+         assert_eq!(p(true, &["CS_ProgTemporal1_Alpha"], None), None);
+         assert_eq!(p(true, &["CS_ProgOther_x"], None), None);
+-- 
+2.43.0
+
