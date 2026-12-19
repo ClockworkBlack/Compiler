@@ -1,7 +1,7 @@
 From 68bdfb02b75869333f92796a417aeb2d95b7f955 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 17:40:12 +0000
-Subject: [PATCH] f7census: the census decodes an R32_UINT texture at the
+Subject: [PATCH 84/85] f7census: the census decodes an R32_UINT texture at the
  spatial filter's inputs as packed colour, and names the last writer of any
  texture it skips (F7, f7.35)
 

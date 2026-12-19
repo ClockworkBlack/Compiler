@@ -1,0 +1,442 @@
+From 4083533dad664dfd11ee7ed06e520045ea0806b4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 18:00:20 +0000
+Subject: [PATCH 85/85] pipeline host, f7census, cardzones: the store guard is
+ said for every program (f7.32 said it only on the mesh stand-in's path) and a
+ cached guarded program's store map comes from a translation made again aside;
+ the census no longer decodes the spatial filter's R32_UINT input (bit fields,
+ not a colour); a minute's card time over the world's frames only (F7, f7.36)
+
+---
+ crates/larp-gpu/src/cardzones.rs     | 137 +++++++++++++++++++++++++++
+ crates/larp-gpu/src/f7census.rs      |  30 ++----
+ crates/larp-gpu/src/f7census/pure.rs |   8 +-
+ crates/larp-gpu/src/pipeline/host.rs |  60 +++++++++++-
+ 4 files changed, 204 insertions(+), 31 deletions(-)
+
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index 798a7bc..c4f8f92 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -962,6 +962,8 @@ pub(crate) fn report() {
+     let run = run.get_or_insert_with(Default::default);
+     run.frames += counted;
+     let mut all: Vec<(f64, f64, f64, String)> = Vec::new();
++    // F7 (f7.36 world card times): this window's program stretches and mesh-emulation stages, for the world's sums.
++    let mut window: Vec<(String, f64, u64)> = Vec::new();
+     let mut queues = [(0.0, 0); 2];
+     // The draws again by the program of their last stage: one pixel
+     // program is in many pipelines, each too light for the forty.
+@@ -985,6 +987,9 @@ pub(crate) fn report() {
+             if f718_is_program(name) {
+                 f718_add(run, name, ms(s.ticks), s.calls);
+             }
++            if f736_is_world_kind(name) {
++                window.push((name.clone(), ms(s.ticks), s.calls));
++            }
+             if let Some(programs) = name.strip_prefix(DRAWS) {
+                 let last = programs.rsplit(" + ").next().unwrap_or(programs);
+                 *last_stage.entry(last.to_owned()).or_default() += ms(s.ticks) / frames;
+@@ -1035,6 +1040,7 @@ pub(crate) fn report() {
+             }
+         }
+     }
++    f736_take_window(counted, window);
+     crate::benchmark::phases(frames, &all);
+     all.sort_by(|a, b| b.0.total_cmp(&a.0));
+     // F7 (f7.7 programs): `LARP_F7_PROGRAM_INFO`'s `top` takes its programs from this ranking.
+@@ -1071,6 +1077,7 @@ pub(crate) fn report() {
+     };
+     if minute {
+         tracing::info!("{}", f718_line(run, F718_TOP));
++        f736_say_minute();
+     }
+     crate::framewaits::report(frames);
+     crate::tablefill::report(frames);
+@@ -1195,6 +1202,107 @@ fn f718_line(run: &F718Run, top: usize) -> String {
+     )
+ }
+ 
++/// F7 (f7.36 world card times): the sums over the world's frames only.
++/// `f718_line`'s are since the start, so the menus' frames (thousands, at 30 a
++/// second) swamp the world's (a hundred, at 2 a second). A report window
++/// (five seconds) is the world's when the mesh stand-in ran in it, as it
++/// does in the world and not in the menus; its frames, its programs'
++/// stretches and the stand-in's stages go to these sums.
++#[derive(Default)]
++struct F736World {
++    /// Report windows counted, and the frames in them.
++    windows: u64,
++    frames: u64,
++    /// This minute's: programs (and the stand-in's labelled passes), by name.
++    programs: std::collections::HashMap<String, F718Total>,
++    /// This minute's: the stand-in's stages ("prepare", "compute", "compact", "raster"), in ms.
++    stages: std::collections::BTreeMap<String, f64>,
++}
++
++static F736_WORLD: Mutex<Option<F736World>> = Mutex::new(None);
++/// Programs the world's line says.
++const F736_TOP: usize = 30;
++/// Names the world's minute keeps.
++const F736_KEPT: usize = 4096;
++/// What starts the name of a stage of the mesh stand-in (`mesh_emu` marks).
++const F736_STAGE: &str = "mesh emulation ";
++
++/// Whether a kind of work belongs in the world's sums: a program's
++/// ([`f718_is_program`]), one of the stand-in's labelled passes
++/// (`mesh compute: ...`, `mesh raster: ...`) or one of its stages.
++fn f736_is_world_kind(name: &str) -> bool {
++    f718_is_program(name)
++        || name.starts_with(F736_STAGE)
++        || name.starts_with("mesh compute: ")
++        || name.starts_with("mesh raster: ")
++}
++
++/// The stand-in's stage a name is, if it is one.
++fn f736_stage(name: &str) -> Option<&str> {
++    name.strip_prefix(F736_STAGE)
++}
++
++/// A report window's work into the world's sums, if the stand-in ran in it
++/// (some stage with time), over its `frames`.
++fn f736_add_window(world: &mut F736World, frames: u64, window: &[(String, f64, u64)]) {
++    if !window.iter().any(|(n, ms, _)| f736_stage(n).is_some() && *ms > 0.0) {
++        return;
++    }
++    world.windows += 1;
++    world.frames += frames;
++    for (name, ms, calls) in window {
++        if let Some(stage) = f736_stage(name) {
++            *world.stages.entry(stage.to_owned()).or_default() += ms;
++        } else if world.programs.contains_key(name) || world.programs.len() < F736_KEPT {
++            let t = world.programs.entry(name.clone()).or_default();
++            t.ms += ms;
++            t.calls += calls;
++        }
++    }
++}
++
++fn f736_take_window(frames: u64, window: Vec<(String, f64, u64)>) {
++    let mut world = F736_WORLD.lock().unwrap_or_else(|e| e.into_inner());
++    f736_add_window(world.get_or_insert_with(Default::default), frames, &window);
++}
++
++/// The world's minute: nothing while no window of it was the world's;
++/// else the frames, the stand-in's stages and the `top` heaviest programs,
++/// each in ms a world frame with its calls a frame.
++fn f736_line(world: &F736World, top: usize) -> Option<String> {
++    if world.windows == 0 || world.frames == 0 {
++        return None;
++    }
++    let frames = world.frames as f64;
++    let mut ranked: Vec<(&str, F718Total)> = world.programs.iter().map(|(n, t)| (n.as_str(), *t)).collect();
++    ranked.sort_by(|a, b| b.1.ms.total_cmp(&a.1.ms).then_with(|| a.0.cmp(b.0)));
++    let programs: Vec<String> = ranked
++        .iter()
++        .take(top)
++        .map(|(name, t)| format!("{name} {:.2} ms ({:.1} calls)", t.ms / frames, t.calls as f64 / frames))
++        .collect();
++    let stages: Vec<String> = world.stages.iter().map(|(s, ms)| format!("{s} {:.2}", ms / frames)).collect();
++    Some(format!(
++        "card time over the world's frames only (LARP_CARD_TIMES, f7.36), this minute: {} frames in {} report \
++         windows where the mesh stand-in ran; per world frame, the stand-in by stage in ms: {}; top {} of {} \
++         programs as ms a frame (calls a frame): {}",
++        world.frames,
++        world.windows,
++        stages.join(", "),
++        programs.len(),
++        ranked.len(),
++        programs.join(", ")
++    ))
++}
++
++/// The minute's line, then a fresh minute.
++fn f736_say_minute() {
++    let world = F736_WORLD.lock().unwrap_or_else(|e| e.into_inner()).take();
++    if let Some(line) = world.as_ref().and_then(|w| f736_line(w, F736_TOP)) {
++        tracing::info!("{line}");
++    }
++}
++
+ /// F7 (f7.18 card times): the run's line now, with `LARP_CARD_TIMES` and a
+ /// report made: for the run's end (`crate::host`, the window closed).
+ pub(crate) fn f718_say_run() {
+@@ -1267,6 +1375,35 @@ mod tests {
+         assert!(!f718_is_program("draws 1920x1080, 1 target and depth"));
+     }
+ 
++    #[test]
++    fn f736_only_windows_where_the_stand_in_ran_are_the_world_s() {
++        let w = |n: &str, ms: f64, c: u64| (n.to_owned(), ms, c);
++        let mut world = F736World::default();
++        // A menu window: programs, no stage.
++        f736_add_window(&mut world, 150, &[w("compute aaaaaaaaaaaaaaaa", 90.0, 150)]);
++        assert_eq!((world.windows, world.frames), (0, 0));
++        assert_eq!(f736_line(&world, 30), None);
++        // A world window: stages and programs.
++        f736_add_window(
++            &mut world,
++            10,
++            &[
++                w("mesh emulation raster", 480.0, 40),
++                w("mesh emulation compact", 740.0, 40),
++                w("compute aaaaaaaaaaaaaaaa", 20.0, 10),
++                w("draws: vertex 1111111111111111 + pixel 2222222222222222", 100.0, 300),
++            ],
++        );
++        assert_eq!((world.windows, world.frames), (1, 10));
++        let line = f736_line(&world, 1).unwrap();
++        assert!(line.contains("10 frames in 1 report windows"), "{line}");
++        assert!(line.contains("compact 74.00, raster 48.00"), "{line}");
++        assert!(line.contains("top 1 of 2 programs"), "{line}");
++        assert!(line.contains("draws: vertex 1111111111111111 + pixel 2222222222222222 10.00 ms (30.0 calls)"), "{line}");
++        assert!(f736_is_world_kind("mesh raster: grass"));
++        assert!(!f736_is_world_kind("between lists"));
++    }
++
+     #[test]
+     fn f718_sums_stay_bounded() {
+         let mut run = F718Run::default();
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index e1e50c9..ae382f6 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -229,7 +229,7 @@ pub(crate) fn prepare(device: &ID3D12Device) {
+         return;
+     }
+     if let Some(pass) = pass(device) {
+-        for kind in [Kind::Float, Kind::Packed, Kind::Srv, Kind::PackedSrv] {
++        for kind in [Kind::Float, Kind::Packed, Kind::Srv] {
+             pass.pipeline(device, kind);
+         }
+     }
+@@ -300,10 +300,7 @@ fn take_slot() -> Option<u32> {
+ }
+ 
+ const SHADER_BODY: &str = r#"
+-#if CENSUS_PACKED_SRV
+-#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(SRV(t0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), UAV(u1)"
+-Texture2D<uint> g_src : register(t0);
+-#elif CENSUS_SRV
++#if CENSUS_SRV
+ #define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(SRV(t0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), UAV(u1)"
+ Texture2D<float4> g_src : register(t0);
+ #elif CENSUS_PACKED
+@@ -364,9 +361,7 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+     uint w, h;
+     g_src.GetDimensions(w, h);
+     if (tid.x < min(w, g_width) && tid.y < min(h, g_height)) {
+-#if CENSUS_PACKED_SRV
+-        float4 v = float4(unpack(g_src.Load(int3(tid.xy, 0))), 0.0);
+-#elif CENSUS_PACKED
++#if CENSUS_PACKED
+         float4 v = float4(unpack(g_src[tid.xy]), 0.0);
+ #elif CENSUS_SRV
+         float4 v = g_src.Load(int3(tid.xy, 0));
+@@ -401,7 +396,6 @@ enum Kind {
+     Float,
+     Packed,
+     Srv,
+-    PackedSrv,
+ }
+ 
+ impl Kind {
+@@ -410,7 +404,6 @@ impl Kind {
+             Kind::Float => "float unordered-access",
+             Kind::Packed => "packed R9G9B9E5 unordered-access",
+             Kind::Srv => "shader-resource",
+-            Kind::PackedSrv => "packed R9G9B9E5 shader-resource",
+         }
+     }
+ 
+@@ -419,7 +412,6 @@ impl Kind {
+             Kind::Float => 0,
+             Kind::Packed => 1,
+             Kind::Srv => 2,
+-            Kind::PackedSrv => 3,
+         }
+     }
+ }
+@@ -427,17 +419,16 @@ impl Kind {
+ /// The HLSL source of a kind.
+ fn source(kind: Kind) -> String {
+     format!(
+-        "#define CENSUS_SRV {}\n#define CENSUS_PACKED {}\n#define CENSUS_PACKED_SRV {}\n{SHADER_BODY}",
++        "#define CENSUS_SRV {}\n#define CENSUS_PACKED {}\n{SHADER_BODY}",
+         u8::from(kind == Kind::Srv),
+-        u8::from(kind == Kind::Packed),
+-        u8::from(kind == Kind::PackedSrv)
++        u8::from(kind == Kind::Packed)
+     )
+ }
+ 
+ /// What the passes record with, made once.
+ struct Pass {
+     /// By [`Kind::index`]: the root signature (from the shader) and pipeline.
+-    pipelines: [OnceLock<Option<(ID3D12RootSignature, ID3D12PipelineState)>>; 4],
++    pipelines: [OnceLock<Option<(ID3D12RootSignature, ID3D12PipelineState)>>; 3],
+     counts: ID3D12Resource,
+     zeros: ID3D12Resource,
+     back: ID3D12Resource,
+@@ -500,7 +491,7 @@ impl Pass {
+             zeros.Unmap(0, None);
+         }
+         Ok(Pass {
+-            pipelines: [OnceLock::new(), OnceLock::new(), OnceLock::new(), OnceLock::new()],
++            pipelines: [OnceLock::new(), OnceLock::new(), OnceLock::new()],
+             counts,
+             zeros,
+             back,
+@@ -662,7 +653,6 @@ pub(crate) fn sample(
+             }
+         };
+         let kind = match (image.unordered, read) {
+-            (false, F719Read::Packed) => Kind::PackedSrv,
+             (false, _) => Kind::Srv,
+             (true, F719Read::Packed) => Kind::Packed,
+             (true, F719Read::Float) => Kind::Float,
+@@ -810,7 +800,7 @@ mod tests {
+     #[test]
+     fn f719_shader_kinds_compile() {
+         use windows::core::s;
+-        for kind in [Kind::Float, Kind::Packed, Kind::Srv, Kind::PackedSrv] {
++        for kind in [Kind::Float, Kind::Packed, Kind::Srv] {
+             let code = crate::host::compile(&source(kind), s!("main"), s!("cs_5_1"))
+                 .unwrap_or_else(|e| panic!("{kind:?}: {e}"));
+             assert!(code.len() > 64);
+@@ -822,13 +812,11 @@ mod tests {
+         assert!(source(Kind::Srv).starts_with("#define CENSUS_SRV 1\n#define CENSUS_PACKED 0\n"));
+         assert!(source(Kind::Packed).starts_with("#define CENSUS_SRV 0\n#define CENSUS_PACKED 1\n"));
+         assert!(source(Kind::Float).contains("RWTexture2D<float4> g_src"));
+-        assert!(source(Kind::PackedSrv).starts_with("#define CENSUS_SRV 0\n#define CENSUS_PACKED 0\n#define CENSUS_PACKED_SRV 1\n"));
+-        assert!(source(Kind::PackedSrv).contains("Texture2D<uint> g_src"));
+     }
+ 
+     #[test]
+     fn f735_every_kind_has_its_own_pipeline_place() {
+-        let kinds = [Kind::Float, Kind::Packed, Kind::Srv, Kind::PackedSrv];
++        let kinds = [Kind::Float, Kind::Packed, Kind::Srv];
+         for (i, k) in kinds.iter().enumerate() {
+             assert_eq!(k.index(), i);
+         }
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index cd78028..b200538 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -357,7 +357,7 @@ pub(crate) fn f719_read_of(format: u32, point: F719Point, unordered: bool) -> Re
+         | fmt::R32_FLOAT
+         | fmt::R16_FLOAT => Ok(F719Read::Float),
+         fmt::R9G9B9E5_SHAREDEXP if !unordered => Ok(F719Read::Float),
+-        fmt::R32_UINT if (unordered && point.packed()) || (!unordered && point == F719Point::SpatialIn) => Ok(F719Read::Packed),
++        fmt::R32_UINT if unordered && point.packed() => Ok(F719Read::Packed),
+         other => Err(format!("{} is not a colour the census reads", f719_format_name(other))),
+     }
+ }
+@@ -755,10 +755,8 @@ mod tests {
+         assert_eq!(f719_read_of(42, F719Point::Temporal, true), Ok(F719Read::Packed));
+         assert!(f719_read_of(42, F719Point::Miss, true).is_err());
+         assert!(f719_read_of(42, F719Point::Temporal, false).is_err());
+-        // f7.35: an R32_UINT texture read as a shader resource is decoded as packed colour at the spatial filter's inputs only.
+-        assert_eq!(f719_read_of(42, F719Point::SpatialIn, false), Ok(F719Read::Packed));
+-        assert!(f719_read_of(42, F719Point::SpatialIn, true).is_err());
+-        assert!(f719_read_of(42, F719Point::Miss, false).is_err());
++        // f7.36: the spatial filter's R32_UINT input is bit fields (two of 12 bits, one of 8), not a colour: not counted.
++        assert!(f719_read_of(42, F719Point::SpatialIn, false).is_err());
+         assert!(f719_read_of(28, F719Point::Composite, false).unwrap_err().contains("format 28"));
+         assert_eq!(f719_format_name(10), "R16G16B16A16_FLOAT (10)");
+     }
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index b20fc63..b362105 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -1271,10 +1271,15 @@ fn store_guard_said(shader: &Shader, translated: &Translated) {
+              as it is, unguarded (take it out of the replacements to guard the translation)"
+         );
+     } else {
+-        let stores = u64::from_str_radix(&shader.hash, 16)
+-            .ok()
+-            .and_then(larp_shader::emit::store_guard::report)
+-            .unwrap_or_else(|| "a kept translation: its stores were said on the run that made it".into());
++        let report = u64::from_str_radix(&shader.hash, 16).ok().and_then(larp_shader::emit::store_guard::report);
++        if report.is_none() {
++            store_guard_map_later(shader);
++        }
++        let stores = report.unwrap_or_else(|| {
++            "a kept translation (from the shader cache): its store map follows in a line of its own, from a \
++             translation made again aside and thrown away"
++                .into()
++        });
+         tracing::info!(
+             hash = %shader.hash,
+             stage = shader.stage,
+@@ -1288,6 +1293,50 @@ fn store_guard_said(shader: &Shader, translated: &Translated) {
+     }
+ }
+ 
++/// F7 (f7.36, `LARP_F7_STORE_GUARD`): a guarded program whose translation came from the shader
++/// cache said nothing of its stores, as they are noted while it is translated. Once for each
++/// such program, a thread of its own translates it again (with the screen effects left out as
++/// for the kept one) and throws the result away, then says the store map that translation
++/// noted. The cache and every pipeline are untouched; it costs one translation's CPU time.
++fn store_guard_map_later(shader: &Shader) {
++    let (hash, stage, container) = (shader.hash.clone(), shader.stage, shader.container().to_vec());
++    let spawned = std::thread::Builder::new().name("f7-guard-map".into()).spawn(move || {
++        let strips = crate::shader_cache::postfx_strips(&container);
++        let started = std::time::Instant::now();
++        let made = larp_shader::emit::with_postfx_strips(strips, || larp_shader::emit::translate(&container));
++        let ms = started.elapsed().as_millis();
++        let report = u64::from_str_radix(&hash, 16).ok().and_then(larp_shader::emit::store_guard::report);
++        match (made, report) {
++            (_, Some(stores)) => tracing::info!(
++                hash = %hash,
++                stage,
++                ms,
++                stores = %stores,
++                "host pipeline: LARP_F7_STORE_GUARD (f7.36): the store map of a guarded program whose \
++                 translation came from the cache, from a translation made again aside and thrown away"
++            ),
++            (Err(e), None) => tracing::warn!(
++                hash = %hash,
++                stage,
++                ms,
++                error = %e,
++                "host pipeline: LARP_F7_STORE_GUARD (f7.36): a guarded program translated again aside, for its \
++                 store map, did not translate; no map"
++            ),
++            (Ok(_), None) => tracing::warn!(
++                hash = %hash,
++                stage,
++                ms,
++                "host pipeline: LARP_F7_STORE_GUARD (f7.36): a guarded program translated again aside noted no \
++                 store at all: it stores nothing the guard looks at (no typed float store, no colour output)"
++            ),
++        }
++    });
++    if let Err(e) = spawned {
++        tracing::warn!(error = %e, "host pipeline: LARP_F7_STORE_GUARD (f7.36): no thread for a store map");
++    }
++}
++
+ /// F7 (f7.32). The start line of `LARP_F7_STORE_GUARD` ([`store_guard_text`]), said once at
+ /// the start beside [`f64_as_f32_start`]; a warning when it is not understood.
+ pub(crate) fn store_guard_start() {
+@@ -1483,7 +1532,6 @@ impl HostPipeline {
+                     plan: Plan::of(translated).into(),
+                 };
+                 f64_as_f32_said(shader, translated);
+-            store_guard_said(shader, translated);
+                 store_guard_said(shader, translated);
+                 mesh_stage_root(
+                     t, visibility, params, ranges, samplers,
+@@ -1984,6 +2032,8 @@ impl HostPipeline {
+                 plan: translated.plan(),
+             };
+             f64_as_f32_said(shader, translated);
++            // F7 (f7.36): f7.32 said the guard only on the mesh stand-in's path, so no run said it.
++            store_guard_said(shader, translated);
+             let dwords = t.user_data_dwords();
+             if dwords > 0 {
+                 stage.user_data = Some((params.len() as u32, dwords));
+-- 
+2.43.0
+

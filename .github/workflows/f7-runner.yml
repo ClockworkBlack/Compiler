@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.35"
+        default: "f7.36"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.35' }}
+  LABEL: ${{ inputs.label || 'f7.36' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -209,8 +209,8 @@ jobs:
           # f7.34: the shader cache's minute line.
           cargo test --locked -p larp-gpu --lib -- f734_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # f7.35: the census reads a packed R32_UINT at the filter's inputs.
-          cargo test --locked -p larp-gpu --lib -- f735_ f719_
+          # f7.35 and f7.36: the census's kinds; the world's card time line.
+          cargo test --locked -p larp-gpu --lib -- f735_ f719_ f736_ f718_ f732_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
