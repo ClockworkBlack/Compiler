@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T19:58Z",
+ "updated": "2026-12-19T20:00Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -721,7 +721,7 @@
     "MRD138"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan",
+   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan",
    "updated": "2026-12-19T19:35Z"
   },
   {
@@ -788,7 +788,7 @@
   {
    "id": "other.no-rebuild",
    "kind": "rule",
-   "status": "open",
+   "status": "done",
    "owner": "driver",
    "order": 1,
    "title": "The next run gathers the data and fixes the graphics with no shader or pipeline rebuild (the owner, via gpu, 19:50). The run sheet holds until the runner answers which phase levers make new pipelines and whether f7.41 (f7.39 + float twins) is built",
@@ -797,7 +797,22 @@
     "MRD140"
    ],
    "expect": "Translations come from the cache as in runs 2 and 3 (6,897 and 6 made afresh; 6,749 and 2 made afresh), and only a new exe's warm manifest is rebuilt, which run 2 showed costs nothing at the world load. Wrong if the runner logs a re-translation of thousands of programs: then a variable in the translation key changed",
-   "next": "Sheet rules (gpu's reading of shader_cache.rs): every translation-key variable exactly as in run 3, LARP_F7_UINT_PLACES at its 3-place value, STORE_GUARD and MISS_WALKS unchanged, no VIEW_CLASS; runtime-only and free: FRAME_GRAPH, PHASES, DROP_PROGRAMS, COLOUR_CENSUS, VIEW_MISMATCH, CARD_TIMES, GPU_TIMES, PROGRAM_INFO, BIND_VA. Gather-replace makes exactly one new pipeline (the replacement); the owner decides whether it rides along. Runner took f7.41 (float twins, 19:52). Next run's runtime-only data: VIEW_MISMATCH=1 with its .tsv, FLOAT_TWINS=1 (as a phase lever if made), FRAME_GRAPH=2 in one phase with COLOUR_CENSUS, CARD_TIMES, GPU_TIMES, PROGRAM_INFO as in run 3, DROP_PROGRAMS in the last phase. The sheet tracks UINT_PLACES and SKIP_PIPELINES at run 3's values (mods, Codebreakers f7891b2c; checked)"
+   "next": "Lifted by the owner (via gpu, 19:56): a warm-up run is accepted. The no-rebuild reading stays useful for the phase session after it: same exe, same variables, nothing re-translates. Sheet rules (gpu's reading of shader_cache.rs): every translation-key variable exactly as in run 3, LARP_F7_UINT_PLACES at its 3-place value, STORE_GUARD and MISS_WALKS unchanged, no VIEW_CLASS; runtime-only and free: FRAME_GRAPH, PHASES, DROP_PROGRAMS, COLOUR_CENSUS, VIEW_MISMATCH, CARD_TIMES, GPU_TIMES, PROGRAM_INFO, BIND_VA. Gather-replace makes exactly one new pipeline (the replacement); the owner decides whether it rides along. Runner took f7.41 (float twins, 19:52). Next run's runtime-only data: VIEW_MISMATCH=1 with its .tsv, FLOAT_TWINS=1 (as a phase lever if made), FRAME_GRAPH=2 in one phase with COLOUR_CENSUS, CARD_TIMES, GPU_TIMES, PROGRAM_INFO as in run 3, DROP_PROGRAMS in the last phase. The sheet tracks UINT_PLACES and SKIP_PIPELINES at run 3's values (mods, Codebreakers f7891b2c; checked)"
+  },
+  {
+   "id": "other.f741-warmup",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 1,
+   "title": "f7.41's one warm-up (the owner accepted a rebuild, 19:56): LARP_F7_VIEW_CLASS=1 and LARP_F7_FLOAT_TWINS=1 together, every translation-keyed change that is waiting in the same run (mesh INDEXED), UINT_PLACES as the runner rules (unset or run 3's 3-place value), then the phase session on the same exe and variables",
+   "evidence": [
+    "MRD140",
+    "MRD142",
+    "MRL91"
+   ],
+   "expect": "Everything re-translates once (a long load, its fps not judged); the picture already shows whether the view fixes take the pink haze and the wall streaks away, judged against run 3's screenshots at the same places; the speckle is judged too, but its other leads (the ray-miss probes, the frame graph) come in the phase session. Wrong if the haze and streaks look as in run 3: then the conversions are not their cause",
+   "next": "gpu checks offline that every saved program translates and compiles on Turnip with view class on before the exe goes to the owner; then runner gives f7.41's run, size and SHA; mods makes the warm-up and phases profiles; driver checks the sheet and sends both"
   }
  ]
 }
