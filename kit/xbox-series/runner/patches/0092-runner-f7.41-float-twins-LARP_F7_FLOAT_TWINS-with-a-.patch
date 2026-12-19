@@ -1,17 +1,17 @@
-From 91254a2e7aec5a9a17bce89d95d34880edba8778 Mon Sep 17 00:00:00 2001
+From 803ed705e3680b3ef072eb7ab0d4fd549dbf5f94 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 20:05:41 +0000
 Subject: [PATCH] runner f7.41: float twins (LARP_F7_FLOAT_TWINS) with a start
- self-test; the translator as f7.39 (0091's translator part held back)
+ self-test, beside f7.40's view class
 
-A place a program declares float, bound to a 32-bit integer view, is shown
-the view's float twin in a single slot of the stage's own list (typed
-buffer views; with =1 or =all also textures, made castable to the twin).
-A start self-test moves eight bit patterns through R32_FLOAT views of
-integer memory and turns the twins off if any comes back changed. The
-phases get a twins lever. Runtime only: crates/larp-shader and
-shader_cache.rs are byte for byte f7.36's, so no program is translated
-again and no pipeline is made anew.
+A place a program declares float alone, bound to a 32-bit integer view, is
+shown the view's float twin in a single slot of the stage's own list
+(typed buffer views; with =1 or =all also textures, made castable to the
+twin): it reaches the samples and gathers that LARP_F7_VIEW_CLASS leaves
+out. A place that takes the view's class at run time (TYPED_ADAPTS) is
+never twinned. A start self-test moves eight bit patterns through
+R32_FLOAT views of integer memory and turns the twins off if any comes
+back changed. The phases get a twins lever. Runtime only.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
@@ -20,17 +20,13 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
  crates/larp-gpu/src/device.rs            |   2 +
  crates/larp-gpu/src/draw.rs              |  63 ++++-
  crates/larp-gpu/src/f7phases.rs          |  10 +-
- crates/larp-gpu/src/f7twins.rs           | 306 +++++++++++++++++++++
- crates/larp-gpu/src/f7twins/pure.rs      | 160 +++++++++++
- crates/larp-gpu/src/f7viewclass.rs       |   4 -
+ crates/larp-gpu/src/f7twins.rs           | 306 +++++++++++++++++++++++
+ crates/larp-gpu/src/f7twins/pure.rs      | 160 ++++++++++++
  crates/larp-gpu/src/formatviews.rs       |   8 +
  crates/larp-gpu/src/lib.rs               |   1 +
- crates/larp-gpu/src/pipeline/host.rs     |  20 ++
+ crates/larp-gpu/src/pipeline/host.rs     |  24 ++
  crates/larp-gpu/src/pipeline/manifest.rs |   4 +
- crates/larp-shader/src/emit/by_hash.rs   |  43 +--
- crates/larp-shader/src/emit/lower.rs     | 335 +----------------------
- crates/larp-shader/src/emit/mod.rs       |   6 +-
- 14 files changed, 580 insertions(+), 383 deletions(-)
+ 10 files changed, 575 insertions(+), 4 deletions(-)
  create mode 100644 crates/larp-gpu/src/f7twins.rs
  create mode 100644 crates/larp-gpu/src/f7twins/pure.rs
 
@@ -684,28 +680,6 @@ index 0000000..f11c7c0
 +        assert!(minute_line([5, 2, 1, 1], false).ends_with("off (this phase)"));
 +    }
 +}
-diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
-index 55d8af4..1f60c7f 100644
---- a/crates/larp-gpu/src/f7viewclass.rs
-+++ b/crates/larp-gpu/src/f7viewclass.rs
-@@ -50,7 +50,6 @@ const _: () = assert!(
-     pure::F720_FLOAT == larp_shader::emit::TYPED_FLOAT
-         && pure::F720_UINT == larp_shader::emit::TYPED_UINT
-         && pure::F720_SINT == larp_shader::emit::TYPED_SINT
--        && pure::F740_ADAPTS == larp_shader::emit::TYPED_ADAPTS
- );
- 
- /// Distinct pairs found mismatched; binds with a mismatched place; binds of
-@@ -250,9 +249,6 @@ pub(crate) fn places_on() -> bool {
- pub(crate) fn flags() -> u8 {
-     static FLAGS: OnceLock<u8> = OnceLock::new();
-     *FLAGS.get_or_init(|| {
--        if larp_shader::emit::view_class_on() {
--            tracing::info!("{}", pure::F740_START);
--        }
-         (if on() { MISMATCH } else { 0 }) | if places_on() { PLACES } else { 0 }
-     })
- }
 diff --git a/crates/larp-gpu/src/formatviews.rs b/crates/larp-gpu/src/formatviews.rs
 index 363660c..7d93441 100644
 --- a/crates/larp-gpu/src/formatviews.rs
@@ -738,16 +712,20 @@ index 670e1e1..67437a0 100644
  mod f7bindva;
  /// F7 (f7.20 view mismatch): typed places whose declared component type is not the bound view's class, logged by variable.
 diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
-index 449d2f0..c6927a3 100644
+index 449d2f0..a26e570 100644
 --- a/crates/larp-gpu/src/pipeline/host.rs
 +++ b/crates/larp-gpu/src/pipeline/host.rs
-@@ -618,6 +618,13 @@ pub(crate) struct TablePlan {
+@@ -618,6 +618,17 @@ pub(crate) struct TablePlan {
      /// each once; and their dwords as the shader gives them.
      pub(crate) halves: Vec<u32>,
      pub(crate) half_dwords: Vec<u32>,
 +    /// F7 (f7.41 float twins, `LARP_F7_FLOAT_TWINS`): the dwords of the
 +    /// table places the shader declares float alone (`typed_views`), not
-+    /// half places, each once; empty with the twins not asked for. And
++    /// half places, each once; empty with the twins not asked for. A place
++    /// that takes the view's class at run time (`TYPED_ADAPTS`, f7.40's
++    /// `LARP_F7_VIEW_CLASS`: its loads, stores and atomics) is never one:
++    /// an adapting atomic takes only an integer arm, which a float twin
++    /// would break, and an adapting load or store moves the bits already. And
 +    /// the half places' dwords then these, which a persistent table's
 +    /// snapshot takes the records of while twins are made.
 +    pub(crate) floats: Vec<u32>,
@@ -755,7 +733,7 @@ index 449d2f0..c6927a3 100644
      /// The entries whose dword the shader takes as a view's slot alone
      /// (`slot_views`), as bits (entry k is bit k % 64 of word k / 64);
      /// `every_slot`: every entry of the table. At the others a buffer
-@@ -678,6 +685,17 @@ impl Plan {
+@@ -678,6 +689,17 @@ impl Plan {
                  let mut halves: Vec<u32> = half_dwords.iter().map(|d| d / 8).collect();
                  halves.sort_unstable();
                  halves.dedup();
@@ -773,7 +751,7 @@ index 449d2f0..c6927a3 100644
                  TablePlan {
                      slot,
                      used,
-@@ -685,7 +703,9 @@ impl Plan {
+@@ -685,7 +707,9 @@ impl Plan {
                      named_bits,
                      indexed: host.root_indexed_views.iter().filter(|v| v.table_slot == slot).copied().collect(),
                      halves,
@@ -805,566 +783,6 @@ index c55ba6a..3350994 100644
              "LARP_F7_BIND_VA", // F7 (f7.21 bind VA): log lines only.
              "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
              "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
-diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
-index 946dc60..9938adf 100644
---- a/crates/larp-shader/src/emit/by_hash.rs
-+++ b/crates/larp-shader/src/emit/by_hash.rs
-@@ -394,10 +394,6 @@ pub(super) struct Lowering {
-     /// F7 (f7.32, `LARP_F7_STORE_GUARD`): its float stores through typed views made finite
-     /// and capped ([`super::store_guard`]).
-     pub store_guard: Option<super::store_guard::Guard>,
--    /// F7 (f7.40, `LARP_F7_VIEW_CLASS`): its typed image loads, stores and atomics and typed
--    /// buffer loads and stores through heap views take the class of the bound view at run
--    /// time ([`view_class_on`]).
--    pub view_class: bool,
- }
- 
- /// The lowering details of the program in `c`.
-@@ -427,24 +423,9 @@ fn lowering_of(h: u64) -> Lowering {
-             .then_some((4, 480)),
-         uint_places: uint_places_of(h),
-         store_guard: super::store_guard::of(h),
--        view_class: view_class_on(),
-     }
- }
- 
--/// F7 (f7.40) `LARP_F7_VIEW_CLASS`: `1`, `on`, `true` or `yes` (any case) turns it on for
--/// every program; unset or anything else, off.
--pub fn view_class_parse(raw: Option<&str>) -> bool {
--    raw.map(str::trim).is_some_and(|v| ["1", "on", "true", "yes"].iter().any(|w| v.eq_ignore_ascii_case(w)))
--}
--
--/// Whether `LARP_F7_VIEW_CLASS` is on (read once). Not one of [`crate::SWITCHES`]: it keys
--/// every program by [`rules_for`]'s tag 15 only when on, so with it unset every key stays
--/// as it was.
--pub fn view_class_on() -> bool {
--    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
--    *ON.get_or_init(|| view_class_parse(std::env::var("LARP_F7_VIEW_CLASS").ok().as_deref()))
--}
--
- /// F7 (f7.20): [`rules_for`]'s tag 13, a program's `LARP_F7_UINT_PLACES` places; nothing when
- /// it has none, so every other program's digest stays as it was.
- fn feed_uint_places(f: &mut Feed, places: &[(u8, u32)]) {
-@@ -600,23 +581,6 @@ fn f720_uint_places_are_in_the_key_of_the_programs_they_name_only() {
-     assert!(crate::SWITCHES.contains(&"LARP_F7_UINT_PLACES"));
- }
- 
--#[test]
--fn f740_view_class_switch_reads_and_keys_only_when_on() {
--    for (raw, on) in [(None, false), (Some(""), false), (Some("0"), false), (Some("off"), false), (Some("1"), true),
--        (Some(" ON "), true), (Some("yes"), true), (Some("2"), false)] {
--        assert_eq!(view_class_parse(raw), on, "{raw:?}");
--    }
--    assert!(!crate::SWITCHES.contains(&"LARP_F7_VIEW_CLASS"));
--    // Off, the default details: nothing fed. On: a digest of its own.
--    let mut off = Feed(blake3::Hasher::new());
--    assert!(!feed_lowering(&mut off, Lowering::default()));
--    let mut on = Feed(blake3::Hasher::new());
--    assert!(feed_lowering(&mut on, Lowering { view_class: true, ..Lowering::default() }));
--    let mut guard = Feed(blake3::Hasher::new());
--    feed_lowering(&mut guard, Lowering { rounded_points: true, ..Lowering::default() });
--    assert_ne!(on.0.finalize(), guard.0.finalize());
--}
--
- thread_local! {
-     /// The lowering details of the program being emitted on this thread ([`enter_lowering`]).
-     static LOWERING: std::cell::Cell<Lowering> =
-@@ -634,7 +598,6 @@ thread_local! {
-             uint_buffer: None,
-             uint_places: &[],
-             store_guard: None,
--            view_class: false,
-         }) };
- }
- 
-@@ -800,7 +763,7 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
-     let Lowering {
- 
-         alike, halves, batch, counted, chosen_samplers, own_barriers, ordered_views, exchanged_adds,
--        bounded_scalar_reads, rounded_points, uint_buffer, uint_places, store_guard, view_class,
-+        bounded_scalar_reads, rounded_points, uint_buffer, uint_places, store_guard,
-     } = l;
-     f.u64(4);
-     for on in [alike, halves, batch, counted, chosen_samplers] {
-@@ -839,10 +802,6 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
-         f.u64(g.stores);
-         f.bool(g.map);
-     }
--    // F7 (`LARP_F7_VIEW_CLASS`, tag 15): only when on.
--    if view_class {
--        f.u64(15);
--    }
-     true
- }
- 
-diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
-index 14c70f6..862e09d 100644
---- a/crates/larp-shader/src/emit/lower.rs
-+++ b/crates/larp-shader/src/emit/lower.rs
-@@ -1297,20 +1297,6 @@ fn pack_offsets(sigs: &[SigElement]) -> (Vec<u32>, u32) {
-     (offsets, next)
- }
- 
--/// F7 (f7.40, [`Lower::view_class`]): the class of the view at a heap slot, read at run
--/// time, and the slot.
--#[derive(Clone, Copy)]
--struct ViewClass {
--    /// Whether the view is of an integer format.
--    int: V,
--    /// With `int`: whether of a signed one.
--    signed: V,
--    /// The heap slot.
--    index: V,
--    /// Whether the slot may differ between lanes.
--    per_lane: bool,
--}
--
- struct Lower<'a> {
-     s: Shader,
-     mesh_emu: Option<MeshEmuState>,
-@@ -1376,10 +1362,6 @@ struct Lower<'a> {
-     color_outputs: [Option<usize>; 8],
-     interps: HashMap<Site, &'a Interp>,
-     handles: HashMap<(usize, Site, u8, bool, (u32, u32)), V>,
--    /// F7 (f7.40, `LARP_F7_VIEW_CLASS`): the heap index and non-uniformity of each view
--    /// handle [`Self::handle`] made from the heap, by handle, so that an access can make the
--    /// same view's handle of another component class ([`Self::view_class`]).
--    handle_heap: HashMap<V, (V, bool)>,
-     /// Element strides read from the host's table by heap slot
-     /// ([`super::shader::SLOT_STRIDES`]), by block and descriptor load.
-     strides: HashMap<(usize, Site, u8), V>,
-@@ -4376,7 +4358,6 @@ impl<'a> Lower<'a> {
-                 m
-             },
-             handles: HashMap::new(),
--            handle_heap: HashMap::new(),
-             strides: HashMap::new(),
-             shifts: HashMap::new(),
-             constants: HashMap::new(),
-@@ -11333,9 +11314,6 @@ impl<'a> Lower<'a> {
-                     .s
-                     .heap_handle(self.cur, index, sampler, per_lane, props);
-                 self.handles.insert(key, h);
--                if !sampler {
--                    self.handle_heap.insert(h, (index, per_lane));
--                }
-                 Ok(h)
-             }
-             Source::Constant(words) if sampler => {
-@@ -11408,11 +11386,7 @@ impl<'a> Lower<'a> {
-                 };
-                 let phi = self.descriptor_phi(*block, args, sampler, 8)?;
-                 let phi = self.listed(src, phi, sampler, props);
--                let h = self.s.heap_handle(self.cur, phi, sampler, per_lane, props);
--                if !sampler {
--                    self.handle_heap.insert(h, (phi, per_lane));
--                }
--                Ok(h)
-+                Ok(self.s.heap_handle(self.cur, phi, sampler, per_lane, props))
-             }
-             Source::Select { scc, args } => {
-                 let Some(per_lane) = self.split_join(src) else {
-@@ -11420,11 +11394,7 @@ impl<'a> Lower<'a> {
-                 };
-                 let index = self.select_index(*scc, args, sampler)?;
-                 let index = self.listed(src, index, sampler, props);
--                let h = self.s.heap_handle(self.cur, index, sampler, per_lane, props);
--                if !sampler {
--                    self.handle_heap.insert(h, (index, per_lane));
--                }
--                Ok(h)
-+                Ok(self.s.heap_handle(self.cur, index, sampler, per_lane, props))
-             }
-             Source::Fetched { .. } | Source::Lanes { .. } | Source::LanePhi { .. } => {
-                 // A descriptor each lane has its own of (a waterfall loop
-@@ -11432,11 +11402,7 @@ impl<'a> Lower<'a> {
-                 // index, non-uniform.
-                 let index = self.lane_heap_index(src, sampler)?;
-                 let index = self.listed(src, index, sampler, props);
--                let h = self.s.heap_handle(self.cur, index, sampler, true, props);
--                if !sampler {
--                    self.handle_heap.insert(h, (index, true));
--                }
--                Ok(h)
-+                Ok(self.s.heap_handle(self.cur, index, sampler, true, props))
-             }
-         }
-     }
-@@ -11975,84 +11941,6 @@ impl<'a> Lower<'a> {
-         Ok(Some((int, signed)))
-     }
- 
--    /// F7 (f7.40, `LARP_F7_VIEW_CLASS`): for a typed view handle `h` that [`Self::handle`]
--    /// made from the heap, in a program the variable turns it on for: whether the view the
--    /// host holds at its slot is of an integer format, and of a signed one, as the host's
--    /// table by heap slot marks it ([`super::shader::VIEW_INTEGER`],
--    /// [`super::shader::VIEW_SIGNED`]; textures and typed buffers alike, `descriptor::host`
--    /// `view_kind`), with the slot and its non-uniformity to make the view's handle of that
--    /// class. `None`: the variable is off, or `h` is no heap handle (a root view).
--    ///
--    /// Why: Vulkan leaves a float access to an integer view undefined. Desktop drivers move
--    /// the bits; Turnip on the Adreno 830 takes the instruction's type from the declared
--    /// component type and converts, so a count of 5 read through a float handle of an
--    /// `R32_UINT` view comes back as the bits of 5.0. The console takes the number format
--    /// from the descriptor at run time; this does the same.
--    fn view_class(&mut self, h: V) -> Option<ViewClass> {
--        if !super::by_hash::current_lowering().view_class {
--            return None;
--        }
--        let &(index, per_lane) = self.handle_heap.get(&h)?;
--        let c = self.cur;
--        // Inside the table whatever the index, as [`Self::slot_word`] (unsigned minimum).
--        let last = self.s.m.i32(super::shader::SLOT_STRIDES_COUNT - 1);
--        let i32t = self.s.t.i32;
--        let slot = self.s.op(c, "binary.i32", Attr::ReadNone, i32t, 40, &[index, last]);
--        let two = self.s.m.i32(2);
--        let byte = self.s.m.bin(c, Bin::Shl, slot, two);
--        let word = self.host_table_dword(super::shader::SLOT_STRIDES, byte);
--        let zero = self.s.m.i32(0);
--        let [int, signed] = [super::shader::VIEW_INTEGER, super::shader::VIEW_SIGNED].map(|bit| {
--            let bit = self.s.m.i32(bit);
--            let x = self.s.m.bin(c, Bin::And, word, bit);
--            self.s.m.cmp(c, pred::NE, x, zero)
--        });
--        Some(ViewClass { int, signed, index, per_lane })
--    }
--
--    /// F7 (f7.40): the access in three blocks, by the class [`Self::view_class`] read: float
--    /// (component type `0x409`), unsigned (`0x405`) and signed (`0x404`) integers; `each` runs
--    /// in each with [`Self::cur`] set there and gives its values, which meet as phis in the
--    /// join, where [`Self::cur`] is left (none for a store).
--    fn by_class(
--        &mut self,
--        vc: ViewClass,
--        each: &mut dyn FnMut(&mut Self, u32) -> Result<Vec<V>, Why>,
--    ) -> Result<Vec<V>, Why> {
--        let [on_int, on_float, on_uint, on_sint, join] = [(); 5].map(|()| self.s.m.new_block());
--        self.s.m.terminate(self.cur, Term::CondBr(vc.int, on_int, on_float));
--        self.s.m.terminate(on_int, Term::CondBr(vc.signed, on_sint, on_uint));
--        let mut ends: Vec<(Vec<V>, usize)> = Vec::new();
--        for (block, component) in [(on_float, 0x409), (on_uint, 0x405), (on_sint, 0x404)] {
--            self.cur = block;
--            let values = each(self, component)?;
--            ends.push((values, self.cur));
--            self.s.m.terminate(self.cur, Term::Br(join));
--        }
--        self.cur = join;
--        let mut out = Vec::new();
--        for k in 0..ends[0].0.len() {
--            let ty = self.s.m.type_of(ends[0].0[k]);
--            let phi = self.s.m.phi(join, ty);
--            self.s.m.set_phi(phi, ends.iter().map(|(v, b)| (v[k], *b)).collect());
--            out.push(phi);
--        }
--        Ok(out)
--    }
--
--    /// F7 (f7.40): notes each fixed table place `src` may load from as one whose typed
--    /// accesses take the bound view's class at run time ([`super::TYPED_ADAPTS`] in
--    /// [`super::HostShader::typed_views`], for the host's mismatch log).
--    fn note_adapts(&mut self, src: &Source) {
--        for leaf in src.leaves() {
--            if let Source::Loaded { load, first } = *leaf
--                && let Some(place) = self.fixed_place(load, first)
--            {
--                *self.typed_places.entry(place).or_insert(0) |= super::TYPED_ADAPTS;
--            }
--        }
--    }
--
-     /// The host's dword for the buffer view `src` names, if the program
-     /// picks it from the view heap: its stride and kind
-     /// ([`super::shader::SLOT_STRIDES`]), in the current block.
-@@ -15260,13 +15148,6 @@ impl<'a> Lower<'a> {
-                 original
-             };
-             let h = self.handle(site, src, false, (kind | 0x1000, component))?;
--            // F7 (f7.40, `LARP_F7_VIEW_CLASS`): a 32-bit atomic through a signed view takes a
--            // signed handle ("Component Type Expected: UINT, Component Type In Descriptor:
--            // SINT"); a float view keeps the unsigned one, as before.
--            let vc = if wide { None } else { self.view_class(h) };
--            if vc.is_some() {
--                self.note_adapts(src);
--            }
-             let mut args = vec![h];
-             let (intrinsic, opcode) = if compare {
-                 let comparand = if wide {
-@@ -15296,19 +15177,9 @@ impl<'a> Lower<'a> {
-                 )
-             };
-             let at = self.begin_guarded(guard);
--            let r = match vc {
--                None => self.s.op(self.cur, intrinsic, Attr::NoUnwind, ty, opcode, &args),
--                Some(vc) => {
--                    let rest = args[1..].to_vec();
--                    self.by_class(vc, &mut |l, class| {
--                        let component = if class == 0x404 { 0x104 } else { 0x105 };
--                        let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (kind | 0x1000, component));
--                        let mut a = vec![hh];
--                        a.extend(&rest);
--                        Ok(vec![l.s.op(l.cur, intrinsic, Attr::NoUnwind, ty, opcode, &a)])
--                    })?[0]
--                }
--            };
-+            let r = self
-+                .s
-+                .op(self.cur, intrinsic, Attr::NoUnwind, ty, opcode, &args);
-             if cache.glc {
-                 let old = self.end_guarded(at, &[(r, original)])[0];
-                 if wide {
-@@ -15366,37 +15237,6 @@ impl<'a> Lower<'a> {
-                 None => vals,
-             };
-             let h = self.handle(site, src, false, props)?;
--            // F7 (f7.40, `LARP_F7_VIEW_CLASS`): the store by the bound view's class: the floats
--            // through a float view, the registers' bits through an integer one (the console
--            // converts by the view's number format; Turnip would convert a float store to an
--            // integer view by the declared type).
--            if !*d16 && let Some(vc) = self.view_class(h) {
--                self.note_adapts(src);
--                let mut bits = Vec::new();
--                for k in 0..4u8 {
--                    let v = inst.read(Reg::V(reg + k)).ok_or("image store data")?;
--                    bits.push(self.i32_of(v)?);
--                }
--                let at = self.begin_guarded(guard);
--                self.by_class(vc, &mut |l, class| {
--                    let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (props.0, class));
--                    let mut args = vec![hh];
--                    args.extend(&cs);
--                    let name = if class == 0x409 {
--                        args.extend(&vals);
--                        "textureStore.f32"
--                    } else {
--                        args.extend(&bits);
--                        "textureStore.i32"
--                    };
--                    args.push(l.s.m.i8(0xF));
--                    let void = l.s.t.void;
--                    l.s.op(l.cur, name, Attr::NoUnwind, void, 67, &args);
--                    Ok(Vec::new())
--                })?;
--                self.end_guarded(at, &[]);
--                return Ok(());
--            }
-             let at = self.begin_guarded(guard);
-             let mut args = vec![h];
-             args.extend(cs);
-@@ -15476,51 +15316,6 @@ impl<'a> Lower<'a> {
-         let h = self.handle(site, src, false, load_props)?;
-         let fu = self.s.m.undef(self.s.t.f32);
-         let iu = self.s.m.undef(self.s.t.i32);
--        // F7 (f7.40, `LARP_F7_VIEW_CLASS`): a plain load by the bound view's class: through a
--        // float handle and its floats' bits for a float view, through an unsigned or signed
--        // handle for an integer one, whatever the program does with the value
--        // (`image_load_read_as_int` guesses that from the uses; a float view read so would be
--        // converted the other way).
--        if !sample && !*d16 && let Some(vc) = self.view_class(h) {
--            self.note_adapts(src);
--            let mut cs = vec![iu; 3];
--            for (k, slot) in cs.iter_mut().enumerate().take(coords) {
--                *slot = addr_val(self, k)?;
--            }
--            let mip = if name == "image_load_mip" {
--                addr_val(self, coords)?
--            } else if uav {
--                self.s.flags |= flags::TYPED_UAV_LOADS;
--                iu
--            } else {
--                self.s.m.i32(0)
--            };
--            let Operand::Vector { reg, .. } = *data else {
--                return Err("an image result");
--            };
--            let channels: Vec<u32> = (0..4).filter(|ch| dmask >> ch & 1 != 0).collect();
--            let xs = self.by_class(vc, &mut |l, class| {
--                let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (props.0, class));
--                let mut args = vec![hh, mip];
--                args.extend(&cs);
--                args.extend([iu, iu, iu]);
--                let b = l.cur;
--                Ok(if class == 0x409 {
--                    let ret = l.s.t.res_ret;
--                    let r = l.s.op(b, "textureLoad.f32", Attr::ReadOnly, ret, 66, &args);
--                    channels.iter().map(|&ch| { let x = l.s.m.extract(b, r, ch); l.as_int(x) }).collect()
--                } else {
--                    let i32t = l.s.t.i32;
--                    let ret = l.s.m.named_struct("dx.types.ResRet.i32", vec![i32t; 5]);
--                    let r = l.s.op(b, "textureLoad.i32", Attr::ReadOnly, ret, 66, &args);
--                    channels.iter().map(|&ch| l.s.m.extract(b, r, ch)).collect()
--                })
--            })?;
--            for (k, x) in xs.into_iter().enumerate() {
--                self.write(inst, Reg::V(reg + k as u8), x, guard);
--            }
--            return Ok(());
--        }
-         // A gather at a named level, done as four texel reads (below).
-         let mut gathered: Option<[V; 4]> = None;
-         // The results to take the channels from: one, or one per sampler a branch chooses
-@@ -16661,42 +16456,7 @@ impl<'a> Lower<'a> {
-                     args.extend(vals);
-                     (69, "bufferStore.i32")
-                 } else {
--                    let h = self.handle(site, src, false, (10 | u, 0x409))?;
--                    // F7 (f7.40, `LARP_F7_VIEW_CLASS`): by the bound view's class, as an image
--                    // store: the registers' bits through an integer view.
--                    let vc = if d16 { None } else { self.view_class(h) };
--                    if let Some(vc) = vc {
--                        self.note_adapts(src);
--                        let element = index.unwrap_or(self.s.m.i32(0));
--                        let floats: Vec<V> = vals.iter().map(|&x| self.as_float(x)).collect();
--                        let channels: Vec<Option<Value>> = match data {
--                            Some(Operand::Vector { reg, .. }) => (0..4u8).map(|k| inst.read(Reg::V(reg + k))).collect(),
--                            _ => Vec::new(),
--                        };
--                        let floats = match self.guard_site(inst, &channels, false) {
--                            Some(g) => self.guard_stores(floats, g),
--                            None => floats,
--                        };
--                        let at = self.begin_guarded(guard);
--                        self.by_class(vc, &mut |l, class| {
--                            let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (10 | u, class));
--                            let mut a = vec![hh, element, iu];
--                            let name = if class == 0x409 {
--                                a.extend(&floats);
--                                "bufferStore.f32"
--                            } else {
--                                a.extend(&vals);
--                                "bufferStore.i32"
--                            };
--                            a.push(l.s.m.i8(0xF));
--                            let void = l.s.t.void;
--                            l.s.op(l.cur, name, Attr::NoUnwind, void, 69, &a);
--                            Ok(Vec::new())
--                        })?;
--                        self.end_guarded(at, &[]);
--                        return Ok(());
--                    }
--                    args.push(h);
-+                    args.push(self.handle(site, src, false, (10 | u, 0x409))?);
-                     args.extend([index.unwrap_or(self.s.m.i32(0)), iu]);
-                     let floats: Vec<V> = vals.into_iter().map(|x| self.as_float(x)).collect();
-                     // F7 (f7.32, `LARP_F7_STORE_GUARD`): likewise for a typed float store.
-@@ -16771,32 +16531,6 @@ impl<'a> Lower<'a> {
-                 r
-             } else {
-                 let h = self.handle(site, src, false, (10 | u, 0x409))?;
--                // F7 (f7.40, `LARP_F7_VIEW_CLASS`): by the bound view's class, as an image load.
--                let vc = if d16 || uav && self.s.coherent_views { None } else { self.view_class(h) };
--                if let Some(vc) = vc {
--                    self.note_adapts(src);
--                    let Some(Operand::Vector { reg, .. }) = *data else {
--                        return Err("a buffer result");
--                    };
--                    let xs = self.by_class(vc, &mut |l, class| {
--                        let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (10 | u, class));
--                        let b = l.cur;
--                        Ok(if class == 0x409 {
--                            let ret = l.s.t.res_ret;
--                            let r = l.s.op(b, "bufferLoad.f32", Attr::ReadOnly, ret, 68, &[hh, index, iu]);
--                            (0..count).map(|k| { let x = l.s.m.extract(b, r, k); l.as_int(x) }).collect()
--                        } else {
--                            let i32t = l.s.t.i32;
--                            let ret = l.s.m.named_struct("dx.types.ResRet.i32", vec![i32t; 5]);
--                            let r = l.s.op(b, "bufferLoad.i32", Attr::ReadOnly, ret, 68, &[hh, index, iu]);
--                            (0..count).map(|k| l.s.m.extract(b, r, k)).collect()
--                        })
--                    })?;
--                    for (k, x) in xs.into_iter().enumerate() {
--                        self.write(inst, Reg::V(reg + k as u8), x, guard);
--                    }
--                    return Ok(());
--                }
-                 let r = self.s.op(
-                     c,
-                     "bufferLoad.f32",
-@@ -18746,61 +18480,6 @@ mod int_image_load_tests {
-         assert_ne!(uint.dxil, float.dxil);
-     }
- 
--    /// The program of [`lower_image_load_cs_with`] lowered with `LARP_F7_VIEW_CLASS` on or off.
--    fn lower_with_view_class(on: bool, load: [u32; 2], body: &[u32]) -> super::Lowered {
--        let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
--            view_class: on,
--            ..Default::default()
--        });
--        lower_image_load_cs_with(load, body)
--    }
--
--    #[test]
--    fn f740_view_class_loads_by_the_bound_view_s_class() {
--        // F7 (f7.40, `LARP_F7_VIEW_CLASS`): a plain image load (root parameter 2, dword 0),
--        // its value copied: off, one float load as before; on, the host's table by heap slot
--        // read (`rawBufferLoad` of `SLOT_STRIDES`) and a float, an unsigned and a signed load
--        // under a branch on it, the place noted as adapting.
--        let body = [vop1(0x001, 0, 256 + 5)]; // v_mov_b32 v0, v5
--        let image = image_load_2d(5, 1, 16, 1);
--        let off = lower_with_view_class(false, image, &body);
--        let on = lower_with_view_class(true, image, &body);
--        let (n_off, n_on) = (dxil_names(&off.dxil), dxil_names(&on.dxil));
--        assert!(!n_off.iter().any(|n| n == "dx.op.textureLoad.i32"), "{n_off:?}");
--        for name in ["dx.op.textureLoad.i32", "dx.op.textureLoad.f32", "dx.op.rawBufferLoad.i32"] {
--            assert!(n_on.iter().any(|n| n == name), "{name}: {n_on:?}");
--        }
--        assert!(on.root_srvs.contains(&super::super::shader::SLOT_STRIDES));
--        let adapts = |l: &super::Lowered| l.typed_views.iter().any(|t| (t.0, t.1) == (2, 0) && t.2 & super::super::TYPED_ADAPTS != 0);
--        assert!(adapts(&on) && !adapts(&off), "{:?} / {:?}", on.typed_views, off.typed_views);
--        // An integer-used load (`v_cvt_f32_u32`) takes the same three ways when on.
--        let int = [vop1(0x006, 0, 256 + 5)];
--        let int_on = dxil_names(&lower_with_view_class(true, image, &int).dxil);
--        assert!(int_on.iter().any(|n| n == "dx.op.textureLoad.f32"), "{int_on:?}");
--    }
--
--    #[test]
--    fn f740_view_class_stores_by_the_bound_view_s_class() {
--        // A typed buffer store (`buffer_store_format_xyzw v2..v5` through root parameter 1):
--        // off, a float store; on, a float and an integer store under the branch.
--        let store = mubuf_idx(0x007, 2, 1, 8);
--        let image = image_load_2d(5, 1, 16, 1);
--        let off = dxil_names(&lower_with_view_class(false, image, &store).dxil);
--        let on = dxil_names(&lower_with_view_class(true, image, &store).dxil);
--        assert!(!off.iter().any(|n| n == "dx.op.bufferStore.i32"), "{off:?}");
--        for name in ["dx.op.bufferStore.i32", "dx.op.bufferStore.f32"] {
--            assert!(on.iter().any(|n| n == name), "{name}: {on:?}");
--        }
--        // A listed uint place stays the f7.20 unsigned store, with no branch.
--        let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
--            view_class: true,
--            uint_places: &[(1, 0)],
--            ..Default::default()
--        });
--        let listed = dxil_names(&lower_image_load_cs_with(image, &store).dxil);
--        assert!(!listed.iter().any(|n| n == "dx.op.bufferStore.f32"), "{listed:?}");
--    }
--
-     fn lower_with_store_guard(
-         guard: Option<super::super::store_guard::Guard>, places: &'static [(u8, u32)], load: [u32; 2], body: &[u32],
-     ) -> super::Lowered {
-diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
-index 6ad5cd8..68ef4b3 100644
---- a/crates/larp-shader/src/emit/mod.rs
-+++ b/crates/larp-shader/src/emit/mod.rs
-@@ -102,7 +102,7 @@ mod bitcode;
- #[cfg(test)]
- mod widen_tests;
- pub(crate) mod by_hash;
--pub use by_hash::{code_key, rules_for, uint_places, uint_places_parse, view_class_on, view_class_parse};
-+pub use by_hash::{code_key, rules_for, uint_places, uint_places_parse};
- pub mod sites;
- mod container;
- mod bary_gs;
-@@ -505,10 +505,6 @@ pub const TYPED_FLOAT: u8 = 1;
- pub const TYPED_UINT: u8 = 2;
- /// [`HostShader::typed_views`]: with signed integer components.
- pub const TYPED_SINT: u8 = 4;
--/// F7 (f7.40, `LARP_F7_VIEW_CLASS`): [`HostShader::typed_views`]: typed accesses there
--/// take the class of the bound view at run time (`lower` `view_class`), whatever class the
--/// handle the place is noted with declares.
--pub const TYPED_ADAPTS: u8 = 8;
- 
- /// The class ([`TYPED_FLOAT`], [`TYPED_UINT`], [`TYPED_SINT`]) of the
- /// components a handle with DXIL `props` declares, for a typed one (a
 -- 
 2.43.0
 
