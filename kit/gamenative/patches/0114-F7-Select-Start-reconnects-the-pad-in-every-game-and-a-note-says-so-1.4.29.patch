@@ -1,0 +1,118 @@
+From d46c239d350ac62b09643637c0e9a5e4fd829daa Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 01:50:00 +0000
+Subject: [PATCH] F7: Select + Start reconnects the pad in every game, and a
+ note says so 45 s after Play (1.4.29)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+F7PadHold kept its handler only for a game whose pad it held (GTA V, or
+More tests › padLate), so on any other game, GTA VI included, holding
+Select + Start did nothing: replugNow found no handler and returned.
+The owner (19 Dec 2026): the pad gives no button input on the first start
+after a change and works on the second.
+
+The handler is now kept for every game, so the combo reconnects the pad
+in all of them (the trace says when there is no session to reconnect).
+For any game but GTA V a note appears once, 45 s after Play: if the game
+ignores the controller, hold Select + Start for 2 s. Nothing else
+changes: no automatic reconnect, as one during play could pause a game
+that watches for the pad leaving.
+---
+ app/build.gradle.kts                          |  4 +--
+ .../main/java/app/gamenative/f7/F7PadHold.kt  | 33 +++++++++++++++++--
+ 2 files changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index aeb6059..433aa32 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 57
+-        versionName = "1.4.28"
++        versionCode = 58
++        versionName = "1.4.29"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7PadHold.kt b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+index 41775bf..4ce64db 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PadHold.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+@@ -33,6 +33,7 @@ object F7PadHold {
+     private const val LATE_SECONDS = 90
+     /** A second connect, by then most likely in story mode: a pad that arrives during loading was ignored (GX53). */
+     private const val REPLUG_AFTER_SECONDS = 90
++    private const val HINT_AFTER_SECONDS = 45
+     private const val POLL_MS = 1_000L
+     private const val REPLY_MS = 2_000L
+     private const val GIVE_UP_MS = 30 * 60_000L
+@@ -66,7 +67,11 @@ object F7PadHold {
+     }
+ 
+     private fun replugNow(why: String) {
+-        val winHandler = handlerRef?.get() ?: return
++        val winHandler = handlerRef?.get()
++        if (winHandler == null) {
++            F7Trace.step("F7 pad", "$why: no game session to reconnect the pad in")
++            return
++        }
+         Handler(Looper.getMainLooper()).post {
+             runCatching {
+                 winHandler.setF7PadHeld(true)
+@@ -103,8 +108,13 @@ object F7PadHold {
+         gameSeenAtMs = -1L
+         runCatching {
+             if (!context.packageName.endsWith(".f7")) return
++            // Every game, held or not: Select + Start must find this session's handler. Before 1.4.29 only a game
++            // whose pad was held set it, so on any other game (GTA VI) the combo did nothing (19 Dec 2026).
++            handlerRef = WeakReference(winHandler)
++            inputLogged = false
+             if (container.getExtra(EXTRA, "true") == "false") return
+             val gtaV = F7Tests.gtaV(container)
++            if (!gtaV) hintLater(mine)
+             val late = container.getExtra("f7Test.padLate", "") == "true"
+             val prefix = F7Env.program(container)
+             // Any other game: the pad is held only when the owner asked (padLate); the watcher alone runs for launcher memory.
+@@ -119,8 +129,6 @@ object F7PadHold {
+             gamePrefix = prefix
+             gameSeenAtMs = 0L
+             if (hold) {
+-                handlerRef = WeakReference(winHandler)
+-                inputLogged = false
+                 winHandler.setF7PadHeld(true)
+                 F7Trace.step("F7 pad hold", "on: the controller reaches the game ${seconds}s after $prefix*.exe starts")
+             } else {
+@@ -130,6 +138,25 @@ object F7PadHold {
+         }.onFailure { Timber.w(it, "F7 pad hold not started") }
+     }
+ 
++    /**
++     * Any game but GTA V: a cold start after a change can leave the game without the controller (it gives
++     * button input only on a later start), and nothing says so. Once, 45 s after Play, a note says how to
++     * connect the pad again: Select + Start held 2 s.
++     */
++    private fun hintLater(mine: Int) {
++        Thread({
++            try { Thread.sleep(HINT_AFTER_SECONDS * 1000L) } catch (_: InterruptedException) { return@Thread }
++            if (generation.get() != mine) return@Thread
++            Handler(Looper.getMainLooper()).post {
++                runCatching {
++                    if (generation.get() != mine) return@post
++                    F7Trace.step("F7 pad", "hint shown: if the game ignores the controller, Select + Start for 2 s connects it again")
++                    SnackbarManager.show("If the game ignores the controller, hold Select + Start for 2 s.")
++                }
++            }
++        }, "F7PadHint").apply { isDaemon = true }.start()
++    }
++
+     /** The guest's process names for the trace, with a count where one name repeats ("Launcher.exe x6"). */
+     private fun summary(names: List<String>?): String =
+         if (names == null) "no reply from the guest"
+-- 
+2.43.0
+

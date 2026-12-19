@@ -1515,3 +1515,13 @@ Its five tests (`DownloadKeepAwakeTest`, Robolectric) run in the build workflow 
 - **Android's 6-hour limit.** An app targeting Android 15 or later may run a data-sync service 6 hours in the background per 24 hours. GameNative already leaves the foreground at that point (no crash), after which Android may slow or stop the download without a sign. Now a notification says so, and that opening the app resets the limit. A 105 GB download at 5 MB/s takes about 6 hours, so this can matter.
 
 Not fixable by an app: Wi-Fi power saving with the screen off (Android 14 and later ignore the high-performance Wi-Fi lock). Untested on the phone.
+
+## Select + Start reconnects the pad in every game, version 1.4.29: patch 0114 (19 Dec 2026)
+
+The owner (19 Dec): the pad gives no button input on the first start after a change, and works on the second. `F7PadHold` kept its handler only for a game whose pad it held (GTA V, or More tests › padLate), so on GTA VI (a custom game) holding **Select + Start** did nothing: `replugNow` found no handler and returned. The 00:48 run's `display-input.log` shows the app side working in that first start (14 key and 821 motion events routed to player 1, 15 shared-memory changes, no `missing shm` errors), so the break is between the shared memory and the game, and a reconnect is the cheapest known cure (it is what worked in GTA V's story mode, GX44).
+
+- The handler is now kept for every game, so Select + Start (held 1.5 s) disconnects the pad for 1.5 s and connects it again in all of them; with no session the trace says so (`F7 pad`).
+- For any game but GTA V, a note shows once 45 s after Play: "If the game ignores the controller, hold Select + Start for 2 s."
+- No automatic reconnect: one during play could pause a game that watches for the pad leaving.
+
+Not run on the phone. Cause not proven: the first start after a runner or driver change is also a cold start that can freeze for minutes while the game builds its programs, and a title that is not polling input would ignore buttons for that reason alone. If the reconnect brings the pad back in a first start, the pad was missed; if it does not, the game was not reading.
