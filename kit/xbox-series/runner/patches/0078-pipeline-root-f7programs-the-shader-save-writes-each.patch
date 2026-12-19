@@ -1,0 +1,221 @@
+From fbce44564e7199874c5992264339b886f30b2cb8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 03:24:10 +0000
+Subject: [PATCH] pipeline, root, f7programs: the shader save writes each saved
+ program's root signature as <root>.rs, once a run (F7, f7.29)
+
+---
+ crates/larp-gpu/src/f7programs.rs | 46 +++++++++++++++++++++++++++++--
+ crates/larp-gpu/src/pipeline.rs   | 30 +++++++++++++-------
+ crates/larp-gpu/src/root.rs       | 14 +++++++---
+ 3 files changed, 73 insertions(+), 17 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 52e4fce..a83d427 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -332,10 +332,13 @@ pub(crate) fn debug_name(container: &[u8], stage: &str) -> String {
+ ///   quad mask variant;
+ /// - `root_signature`: the root signature the title created the program's
+ ///   pipeline with: the first 16 hex digits of BLAKE3 of the serialized
+-///   form it passed to `CreateRootSignature` (`crate::root::f7_hash`), from
++///   form it passed to `CreateRootSignature` (`crate::root::f7_blob`), from
+ ///   the first creation that names one; a program in pipelines of several
+ ///   root signatures says that first one. The host's own root signature is
+-///   made later, per host pipeline, from the translations.
++///   made later, per host pipeline, from the translations. F7 (f7.29): the
++///   serialized form itself is saved as `<root_signature>.rs`, once a run
++///   ([`save_root`]), for every root signature a saved program's pipeline
++///   is created with.
+ pub(crate) const SAVE_HEADER: &str = "hash\tstage\tname\tcdxil_bytes\tdxil_bytes\thost_fnv1\troot_signature";
+ 
+ /// F7 (f7.18 save): what the manifest knows of a program ([`SAVE_HEADER`]).
+@@ -372,6 +375,8 @@ fn save_line(hash: u64, row: &SaveRow) -> String {
+ enum SaveKind {
+     Cdxil,
+     Dxil,
++    /// F7 (f7.29 save): a root signature, `<root>.rs`, by its hash.
++    Root,
+ }
+ 
+ /// F7 (f7.18 save): what a run has saved: by kind, the programs whose file
+@@ -382,6 +387,7 @@ enum SaveKind {
+ struct SaveBook {
+     cdxil: std::collections::HashSet<u64>,
+     dxil: std::collections::HashSet<u64>,
++    roots: std::collections::HashSet<u64>,
+     rows: std::collections::HashMap<u64, SaveRow>,
+ }
+ 
+@@ -392,6 +398,7 @@ impl SaveBook {
+         match kind {
+             SaveKind::Cdxil => self.cdxil.insert(hash),
+             SaveKind::Dxil => self.dxil.insert(hash),
++            SaveKind::Root => self.roots.insert(hash),
+         }
+     }
+ 
+@@ -531,8 +538,12 @@ fn save_file(dir: &std::path::Path, hash: &str, stage: &str, kind: SaveKind, byt
+     let ext = match kind {
+         SaveKind::Cdxil => "cdxil",
+         SaveKind::Dxil => "dxil",
++        SaveKind::Root => "rs",
++    };
++    let path = match kind {
++        SaveKind::Root => dir.join(format!("{hash}.{ext}")),
++        _ => dir.join(format!("{hash}.{stage}.{ext}")),
+     };
+-    let path = dir.join(format!("{hash}.{stage}.{ext}"));
+     match std::fs::write(&path, bytes) {
+         Ok(()) => true,
+         Err(e) => {
+@@ -571,6 +582,21 @@ pub(crate) fn save_created_said(stage: &'static str, hash: &str, container: &[u8
+     write.then(|| save_file(dir, hash, stage, SaveKind::Cdxil, container))
+ }
+ 
++/// F7 (f7.29 save): a pipeline whose programs are `hashes` is created with
++/// the root signature `root` (`crate::root::f7_blob`), serialized as `blob`:
++/// writes `<root>.rs` (16 hex digits, the manifest's `root_signature`) once
++/// a run, where at least one of the programs is saved ([`save_wanted`]), so
++/// a saved `.dxil` can be translated again off the phone with the root
++/// signature it was made for. Nothing unless [`saving`].
++pub(crate) fn save_root(hashes: &[&str], root: u64, blob: &[u8]) -> Option<bool> {
++    let dir = save_dir()?;
++    if blob.is_empty() || !hashes.iter().any(|h| save_wanted(h)) {
++        return None;
++    }
++    let write = with_save(dir, |state| state.book.first(SaveKind::Root, root));
++    write.then(|| save_file(dir, &format!("{root:016x}"), "", SaveKind::Root, blob))
++}
++
+ /// F7 (f7.18 save): the program `hash` is translated (`crate::pipeline`, its
+ /// first translation, before a replacement is put in): writes the
+ /// translator's host DXIL `dxil` as `<hash>.<stage>.dxil` once a run, and
+@@ -3178,6 +3204,20 @@ mod tests {
+         assert!(save_line(1, &f718_row("")).contains("\tcompute\t-\t"));
+     }
+ 
++    #[test]
++    fn f729_a_root_signature_is_saved_once_a_run_by_its_hash() {
++        let mut book = SaveBook::default();
++        assert!(book.first(SaveKind::Root, 0x0012_3456_789a_bcde));
++        assert!(!book.first(SaveKind::Root, 0x0012_3456_789a_bcde));
++        // Kinds are counted apart: a program and a root of the same number.
++        assert!(book.first(SaveKind::Cdxil, 0x0012_3456_789a_bcde));
++        let dir = std::env::temp_dir().join(format!("larp-f729-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        assert!(save_file(&dir, "00123456789abcde", "", SaveKind::Root, b"DXBC"));
++        assert_eq!(std::fs::read(dir.join("00123456789abcde.rs")).unwrap(), b"DXBC");
++        let _ = std::fs::remove_dir_all(&dir);
++    }
++
+     #[test]
+     fn f718_a_debug_name_is_found_in_the_bytes_where_no_container_reads() {
+         assert_eq!(debug_name(b"\x00CS_ProgMiss_1a2b3c4d\x00", "compute"), "CS_ProgMiss_1a2b3c4d");
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index e89af69..8d43ea6 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -1187,10 +1187,24 @@ fn f7_save_created(shaders: &[Arc<Shader>], root: This) {
+     if crate::f7programs::save_dir().is_none() || shaders.is_empty() {
+         return;
+     }
+-    let root = crate::root::f7_hash(root);
++    // F7 (f7.29 save): the root signature's bytes too, for its `.rs` file.
++    let root = crate::root::f7_blob(root);
+     f7_save_writer().hand(shaders.to_vec(), root);
+ }
+ 
++/// F7 (f7.24, f7.29): one creation's save: its programs, then its root
++/// signature's `.rs` where one of them is saved.
++fn f7_save_one(shaders: &[Arc<Shader>], root: &Option<(u64, Vec<u8>)>) {
++    let hash = root.as_ref().map(|(hash, _)| *hash);
++    for s in shaders {
++        crate::f7programs::save_created(s.stage, &s.hash, &s.container, hash);
++    }
++    if let Some((hash, blob)) = root {
++        let hashes: Vec<&str> = shaders.iter().map(|s| s.hash.as_str()).collect();
++        let _ = crate::f7programs::save_root(&hashes, *hash, blob);
++    }
++}
++
+ /// F7 (f7.24): the most pipelines waiting for [`F7SaveWriter`] before a
+ /// creation's save is left out.
+ const SAVE_QUEUE_LIMIT: u64 = 4096;
+@@ -1198,19 +1212,17 @@ const SAVE_QUEUE_LIMIT: u64 = 4096;
+ /// F7 (f7.24): the shader save's writer thread, and what it did, said once a
+ /// minute while it works.
+ struct F7SaveWriter {
+-    send: Option<std::sync::mpsc::Sender<(Vec<Arc<Shader>>, Option<u64>)>>,
++    send: Option<std::sync::mpsc::Sender<(Vec<Arc<Shader>>, Option<(u64, Vec<u8>)>)>>,
+     waiting: std::sync::atomic::AtomicU64,
+     dropped: std::sync::atomic::AtomicU64,
+ }
+ 
+ impl F7SaveWriter {
+-    fn hand(&self, shaders: Vec<Arc<Shader>>, root: Option<u64>) {
++    fn hand(&self, shaders: Vec<Arc<Shader>>, root: Option<(u64, Vec<u8>)>) {
+         use std::sync::atomic::Ordering::Relaxed;
+         let Some(send) = &self.send else {
+             // No thread: the save as before, on this thread.
+-            for s in &shaders {
+-                crate::f7programs::save_created(s.stage, &s.hash, &s.container, root);
+-            }
++            f7_save_one(&shaders, &root);
+             return;
+         };
+         if self.waiting.load(Relaxed) >= SAVE_QUEUE_LIMIT {
+@@ -1228,7 +1240,7 @@ impl F7SaveWriter {
+ fn f7_save_writer() -> &'static F7SaveWriter {
+     static WRITER: OnceLock<F7SaveWriter> = OnceLock::new();
+     WRITER.get_or_init(|| {
+-        let (send, recv) = std::sync::mpsc::channel::<(Vec<Arc<Shader>>, Option<u64>)>();
++        let (send, recv) = std::sync::mpsc::channel::<(Vec<Arc<Shader>>, Option<(u64, Vec<u8>)>)>();
+         let spawned = std::thread::Builder::new().name("larp-shader-save".into()).spawn(move || {
+             use std::sync::atomic::Ordering::Relaxed;
+             let writer = f7_save_writer();
+@@ -1238,9 +1250,7 @@ fn f7_save_writer() -> &'static F7SaveWriter {
+                 let got = recv.recv_timeout(std::time::Duration::from_secs(5));
+                 if let Ok((shaders, root)) = &got {
+                     let began = std::time::Instant::now();
+-                    for s in shaders {
+-                        crate::f7programs::save_created(s.stage, &s.hash, &s.container, *root);
+-                    }
++                    f7_save_one(shaders, root);
+                     let took = began.elapsed();
+                     writer.waiting.fetch_sub(1, Relaxed);
+                     n += 1;
+diff --git a/crates/larp-gpu/src/root.rs b/crates/larp-gpu/src/root.rs
+index 8ca17d6..8b96284 100644
+--- a/crates/larp-gpu/src/root.rs
++++ b/crates/larp-gpu/src/root.rs
+@@ -194,16 +194,22 @@ pub(crate) extern "system" fn create(
+ /// save's manifest (`crate::f7programs::SAVE_HEADER`): the first 8 bytes of
+ /// BLAKE3 of the serialized form the title created it from, as kept here
+ /// (16 hex digits, as programs' hashes are said); `None` for null or an
+-/// object not ours.
+-pub(crate) fn f7_hash(this: This) -> Option<u64> {
++/// object not ours. F7 (f7.29 save): with a copy of that serialized form,
++/// for the save's `.rs` file (`crate::f7programs::save_root`).
++pub(crate) fn f7_blob(this: This) -> Option<(u64, Vec<u8>)> {
+     if this.is_null() {
+         return None;
+     }
+     // SAFETY: the title passes an object of ours; its table says which.
+     let ours = unsafe { &*this }.table() == FUNCTIONS.0.as_ptr();
+-    // SAFETY: a root signature of ours.
++    // SAFETY: a root signature of ours, alive for the call that names it.
+     let root = ours.then(|| unsafe { &*this.cast::<RootSignature>() })?;
+-    let hash = blake3::hash(&root.blob);
++    Some((f7_blob_hash(&root.blob)?, root.blob.clone()))
++}
++
++/// F7: the first 16 hex digits of BLAKE3 of a serialized root signature.
++fn f7_blob_hash(blob: &[u8]) -> Option<u64> {
++    let hash = blake3::hash(blob);
+     let first: [u8; 8] = hash.as_bytes()[..8].try_into().ok()?;
+     Some(u64::from_be_bytes(first))
+ }
+-- 
+2.43.0
+
