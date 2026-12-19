@@ -1,0 +1,465 @@
+From a35d5184a43c7429a6888ef5c28a0c0842a568c2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 05:45:39 +0000
+Subject: [PATCH] store_guard, lower, by_hash, pipeline host:
+ LARP_F7_STORE_GUARD makes named programs' float typed stores finite and
+ capped (F7, f7.32)
+
+---
+ crates/larp-gpu/src/host.rs                |   1 +
+ crates/larp-gpu/src/pipeline/host.rs       |  81 +++++++++++++
+ crates/larp-shader/src/emit/by_hash.rs     |  13 ++-
+ crates/larp-shader/src/emit/lower.rs       |  71 +++++++++++-
+ crates/larp-shader/src/emit/mod.rs         |   2 +
+ crates/larp-shader/src/emit/store_guard.rs | 129 +++++++++++++++++++++
+ crates/larp-shader/src/lib.rs              |   5 +-
+ 7 files changed, 297 insertions(+), 5 deletions(-)
+ create mode 100644 crates/larp-shader/src/emit/store_guard.rs
+
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index bd5d571..177a514 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -2574,6 +2574,7 @@ fn require_ray_queries(device: &ID3D12Device) -> windows::core::Result<()> {
+     crate::f7leftout::said(no_rt); // F7 (f7.18d left out)
+     crate::f7census::prepare(device); // F7 (f7.19 colour census): its passes made before any frame
+     crate::pipeline::host::f64_as_f32_start();
++    crate::pipeline::host::store_guard_start(); // F7 (f7.32)
+     Ok(())
+ }
+ 
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index d7a1a78..f2b1ebb 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -1253,6 +1253,85 @@ fn f78_f64_as_f32_start_line_only_when_set() {
+     assert!(f64_as_f32_text(&parse(Some("d0600000"))).unwrap().is_err());
+ }
+ 
++/// F7 (f7.32, `LARP_F7_STORE_GUARD`). A stage the variable names: said once for each program,
++/// with its cap, or a warning when the program has a replacement, which runs as it is.
++fn store_guard_said(shader: &Shader, translated: &Translated) {
++    let Some(guard) = larp_shader::emit::store_guard::guarded(shader.container()) else { return };
++    static SAID: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if said.iter().any(|h| *h == shader.hash) {
++        return;
++    }
++    said.push(shader.hash.clone());
++    if translated.replaced {
++        tracing::warn!(
++            hash = %shader.hash,
++            stage = shader.stage,
++            "host pipeline: LARP_F7_STORE_GUARD names a program that has a replacement: the replacement runs \
++             as it is, unguarded (take it out of the replacements to guard the translation)"
++        );
++    } else {
++        tracing::info!(
++            hash = %shader.hash,
++            stage = shader.stage,
++            cap = guard.cap(),
++            colour_at_least_0 = guard.pos,
++            "host pipeline: a program's float stores are guarded (LARP_F7_STORE_GUARD; untested on the phone): \
++             a NaN or infinity is stored as 0, every value held within the cap"
++        );
++    }
++}
++
++/// F7 (f7.32). The start line of `LARP_F7_STORE_GUARD` ([`store_guard_text`]), said once at
++/// the start beside [`f64_as_f32_start`]; a warning when it is not understood.
++pub(crate) fn store_guard_start() {
++    match store_guard_text(larp_shader::emit::store_guard::store_guard()) {
++        Some(Ok(text)) => tracing::info!("{text}"),
++        Some(Err(text)) => tracing::warn!("{text}"),
++        None => {}
++    }
++}
++
++/// F7 (f7.32). What the start says of `LARP_F7_STORE_GUARD` as `asked`: nothing when it is
++/// off; a warning's text when it is not understood (it is off then).
++fn store_guard_text(
++    asked: &Result<Option<Vec<(u64, larp_shader::emit::store_guard::Guard)>>, String>,
++) -> Option<Result<String, String>> {
++    match asked {
++        Ok(None) => None,
++        Ok(Some(named)) => {
++            let names = named
++                .iter()
++                .map(|(h, g)| format!("{h:016x}:{}{}", g.cap(), if g.pos { ":pos" } else { "" }))
++                .collect::<Vec<_>>()
++                .join(",");
++            Some(Ok(format!(
++                "host pipeline: LARP_F7_STORE_GUARD names {} program(s) (untested on the phone): {names}; each \
++                 float value they store through a typed view is made finite (a NaN or infinity becomes 0) and \
++                 held within its cap (colour channels at 0 or more with :pos). Each named program is translated \
++                 again once; every other program, and any replacement, is as it was",
++                named.len()
++            )))
++        }
++        Err(why) => Some(Err(format!(
++            "host pipeline: LARP_F7_STORE_GUARD is not understood and is off ({why}; programs' hashes of 16 hex \
++             digits, each optionally :<cap> and :pos, with commas between)"
++        ))),
++    }
++}
++
++#[test]
++fn f732_store_guard_start_line_only_when_set() {
++    use larp_shader::emit::store_guard::parse;
++    assert_eq!(store_guard_text(&Ok(None)), None);
++    assert_eq!(store_guard_text(&parse(None)), None);
++    let named = store_guard_text(&parse(Some("d060000000000006, D090000000000009:8:pos"))).unwrap().unwrap();
++    assert!(named.contains("names 2 program(s)"), "{named}");
++    assert!(named.contains("d060000000000006:64,d090000000000009:8:pos;"), "{named}");
++    assert!(store_guard_text(&parse(Some("d0600000"))).unwrap().is_err());
++    assert!(store_guard_text(&parse(Some("d060000000000006:-1"))).unwrap().is_err());
++}
++
+ impl HostPipeline {
+     /// A host pipeline for vertex and pixel shaders with the graphics
+     /// state `g`, or for one compute shader. With `quad`, the quad mask
+@@ -1396,6 +1475,8 @@ impl HostPipeline {
+                     plan: Plan::of(translated).into(),
+                 };
+                 f64_as_f32_said(shader, translated);
++            store_guard_said(shader, translated);
++                store_guard_said(shader, translated);
+                 mesh_stage_root(
+                     t, visibility, params, ranges, samplers,
+                     &mut stage.user_data, &mut stage.root_cbvs, &mut stage.root_srvs, &mut stage.root_uavs,
+diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
+index a96668c..51d62aa 100644
+--- a/crates/larp-shader/src/emit/by_hash.rs
++++ b/crates/larp-shader/src/emit/by_hash.rs
+@@ -391,6 +391,9 @@ pub(super) struct Lowering {
+     /// in the table) whose typed buffer loads and stores are declared with unsigned integer
+     /// components ([`uint_places_of`]).
+     pub uint_places: &'static [(u8, u32)],
++    /// F7 (f7.32, `LARP_F7_STORE_GUARD`): its float stores through typed views made finite
++    /// and capped ([`super::store_guard`]).
++    pub store_guard: Option<super::store_guard::Guard>,
+ }
+ 
+ /// The lowering details of the program in `c`.
+@@ -419,6 +422,7 @@ fn lowering_of(h: u64) -> Lowering {
+             && matches!(h, 0x9991e29feaa26e3e | 0x67353810417f6c19 | 0x4e9b58cc637d9272))
+             .then_some((4, 480)),
+         uint_places: uint_places_of(h),
++        store_guard: super::store_guard::of(h),
+     }
+ }
+ 
+@@ -593,6 +597,7 @@ thread_local! {
+             rounded_points: false,
+             uint_buffer: None,
+             uint_places: &[],
++            store_guard: None,
+         }) };
+ }
+ 
+@@ -758,7 +763,7 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+     let Lowering {
+ 
+         alike, halves, batch, counted, chosen_samplers, own_barriers, ordered_views, exchanged_adds,
+-        bounded_scalar_reads, rounded_points, uint_buffer, uint_places,
++        bounded_scalar_reads, rounded_points, uint_buffer, uint_places, store_guard,
+     } = l;
+     f.u64(4);
+     for on in [alike, halves, batch, counted, chosen_samplers] {
+@@ -789,6 +794,12 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+     }
+     // F7 (`LARP_F7_UINT_PLACES`, tag 13): likewise, only for a program the variable names.
+     feed_uint_places(f, uint_places);
++    // F7 (`LARP_F7_STORE_GUARD`, tag 14): likewise, only for a program the variable names.
++    if let Some(g) = store_guard {
++        f.u64(14);
++        f.u32(g.cap_bits);
++        f.bool(g.pos);
++    }
+     true
+ }
+ 
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index 622c9d5..051a097 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -8996,6 +8996,34 @@ impl<'a> Lower<'a> {
+         mine
+     }
+ 
++    /// F7 (f7.32, `LARP_F7_STORE_GUARD`, [`super::store_guard`]): the four float values of a
++    /// typed store made safe where the program being lowered is named: a NaN or an infinity
++    /// becomes 0 (`dx.op.isSpecialFloat` IsFinite), then the value is held to the cap
++    /// (`FMin`) and to `-cap`, or 0 for channels 0 to 2 with `pos` (`FMax`). Unchanged where
++    /// it is not named.
++    fn guard_stores(&mut self, vals: Vec<V>) -> Vec<V> {
++        let Some(g) = super::by_hash::current_lowering().store_guard else {
++            return vals;
++        };
++        let c = self.cur;
++        let (f32t, i1) = (self.s.t.f32, self.s.t.i1);
++        let zero = self.s.m.f32(0f32.to_bits());
++        let cap = self.s.m.f32(g.cap_bits);
++        let low = self.s.m.f32((-g.cap()).to_bits());
++        vals.into_iter()
++            .enumerate()
++            .map(|(k, v)| {
++                // `dx.op.isSpecialFloat`: IsFinite is 10.
++                let finite = self.s.op(c, "isSpecialFloat.f32", Attr::ReadNone, i1, 10, &[v]);
++                let v = self.s.m.select(c, finite, v, zero);
++                // `dx.op.binary`: FMin 36, FMax 35.
++                let v = self.s.op(c, "binary.f32", Attr::ReadNone, f32t, 36, &[v, cap]);
++                let floor = if g.pos && k < 3 { zero } else { low };
++                self.s.op(c, "binary.f32", Attr::ReadNone, f32t, 35, &[v, floor])
++            })
++            .collect()
++    }
++
+     /// The float value of a register value.
+     fn float_of(&mut self, v: Value) -> Result<V, Why> {
+         if let Some(&f) = self.floats.get(&v) {
+@@ -15155,6 +15183,8 @@ impl<'a> Lower<'a> {
+                     self.float_of(v)?
+                 });
+             }
++            // F7 (f7.32, `LARP_F7_STORE_GUARD`): a named program's values made finite and capped.
++            let vals = self.guard_stores(vals);
+             let h = self.handle(site, src, false, props)?;
+             let at = self.begin_guarded(guard);
+             let mut args = vec![h];
+@@ -16377,9 +16407,9 @@ impl<'a> Lower<'a> {
+                 } else {
+                     args.push(self.handle(site, src, false, (10 | u, 0x409))?);
+                     args.extend([index.unwrap_or(self.s.m.i32(0)), iu]);
+-                    for x in vals {
+-                        args.push(self.as_float(x));
+-                    }
++                    let floats: Vec<V> = vals.into_iter().map(|x| self.as_float(x)).collect();
++                    // F7 (f7.32, `LARP_F7_STORE_GUARD`): likewise for a typed float store.
++                    args.extend(self.guard_stores(floats));
+                     (69, "bufferStore.f32")
+                 }
+             } else {
+@@ -18374,6 +18404,41 @@ mod int_image_load_tests {
+         assert_ne!(uint.dxil, float.dxil);
+     }
+ 
++    fn lower_with_store_guard(
++        guard: Option<super::super::store_guard::Guard>, places: &'static [(u8, u32)], load: [u32; 2], body: &[u32],
++    ) -> super::Lowered {
++        let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
++            uint_places: places,
++            store_guard: guard,
++            ..Default::default()
++        });
++        lower_image_load_cs_with(load, body)
++    }
++
++    #[test]
++    fn f732_a_guarded_program_s_float_stores_are_made_finite_and_capped() {
++        // F7 (f7.32, `LARP_F7_STORE_GUARD`): the typed float store (`buffer_store_format_xyzw`
++        // through root parameter 1) of a named program goes through IsFinite, FMin and FMax
++        // (more code, another translation); without the guard it is as it was.
++        let store = mubuf_idx(0x007, 1, 1, 8);
++        let image = image_load_2d(5, 1, 16, 1);
++        let guard = super::super::store_guard::Guard { cap_bits: 64f32.to_bits(), pos: false };
++        let plain = lower_with_store_guard(None, &[], image, &store);
++        let guarded = lower_with_store_guard(Some(guard), &[], image, &store);
++        assert_ne!(plain.dxil, guarded.dxil);
++        assert!(guarded.dxil.len() > plain.dxil.len());
++        // Another cap is another translation.
++        let other = super::super::store_guard::Guard { cap_bits: 8f32.to_bits(), pos: false };
++        assert_ne!(lower_with_store_guard(Some(other), &[], image, &store).dxil, guarded.dxil);
++        // `pos` changes the floor of channels 0 to 2: another translation.
++        let pos = lower_with_store_guard(Some(super::super::store_guard::Guard { pos: true, ..guard }), &[], image, &store);
++        assert_ne!(pos.dxil, guarded.dxil);
++        // An unsigned store (a `LARP_F7_UINT_PLACES` place) is bits, not a colour: untouched.
++        let uint = lower_with_store_guard(None, &[(1, 0)], image, &store);
++        let uint_guarded = lower_with_store_guard(Some(guard), &[(1, 0)], image, &store);
++        assert_eq!(uint.dxil, uint_guarded.dxil);
++    }
++
+     #[test]
+     fn f720_a_listed_place_leaves_d16_accesses_alone() {
+         // `buffer_load_format_d16_x` at a listed place: lowered as without the list (here
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
+index 65040fc..68ef4b3 100644
+--- a/crates/larp-shader/src/emit/mod.rs
++++ b/crates/larp-shader/src/emit/mod.rs
+@@ -110,6 +110,8 @@ pub use bary_gs::{barycentric_gs, mesh_position_guard_gs, reads_emulated_barycen
+ pub use lower::{barycentrics_emulated, set_emulate_barycentrics};
+ mod counted;
+ pub mod f64_as_f32;
++/// F7 (f7.32): `LARP_F7_STORE_GUARD`, named programs' float stores made finite and capped.
++pub mod store_guard;
+ mod f16native;
+ #[cfg(feature = "host")]
+ pub mod host;
+diff --git a/crates/larp-shader/src/emit/store_guard.rs b/crates/larp-shader/src/emit/store_guard.rs
+new file mode 100644
+index 0000000..cc25672
+--- /dev/null
++++ b/crates/larp-shader/src/emit/store_guard.rs
+@@ -0,0 +1,129 @@
++//! F7: `LARP_F7_STORE_GUARD` (programs by hash; off unless set). Every float value a named
++//! program stores through a typed view (an image store, a typed buffer store of float
++//! components) is made safe before the store: a NaN or an infinity becomes 0, then the value
++//! is held between `-cap` and `cap` (or `0` and `cap` for the colour channels with `:pos`).
++//!
++//! Why: on a Galaxy Z Fold 7 the picture shows coloured speckle and neon blotches, and the
++//! colour census (`larp-gpu` `f7census`) counts thousands of texels over 1,000 a frame in
++//! the reflections' spatial filter's output, which no miss path writes. Values that large, or
++//! not finite, in a lighting or reflection target spread through the temporal passes that
++//! read last frame's result: one bad texel stays and grows. Holding the stores of the
++//! programs that write those targets keeps every texel they write finite and in range,
++//! whatever their inputs held, so nothing bad is stored and nothing is carried to the next
++//! frame. Integer stores (`LARP_F7_UINT_PLACES`, scalar unsigned views, half views) and raw
++//! buffer stores are not touched: their values are bits, not colours.
++//!
++//! **`LARP_F7_STORE_GUARD=<hash>[:<cap>[:pos]][,...]`**: 16 hex digits each, any case; `cap` a
++//! positive finite number (default [`DEFAULT_CAP`]); `pos` also raises channels 0 to 2 of an
++//! image store to at least 0 (a colour target's red, green and blue; the fourth channel keeps
++//! `-cap`). Unset, empty or `0`/`off`/`false`/`no`: off. Anything else is an error (off;
++//! `larp-gpu` says so at the start). A program the variable names is translated again once
++//! (the shader cache keys it on its entry, tag 14 of [`super::rules_for`]); every other
++//! program's key and translation are as they were. A program that has a replacement
++//! (`larp-gpu` `shader_replace`) runs the replacement, which this does not change.
++
++/// The cap where an entry names none: what the gpu session's first override held the
++/// reflections' blur to.
++pub const DEFAULT_CAP: f32 = 64.0;
++
++/// One program's guard: the cap's bits, and whether colour channels are held at 0 or more.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct Guard {
++    pub cap_bits: u32,
++    pub pos: bool,
++}
++
++impl Guard {
++    pub fn cap(self) -> f32 {
++        f32::from_bits(self.cap_bits)
++    }
++}
++
++/// `LARP_F7_STORE_GUARD` as it is written: `None` when off, else the programs and their
++/// guards, each program once (its first entry).
++pub fn parse(asked: Option<&str>) -> Result<Option<Vec<(u64, Guard)>>, String> {
++    let Some(said) = asked.map(str::trim) else { return Ok(None) };
++    if said.is_empty() || ["0", "off", "false", "no"].iter().any(|o| said.eq_ignore_ascii_case(o)) {
++        return Ok(None);
++    }
++    let mut named: Vec<(u64, Guard)> = Vec::new();
++    for entry in said.split(',').map(str::trim).filter(|e| !e.is_empty()) {
++        let mut parts = entry.split(':').map(str::trim);
++        let hash = parts.next().unwrap_or("");
++        if hash.len() != 16 || !hash.bytes().all(|b| b.is_ascii_hexdigit()) {
++            return Err(format!("{hash:?} is not a program's 16 hex digits"));
++        }
++        let hash = u64::from_str_radix(hash, 16).map_err(|e| format!("{hash:?}: {e}"))?;
++        let cap = match parts.next() {
++            None | Some("") => DEFAULT_CAP,
++            Some(c) => match c.parse::<f32>() {
++                Ok(c) if c.is_finite() && c > 0.0 => c,
++                _ => return Err(format!("{c:?} is not a positive finite cap")),
++            },
++        };
++        let pos = match parts.next() {
++            None => false,
++            Some(p) if p.eq_ignore_ascii_case("pos") => true,
++            Some(p) => return Err(format!("{p:?} is not `pos`")),
++        };
++        if let Some(more) = parts.next() {
++            return Err(format!("{more:?}: an entry is <hash>[:<cap>[:pos]]"));
++        }
++        if !named.iter().any(|n| n.0 == hash) {
++            named.push((hash, Guard { cap_bits: cap.to_bits(), pos }));
++        }
++    }
++    if named.is_empty() {
++        return Err(format!("{said:?} names no program"));
++    }
++    Ok(Some(named))
++}
++
++/// `LARP_F7_STORE_GUARD`, read once.
++pub fn store_guard() -> &'static Result<Option<Vec<(u64, Guard)>>, String> {
++    static ASKED: std::sync::OnceLock<Result<Option<Vec<(u64, Guard)>>, String>> = std::sync::OnceLock::new();
++    ASKED.get_or_init(|| parse(std::env::var("LARP_F7_STORE_GUARD").ok().as_deref()))
++}
++
++/// The guard of program `hash`, if the variable names it.
++pub(crate) fn of(hash: u64) -> Option<Guard> {
++    match store_guard() {
++        Ok(Some(named)) => named.iter().find(|n| n.0 == hash).map(|n| n.1),
++        _ => None,
++    }
++}
++
++/// The guard of the program in `container`, if the variable names it (one read of a
++/// `OnceLock` when it is off, no look at the container).
++pub fn guarded(container: &[u8]) -> Option<Guard> {
++    if !matches!(store_guard(), Ok(Some(_))) {
++        return None;
++    }
++    crate::Container::parse(container).ok().and_then(|c| of(super::by_hash::hash(&c)))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::{DEFAULT_CAP, Guard, parse};
++
++    const A: u64 = 0xd060_0000_0000_0006;
++    const B: u64 = 0xd090_0000_0000_0009;
++
++    #[test]
++    fn f732_store_guard_is_off_unless_set_and_reads_its_entries() {
++        for asked in [None, Some(""), Some("0"), Some("off"), Some("No"), Some(" false ")] {
++            assert_eq!(parse(asked), Ok(None), "{asked:?}");
++        }
++        let g = |cap: f32, pos| Guard { cap_bits: cap.to_bits(), pos };
++        assert_eq!(parse(Some("d060000000000006")), Ok(Some(vec![(A, g(DEFAULT_CAP, false))])));
++        assert_eq!(
++            parse(Some("d060000000000006:16, D090000000000009:8.5:pos, d060000000000006:2")),
++            Ok(Some(vec![(A, g(16.0, false)), (B, g(8.5, true))]))
++        );
++        assert_eq!(parse(Some("d060000000000006::pos")), Ok(Some(vec![(A, g(DEFAULT_CAP, true))])));
++        for bad in ["d0600000", "d060000000000006:0", "d060000000000006:-1", "d060000000000006:inf",
++            "d060000000000006:nan", "d060000000000006:4:neg", "d060000000000006:4:pos:x", ",", "zz"] {
++            assert!(parse(Some(bad)).is_err(), "{bad:?}");
++        }
++    }
++}
+diff --git a/crates/larp-shader/src/lib.rs b/crates/larp-shader/src/lib.rs
+index 49e6478..3a7f5fb 100644
+--- a/crates/larp-shader/src/lib.rs
++++ b/crates/larp-shader/src/lib.rs
+@@ -51,6 +51,7 @@ pub fn sources() -> &'static [&'static str] {
+         include_str!("dxbc.rs"),
+         include_str!("dxil.rs"),
+         include_str!("emit/alike.rs"),
++        include_str!("emit/bary_gs.rs"),
+         include_str!("emit/bitcode.rs"),
+         include_str!("emit/bitcode/loops.rs"),
+         include_str!("emit/bitcode/opt.rs"),
+@@ -77,6 +78,7 @@ pub fn sources() -> &'static [&'static str] {
+         include_str!("emit/sampler.rs"),
+         include_str!("emit/shader.rs"),
+         include_str!("emit/sites.rs"),
++        include_str!("emit/store_guard.rs"),
+         include_str!("emit/threading.rs"),
+         include_str!("emit/validator.rs"),
+         include_str!("emit/wave.rs"),
+@@ -102,7 +104,8 @@ pub fn sources() -> &'static [&'static str] {
+ /// ([`emit::with_postfx_strips`]). Nor is `LARP_F7_MISS_WALKS`
+ /// ([`emit::sites::miss_walks`]): only the programs it changes are keyed on it
+ /// ([`emit::rules_for`]), so with it unset every key is as it was. Nor, likewise, is
+-/// `LARP_F7_F64_AS_F32` ([`emit::f64_as_f32::f64_as_f32`]; tag 12 of [`emit::rules_for`]).
++/// `LARP_F7_F64_AS_F32` ([`emit::f64_as_f32::f64_as_f32`]; tag 12 of [`emit::rules_for`]),
++/// or `LARP_F7_STORE_GUARD` ([`emit::store_guard::store_guard`]; tag 14).
+ pub const SWITCHES: &[&str] = &[
+     "LARP_COHERENT_VIEWS",
+     "LARP_EMULATE_BARYCENTRICS",
+-- 
+2.43.0
+
