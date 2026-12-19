@@ -782,8 +782,8 @@
     "MRL90"
    ],
    "expect": "On the Adreno 830 a float-declared read or write of an integer view converts the number instead of moving its bits (gpu, from Turnip's source and the runner's f7.20 measurement). With the 39 buffer places read as integers the decal streaks and the meshlet culling change; the haze does not (its volumes are textures, which need code); the speckle is judged by speckle.gather-replace. Wrong if the streaks look as in run 3",
-   "next": "Proposed to gpu and runner 19:25; needs the runner to confirm LARP_F7_UINT_PLACES is runtime-only and whether the full fix (automatic places plus images) is off by default in f7.39",
-   "updated": "2026-12-19T19:25Z"
+   "next": "gpu agreed (19:21). From the runner's source (gpu's reading): LARP_F7_UINT_PLACES's value is in the global shader-cache hash and the warm manifest's identity, so a change re-translates every program and voids the manifest: the warm-up will be a cold translation (a long first load, expect more heat), the phase session must carry the exact same 840-character string, and if the arm harms the picture the phase session becomes a warm-up again (fallback: warm-up + phase). Asked the runner to key f7.39's automatic places and images per program and keep them off by default",
+   "updated": "2026-12-19T19:30Z"
   }
  ]
 }
