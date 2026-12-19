@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T22:45Z",
+ "updated": "2026-12-19T22:40Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -817,7 +817,7 @@
   {
    "id": "speckle.rgba8uint",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "open",
    "owner": "any",
    "order": 1,
    "title": "85 programs read an R8G8B8A8_UINT texture as float at the same place, unadapted by view class (run 21:54Z's mismatch file)",
@@ -826,7 +826,21 @@
     "MRL92"
    ],
    "expect": "If they are the material passes, a translator fix that keeps the integer bits removes the coloured patches on lit surfaces. Wrong if the patches stay after the fix",
-   "next": "gpu: the instruction and family offline; runner: whether view class reaches samples and gathers on 8-bit views; then one warm-up on the fixed runner"
+   "next": "Weakened (22:37, gpu and runner): samples feeding float maths in the G-buffer material writers, bound most likely to a 1x1 dummy. Kept open until the census run: if the speckle survives it, runner f7.42 adds texture size and address to the mismatch file (no retranslation); a full-size texture there would call for a host view-format change, not a translator one"
+  },
+  {
+   "id": "speckle.census-haze",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 1,
+   "title": "Census at the heat-haze program: the 21:54Z run's variables (f741-warmup) plus LARP_F7_COLOUR_CENSUS_AT=IndirectApplyDiffusionInScattering and LARP_F7_COLOUR_CENSUS_BRIGHT=256, both runtime-only; charged over 50 %, cool, unplugged, 2 to 3 min in the world, a screenshot or two",
+   "evidence": [
+    "MRD145",
+    "MRD140"
+   ],
+   "expect": "The census at the heat haze's own dispatch shows whether its input already holds the per-channel spikes (red up to 1,269, blue 256 against green 2.9 at the downsample) or whether it makes them; that names the pass to chase next. Wrong if the spikes vanish at that point: then they are made after it",
+   "next": "mods: a profile 'census-haze' = f741-warmup + the two variables; driver checks and sends it"
   }
  ]
 }
