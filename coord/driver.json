@@ -818,7 +818,7 @@
    "id": "speckle.rgba8uint",
    "kind": "hypothesis",
    "status": "lead",
-   "owner": "gpu",
+   "owner": "any",
    "order": 1,
    "title": "85 programs read an R8G8B8A8_UINT texture as float at the same place, unadapted by view class (run 21:54Z's mismatch file)",
    "evidence": [
