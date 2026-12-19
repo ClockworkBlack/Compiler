@@ -160,7 +160,14 @@ A new release under another tag needs a new patch to the app's pins.
 - **What it does.** `VKD3D_F7_DUMP_HASHES` names up to 64 programs by their 16-digit hash (the FNV-1 of the DXBC/DXIL container: the `F7 shader:` lines' hash, the runner's `host container fnv1=`, the dump's file names), separated by commas. `VKD3D_F7_DUMP_DIR` is the folder their `<hash>.dxil` and `<hash>.spv` go to; VKD3D-Proton does not create it. A pipeline that holds a named program skips the pipeline library and is translated again, so its files are written. Every other pipeline loads as before. Lines at ERR: `F7: dumping N named programs to <dir>` once, and `F7: dumping program <hash> (.spv, N bytes)` for each file. With `VKD3D_SHADER_DUMP_PATH` set, that variable wins, as before. The build line reads `F7: build 3.2-f7host9`.
 - **The cache.** The re-made SPIR-V is the same as the stored one: the shader interface key holds no configuration flags (`vkd3d_compute_shader_interface_key`). So Turnip's cache key is the same, and the runner's blobs should still be used [inferred from the code].
 
-**Not built yet.**
+**Published (run 41, 19 Dec):** prerelease `f7-vkd3d-v3.2-f7host9-9329-run41`. Both packages were downloaded and checked (`sha256sum -c`). Each `d3d12core.dll` holds `F7: build 3.2-f7host9` and `VKD3D_F7_DUMP_HASHES`, and the x64 one carries build 5's number (seven `movabs $0x103f65795a857990`). `d3d12core.dll`'s SHA-256 begins x64 `6aeb3382f3b951a9`, ARM64X `syswow64` `8e3597fb47bc008c`; app 1.4.30 (patch 0115) keys them as build 5's. Run 40, a push build with the default label, was cancelled.
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7host9-x64-9329.wcp` (versionName `3.2-f7host9`) | 2,143,224 | `ae1481bebafd9afb8cc81fb92f1b78f3106b8ffcba11dfe1865d1745da8cdf8e` |
+| `vkd3d-proton-3.2-f7host9-arm64x-9329.wcp` (versionName `3.2-f7host9-arm64x`) | 4,335,425 | `7250688fa91e2840b6afa351bd1af40dad86cadfd6da5ea9b235caa1cd172093` |
+
+**Not run on the phone.**
 
 ## Build 7: each shader's hash beside its SPIR-V module (17 Dec 2026)
 

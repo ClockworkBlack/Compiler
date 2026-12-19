@@ -136,6 +136,16 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## VKD3D-Proton build 9, a dump of only the programs named, version 1.4.30: patch 0115 (19 Dec 2026)
+
+**Why.** The speckle work needs the SPIR-V of a few of the title's programs. `VKD3D_SHADER_DUMP_PATH` dumps every program and translates every one again. In the 03:06 UTC run of 19 Dec that made pipeline creation about 200 times slower, and the title crashed at world entry (the gpu session's reading) [F7]. VKD3D-Proton build 9 (`kit/vkd3d`, run 41) dumps only the programs named. Without this patch the app puts build 7 back at every start, so build 9 could not be used.
+
+**What changes.**
+- The app's VKD3D-Proton for the F7 runner set-ups is now `3.2-f7host9` (`f7-vkd3d-v3.2-f7host9-9329-run41`: x64 SHA-256 `ae1481be…df8e`, ARM64X `7250688f…2093`), labelled **F7 build 9**. It carries build 5's `vkd3d_build`, as builds 6 and 7 do, and its `d3d12core.dll` (x64 `6aeb3382…`, ARM64X's `syswow64` copy `8e3597fb…`, the file build 7's ARM64X key was taken from) is keyed as build 5's, so the pipelines stay.
+- The environment editor describes `VKD3D_F7_DUMP_HASHES` and `VKD3D_F7_DUMP_DIR`.
+
+**Checked.** 0115 sits on 0114 (1.4.29). 44 of 44 tests pass in F7GraphicsRulesTest and F7GamescopeRulesTest (new: `build9KeepsThePipelines`), compiled with the rule files they use. Build 9's two packages were downloaded and checked against the release's `SHA256SUMS`. Each `d3d12core.dll` holds `F7: build 3.2-f7host9` and `VKD3D_F7_DUMP_HASHES`, and the x64 one carries build 5's number (seven `movabs $0x103f65795a857990`). Nothing has run on the phone.
+
 ## The run log says how long the game's threads wait, and on what, version 1.4.28: patch 0113 (18 Dec 2026)
 
 Written by the fps session (research 26, P4; board item `pace.thread-waits`). **Reviewed and approved by the driver session (18 Dec)** as 0113, 1.4.28, versionCode 57; its two fixes are in. It goes into the next GameNative F7 build that is needed for another reason.
