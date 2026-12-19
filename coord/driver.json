@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T06:26Z",
+ "updated": "2026-12-19T06:32Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -668,13 +668,13 @@
    "status": "open",
    "owner": "owner",
    "order": 2,
-   "title": "Runner f7.32: run 2, the warm-up (discarded for speed and colour), with LARP_F7_STORE_GUARD=63381c3250b287fa:map,ff6fdf23ce0b9048:map,a944b2f732760372:map,70f21bca39f8ad66:map,4eb407bd8e8d0223:map (maps the stores, changes nothing, keeps the clamp override's hash), the fps session's five recipe winners' named VKD3D dump (VKD3D_F7_DUMP_HASHES from run 1's host-roots.tsv, VKD3D_F7_DUMP_DIR=D:\\F7\\vkd3d-dump), and TU_F7_FAULT_INFO removed; then run 3, the cool test, with LARP_F7_STORE_GUARD=a944b2f732760372:256:pos,70f21bca39f8ad66:256:pos,4eb407bd8e8d0223:256:pos (plus the spatial filters' colour stores if the gpu session sets them from run 2's map), no dump, TU_F7_FAULT_INFO still removed. Never guard the gpu session's never-guard list",
+   "title": "Runner f7.32 (run116, SHA-256 083abd21…9520), runs 2 and 3 with the same LARP_F7_STORE_GUARD=a944b2f732760372:256:pos,70f21bca39f8ad66:256:pos,4eb407bd8e8d0223:256:pos,63381c3250b287fa:map,ff6fdf23ce0b9048:map (the store guard's value is part of the runner's warm manifest, so any change makes a run a warm-up). Run 2: the warm-up, discarded for speed and colour, with the fps session's five recipe winners' named VKD3D dump (VKD3D_F7_DUMP_HASHES from run 1's host-roots.tsv, VKD3D_F7_DUMP_DIR=D:\\F7\\vkd3d-dump) and TU_F7_FAULT_INFO removed. Run 3: the cool test, the same guard, no dump, TU_F7_FAULT_INFO still removed. A run 4 only if run 2's store maps show a cap should change. Never guard the gpu session's never-guard list",
    "evidence": [
     "MRD133"
    ],
    "expect": "Over-1000 texels into the scene colour fall to 0 for the three guarded programs; highlights may look dull at cap 256 (then 1024 next time); no pipeline stall beyond the warm-up's rebuild (a total stall points at patch 0013's flag); a fault report at any device loss",
-   "next": "Order agreed with the runner 19 Dec 05:52 UTC: (1) clamp on f7.31, (2) f7.32 warm-up, (3) f7.32 cool test. A pipeline stall in the warm-up beyond the rebuild (no burst of pipelines at all) points at patch 0013's flag. Bisect DIRECT=2, the replace folder, DIRECT_HEAP only on a loss on a charged, cool phone",
-   "updated": "2026-12-19T06:26Z"
+   "next": "Agreed with the runner 19 Dec 06:32 UTC (the guard rebuilds the whole warm start when its value changes; the shader cache and the VKD3D and Turnip blobs survive)",
+   "updated": "2026-12-19T06:32Z"
   },
   {
    "id": "gpu.wave-size-spills",
