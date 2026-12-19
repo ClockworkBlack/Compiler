@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T23:17Z",
+ "updated": "2026-12-19T23:40Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -850,10 +850,11 @@
    "order": 1,
    "title": "Runner f7.42 (run 146, 31,636,992 bytes, SHA-256 a0bc7524e1f919453cdbef8d05884022fee2e5d65169f6b14ae3501ebd7ff3b6; host only, no warm-up), profile census-haze2 = census-haze + LARP_F7_FRAME_GRAPH=2 + 731a39171b568298 in LARP_F7_PROGRAM_INFO (Codebreakers c202db26, checked); 2 to 3 min in the world",
    "evidence": [
-    "MRD146"
+    "MRD146",
+    "MRD147"
    ],
    "expect": "The census before the heat haze names the last writer of its colour target; if the over-256 texels are already there before it runs, they are older content from that writer and the haze leaves them in place; if they appear only after, its guard is failing. The frame graph names the first pass to write a bright value. Wrong if neither look shows the over-256 texels",
-   "next": "Sent to the owner 23:17"
+   "next": "First start 23:29Z crashed before the world, a title-code null read at the offset that crashed on 18 Dec 00:09 (MRD147); nothing f7.42 adds ran. Owner reruns from a cool start; if it crashes again at that offset, try the vector-TSO run before more census runs"
   }
  ]
 }
