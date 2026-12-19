@@ -737,6 +737,21 @@
    "expect": "A frame graph of two world frames (writers and readers of every target) about 30 s into the world, those two frames very slow by design; the census, now over 64 table views and with per-channel min and max, counts the spatial filter's colour input r1+64 at last. Wrong if the .jsonl is missing or the census still skips r1+64",
    "next": "Waiting on f7.37's build (driver checks it) and on run 3; mods adds a 'graph' profile once the variables are fixed; then pace.mesh-arms on f7.37",
    "updated": "2026-12-19T18:36Z"
+  },
+  {
+   "id": "speckle.rays-blocked",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 4,
+   "title": "Rays blocked (a lead from gpu, [inferred]): on the phone every ray misses (LARP_F7_MISS_WALKS=1 on 9 programs in all three world runs), so the GI probes and gathers see open sky and sun everywhere, indoors too. One run with the runner's rays-blocked mode (not built yet), otherwise run 3's settings, screenshots at the same places",
+   "evidence": [
+    "MRD139",
+    "MRL89"
+   ],
+   "expect": "Dots gone or far fewer, the picture darker indoors and under cover, sky and outdoor light much the same. If the dots stay as they were, the ray policy is not the cause; a frame graph naming a probe or gather pass as the first bright writer points the same way before the run",
+   "next": "Needs the runner's switch; after the frame-graph run. gpu advises against guarding more last writers (dc8af7c2, d7b97830): they are partial geometry draws over values made upstream",
+   "updated": "2026-12-19T18:48Z"
   }
  ]
 }
