@@ -653,3 +653,12 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 - `LARP_F7_VIEW_MISMATCH=1` judges the title's view, before the twin, so twinned places still count there; adapting places do not.
 
 **What we expect.** If the speckle, haze and decal streaks come from float reads of integer views, they change with view class and twins on. A phase plan that turns `twins` off in some phases shows what the samples and gathers add. Whatever stays is the gather program (its replacement is its own test) and the light rays.
+
+## Patch 0093: view class for gathers (f7.41, from the gpu session)
+
+**Why.** Patch 0091 gave plain loads and stores the bound view's class, but not gathers. The game gathers one integer view: the depth processing reads a depth buffer's stencil plane (format 22) with a gather and masks its bits. Through a float handle Turnip converts, so a stencil of 2 comes back as the bits of 2.0, whose low bits are zero, and every pixel takes the same branch. The gpu session found it by printing every place the mismatch logs name: 76 of 78 adapt under f7.40, and this gather is the one that did not.
+
+**How.** With `LARP_F7_VIEW_CLASS=1`, a gather with one sampler (not 16-bit) goes through a float, unsigned or signed handle by the class the host's table marks at its slot, as a plain load does. Samples are left as they are (D3D does not sample integer views), and so is the gather at a named level (four loads, for the depth pyramid).
+
+**Checks (the gpu session, offline).** The program compiles on Turnip for the Adreno 830 at the same 24 registers and 8 waves, with 4,113 instructions becoming 4,267. All 262 translator tests pass. It changes the translator, so it is part of f7.41's one warm-up and adds none of its own.
+

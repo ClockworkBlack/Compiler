@@ -224,7 +224,7 @@ jobs:
           # f7.41: the float twins (switch, formats, self-test verdict, lines) and the phases' twins lever.
           cargo test --locked -p larp-gpu --lib -- f741_ f7phases
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # The translator is f7.36's: its whole suite.
+          # The translator (f7.40's view class, and 0093's gathers): its whole suite.
           cargo test --locked -p larp-shader --lib
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

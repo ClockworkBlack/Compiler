@@ -1,0 +1,120 @@
+From 5ff3db9ae75214c3c10f39308f60f235bcae9615 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 20:33:03 +0000
+Subject: [PATCH] runner f7.41: view class for gathers (LARP_F7_VIEW_CLASS),
+ from the gpu session
+
+f7.40 gave plain image loads and stores the bound view's class, but not
+gathers. D3D gathers integer views: a depth buffer's stencil plane
+(X32_TYPELESS_G8X24_UINT, format 22) is gathered and its bits masked.
+Turnip types a gather by the declared components and converts, so a
+stencil of 2 through a float handle comes back as the bits of 2.0.
+With LARP_F7_VIEW_CLASS=1 a gather (one sampler, not d16) goes through
+a float, unsigned or signed handle by the class the host's table marks
+at its slot, as a plain load does. Samples and the named-level gather
+are left as they are. Test: f742_view_class_gathers_by_the_bound_view_s_class.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-shader/src/emit/lower.rs | 77 ++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index 14c70f6..79d7f7f 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -16002,6 +16002,44 @@ impl<'a> Lower<'a> {
+                     }
+                 }
+             };
++            // F7 (f7.42, `LARP_F7_VIEW_CLASS`): a gather by the bound view's class, as a plain
++            // load above: through a float handle and its floats' bits for a float view, through an
++            // unsigned or signed handle for an integer one. D3D gathers integer views (a depth
++            // buffer's stencil plane, `X32_TYPELESS_G8X24_UINT`, read as bits and masked); Turnip
++            // types the gather by the declared components and converts, so a stencil of 2 read
++            // through a float handle comes back as the bits of 2.0. Not with a sampler chosen by
++            // control flow (one handle per sampler), nor d16.
++            if let Some(("textureGather.f32", 73)) = call
++                && !*d16
++                && shs.len() == 1
++                && let Some(vc) = self.view_class(h)
++            {
++                self.note_adapts(src);
++                let Operand::Vector { reg, .. } = *data else {
++                    return Err("an image result");
++                };
++                let base = args.clone();
++                let xs = self.by_class(vc, &mut |l, class| {
++                    let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (props.0, class));
++                    let mut a = base.clone();
++                    a[0] = hh;
++                    let b = l.cur;
++                    Ok(if class == 0x409 {
++                        let ret = l.s.t.res_ret;
++                        let r = l.s.op(b, "textureGather.f32", Attr::ReadOnly, ret, 73, &a);
++                        (0..4).map(|ch| { let x = l.s.m.extract(b, r, ch); l.as_int(x) }).collect()
++                    } else {
++                        let i32t = l.s.t.i32;
++                        let ret = l.s.m.named_struct("dx.types.ResRet.i32", vec![i32t; 5]);
++                        let r = l.s.op(b, "textureGather.i32", Attr::ReadOnly, ret, 73, &a);
++                        (0..4).map(|ch| l.s.m.extract(b, r, ch)).collect()
++                    })
++                })?;
++                for (k, x) in xs.into_iter().enumerate() {
++                    self.write(inst, Reg::V(reg + k as u8), x, guard);
++                }
++                return Ok(());
++            }
+             match call {
+                 Some((op_name, opcode)) => {
+                     let mut rs = Vec::new();
+@@ -18779,6 +18817,45 @@ mod int_image_load_tests {
+         assert!(int_on.iter().any(|n| n == "dx.op.textureLoad.f32"), "{int_on:?}");
+     }
+ 
++    #[test]
++    fn f742_view_class_gathers_by_the_bound_view_s_class() {
++        // F7 (f7.42, `LARP_F7_VIEW_CLASS`): `image_gather4_lz v4..v7, v1..v2, s[16:23], s[24:27]
++        // dmask 0x2` (the green channel, as a stencil plane's), its first value copied, with an
++        // immediate sampler of zeros: off, one float gather; on, a float, an unsigned and a
++        // signed gather under the branch on the host's table, the place noted as adapting.
++        let gather = [
++            0x3C << 26 | 0x47 << 18 | 0x2 << 8 | 1 << 3,
++            (24 >> 2) << 21 | (16 >> 2) << 16 | 4 << 8 | 1,
++        ];
++        let body = [
++            s_mov_b32(24, 0x80),
++            s_mov_b32(25, 0x80),
++            s_mov_b32(26, 0x80),
++            s_mov_b32(27, 0x80),
++            gather[0],
++            gather[1],
++            vop1(0x001, 0, 256 + 4), // v_mov_b32 v0, v4
++        ];
++        let lower = |on: bool| {
++            let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
++                view_class: on,
++                ..Default::default()
++            });
++            let native = image_program(&body);
++            let p = ir::build(&native.code, native.wave64, native.vgprs).expect("ir::build");
++            lower_program(&native, &p)
++        };
++        let (off, on) = (lower(false), lower(true));
++        let (n_off, n_on) = (dxil_names(&off.dxil), dxil_names(&on.dxil));
++        assert!(n_off.iter().any(|n| n == "dx.op.textureGather.f32"), "{n_off:?}");
++        assert!(!n_off.iter().any(|n| n == "dx.op.textureGather.i32"), "{n_off:?}");
++        for name in ["dx.op.textureGather.i32", "dx.op.textureGather.f32", "dx.op.rawBufferLoad.i32"] {
++            assert!(n_on.iter().any(|n| n == name), "{name}: {n_on:?}");
++        }
++        let adapts = |l: &super::Lowered| l.typed_views.iter().any(|t| (t.0, t.1) == (2, 0) && t.2 & super::super::TYPED_ADAPTS != 0);
++        assert!(adapts(&on) && !adapts(&off), "{:?} / {:?}", on.typed_views, off.typed_views);
++    }
++
+     #[test]
+     fn f740_view_class_stores_by_the_bound_view_s_class() {
+         // A typed buffer store (`buffer_store_format_xyzw v2..v5` through root parameter 1):
+-- 
+2.43.0
+
