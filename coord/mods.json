@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-19T15:13Z",
+ "updated": "2026-12-19",
  "items": [
   {
    "id": "pace.full-capture",
@@ -113,6 +113,18 @@
    "expect": "No new title addresses, function names or program names on any branch from now on; wrong if a staged line or report quotes one again (the chain-prep audit does not check for it)",
    "updated": "2026-12-19T00:05Z",
    "next": "Remaining: the old text in history and on the other branches. Only a history rewrite and force-push, or GitHub Support, removes it: the owner's call, as with the 2 December rewrite"
+  },
+  {
+   "id": "pace.run-switcher-app",
+   "kind": "build",
+   "status": "ready",
+   "owner": "driver",
+   "title": "A Run profile row in the F7 app's Edit container › Environment, so the owner can switch the container between test runs without typing each variable",
+   "evidence": [
+    "MCD14"
+   ],
+   "expect": "Switching run 1 to run 2 takes two taps and one confirmation instead of about 20 hand edits; the container's variables outside the named set are left exactly as they were",
+   "next": "Owner asked 19 Dec for a switcher inside GameNative. Spec sent to driver by message: one file, Download/F7/f7-runs.json (format f7-runs/1: managed names, absent_always, runs with env, builds, files); apply = remove every managed name, then put the run's variables; atomic, touches nothing outside the set; remembers the run id; warns on malformed hash lists. The real file holds program hashes and stays on the phone; a made-up sample goes with the message. Needs the app's CI, so driver builds it. Without it the web page's copy buttons already work."
   }
  ]
 }
