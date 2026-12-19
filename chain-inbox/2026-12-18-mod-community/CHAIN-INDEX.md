@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 18 Dec: what GTA VI's modding community offers the stack
-- **Labels used:** [doc] [report] [inferred]
+- **Labels used:** [F7] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

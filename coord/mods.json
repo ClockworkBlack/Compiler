@@ -1,7 +1,37 @@
 {
  "session": "mods",
- "updated": "2026-12-19T00:15Z",
+ "updated": "2026-12-19T01:05Z",
  "items": [
+  {
+   "id": "pace.crowd-density",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "title": "One cool run with LARP_CROWD_DENSITY=25% (the runner's own live crowd setting, in its base since 0.7.0, never used): people cost 112 of 267 ms of world card time a frame (42 %) in the 17:43 run",
+   "evidence": [
+    "MCD14",
+    "MCD15",
+    "MCL5",
+    "MCO4"
+   ],
+   "expect": "People calls a frame at least halved, world card time 30 to 60 ms a frame lower, less swap-in; wrong if people calls stay about the same (hooks not placed, or the player's own character is most of it)",
+   "next": "Owner: the game's menu › Edit container › Environment › +: Name LARP_CROWD_DENSITY, Value 25%; everything else as the last baseline, LARP_CARD_TIMES=1 and F7_RUNLOG=1 kept, cool start, upload guest-stdout.log. Order 5 proposed, beside the VKD3D-dump run and before VISE's load check (6); the driver and fps sessions may move it (asked 19 Dec): no build needed, any runner f7.15 on. Judged with the private workbench's tools/card-families.py. LARP_TRAFFIC_DENSITY next, its own run",
+   "order": 5
+  },
+  {
+   "id": "pace.settings-keys",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "any",
+   "title": "settings.ini: object_detail_distance and decoration_texture_shift are ignored by the phone's runner (0.7.0 names: lod_scale, decoration_resolution_shift); research 25's draw-distance row never took effect",
+   "evidence": [
+    "MCD16",
+    "MCL6",
+    "MCO5"
+   ],
+   "expect": "After the rename the start log has no 'unknown key' warning and the first-settings-apply line names both; fewer draws a frame at lod_scale 0.25 (MRL20)",
+   "next": "Rename in A:\\vodka-data\\7952987A\\settings.ini (same values) as a settings change on its own cool run, or as the baseline MCO4 is judged against. Untried keys with a measured cost behind them, later, one each: lighting_quality (tiled lighting 29.8 ms a frame), then subsurface_scatter_quality, alpha_transmission, imposter_quality"
+  },
   {
    "id": "pace.repeatable-scene",
    "kind": "learn",
