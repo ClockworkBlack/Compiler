@@ -1,0 +1,135 @@
+From 19cc5034f7fb811c7a011f2788f12f09b4d26dd3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 00:26:24 +0000
+Subject: [PATCH] pipeline: the shader save is written on a thread of its own,
+ never on the pipeline worker, with a minute line of what it cost (F7, f7.24)
+
+---
+ crates/larp-gpu/src/pipeline.rs | 103 +++++++++++++++++++++++++++++++-
+ 1 file changed, 101 insertions(+), 2 deletions(-)
+
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index ee33a9c..e89af69 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -1175,16 +1175,115 @@ fn copy(stage: &'static str, code: &Bytecode) -> Option<Arc<Shader>> {
+ /// `root` is the root signature the description names. Nothing else is
+ /// read or changed: the pipeline's key is made from the description as
+ /// before.
++///
++/// F7 (f7.24): the files are written on a thread of their own
++/// (`larp-shader-save`), never on the thread that makes the pipeline: a run of
++/// 18 Dec (23:24) saved on the pipeline worker into the phone's shared storage
++/// and made about one pipeline in 3 s while the title waited. The worker only
++/// hands the writer its shaders (shared, nothing copied). Past
++/// [`SAVE_QUEUE_LIMIT`] waiting pipelines a creation is not saved and is
++/// counted instead, so the title never waits for the save.
+ fn f7_save_created(shaders: &[Arc<Shader>], root: This) {
+     if crate::f7programs::save_dir().is_none() || shaders.is_empty() {
+         return;
+     }
+     let root = crate::root::f7_hash(root);
+-    for s in shaders {
+-        crate::f7programs::save_created(s.stage, &s.hash, &s.container, root);
++    f7_save_writer().hand(shaders.to_vec(), root);
++}
++
++/// F7 (f7.24): the most pipelines waiting for [`F7SaveWriter`] before a
++/// creation's save is left out.
++const SAVE_QUEUE_LIMIT: u64 = 4096;
++
++/// F7 (f7.24): the shader save's writer thread, and what it did, said once a
++/// minute while it works.
++struct F7SaveWriter {
++    send: Option<std::sync::mpsc::Sender<(Vec<Arc<Shader>>, Option<u64>)>>,
++    waiting: std::sync::atomic::AtomicU64,
++    dropped: std::sync::atomic::AtomicU64,
++}
++
++impl F7SaveWriter {
++    fn hand(&self, shaders: Vec<Arc<Shader>>, root: Option<u64>) {
++        use std::sync::atomic::Ordering::Relaxed;
++        let Some(send) = &self.send else {
++            // No thread: the save as before, on this thread.
++            for s in &shaders {
++                crate::f7programs::save_created(s.stage, &s.hash, &s.container, root);
++            }
++            return;
++        };
++        if self.waiting.load(Relaxed) >= SAVE_QUEUE_LIMIT {
++            self.dropped.fetch_add(1, Relaxed);
++            return;
++        }
++        self.waiting.fetch_add(1, Relaxed);
++        if send.send((shaders, root)).is_err() {
++            self.waiting.fetch_sub(1, Relaxed);
++            self.dropped.fetch_add(1, Relaxed);
++        }
+     }
+ }
+ 
++fn f7_save_writer() -> &'static F7SaveWriter {
++    static WRITER: OnceLock<F7SaveWriter> = OnceLock::new();
++    WRITER.get_or_init(|| {
++        let (send, recv) = std::sync::mpsc::channel::<(Vec<Arc<Shader>>, Option<u64>)>();
++        let spawned = std::thread::Builder::new().name("larp-shader-save".into()).spawn(move || {
++            use std::sync::atomic::Ordering::Relaxed;
++            let writer = f7_save_writer();
++            let (mut n, mut total, mut max) = (0u64, std::time::Duration::ZERO, std::time::Duration::ZERO);
++            let mut said = std::time::Instant::now();
++            loop {
++                let got = recv.recv_timeout(std::time::Duration::from_secs(5));
++                if let Ok((shaders, root)) = &got {
++                    let began = std::time::Instant::now();
++                    for s in shaders {
++                        crate::f7programs::save_created(s.stage, &s.hash, &s.container, *root);
++                    }
++                    let took = began.elapsed();
++                    writer.waiting.fetch_sub(1, Relaxed);
++                    n += 1;
++                    total += took;
++                    max = max.max(took);
++                }
++                let gone = matches!(got, Err(std::sync::mpsc::RecvTimeoutError::Disconnected));
++                if n > 0 && (said.elapsed() >= std::time::Duration::from_secs(60) || gone) {
++                    tracing::info!(
++                        "shader save (f7.24): {n} pipelines' programs saved in the last {} s on the writer thread, \
++                         {} ms in all, {} ms at most for one; {} waiting, {} left out so far (queue full)",
++                        said.elapsed().as_secs(),
++                        total.as_millis(),
++                        max.as_millis(),
++                        writer.waiting.load(Relaxed),
++                        writer.dropped.load(Relaxed)
++                    );
++                    (n, total, max) = (0, std::time::Duration::ZERO, std::time::Duration::ZERO);
++                    said = std::time::Instant::now();
++                }
++                if gone {
++                    break;
++                }
++            }
++        });
++        match spawned {
++            Ok(_) => F7SaveWriter {
++                send: Some(send),
++                waiting: std::sync::atomic::AtomicU64::new(0),
++                dropped: std::sync::atomic::AtomicU64::new(0),
++            },
++            Err(e) => {
++                tracing::warn!(error = %e, "shader save (f7.24): no writer thread; programs are saved on the creating thread");
++                F7SaveWriter {
++                    send: None,
++                    waiting: std::sync::atomic::AtomicU64::new(0),
++                    dropped: std::sync::atomic::AtomicU64::new(0),
++                }
++            }
++        }
++    })
++}
++
+ fn hand_out(
+     shaders: Vec<Arc<Shader>>,
+     graphics: Option<Arc<host::GraphicsState>>,
+-- 
+2.43.0
+
