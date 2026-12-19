@@ -706,8 +706,8 @@
     "MRD138"
    ],
    "expect": "Mesh emulation falls from about 220 ms a world frame by up to the 74 ms of compaction, less any rise in raster (48 ms now); judged on the per-minute world fps and frame interval, not card time alone (compaction may save memory). Wrong if the world gets slower: then compaction pays for itself",
-   "next": "Held for runner f7.39 (19:18): one session with a phase scheduler (LARP_F7_PHASES) covers the frame graph, the mesh arms, compaction off and the drop test at one spot; driver asked for a baseline phase between every arm, per-phase GPU clock, thermal status and memory, the schedule from world+60 s, drop last, and one warm-up session first. Becomes arm D of pace.mesh-arms; waiting on runs 2 and 3",
-   "updated": "2026-12-19T19:25Z"
+   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time",
+   "updated": "2026-12-19T19:35Z"
   },
   {
    "id": "pace.mesh-arms",
@@ -721,8 +721,8 @@
     "MRD138"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "Held for runner f7.39 (19:18): one session with a phase scheduler (LARP_F7_PHASES) covers the frame graph, the mesh arms, compaction off and the drop test at one spot; driver asked for a baseline phase between every arm, per-phase GPU clock, thermal status and memory, the schedule from world+60 s, drop last, and one warm-up session first. On f7.38 (run 130, building) after the frame-graph run, which warms its manifest; judged on GPU_TIMES windows after the first world minute (settled world in run 2: stand-in about 165 ms a frame, compute ~70, compaction ~48, raster ~43; runner 18:58)",
-   "updated": "2026-12-19T19:25Z"
+   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time",
+   "updated": "2026-12-19T19:35Z"
   },
   {
    "id": "other.frame-graph-run",
@@ -736,8 +736,8 @@
     "MRL89"
    ],
    "expect": "A frame graph of two world frames (writers and readers of every target) about 30 s into the world, those two frames very slow by design; the census, now over 64 table views and with per-channel min and max, counts the spatial filter's colour input r1+64 at last. Wrong if the .jsonl is missing or the census still skips r1+64",
-   "next": "Held for runner f7.39 (19:18): one session with a phase scheduler (LARP_F7_PHASES) covers the frame graph, the mesh arms, compaction off and the drop test at one spot; driver asked for a baseline phase between every arm, per-phase GPU clock, thermal status and memory, the schedule from world+60 s, drop last, and one warm-up session first. f7.38 checked by driver (19:18): release f7-runner-vodka-legacy-0.8.5-f7.38-run130, vodka-legacy.exe 31,518,720 bytes, SHA-256 9709852a…d67e, build line v0.8.5-vodka-f7.38, carries FRAME_GRAPH, SCANLESS, INDEXED and ONEPASS. The sheet's graph run (Codebreakers e5257e9f, checked) moves its runner line to f7.38; then the owner runs it",
-   "updated": "2026-12-19T19:25Z"
+   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time",
+   "updated": "2026-12-19T19:35Z"
   },
   {
    "id": "speckle.rays-blocked",
@@ -751,8 +751,8 @@
     "MRL89"
    ],
    "expect": "Isolated bright dots gone or far fewer; GI stale or darker, so judge only the dots, not the overall colour. If the dots stay, the ray lead is closed",
-   "next": "Held for runner f7.39 (19:18): one session with a phase scheduler (LARP_F7_PHASES) covers the frame graph, the mesh arms, compaction off and the drop test at one spot; driver asked for a baseline phase between every arm, per-phase GPU clock, thermal status and memory, the schedule from world+60 s, drop last, and one warm-up session first. After speckle.gather-replace; Variable checked by driver against the runner's source (patch 0021: LARP_F7_DROP_PROGRAMS=<16-hex hash>[,...], compute programs, runtime-only); all three hashes are compute programs seen in run 2. mods makes the profile once f7.38 is checked",
-   "updated": "2026-12-19T19:25Z"
+   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time",
+   "updated": "2026-12-19T19:35Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -760,15 +760,15 @@
    "status": "open",
    "owner": "owner",
    "order": 3,
-   "title": "The irradiance-cache gather (b58eb3ca6ee46427, skipped since the 00:56 run of 19 Dec) given upstream's no-ray replacement in the patch's no-ray folder and LARP_SKIP_PIPELINES removed; otherwise the frame-graph run's settings (frame graph kept on, to compare pass by pass), runner f7.38, screenshots at the same places",
+   "title": "The irradiance-cache gather (b58eb3ca6ee46427) given a no-ray replacement and LARP_SKIP_PIPELINES no longer naming it; frame graph on, runner as current, screenshots at the same places",
    "evidence": [
     "MRD140",
     "MRD141",
     "MRL90"
    ],
    "expect": "The speckle on skin, hair and clothes far less or gone; the wall streaks and the pink haze unchanged (separate defects). Wrong if the speckle stays as it was. Stop and report if the world load stalls past the usual hold or the runner logs a ray-query build of b58eb3ca: then the replacement was not used and the 8-site form is being made",
-   "next": "Needs: the runner to confirm the replacement file is picked for this hash with the skip removed and that it ends the ray-query build, and mods to supply the file and the profile. Slot: right after the frame-graph run, before speckle.rays-blocked",
-   "updated": "2026-12-19T19:15Z"
+   "next": "The runner confirmed (19:24, from shader_replace.rs): the replacement folder needs the base b58eb3ca6ee46427.compute.dxil at its top level and the no-ray copy under no-ray\\ (no-ray\\heap-2097152\\ with the view heap at 2,097,151); the copy must use no ray queries and have an 8-byte SFI0; it is taken while rays are lowered as misses (Turnip's default). Proof: 'shader replacements: folder read' with no_ray 1 or more and refused 0, then 'shader replaced' hash=b58eb3ca6ee46427 stage=compute with a path ending no-ray\\b58eb3ca6ee46427.compute.dxil. The skip and the file are part of the warm identity, so the run is a cold manifest start; it does not stop the structure builds (12 other walkers remain). The skip is in the container's own environment, outside the profiles: the owner removes it by hand. After the phase session; the runner's view-class code fix (f7.40, another warm-up) follows",
+   "updated": "2026-12-19T19:35Z"
   },
   {
    "id": "other.uint-places-arm",
@@ -776,14 +776,14 @@
    "status": "open",
    "owner": "owner",
    "order": 3,
-   "title": "f7.39's warm-up session carries gpu's buffer arm (colour.view-class): run 3's variables with LARP_F7_UINT_PLACES set to gpu's 39 buffer places (Codebreakers notes/uint-places-f738.txt) in place of the 3-place value; screenshots at run 3's places",
+   "title": "f7.39's warm-up session (13+ min in the world, the phase plan running) carries gpu's buffer arm: LARP_F7_UINT_PLACES set to gpu's 39 buffer places (Codebreakers notes/uint-places-f738.txt) in place of the 3-place value; screenshots at run 3's places",
    "evidence": [
     "MRD140",
     "MRL90"
    ],
    "expect": "On the Adreno 830 a float-declared read or write of an integer view converts the number instead of moving its bits (gpu, from Turnip's source and the runner's f7.20 measurement). With the 39 buffer places read as integers the decal streaks and the meshlet culling change; the haze does not (its volumes are textures, which need code); the speckle is judged by speckle.gather-replace. Wrong if the streaks look as in run 3",
    "next": "gpu agreed (19:21). From the runner's source (gpu's reading): LARP_F7_UINT_PLACES's value is in the global shader-cache hash and the warm manifest's identity, so a change re-translates every program and voids the manifest: the warm-up will be a cold translation (a long first load, expect more heat), the phase session must carry the exact same 840-character string, and if the arm harms the picture the phase session becomes a warm-up again (fallback: warm-up + phase). Asked the runner to key f7.39's automatic places and images per program and keep them off by default",
-   "updated": "2026-12-19T19:30Z"
+   "updated": "2026-12-19T19:35Z"
   }
  ]
 }
