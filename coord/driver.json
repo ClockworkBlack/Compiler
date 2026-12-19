@@ -744,14 +744,14 @@
    "status": "open",
    "owner": "owner",
    "order": 4,
-   "title": "Rays blocked (a lead from gpu, [inferred]): on the phone every ray misses (LARP_F7_MISS_WALKS=1 on 9 programs in all three world runs), so the GI probes and gathers see open sky and sun everywhere, indoors too. One run with the runner's rays-blocked mode (not built yet), otherwise run 3's settings, screenshots at the same places",
+   "title": "Rays (a lead from gpu, [inferred]): every traced ray misses on the phone, so the GI probes and gathers see open sky and sun everywhere. Test, no new build: after the frame-graph run, on the same runner (f7.38) and settings plus LARP_F7_DROP_PROGRAMS=f22a76fcb967ee59,6d7fe7745ab9c6d8,3592426e3e9142d8 (screen-probe ray trace, the V-buffer ray trace and the primary gather; the irradiance-cache gather is already skipped), screenshots at the same places. Arm B only if arm A's picture breaks badly: the same without 3592426e3e9142d8",
    "evidence": [
     "MRD139",
     "MRL89"
    ],
-   "expect": "Dots gone or far fewer, the picture darker indoors and under cover, sky and outdoor light much the same. If the dots stay as they were, the ray policy is not the cause; a frame graph naming a probe or gather pass as the first bright writer points the same way before the run",
-   "next": "Needs the runner's switch; after the frame-graph run. gpu advises against guarding more last writers (dc8af7c2, d7b97830): they are partial geometry draws over values made upstream",
-   "updated": "2026-12-19T18:48Z"
+   "expect": "Isolated bright dots gone or far fewer; GI stale or darker, so judge only the dots, not the overall colour. If the dots stay, the ray lead is closed",
+   "next": "Variable checked by driver against the runner's source (patch 0021: LARP_F7_DROP_PROGRAMS=<16-hex hash>[,...], compute programs, runtime-only); all three hashes are compute programs seen in run 2. mods makes the profile once f7.38 is checked",
+   "updated": "2026-12-19T19:05Z"
   }
  ]
 }
