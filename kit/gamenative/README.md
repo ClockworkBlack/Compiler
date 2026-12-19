@@ -167,6 +167,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 The screen (`F7RunProfile.kt`) is checked only by CI's build. Nothing has run on the phone.
 
+**Built (19 Dec, run 138).** `GameNative-F7-7f95347-app-modern-release.apk` (1.4.32, `app.gamenative.f7`), 169,926,991 bytes, SHA-256 `1fbaafb0b09589258245052a5392639940feb2faa6b79a1f2945eba428c39c49`. It is the first app published whole, as the prerelease `gamenative-f7-1.4.32-7f95347-run138` (the workflow's new `publish_release`, on by default); the parts on `refs/builds/gamenative-f7` stay for signing. The install check passed. Checked here: the release's `SHA256SUMS`, the manifest's version and package, a v2 signing block, and the app's code holds the switcher's texts (`Run profile`, `f7-runs.json`, `f7-runs/1`). Run 137 was cancelled (the workflow before the prerelease step). Install it over 1.4.31; never uninstall first.
+
 ## VKD3D-Proton build 10, an override of only the programs named, version 1.4.31: patch 0116 (19 Dec 2026)
 
 **Why.** The colour work's next test swaps one of the title's programs for a changed copy. VKD3D-Proton's own `VKD3D_SHADER_OVERRIDE` makes every program translate again, as the stock dump did (the 405 s hold and the crash at world entry of 19 Dec). VKD3D-Proton build 10 (`kit/vkd3d`, run 44) takes a file for only the programs named in a folder. Without this patch the app puts build 9 back at every start.
