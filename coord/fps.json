@@ -12,11 +12,12 @@
     "PMD23",
     "PMD24",
     "PMD25",
-    "PMD26"
+    "PMD26",
+    "PMD28"
    ],
-   "expect": "The long compute programs (27 to 70 loops, at the 48-register cap, spilling 512 to 1,536 B) lose spills or gain waves when their loops are kept rolled, and one override cuts its card ms on the phone with the picture unchanged; wrong if Turnip's own choice is already best for them (then the lever is the driver's compiler, not the programs)",
-   "updated": "2026-12-19T01:40Z",
-   "next": "Mods' join (their MCD14, on their branch: 267 ms of card time per world frame, people 42 %) is reproduced in the private workbench (notes/stack-fit.md). The one world program that is also a tuning candidate: the busiest ped skinning compute, 16 ms a world frame, at the 48-register cap and 4 waves a core. Waiting on run 5's VKD3D dump (the base SPIR-V) with TU_F7_SHADER_CENSUS=2 and on guest-stdout.log with each upload. Pixel programs (250 of 334 spilling variants; the tiled-lighting draw) need a fragment path in tu-compile: next tool step. Crowd density (mods' pace.crowd-density) is the larger lever on people cost: it cuts call counts, which no shader recipe does"
+   "expect": "Desk result 19 Dec (PMD28): Turnip's own choice is best for 127 of 132 world-time programs and no rewrite cuts spills, so the spilling programs' lever is the driver's compiler or their call count (crowd density); 5 programs gain waves (about 21 ms a world frame, the 16 ms crowd skinning program 4 -> 6). Next expect: on the phone's own SPIR-V the same 5 gain the same waves, and the skinning override cuts its card ms on a cool A/B with the picture unchanged; wrong if waves rise but card ms do not (then occupancy is not what limits it)",
+   "updated": "2026-12-19T06:30Z",
+   "next": "Done at the desk 19 Dec: every dumped program compiled (compute and pixel), the heavy world programs rebuilt through the runner's translator, the world table joined, recipes tried on 132 programs (PMD28). Needs: a capture in the world near people with LARP_SHADER_SAVE and VKD3D_SHADER_DUMP_PATH, so the 5 winners have the phone's own SPIR-V and their VKD3D hash; then one override per cool run, the skinning program first. Stock VKD3D_SHADER_OVERRIDE translates every program again at load: an override run wants a VKD3D that does so only for named programs (driver/gpu). The spills and the 4-wave programs are the driver's compiler (ir3) or call counts (mods' pace.crowd-density)"
   },
   {
    "id": "pace.monitor-survey",
