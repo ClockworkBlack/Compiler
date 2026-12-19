@@ -1,0 +1,171 @@
+From 68bdfb02b75869333f92796a417aeb2d95b7f955 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 17:40:12 +0000
+Subject: [PATCH] f7census: the census decodes an R32_UINT texture at the
+ spatial filter's inputs as packed colour, and names the last writer of any
+ texture it skips (F7, f7.35)
+
+---
+ crates/larp-gpu/src/f7census.rs      | 40 ++++++++++++++++++++++------
+ crates/larp-gpu/src/f7census/pure.rs |  6 ++++-
+ 2 files changed, 37 insertions(+), 9 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 9e399dd..e1e50c9 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -229,7 +229,7 @@ pub(crate) fn prepare(device: &ID3D12Device) {
+         return;
+     }
+     if let Some(pass) = pass(device) {
+-        for kind in [Kind::Float, Kind::Packed, Kind::Srv] {
++        for kind in [Kind::Float, Kind::Packed, Kind::Srv, Kind::PackedSrv] {
+             pass.pipeline(device, kind);
+         }
+     }
+@@ -300,7 +300,10 @@ fn take_slot() -> Option<u32> {
+ }
+ 
+ const SHADER_BODY: &str = r#"
+-#if CENSUS_SRV
++#if CENSUS_PACKED_SRV
++#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(SRV(t0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), UAV(u1)"
++Texture2D<uint> g_src : register(t0);
++#elif CENSUS_SRV
+ #define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(SRV(t0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), UAV(u1)"
+ Texture2D<float4> g_src : register(t0);
+ #elif CENSUS_PACKED
+@@ -361,7 +364,9 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+     uint w, h;
+     g_src.GetDimensions(w, h);
+     if (tid.x < min(w, g_width) && tid.y < min(h, g_height)) {
+-#if CENSUS_PACKED
++#if CENSUS_PACKED_SRV
++        float4 v = float4(unpack(g_src.Load(int3(tid.xy, 0))), 0.0);
++#elif CENSUS_PACKED
+         float4 v = float4(unpack(g_src[tid.xy]), 0.0);
+ #elif CENSUS_SRV
+         float4 v = g_src.Load(int3(tid.xy, 0));
+@@ -396,6 +401,7 @@ enum Kind {
+     Float,
+     Packed,
+     Srv,
++    PackedSrv,
+ }
+ 
+ impl Kind {
+@@ -404,6 +410,7 @@ impl Kind {
+             Kind::Float => "float unordered-access",
+             Kind::Packed => "packed R9G9B9E5 unordered-access",
+             Kind::Srv => "shader-resource",
++            Kind::PackedSrv => "packed R9G9B9E5 shader-resource",
+         }
+     }
+ 
+@@ -412,6 +419,7 @@ impl Kind {
+             Kind::Float => 0,
+             Kind::Packed => 1,
+             Kind::Srv => 2,
++            Kind::PackedSrv => 3,
+         }
+     }
+ }
+@@ -419,16 +427,17 @@ impl Kind {
+ /// The HLSL source of a kind.
+ fn source(kind: Kind) -> String {
+     format!(
+-        "#define CENSUS_SRV {}\n#define CENSUS_PACKED {}\n{SHADER_BODY}",
++        "#define CENSUS_SRV {}\n#define CENSUS_PACKED {}\n#define CENSUS_PACKED_SRV {}\n{SHADER_BODY}",
+         u8::from(kind == Kind::Srv),
+-        u8::from(kind == Kind::Packed)
++        u8::from(kind == Kind::Packed),
++        u8::from(kind == Kind::PackedSrv)
+     )
+ }
+ 
+ /// What the passes record with, made once.
+ struct Pass {
+     /// By [`Kind::index`]: the root signature (from the shader) and pipeline.
+-    pipelines: [OnceLock<Option<(ID3D12RootSignature, ID3D12PipelineState)>>; 3],
++    pipelines: [OnceLock<Option<(ID3D12RootSignature, ID3D12PipelineState)>>; 4],
+     counts: ID3D12Resource,
+     zeros: ID3D12Resource,
+     back: ID3D12Resource,
+@@ -491,7 +500,7 @@ impl Pass {
+             zeros.Unmap(0, None);
+         }
+         Ok(Pass {
+-            pipelines: [OnceLock::new(), OnceLock::new(), OnceLock::new()],
++            pipelines: [OnceLock::new(), OnceLock::new(), OnceLock::new(), OnceLock::new()],
+             counts,
+             zeros,
+             back,
+@@ -644,11 +653,16 @@ pub(crate) fn sample(
+             Ok(read) => read,
+             Err(why) => {
+                 UNFORMATTED.fetch_add(1, Relaxed);
++                let why = match (image.unordered, writer_of(image.resource)) {
++                    (false, Some(writer)) => format!("{why}; last written by {writer}"),
++                    _ => why,
++                };
+                 not_read(point, format, &why);
+                 continue;
+             }
+         };
+         let kind = match (image.unordered, read) {
++            (false, F719Read::Packed) => Kind::PackedSrv,
+             (false, _) => Kind::Srv,
+             (true, F719Read::Packed) => Kind::Packed,
+             (true, F719Read::Float) => Kind::Float,
+@@ -796,7 +810,7 @@ mod tests {
+     #[test]
+     fn f719_shader_kinds_compile() {
+         use windows::core::s;
+-        for kind in [Kind::Float, Kind::Packed, Kind::Srv] {
++        for kind in [Kind::Float, Kind::Packed, Kind::Srv, Kind::PackedSrv] {
+             let code = crate::host::compile(&source(kind), s!("main"), s!("cs_5_1"))
+                 .unwrap_or_else(|e| panic!("{kind:?}: {e}"));
+             assert!(code.len() > 64);
+@@ -808,5 +822,15 @@ mod tests {
+         assert!(source(Kind::Srv).starts_with("#define CENSUS_SRV 1\n#define CENSUS_PACKED 0\n"));
+         assert!(source(Kind::Packed).starts_with("#define CENSUS_SRV 0\n#define CENSUS_PACKED 1\n"));
+         assert!(source(Kind::Float).contains("RWTexture2D<float4> g_src"));
++        assert!(source(Kind::PackedSrv).starts_with("#define CENSUS_SRV 0\n#define CENSUS_PACKED 0\n#define CENSUS_PACKED_SRV 1\n"));
++        assert!(source(Kind::PackedSrv).contains("Texture2D<uint> g_src"));
++    }
++
++    #[test]
++    fn f735_every_kind_has_its_own_pipeline_place() {
++        let kinds = [Kind::Float, Kind::Packed, Kind::Srv, Kind::PackedSrv];
++        for (i, k) in kinds.iter().enumerate() {
++            assert_eq!(k.index(), i);
++        }
+     }
+ }
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index 8ecb876..cd78028 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -357,7 +357,7 @@ pub(crate) fn f719_read_of(format: u32, point: F719Point, unordered: bool) -> Re
+         | fmt::R32_FLOAT
+         | fmt::R16_FLOAT => Ok(F719Read::Float),
+         fmt::R9G9B9E5_SHAREDEXP if !unordered => Ok(F719Read::Float),
+-        fmt::R32_UINT if unordered && point.packed() => Ok(F719Read::Packed),
++        fmt::R32_UINT if (unordered && point.packed()) || (!unordered && point == F719Point::SpatialIn) => Ok(F719Read::Packed),
+         other => Err(format!("{} is not a colour the census reads", f719_format_name(other))),
+     }
+ }
+@@ -755,6 +755,10 @@ mod tests {
+         assert_eq!(f719_read_of(42, F719Point::Temporal, true), Ok(F719Read::Packed));
+         assert!(f719_read_of(42, F719Point::Miss, true).is_err());
+         assert!(f719_read_of(42, F719Point::Temporal, false).is_err());
++        // f7.35: an R32_UINT texture read as a shader resource is decoded as packed colour at the spatial filter's inputs only.
++        assert_eq!(f719_read_of(42, F719Point::SpatialIn, false), Ok(F719Read::Packed));
++        assert!(f719_read_of(42, F719Point::SpatialIn, true).is_err());
++        assert!(f719_read_of(42, F719Point::Miss, false).is_err());
+         assert!(f719_read_of(28, F719Point::Composite, false).unwrap_err().contains("format 28"));
+         assert_eq!(f719_format_name(10), "R16G16B16A16_FLOAT (10)");
+     }
+-- 
+2.43.0
+
