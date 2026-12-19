@@ -1,0 +1,147 @@
+From 8d41eac4a93af86e0c49bb3adbbe2da6558162c3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 16:46:17 +0000
+Subject: [PATCH] draw: the census's look at the spatial filter's inputs comes
+ after the bind and reads built tables only where they exist; fixes the index
+ out of bounds that aborted f7.33 (F7, f7.34)
+
+---
+ crates/larp-gpu/src/draw.rs | 65 ++++++++++++++++++++++++++-----------
+ 1 file changed, 46 insertions(+), 19 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 7fe845a..ffdd032 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5545,15 +5545,19 @@ impl State {
+         if let Some(w) = &mut who {
+             w.binding();
+         }
+-        // F7 (f7.33 colour census): the reflections' spatial filter's inputs, before its bind.
+-        if crate::f7census::on() {
+-            self.f7_census_before_dispatch(list, p);
+-        }
+         if !self.bind(list, p, true) {
+             DROPPED.fetch_add(1, Ordering::Relaxed);
+             crate::benchmark::dropped_draw();
+             return;
+         }
++        // F7 (f7.34 colour census): the reflections' spatial filter's inputs, after its bind (which
++        // builds the tables the views are read through) and before its dispatch; the census pass
++        // leaves the compute state its own, so a sampled dispatch is bound again.
++        if crate::f7census::on() && self.f7_census_before_dispatch(list, p) && !self.bind(list, p, true) {
++            DROPPED.fetch_add(1, Ordering::Relaxed);
++            crate::benchmark::dropped_draw();
++            return;
++        }
+         if let Some(w) = &mut who {
+             w.ran();
+         }
+@@ -5641,14 +5645,16 @@ impl State {
+         }
+     }
+ 
+-    /// F7 (f7.33 colour census, `LARP_F7_COLOUR_CENSUS`): before the bind of a dispatch of `p`,
+-    /// where it is the reflections' spatial filter, at the point's turn within the frame's
+-    /// budget: the float textures it reads counted (`crate::f7census::sample`), each with the
+-    /// program that last wrote it; the compute state is then set anew by the bind.
+-    fn f7_census_before_dispatch(&mut self, list: &HostList, p: &HostPipeline) {
+-        let Some(stage) = p.stages.first() else { return };
++    /// F7 (f7.33, f7.34 colour census, `LARP_F7_COLOUR_CENSUS`): after the bind of a dispatch of `p`
++    /// and before the dispatch, where it is the reflections' spatial filter, at the point's turn
++    /// within the frame's budget: the float textures it reads counted (`crate::f7census::sample`),
++    /// each with the program that last wrote it. Whether it sampled: the compute state is then the
++    /// census pass's, and the caller binds the dispatch again. (f7.33 looked before the bind, through
++    /// tables not built since the list's start: index out of bounds, the panic that aborted run 1b.)
++    fn f7_census_before_dispatch(&mut self, list: &HostList, p: &HostPipeline) -> bool {
++        let Some(stage) = p.stages.first() else { return false };
+         if !crate::f7census::spatial_inputs(stage) || !crate::f7census::open(crate::f7census::F719Point::SpatialIn) {
+-            return;
++            return false;
+         }
+         let (_, images) = self.f7_census_views(stage, true, ResourceType::Srv, true);
+         if crate::f7census::sample(list, crate::f7census::F719Point::SpatialIn, stage, true, &images) {
+@@ -5656,7 +5662,9 @@ impl State {
+             self.host_roots[1] = 0;
+             self.host_pipeline = 0;
+             self.sent.begin(true);
++            return true;
+         }
++        false
+     }
+ 
+     /// F7 (f7.19 colour census, `LARP_F7_COLOUR_CENSUS`): after the bind of
+@@ -5754,8 +5762,12 @@ impl State {
+                 .filter(|s| s.table == table)
+                 .map_or(Described::None, |s| s.described);
+             let index = match described {
+-                Described::Transient(_) => self.built_ref(compute, At::Slot(u.slot)).words.get(slot_idx).copied(),
+-                Described::Persistent(i) => self.built_ref(compute, At::Persistent(i)).words.get(slot_idx).copied(),
++                Described::Transient(_) => {
++                    self.built_get(compute, At::Slot(u.slot)).and_then(|b| b.words.get(slot_idx).copied())
++                }
++                Described::Persistent(i) => {
++                    self.built_get(compute, At::Persistent(i)).and_then(|b| b.words.get(slot_idx).copied())
++                }
+                 Described::None => None,
+             };
+             let handle = match (described, index) {
+@@ -5857,7 +5869,7 @@ impl State {
+                 .map_or(Described::None, |s| s.described);
+             let handle = match described {
+                 Described::Transient(_) => {
+-                    let built = self.built_ref(true, At::Slot(slot));
++                    let built = self.built_get(true, At::Slot(slot))?;
+                     let index = *built.words.get(slot_idx)?;
+                     if index == host_heap.title_null() || index & 0x8000_0000 != 0 {
+                         return None;
+@@ -5865,7 +5877,7 @@ impl State {
+                     host_heap.gpu_handle(index)
+                 }
+                 Described::Persistent(i) => {
+-                    let built = self.built_ref(true, At::Persistent(i));
++                    let built = self.built_get(true, At::Persistent(i))?;
+                     let index = *built.words.get(slot_idx)?;
+                     if index == host_heap.title_null() || index & 0x8000_0000 != 0 {
+                         return None;
+@@ -9121,6 +9133,23 @@ impl State {
+         }
+     }
+ 
++    /// F7 (f7.34): the list at `at` where one is built now, else none. A table's `described` outlives
++    /// its built list (`reuse` and the end of a list recycle the lists; the next bind builds them
++    /// again), so a look at a table that no bind has made since reads this, not [`State::built_ref`].
++    fn built_get(&self, compute: bool, at: At) -> Option<&Built> {
++        match at {
++            At::Slot(slot) => self.table_slots[usize::from(compute)].get(usize::from(slot)).map(|s| &*s.built),
++            At::Persistent(i) => {
++                let idx = i as usize;
++                if idx < PERSISTENT_FAST {
++                    self.persistent_fast.get(idx).and_then(|s| s.as_deref())
++                } else {
++                    self.persistent.get(&i).map(|b| &**b)
++                }
++            }
++        }
++    }
++
+     /// The list at `at`, which [`State::built_mut`] has made.
+     #[inline]
+     fn built_ref(&self, compute: bool, at: At) -> &Built {
+@@ -10299,11 +10328,9 @@ impl State {
+             DRAW | INDEXED => self.prepare_with(list, p, exec_kind == INDEXED),
+             MESH => self.prepare_with(list, p, false),
+             DISPATCH => {
+-                // F7 (f7.33 colour census): as for a direct dispatch.
+-                if crate::f7census::on() {
+-                    self.f7_census_before_dispatch(list, p);
+-                }
++                // F7 (f7.34 colour census): as for a direct dispatch.
+                 self.bind(list, p, true)
++                    && (!crate::f7census::on() || !self.f7_census_before_dispatch(list, p) || self.bind(list, p, true))
+             }
+             _ => false,
+         };
+-- 
+2.43.0
+

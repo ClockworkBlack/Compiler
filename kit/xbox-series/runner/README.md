@@ -519,3 +519,9 @@ From f7.33, with `LARP_F7_COLOUR_CENSUS=1`, the census has a new point before ea
 
 Any new runner build resets the warm start once, as the warm start is keyed on the runner itself. Untested on the phone.
 
+## Patch 0083: the reflections' filter census no longer aborts the runner (f7.34)
+
+f7.33's new census point, before the reflections' spatial filter, aborted run 1b of 19 Dec at 480 s: "index out of bounds: the len is 0 but the index is 95" in the layer's list-recording code, which cannot unwind, so the process ended [F7, read by the driver session]. The cause was f7.33's own: it looked at the filter's inputs before the dispatch was bound. A table of the game's stays described across lists, but its built copy is recycled at the end of each list and made again only at the next bind, so the look found a table described and not built.
+
+From f7.34 the look comes after the bind and before the dispatch. A sampled dispatch is bound once more afterwards, because the census pass leaves the compute state its own, and only the two sampled dispatches a frame pay for it. The census's reads of built tables, here and in its other points, now give nothing where a table is not built, instead of an index. Logging only. A run that did not use the census (`LARP_F7_COLOUR_CENSUS` off) cannot reach any of this code.
+
