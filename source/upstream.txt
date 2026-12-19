@@ -1,0 +1,1 @@
+a69cabf33756fb158eef77a696d210cd08a148d6 Sat Dec 19 04:42:27 2026 +0000 F7: build 10: override only the programs in VKD3D_F7_OVERRIDE_DIR, and translate only them again

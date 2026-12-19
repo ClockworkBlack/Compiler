@@ -1,0 +1,159 @@
+From f4019fdc5343c5dc0a9c3729fb988717f97eda27 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 08:34:31 +0000
+Subject: [PATCH] F7: build 7: a line per shader module, tying the shader hash
+ to the module identifier
+
+---
+ libs/vkd3d/device.c |   2 +-
+ libs/vkd3d/state.c  | 114 +++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 114 insertions(+), 2 deletions(-)
+
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index 29969052..eb26b422 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -10463,7 +10463,7 @@ static void d3d12_device_f7_ray_query_policy(struct d3d12_device *device)
+         device->workarounds.quirks.global_quirks |= VKD3D_SHADER_QUIRK_STUB_RAY_QUERY;
+ 
+     /* F7 build 4: at ERR, as GameNative runs VKD3D-Proton at VKD3D_DEBUG=err and an INFO line never shows. */
+-    ERR("F7: build 3.2-f7host6, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
++    ERR("F7: build 3.2-f7host7, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
+             device->d3d12_caps.options7.MeshShaderTier,
+             device->device_info.mesh_shader_features.meshShader ? 1u : 0u,
+             device->device_info.mesh_shader_features.taskShader ? 1u : 0u,
+diff --git a/libs/vkd3d/state.c b/libs/vkd3d/state.c
+index 16397c8b..9aa53f44 100644
+--- a/libs/vkd3d/state.c
++++ b/libs/vkd3d/state.c
+@@ -3174,6 +3174,107 @@ static void d3d12_pipeline_state_init_compile_arguments(struct d3d12_pipeline_st
+     }
+ }
+ 
++/* F7 build 7: one line per shader module, tying VKD3D-Proton's 16-digit shader hash (the FNV-1 of the DXBC/DXIL
++ * container, the same value the runner prints as "host container fnv1" and VKD3D_SHADER_DUMP_PATH uses in file
++ * names) to the first 8 bytes of the SPIR-V module's identifier (on Mesa the module's BLAKE3, which Turnip F7 patch
++ * 0008 prints on its per-shader census line in turnip-memory.log). A spilling shader in the driver's census can so
++ * be traced to its program: census key -> module -> hash -> program. Logged once per hash and module pair, for
++ * modules made from SPIR-V and for pipelines given only an identifier from the pipeline library alike.
++ * VKD3D_F7_SHADER_NAMES=0 turns it off. */
++static spinlock_t vkd3d_f7_names_lock;
++static uint64_t vkd3d_f7_names_seen[1u << 16];
++static uint32_t vkd3d_f7_names_count;
++
++static bool vkd3d_f7_shader_names_enabled(void)
++{
++    static int enabled = -1;
++    char env[16];
++
++    /* A race here only reads the variable twice. */
++    if (enabled < 0)
++    {
++        int v = 1;
++        if (vkd3d_get_env_var("VKD3D_F7_SHADER_NAMES", env, sizeof(env)) && env[0])
++            v = strtol(env, NULL, 0) != 0;
++        if (!v)
++            ERR("F7: shader names off (VKD3D_F7_SHADER_NAMES=0).\n");
++        enabled = v;
++    }
++    return enabled > 0;
++}
++
++static void vkd3d_f7_log_shader_module(struct d3d12_device *device, VkShaderStageFlagBits stage,
++        const struct vkd3d_shader_meta *meta, VkShaderModule module,
++        const uint8_t *identifier, uint32_t identifier_size)
++{
++    const struct vkd3d_vk_device_procs *vk_procs = &device->vk_procs;
++    VkShaderModuleIdentifierEXT module_identifier;
++    uint64_t key, mixed;
++    char hex[17] = "-";
++    bool is_new = false;
++    unsigned int i;
++    uint32_t slot;
++    uint32_t count;
++
++    if (!vkd3d_f7_shader_names_enabled())
++        return;
++
++    if (module != VK_NULL_HANDLE)
++    {
++        if (!device->device_info.shader_module_identifier_features.shaderModuleIdentifier)
++            return;
++        memset(&module_identifier, 0, sizeof(module_identifier));
++        module_identifier.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_IDENTIFIER_EXT;
++        VK_CALL(vkGetShaderModuleIdentifierEXT(device->vk_device, module, &module_identifier));
++        identifier = module_identifier.identifier;
++        identifier_size = module_identifier.identifierSize;
++    }
++    if (!identifier || !identifier_size)
++        return;
++
++    key = 0;
++    for (i = 0; i < 8 && i < identifier_size; i++)
++    {
++        key = (key << 8) | identifier[i];
++        sprintf(hex + 2 * i, "%02x", identifier[i]);
++    }
++
++    /* Open addressing over a fixed table; a full table logs repeats rather than dropping lines. */
++    mixed = (key ^ (meta->hash * 0x9e3779b97f4a7c15ull)) | 1;
++    slot = (uint32_t)(mixed >> 48);
++    spinlock_acquire(&vkd3d_f7_names_lock);
++    for (i = 0; i < 64; i++)
++    {
++        uint32_t s = (slot + i) & (ARRAY_SIZE(vkd3d_f7_names_seen) - 1);
++        if (vkd3d_f7_names_seen[s] == mixed)
++            break;
++        if (!vkd3d_f7_names_seen[s])
++        {
++            vkd3d_f7_names_seen[s] = mixed;
++            is_new = true;
++            break;
++        }
++    }
++    if (i == 64)
++        is_new = true;
++    count = is_new ? ++vkd3d_f7_names_count : vkd3d_f7_names_count;
++    spinlock_release(&vkd3d_f7_names_lock);
++
++    if (is_new)
++    {
++        ERR("F7 shader: %s hash %016"PRIx64" module %s (%s, #%u).\n",
++                stage == VK_SHADER_STAGE_COMPUTE_BIT ? "CS" :
++                stage == VK_SHADER_STAGE_FRAGMENT_BIT ? "FS" :
++                stage == VK_SHADER_STAGE_VERTEX_BIT ? "VS" :
++                stage == VK_SHADER_STAGE_GEOMETRY_BIT ? "GS" :
++                stage == VK_SHADER_STAGE_TESSELLATION_CONTROL_BIT ? "HS" :
++                stage == VK_SHADER_STAGE_TESSELLATION_EVALUATION_BIT ? "DS" :
++                stage == VK_SHADER_STAGE_MESH_BIT_EXT ? "MS" :
++                stage == VK_SHADER_STAGE_TASK_BIT_EXT ? "AS" : "other",
++                meta->hash, hex, module != VK_NULL_HANDLE ? "from SPIR-V" : "by identifier", count);
++    }
++}
++
+ static HRESULT vkd3d_setup_shader_stage(struct d3d12_pipeline_state *state, struct d3d12_device *device,
+         VkPipelineShaderStageCreateInfo *stage_desc, VkShaderStageFlagBits stage,
+         VkPipelineShaderStageRequiredSubgroupSizeCreateInfo *required_subgroup_size_info,
+@@ -3297,7 +3398,18 @@ static HRESULT vkd3d_setup_shader_stage(struct d3d12_pipeline_state *state, stru
+     assert(state->root_signature->heap.mapping_info.pNext == NULL);
+ 
+     if (spirv_code->size)
+-        return d3d12_pipeline_state_create_shader_module(device, &stage_desc->module, spirv_code);
++    {
++        HRESULT hr = d3d12_pipeline_state_create_shader_module(device, &stage_desc->module, spirv_code);
++        if (SUCCEEDED(hr))
++            vkd3d_f7_log_shader_module(device, stage, &spirv_code->meta, stage_desc->module, NULL, 0);
++        return hr;
++    }
++    else if (identifier_create_info && identifier_create_info->identifierSize)
++    {
++        vkd3d_f7_log_shader_module(device, stage, &spirv_code->meta, VK_NULL_HANDLE,
++                identifier_create_info->pIdentifier, identifier_create_info->identifierSize);
++        return S_OK;
++    }
+     else
+         return S_OK;
+ }
+-- 
+2.43.0
+

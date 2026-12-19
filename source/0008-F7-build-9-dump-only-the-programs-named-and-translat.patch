@@ -1,0 +1,210 @@
+From 654b89d5913f82709e64b492298395dfb25554a1 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 03:40:00 +0000
+Subject: [PATCH] F7: build 9: dump only the programs named, and translate only
+ them again
+
+VKD3D_SHADER_DUMP_PATH dumps every program and turns on pipeline_library_ignore_spirv, so every program is
+translated again: on the Fold 7 (19 Dec 03:06 UTC run, the dump in Android's FUSE-backed Download folder) pipeline
+creation became about 200 times slower. VKD3D_F7_DUMP_HASHES names up to 64 programs by their 16-digit hash (the
+FNV-1 of the DXBC/DXIL container, the dump's file names); VKD3D_F7_DUMP_DIR is where their .dxil and .spv go. Only a
+pipeline that holds one of them skips the pipeline library and is translated again; every other program loads as
+before. Build line 3.2-f7host9 (build 8, not published, is not in it).
+---
+ include/vkd3d_shader.h                |  3 +
+ libs/vkd3d-shader/vkd3d_shader_main.c | 86 +++++++++++++++++++++++++++
+ libs/vkd3d/device.c                   |  2 +-
+ libs/vkd3d/state.c                    | 25 +++++++-
+ 4 files changed, 112 insertions(+), 4 deletions(-)
+
+diff --git a/include/vkd3d_shader.h b/include/vkd3d_shader.h
+index 4a94feba..7c7d716e 100644
+--- a/include/vkd3d_shader.h
++++ b/include/vkd3d_shader.h
+@@ -126,6 +126,9 @@ struct vkd3d_shader_code_debug
+ void vkd3d_shader_extract_feature_meta(struct vkd3d_shader_code *code);
+ 
+ vkd3d_shader_hash_t vkd3d_shader_hash(const struct vkd3d_shader_code *shader);
++/* F7 (build 9): VKD3D_F7_DUMP_HASHES names programs to dump and translate again. */
++bool vkd3d_shader_f7_dump_wanted(vkd3d_shader_hash_t hash);
++bool vkd3d_shader_f7_dump_active(void);
+ 
+ enum vkd3d_shader_descriptor_type
+ {
+diff --git a/libs/vkd3d-shader/vkd3d_shader_main.c b/libs/vkd3d-shader/vkd3d_shader_main.c
+index 449c3858..e363f6bb 100644
+--- a/libs/vkd3d-shader/vkd3d_shader_main.c
++++ b/libs/vkd3d-shader/vkd3d_shader_main.c
+@@ -48,6 +48,82 @@ static void vkd3d_shader_dump_blob(const char *path, vkd3d_shader_hash_t hash, c
+     }
+ }
+ 
++
++/* F7 (build 9): VKD3D_SHADER_DUMP_PATH dumps every program and makes the
++ * device translate every program again (pipeline_library_ignore_spirv), which
++ * made pipeline creation about 200 times slower on the Fold 7 (19 Dec 03:06
++ * UTC run, through Android's FUSE-backed Download folder). VKD3D_F7_DUMP_HASHES
++ * names the programs wanted, as 16-digit hashes (VKD3D-Proton's FNV-1 of the
++ * DXBC/DXIL container, the names VKD3D_SHADER_DUMP_PATH gives its files),
++ * separated by commas, spaces or semicolons, at most 64; VKD3D_F7_DUMP_DIR is
++ * where their .dxil/.dxbc and .spv go. Only those programs are translated
++ * again (state.c); everything else still loads from the pipeline library. */
++#define VKD3D_F7_DUMP_MAX 64
++static vkd3d_shader_hash_t vkd3d_f7_dump_list[VKD3D_F7_DUMP_MAX];
++static unsigned int vkd3d_f7_dump_count;
++static char vkd3d_f7_dump_dir[VKD3D_PATH_MAX];
++static pthread_once_t vkd3d_f7_dump_once = PTHREAD_ONCE_INIT;
++
++static void vkd3d_f7_dump_init(void)
++{
++    char list[4096];
++    const char *p;
++    char *end;
++
++    if (!vkd3d_get_env_var("VKD3D_F7_DUMP_HASHES", list, sizeof(list)))
++        return;
++    if (!vkd3d_get_env_var("VKD3D_F7_DUMP_DIR", vkd3d_f7_dump_dir, sizeof(vkd3d_f7_dump_dir)))
++    {
++        ERR("F7: VKD3D_F7_DUMP_HASHES is set without VKD3D_F7_DUMP_DIR; nothing is dumped.\n");
++        return;
++    }
++
++    for (p = list; *p && vkd3d_f7_dump_count < VKD3D_F7_DUMP_MAX; )
++    {
++        unsigned long long v;
++        while (*p == ',' || *p == ' ' || *p == ';')
++            p++;
++        if (!*p)
++            break;
++        v = strtoull(p, &end, 16);
++        if (end == p)
++        {
++            ERR("F7: VKD3D_F7_DUMP_HASHES: cannot read '%s'.\n", p);
++            break;
++        }
++        vkd3d_f7_dump_list[vkd3d_f7_dump_count++] = v;
++        p = end;
++    }
++    ERR("F7: dumping %u named programs to %s (VKD3D_F7_DUMP_HASHES); only they are translated again.\n",
++            vkd3d_f7_dump_count, vkd3d_f7_dump_dir);
++}
++
++bool vkd3d_shader_f7_dump_wanted(vkd3d_shader_hash_t hash)
++{
++    unsigned int i;
++
++    pthread_once(&vkd3d_f7_dump_once, vkd3d_f7_dump_init);
++    for (i = 0; i < vkd3d_f7_dump_count; i++)
++        if (vkd3d_f7_dump_list[i] == hash)
++            return true;
++    return false;
++}
++
++bool vkd3d_shader_f7_dump_active(void)
++{
++    pthread_once(&vkd3d_f7_dump_once, vkd3d_f7_dump_init);
++    return vkd3d_f7_dump_count != 0;
++}
++
++static void vkd3d_f7_dump_named(vkd3d_shader_hash_t hash, const void *data, size_t size, const char *ext)
++{
++    if (vkd3d_shader_f7_dump_wanted(hash))
++    {
++        ERR("F7: dumping program %016"PRIx64" (.%s, %zu bytes) to %s.\n", hash, ext, size, vkd3d_f7_dump_dir);
++        vkd3d_shader_dump_blob(vkd3d_f7_dump_dir, hash, data, size, ext);
++    }
++}
++
+ static bool vkd3d_shader_replace_path(const char *filename, vkd3d_shader_hash_t hash, const void **data, size_t *size)
+ {
+     void *buffer = NULL;
+@@ -132,6 +208,11 @@ void vkd3d_shader_dump_shader(vkd3d_shader_hash_t hash, const struct vkd3d_shade
+ 
+     if (!vkd3d_get_env_var("VKD3D_SHADER_DUMP_PATH", path, sizeof(path)))
+     {
++        if (vkd3d_shader_f7_dump_active())
++        {
++            vkd3d_f7_dump_named(hash, shader->code, shader->size, ext);
++            return;
++        }
+         enabled = false;
+         return;
+     }
+@@ -149,6 +230,11 @@ void vkd3d_shader_dump_spirv_shader(vkd3d_shader_hash_t hash, const struct vkd3d
+ 
+     if (!vkd3d_get_env_var("VKD3D_SHADER_DUMP_PATH", path, sizeof(path)))
+     {
++        if (vkd3d_shader_f7_dump_active())
++        {
++            vkd3d_f7_dump_named(hash, shader->code, shader->size, "spv");
++            return;
++        }
+         enabled = false;
+         return;
+     }
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index eb26b422..8ad19b4e 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -10463,7 +10463,7 @@ static void d3d12_device_f7_ray_query_policy(struct d3d12_device *device)
+         device->workarounds.quirks.global_quirks |= VKD3D_SHADER_QUIRK_STUB_RAY_QUERY;
+ 
+     /* F7 build 4: at ERR, as GameNative runs VKD3D-Proton at VKD3D_DEBUG=err and an INFO line never shows. */
+-    ERR("F7: build 3.2-f7host7, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
++    ERR("F7: build 3.2-f7host9, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
+             device->d3d12_caps.options7.MeshShaderTier,
+             device->device_info.mesh_shader_features.meshShader ? 1u : 0u,
+             device->device_info.mesh_shader_features.taskShader ? 1u : 0u,
+diff --git a/libs/vkd3d/state.c b/libs/vkd3d/state.c
+index 9aa53f44..1dc3cc15 100644
+--- a/libs/vkd3d/state.c
++++ b/libs/vkd3d/state.c
+@@ -3031,6 +3031,18 @@ CONST_VTBL struct ID3D12PipelineStateVtbl d3d12_pipeline_state_vtbl =
+     d3d12_pipeline_state_GetCachedBlob,
+ };
+ 
++static bool vkd3d_f7_dump_wanted_bytecode(const D3D12_SHADER_BYTECODE *code)
++{
++    struct vkd3d_shader_code dxbc;
++
++    if (!code->pShaderBytecode || !code->BytecodeLength || !vkd3d_shader_f7_dump_active())
++        return false;
++    memset(&dxbc, 0, sizeof(dxbc));
++    dxbc.code = code->pShaderBytecode;
++    dxbc.size = code->BytecodeLength;
++    return vkd3d_shader_f7_dump_wanted(vkd3d_shader_hash(&dxbc));
++}
++
+ static HRESULT vkd3d_load_spirv_from_cached_state(struct d3d12_device *device,
+         const struct d3d12_cached_pipeline_state *cached_state,
+         VkShaderStageFlagBits stage, struct vkd3d_shader_code *spirv_code,
+@@ -3799,9 +3811,11 @@ static HRESULT d3d12_pipeline_state_init_compute(struct d3d12_pipeline_state *st
+     shader_interface.flags |= vkd3d_descriptor_debug_get_shader_interface_flags(
+             device->descriptor_qa_global_info, desc->cs.pShaderBytecode, desc->cs.BytecodeLength);
+ 
+-    vkd3d_load_spirv_from_cached_state(device, cached_pso,
+-            VK_SHADER_STAGE_COMPUTE_BIT, &state->compute.code,
+-            &state->compute.identifier_create_info);
++    /* F7 (build 9): a program named in VKD3D_F7_DUMP_HASHES is translated again, so it is dumped. */
++    if (!vkd3d_f7_dump_wanted_bytecode(&desc->cs))
++        vkd3d_load_spirv_from_cached_state(device, cached_pso,
++                VK_SHADER_STAGE_COMPUTE_BIT, &state->compute.code,
++                &state->compute.identifier_create_info);
+ 
+     hr = vkd3d_create_compute_pipeline(state, device, &desc->cs);
+ 
+@@ -5033,6 +5047,11 @@ static void d3d12_pipeline_state_graphics_load_spirv_from_cached_state(
+     struct d3d12_graphics_pipeline_state *graphics = &state->graphics;
+     unsigned int i, j;
+ 
++    /* F7 (build 9): if a stage is named in VKD3D_F7_DUMP_HASHES, translate them all again, so it is dumped. */
++    for (i = 0; i < graphics->stage_count; i++)
++        if (vkd3d_f7_dump_wanted_bytecode(&graphics->cached_desc.bytecode[i]))
++            return;
++
+     /* We only accept SPIR-V from cache if we can successfully load all shaders.
+      * We cannot partially fall back since we cannot handle any situation where we need inter-stage code-gen fixups.
+      * In this situation, just generate full SPIR-V from scratch.
+-- 
+2.43.0
+
