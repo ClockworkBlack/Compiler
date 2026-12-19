@@ -1,0 +1,47 @@
+From 4924f593d8bc90858a00a429a16b7ff4d66114f0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 02:54:27 +0000
+Subject: [PATCH] gameinput, f7mem: the first pressed reading's line gives its
+ sticks and triggers; the lazy-compute line names LARP_F7_COMPUTE_WAIT_MS's
+ bound (F7, f7.28)
+
+---
+ crates/larp-gpu/src/f7mem.rs             | 4 ++--
+ crates/larp-hle/src/modules/gameinput.rs | 6 ++++++
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7mem.rs b/crates/larp-gpu/src/f7mem.rs
+index 9f90339..fafe2ab 100644
+--- a/crates/larp-gpu/src/f7mem.rs
++++ b/crates/larp-gpu/src/f7mem.rs
+@@ -305,8 +305,8 @@ pub(crate) fn lazy_compute() -> bool {
+             tracing::info!(
+                 "pipelines: a compute pipeline is made at its first dispatch, from its blob on disk when there is \
+                  one, and kept from then (LARP_F7_LAZY_COMPUTE=1; all are made at the start and kept without it); \
+-                 the dispatch waits for it however long, and is never dropped; only where the title's watchdog is \
+-                 fed meanwhile"
++                 the dispatch waits for it however long, unless LARP_F7_COMPUTE_WAIT_MS bounds the wait (then it is \
++                 dropped past the bound); only where the title's watchdog is fed meanwhile"
+             );
+         } else if wrong {
+             tracing::warn!("LARP_F7_LAZY_COMPUTE is not 1; taken as off (compute pipelines are made at the start)");
+diff --git a/crates/larp-hle/src/modules/gameinput.rs b/crates/larp-hle/src/modules/gameinput.rs
+index 243c01a..3dd0e79 100644
+--- a/crates/larp-hle/src/modules/gameinput.rs
++++ b/crates/larp-hle/src/modules/gameinput.rs
+@@ -1839,6 +1839,12 @@ fn f7_first_reads(device: Option<usize>, kind: u32, found: bool, seen: Option<Pa
+         tracing::info!(
+             device = ?device,
+             buttons = format_args!("{:#06x}", pad.buttons),
++            // F7 (f7.28): which axis it was, as the title got it (sticks -1 to 1, up positive; triggers 0 to 1).
++            sticks = format_args!(
++                "left {:.2},{:.2} right {:.2},{:.2}",
++                pad.left_x, pad.left_y, pad.right_x, pad.right_y
++            ),
++            triggers = format_args!("{:.2},{:.2}", pad.left_trigger, pad.right_trigger),
+             s = format_args!("{since_start:.1}"),
+             "input (f7.26): the first reading the title got with a button pressed or a stick or trigger past 0.3"
+         );
+-- 
+2.43.0
+
