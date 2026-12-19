@@ -206,6 +206,9 @@ jobs:
           # f7.33: the census point before the reflections' spatial filter.
           cargo test --locked -p larp-gpu --lib -- f733_ f719_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.34: the shader cache's minute line.
+          cargo test --locked -p larp-gpu --lib -- f734_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
         shell: bash

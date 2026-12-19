@@ -519,9 +519,11 @@ From f7.33, with `LARP_F7_COLOUR_CENSUS=1`, the census has a new point before ea
 
 Any new runner build resets the warm start once, as the warm start is keyed on the runner itself. Untested on the phone.
 
-## Patch 0083: the reflections' filter census no longer aborts the runner (f7.34)
+## Patch 0083: the reflections' filter census no longer aborts the runner, and the shader cache says what it did (f7.34)
 
 f7.33's new census point, before the reflections' spatial filter, aborted run 1b of 19 Dec at 480 s: "index out of bounds: the len is 0 but the index is 95" in the layer's list-recording code, which cannot unwind, so the process ended [F7, read by the driver session]. The cause was f7.33's own: it looked at the filter's inputs before the dispatch was bound. A table of the game's stays described across lists, but its built copy is recycled at the end of each list and made again only at the next bind, so the look found a table described and not built.
 
 From f7.34 the look comes after the bind and before the dispatch. A sampled dispatch is bound once more afterwards, because the census pass leaves the compute state its own, and only the two sampled dispatches a frame pay for it. The census's reads of built tables, here and in its other points, now give nothing where a table is not built, instead of an index. Logging only. A run that did not use the census (`LARP_F7_COLOUR_CENSUS` off) cannot reach any of this code.
+
+The same build adds one line a minute for whether the shader cache was warm. The cache's counts were a `debug` line that appears only from frame 256, which a world that crawls at a frame a minute never reaches, so no log of 19 Dec said whether the cache was warm. From f7.34 a thread of its own says, each minute while the counts change and then every fifth minute, how many translations came from the cache and how many were made afresh in that minute and since the start: `shader cache (f7.34): in the last 60 s 300 translations came from the cache and 10 were made afresh; since the start ...`. `LARP_F7_THREAD_CPU=0` turns it off with the other lines of that module. The cache itself is untouched, so the translations f7.33 saved are kept. A cache entry is written at the moment its program is translated, not when the runner quits, so a run that aborts keeps what it had translated.
 

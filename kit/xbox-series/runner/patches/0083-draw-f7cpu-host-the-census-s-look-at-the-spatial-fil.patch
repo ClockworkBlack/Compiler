@@ -1,13 +1,16 @@
-From 8d41eac4a93af86e0c49bb3adbbe2da6558162c3 Mon Sep 17 00:00:00 2001
+From 3088c7794ec480f5410df6cc05d746054f32ec6c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 16:46:17 +0000
-Subject: [PATCH] draw: the census's look at the spatial filter's inputs comes
- after the bind and reads built tables only where they exist; fixes the index
- out of bounds that aborted f7.33 (F7, f7.34)
+Subject: [PATCH] draw, f7cpu, host: the census's look at the spatial filter's
+ inputs comes after the bind and reads built tables only where they exist
+ (fixes the index out of bounds that aborted f7.33); once a minute the shader
+ cache's counts are said (F7, f7.34)
 
 ---
- crates/larp-gpu/src/draw.rs | 65 ++++++++++++++++++++++++++-----------
- 1 file changed, 46 insertions(+), 19 deletions(-)
+ crates/larp-gpu/src/draw.rs  | 65 +++++++++++++++++++++++++-----------
+ crates/larp-gpu/src/f7cpu.rs | 51 ++++++++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs  |  1 +
+ 3 files changed, 98 insertions(+), 19 deletions(-)
 
 diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
 index 7fe845a..ffdd032 100644
@@ -142,6 +145,84 @@ index 7fe845a..ffdd032 100644
              }
              _ => false,
          };
+diff --git a/crates/larp-gpu/src/f7cpu.rs b/crates/larp-gpu/src/f7cpu.rs
+index 193e924..564cdad 100644
+--- a/crates/larp-gpu/src/f7cpu.rs
++++ b/crates/larp-gpu/src/f7cpu.rs
+@@ -238,10 +238,61 @@ fn line(wall: Duration, frames: u64, before: &[(u32, u64)], now: &[(u32, u64)],
+     text
+ }
+ 
++
++/// F7 (f7.34): the shader cache's line from the counts `before` and `now` (hits, translated afresh),
++/// `secs` seconds apart.
++fn cache_line(secs: u64, before: (u64, u64), now: (u64, u64)) -> String {
++    format!(
++        "shader cache (f7.34): in the last {secs} s {} translations came from the cache and {} were made afresh; \
++         since the start {} from the cache and {} made afresh",
++        now.0.saturating_sub(before.0),
++        now.1.saturating_sub(before.1),
++        now.0,
++        now.1,
++    )
++}
++
++/// F7 (f7.34): once a minute, on a thread of its own, the shader cache's counts (`crate::shader_cache`
++/// keeps them; its own line is a `debug` one from frame 256 on, which a crawling world does not
++/// reach), said while they change and then every fifth minute, so a run's log says whether the cache
++/// was warm. `LARP_F7_THREAD_CPU=0` turns it off with the other lines of this module. Started once.
++pub(crate) fn cache_watch() {
++    static STARTED: std::sync::Once = std::sync::Once::new();
++    if !on() {
++        return;
++    }
++    STARTED.call_once(|| {
++        let _ = std::thread::Builder::new().name("f7-cache-watch".into()).spawn(|| {
++            let mut before = (0, 0);
++            let mut quiet = 0u32;
++            loop {
++                std::thread::sleep(std::time::Duration::from_secs(60));
++                let now = crate::shader_cache::counts();
++                if now != before || quiet >= 4 {
++                    tracing::info!("{}", cache_line(60, before, now));
++                    quiet = 0;
++                } else {
++                    quiet += 1;
++                }
++                before = now;
++            }
++        });
++    });
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn f734_the_cache_line_counts_a_minute() {
++        assert_eq!(
++            super::cache_line(60, (10, 2), (310, 12)),
++            "shader cache (f7.34): in the last 60 s 300 translations came from the cache and 10 were made afresh; \
++             since the start 310 from the cache and 12 made afresh"
++        );
++    }
++
+     #[test]
+     fn f731_thread_cpu_is_on_unless_said_off() {
+         for off in ["0", "off", "false", "no", " 0 "] {
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 177a514..1b23120 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -2575,6 +2575,7 @@ fn require_ray_queries(device: &ID3D12Device) -> windows::core::Result<()> {
+     crate::f7census::prepare(device); // F7 (f7.19 colour census): its passes made before any frame
+     crate::pipeline::host::f64_as_f32_start();
+     crate::pipeline::host::store_guard_start(); // F7 (f7.32)
++    crate::f7cpu::cache_watch(); // F7 (f7.34): the shader cache's counts each minute
+     Ok(())
+ }
+ 
 -- 
 2.43.0
 
