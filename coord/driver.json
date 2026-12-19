@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T19:53Z",
+ "updated": "2026-12-19T19:58Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -757,17 +757,17 @@
   {
    "id": "speckle.gather-replace",
    "kind": "run",
-   "status": "open",
+   "status": "out",
    "owner": "owner",
    "order": 3,
    "title": "The irradiance-cache gather (b58eb3ca6ee46427) given a no-ray replacement and LARP_SKIP_PIPELINES no longer naming it; frame graph on, runner as current, screenshots at the same places",
    "evidence": [
-    "MRD140",
     "MRD141",
-    "MRL90"
+    "MRD142",
+    "MRL91"
    ],
    "expect": "The speckle on skin, hair and clothes far less or gone; the wall streaks and the pink haze unchanged (separate defects). Wrong if the speckle stays as it was. Stop and report if the world load stalls past the usual hold or the runner logs a ray-query build of b58eb3ca: then the replacement was not used and the 8-site form is being made",
-   "next": "Held (19:52, gpu): not in the next run until the runner says why b58eb3ca's no-ray file was not taken at 00:57 on 19 Dec; if that stays unknown, keep the skip (a second hang costs more than a stale result). The sheet now tracks LARP_SKIP_PIPELINES (mods, Codebreakers f7891b2c), so a gather profile would simply leave it out. The runner confirmed (19:24, from shader_replace.rs): the replacement folder needs the base b58eb3ca6ee46427.compute.dxil at its top level and the no-ray copy under no-ray\\ (no-ray\\heap-2097152\\ with the view heap at 2,097,151); the copy must use no ray queries and have an 8-byte SFI0; it is taken while rays are lowered as misses (Turnip's default). Proof: 'shader replacements: folder read' with no_ray 1 or more and refused 0, then 'shader replaced' hash=b58eb3ca6ee46427 stage=compute with a path ending no-ray\\b58eb3ca6ee46427.compute.dxil. The skip and the file are part of the warm identity, so the run is a cold manifest start; it does not stop the structure builds (12 other walkers remain). The skip is in the container's own environment, outside the profiles: the owner removes it by hand. After the phase session; the runner's view-class code fix (f7.40, another warm-up) follows",
+   "next": "Out as a speckle test (19:58): in four runs of 17 and 18 Dec the gather ran as its no-ray replacement, unskipped, and the 18 Dec 17:25 screenshots show the speckle (MRD142, MRL91). Restoring it may still correct the lighting the cache feeds; that is the owner's choice of one new pipeline, and only once the 00:56 run's miss is explained (runner: drop b58eb3ca from LARP_SKIP_PIPELINES, no file to place)",
    "updated": "2026-12-19T19:35Z"
   },
   {
