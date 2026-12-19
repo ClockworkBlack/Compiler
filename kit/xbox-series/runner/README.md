@@ -477,3 +477,12 @@ To rebuild a broken compute program off the phone, its saved DXIL is not enough:
 ## Patch 0079: the shader save also keeps the root signature the graphics layer gets (f7.30)
 
 The gpu session checked f7.29's files against the 03:06 run's VKD3D-Proton dump. The root signature the game gave (f7.29's `<root>.rs`) is not the one VKD3D-Proton receives: the runner builds its own for each pipeline from the translated programs, and that is the one a saved `.dxil` is made for [F7, read by the gpu session]. It also confirmed that the manifest's `host_fnv1` is the name VKD3D-Proton gives each program: 1,389 of the dump's 1,763 programs matched. From f7.30, `LARP_SHADER_SAVE` also writes that runner-made root signature as `<fnv1>.host.rs`, once a run. A new `host-roots.tsv` gives, for each saved program, the root signature its pipeline was made with. Pipelines of the mesh-shader stand-in are not covered; ordinary compute and graphics pipelines are. Save only; nothing else changes.
+
+## Patch 0080: which threads use the processors, per frame (f7.31)
+
+In the world the game runs at 1 to 4 frames a second, and nobody yet knows whether each frame waits for the GPU or for one of the game's threads. On warm runs the GPU's time was about two thirds of the frame [F7, read by the fps session], and per-thread CPU was only shown on the F9 overlay. From f7.31 the runner writes one line a minute:
+- the frames in that minute and the mean time per frame;
+- the CPU time per frame of all the process's threads, and how many processors' worth that is;
+- the eight busiest threads, each with its id, name and CPU time per frame, as a share of one processor.
+
+A game thread near 100 % of a processor, with the GPU's time per frame (`LARP_CARD_TIMES=1`) well under the frame interval, means the frame waits for that thread. It is on by default. `LARP_F7_THREAD_CPU=0` turns it off. Logging only.

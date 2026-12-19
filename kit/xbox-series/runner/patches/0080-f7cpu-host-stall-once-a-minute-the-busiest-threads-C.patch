@@ -1,0 +1,279 @@
+From 8ca65eae8e9a4de4f0c6999a0d6f7c68734abf51 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 05:06:42 +0000
+Subject: [PATCH] f7cpu, host, stall: once a minute, the busiest threads' CPU
+ time per frame and the frame interval; LARP_F7_THREAD_CPU=0 turns it off (F7,
+ f7.31)
+
+---
+ crates/larp-gpu/src/f7cpu.rs             | 194 +++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs              |   2 +
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   3 +
+ crates/larp-gpu/src/stall.rs             |   2 +-
+ 5 files changed, 202 insertions(+), 1 deletion(-)
+ create mode 100644 crates/larp-gpu/src/f7cpu.rs
+
+diff --git a/crates/larp-gpu/src/f7cpu.rs b/crates/larp-gpu/src/f7cpu.rs
+new file mode 100644
+index 0000000..0bb6fc9
+--- /dev/null
++++ b/crates/larp-gpu/src/f7cpu.rs
+@@ -0,0 +1,194 @@
++//! F7 (f7.31 thread CPU): once a minute, where the processors' time went
++//! by thread, per frame. On unless `LARP_F7_THREAD_CPU=0`.
++//!
++//! Why: on a Galaxy Z Fold 7 the world runs at 1 to 4 frames a second, and
++//! whether the frame waits for the card or for a thread of the title's is
++//! not known: the card's time a frame (`LARP_CARD_TIMES`) is about two
++//! thirds of the interval on a warm phone, and the rest is the title's
++//! threads or their waits. A thread that runs near a whole processor's time
++//! holds the frame; one far under it waits.
++//!
++//! At a present ([`presented`]), once [`EVERY`] has passed since the last
++//! reading, every thread of the process is read: its kernel and user time
++//! (`GetThreadTimes`; Wine reads it from the system, so the time the
++//! translator spends running a thread's code is in it). One line says the
++//! frames presented since the last reading, the mean interval, the time of
++//! all threads read both times per frame and in processors, and the
++//! [`TOP`] busiest threads, each with its id, its name where it has one
++//! (`GetThreadDescription`), its time per frame and its share of one
++//! processor ([`line`]). One reading costs a thread snapshot and an open,
++//! a query and a close per thread: once a minute.
++
++use std::sync::Mutex;
++use std::sync::atomic::{AtomicU64, Ordering};
++use std::time::{Duration, Instant};
++
++/// F7 (f7.31): how often the line comes, at the next present.
++const EVERY: Duration = Duration::from_secs(60);
++/// F7 (f7.31): the threads the line names.
++const TOP: usize = 8;
++
++/// Frames presented since the start.
++static FRAMES: AtomicU64 = AtomicU64::new(0);
++
++/// The last reading: when, the frames then, each thread's time then (100 ns).
++struct Reading {
++    at: Instant,
++    frames: u64,
++    threads: Vec<(u32, u64)>,
++}
++
++static LAST: Mutex<Option<Reading>> = Mutex::new(None);
++
++/// `LARP_F7_THREAD_CPU` as `asked`: off only for `0`, `off`, `false` or `no`.
++fn on_from(asked: Option<&str>) -> bool {
++    !matches!(asked.map(str::trim), Some("0" | "off" | "false" | "no"))
++}
++
++fn on() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = on_from(std::env::var("LARP_F7_THREAD_CPU").ok().as_deref());
++        if !on {
++            tracing::info!("threads (f7.31): the minute line of the busiest threads is off (LARP_F7_THREAD_CPU=0)");
++        }
++        on
++    })
++}
++
++/// A swap chain present was made (`crate::host`).
++pub(crate) fn presented() {
++    if !on() {
++        return;
++    }
++    let frames = FRAMES.fetch_add(1, Ordering::Relaxed) + 1;
++    let Ok(mut last) = LAST.try_lock() else { return };
++    let now = Instant::now();
++    match &*last {
++        Some(before) if now.duration_since(before.at) < EVERY => {}
++        Some(before) => {
++            let threads = threads();
++            let text = line(
++                now.duration_since(before.at),
++                frames.saturating_sub(before.frames),
++                &before.threads,
++                &threads,
++                &crate::stall::name_of,
++            );
++            tracing::info!("{text}");
++            *last = Some(Reading { at: now, frames, threads });
++        }
++        None => *last = Some(Reading { at: now, frames, threads: threads() }),
++    }
++}
++
++/// Each thread of the process: its id and kernel + user time (100 ns).
++fn threads() -> Vec<(u32, u64)> {
++    use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, INVALID_HANDLE_VALUE};
++    use windows_sys::Win32::System::Diagnostics::ToolHelp::{
++        CreateToolhelp32Snapshot, TH32CS_SNAPTHREAD, THREADENTRY32, Thread32First, Thread32Next,
++    };
++    use windows_sys::Win32::System::Threading::{
++        GetCurrentProcessId, GetThreadTimes, OpenThread, THREAD_QUERY_LIMITED_INFORMATION,
++    };
++    let ticks = |f: FILETIME| (u64::from(f.dwHighDateTime) << 32) | u64::from(f.dwLowDateTime);
++    let mut out = Vec::new();
++    // SAFETY: a snapshot of every thread, walked with a sized entry; each
++    // handle opened here is closed here.
++    unsafe {
++        let process = GetCurrentProcessId();
++        let snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
++        if snapshot == INVALID_HANDLE_VALUE {
++            return out;
++        }
++        let mut entry = THREADENTRY32 { dwSize: size_of::<THREADENTRY32>() as u32, ..std::mem::zeroed() };
++        let mut more = Thread32First(snapshot, &mut entry) != 0;
++        while more {
++            if entry.th32OwnerProcessID == process {
++                let handle = OpenThread(THREAD_QUERY_LIMITED_INFORMATION, 0, entry.th32ThreadID);
++                if !handle.is_null() {
++                    let zero = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
++                    let (mut created, mut exited, mut kernel, mut user) = (zero, zero, zero, zero);
++                    if GetThreadTimes(handle, &mut created, &mut exited, &mut kernel, &mut user) != 0 {
++                        out.push((entry.th32ThreadID, ticks(kernel) + ticks(user)));
++                    }
++                    CloseHandle(handle);
++                }
++            }
++            more = Thread32Next(snapshot, &mut entry) != 0;
++        }
++        CloseHandle(snapshot);
++    }
++    out
++}
++
++/// Each thread read both times, with its time between them (100 ns),
++/// busiest first.
++fn busiest(before: &[(u32, u64)], now: &[(u32, u64)]) -> Vec<(u32, u64)> {
++    let mut ran: Vec<(u32, u64)> = now
++        .iter()
++        .filter_map(|&(id, t)| before.iter().find(|b| b.0 == id).map(|b| (id, t.saturating_sub(b.1))))
++        .collect();
++    ran.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
++    ran
++}
++
++/// The line, over `wall` with `frames` presented, from the threads' times
++/// `before` and `now`; `name` names a thread by its id.
++fn line(wall: Duration, frames: u64, before: &[(u32, u64)], now: &[(u32, u64)], name: &dyn Fn(u32) -> String) -> String {
++    use std::fmt::Write as _;
++    let ran = busiest(before, now);
++    let wall_ticks = (wall.as_secs_f64() * 1e7).max(1.0);
++    let per = frames.max(1) as f64;
++    let ms = |t: u64| t as f64 / 1e4 / per;
++    let all: u64 = ran.iter().map(|r| r.1).sum();
++    let mut text = format!(
++        "threads (f7.31): in the last {} s, {frames} frames ({:.0} ms a frame); the {} threads read both times ran {:.0} ms \
++         a frame ({:.2} processors); busiest, CPU ms a frame and share of one processor:",
++        wall.as_secs(),
++        wall.as_secs_f64() * 1000.0 / per,
++        ran.len(),
++        ms(all),
++        all as f64 / wall_ticks,
++    );
++    for &(id, t) in ran.iter().take(TOP) {
++        let named = name(id);
++        let named = if named.is_empty() { String::new() } else { format!(" \"{}\"", named.replace('"', "'")) };
++        let _ = write!(text, " {id}{named} {:.1} ms {:.0} %;", ms(t), t as f64 * 100.0 / wall_ticks);
++    }
++    text.pop();
++    text
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f731_thread_cpu_is_on_unless_said_off() {
++        for off in ["0", "off", "false", "no", " 0 "] {
++            assert!(!on_from(Some(off)), "{off:?}");
++        }
++        for on in [None, Some(""), Some("1"), Some("yes")] {
++            assert!(on_from(on), "{on:?}");
++        }
++    }
++
++    #[test]
++    fn f731_the_line_names_the_busiest_threads_per_frame() {
++        // Two threads in both readings, one new (left out), one gone.
++        let before = [(10, 0), (11, 5_000_000), (12, 1)];
++        let now = [(10, 590_000_000), (11, 11_000_000), (13, 9_999_999_999)];
++        assert_eq!(busiest(&before, &now), [(10, 590_000_000), (11, 6_000_000)]);
++        let name = |id: u32| if id == 10 { "Main\"Thread".to_owned() } else { String::new() };
++        let text = line(Duration::from_secs(60), 120, &before, &now, &name);
++        assert_eq!(
++            text,
++            "threads (f7.31): in the last 60 s, 120 frames (500 ms a frame); the 2 threads read both times ran 497 ms a \
++             frame (0.99 processors); busiest, CPU ms a frame and share of one processor: 10 \"Main'Thread\" 491.7 ms 98 \
++             %; 11 5.0 ms 1 %"
++        );
++        // No frames: per frame as one, no division by zero.
++        assert!(line(Duration::from_secs(60), 0, &[], &[], &name).contains("0 frames (60000 ms a frame)"));
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 3231334..bd5d571 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -17143,6 +17143,8 @@ pub(crate) fn shown_dpi() -> Option<(u32, u32)> {
+ pub(crate) fn presented(result: windows::core::HRESULT) {
+     if result.0 == 0 {
+         crate::overlay::perf::presented();
++        // F7 (f7.31 thread CPU): the minute line of the busiest threads.
++        crate::f7cpu::presented();
+         return;
+     }
+     static SAID: Mutex<Vec<i32>> = Mutex::new(Vec::new());
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 188a5a5..21f20fb 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -110,6 +110,8 @@ mod f7who;
+ mod f7mesh;
+ /// F7: indirect dispatches whose records count threads, by variable.
+ mod f7threads;
++/// F7 (f7.31 thread CPU): once a minute, the busiest threads' CPU time per frame.
++mod f7cpu;
+ /// F7 (f7.13 alias clear): pooled render targets the title discards into a read layout, cleared first, by variable.
+ mod f7aliasclear;
+ /// F7 (f7.18 target writers): which pixel program writes which render targets, in which formats, by variable.
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index ab12ecc..54d856b 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -271,6 +271,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_COMPUTE_WAIT_MS",
+     // F7 (f7.26): whether a stall report dumps the threads' stacks; logging only.
+     "LARP_STALL_STACKS",
++    // F7 (f7.31): the minute line of the busiest threads' CPU time; logging only.
++    "LARP_F7_THREAD_CPU",
+     // F7 (f7.18c FSR guard): a pass of our own around FSR's dispatch, compiled at run time, and
+     // the FSR version the runtime is asked for; no translated pipeline is described by either.
+     "LARP_F7_FSR_GUARD",
+@@ -868,6 +870,7 @@ mod tests {
+             "LARP_F7_VISE_ORDER", // F7 (f7.22 VISE): a registry rule for xinput1_4 only.
+             "LARP_F7_COMPUTE_WAIT_MS", // F7 (f7.25): a wait limit only.
+             "LARP_STALL_STACKS", // F7 (f7.26): logging only.
++            "LARP_F7_THREAD_CPU", // F7 (f7.31): logging only.
+             // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
+             "LARP_F7_FSR_GUARD", "LARP_F7_FSR_VERSION",
+             "LARP_F7_RT_RESOLVES", "LARP_F7_SSR", // F7 (f7.18d left out): compute programs only.
+diff --git a/crates/larp-gpu/src/stall.rs b/crates/larp-gpu/src/stall.rs
+index 2668d7d..25aba5a 100644
+--- a/crates/larp-gpu/src/stall.rs
++++ b/crates/larp-gpu/src/stall.rs
+@@ -350,7 +350,7 @@ fn f726_stall_stacks_off_under_wine_unless_asked() {
+ }
+ 
+ /// The name a thread was given (`SetThreadDescription`), if any.
+-fn name_of(thread: u32) -> String {
++pub(crate) fn name_of(thread: u32) -> String {
+     use windows_sys::Win32::Foundation::CloseHandle;
+     use windows_sys::Win32::System::Threading::{GetThreadDescription, OpenThread, THREAD_QUERY_LIMITED_INFORMATION};
+     // SAFETY: a handle opened and closed here; the description is the
+-- 
+2.43.0
+
