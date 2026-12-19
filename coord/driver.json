@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T06:08Z",
+ "updated": "2026-12-19T06:20Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -679,15 +679,15 @@
   {
    "id": "gpu.wave-size-spills",
    "kind": "learn",
-   "status": "open",
+   "status": "done",
    "owner": "driver",
    "title": "Do the spilling world programs at the 48-register cap (the tiled-lighting draw, the raymarched lights, the primary shade; 92 ms a world frame runs at 4 waves or fewer, fps session, PMD28 on its branch) spill less when ir3 compiles them 64-wide instead of 128-wide? Offline on host F7 Turnip first; an ir3 patch only if it pays",
    "evidence": [
     "PMD26"
    ],
    "expect": "A single-size wave has twice the registers per thread, so the spills shrink or vanish and waves rise; wrong if ir3 already falls back to single size when the double one spills (then the lever is register allocation)",
-   "next": "Asked the fps session 19 Dec 06:08 UTC for the three programs' SPIR-V paths in Codebreakers; also the five recipe winners' named dump rides on run 2 (the f7.32 warm-up)",
-   "updated": "2026-12-19T06:08Z"
+   "next": "Answered from the F7 Turnip source (ir3_ra.c, ir3_ra.h) [doc]: the 48-register cap is the ISA's (r0 to r47, RA_FULL_SIZE = 48 vec4 a thread) at either wave size; wave size only sets how many waves fit, and lowers the cap only when a program demands 128-wide. So 64-wide cannot cut these spills. Left: ir3's pre-RA scheduling (modest, unmeasured), half precision (a colour risk, after the colour work), or running them less often",
+   "updated": "2026-12-19T06:20Z"
   }
  ]
 }
