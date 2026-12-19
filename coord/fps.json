@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-19T18:55Z",
+ "updated": "2026-12-19T19:00Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -222,8 +222,8 @@
     "PMO8"
    ],
    "expect": "E (ONEPASS) cuts world compaction ms by half or more; F (ONEPASS+INDEXED) cuts drawing ms too, culled triangles still removed; wrong for E if compaction ms do not fall (each one-group dispatch then runs alone). B (SCANLESS) about a third; D (compaction off) loses on drawing (world live share 59.6 %)",
-   "updated": "2026-12-19T18:55Z",
-   "next": "Runner: 0086 and 0087 ship in f7.37 (release f7-runner-vodka-legacy-0.8.5-f7.37-run128, out 19 Dec); 0089 (ONEPASS, rebased on f7.37, the runner's own 0088 being the frame graph) waits for review. ONEPASS and SCANLESS are runtime-only, INDEXED re-keys (it adds pipelines). Driver: arms A, E, F on the build carrying 0089, after runs 2 and 3, each a cool start, judged per minute on one GPU-time measure for all arms (run 2: LARP_F7_GPU_TIMES and the world card-time line differ about 2.3x; asked of the runner); B (SCANLESS, already in f7.37), C, D only if E or F surprise. Desk done 19 Dec: 0089 equals the three passes on lavapipe (12/12) and the ordered pass less its zero-area triangles (7/7); no spills on the host F7 Turnip; all 4,195 mesh programs compiled, no recipe helps (PMD29)"
+   "updated": "2026-12-19T19:00Z",
+   "next": "All mesh patches are merged: 0086 and 0087 in f7.37 (out 19 Dec), 0089 (ONEPASS, 1,024-thread version) in f7.38 (run 130). Runner: ONEPASS, SCANLESS, COMPACT and LARP_CARD_MESH_PIPELINES are runtime-only; INDEXED adds pipelines (F after a warm-up). Driver: arms A, E, (warm-up) F on f7.38, each a cool start, judged on settled world windows of LARP_F7_GPU_TIMES or the card-time line (the same measure; a minute's mean also holds the way into the world; run 2's settled compaction 44 to 49 ms a world frame). Desk done 19 Dec: 0089 equals the three passes on lavapipe (12/12) and the ordered pass less its zero-area triangles (7/7); no spills on the host F7 Turnip; all 4,195 mesh programs compiled, no recipe helps (PMD29)"
   }
  ]
 }
