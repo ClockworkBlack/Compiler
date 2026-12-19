@@ -1,0 +1,35 @@
+From 7934437df1ffcb6e6a2429995ef25775b6e29d8f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 01:10:00 +0000
+Subject: [PATCH 73/74] hooks: one line at start says how many population hooks
+ were placed and the densities asked (F7, f7.25)
+
+---
+ apps/larp/src/hooks.rs | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/apps/larp/src/hooks.rs b/apps/larp/src/hooks.rs
+index 0390449..f1302ee 100644
+--- a/apps/larp/src/hooks.rs
++++ b/apps/larp/src/hooks.rs
+@@ -3506,6 +3506,17 @@ pub fn population(blake3_hex: &str, base: usize) {
+     }
+     larp_hle::population::mark_hooked(crowd_ok, traffic_ok);
+     larp_hle::population::set_hook_targets(&HOOK_CROWD_CAP, &HOOK_CROWD, &HOOK_TRAFFIC);
++    // F7 (f7.25): said once whatever happened, so a run proves the sliders live by a line of
++    // its own, not by the absence of the warnings above.
++    let asked = |var: &str| std::env::var(var).map_or_else(|_| "unset".to_owned(), |v| v.trim().to_owned());
++    tracing::info!(
++        "population hooks: crowd {crowd_placed} of {}, traffic {traffic_placed} of {} placed; \
++         LARP_CROWD_DENSITY={} LARP_TRAFFIC_DENSITY={}",
++        crowd_specs.len(),
++        traffic_specs.len(),
++        asked("LARP_CROWD_DENSITY"),
++        asked("LARP_TRAFFIC_DENSITY")
++    );
+ }
+ 
+ #[cfg(test)]
+-- 
+2.43.0
+

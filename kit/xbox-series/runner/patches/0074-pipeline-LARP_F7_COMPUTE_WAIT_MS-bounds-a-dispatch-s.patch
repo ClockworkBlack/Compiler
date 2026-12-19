@@ -1,0 +1,143 @@
+From 356aa9e9f920ad84e206cf3997339f90438bdaee Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 01:21:53 +0000
+Subject: [PATCH 74/74] pipeline: LARP_F7_COMPUTE_WAIT_MS bounds a dispatch's
+ wait for its compute pipeline, made by a worker; past it the dispatch is
+ dropped (F7, f7.25)
+
+---
+ crates/larp-gpu/src/pipeline/make.rs     | 82 ++++++++++++++++++++++++
+ crates/larp-gpu/src/pipeline/manifest.rs |  3 +
+ 2 files changed, 85 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index e3c856d..1c844f5 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -897,6 +897,23 @@ fn ready_at(p: &Arc<Pending>, frame: u64) -> Option<&HostPipeline> {
+     // the title's watchdog is fed meanwhile ([`lazy_compute`]).
+     let lazy = (lazy_compute() && p.computes()).then(Instant::now);
+     start(p, REQUESTED);
++    // F7 (f7.25, `LARP_F7_COMPUTE_WAIT_MS`): a dispatch waits at most this
++    // long for its compute pipeline, which a worker makes (put at the front
++    // of the queue), never the title's thread; past it the dispatch is
++    // dropped and the frame goes on. Where every pipeline is waited for.
++    if let Some(budget) = f7_compute_wait() {
++        if p.computes() && !p.shaders.iter().any(|shader| shader.cull) && (lazy.is_some() || waits_for_all()) {
++            if p.made.get().is_none() {
++                bump(p);
++                until_made(p, budget);
++                if p.made.get().is_none() {
++                    f7_compute_dropped(p, frame);
++                    return None;
++                }
++            }
++            return p.made.get()?.as_ref();
++        }
++    }
+     if p.shaders.iter().any(|shader| shader.cull) {
+         wait_for(p, frame);
+     } else if let Some(began) = lazy {
+@@ -919,6 +936,60 @@ fn ready_at(p: &Arc<Pending>, frame: u64) -> Option<&HostPipeline> {
+     p.made.get()?.as_ref()
+ }
+ 
++/// F7 (f7.25): `LARP_F7_COMPUTE_WAIT_MS=N` (50 to 60000), how long a
++/// dispatch waits for a compute pipeline still being made before it is
++/// dropped ([`ready_at`]). Unset: waited for however long, as before. In
++/// one run the title's list threads made 236 large compute programs
++/// themselves at the start of the world and no frame began for 60 to 80 s.
++/// A dropped dispatch can lose work the title does once (hair, the sky's
++/// caches: [`waits_for_all`]); a later run with the cache warm, the switch
++/// off, has none of it to drop.
++fn f7_compute_wait() -> Option<Duration> {
++    static MS: OnceLock<Option<u64>> = OnceLock::new();
++    MS.get_or_init(|| {
++        let raw = std::env::var("LARP_F7_COMPUTE_WAIT_MS").ok()?;
++        let ms = f7_compute_wait_parse(&raw);
++        match ms {
++            Some(ms) => tracing::info!(
++                ms,
++                "pipelines: a dispatch waits at most {ms} ms for its compute pipeline, made by a worker, then is \
++                 dropped (LARP_F7_COMPUTE_WAIT_MS; title threads make no compute pipeline)"
++            ),
++            None => tracing::warn!(raw, "LARP_F7_COMPUTE_WAIT_MS is not a number of ms from 50 to 60000; taken as unset"),
++        }
++        ms
++    })
++    .map(Duration::from_millis)
++}
++
++fn f7_compute_wait_parse(raw: &str) -> Option<u64> {
++    raw.trim().parse::<u64>().ok().filter(|ms| (50..=60_000).contains(ms))
++}
++
++/// Dispatches dropped by [`f7_compute_wait`], the pipelines they were for
++/// (first drop each), and when it was last said.
++static F7_COMPUTE_DROPS: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++static F7_COMPUTE_TOLD: Mutex<Option<Instant>> = Mutex::new(None);
++
++fn f7_compute_dropped(p: &Pending, frame: u64) {
++    let drops = F7_COMPUTE_DROPS[0].fetch_add(1, Ordering::Relaxed) + 1;
++    if p.asked.load(Ordering::Relaxed) == frame {
++        F7_COMPUTE_DROPS[1].fetch_add(1, Ordering::Relaxed);
++    }
++    let mut told = F7_COMPUTE_TOLD.lock().unwrap_or_else(|e| e.into_inner());
++    if told.is_none_or(|t| t.elapsed() >= Duration::from_secs(10)) {
++        *told = Some(Instant::now());
++        tracing::info!(
++            drops,
++            frame,
++            being_made = waiting(),
++            programs = %crate::f7programs::stall_text(p.shaders.iter().map(|s| (s.stage, s.hash.as_str(), s.container()))),
++            "pipeline (f7.25): dispatches dropped so far while their compute pipeline is made by a worker \
++             (LARP_F7_COMPUTE_WAIT_MS; said at most every 10 s, this one the latest)"
++        );
++    }
++}
++
+ /// `LARP_WAIT_PIPELINES=1` forces synchronous waits even on depth-tested world
+ /// geometry and shadow PSOs (useful for deterministic benchmarks or debugging).
+ fn wait_all_graphics() -> bool {
+@@ -2922,6 +2993,17 @@ fn say_drained() {
+ 
+ #[cfg(test)]
+ mod tests {
++    use super::f7_compute_wait_parse;
++
++    #[test]
++    fn f725_compute_wait_parse() {
++        assert_eq!(f7_compute_wait_parse("500"), Some(500));
++        assert_eq!(f7_compute_wait_parse(" 2000 "), Some(2000));
++        assert_eq!(f7_compute_wait_parse("10"), None);
++        assert_eq!(f7_compute_wait_parse("70000"), None);
++        assert_eq!(f7_compute_wait_parse("1s"), None);
++    }
++
+     use super::*;
+ 
+     #[test]
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 54f94dc..d906328 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -267,6 +267,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     "VKD3D_SHADER_OVERRIDE",
+     // F7 (f7.22 VISE): a Wine load-order rule for xinput1_4, written once; no pipeline is described by it.
+     "LARP_F7_VISE_ORDER",
++    // F7 (f7.25): how long a dispatch waits for its compute pipeline; what is made is the same.
++    "LARP_F7_COMPUTE_WAIT_MS",
+     // F7 (f7.18c FSR guard): a pass of our own around FSR's dispatch, compiled at run time, and
+     // the FSR version the runtime is asked for; no translated pipeline is described by either.
+     "LARP_F7_FSR_GUARD",
+@@ -862,6 +864,7 @@ mod tests {
+             "VKD3D_SHADER_DUMP_PATH", // F7 (f7.18 capture): VKD3D-Proton's dump, files only.
+             "VKD3D_SHADER_OVERRIDE", // F7 (f7.22 override): files only, ignore_spirv enforced as for the dump.
+             "LARP_F7_VISE_ORDER", // F7 (f7.22 VISE): a registry rule for xinput1_4 only.
++            "LARP_F7_COMPUTE_WAIT_MS", // F7 (f7.25): a wait limit only.
+             // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
+             "LARP_F7_FSR_GUARD", "LARP_F7_FSR_VERSION",
+             "LARP_F7_RT_RESOLVES", "LARP_F7_SSR", // F7 (f7.18d left out): compute programs only.
+-- 
+2.43.0
+
