@@ -146,6 +146,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Checked.** 0115 sits on 0114 (1.4.29). 44 of 44 tests pass in F7GraphicsRulesTest and F7GamescopeRulesTest (new: `build9KeepsThePipelines`), compiled with the rule files they use. Build 9's two packages were downloaded and checked against the release's `SHA256SUMS`. Each `d3d12core.dll` holds `F7: build 3.2-f7host9` and `VKD3D_F7_DUMP_HASHES`, and the x64 one carries build 5's number (seven `movabs $0x103f65795a857990`). Nothing has run on the phone.
 
+**Built (19 Dec, run 135).** `GameNative-F7-79a64d7-app-modern-release.apk` (1.4.30, `app.gamenative.f7`), 169,885,475 bytes, SHA-256 `b863d2ad3992f93874525b7c095abdcf9d59f91dff3f594abc9c047f3b150015`, matching the hand-over's `SHA256SUMS` (on `refs/builds/gamenative-f7`, commit `dc71a2b2`, two parts). Checked: the manifest's version and package, a v2 signing block, and the app's code holds `VKD3D_F7_DUMP_HASHES`, both `d3d12core.dll` keys and build 9's x64 SHA-256. Handed to the owner; not yet run on the phone. Install it over 1.4.29; never uninstall first (that deletes the containers).
+
 ## The run log says how long the game's threads wait, and on what, version 1.4.28: patch 0113 (18 Dec 2026)
 
 Written by the fps session (research 26, P4; board item `pace.thread-waits`). **Reviewed and approved by the driver session (18 Dec)** as 0113, 1.4.28, versionCode 57; its two fixes are in. It goes into the next GameNative F7 build that is needed for another reason.
