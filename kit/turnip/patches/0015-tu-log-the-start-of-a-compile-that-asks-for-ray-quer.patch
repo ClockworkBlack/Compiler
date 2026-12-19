@@ -1,0 +1,147 @@
+From 5fcf89593dd46f767562b77a1e15f18820e83b79 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 01:20:00 +0000
+Subject: [PATCH] tu: log the start of a compile that asks for ray queries, and
+ long compiles (F7 0015)
+
+Turnip lowers each rayQueryProceed to a whole BVH walk, so a compute
+shader with many ray-query sites can compile for a very long time. A
+'compile start' line for any pipeline whose SPIR-V declares RayQueryKHR,
+and a 'compile end' (or 'compile failed') line with its time for those and
+for any compile of 1 s or more, tell 'compiling' from 'never asked'.
+TU_F7_COMPILE_LOG=0 turns the lines off. Log only; nothing else changes.
+---
+ src/freedreno/vulkan/tu_shader.cc | 99 +++++++++++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 6e4b20d..658a30a 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -4927,6 +4927,65 @@ tu_lower_mesh_pipeline(struct tu_device *dev, nir_shader **nir,
+                               io.writes_primitive_id);
+ }
+ 
++/* F7 0015: say when a pipeline whose SPIR-V asks for ray queries starts
++ * compiling, and how long any long compile took (TU_F7_COMPILE_LOG=0 for
++ * none).  Turnip lowers each rayQueryProceed to a whole BVH walk, so a
++ * shader with many of them can compile for a long time; without a start
++ * line, "compiling" cannot be told from "never asked".
++ */
++static bool
++f7_compile_log_on(void)
++{
++   static int on = -1;
++   if (on < 0) {
++      const char *e = getenv("TU_F7_COMPILE_LOG");
++      on = !(e && e[0] == '0');
++   }
++   return on;
++}
++
++static bool
++f7_stage_ray_query(const VkPipelineShaderStageCreateInfo *stage_info,
++                   char hex[17], uint32_t *words)
++{
++   const uint32_t *code = NULL;
++   size_t bytes = 0;
++   uint8_t id[BLAKE3_OUT_LEN];
++   unsigned id_len = 0;
++   const VkShaderModuleCreateInfo *minfo;
++   if (stage_info->module != VK_NULL_HANDLE) {
++      VK_FROM_HANDLE(vk_shader_module, module, stage_info->module);
++      code = (const uint32_t *) module->data;
++      bytes = module->size;
++      memcpy(id, module->hash, sizeof(module->hash));
++      id_len = sizeof(module->hash);
++   } else if ((minfo = vk_find_struct_const(stage_info->pNext,
++                                            SHADER_MODULE_CREATE_INFO))) {
++      code = minfo->pCode;
++      bytes = minfo->codeSize;
++      vk_shader_module_hash(minfo, id);
++      id_len = BLAKE3_OUT_LEN;
++   }
++   snprintf(hex, 17, "-");
++   for (unsigned i = 0; i < 8 && i < id_len; i++)
++      snprintf(hex + 2 * i, 3, "%02x", id[i]);
++   *words = (uint32_t) (bytes / 4);
++   if (!code)
++      return false;
++   /* OpCapability (17) comes first after the five-word header;
++    * RayQueryKHR is 4472.
++    */
++   for (size_t i = 5; i < bytes / 4;) {
++      const uint32_t op = code[i] & 0xffff, len = code[i] >> 16;
++      if (op != 17 || len < 2 || i + len > bytes / 4)
++         break;
++      if (code[i + 1] == 4472)
++         return true;
++      i += len;
++   }
++   return false;
++}
++
+ VkResult
+ tu_compile_shaders(struct tu_device *device,
+                    VkPipelineCreateFlags2KHR pipeline_flags,
+@@ -4948,6 +5007,33 @@ tu_compile_shaders(struct tu_device *device,
+    struct vk_sampler_state_array embedded_samplers[ARRAY_SIZE(info)] = {};
+    void *mem_ctx = ralloc_context(NULL);
+ 
++   const int64_t f7_t0 = os_time_get_nano();
++   bool f7_rq = false;
++   char f7_hex[17] = "-";
++   const char *f7_stage = "";
++   if (f7_compile_log_on()) {
++      for (mesa_shader_stage stage = MESA_SHADER_VERTEX;
++           stage < MESA_SHADER_MESH_STAGES;
++           stage = static_cast<mesa_shader_stage>(stage + 1)) {
++         if (!stage_infos[stage])
++            continue;
++         char hex[17];
++         uint32_t words = 0;
++         const bool rq = f7_stage_ray_query(stage_infos[stage], hex, &words);
++         if (!f7_rq || rq) {
++            memcpy(f7_hex, hex, sizeof(f7_hex));
++            f7_stage = _mesa_shader_stage_to_abbrev(stage);
++         }
++         if (rq) {
++            f7_rq = true;
++            tu_f7_mem_log("compile start: %s module %s asks for ray queries "
++                          "(SPIR-V %u words); each rayQueryProceed becomes a "
++                          "whole BVH walk (TU_F7_COMPILE_LOG=0 for none)",
++                          f7_stage, f7_hex, words);
++         }
++      }
++   }
++
+    for (mesa_shader_stage stage = MESA_SHADER_VERTEX;
+         stage < MESA_SHADER_MESH_STAGES;
+         stage = static_cast<mesa_shader_stage>(stage + 1)) {
+@@ -5118,10 +5204,23 @@ tu_compile_shaders(struct tu_device *device,
+ 
+    ralloc_free(mem_ctx);
+ 
++   if (f7_compile_log_on()) {
++      const long long ms = (long long) ((os_time_get_nano() - f7_t0) / 1000000);
++      if (f7_rq || ms >= 1000)
++         tu_f7_mem_log("compile end: %s module %s%s compiled in %lld ms",
++                       f7_stage, f7_hex,
++                       f7_rq ? " (ray queries)" : "", ms);
++   }
++
+    return VK_SUCCESS;
+ 
+ fail:
+    ralloc_free(mem_ctx);
++   if (f7_compile_log_on())
++      tu_f7_mem_log("compile failed: %s module %s%s after %lld ms (VkResult %d)",
++                    f7_stage, f7_hex, f7_rq ? " (ray queries)" : "",
++                    (long long) ((os_time_get_nano() - f7_t0) / 1000000),
++                    (int) result);
+ 
+    for (mesa_shader_stage stage = MESA_SHADER_VERTEX;
+         stage < MESA_SHADER_MESH_STAGES;
+-- 
+2.43.0
+
