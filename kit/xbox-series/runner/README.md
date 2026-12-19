@@ -450,3 +450,12 @@ Same rules: one change per run, cool start, unplugged, **Export AI Diagnosticsâ€
 - **0073.** One line at the start says how many crowd and traffic hooks were placed, and which densities were asked for.
 
 **To try it.** Add `LARP_F7_COMPUTE_WAIT_MS=500` beside the 01:13 run's settings. Expected: frames go on through the world's start, at the cost of some missing effects for about a minute, and the world is reached. If the picture stays wrong after the lines stop, run again without the switch: the cache is warm by then.
+
+## Patch 0075: the cache's list is kept through a stall, and the pad's first readings (f7.26)
+
+- **The cache through a stall.** The runner saves each new pipeline's blob as it is made: at once when the pipeline took 500 ms or more, otherwise through its writer threads. The list of what the title created, which the next start prepares from, and the blob counts line were only saved when a frame was sent. So a stall with no frame (8.9 min in the 01:21 run of 19 Dec) saved neither, and the last counts line in the log came before the new pipelines were made [inferred, from the code]. That is why every counts line read `written=0` [F7]. From f7.26 the watchdog's thread also asks for that save while pipelines are being made: at most every 20 s, and only when something changed.
+- **The pad.** Several lines, to tell whether a first start's lost buttons were missed or never read by the title:
+  - the title's first reading per device, with seconds since the process started;
+  - its first reading with a button pressed, or a stick or trigger past 0.3;
+  - every pad connection or removal, with how many of the title's callbacks were told (the app's Select+Start replug).
+- **Log only:** nothing changes what is drawn, and nothing changes the warm cache.

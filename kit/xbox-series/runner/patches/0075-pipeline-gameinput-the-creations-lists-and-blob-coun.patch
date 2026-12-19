@@ -1,0 +1,149 @@
+From 6089f98ce54533e9e2d84c105dfe61177f075cdd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 01:46:42 +0000
+Subject: [PATCH] pipeline, gameinput: the creations' lists and blob counts are
+ saved during a frameless stall; the title's first pad reading, first pressed
+ reading and pad connections are said (F7, f7.26)
+
+---
+ crates/larp-gpu/src/pipeline/make.rs     |  8 +++
+ crates/larp-hle/src/modules/gameinput.rs | 83 +++++++++++++++++++++++-
+ 2 files changed, 89 insertions(+), 2 deletions(-)
+
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 1c844f5..66d1b1a 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -1348,6 +1348,14 @@ fn feeder() {
+                 }
+                 end_episode();
+                 tell_episode();
++                // F7 (f7.26): the lists of the title's creations and the
++                // blobs' counts line are saved from here too (at most every
++                // 20 s, when something changed): from the frame's sweep alone
++                // a stall with no frame (8 min in one run) saved neither, and
++                // a quick-menu exit lost the list of what it made.
++                if WAITING.load(Ordering::Relaxed) != 0 || IN_WAIT.load(Ordering::Relaxed) != 0 {
++                    super::blobs::save_soon();
++                }
+             }
+         });
+         if let Err(e) = spawned {
+diff --git a/crates/larp-hle/src/modules/gameinput.rs b/crates/larp-hle/src/modules/gameinput.rs
+index 1267377..243c01a 100644
+--- a/crates/larp-hle/src/modules/gameinput.rs
++++ b/crates/larp-hle/src/modules/gameinput.rs
+@@ -22,7 +22,7 @@ use std::collections::VecDeque;
+ use std::ffi::c_void;
+ use std::ops::Deref;
+ use std::ptr::NonNull;
+-use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
+ use std::sync::{Condvar, LazyLock, Mutex, MutexGuard, PoisonError};
+ use std::thread::ThreadId;
+ use std::time::{Duration, Instant};
+@@ -1719,7 +1719,14 @@ impl State {
+             }));
+         }
+         if was != slot.connected {
+-            tracing::debug!(device = index, connected = !was, "input device: connection changed");
++            // F7 (f7.26): at info, with the title's callbacks told, so a pad
++            // replugged (the app's Select+Start) shows in the log.
++            tracing::info!(
++                device = index,
++                connected = !was,
++                callbacks = self.callbacks.iter().filter(|r| r.matches(devices, index) && r.status & STATUS_CONNECTED != 0).count(),
++                "input device: connection changed (the title's connection callbacks told)"
++            );
+             let (current, previous) = if was {
+                 (0, STATUS_CONNECTED)
+             } else {
+@@ -1805,6 +1812,77 @@ extern "system" fn timestamp(_: This) -> u64 {
+     now()
+ }
+ 
++/// F7 (f7.26): the title's first current reading per device asked for
++/// (the last entry: any device), and its first reading with a button
++/// pressed or a stick or trigger past 0.3, each said once with the time
++/// since the process started. Splits "the pad was missed" from "the title
++/// was not reading yet" on a first start after a change.
++fn f7_first_reads(device: Option<usize>, kind: u32, found: bool, seen: Option<PadState>) {
++    static READ: [AtomicBool; DEVICES + 1] = [const { AtomicBool::new(false) }; DEVICES + 1];
++    static PRESSED: [AtomicBool; DEVICES + 1] = [const { AtomicBool::new(false) }; DEVICES + 1];
++    let at = device.unwrap_or(DEVICES).min(DEVICES);
++    let since_start = f7_since_process_start();
++    if !READ[at].swap(true, Ordering::Relaxed) {
++        tracing::info!(
++            device = ?device,
++            kind = format_args!("{kind:#x}"),
++            found,
++            pad = seen.is_some(),
++            s = format_args!("{since_start:.1}"),
++            "input (f7.26): the title's first current reading for this device (None: any device)"
++        );
++    }
++    if let Some(pad) = seen
++        && f7_pressed(&pad)
++        && !PRESSED[at].swap(true, Ordering::Relaxed)
++    {
++        tracing::info!(
++            device = ?device,
++            buttons = format_args!("{:#06x}", pad.buttons),
++            s = format_args!("{since_start:.1}"),
++            "input (f7.26): the first reading the title got with a button pressed or a stick or trigger past 0.3"
++        );
++    }
++}
++
++fn f7_pressed(pad: &PadState) -> bool {
++    pad.buttons != 0
++        || [pad.left_trigger, pad.right_trigger, pad.left_x, pad.left_y, pad.right_x, pad.right_y]
++            .iter()
++            .any(|v| v.abs() > 0.3)
++}
++
++/// Seconds since the process started (its creation time), or since this
++/// was first asked where that is not known.
++fn f7_since_process_start() -> f64 {
++    static FALLBACK: LazyLock<Instant> = LazyLock::new(Instant::now);
++    #[cfg(windows)]
++    {
++        use windows_sys::Win32::Foundation::FILETIME;
++        use windows_sys::Win32::System::SystemInformation::GetSystemTimeAsFileTime;
++        use windows_sys::Win32::System::Threading::{GetCurrentProcess, GetProcessTimes};
++        let zero = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
++        let (mut created, mut a, mut b, mut c, mut now) = (zero, zero, zero, zero, zero);
++        // SAFETY: the current process's pseudo handle and five owned FILETIMEs.
++        let ok = unsafe { GetProcessTimes(GetCurrentProcess(), &mut created, &mut a, &mut b, &mut c) } != 0;
++        if ok {
++            // SAFETY: an owned FILETIME.
++            unsafe { GetSystemTimeAsFileTime(&mut now) };
++            let ticks = |t: FILETIME| (u64::from(t.dwHighDateTime) << 32) | u64::from(t.dwLowDateTime);
++            return ticks(now).saturating_sub(ticks(created)) as f64 / 1e7;
++        }
++    }
++    FALLBACK.elapsed().as_secs_f64()
++}
++
++#[test]
++fn f726_pressed_past_a_third() {
++    assert!(!f7_pressed(&PadState::default()));
++    assert!(!f7_pressed(&PadState { left_x: 0.29, ..Default::default() }));
++    assert!(f7_pressed(&PadState { right_y: -0.31, ..Default::default() }));
++    assert!(f7_pressed(&PadState { buttons: A, ..Default::default() }));
++}
++
+ extern "system" fn current_reading(
+     this: This,
+     kind: u32,
+@@ -1843,6 +1921,7 @@ extern "system" fn current_reading(
+         Value::Pad(pad) => Some(pad),
+         Value::Keys(_) => None,
+     });
++    f7_first_reads(hub.index(device), kind, found.is_some(), seen);
+     let result = hand(out, found);
+     if result == S_OK && let Some(pad) = seen {
+         state.taps.read(pad);
+-- 
+2.43.0
+
