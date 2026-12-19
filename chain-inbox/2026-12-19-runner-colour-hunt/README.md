@@ -1,4 +1,4 @@
-# 19 Dec: the runner's colour speckle, the fourth f7.34 run, and runner builds f7.35 to f7.37
+# 19 Dec: the runner's colour speckle, the fourth f7.34 run, run 2 on f7.36, and runner builds f7.35 to f7.38
 
 Facts from the owner's f7.34 run of 19 Dec (the fourth that day; logs and screenshots uploaded, never committed) and from the runner's patches 0084–0088 ([kit/xbox-series/runner/README.md](../../kit/xbox-series/runner/README.md)), in the chain's form. Staged, not in the chain. IDs use a CH prefix. The title's programs are named by label only (their hashes stay in the private repository).
 
@@ -20,6 +20,9 @@ Facts from the owner's f7.34 run of 19 Dec (the fourth that day; logs and screen
 | CHD6 | The filter's 32-bit integer input holds bit fields (two of 12 bits, one of 8; all ones means none), not a packed colour. f7.35's decode of it as a colour was wrong and was taken back in f7.36. | [doc] | the filter's translated code, read in the private repository; patch 0085 | runner; withdraws patch 0084's decode |
 | CHD7 | With its compression factor not negative, the filter's output is bounded by its inputs. Its exposure texel's first value (2 to a power) is never negative. | [doc] | the gpu session's reading of the filter's code | runner colour hunt |
 | CHD8 | The census read only the first 16 table views of a program; the filter's colour input sits past them. | [doc] | runner draw code (`f7_census_views`); patch 0088 | runner colour hunt |
+| CHD9 | Run 2 on f7.36 with the store guard on four programs: the guard said its map for every named program. The scene image's worst count of texels over 1,000 fell from 34,747 to 3,850, and the filter output's from 16,331 to 3,389. NaN and infinity appeared only in the first world frame after a 15 s stall, written by a pass that is guarded, so an earlier pass made them. | [F7] | run 2's log, read by the gpu session | runner colour hunt; CHO1 |
+| CHD10 | The card-time line over world frames and `LARP_F7_GPU_TIMES` agree over the same frames (run 2, one minute: 194 frames, compute 27.0 against 27.4 ms). A settled world window gives the mesh stand-in about 165 ms a frame, against 73 for the minute that includes the entry into the world. | [F7] | run 2's log | link 7; the fps session's arms |
+| CHD11 | f7.38 adds the fps session's one-pass compaction (`LARP_F7_MESH_ONEPASS`) to f7.37; it has not run. | [doc] | runner patch 0089 | the fps session's arms |
 
 ## Logic
 
@@ -33,5 +36,5 @@ Facts from the owner's f7.34 run of 19 Dec (the fourth that day; logs and screen
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| CHO1 | Whether the store guard changes the speckle, and what it guards. | The owner's runs 2 and 3 on f7.36 (the driver session's sheet). | f7.36 on the phone | Whether the guard stays. Expected: it says its map; the speckle stays if the source is upstream (CHL1). |
+| CHO1 | Whether the store guard changes the speckle, and what it guards (partly answered by CHD9: fewer bright texels; whether the screen looks better is the owner's to say). | The owner's runs 2 and 3 on f7.36 (the driver session's sheet). | f7.36 on the phone | Whether the guard stays. Expected: it says its map; the speckle stays if the source is upstream (CHL1). |
 | CHO2 | The first pass whose output carries the bad values. | One f7.37 run with `LARP_F7_FRAME_GRAPH=2`, read by the gpu session's `tools/framegraph`. | f7.37 on the phone, after CHO1 | Where the fix goes. Expected: a pass before bloom, most likely one of the luminance source's writers. |

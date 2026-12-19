@@ -9,13 +9,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 ## Files no chain line cites
 
-- `README.md`: 19 Dec: the runner's colour speckle, the fourth f7.34 run, and runner builds f7.35 to f7.37
+- `README.md`: 19 Dec: the runner's colour speckle, the fourth f7.34 run, run 2 on f7.36, and runner builds f7.35 to f7.38
 
 ## Files
 
 ### README.md
 
-- **Title:** 19 Dec: the runner's colour speckle, the fourth f7.34 run, and runner builds f7.35 to f7.37
+- **Title:** 19 Dec: the runner's colour speckle, the fourth f7.34 run, run 2 on f7.36, and runner builds f7.35 to f7.38
 - **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
 
