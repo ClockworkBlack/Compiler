@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.39"
+        default: "f7.40"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.39' }}
+  LABEL: ${{ inputs.label || 'f7.40' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -217,6 +217,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # f7.39: the phase plan; the GPU time line keeps its text without a plan.
           cargo test --locked -p larp-gpu --lib -- f7phases f7gputime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.40: the view class at run time, and the mismatch file.
+          cargo test --locked -p larp-gpu --lib -- f740_ f720_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p larp-shader --lib -- f740_ f720_ int_image_load
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack

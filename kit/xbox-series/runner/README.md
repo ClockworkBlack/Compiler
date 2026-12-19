@@ -595,6 +595,34 @@ A lever no phase names stays as its variable says. A lever that some phase names
 
 The pictures do not use `LARP_CAPTURE`, which would turn off barrier folding for the whole run and re-key the warm start.
 
-**Suggested plan for the waiting tests:** `graph+compact:60;compact:90;compact+onepass:90;compact+onepass+indexed:90;compact+scanless:90;compact+indexed:90;base:90;compact+drop:90`. Set `LARP_F7_MESH_COMPACT=1`, `LARP_F7_MESH_ONEPASS=1`, `LARP_F7_MESH_SCANLESS=1`, `LARP_F7_MESH_INDEXED=1`, `LARP_F7_DROP_PROGRAMS=` the three ray programs, `LARP_F7_FRAME_GRAPH=2` and `LARP_F7_GPU_TIMES=1` with the usual census and card-time variables. One cycle takes 11.5 minutes; two cycles give each arm twice. `LARP_F7_MESH_INDEXED` re-keys the warm start, so that start is cold once.
+**Suggested plan for the waiting tests** (with the driver session's changes: a `compact` baseline between every two arms, because the phone heats within minutes; each arm is judged against the mean of the two baselines beside it; `drop` last, as it leaves the lighting stale): `graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90`, with `LARP_F7_PHASES_START=60`, since the first world minute is the entry into the world. One cycle takes 11.5 minutes. Heat, clocks and memory come from `python3 kit/f7.py bench` on the Chromebook during the run, joined to the phase lines by time; the runner cannot read them inside Wine. The first plan was `graph+compact:60;compact:90;compact+onepass:90;compact+onepass+indexed:90;compact+scanless:90;compact+indexed:90;base:90;compact+drop:90`. Set `LARP_F7_MESH_COMPACT=1`, `LARP_F7_MESH_ONEPASS=1`, `LARP_F7_MESH_SCANLESS=1`, `LARP_F7_MESH_INDEXED=1`, `LARP_F7_DROP_PROGRAMS=` the three ray programs, `LARP_F7_FRAME_GRAPH=2` and `LARP_F7_GPU_TIMES=1` with the usual census and card-time variables. One cycle takes 11.5 minutes; two cycles give each arm twice. `LARP_F7_MESH_INDEXED` re-keys the warm start, so that start is cold once.
 
 **Limits.** Compare phases on the frame rate and GPU-time lines, and judge the pictures only between phases taken at the same place. Moving the camera changes the frame rate more than any lever does. A shader replacement, FEX's settings, a DLL like VISE and the driver cannot change mid-run, so their tests stay separate. Runtime only: the shader cache and the warm manifest are untouched by the phase variables.
+
+## Patch 0091: integer views read as integers (f7.40)
+
+**Why.** The gpu session found the cause behind much of the colour fault. The game keeps many numbers in views of integer formats: counts, flags, compressed texture blocks, the stencil marks. The translation declares almost every image and typed-buffer access as float. Vulkan leaves a float access to an integer view undefined. Desktop drivers copy the bits unchanged, so it works there. Turnip on the Adreno 830 takes the type from the declaration and converts the number, so a count of 5 comes back as the bits of 5.0. By minute 2 of every world run since 18 December, the mismatch log was full (4,096 pairs). Among the programs involved are the sky haze, the decals, the block compression, the depth processing that reads the stencil, and the culling counts. Patch 0060 (`LARP_F7_UINT_PLACES`) fixed only typed buffers, and only at the places listed by hand.
+
+**How.** With `LARP_F7_VIEW_CLASS=1`, each of these accesses reads, while it runs, what kind of view is bound at its slot:
+- plain image loads;
+- image stores;
+- 32-bit image atomics;
+- typed buffer loads and stores.
+
+The host already keeps a table by heap slot for buffer views; it now fills it for texture views too. The access then goes through a float, unsigned or signed handle to match, as the console does: it takes the number format from the descriptor. An integer view's bits move as they are. A float view's floats are as before.
+
+Unchanged: samples and gathers (sampling an integer view is not allowed anyway), 16-bit accesses, patch 0060's listed places and the 16-bit buffer places.
+
+**Cost.** Every program is translated again when the variable is on, so the first run with it is a warm-up (the shader cache and warm start are keyed on it only when it is on, so turning it off returns to the old caches). Each covered access adds one table read and a short branch.
+
+**What shows it worked.**
+- At the first bind, the start line `view class (LARP_F7_VIEW_CLASS=1, f7.40)`.
+- With `LARP_F7_VIEW_MISMATCH=1` also set:
+  - the minute line counts `binds with a place that takes the bound view's class at run time`;
+  - the mismatch count should fall from thousands of pairs to the few places the change does not cover;
+  - every place still mismatched goes to `D:\F7\view-mismatch\<session>.tsv` (`LARP_F7_VIEW_MISMATCH_DIR` changes the folder), not only the first 64.
+
+**What we expect.**
+- The haze, the decal streaks and part of the speckle change.
+- Whatever stays is the gather program and the light rays (their own tests).
+- A run with it off is the comparison.
