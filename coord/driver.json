@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T19:50Z",
+ "updated": "2026-12-19T19:53Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -767,7 +767,7 @@
     "MRL90"
    ],
    "expect": "The speckle on skin, hair and clothes far less or gone; the wall streaks and the pink haze unchanged (separate defects). Wrong if the speckle stays as it was. Stop and report if the world load stalls past the usual hold or the runner logs a ray-query build of b58eb3ca: then the replacement was not used and the 8-site form is being made",
-   "next": "The runner confirmed (19:24, from shader_replace.rs): the replacement folder needs the base b58eb3ca6ee46427.compute.dxil at its top level and the no-ray copy under no-ray\\ (no-ray\\heap-2097152\\ with the view heap at 2,097,151); the copy must use no ray queries and have an 8-byte SFI0; it is taken while rays are lowered as misses (Turnip's default). Proof: 'shader replacements: folder read' with no_ray 1 or more and refused 0, then 'shader replaced' hash=b58eb3ca6ee46427 stage=compute with a path ending no-ray\\b58eb3ca6ee46427.compute.dxil. The skip and the file are part of the warm identity, so the run is a cold manifest start; it does not stop the structure builds (12 other walkers remain). The skip is in the container's own environment, outside the profiles: the owner removes it by hand. After the phase session; the runner's view-class code fix (f7.40, another warm-up) follows",
+   "next": "Held (19:52, gpu): not in the next run until the runner says why b58eb3ca's no-ray file was not taken at 00:57 on 19 Dec; if that stays unknown, keep the skip (a second hang costs more than a stale result). The sheet now tracks LARP_SKIP_PIPELINES (mods, Codebreakers f7891b2c), so a gather profile would simply leave it out. The runner confirmed (19:24, from shader_replace.rs): the replacement folder needs the base b58eb3ca6ee46427.compute.dxil at its top level and the no-ray copy under no-ray\\ (no-ray\\heap-2097152\\ with the view heap at 2,097,151); the copy must use no ray queries and have an 8-byte SFI0; it is taken while rays are lowered as misses (Turnip's default). Proof: 'shader replacements: folder read' with no_ray 1 or more and refused 0, then 'shader replaced' hash=b58eb3ca6ee46427 stage=compute with a path ending no-ray\\b58eb3ca6ee46427.compute.dxil. The skip and the file are part of the warm identity, so the run is a cold manifest start; it does not stop the structure builds (12 other walkers remain). The skip is in the container's own environment, outside the profiles: the owner removes it by hand. After the phase session; the runner's view-class code fix (f7.40, another warm-up) follows",
    "updated": "2026-12-19T19:35Z"
   },
   {
@@ -797,7 +797,7 @@
     "MRD140"
    ],
    "expect": "Translations come from the cache as in runs 2 and 3 (6,897 and 6 made afresh; 6,749 and 2 made afresh), and only a new exe's warm manifest is rebuilt, which run 2 showed costs nothing at the world load. Wrong if the runner logs a re-translation of thousands of programs: then a variable in the translation key changed",
-   "next": "Sheet rules (gpu's reading of shader_cache.rs): every translation-key variable exactly as in run 3, LARP_F7_UINT_PLACES at its 3-place value, STORE_GUARD and MISS_WALKS unchanged, no VIEW_CLASS; runtime-only and free: FRAME_GRAPH, PHASES, DROP_PROGRAMS, COLOUR_CENSUS, VIEW_MISMATCH, CARD_TIMES, GPU_TIMES, PROGRAM_INFO, BIND_VA. Gather-replace makes exactly one new pipeline (the replacement); the owner decides whether it rides along"
+   "next": "Sheet rules (gpu's reading of shader_cache.rs): every translation-key variable exactly as in run 3, LARP_F7_UINT_PLACES at its 3-place value, STORE_GUARD and MISS_WALKS unchanged, no VIEW_CLASS; runtime-only and free: FRAME_GRAPH, PHASES, DROP_PROGRAMS, COLOUR_CENSUS, VIEW_MISMATCH, CARD_TIMES, GPU_TIMES, PROGRAM_INFO, BIND_VA. Gather-replace makes exactly one new pipeline (the replacement); the owner decides whether it rides along. Runner took f7.41 (float twins, 19:52). Next run's runtime-only data: VIEW_MISMATCH=1 with its .tsv, FLOAT_TWINS=1 (as a phase lever if made), FRAME_GRAPH=2 in one phase with COLOUR_CENSUS, CARD_TIMES, GPU_TIMES, PROGRAM_INFO as in run 3, DROP_PROGRAMS in the last phase. The sheet tracks UINT_PLACES and SKIP_PIPELINES at run 3's values (mods, Codebreakers f7891b2c; checked)"
   }
  ]
 }
