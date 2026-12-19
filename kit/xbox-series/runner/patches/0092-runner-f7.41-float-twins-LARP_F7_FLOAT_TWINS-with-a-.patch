@@ -1,4 +1,4 @@
-From 803ed705e3680b3ef072eb7ab0d4fd549dbf5f94 Mon Sep 17 00:00:00 2001
+From bec99ff391c54355720f139450e3163f95766517 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 20:05:41 +0000
 Subject: [PATCH] runner f7.41: float twins (LARP_F7_FLOAT_TWINS) with a start
@@ -18,7 +18,7 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
 ---
  crates/larp-gpu/src/copystat.rs          |   1 +
  crates/larp-gpu/src/device.rs            |   2 +
- crates/larp-gpu/src/draw.rs              |  63 ++++-
+ crates/larp-gpu/src/draw.rs              |  66 ++++-
  crates/larp-gpu/src/f7phases.rs          |  10 +-
  crates/larp-gpu/src/f7twins.rs           | 306 +++++++++++++++++++++++
  crates/larp-gpu/src/f7twins/pure.rs      | 160 ++++++++++++
@@ -26,7 +26,7 @@ Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
  crates/larp-gpu/src/lib.rs               |   1 +
  crates/larp-gpu/src/pipeline/host.rs     |  24 ++
  crates/larp-gpu/src/pipeline/manifest.rs |   4 +
- 10 files changed, 575 insertions(+), 4 deletions(-)
+ 10 files changed, 578 insertions(+), 4 deletions(-)
  create mode 100644 crates/larp-gpu/src/f7twins.rs
  create mode 100644 crates/larp-gpu/src/f7twins/pure.rs
 
@@ -56,7 +56,7 @@ index d11f02c..482469d 100644
          tracing::warn!(
              version = format_args!("{version:#x}"),
 diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
-index 9b1e453..4451207 100644
+index 9b1e453..2399e87 100644
 --- a/crates/larp-gpu/src/draw.rs
 +++ b/crates/larp-gpu/src/draw.rs
 @@ -1273,6 +1273,11 @@ struct Built {
@@ -93,7 +93,7 @@ index 9b1e453..4451207 100644
              );
              // Extract standing-list metadata directly from `built` before
              // putting it back, avoiding a redundant third `built_ref` lookup.
-@@ -8548,6 +8557,13 @@ impl State {
+@@ -8548,6 +8557,16 @@ impl State {
              if stood.is_some() && !table_plan.half_dwords.is_empty() {
                  half_twins(heap, &self.live, table, &table_plan.half_dwords, persistent.then_some(snapshot.halves.as_slice()), twins);
              }
@@ -103,11 +103,14 @@ index 9b1e453..4451207 100644
 +                let records = persistent.then(|| snapshot.halves.get(table_plan.half_dwords.len()..).unwrap_or_default());
 +                float_twins(heap, &self.live, table, &table_plan.floats, records, twins);
 +                built.floated = (table_plan_ptr, twins.len() > before);
++            } else {
++                // Not looked at in this build: no bind may take it as twin-free.
++                built.floated = (0, false);
 +            }
              viewed.clear();
              // Plan::of grows slot_bits only when it sets a bit.
              let takes_slots = stood.is_some()
-@@ -10883,6 +10899,51 @@ fn half_twins(
+@@ -10883,6 +10902,51 @@ fn half_twins(
      }
  }
  
