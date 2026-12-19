@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-19T19:05Z",
+ "updated": "2026-12-19T19:20Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -214,7 +214,7 @@
    "kind": "learn",
    "status": "testing",
    "owner": "fps",
-   "title": "The runner's mesh emulation (220 ms of a ~540 ms world frame at 17:25) in its best state for the stack: structure, not programs. Patches 0086 (LARP_F7_MESH_SCANLESS=1), 0087 (LARP_F7_MESH_INDEXED=1) and 0088 (LARP_F7_MESH_ONEPASS=1: one dispatch a draw, no waits inside compaction; with INDEXED, culled shared-vertex draws), handed to the runner; arms on the driver's sheet (pace.mesh-arms)",
+   "title": "The runner's mesh emulation (220 ms of a ~540 ms world frame at 17:25) in its best state for the stack: structure, not programs. Patches 0086 (LARP_F7_MESH_SCANLESS=1), 0087 (LARP_F7_MESH_INDEXED=1) and 0089 (LARP_F7_MESH_ONEPASS=1: one dispatch a draw, no waits inside compaction; with INDEXED, culled shared-vertex draws), handed to the runner; arms on the driver's sheet (pace.mesh-arms)",
    "evidence": [
     "PMD29",
     "PMD30",
@@ -222,8 +222,8 @@
     "PMO8"
    ],
    "expect": "E (ONEPASS) cuts world compaction ms by half or more; F (ONEPASS+INDEXED) cuts drawing ms too, culled triangles still removed; wrong for E if compaction ms do not fall (each one-group dispatch then runs alone). B (SCANLESS) about a third; D (compaction off) loses on drawing (world live share 59.6 %)",
-   "updated": "2026-12-19T19:05Z",
-   "next": "Runner: review and merge 0086 to 0088 and name the build; ONEPASS and SCANLESS are runtime-only, INDEXED re-keys (it adds pipelines). Driver: arms A, E, F after runs 2 and 3, each a cool start, judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture; B, C, D only if E or F surprise. Desk done 19 Dec: 0088 equals the three passes on lavapipe (12/12) and the ordered pass less its zero-area triangles (7/7); no spills on the host F7 Turnip; all 4,195 mesh programs compiled, no recipe helps (PMD29)"
+   "updated": "2026-12-19T19:20Z",
+   "next": "Runner: 0086 and 0087 are merged in f7.37 (run 128); 0089 (ONEPASS, rebased on f7.37, the runner's own 0088 being the frame graph) waits for review. ONEPASS and SCANLESS are runtime-only, INDEXED re-keys (it adds pipelines). Driver: arms A, E, F on the build carrying 0089, after runs 2 and 3, each a cool start, judged per minute on one GPU-time measure for all arms (run 2: LARP_F7_GPU_TIMES and the world card-time line differ about 2.3x; asked of the runner); B (SCANLESS, already in f7.37), C, D only if E or F surprise. Desk done 19 Dec: 0089 equals the three passes on lavapipe (12/12) and the ordered pass less its zero-area triangles (7/7); no spills on the host F7 Turnip; all 4,195 mesh programs compiled, no recipe helps (PMD29)"
   }
  ]
 }
