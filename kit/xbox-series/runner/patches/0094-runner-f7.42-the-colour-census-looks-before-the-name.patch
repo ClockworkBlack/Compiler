@@ -1,0 +1,265 @@
+From 675da4f899c7117a82579b7f4158837899fed39b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 22:50:43 +0000
+Subject: [PATCH] runner f7.42: the colour census looks before the named
+ program too (LARP_F7_COLOUR_CENSUS_AT)
+
+The census run of 19 Dec (22:39Z) named one compute
+pass (the haze pass) with LARP_F7_COLOUR_CENSUS_AT. Right after it, its colour target
+held values over 256 in 52 of 61 frames and, in one frame, 897 NaN and
+infinities: the same counts the next pass read. But every store of that
+pass is guarded to 0..256, so those texels were either there before it
+ran (it reads its target back and may write only part of it) or the
+guard does not hold. The census could not tell: it counted a compute
+pass's targets only after it.
+
+f7.42, host only (no translation, no warm-up):
+- a census point of its own, before each of the first two dispatches a
+  frame of the program LARP_F7_COLOUR_CENSUS_AT names: the textures it
+  writes as they hold before it runs, each with its last writer;
+- sample lines limited every 10 s by point and binding, not by point,
+  so each texture of a program has lines (the second target had only
+  the minute's summary);
+- 12 textures a frame, from 8, so the look before does not starve the
+  other points;
+- LARP_F7_FRAME_GRAPH counts each dispatch's targets before it too.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs          | 10 ++++++
+ crates/larp-gpu/src/f7census.rs      | 20 +++++++----
+ crates/larp-gpu/src/f7census/pure.rs | 54 +++++++++++++++++++++++++---
+ crates/larp-gpu/src/f7graph.rs       |  4 ++-
+ 4 files changed, 76 insertions(+), 12 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 16f64a7..c2cb704 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5695,6 +5695,9 @@ impl State {
+             if let Some(seq) = seq {
+                 let tag = crate::f7graph::Tag { seq, after: false };
+                 sampled |= crate::f7census::sample_graph(list, tag, stage, true, &images);
++                // F7 (f7.42): what the dispatch will write, as it holds before it: a pass that reads
++                // its own output back (or writes only part of it) is seen on both sides.
++                sampled |= crate::f7census::sample_graph(list, tag, stage, true, &out);
+             }
+             read_images = Some(images);
+             seq
+@@ -5706,6 +5709,13 @@ impl State {
+             let images = read_images.unwrap_or_else(|| self.f7_census_views(stage, true, ResourceType::Srv, true).2);
+             sampled |= crate::f7census::sample(list, crate::f7census::F719Point::SpatialIn, stage, true, &images);
+         }
++        // F7 (f7.42): the program `LARP_F7_COLOUR_CENSUS_AT` names, before its dispatch: the textures
++        // it writes as they hold now, each with its last writer.
++        let before = crate::f7census::F719Point::NamedBefore;
++        if crate::f7census::point_of(stage, true) == Some(crate::f7census::F719Point::Named) && crate::f7census::open(before) {
++            let out = self.f7_census_views(stage, true, ResourceType::Uav, true).2;
++            sampled |= crate::f7census::sample(list, before, stage, true, &out);
++        }
+         if sampled {
+             list.bump_indirect_epoch();
+             self.host_roots[1] = 0;
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 0a1cd11..97bf3da 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -33,6 +33,11 @@
+ //!   and those whose name holds `LARP_F7_COLOUR_CENSUS_AT`: after a
+ //!   dispatch what it writes, before a draw what it reads. A name word is
+ //!   a pattern, not an identification; the lines name each program.
++//! - F7 (f7.42): before each of the first two dispatches a frame of the program
++//!   `LARP_F7_COLOUR_CENSUS_AT` names: the textures it writes, as they hold before it runs,
++//!   each with the program that last wrote it (a point of its own, `NamedBefore`), so a pass
++//!   that reads back its own output, or writes only part of it, is seen on both sides; and the
++//!   lines below are limited by point and binding, so each of its textures has lines.
+ //!
+ //! The main lighting pass and the bloom are not identified: no name of
+ //! theirs is known to this build (the reports name none), so they are not
+@@ -867,7 +872,8 @@ fn sample_with(
+             skip(image, Some(format), "no free read-back place");
+             continue;
+         };
+-        let writer = if image.unordered { None } else { writer_of(image.resource) };
++        // F7 (f7.42): a texture counted before the pass that writes it is named with its last writer.
++        let writer = if image.unordered && point != F719Point::NamedBefore { None } else { writer_of(image.resource) };
+         let back = Back {
+             slot,
+             frame,
+@@ -924,13 +930,14 @@ fn sample_with(
+ /// When each point's line was last said, whether a bad sample was, and the
+ /// minute's rows since it began.
+ struct Said {
+-    last: [Option<Instant>; F719Point::ALL.len()],
++    /// F7 (f7.42): by point and binding (`UAV r1+96`), so that each texture of a point has its lines.
++    last: Option<std::collections::HashMap<(F719Point, String), Instant>>,
+     first_bad: bool,
+     minute: Option<F719Minute>,
+     began: Option<Instant>,
+ }
+ 
+-static LINES: Mutex<Said> = Mutex::new(Said { last: [None; F719Point::ALL.len()], first_bad: false, minute: None, began: None });
++static LINES: Mutex<Said> = Mutex::new(Said { last: None, first_bad: false, minute: None, began: None });
+ 
+ /// The read-backs of a list that has run (`crate::host` `read_backs`): each
+ /// texture's counts, said as [`pure::f719_due`] asks, and the minute's lines.
+@@ -988,9 +995,10 @@ pub(crate) fn landed(backs: Vec<Back>) {
+         let bad = counts.bad() != 0;
+         let now = Instant::now();
+         let mut said = LINES.lock().unwrap_or_else(|e| e.into_inner());
+-        let at = row.point.index();
+-        if pure::f719_due(said.last[at].map(|t| now.duration_since(t).as_secs_f64()), bad, said.first_bad) {
+-            said.last[at] = Some(now);
++        let key = (row.point, row.binding.clone());
++        let last = said.last.get_or_insert_with(Default::default).get(&key).copied();
++        if pure::f719_due(last.map(|t| now.duration_since(t).as_secs_f64()), bad, said.first_bad) {
++            said.last.get_or_insert_with(Default::default).insert(key, now);
+             said.first_bad |= bad;
+             tracing::info!("{}{}", pure::f719_sample_line(&row, back.frame, &counts, bright), pure::f737_range_text(range));
+         }
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index df2988d..e244409 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -33,6 +33,11 @@ pub(crate) enum F719Point {
+     /// A program whose name holds a post-effect word ([`F719_PATTERN`]):
+     /// after a dispatch (what it writes) or before a draw (what it reads).
+     Pattern,
++    /// F7 (f7.42): `LARP_F7_COLOUR_CENSUS_AT`'s name part, before a dispatch: the textures it
++    /// writes (its unordered access views) as they are before it runs, each with the program that
++    /// last wrote it; a pass that reads its own output and writes it back (or writes only part of
++    /// it) is then seen on both sides.
++    NamedBefore,
+     /// `LARP_F7_COLOUR_CENSUS_AT`'s name part: after a dispatch or before a
+     /// draw, as [`F719Point::Pattern`].
+     Named,
+@@ -42,13 +47,14 @@ pub(crate) enum F719Point {
+ 
+ impl F719Point {
+     /// Every point, in the frame order assumed.
+-    pub(crate) const ALL: [F719Point; 8] = [
++    pub(crate) const ALL: [F719Point; 9] = [
+         F719Point::Miss,
+         F719Point::SpatialIn,
+         F719Point::Spatial,
+         F719Point::Temporal,
+         F719Point::Exposure,
+         F719Point::Pattern,
++        F719Point::NamedBefore,
+         F719Point::Named,
+         F719Point::Composite,
+     ];
+@@ -63,6 +69,7 @@ impl F719Point {
+             F719Point::Named => 5,
+             F719Point::Composite => 6,
+             F719Point::SpatialIn => 7,
++            F719Point::NamedBefore => 8,
+         }
+     }
+ 
+@@ -75,6 +82,7 @@ impl F719Point {
+             F719Point::Temporal => "reflections' temporal resolve (opaque)",
+             F719Point::Exposure => "local exposure grid",
+             F719Point::Pattern => "post effect by name word (not identified)",
++            F719Point::NamedBefore => "named by LARP_F7_COLOUR_CENSUS_AT, before it (what it will write, as it holds now)",
+             F719Point::Named => "named by LARP_F7_COLOUR_CENSUS_AT",
+             F719Point::Composite => "composite's inputs, before tone mapping",
+         }
+@@ -90,8 +98,9 @@ impl F719Point {
+ /// Most samples of one point in one frame (its first calls of the frame
+ /// with a texture the census counts).
+ pub(crate) const F719_PER_POINT: u8 = 2;
+-/// Most textures counted in one frame, over all points.
+-pub(crate) const F719_PER_FRAME: u8 = 8;
++/// Most textures counted in one frame, over all points (f7.42: 12, from 8, so that the named
++/// program's look before it does not use up the other points' textures).
++pub(crate) const F719_PER_FRAME: u8 = 12;
+ /// Most textures counted of one call (its first, in the order of its
+ /// bindings).
+ pub(crate) const F719_PER_CALL: usize = 4;
+@@ -463,6 +472,8 @@ pub(crate) struct F719Row {
+ impl F719Row {
+     fn text(&self) -> String {
+         let writer = match (&self.writer, self.point) {
++            (Some(w), F719Point::NamedBefore) => format!("before it; last written by {w}"),
++            (None, F719Point::NamedBefore) => "before it; last writer not seen".to_owned(),
+             (_, p) if !matches!(p, F719Point::Composite | F719Point::SpatialIn) && self.binding.starts_with("UAV") => {
+                 "written by it".to_owned()
+             }
+@@ -498,7 +509,8 @@ pub(crate) fn f719_sample_line(row: &F719Row, frame: u64, c: &F719Counts, bright
+ }
+ 
+ /// Whether a sample's line is said: the first sample with a bad texel, and
+-/// else at most every 10 s (`since_last_secs`: since the point's last line).
++/// else at most every 10 s (`since_last_secs`: since the last line of the point and binding;
++/// f7.42: by binding too, so a program's second texture has lines of its own).
+ pub(crate) fn f719_due(since_last_secs: Option<f64>, bad: bool, first_bad_said: bool) -> bool {
+     (bad && !first_bad_said) || since_last_secs.is_none_or(|s| s >= 10.0)
+ }
+@@ -646,7 +658,12 @@ pub(crate) fn f719_first_line(m: &F719Minute) -> String {
+ 
+ /// The start line: what is counted, where, at what cost.
+ pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
+-    let named = at.map_or(String::new(), |a| format!(", and programs whose name holds `{a}`"));
++    let named = at.map_or(String::new(), |a| {
++        format!(
++            ", and programs whose name holds `{a}` (f7.42: also before each of its dispatches, what it will write as \
++             it holds then, with its last writer)"
++        )
++    });
+     format!(
+         "colour census (LARP_F7_COLOUR_CENSUS=1, f7.19): NaN, Inf, negative, over-65504 and over-{bright} texels counted, \
+          nothing changed, at: the reflections' miss, spatial filter and temporal resolve (after each dispatch, what it \
+@@ -932,6 +949,33 @@ mod tests {
+         ));
+     }
+ 
++    #[test]
++    fn f742_the_look_before_the_named_program_is_a_point_of_its_own() {
++        // In the frame order just before the named program's look after it, with its own index.
++        let at = F719Point::ALL.iter().position(|p| *p == F719Point::NamedBefore).unwrap();
++        assert_eq!(F719Point::ALL[at + 1], F719Point::Named);
++        assert_eq!(F719Point::NamedBefore.index(), 8);
++        // A UAV counted before it is named with its last writer, not as written by it.
++        let mut r = row(F719Point::NamedBefore, "UAV r1+96");
++        r.writer = Some("CS_Writer 0123456789abcdef".to_owned());
++        let line = f719_sample_line(&r, 7, &F719Counts::default(), 256.0);
++        assert!(line.contains("before it; last written by CS_Writer 0123456789abcdef"), "{line}");
++        assert!(!line.contains("written by it"), "{line}");
++        r.writer = None;
++        assert!(f719_sample_line(&r, 7, &F719Counts::default(), 256.0).contains("before it; last writer not seen"));
++        // The look after it still says the program wrote it.
++        assert!(f719_sample_line(&row(F719Point::Named, "UAV r1+96"), 7, &F719Counts::default(), 256.0)
++            .contains("(written by it)"));
++        // Its calls are its own: two before and two after the named program in one frame.
++        let mut b = F719Budget::default();
++        for p in [F719Point::NamedBefore, F719Point::Named, F719Point::NamedBefore, F719Point::Named] {
++            assert!(b.open(3, p) && b.take(3, p, true) && b.take(3, p, false));
++        }
++        assert!(!b.open(3, F719Point::Named) && !b.open(3, F719Point::NamedBefore));
++        assert!(b.open(3, F719Point::Composite), "8 of 12 textures spent: the composite still has room");
++        assert!(f719_start_line(256.0, Some("Haze")).contains("also before each of its dispatches"));
++    }
++
+     #[test]
+     fn f719_a_bright_limit_under_1_is_refused() {
+         assert!(f719_parse_bright(Some("0.5")).unwrap_err().contains("stays 1000"));
+diff --git a/crates/larp-gpu/src/f7graph.rs b/crates/larp-gpu/src/f7graph.rs
+index c76e772..2889a7b 100644
+--- a/crates/larp-gpu/src/f7graph.rs
++++ b/crates/larp-gpu/src/f7graph.rs
+@@ -11,7 +11,9 @@
+ //! the program's bytes hold one), the title textures its programs read and write through tables
+ //! (binding, title resource, host format, size, the program that last wrote it) and a draw's
+ //! render targets. The float textures a pass reads are counted before it, and those a dispatch
+-//! writes after it, by the colour census's own pass (`crate::f7census`), each a `census` record
++//! writes after it (f7.42: and before it too, a `census` record with `after` false on a `UAV`
++//! binding, so a pass that reads back what it writes, or writes only part of it, shows both
++//! sides), by the colour census's own pass (`crate::f7census`), each a `census` record
+ //! with its NaN, Inf, negative, over-65,504 and over-bright counts and each channel's least and
+ //! greatest finite value. A `frame` record marks each frame's start, an `end` record the end.
+ //!
+-- 
+2.43.0
+

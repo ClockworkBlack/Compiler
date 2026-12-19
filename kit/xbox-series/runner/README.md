@@ -662,3 +662,17 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 
 **Checks (the gpu session, offline).** The program compiles on Turnip for the Adreno 830 at the same 24 registers and 8 waves, with 4,113 instructions becoming 4,267. All 262 translator tests pass. It changes the translator, so it is part of f7.41's one warm-up and adds none of its own.
 
+
+## Patch 0094: the colour census looks before the named program (f7.42)
+
+**Why.** The census run of 19 Dec (22:39Z, f7.41, `LARP_F7_COLOUR_CENSUS_AT` naming the haze pass, `LARP_F7_COLOUR_CENSUS_BRIGHT=256`) found the haze pass's colour target holding values over 256 right after it in 52 of 61 frames, and in one frame 897 NaN and infinities: the same counts the next pass (the luminance downsample) read. But all three of that pass's stores are guarded to 0 to 256 (`LARP_F7_STORE_GUARD`), and its second target held -10,000 in almost every texel, with NaN, infinities and ±65,504 in 3 of 12 sampled frames. So those values were either in the textures before the pass ran (it reads its target back, and an indirect pass may write only part of it), or the guard does not hold in the pipeline used. The census could not tell: it counted a compute pass's targets only after it, and its lines were limited by point, so the second target had only the minute's summary.
+
+**How (host only).**
+- A census point of its own: before each of the first two dispatches a frame of the program `LARP_F7_COLOUR_CENSUS_AT` names, the textures it writes as they hold before it runs, each with the program that last wrote it. Its lines read `named by LARP_F7_COLOUR_CENSUS_AT, before it (what it will write, as it holds now) at frame N: UAV ... (before it; last written by ...)`, with each channel's least and greatest value.
+- Sample lines at most every 10 s by point and binding, not by point.
+- 12 textures a frame, from 8.
+- `LARP_F7_FRAME_GRAPH` counts each dispatch's targets before it too (a `census` record with `after` false on a `UAV` binding).
+
+**Reading it.** Before against after, per channel: if the over-256 values and NaN are already there before the pass, they come from an earlier writer (the line names it) and the guard is fine; if they appear only after, the guard does not hold.
+
+**Cost.** No translation change, so no warm-up: the shader cache keeps every program. A new runner loses only the loading-screen prewarm list; the pipelines come back from the blob cache. The look before costs about as much as the look after (two to four textures at 853x480 a frame, about 0.1 ms each [estimated]).
