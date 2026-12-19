@@ -1,0 +1,175 @@
+From 71a265ab796b7a1b93921fd7f86229418aa3c316 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 03:48:20 +0000
+Subject: [PATCH] pipeline host, f7programs: the shader save writes the host
+ root signature VKD3D-Proton is handed as <fnv1>.host.rs, and host-roots.tsv
+ pairs each saved program with it (F7, f7.30)
+
+---
+ crates/larp-gpu/src/f7programs.rs    | 95 +++++++++++++++++++++++++++-
+ crates/larp-gpu/src/pipeline/host.rs |  6 ++
+ 2 files changed, 100 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index a83d427..798c1ab 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -377,6 +377,8 @@ enum SaveKind {
+     Dxil,
+     /// F7 (f7.29 save): a root signature, `<root>.rs`, by its hash.
+     Root,
++    /// F7 (f7.30 save): a host root signature, `<fnv1>.host.rs`.
++    HostRoot,
+ }
+ 
+ /// F7 (f7.18 save): what a run has saved: by kind, the programs whose file
+@@ -388,6 +390,10 @@ struct SaveBook {
+     cdxil: std::collections::HashSet<u64>,
+     dxil: std::collections::HashSet<u64>,
+     roots: std::collections::HashSet<u64>,
++    host_roots: std::collections::HashSet<u64>,
++    /// F7 (f7.30 save): (program, host root signature) pairs said in
++    /// `host-roots.tsv`.
++    host_pairs: std::collections::HashSet<(u64, u64)>,
+     rows: std::collections::HashMap<u64, SaveRow>,
+ }
+ 
+@@ -399,6 +405,7 @@ impl SaveBook {
+             SaveKind::Cdxil => self.cdxil.insert(hash),
+             SaveKind::Dxil => self.dxil.insert(hash),
+             SaveKind::Root => self.roots.insert(hash),
++            SaveKind::HostRoot => self.host_roots.insert(hash),
+         }
+     }
+ 
+@@ -539,9 +546,10 @@ fn save_file(dir: &std::path::Path, hash: &str, stage: &str, kind: SaveKind, byt
+         SaveKind::Cdxil => "cdxil",
+         SaveKind::Dxil => "dxil",
+         SaveKind::Root => "rs",
++        SaveKind::HostRoot => "host.rs",
+     };
+     let path = match kind {
+-        SaveKind::Root => dir.join(format!("{hash}.{ext}")),
++        SaveKind::Root | SaveKind::HostRoot => dir.join(format!("{hash}.{ext}")),
+         _ => dir.join(format!("{hash}.{stage}.{ext}")),
+     };
+     match std::fs::write(&path, bytes) {
+@@ -597,6 +605,71 @@ pub(crate) fn save_root(hashes: &[&str], root: u64, blob: &[u8]) -> Option<bool>
+     write.then(|| save_file(dir, &format!("{root:016x}"), "", SaveKind::Root, blob))
+ }
+ 
++/// F7 (f7.30 save): the first line of `<LARP_SHADER_SAVE>/host-roots.tsv`:
++/// which host root signature each saved program's host pipeline was made
++/// with. One line per program and host root signature, once a run (a
++/// program in several host pipelines, a pixel program with its quad mask
++/// variant, has several). `host_root`: [`fnv1`] of the serialized host root
++/// signature, the bytes VKD3D-Proton is handed, also the name of its file
++/// `<host_root>.host.rs`.
++pub(crate) const HOST_ROOTS_HEADER: &str = "hash\tstage\thost_root";
++
++/// F7 (f7.30 save): a line of `host-roots.tsv` ([`HOST_ROOTS_HEADER`]).
++fn host_root_line(hash: u64, stage: &str, host_root: u64) -> String {
++    format!("{hash:016x}\t{stage}\t{host_root:016x}\n")
++}
++
++/// F7 (f7.30 save): a host pipeline is made for the `programs` (stage,
++/// hash) with the host root signature serialized as `blob`
++/// (`crate::pipeline::host`): for each saved one ([`save_wanted`]), writes
++/// `<fnv1>.host.rs` once a run and a line of `host-roots.tsv` once a run
++/// per program and root. This is the root signature a saved `.dxil` is
++/// made for, not the title's (`<root>.rs`, [`save_root`]). Nothing unless
++/// [`saving`].
++pub(crate) fn save_host_root(programs: &[(&str, &str)], blob: &[u8]) {
++    let Some(dir) = save_dir() else { return };
++    let wanted: Vec<(&str, u64)> = programs
++        .iter()
++        .filter(|(_, hash)| save_wanted(hash))
++        .filter_map(|&(stage, hash)| Some((stage, u64::from_str_radix(hash, 16).ok()?)))
++        .collect();
++    if wanted.is_empty() || blob.is_empty() {
++        return;
++    }
++    let host_root = fnv1(blob);
++    let (write, lines) = with_save(dir, |state| {
++        let write = state.book.first(SaveKind::HostRoot, host_root);
++        let lines: String = wanted
++            .iter()
++            .filter(|&&(_, h)| state.book.host_pairs.insert((h, host_root)))
++            .map(|&(stage, h)| host_root_line(h, stage, host_root))
++            .collect();
++        (write, lines)
++    });
++    if write {
++        save_file(dir, &format!("{host_root:016x}"), "", SaveKind::HostRoot, blob);
++    }
++    if !lines.is_empty() {
++        append_host_roots(dir, &lines);
++    }
++}
++
++/// F7 (f7.30 save): `lines` appended to `host-roots.tsv`, its header first
++/// where it is new.
++fn append_host_roots(dir: &std::path::Path, lines: &str) {
++    use std::io::Write as _;
++    let path = dir.join("host-roots.tsv");
++    let wrote = std::fs::OpenOptions::new().create(true).append(true).open(&path).and_then(|mut file| {
++        if file.metadata()?.len() == 0 {
++            file.write_all(format!("{HOST_ROOTS_HEADER}\n").as_bytes())?;
++        }
++        file.write_all(lines.as_bytes())
++    });
++    if let Err(e) = wrote {
++        save_failed(&path, &e);
++    }
++}
++
+ /// F7 (f7.18 save): the program `hash` is translated (`crate::pipeline`, its
+ /// first translation, before a replacement is put in): writes the
+ /// translator's host DXIL `dxil` as `<hash>.<stage>.dxil` once a run, and
+@@ -3218,6 +3291,26 @@ mod tests {
+         let _ = std::fs::remove_dir_all(&dir);
+     }
+ 
++    #[test]
++    fn f730_host_roots_lines_and_files() {
++        assert_eq!(HOST_ROOTS_HEADER.split('\t').count(), 3);
++        assert_eq!(host_root_line(0xd070_0000_0000_0007, "compute", 0xab), "d070000000000007\tcompute\t00000000000000ab\n");
++        let mut book = SaveBook::default();
++        assert!(book.first(SaveKind::HostRoot, 0xab));
++        assert!(!book.first(SaveKind::HostRoot, 0xab));
++        assert!(book.first(SaveKind::Root, 0xab));
++        assert!(book.host_pairs.insert((7, 0xab)));
++        assert!(!book.host_pairs.insert((7, 0xab)));
++        let dir = std::env::temp_dir().join(format!("larp-f730-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        assert!(save_file(&dir, "00000000000000ab", "", SaveKind::HostRoot, b"DXBC"));
++        assert_eq!(std::fs::read(dir.join("00000000000000ab.host.rs")).unwrap(), b"DXBC");
++        append_host_roots(&dir, "a\n");
++        append_host_roots(&dir, "b\n");
++        assert_eq!(std::fs::read_to_string(dir.join("host-roots.tsv")).unwrap(), format!("{HOST_ROOTS_HEADER}\na\nb\n"));
++        let _ = std::fs::remove_dir_all(&dir);
++    }
++
+     #[test]
+     fn f718_a_debug_name_is_found_in_the_bytes_where_no_container_reads() {
+         assert_eq!(debug_name(b"\x00CS_ProgMiss_1a2b3c4d\x00", "compute"), "CS_ProgMiss_1a2b3c4d");
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index 77563d9..d7a1a78 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -2083,6 +2083,12 @@ impl HostPipeline {
+                 return None;
+             }
+         };
++        // F7 (f7.30 save): the root signature VKD3D-Proton is handed for these programs,
++        // for translating a saved `.dxil` off the phone (nothing unless the save is on).
++        if crate::f7programs::save_dir().is_some() {
++            let programs: Vec<(&str, &str)> = stages.iter().map(|&(s, _, _)| (s.stage, s.hash.as_str())).collect();
++            crate::f7programs::save_host_root(&programs, &root_blob);
++        }
+         // Only names the cached blobs from here on.
+         let root_blob: Cow<'_, [u8]> = if places.is_empty() {
+             Cow::Borrowed(&root_blob)
+-- 
+2.43.0
+
