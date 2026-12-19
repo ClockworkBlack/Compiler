@@ -720,8 +720,8 @@
     "MRD138"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "ONEPASS is runner patch 0089 (rebased on f7.37, in review), so E and F wait for the build after f7.37; B and C are not run on f7.37 meanwhile, to spare the owner's cool starts. Every arm is judged on one measure, the one the runner names (LARP_F7_GPU_TIMES or the world-only card-time line); compaction was 25 to 29 % of the mesh emulation's time in run 2",
-   "updated": "2026-12-19T18:47Z"
+   "next": "On f7.38 (run 130, building) after the frame-graph run, which warms its manifest; judged on GPU_TIMES windows after the first world minute (settled world in run 2: stand-in about 165 ms a frame, compute ~70, compaction ~48, raster ~43; runner 18:58)",
+   "updated": "2026-12-19T19:00Z"
   },
   {
    "id": "other.frame-graph-run",
@@ -729,14 +729,14 @@
    "status": "open",
    "owner": "owner",
    "order": 3,
-   "title": "After run 3: one run on runner f7.37 (run 128, building; adds fps's 0086 and 0087, unused here, and the runner's 0088) with run 2's variables plus LARP_F7_FRAME_GRAPH=2; it is also f7.37's warm-up (a new exe rebuilds the warm manifest once; translations stay cached). The owner uploads the logs and the .jsonl from Download/F7/framegraph",
+   "title": "After run 3: one run on runner f7.38 (run 130, building: f7.37 plus fps's ONEPASS 0089; f7.37 is skipped, so one exe covers this run and the mesh arms) with run 2's variables plus LARP_F7_FRAME_GRAPH=2; it is also f7.37's warm-up (a new exe rebuilds the warm manifest once; translations stay cached). The owner uploads the logs and the .jsonl from Download/F7/framegraph",
    "evidence": [
     "MRD139",
     "MRL89"
    ],
    "expect": "A frame graph of two world frames (writers and readers of every target) about 30 s into the world, those two frames very slow by design; the census, now over 64 table views and with per-channel min and max, counts the spatial filter's colour input r1+64 at last. Wrong if the .jsonl is missing or the census still skips r1+64",
-   "next": "f7.37 checked by driver (18:55): release f7-runner-vodka-legacy-0.8.5-f7.37-run128, vodka-legacy.exe 31,508,480 bytes, SHA-256 4b1fe34b…9fce, build line v0.8.5-vodka-f7.37, carries LARP_F7_FRAME_GRAPH, LARP_F7_MESH_SCANLESS and LARP_F7_MESH_INDEXED (no ONEPASS, no rays-blocked mode). Waiting on run 3; mods adds the 'graph' profile (run 2's variables + LARP_F7_FRAME_GRAPH=2)",
-   "updated": "2026-12-19T18:55Z"
+   "next": "Waiting on f7.38 (driver checks it) and on run 3; the sheet (Codebreakers e5257e9f, checked: run 3 + LARP_F7_FRAME_GRAPH=2) then moves its runner line to f7.38",
+   "updated": "2026-12-19T19:00Z"
   },
   {
    "id": "speckle.rays-blocked",
