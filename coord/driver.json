@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T05:52Z",
+ "updated": "2026-12-19T05:58Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -659,8 +659,8 @@
     "MRD133"
    ],
    "expect": "'F7: override 57764250488c0fd3 (.spv, 53956 bytes)' once; hold near 7-8 s; the coloured dots fewer or gone if the reflection filter's bright output is their source; wrong if they look the same (then the source is upstream of that filter)",
-   "next": "Agreed by runner, fps and gpu sessions 19 Dec 05:35 UTC",
-   "updated": "2026-12-19T05:52Z"
+   "next": "The owner's sheet is the mods session's pace.full-capture (claude/jolly-einstein-iziuda e5e27238): its VKD3D and Turnip lines checked by the driver 19 Dec 05:58 UTC (override dir kept; no stock dump or override and no F7 dump; TU_F7_FAULT_INFO=0; TU_F7_SHADER_CENSUS=2; F7_RUNLOG=1). Then gpu.run-fault-info's two f7.32 starts",
+   "updated": "2026-12-19T05:58Z"
   },
   {
    "id": "gpu.run-fault-info",
