@@ -1,0 +1,204 @@
+From 143b3a69ec736c22a80abae52ab7e340ca3f00d9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 23:53:27 +0000
+Subject: [PATCH] runner f7.43: narrow integer textures' normalized twins
+ (LARP_F7_FLOAT_TWINS=narrow)
+
+A float sample of an 8-, 10- or 16-bit integer texture comes back converted on
+Turnip (0 to 255) where the console's texture unit hands over the integer's
+bits. With narrow, such a texture is made castable to its UNORM or SNORM twin
+and a place declared float is shown that twin. Runtime only: no warm-up.
+---
+ crates/larp-gpu/src/f7twins.rs      | 14 ++++--
+ crates/larp-gpu/src/f7twins/pure.rs | 73 ++++++++++++++++++++++++++++-
+ crates/larp-gpu/src/formatviews.rs  |  5 +-
+ 3 files changed, 84 insertions(+), 8 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7twins.rs b/crates/larp-gpu/src/f7twins.rs
+index 23460be..cd78e2b 100644
+--- a/crates/larp-gpu/src/f7twins.rs
++++ b/crates/larp-gpu/src/f7twins.rs
+@@ -34,6 +34,12 @@ pub(crate) mod pure;
+ 
+ pub(crate) use pure::{Mode, parse, twin_format};
+ 
++/// The twin a texture of `format` gets in the mode in force (f7.43: with `narrow`, the
++/// narrow integers' normalized twin too); none while textures are not on.
++pub(crate) fn texture_twin(format: u32) -> Option<u32> {
++    pure::texture_twin(format, *MODE.get()?)
++}
++
+ /// The mode the variable asks for, read once (a value it cannot read is said, and is off).
+ pub(crate) fn asked() -> Mode {
+     static ASKED: OnceLock<Mode> = OnceLock::new();
+@@ -55,7 +61,7 @@ static MODE: OnceLock<Mode> = OnceLock::new();
+ /// of the same family is then made in float, as asked, where before it was made in the
+ /// texture's integer format.
+ pub(crate) fn textures_on() -> bool {
+-    MODE.get() == Some(&Mode::All)
++    matches!(MODE.get(), Some(Mode::All | Mode::Narrow))
+ }
+ 
+ /// A float twin found no single slot free: the title's entry was kept.
+@@ -115,10 +121,10 @@ pub(crate) fn looked(view: Option<&View>) -> Option<View> {
+         _ => return None,
+     };
+     let format = desc[0];
+-    let twin = twin_format(format)?;
++    let twin = if buffer { twin_format(format)? } else { texture_twin(format).or_else(|| twin_format(format))? };
+     // A texture's unordered view is made in the texture's own format
+     // (`descriptor::host`'s unordered path takes no casts): no twin there.
+-    if !buffer && (mode() != Mode::All || unordered) {
++    if !buffer && (!textures_on() || unordered) {
+         COUNTS[UNTWINNED].fetch_add(1, Relaxed);
+         return None;
+     }
+@@ -143,7 +149,7 @@ fn note_place(format: u32) {
+         tracing::info!(
+             "float twins (LARP_F7_FLOAT_TWINS): a place declared float is first shown a view of format {format} as its \
+              float twin {} (said once for each format)",
+-            twin_format(format).unwrap_or(0)
++            texture_twin(format).or_else(|| twin_format(format)).unwrap_or(0)
+         );
+     }
+ }
+diff --git a/crates/larp-gpu/src/f7twins/pure.rs b/crates/larp-gpu/src/f7twins/pure.rs
+index a351232..f0cd4bb 100644
+--- a/crates/larp-gpu/src/f7twins/pure.rs
++++ b/crates/larp-gpu/src/f7twins/pure.rs
+@@ -9,16 +9,20 @@ pub(crate) enum Mode {
+     Buffers,
+     /// Buffers and textures (`1`, `all`).
+     All,
++    /// F7 (f7.43): as `All`, and a texture of an 8-, 10- or 16-bit integer format at a place
++    /// declared float is shown its normalized twin (`narrow`, [`narrow_twin`]).
++    Narrow,
+ }
+ 
+ /// Reads the variable: unset, empty or `0` is off; `1` or `all` buffers and textures; `buffers`
+-/// buffer views only.
++/// buffer views only; `narrow` (f7.43) as `all` with the narrow textures' normalized twins.
+ pub(crate) fn parse(value: Option<&str>) -> Result<Mode, String> {
+     match value.map(str::trim) {
+         None | Some("" | "0") => Ok(Mode::Off),
+         Some("1" | "all") => Ok(Mode::All),
+         Some("buffers") => Ok(Mode::Buffers),
+-        Some(other) => Err(format!("{other:?} is not 0, 1, all or buffers")),
++        Some("narrow") => Ok(Mode::Narrow),
++        Some(other) => Err(format!("{other:?} is not 0, 1, all, buffers or narrow")),
+     }
+ }
+ 
+@@ -34,6 +38,47 @@ pub(crate) fn twin_format(format: u32) -> Option<u32> {
+     }
+ }
+ 
++/// F7 (f7.43): the normalized format of the same layout as an 8-, 10- or 16-bit integer
++/// format (DXGI numbers): unsigned to UNORM, signed to SNORM. R16G16B16A16 (12 to 11, 14 to
++/// 13), R10G10B10A2 (25 to 24), R8G8B8A8 (30 to 28, 32 to 31), R16G16 (36 to 35, 38 to 37),
++/// R8G8 (50 to 49, 52 to 51), R16 (57 to 56, 59 to 58), R8 (62 to 61, 64 to 63).
++///
++/// Why: Turnip takes a sample's type from the program, so a float sample of an `R8G8B8A8_UINT`
++/// texture comes back converted, 0 to 255, where the console's texture unit hands the shader
++/// the integer's bits, which its float arithmetic (denormals flushed) takes as 0. On a Galaxy
++/// Z Fold 7 about 60 of the title's material pixel programs sample such a texture and decode it
++/// as a normal (times 2 minus 1, then a square root): 255 makes a normal hundreds long. The
++/// twin keeps every result between -1 and 1. It is not the console's bits (they would read 0):
++/// it is the bounded reading of the same texels.
++pub(crate) fn narrow_twin(format: u32) -> Option<u32> {
++    match format {
++        12 => Some(11),
++        14 => Some(13),
++        25 => Some(24),
++        30 => Some(28),
++        32 => Some(31),
++        36 => Some(35),
++        38 => Some(37),
++        50 => Some(49),
++        52 => Some(51),
++        57 => Some(56),
++        59 => Some(58),
++        62 => Some(61),
++        64 => Some(63),
++        _ => None,
++    }
++}
++
++/// The twin a texture of `format` gets in `mode`: its float twin, else with `Narrow` its
++/// normalized twin.
++pub(crate) fn texture_twin(format: u32, mode: Mode) -> Option<u32> {
++    match mode {
++        Mode::Off | Mode::Buffers => None,
++        Mode::All => twin_format(format),
++        Mode::Narrow => twin_format(format).or_else(|| narrow_twin(format)),
++    }
++}
++
+ /// The bit patterns the self-test moves: zero, one, five, the largest denormal, a signalling
+ /// NaN with a payload, a quiet NaN with a payload, all ones, a negative denormal.
+ pub(crate) const PATTERNS: [u32; 8] = [0, 1, 5, 0x007F_FFFF, 0x7F80_0001, 0xFFC0_0001, 0xFFFF_FFFF, 0x8000_0001];
+@@ -80,6 +125,9 @@ pub(crate) fn judge(read: &[u32], stored: &[u32]) -> Result<(), String> {
+ pub(crate) fn start_line(mode: Mode, casting: bool) -> String {
+     let what = match mode {
+         Mode::Buffers => "typed buffer views only".to_owned(),
++        Mode::Narrow if casting => "typed buffer views, and textures made castable to their twin; f7.43: textures of an \
++            8-, 10- or 16-bit integer format at a float place are shown their normalized twin (UNORM, SNORM)"
++            .to_owned(),
+         _ if casting => "typed buffer views, and textures made castable to their twin".to_owned(),
+         _ => "typed buffer views (textures stay as they are: the host has no relaxed format casting)".to_owned(),
+     };
+@@ -123,6 +171,7 @@ mod tests {
+         assert_eq!(parse(Some(" 1 ")), Ok(Mode::All));
+         assert_eq!(parse(Some("all")), Ok(Mode::All));
+         assert_eq!(parse(Some("buffers")), Ok(Mode::Buffers));
++        assert_eq!(parse(Some("narrow")), Ok(Mode::Narrow));
+         assert!(parse(Some("yes")).is_err());
+     }
+ 
+@@ -137,6 +186,26 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f743_narrow_twins_keep_the_layout_and_the_sign() {
++        for (int, norm) in [(12, 11), (14, 13), (25, 24), (30, 28), (32, 31), (36, 35), (38, 37), (50, 49), (52, 51)] {
++            assert_eq!(narrow_twin(int), Some(norm));
++        }
++        for (int, norm) in [(57, 56), (59, 58), (62, 61), (64, 63)] {
++            assert_eq!(narrow_twin(int), Some(norm));
++        }
++        // 32-bit integers, floats, normalized formats and depth have none.
++        for f in [42, 3, 2, 28, 10, 40, 45, 55] {
++            assert_eq!(narrow_twin(f), None);
++        }
++        assert_eq!(texture_twin(30, Mode::All), None);
++        assert_eq!(texture_twin(30, Mode::Narrow), Some(28));
++        assert_eq!(texture_twin(42, Mode::Narrow), Some(41));
++        assert_eq!(texture_twin(42, Mode::All), Some(41));
++        assert_eq!(texture_twin(42, Mode::Buffers), None);
++        assert!(start_line(Mode::Narrow, true).contains("normalized twin"));
++    }
++
+     #[test]
+     fn f741_float_twins_self_test_judges_every_bit() {
+         assert!(judge(&PATTERNS, &PATTERNS).is_ok());
+diff --git a/crates/larp-gpu/src/formatviews.rs b/crates/larp-gpu/src/formatviews.rs
+index 3c4d81f..2d1f69c 100644
+--- a/crates/larp-gpu/src/formatviews.rs
++++ b/crates/larp-gpu/src/formatviews.rs
+@@ -60,9 +60,10 @@ pub(crate) fn casts_for(format: u32, flags: u32, samples: u32, title: &[u32]) ->
+         Vec::new()
+     };
+     // F7 (f7.41): a texture of a 32-bit integer format, made castable to
+-    // its float twin (`crate::f7twins`), shader-written or not.
++    // its float twin (`crate::f7twins`), shader-written or not; f7.43 with
++    // `narrow`, an 8-, 10- or 16-bit one to its normalized twin.
+     if flags & DEPTH == 0 && samples <= 1 && crate::f7twins::textures_on()
+-        && let Some(twin) = crate::f7twins::twin_format(format)
++        && let Some(twin) = crate::f7twins::texture_twin(format)
+         && !casts.contains(&twin)
+     {
+         casts.push(twin);
+-- 
+2.43.0
+
