@@ -720,8 +720,23 @@
     "MRD138"
    ],
    "expect": "Most of compaction's 74 ms a world frame is dispatch overhead (about 8,600 dispatches a frame) [inferred by fps], so B cuts it by about a third and C more, with raster unchanged or lower; D tells whether compaction pays at all, given the world's 59.6 % live share (17:25 run, frame 2656). Wrong if B or C leave the per-minute mesh ms unchanged, or the picture loses geometry",
-   "next": "The runner is reviewing 0086 and 0087 for f7.37, after runs 2 and 3; watch for 'marks not taken (list full)' in the card-times line",
-   "updated": "2026-12-19T18:30Z"
+   "next": "The runner is building f7.37 (run 128) with 0086 and 0087; arms after the frame-graph run, which warms f7.37's manifest",
+   "updated": "2026-12-19T18:36Z"
+  },
+  {
+   "id": "other.frame-graph-run",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 3,
+   "title": "After run 3: one run on runner f7.37 (run 128, building; adds fps's 0086 and 0087, unused here, and the runner's 0088) with run 2's variables plus LARP_F7_FRAME_GRAPH=2; it is also f7.37's warm-up (a new exe rebuilds the warm manifest once; translations stay cached). The owner uploads the logs and the .jsonl from Download/F7/framegraph",
+   "evidence": [
+    "MRD139",
+    "MRL89"
+   ],
+   "expect": "A frame graph of two world frames (writers and readers of every target) about 30 s into the world, those two frames very slow by design; the census, now over 64 table views and with per-channel min and max, counts the spatial filter's colour input r1+64 at last. Wrong if the .jsonl is missing or the census still skips r1+64",
+   "next": "Waiting on f7.37's build (driver checks it) and on run 3; mods adds a 'graph' profile once the variables are fixed; then pace.mesh-arms on f7.37",
+   "updated": "2026-12-19T18:36Z"
   }
  ]
 }
