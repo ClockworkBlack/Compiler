@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T16:20Z",
+ "updated": "2026-12-19T16:32Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -673,8 +673,8 @@
     "MRD133"
    ],
    "expect": "Over-1000 texels into the scene colour fall to 0 for the three guarded programs; highlights may look dull at cap 256 (then 1024 next time); no pipeline stall beyond the warm-up's rebuild (a total stall points at patch 0013's flag); a fault report at any device loss",
-   "next": "Final 19 Dec 16:20 UTC; the owner runs 2 then 3",
-   "updated": "2026-12-19T16:20Z"
+   "next": "16:32 UTC: run 1b first (the 16:18 run's set-up exactly, now warm on f7.33, app 1.4.32), for the clamp's effect and f7.33's inputs census; runs 2 and 3 after it, with the guard list possibly changed by 1b's census",
+   "updated": "2026-12-19T16:32Z"
   },
   {
    "id": "gpu.wave-size-spills",
