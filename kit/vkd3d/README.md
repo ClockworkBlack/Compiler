@@ -152,6 +152,16 @@ A new release under another tag needs a new patch to the app's pins.
 **Not run on the phone.**
 
 
+## Build 9: dump only the programs named (19 Dec 2026)
+
+`patches-3.2/0008`, on top of 0001–0007 (build 8, the barycentric key change, was never published and is not in it). Version `3.2-f7host9`, versionCode 9329, the same pinned `vkd3d_build` as builds 5–7, so the saved pipelines stay.
+
+- **Why.** `VKD3D_SHADER_DUMP_PATH` dumps every program and turns on `pipeline_library_ignore_spirv`, so every program is translated again. In the 03:06 UTC run of 19 Dec, with the dump in Download (Android's FUSE storage), pipeline creation became about 200 times slower (the gpu session's reading: 405 s held against 5 s), and the title crashed at world entry [F7]. The speckle work needs the SPIR-V of only a handful of programs.
+- **What it does.** `VKD3D_F7_DUMP_HASHES` names up to 64 programs by their 16-digit hash (the FNV-1 of the DXBC/DXIL container: the `F7 shader:` lines' hash, the runner's `host container fnv1=`, the dump's file names), separated by commas. `VKD3D_F7_DUMP_DIR` is the folder their `<hash>.dxil` and `<hash>.spv` go to; VKD3D-Proton does not create it. A pipeline that holds a named program skips the pipeline library and is translated again, so its files are written. Every other pipeline loads as before. Lines at ERR: `F7: dumping N named programs to <dir>` once, and `F7: dumping program <hash> (.spv, N bytes)` for each file. With `VKD3D_SHADER_DUMP_PATH` set, that variable wins, as before. The build line reads `F7: build 3.2-f7host9`.
+- **The cache.** The re-made SPIR-V is the same as the stored one: the shader interface key holds no configuration flags (`vkd3d_compute_shader_interface_key`). So Turnip's cache key is the same, and the runner's blobs should still be used [inferred from the code].
+
+**Not built yet.**
+
 ## Build 7: each shader's hash beside its SPIR-V module (17 Dec 2026)
 
 `patches-3.2/0007`, on top of 0001–0006. Version `3.2-f7host7`, versionCode 9327, the same pinned `vkd3d_build` as builds 5 and 6, so the saved pipelines stay.
