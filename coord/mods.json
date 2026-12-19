@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-19T01:07Z",
+ "updated": "2026-12-19T01:08Z",
  "items": [
   {
    "id": "pace.crowd-density",
@@ -15,7 +15,7 @@
     "MCO4"
    ],
    "expect": "People calls a frame at least halved, world card time 30 to 60 ms a frame lower, less swap-in; wrong if people calls stay about the same (hooks not placed, or the player's own character is most of it)",
-   "next": "Owner: the game's menu › Edit container › Environment › +: Name LARP_CROWD_DENSITY, Value 25%; everything else as the last baseline, LARP_CARD_TIMES=1 and F7_RUNLOG=1 kept, cool start, upload guest-stdout.log. Order 5 proposed, beside the VKD3D-dump run and before VISE's load check (6); the driver and fps sessions may move it (asked 19 Dec): no build needed, any runner f7.15 on. Judged with the private workbench's tools/card-families.py. LARP_TRAFFIC_DENSITY next, its own run. Runner session, 19 Dec: confirmed in the f7.23/f7.24 tree, untouched by F7 patches; a run proves it live by the absence of 'crowd population hooks incomplete'",
+   "next": "Owner: the game's menu › Edit container › Environment › +: Name LARP_CROWD_DENSITY, Value 25%; everything else as the last baseline, LARP_CARD_TIMES=1 and F7_RUNLOG=1 kept, cool start, upload guest-stdout.log. Order 5 proposed, beside the VKD3D-dump run and before VISE's load check (6); the driver and fps sessions may move it (asked 19 Dec): no build needed, any runner f7.15 on. Judged with the private workbench's tools/card-families.py. LARP_TRAFFIC_DENSITY next, its own run. Runner session, 19 Dec: confirmed in the f7.23/f7.24 tree, untouched by F7 patches; a run proves it live by the absence of 'crowd population hooks incomplete'. Driver, 19 Dec: keeps order 5, after order 4 (the speckle run, which must reach the world first); same runner and driver as order 4's result, cool start, LARP_CROWD_DENSITY the only change. The value must read 25% or 0.25: a bare 25 is out of the 0 to 1.5 range and is refused. A positive 'hooks placed' line is asked of the runner session",
    "order": 5
   },
   {
@@ -30,7 +30,7 @@
     "MCO5"
    ],
    "expect": "After the rename the start log has no 'unknown key' warning and the first-settings-apply line names both; fewer draws a frame at lod_scale 0.25 (MRL20)",
-   "next": "Rename in A:\\vodka-data\\7952987A\\settings.ini (same values) as a settings change on its own cool run, or as the baseline MCO4 is judged against. Untried keys with a measured cost behind them, later, one each: lighting_quality (tiled lighting 29.8 ms a frame), then subsurface_scatter_quality, alpha_transmission, imposter_quality. Runner session, 19 Dec: key names confirmed; no aliases will be added, so write lod_scale and decoration_resolution_shift"
+   "next": "Rename in A:\\vodka-data\\7952987A\\settings.ini (same values) as a settings change on its own cool run, or as the baseline MCO4 is judged against. Untried keys with a measured cost behind them, later, one each: lighting_quality (tiled lighting 29.8 ms a frame), then subsurface_scatter_quality, alpha_transmission, imposter_quality. Runner session, 19 Dec: key names confirmed; no aliases will be added, so write lod_scale and decoration_resolution_shift. Driver, 19 Dec: rename only after the crowd run, one change each"
   },
   {
    "id": "pace.repeatable-scene",
