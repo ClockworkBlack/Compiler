@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-19T05:10Z",
+ "updated": "2026-12-19T05:12Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -629,6 +629,22 @@
    "expect": "Hold and world entry as on build 9 (about 6.4-6.9 s for about 390 queued); one 'F7: override <hash> (.spv, N bytes)' line per file taken; wrong if the hold grows to minutes (then every program is translated again)",
    "next": "For the gpu session's first override (the reflection filter's R11G11B10 clamp, VKD3D hash 57764250488c0fd3): the owner puts the .spv in Download/F7/override and sets VKD3D_F7_OVERRIDE_DIR=D:\\F7\\override. App 1.4.31 build: run 136",
    "updated": "2026-12-19T05:10Z"
+  },
+  {
+   "id": "crash.vector-tso",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 9,
+   "title": "After the budget run: the same set-up plus FEX_VECTORTSOENABLED=1 and FEX_MEMCPYSETTSOENABLED=1 in Edit container › Environment (the Intermediate preset keeps scalar TSO on but vector and memcpy/memset ordering off); nothing else changed. Proof the variables reached the game: fex-runtime.log's vodka-legacy.exe line reads fex_vtso \"1\"",
+   "evidence": [
+    "MRD130",
+    "MRD131",
+    "MRD132"
+   ],
+   "expect": "If the world-entry crash (a null first field read on the title thread, 1 of 3 loads, warm starts) is a store-ordering race under FEX, it stops; judged on 3 or more cool world entries per arm, with crash count and world-entry time (the slower vector code's cost). Wrong if it still crashes with fex_vtso 1 (then not ordering)",
+   "next": "Agreed with the runner session 19 Dec 05:10 UTC; the app passes container FEX_* variables to every process (BionicProgramLauncherComponent), so no build is needed",
+   "updated": "2026-12-19T05:12Z"
   }
  ]
 }
