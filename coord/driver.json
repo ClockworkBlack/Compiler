@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T20:50Z",
+ "updated": "2026-12-20T21:25Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -917,13 +917,13 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "title": "Runner f7.46 (release run 156, vodka-legacy.exe 31,739,392 bytes, SHA-256 6e1e0e85a3bce1bdadeb3bd2031e69ccda0d60884c0136c815de558bc0b7a15e; runtime-only, no warm-up), profile clear-haze: narrow-twins with FLOAT_TWINS=1, FORMAT_PROBE=safe, CLEAR_AT=731a39171b568298:r1+96 only (r1+88 is the motion-vector target, whose title clear the lever cannot see), phases compact+clear:40 / compact:40 eight times then the mesh levers, the tile classes in PROGRAM_INFO with PROGRAM_RECORDS=frame; a cool, unplugged start over 50 %, 4 to 5 min standing still, screenshots of the cell, the door streaks, the fence haze and one wet surface in both kinds of phase",
+   "title": "Runner f7.47 (release run 157, vodka-legacy.exe 31,755,264 bytes, SHA-256 cad08c892191dac4a6ffa231517b8db24cffabdde228265e0618f9821f6cd357; runtime-only, no warm-up; it skips our clear where the title clears a followed texture itself), profile clear-haze: narrow-twins with FLOAT_TWINS=1, FORMAT_PROBE=safe, CLEAR_AT=731a39171b568298:r1+96,r1+88 (sheet Codebreakers b92bad34), phases compact+clear:40 / compact:40 eight times then the mesh levers, the tile classes in PROGRAM_INFO with PROGRAM_RECORDS=frame; a cool, unplugged start over 50 %, 4 to 5 min standing still, screenshots of the cell, the door streaks, the fence haze and one wet surface in both kinds of phase",
    "evidence": [
     "MRL96",
     "MRD150"
    ],
    "expect": "The patches thin out in the clear phases if they come from texels the title never writes; wrong if the pictures match",
-   "updated": "2026-12-20T20:50Z",
+   "updated": "2026-12-20T21:25Z",
    "order": 1
   }
  ]
