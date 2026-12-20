@@ -1,0 +1,781 @@
+From ec7c41b459dd87d123ccb5449dfdcdf17c78f501 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 20 Dec 2026 23:35:59 +0000
+Subject: [PATCH] f7.50: a cast-path probe for the shared-exponent view, and a
+ lever that leaves the pair to the copy
+
+- LARP_F7_E5_CAST_PROBE=1 (f7castprobe): once, at the first frame
+  presented, on a queue of its own, R32_UINT textures with unordered
+  access made castable to R9G9B9E5 as host_texture makes the title's
+  (427x240 and 64x64 committed with CreateCommittedResource3, 427x240
+  placed in a heap with CreatePlacedResource2, in the unordered-access
+  layout). A compute pass stores one word a 2x2 block through the
+  R32_UINT view; an enhanced barrier takes the texture to the
+  shader-resource layout; a second pass reads up to 64 places (corners,
+  middle, either side of tile edges) through an R32_UINT view and
+  through the R9G9B9E5 view by a load, a point sample and a linear
+  sample at a block's middle (four equal taps). One line a texture:
+  how many came back exact against the word's exact decode, the worst
+  relative error of the linear samples, and the first place wrong.
+  The census decodes raw words itself and f7.46's format probe copied
+  words into a texture of the format, so neither tested a cast view.
+- LARP_F7_E5_COPY=1 (formatviews::copy_pair): the pair table's pairs
+  are left to the copy: casts_for gives no cast for them (nor from the
+  title's own castable list), so the views placed at such textures get
+  textures of their own, copied into (texture::alias). Read once, said
+  once.
+
+Log only and a start switch: no translation, pipeline, cache or warm
+manifest changes.
+---
+ crates/larp-gpu/src/cardzones.rs        |   2 +
+ crates/larp-gpu/src/f7castprobe.rs      | 347 ++++++++++++++++++++++++
+ crates/larp-gpu/src/f7castprobe/pure.rs | 304 +++++++++++++++++++++
+ crates/larp-gpu/src/formatviews.rs      |  27 +-
+ crates/larp-gpu/src/lib.rs              |   1 +
+ 5 files changed, 679 insertions(+), 2 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7castprobe.rs
+ create mode 100644 crates/larp-gpu/src/f7castprobe/pure.rs
+
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index 7f2d67b..a47e6f5 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -159,6 +159,8 @@ pub(crate) fn frame() {
+     crate::f7phases::frame();
+     // F7 (f7.46 format probe): once, at the first frame with the host made.
+     crate::f7formats::frame();
++    // F7 (f7.50 cast probe): once, at the first frame with the host made.
++    crate::f7castprobe::frame();
+ }
+ 
+ thread_local! {
+diff --git a/crates/larp-gpu/src/f7castprobe.rs b/crates/larp-gpu/src/f7castprobe.rs
+new file mode 100644
+index 0000000..b348eeb
+--- /dev/null
++++ b/crates/larp-gpu/src/f7castprobe.rs
+@@ -0,0 +1,347 @@
++//! F7 (f7.50 cast probe, `LARP_F7_E5_CAST_PROBE`): whether this host reads an `R32_UINT`
++//! texture through an `R9G9B9E5_SHAREDEXP` view of the same texture as the format says: the
++//! path the runner gives the title's packed light (`crate::formatviews`: the texture made
++//! castable, the view placed at it a view of it). The census reads such a texture's raw words
++//! through an `R32_UINT` view and decodes them itself, and f7.46's format probe (`crate::f7formats`)
++//! copied words into a texture of the format, so neither went through a cast view.
++//!
++//! Once, at the first frame presented, on a queue of its own: a 427x240 and a 64x64 texture made
++//! committed and a 427x240 placed in a heap, each `R32_UINT` with unordered access and castable to
++//! `R9G9B9E5`, in the unordered-access layout, as `crate::resource` `host_texture` makes the
++//! title's; a compute pass stores a word at every texel through the `R32_UINT` view (one word a
++//! 2x2 block, [`pure::word_at`]); an enhanced barrier takes the texture to the shader-resource
++//! layout; a second pass reads up to 64 places (corners, middle, either side of tile edges)
++//! through an `R32_UINT` view and through the `R9G9B9E5` view by a load, a point sample and a
++//! linear sample at a block's middle (four equal taps); each is compared on the CPU with the
++//! word's exact decode. One line a texture.
++//!
++//! `LARP_F7_E5_COPY=1` (`crate::formatviews::casts_for`) leaves the game's pair to the copy
++//! instead; the probe still measures the cast path, and its start line says which the game is on.
++//!
++//! Log only, runtime only: no translation, pipeline, cache or warm manifest changes.
++
++use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
++
++pub(crate) mod pure;
++
++/// At each frame presented: the probe, once, at the first with the host made.
++#[inline]
++pub(crate) fn frame() {
++    static DONE: AtomicBool = AtomicBool::new(false);
++    if DONE.load(Relaxed) {
++        return;
++    }
++    let on = pure::parse(std::env::var("LARP_F7_E5_CAST_PROBE").ok().as_deref()).unwrap_or_else(|why| {
++        tracing::warn!("e5 cast probe (LARP_F7_E5_CAST_PROBE): {why}; off");
++        false
++    });
++    if !on {
++        DONE.store(true, Relaxed);
++        return;
++    }
++    let Some(host) = crate::host::host() else { return };
++    if DONE.swap(true, Relaxed) {
++        return;
++    }
++    tracing::info!("{}", pure::start_line(crate::formatviews::copy_pair()));
++    if let Err(why) = probe(host) {
++        tracing::warn!("e5 cast probe (LARP_F7_E5_CAST_PROBE, f7.50): did not run: {why}");
++    }
++}
++
++/// `D3D12_TEXTURE_BARRIER`'s layout, the texture borrowed.
++#[repr(C)]
++struct TextureBarrier {
++    sync: [u32; 2],
++    access: [u32; 2],
++    layout: [u32; 2],
++    resource: *mut core::ffi::c_void,
++    sub: [u32; 6],
++    flags: u32,
++}
++
++/// `D3D12_BUFFER_BARRIER`'s layout, the buffer borrowed.
++#[repr(C)]
++struct BufferBarrier {
++    sync: [u32; 2],
++    access: [u32; 2],
++    resource: *mut core::ffi::c_void,
++    offset: u64,
++    size: u64,
++}
++
++fn probe(host: &crate::host::Host) -> Result<(), String> {
++    use windows::Win32::Foundation::CloseHandle;
++    use windows::Win32::Graphics::Direct3D12::*;
++    use windows::Win32::Graphics::Dxgi::Common::*;
++    use windows::Win32::System::Threading::{CreateEventW, WaitForSingleObject};
++    use windows::core::{Interface, s};
++
++    fn e(what: &'static str) -> impl Fn(windows::core::Error) -> String {
++        move |err| format!("{what}: {err}")
++    }
++    if crate::barriers::legacy::enabled() {
++        return Err("the runner uses legacy barriers this run, so it makes no castable texture: the game's pair is copied".to_owned());
++    }
++    let Some(device10) = host.device10() else {
++        return Err("the host has no ID3D12Device10: the game's pair is copied".to_owned());
++    };
++    if crate::formatviews::casting().is_none() {
++        return Err("the host does not report relaxed format casting: the game's pair is copied".to_owned());
++    }
++    let device = &host.device;
++    let code = crate::host::compile(pure::SOURCE, s!("main"), s!("cs_5_1")).map_err(e("its program does not compile"))?;
++    let buffer = |heap: D3D12_HEAP_TYPE, bytes: u64, flags: D3D12_RESOURCE_FLAGS, state: D3D12_RESOURCE_STATES| {
++        let heap = D3D12_HEAP_PROPERTIES { Type: heap, ..Default::default() };
++        let desc = D3D12_RESOURCE_DESC {
++            Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
++            Width: bytes,
++            Height: 1,
++            DepthOrArraySize: 1,
++            MipLevels: 1,
++            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++            Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
++            Flags: flags,
++            ..Default::default()
++        };
++        let mut made: Option<ID3D12Resource> = None;
++        // SAFETY: plain creation of a committed buffer.
++        unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut made) }
++            .map_err(e("a buffer"))?;
++        made.ok_or_else(|| "a buffer: none made".to_owned())
++    };
++    let n = pure::TEXTURES.len();
++    let per_texture_out = (pure::MOST_PLACES * pure::PER_PLACE * 4) as u64;
++    let per_texture_places = (pure::MOST_PLACES * 8) as u64;
++    let places_buf = buffer(D3D12_HEAP_TYPE_UPLOAD, per_texture_places * n as u64, D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_GENERIC_READ)?;
++    let out = buffer(
++        D3D12_HEAP_TYPE_DEFAULT,
++        per_texture_out * n as u64,
++        D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++        D3D12_RESOURCE_STATE_COMMON,
++    )?;
++    let back = buffer(D3D12_HEAP_TYPE_READBACK, per_texture_out * n as u64, D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let places: Vec<Vec<[u32; 2]>> = pure::TEXTURES.iter().map(|&(w, h, _)| pure::places(w, h)).collect();
++    // SAFETY: the upload buffer is mapped whole and written inside: a texture's places at
++    // `per_texture_places` times its index.
++    unsafe {
++        let mut data = std::ptr::null_mut();
++        places_buf.Map(0, None, Some(&mut data)).map_err(e("its places buffer"))?;
++        if data.is_null() {
++            return Err("its places buffer maps to nothing".to_owned());
++        }
++        for (k, p) in places.iter().enumerate() {
++            std::ptr::copy_nonoverlapping(
++                p.as_ptr().cast::<u8>(),
++                data.cast::<u8>().add(k * per_texture_places as usize),
++                p.len() * 8,
++            );
++        }
++        places_buf.Unmap(0, None);
++    }
++    // The heap the placed texture goes in (4 MiB, textures that are no target or depth).
++    // SAFETY: plain creation of a heap.
++    let heap: ID3D12Heap = unsafe {
++        let mut made: Option<ID3D12Heap> = None;
++        device
++            .CreateHeap(
++                &D3D12_HEAP_DESC {
++                    SizeInBytes: 4 << 20,
++                    Properties: D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_DEFAULT, ..Default::default() },
++                    Alignment: 0,
++                    Flags: D3D12_HEAP_FLAG_ALLOW_ONLY_NON_RT_DS_TEXTURES,
++                },
++                &mut made,
++            )
++            .map_err(e("its heap"))?;
++        made.ok_or_else(|| "its heap: none made".to_owned())?
++    };
++    let casts = [DXGI_FORMAT_R9G9B9E5_SHAREDEXP];
++    let mut textures: Vec<Result<ID3D12Resource, String>> = Vec::new();
++    for &(w, h, placed) in &pure::TEXTURES {
++        let desc = D3D12_RESOURCE_DESC1 {
++            Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
++            Width: u64::from(w),
++            Height: h,
++            DepthOrArraySize: 1,
++            MipLevels: 1,
++            Format: DXGI_FORMAT_R32_UINT,
++            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++            Layout: D3D12_TEXTURE_LAYOUT_UNKNOWN,
++            Flags: D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++            ..Default::default()
++        };
++        let mut made: Option<ID3D12Resource> = None;
++        // SAFETY: as `crate::resource` `host_texture`: a description of the host's layout, no
++        // clear value, one castable format; out pointers ours, the heap live.
++        let result = unsafe {
++            if placed {
++                device10.CreatePlacedResource2(&heap, 0, &desc, D3D12_BARRIER_LAYOUT_UNORDERED_ACCESS, None, Some(&casts), &mut made)
++            } else {
++                device10.CreateCommittedResource3(
++                    &D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_DEFAULT, ..Default::default() },
++                    D3D12_HEAP_FLAG_NONE,
++                    &desc,
++                    D3D12_BARRIER_LAYOUT_UNORDERED_ACCESS,
++                    None,
++                    None::<&ID3D12ProtectedResourceSession>,
++                    Some(&casts),
++                    &mut made,
++                )
++            }
++        };
++        textures.push(match (result, made) {
++            (Ok(()), Some(t)) => Ok(t),
++            (Ok(()), None) => Err("none made".to_owned()),
++            (Err(err), _) => Err(format!("refused: {err}")),
++        });
++    }
++    // SAFETY: standalone objects on the host device, used only here; every descriptor written
++    // names a live resource of this function; the barriers name live resources.
++    unsafe {
++        let root: ID3D12RootSignature = device.CreateRootSignature(0, &code).map_err(e("its root signature"))?;
++        let pipeline: ID3D12PipelineState = device
++            .CreateComputePipelineState(&D3D12_COMPUTE_PIPELINE_STATE_DESC {
++                pRootSignature: std::mem::transmute_copy(&root),
++                CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++                ..Default::default()
++            })
++            .map_err(e("its pipeline"))?;
++        let views: ID3D12DescriptorHeap = device
++            .CreateDescriptorHeap(&D3D12_DESCRIPTOR_HEAP_DESC {
++                Type: D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
++                NumDescriptors: 3 * n as u32,
++                Flags: D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
++                NodeMask: 0,
++            })
++            .map_err(e("its view heap"))?;
++        let step = device.GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV) as usize;
++        let cpu = views.GetCPUDescriptorHandleForHeapStart();
++        let gpu = views.GetGPUDescriptorHandleForHeapStart();
++        let at = |i: usize| D3D12_CPU_DESCRIPTOR_HANDLE { ptr: cpu.ptr + i * step };
++        let srv = |format: DXGI_FORMAT| D3D12_SHADER_RESOURCE_VIEW_DESC {
++            Format: format,
++            ViewDimension: D3D12_SRV_DIMENSION_TEXTURE2D,
++            Shader4ComponentMapping: D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING,
++            Anonymous: D3D12_SHADER_RESOURCE_VIEW_DESC_0 {
++                Texture2D: D3D12_TEX2D_SRV { MostDetailedMip: 0, MipLevels: 1, PlaneSlice: 0, ResourceMinLODClamp: 0.0 },
++            },
++        };
++        for (k, t) in textures.iter().enumerate() {
++            let Ok(t) = t else { continue };
++            device.CreateUnorderedAccessView(
++                t,
++                None,
++                Some(&D3D12_UNORDERED_ACCESS_VIEW_DESC {
++                    Format: DXGI_FORMAT_R32_UINT,
++                    ViewDimension: D3D12_UAV_DIMENSION_TEXTURE2D,
++                    Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 { Texture2D: D3D12_TEX2D_UAV { MipSlice: 0, PlaneSlice: 0 } },
++                }),
++                at(3 * k),
++            );
++            device.CreateShaderResourceView(t, Some(&srv(DXGI_FORMAT_R9G9B9E5_SHAREDEXP)), at(3 * k + 1));
++            device.CreateShaderResourceView(t, Some(&srv(DXGI_FORMAT_R32_UINT)), at(3 * k + 2));
++        }
++        let queue: ID3D12CommandQueue = device
++            .CreateCommandQueue(&D3D12_COMMAND_QUEUE_DESC { Type: D3D12_COMMAND_LIST_TYPE_DIRECT, ..Default::default() })
++            .map_err(e("its queue"))?;
++        let allocator: ID3D12CommandAllocator =
++            device.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT).map_err(e("its allocator"))?;
++        let list: ID3D12GraphicsCommandList =
++            device.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, &allocator, None).map_err(e("its list"))?;
++        let list7: ID3D12GraphicsCommandList7 = list.cast().map_err(e("its list has no enhanced barriers"))?;
++        let fence: ID3D12Fence = device.CreateFence(0, D3D12_FENCE_FLAG_NONE).map_err(e("its fence"))?;
++        let sync = |s: D3D12_BARRIER_SYNC| s.0 as u32;
++        let access = |a: D3D12_BARRIER_ACCESS| a.0 as u32;
++        let layout = |l: D3D12_BARRIER_LAYOUT| l.0 as u32;
++        list.SetDescriptorHeaps(&[Some(views.clone())]);
++        list.SetComputeRootSignature(&root);
++        list.SetPipelineState(&pipeline);
++        for (k, t) in textures.iter().enumerate() {
++            let Ok(t) = t else { continue };
++            let (w, h, _) = pure::TEXTURES[k];
++            let count = places[k].len() as u32;
++            list.SetComputeRootDescriptorTable(1, D3D12_GPU_DESCRIPTOR_HANDLE { ptr: gpu.ptr + (3 * k * step) as u64 });
++            list.SetComputeRootUnorderedAccessView(2, out.GetGPUVirtualAddress() + per_texture_out * k as u64);
++            list.SetComputeRootShaderResourceView(3, places_buf.GetGPUVirtualAddress() + per_texture_places * k as u64);
++            list.SetComputeRoot32BitConstants(0, 4, [w, h, count, 0].as_ptr().cast(), 0);
++            list.Dispatch(w.div_ceil(8), h.div_ceil(8), 1);
++            let barrier = TextureBarrier {
++                sync: [sync(D3D12_BARRIER_SYNC_COMPUTE_SHADING), sync(D3D12_BARRIER_SYNC_COMPUTE_SHADING)],
++                access: [access(D3D12_BARRIER_ACCESS_UNORDERED_ACCESS), access(D3D12_BARRIER_ACCESS_SHADER_RESOURCE)],
++                layout: [layout(D3D12_BARRIER_LAYOUT_UNORDERED_ACCESS), layout(D3D12_BARRIER_LAYOUT_SHADER_RESOURCE)],
++                resource: t.as_raw(),
++                sub: [u32::MAX, 0, 0, 0, 0, 0],
++                flags: 0,
++            };
++            list7.Barrier(&[D3D12_BARRIER_GROUP {
++                Type: D3D12_BARRIER_TYPE_TEXTURE,
++                NumBarriers: 1,
++                Anonymous: D3D12_BARRIER_GROUP_0 { pTextureBarriers: (&raw const barrier).cast() },
++            }]);
++            list.SetComputeRoot32BitConstants(0, 4, [w, h, count, 1].as_ptr().cast(), 0);
++            list.Dispatch(1, 1, 1);
++        }
++        let barrier = BufferBarrier {
++            sync: [sync(D3D12_BARRIER_SYNC_COMPUTE_SHADING), sync(D3D12_BARRIER_SYNC_COPY)],
++            access: [access(D3D12_BARRIER_ACCESS_UNORDERED_ACCESS), access(D3D12_BARRIER_ACCESS_COPY_SOURCE)],
++            resource: out.as_raw(),
++            offset: 0,
++            size: u64::MAX,
++        };
++        list7.Barrier(&[D3D12_BARRIER_GROUP {
++            Type: D3D12_BARRIER_TYPE_BUFFER,
++            NumBarriers: 1,
++            Anonymous: D3D12_BARRIER_GROUP_0 { pBufferBarriers: (&raw const barrier).cast() },
++        }]);
++        list.CopyBufferRegion(&back, 0, &out, 0, per_texture_out * n as u64);
++        let keep = || {
++            // The card may still use them: kept for the run, never freed.
++            std::mem::forget((
++                queue.clone(),
++                allocator.clone(),
++                list.clone(),
++                fence.clone(),
++                views.clone(),
++                root.clone(),
++                pipeline.clone(),
++                heap.clone(),
++                [places_buf.clone(), out.clone(), back.clone()],
++                textures.iter().filter_map(|t| t.as_ref().ok().cloned()).collect::<Vec<_>>(),
++            ));
++        };
++        list.Close().map_err(e("its list closing"))?;
++        queue.ExecuteCommandLists(&[Some(list.cast().map_err(e("its list"))?)]);
++        queue.Signal(&fence, 1).map_err(e("its signal"))?;
++        let event = CreateEventW(None, false, false, None).map_err(e("its event"))?;
++        fence.SetEventOnCompletion(1, event).map_err(e("its wait"))?;
++        let waited = WaitForSingleObject(event, 5_000);
++        let _ = CloseHandle(event);
++        if waited.0 != 0 || fence.GetCompletedValue() < 1 {
++            keep();
++            return Err("its passes did not finish in 5 s".to_owned());
++        }
++        let mut data = std::ptr::null_mut();
++        back.Map(0, None, Some(&mut data)).map_err(e("its read-back"))?;
++        if data.is_null() {
++            return Err("its read-back maps to nothing".to_owned());
++        }
++        let words = std::slice::from_raw_parts(data.cast::<u32>(), (per_texture_out as usize / 4) * n).to_vec();
++        back.Unmap(0, Some(&D3D12_RANGE::default()));
++        let per = per_texture_out as usize / 4;
++        for (k, t) in textures.iter().enumerate() {
++            let (w, h, placed) = pure::TEXTURES[k];
++            match t {
++                Ok(_) => tracing::info!(
++                    "{}",
++                    pure::line(w, h, placed, "castable to R9G9B9E5", &places[k], &words[k * per..(k + 1) * per])
++                ),
++                Err(why) => tracing::warn!(
++                    "e5 cast probe (LARP_F7_E5_CAST_PROBE, f7.50): {w}x{h} {}: the castable texture was {why}; not probed",
++                    if placed { "placed in a heap" } else { "committed" }
++                ),
++            }
++        }
++        Ok(())
++    }
++}
+diff --git a/crates/larp-gpu/src/f7castprobe/pure.rs b/crates/larp-gpu/src/f7castprobe/pure.rs
+new file mode 100644
+index 0000000..569cbb7
+--- /dev/null
++++ b/crates/larp-gpu/src/f7castprobe/pure.rs
+@@ -0,0 +1,304 @@
++//! The cast probe's pure parts (`crate::f7castprobe`): the variables, the words it writes, the
++//! places it reads, its program and its lines.
++
++/// Reads `LARP_F7_E5_CAST_PROBE`: unset, empty or `0` is off, `1` on.
++pub(crate) fn parse(value: Option<&str>) -> Result<bool, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(false),
++        Some("1") => Ok(true),
++        Some(other) => Err(format!("{other:?} is not 0 or 1")),
++    }
++}
++
++/// The textures probed: width, height, and whether placed in a heap (else committed), as the
++/// runner makes the title's (`crate::resource` `host_texture`: committed, or placed in the
++/// alias pool's heap).
++pub(crate) const TEXTURES: [(u32, u32, bool); 3] = [(427, 240, false), (64, 64, false), (427, 240, true)];
++
++/// The word stored at texel (`x`, `y`): one word for each 2x2 block, so a linear sample at a
++/// block's middle has four equal taps. Any 32-bit word is a shared-exponent value; the mix
++/// spreads the exponents over all 32.
++pub(crate) fn word_at(x: u32, y: u32) -> u32 {
++    let (bx, by) = (x >> 1, y >> 1);
++    let mut v = bx.wrapping_mul(0x9E37_79B1) ^ by.wrapping_add(0x7F4A_7C15).wrapping_mul(0x85EB_CA77);
++    v ^= v >> 15;
++    v = v.wrapping_mul(0x2C1B_3C6D);
++    v ^= v >> 12;
++    v = v.wrapping_mul(0x297A_2D39);
++    v ^= v >> 15;
++    v
++}
++
++/// The most places read in one texture.
++pub(crate) const MOST_PLACES: usize = 64;
++
++/// The places read in a `w` x `h` texture: even texels (a block's corner) whose block lies
++/// whole inside, along the top, middle and bottom rows and the left, middle and right columns,
++/// at the corners, the middle and either side of tile edges (16, 32, 64, 128, 256).
++pub(crate) fn places(w: u32, h: u32) -> Vec<[u32; 2]> {
++    let along = |n: u32| {
++        let last = n.saturating_sub(2) & !1;
++        let mut v: Vec<u32> = [0, 14, 16, 30, 32, 62, 64, 126, 128, 254, 256, (n / 2) & !1, last]
++            .into_iter()
++            .filter(|&p| p + 1 < n)
++            .collect();
++        v.sort_unstable();
++        v.dedup();
++        v
++    };
++    let (xs, ys) = (along(w), along(h));
++    let rows = [0, (h / 2) & !1, h.saturating_sub(2) & !1];
++    let columns = [0, (w / 2) & !1, w.saturating_sub(2) & !1];
++    let mut out: Vec<[u32; 2]> = Vec::new();
++    for &y in &rows {
++        for &x in &xs {
++            out.push([x, y]);
++        }
++    }
++    for &x in &columns {
++        for &y in &ys {
++            out.push([x, y]);
++        }
++    }
++    let mut seen = std::collections::HashSet::new();
++    out.retain(|p| seen.insert(*p));
++    out.truncate(MOST_PLACES);
++    out
++}
++
++/// Words of one place's results: the word through the `R32_UINT` view, then three floats each
++/// from the `R9G9B9E5` view's load, point sample and linear sample.
++pub(crate) const PER_PLACE: usize = 16;
++
++/// The program. Root constants: width, height, places, part. Part 0 (8x8 groups over the
++/// texture) stores [`word_at`] at every texel through u0 (`R32_UINT`); part 1 (one group of 64)
++/// reads each place of t2 (pairs of `uint`) through t1 (`R32_UINT`, a view of the same family)
++/// and t0 (`R9G9B9E5`, the cast view) into u1.
++pub(crate) const SOURCE: &str = r#"
++#define RS "RootConstants(num32BitConstants=4, b0), DescriptorTable(UAV(u0), SRV(t0, numDescriptors=2)), UAV(u1), SRV(t2), StaticSampler(s0, filter=FILTER_MIN_MAG_MIP_POINT, addressU=TEXTURE_ADDRESS_CLAMP, addressV=TEXTURE_ADDRESS_CLAMP), StaticSampler(s1, filter=FILTER_MIN_MAG_MIP_LINEAR, addressU=TEXTURE_ADDRESS_CLAMP, addressV=TEXTURE_ADDRESS_CLAMP)"
++cbuffer C : register(b0) { uint4 g_head; };
++RWTexture2D<uint> g_words : register(u0);
++Texture2D<float4> g_e5 : register(t0);
++Texture2D<uint> g_uint : register(t1);
++ByteAddressBuffer g_places : register(t2);
++RWByteAddressBuffer g_out : register(u1);
++SamplerState g_point : register(s0);
++SamplerState g_linear : register(s1);
++
++uint word_at(uint2 p) {
++    uint2 b = p >> 1;
++    uint v = (b.x * 0x9E3779B1u) ^ ((b.y + 0x7F4A7C15u) * 0x85EBCA77u);
++    v ^= v >> 15;
++    v *= 0x2C1B3C6Du;
++    v ^= v >> 12;
++    v *= 0x297A2D39u;
++    v ^= v >> 15;
++    return v;
++}
++
++[RootSignature(RS)]
++[numthreads(8, 8, 1)]
++void main(uint3 id : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
++    float2 size = float2(g_head.x, g_head.y);
++    if (g_head.w == 0) {
++        if (id.x < g_head.x && id.y < g_head.y) {
++            g_words[id.xy] = word_at(id.xy);
++        }
++        return;
++    }
++    if (gi >= g_head.z) {
++        return;
++    }
++    uint2 p = g_places.Load2(gi * 8);
++    uint at = gi * 64;
++    g_out.Store(at, g_uint.Load(int3(p, 0)));
++    g_out.Store3(at + 4, asuint(g_e5.Load(int3(p, 0)).rgb));
++    g_out.Store3(at + 16, asuint(g_e5.SampleLevel(g_point, (float2(p) + 0.5) / size, 0).rgb));
++    g_out.Store3(at + 28, asuint(g_e5.SampleLevel(g_linear, (float2(p) + 1.0) / size, 0).rgb));
++}
++"#;
++
++/// The exact value of a shared-exponent word's three channels (`crate::f7formats::pure`).
++pub(crate) fn e5_decode(word: u32) -> [f32; 3] {
++    let e = (word >> 27) as i32 - 24;
++    let scale = 2f32.powi(e);
++    [word & 511, word >> 9 & 511, word >> 18 & 511].map(|m| m as f32 * scale)
++}
++
++/// What one texture's reads came to.
++#[derive(Debug, Default, PartialEq)]
++pub(crate) struct Tally {
++    pub(crate) places: usize,
++    pub(crate) words: usize,
++    pub(crate) load: usize,
++    pub(crate) point: usize,
++    pub(crate) linear: usize,
++    /// The worst relative error of the linear samples.
++    pub(crate) worst: f32,
++}
++
++impl Tally {
++    /// Whether every read came back exact.
++    pub(crate) fn clean(&self) -> bool {
++        self.places > 0
++            && [self.words, self.load, self.point, self.linear].iter().all(|&n| n == self.places)
++    }
++}
++
++fn floats(words: &[u32]) -> [f32; 3] {
++    [f32::from_bits(words[0]), f32::from_bits(words[1]), f32::from_bits(words[2])]
++}
++
++fn exact(got: [f32; 3], want: [f32; 3]) -> bool {
++    got.iter().zip(want).all(|(g, w)| g.to_bits() == w.to_bits())
++}
++
++fn relative(got: [f32; 3], want: [f32; 3]) -> f32 {
++    got.iter()
++        .zip(want)
++        .map(|(&g, w)| {
++            if g.to_bits() == w.to_bits() {
++                0.0
++            } else if !g.is_finite() {
++                f32::INFINITY
++            } else {
++                (g - w).abs() / w.abs().max(f32::MIN_POSITIVE)
++            }
++        })
++        .fold(0.0, f32::max)
++}
++
++fn text(v: [f32; 3]) -> String {
++    format!("({}, {}, {})", v[0], v[1], v[2])
++}
++
++/// Counts one texture's results (`out`: [`PER_PLACE`] words a place) against the exact decode
++/// of the words stored, with the first place that came back wrong.
++pub(crate) fn tally(places: &[[u32; 2]], out: &[u32]) -> (Tally, Option<String>) {
++    let mut t = Tally { places: places.len(), ..Tally::default() };
++    let mut first = None;
++    for (i, p) in places.iter().enumerate() {
++        let Some(r) = out.get(i * PER_PLACE..i * PER_PLACE + 10) else { break };
++        let word = word_at(p[0], p[1]);
++        let want = e5_decode(word);
++        let (load, point, linear) = (floats(&r[1..4]), floats(&r[4..7]), floats(&r[7..10]));
++        let ok = [r[0] == word, exact(load, want), exact(point, want), exact(linear, want)];
++        t.words += ok[0] as usize;
++        t.load += ok[1] as usize;
++        t.point += ok[2] as usize;
++        t.linear += ok[3] as usize;
++        t.worst = t.worst.max(relative(linear, want));
++        if first.is_none() && ok.contains(&false) {
++            first = Some(format!(
++                "({}, {}) word {word:08x}, read through R32_UINT as {:08x}: wanted {}, load {}, point {}, linear {}",
++                p[0],
++                p[1],
++                r[0],
++                text(want),
++                text(load),
++                text(point),
++                text(linear)
++            ));
++        }
++    }
++    (t, first)
++}
++
++/// One texture's line.
++pub(crate) fn line(w: u32, h: u32, placed: bool, made: &str, places: &[[u32; 2]], out: &[u32]) -> String {
++    let (t, first) = tally(places, out);
++    let n = t.places;
++    let verdict = if t.clean() {
++        "the cast view reads as the format says".to_owned()
++    } else {
++        format!("NOT as the format says; first wrong at {}", first.unwrap_or_default())
++    };
++    format!(
++        "e5 cast probe (LARP_F7_E5_CAST_PROBE, f7.50): {w}x{h} {} ({made}), {n} places: words through \
++         R32_UINT {} of {n} right; through R9G9B9E5 load {} of {n} exact, point sample {} of {n}, linear sample \
++         (four equal taps) {} of {n} (worst relative error {:.2e}): {verdict}",
++        if placed { "placed in a heap" } else { "committed" },
++        t.words,
++        t.load,
++        t.point,
++        t.linear,
++        t.worst,
++    )
++}
++
++/// The start line: what the probe does, and which path the game's pair takes (`copy`:
++/// `LARP_F7_E5_COPY`).
++pub(crate) fn start_line(copy: bool) -> String {
++    format!(
++        "e5 cast probe (LARP_F7_E5_CAST_PROBE, f7.50): R32_UINT textures with unordered access, made castable to \
++         R9G9B9E5 as the runner makes the title's, words stored by a compute pass and read through the R9G9B9E5 view \
++         of the same texture; the game's pair (R32_UINT written, R9G9B9E5 read) is {}",
++        if copy {
++            "left to the copy this run (LARP_F7_E5_COPY=1): the probe measures the path the game is not on"
++        } else {
++            "on this path this run (LARP_F7_E5_COPY=1 leaves it to the copy)"
++        }
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn places_lie_inside_on_block_corners() {
++        for (w, h, _) in TEXTURES {
++            let p = places(w, h);
++            assert!(p.len() > 20 && p.len() <= MOST_PLACES, "{w}x{h}: {}", p.len());
++            for [x, y] in &p {
++                assert!(x % 2 == 0 && y % 2 == 0 && x + 1 < w && y + 1 < h, "{x},{y} in {w}x{h}");
++            }
++            assert!(p.contains(&[0, 0]) && p.contains(&[(w - 2) & !1, (h - 2) & !1]));
++        }
++        assert!(places(427, 240).contains(&[424, 238]));
++        assert!(places(427, 240).contains(&[256, 120]));
++    }
++
++    #[test]
++    fn words_are_blocks_and_spread() {
++        assert_eq!(word_at(10, 20), word_at(11, 21));
++        assert_ne!(word_at(10, 20), word_at(12, 20));
++        let exps: std::collections::HashSet<u32> = (0..64).map(|i| word_at(i * 2, 0) >> 27).collect();
++        assert!(exps.len() > 16);
++    }
++
++    #[test]
++    fn tally_finds_exact_and_wrong() {
++        let p = places(64, 64);
++        let mut out = vec![0u32; p.len() * PER_PLACE];
++        for (i, q) in p.iter().enumerate() {
++            let w = word_at(q[0], q[1]);
++            let d = e5_decode(w).map(f32::to_bits);
++            let r = &mut out[i * PER_PLACE..];
++            r[0] = w;
++            r[1..4].copy_from_slice(&d);
++            r[4..7].copy_from_slice(&d);
++            r[7..10].copy_from_slice(&d);
++        }
++        let (t, first) = tally(&p, &out);
++        assert!(t.clean() && first.is_none() && t.worst == 0.0);
++        let line_ok = line(64, 64, false, "castable", &p, &out);
++        assert!(line_ok.contains("reads as the format says"), "{line_ok}");
++        // A half-precision linear filter: the third place's linear red off by its last bits.
++        let w = word_at(p[2][0], p[2][1]);
++        let want = e5_decode(w)[0];
++        out[2 * PER_PLACE + 7] = (want * 1.001 + 1.0).to_bits();
++        let (t, first) = tally(&p, &out);
++        assert_eq!(t.linear, p.len() - 1);
++        assert!(t.worst > 0.0 && first.unwrap().starts_with(&format!("({}, {})", p[2][0], p[2][1])));
++        assert!(line(64, 64, true, "castable", &p, &out).contains("NOT as the format says"));
++    }
++
++    #[test]
++    fn variables() {
++        assert_eq!(parse(None), Ok(false));
++        assert_eq!(parse(Some("1")), Ok(true));
++        assert!(parse(Some("yes")).is_err());
++        assert!(start_line(true).contains("left to the copy"));
++    }
++}
+diff --git a/crates/larp-gpu/src/formatviews.rs b/crates/larp-gpu/src/formatviews.rs
+index 2d1f69c..b48c4eb 100644
+--- a/crates/larp-gpu/src/formatviews.rs
++++ b/crates/larp-gpu/src/formatviews.rs
+@@ -54,7 +54,8 @@ pub(crate) fn pair(written: u32, read: u32) -> bool {
+ pub(crate) fn casts_for(format: u32, flags: u32, samples: u32, title: &[u32]) -> Vec<u32> {
+     const DEPTH: u32 = 0x2;
+     const UNORDERED: u32 = 0x4;
+-    let mut casts: Vec<u32> = if flags & UNORDERED != 0 && flags & DEPTH == 0 && samples <= 1 {
++    let copy = copy_pair();
++    let mut casts: Vec<u32> = if !copy && flags & UNORDERED != 0 && flags & DEPTH == 0 && samples <= 1 {
+         CASTS.iter().filter(|c| c.0 == format).map(|c| c.1).collect()
+     } else {
+         Vec::new()
+@@ -69,13 +70,35 @@ pub(crate) fn casts_for(format: u32, flags: u32, samples: u32, title: &[u32]) ->
+         casts.push(twin);
+     }
+     for f in title.iter().map(|&f| crate::resource::pc_format(f)) {
+-        if f != 0 && f != format && !casts.contains(&f) {
++        if f != 0 && f != format && !casts.contains(&f) && !(copy && pair(format, f)) {
+             casts.push(f);
+         }
+     }
+     casts
+ }
+ 
++/// F7 (f7.50, `LARP_F7_E5_COPY=1`): whether the pair table's pairs are left to the copy this
++/// run: their textures are made without the cast (and without it from the title's own castable
++/// list), so the views placed at them get textures of their own, copied into
++/// (`crate::texture::alias`). Read once, at the first texture, and said.
++pub(crate) fn copy_pair() -> bool {
++    static COPY: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *COPY.get_or_init(|| {
++        let copy = crate::f7castprobe::pure::parse(std::env::var("LARP_F7_E5_COPY").ok().as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("format views (LARP_F7_E5_COPY): {why}; off");
++            false
++        });
++        if copy {
++            tracing::info!(
++                "format views (LARP_F7_E5_COPY=1, f7.50): the pair (R32_UINT written, R9G9B9E5 read) is left to the copy: \
++                 its textures are made without the cast, and the views placed at them get textures of their own, copied \
++                 into from the written one"
++            );
++        }
++        copy
++    })
++}
++
+ /// Counts: since the start unless said.
+ #[derive(Clone, Copy)]
+ pub(crate) enum N {
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 9a738ed..93880a1 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -129,6 +129,7 @@ mod f7phases;
+ mod f7twins;
+ /// F7 (f7.46 format probe): the shared-exponent format and 32-bit words through views of the other class, measured once, by variable.
+ mod f7formats;
++mod f7castprobe;
+ /// F7 (f7.46 clear): a named program's outputs cleared before its first dispatch of each frame, a phase lever.
+ mod f7clear;
+ /// F7 (f7.21 bind VA): the host's GPU addresses of the named programs' views and indirect records, logged by variable.
+-- 
+2.43.0
+
