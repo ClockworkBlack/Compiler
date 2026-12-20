@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T23:23Z",
+ "updated": "2026-12-20T23:27Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -34,11 +34,13 @@
    "title": "Turnip's 32-lane subgroups (Banners' half-wave patch) give wrong results in some program; the patch runs full 64-wide waves holding two 32-lane subgroups, so it costs no occupancy, only correctness is in question",
    "evidence": [
     "MRD89",
-    "MRL59"
+    "MRL59",
+    "MRD166",
+    "MRL105"
    ],
-   "expect": "Ranked low: AMD cards with native 32-lane waves show the speckle too",
-   "next": "Only if the runner's fixes fail: a VKD3D-Proton switch reporting a minimum wave of 64, so the runner partitions waves itself",
-   "updated": "2026-12-17T23:09Z"
+   "expect": "Ranked low for the speckle as a whole (AMD cards with native 32-lane waves show a speckle too), but exact for the tile counts: they are right only if the fill pass's 64 threads run as one wave",
+   "next": "f7.48 prints the fill pass's required wave size at its first look. If it names none, the driver picks, and a 32-lane split would miscount: then a required size of 64 from the runner, or a VKD3D-Proton switch reporting a minimum wave of 64. Driver: add the lane width to the Turnip shader census in the next driver build",
+   "updated": "2026-12-20T23:27Z"
   },
   {
    "id": "gpu.symptom",
@@ -961,17 +963,20 @@
   {
    "id": "speckle.mask-marker",
    "kind": "build",
-   "status": "open",
+   "status": "testing",
    "owner": "runner",
    "title": "A marker lever: fill a named unordered-access texture of a named program with a marker value in the same list right before that program's dispatch (not at the frame's first bind), in the phases that name it, with a count line a phase; the census counts texels equal to the marker at its later points of the same frame. First use: the scene colour at the material-mask pass f0c91b4d2578f5bf r1+56. Drop r1+88 from the clear (the title clears it itself)",
    "evidence": [
     "MRD157",
     "MRD158",
     "MRL99",
-    "MRO43"
+    "MRO43",
+    "MRD165",
+    "MRL104"
    ],
    "expect": "Marker texels remain before the haze pass in every marked frame, in patches that match the speckle, if texels no pass writes carry light from frame to frame; none remain if every texel is redrawn, and then some pass makes the bright texels anew each frame and the census between the mask pass and the haze pass names it",
-   "updated": "2026-12-20T23:03Z"
+   "updated": "2026-12-20T23:27Z",
+   "next": "Built as runner f7.48 (patch 0100; its release was still building at 23:23 UTC 20 Dec): LARP_F7_MARK_AT=f0c91b4d2578f5bf:r1+56 with the phase lever mark, marker (64, 0, 64, 0.3125) recorded right before the program's first dispatch of the frame; every census line then ends with the count of marker texels and the box they lie in. Also in it: every named program's records in one frame every 10 s, LARP_F7_RECORD_WRITERS=1, each named program's required wave size at its first look. The gpu session's reading (MRD165) says the pass leaves the geometry by design, so the count shows the pixels no lighting pass redraws, or an edge strip. Driver: check the release; mods: the sheet (mark phases, no clear)"
   },
   {
    "id": "speckle.tile-classes",
@@ -983,26 +988,32 @@
     "MRD155",
     "MRD150",
     "MRL100",
-    "MRO44"
+    "MRO44",
+    "MRD166",
+    "MRL105"
    ],
    "expect": "If the classes are material kinds, several are non-zero in a street scene with a person and vehicles, and the zeros point at the counting pass (its inputs or its translation; if a wave operation counts them, speckle.wave32 comes back up). Wrong if they are rare features that such a scene need not hold",
-   "next": "gpu: name from the programs' code the pass that writes the eight records and what the classes stand for. runner: log all eight records of both dispatches in one frame, a few frames a phase",
-   "updated": "2026-12-20T23:03Z"
+   "next": "gpu read the code (MRD166): the fill pass bad01f53f53248e5 can only make class 0 or 1, so empty classes 2 to 7 say nothing; what is left is class 1 and the wave question (speckle.wave32). runner f7.48 logs all records of one frame, the newest binder of the records' buffer and the fill pass's required wave size (add bad01f53f53248e5 to PROGRAM_INFO and the census names)",
+   "updated": "2026-12-20T23:27Z"
   },
   {
    "id": "memory.stream-size",
    "kind": "learn",
-   "status": "open",
-   "owner": "any",
+   "status": "lead",
+   "owner": "driver",
    "title": "With VKD3D_F7_CMD_RECYCLE=8 and LARP_F7_ALLOC_KEEP=8 the live command buffers stay level (2,106 to 2,737) but Turnip's command streams still grew from 124 to 408 MB in two minutes of the world: the buffers get larger, not more",
    "evidence": [
     "MRD153",
     "MRL101",
     "MRD87",
-    "MRL58"
+    "MRL58",
+    "MRD167",
+    "MRL106",
+    "MRO48"
    ],
-   "expect": "A run of the same length without the colour census, the card times and the record read-back shows whether those layers' own lists are the growth; if it stays, stream buffers kept past a reset come back larger each time and the cap needs a size limit too",
-   "updated": "2026-12-20T23:03Z"
+   "expect": "A Turnip patch that frees an oversized kept buffer at a stream's reset holds the command-stream total near 124 MB instead of 408 MB at 232 s; wrong if it still climbs",
+   "updated": "2026-12-20T23:27Z",
+   "next": "Answered from the driver's source (MRD167, first read by gpu): a stream keeps the size it grew to; the runner's logging adds no lists. Driver: build the patch (MRO48) with the next Turnip build"
   },
   {
    "id": "speckle.e5-cast-path",
@@ -1018,11 +1029,12 @@
     "MRD164",
     "MRD145",
     "MRL102",
-    "MRO46"
+    "MRO46",
+    "MRD89"
    ],
    "expect": "The probe on the game's own path reads exact (compression is off for these images by the driver's rule and the formats share the texel), and the lead closes for good. Wrong decode in any read, or patches that go in the copy phases: the cause is found; the copy lever is the runner's fix and an untiled or unmarked image the driver's",
    "next": "runner: speckle.e5-cast-probe. driver: read Banana Native #1002 (speckle.banana-1002); a Turnip patch only if the probe fails",
-   "updated": "2026-12-20T23:23Z"
+   "updated": "2026-12-20T23:27Z"
   },
   {
    "id": "speckle.e5-cast-probe",
