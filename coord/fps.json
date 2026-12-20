@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-20T23:55Z",
+ "updated": "2026-12-20T23:59Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -223,8 +223,8 @@
     "PMO8"
    ],
    "expect": "E (ONEPASS) cuts world compaction ms by half or more; F (ONEPASS+INDEXED) cuts drawing ms too, culled triangles still removed; wrong for E if compaction ms do not fall (each one-group dispatch then runs alone). B (SCANLESS) about a third; D (compaction off) loses on drawing (world live share 59.6 %)",
-   "updated": "2026-12-20T23:35Z",
-   "next": "20 Dec: the 22:33 run (f7.47) logged that the one-pass and two-pass programs could not be made, so ONEPASS and SCANLESS have never run and that run's 43.1 ms compaction is the old passes (PMD31). Patch 0101 fixes both, checked with Microsoft's fxc; merged by the runner as f7.49 (f7.48 plus 0101 only, CI run 165). Then arm E's first real run: LARP_F7_MESH_ONEPASS=1 on f7.49 or later, the log must NOT say 'could not be made' and the per-frame one-pass line must show items > 0; then F (+INDEXED), judged on settled world windows."
+   "updated": "2026-12-20T23:59Z",
+   "next": "20 Dec: the 22:33 run (f7.47) logged that the one-pass and two-pass programs could not be made, so ONEPASS and SCANLESS have never run and that run's 43.1 ms compaction is the old passes (PMD31). Patch 0101 fixes both, checked with Microsoft's fxc; merged by the runner; f7.49 was built but not published, so f7.50 (the marker build plus 0101) is the first exe with it. Its marker run holds one 10 s phase with the one-pass and shared-vertex switches on: a smoke test (programs made, one-pass items above 0, the picture whole), no rate reading. Then arm E's first real run: LARP_F7_MESH_ONEPASS=1 on f7.50 or later, the log must NOT say 'could not be made' and the per-frame one-pass line must show items > 0; then F (+INDEXED), judged on settled world windows."
   },
   {
    "id": "pace.knowledge-gaps",
@@ -239,8 +239,8 @@
     "PMO9"
    ],
    "expect": "A capture of one whole world frame shows a few hundred distinct passes over about 4,000 commands, under 100 of them holding 90 % of the time, and makes most heavy programs' inputs nameable; a tour run adds several thousand programs. Wrong if the capture stops the frame from finishing",
-   "updated": "2026-12-20T23:55Z",
-   "next": "Proposals, each the owning session's and the owner's call: runner: frame capture of every pass with reads, writes, time and a resource table; a pipeline-state list; a no-code list of the programs in the game's 187 containers; one line per game thread at start. driver: the named dump of the 40 heaviest world programs. mods: the script extender's first run. owner: upload the two capture files in Download/F7/framegraph and the runner patch's folder of replaced programs. fps, at the desk: reading cards for the 30 programs that carry the world's time"
+   "updated": "2026-12-20T23:59Z",
+   "next": "Proposals, each the owning session's and the owner's call: runner: frame capture of every pass with reads, writes, time and a resource table; a pipeline-state list; a no-code list of the programs in the game's 187 containers; one line per game thread at start. driver: the named dump of the 40 heaviest world programs. mods: the script extender's first run. owner: upload the two capture files in Download/F7/framegraph and the runner patch's folder of replaced programs. fps, at the desk: reading cards for the 30 programs that carry the world's time. Runner's read (20 Dec): the frame capture's 21 to 22 passes are a limit of what it hooks (no mesh draws, indirect draws, copies or clears), medium to widen; the pipeline list, the container list and a card-time total are cheap and log-only; thread names medium. Its order after the marker run: the three cheap ones in one build, then the capture, then threads. Mods: the script extender's first run still waits on the run order; a once-a-second state log is plausible, unchecked"
   }
  ]
 }
