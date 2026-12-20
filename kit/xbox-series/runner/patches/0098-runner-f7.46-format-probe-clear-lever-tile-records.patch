@@ -1,0 +1,1404 @@
+From f361e8c1647f516af3c73bc4e045a448f080baa9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 20 Dec 2026 20:10:46 +0000
+Subject: [PATCH] f7.46: format probe, clear lever, every tile dispatch's
+ record
+
+LARP_F7_FORMAT_PROBE=1|safe: at the first frame, on a queue of its own,
+shared-exponent words copied into an R9G9B9E5 texture are read back by
+load and by point sample and compared bit for bit with the exact decode;
+the host's support for the format and whether the runner stands in
+16-bit float RGBA for its targets are said; 32-bit words are read through
+an R32_UINT view declared float and an R32_FLOAT view, stored as floats
+through an R32_UINT view, and exchanged atomically through an R32_UINT
+view; with 1, last and alone, through an R32_FLOAT view declared uint.
+
+LARP_F7_CLEAR_AT=<program>:<place>[,<place>][;...]: the textures a named
+compute program binds at the named places are followed once seen there,
+and cleared to zero right before the first pass of each frame that binds
+them for writing (a dispatch's unordered access, a draw's render target):
+for their writers, a clear at the frame's start, keeping every write of
+the frame. A phase lever, clear.
+
+LARP_F7_PROGRAM_RECORDS=frame: a look at a LARP_F7_PROGRAM_INFO program
+reads back the record of every indirect dispatch of it in that frame (up
+to 8), each said with its number.
+
+Runtime only: no translation, pipeline, cache or warm manifest change.
+---
+ crates/larp-gpu/src/cardzones.rs      |   2 +
+ crates/larp-gpu/src/draw.rs           |  86 +++++++
+ crates/larp-gpu/src/f7census.rs       |   3 +
+ crates/larp-gpu/src/f7clear.rs        | 229 +++++++++++++++++
+ crates/larp-gpu/src/f7clear/pure.rs   | 112 +++++++++
+ crates/larp-gpu/src/f7formats.rs      | 348 ++++++++++++++++++++++++++
+ crates/larp-gpu/src/f7formats/pure.rs | 223 +++++++++++++++++
+ crates/larp-gpu/src/f7phases.rs       |  14 +-
+ crates/larp-gpu/src/f7programs.rs     |  99 ++++++--
+ crates/larp-gpu/src/lib.rs            |   4 +
+ 10 files changed, 1096 insertions(+), 24 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7clear.rs
+ create mode 100644 crates/larp-gpu/src/f7clear/pure.rs
+ create mode 100644 crates/larp-gpu/src/f7formats.rs
+ create mode 100644 crates/larp-gpu/src/f7formats/pure.rs
+
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index 3897883..7f2d67b 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -157,6 +157,8 @@ pub(crate) fn frame() {
+     crate::f7gputime::frame();
+     // F7 (f7.39 phases): the phase's clock and frames.
+     crate::f7phases::frame();
++    // F7 (f7.46 format probe): once, at the first frame with the host made.
++    crate::f7formats::frame();
+ }
+ 
+ thread_local! {
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 0cb46de..94f6a83 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4115,6 +4115,11 @@ impl State {
+         // F7 (f7.45 colour census): before the bind, a named draw's render targets, and those the
+         // last draw (a named one) left that this one binds, counted through a heap of the census's
+         // own; the draw's state is then all set anew by the bind.
++        // F7 (f7.46 clear): followed render targets cleared before their first draw of the frame
++        // (before the census reads them, so it reads what the draw will find).
++        if crate::f7clear::on() {
++            self.f7_clear(list, p, false);
++        }
+         if crate::f7census::on() && self.f7_census_targets(list, p) {
+             self.mark_replay_needed(false);
+         }
+@@ -5575,6 +5580,10 @@ impl State {
+             crate::benchmark::dropped_draw();
+             return;
+         }
++        // F7 (f7.46 clear): a named program's outputs cleared before its first dispatch of the frame.
++        if crate::f7clear::on() {
++            self.f7_clear(list, p, true);
++        }
+         if let Some(w) = &mut who {
+             w.ran();
+         }
+@@ -5917,11 +5926,83 @@ impl State {
+                 handle,
+                 unordered,
+                 target: None,
++                // F7 (f7.46): an unordered-access view's mip level (`MipSlice`, its third word).
++                mip: if unordered { words.map_or(0, |d| d[2]) } else { 0 },
+             });
+         }
+         (resources, labels, out)
+     }
+ 
++    /// F7 (f7.46 clear, `LARP_F7_CLEAR_AT`): before a pass of `p` (`compute`: a dispatch, after its
++    /// bind; else a draw, before its bind). A named program's textures at the named places are
++    /// followed from the first time they are seen there; with the lever on, each followed texture
++    /// the pass binds for writing that has not been cleared this frame is cleared to zero first: a
++    /// dispatch's unordered-access views (then one barrier for unordered access), a draw's render
++    /// targets. (A draw's unordered-access views are not cleared: the title's heaps are not yet set
++    /// on the list before its bind.) The host's clears leave the list's heaps, root signature and
++    /// pipeline as they were.
++    fn f7_clear(&mut self, list: &HostList, p: &HostPipeline, compute: bool) {
++        if compute && let Some(stage) = p.stages.first() {
++            let places = crate::f7clear::places_of(stage);
++            let looking = crate::f7clear::looking();
++            if places.is_some() || looking {
++                let (resources, _, _) = self.f7_census_views(stage, true, ResourceType::Uav, false);
++                if places.is_some() || resources.iter().any(|&r| crate::f7clear::follows(r)) {
++                    let (_, _, images) = self.f7_census_views(stage, true, ResourceType::Uav, true);
++                    let name = || crate::f7census::program_name(stage).unwrap_or_else(|| stage.shader.hash.clone());
++                    for &(slot, dword) in places.unwrap_or_default() {
++                        let binding = format!("UAV r{slot}+{dword}");
++                        match images.iter().find(|i| i.binding == binding) {
++                            Some(image) => crate::f7clear::follow(image.resource, image.mip, &format!("{} {binding}", name())),
++                            None => crate::f7clear::not_cleared(
++                                &binding,
++                                "no view of a 2D one-sample texture bound there that the host heap holds (or a buffer view)",
++                            ),
++                        }
++                    }
++                    let mut cleared = false;
++                    if crate::f7clear::looking() {
++                        for image in &images {
++                            let Some(label) = crate::f7clear::due(image.resource, image.mip) else { continue };
++                            let Some(format) = image.format else {
++                                crate::f7clear::not_cleared(&image.binding, "the format of the host view bound there is not known");
++                                continue;
++                            };
++                            let Some(host) = crate::resource::host_copy_made(image.resource as This) else {
++                                crate::f7clear::not_cleared(&image.binding, "its texture has no host copy");
++                                continue;
++                            };
++                            let by = if label.is_empty() { String::new() } else { format!("{} (a dispatch, {})", name(), image.binding) };
++                            crate::f7clear::clear_unordered(list, &label, &by, &host.texture, format, image.mip, image.handle);
++                            cleared = true;
++                        }
++                    }
++                    if cleared {
++                        crate::f7clear::barrier(list);
++                    }
++                }
++            }
++        }
++        if !compute && crate::f7clear::looking() {
++            for record in &self.target_views {
++                let resource = record.resource as usize;
++                if resource == 0 || !crate::f7clear::follows(resource) {
++                    continue;
++                }
++                let Some(texture) = crate::resource::host_resource(record.resource) else { continue };
++                let Some(view) = record.desc() else { continue };
++                if view.ViewDimension != D3D12_RTV_DIMENSION_TEXTURE2D {
++                    crate::f7clear::not_cleared("a render target", "a view other than a 2D texture's");
++                    continue;
++                }
++                // SAFETY: the view's dimension says which member is set.
++                let mip = unsafe { view.Anonymous.Texture2D.MipSlice };
++                let Some(label) = crate::f7clear::due(resource, mip) else { continue };
++                crate::f7clear::clear_target(list, &label, texture, &view, mip);
++            }
++        }
++    }
++
+     /// F7 (f7.45 colour census, `LARP_F7_COLOUR_CENSUS_AT`): before the bind of a draw of `p`, the
+     /// render targets it binds that the census looks at: all of them where its pixel program is a
+     /// named one, and those the last draw left where that draw's was ([`State::f7_after`]); each
+@@ -5981,6 +6062,7 @@ impl State {
+                 handle: D3D12_GPU_DESCRIPTOR_HANDLE::default(),
+                 unordered: false,
+                 target: Some(crate::f7census::Target { texture: texture.clone(), mip }),
++                mip,
+             });
+         }
+         if images.is_empty() {
+@@ -10577,6 +10659,10 @@ impl State {
+         if let Some(w) = &mut who {
+             w.ran();
+         }
++        // F7 (f7.46 clear): as for a direct dispatch.
++        if exec_kind == DISPATCH && crate::f7clear::on() {
++            self.f7_clear(list, p, true);
++        }
+         // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`, off unless set): the host addresses this
+         // execution reads its record and count at, for a named program's or one a named
+         // program's unordered view covers (`crate::f7bindva`). Log only; off, one read.
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 77f98a6..2db4939 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -314,6 +314,9 @@ pub(crate) struct Image {
+     /// a view of ours in the census's own heap, taken from its render-target layout to a
+     /// shader-resource one and back around the pass. The caller sets the title's heaps again.
+     pub(crate) target: Option<Target>,
++    /// F7 (f7.46): the mip level the view names (an unordered-access view's; 0 for a
++    /// shader-resource view, whose census pass reads the view as bound).
++    pub(crate) mip: u32,
+ }
+ 
+ /// F7 (f7.45): a render target as [`Image::target`] reads it: its host texture, the
+diff --git a/crates/larp-gpu/src/f7clear.rs b/crates/larp-gpu/src/f7clear.rs
+new file mode 100644
+index 0000000..9257cf1
+--- /dev/null
++++ b/crates/larp-gpu/src/f7clear.rs
+@@ -0,0 +1,229 @@
++//! F7 (f7.46 clear, `LARP_F7_CLEAR_AT`): the textures a named compute program binds for unordered
++//! access at named places, once seen there, cleared to zero right before the first pass of each
++//! frame that binds them for writing: a dispatch's or draw's unordered-access view, or a draw's
++//! render target. For what those passes write, that is a clear at the frame's start: nothing an
++//! earlier frame left in a texel reaches any pass of this frame that reads it after its first
++//! writer, while every write of this frame stays. A probe of where bad values in a pass's inputs
++//! come from: left over from earlier frames in texels nobody writes again, or written in this
++//! frame. A pass that only reads a texture before its first writer of the frame still reads the
++//! last frame's content. A phase lever (`clear`, `crate::f7phases`): with a plan that names it,
++//! only in its phases, so that one session alternates cleared and as made.
++//!
++//! The clears are the host's own (`ClearUnorderedAccessViewUint` or `ClearRenderTargetView`, all
++//! channels 0), through a view of ours of the host texture in the format of the host view the pass
++//! has bound and the mip level it names, whole; after an unordered-access clear, one barrier for
++//! unordered access before the pass. Runtime only: no translation, pipeline, cache or warm
++//! manifest changes.
++
++use std::collections::HashMap;
++use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
++use std::sync::{Mutex, OnceLock};
++
++use windows::Win32::Graphics::Direct3D12::*;
++
++pub(crate) mod pure;
++
++fn asked() -> &'static [pure::Entry] {
++    static ASKED: OnceLock<Vec<pure::Entry>> = OnceLock::new();
++    ASKED.get_or_init(|| {
++        let entries = pure::parse(std::env::var("LARP_F7_CLEAR_AT").ok().as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("clear (LARP_F7_CLEAR_AT): {why}; off");
++            Vec::new()
++        });
++        if !entries.is_empty() {
++            tracing::info!("{}", pure::start_line(&entries, crate::f7phases::names(crate::f7phases::Lever::Clear)));
++        }
++        entries
++    })
++}
++
++/// Whether the variable names any program.
++#[inline]
++pub(crate) fn on() -> bool {
++    !asked().is_empty()
++}
++
++/// Textures followed at most.
++const MOST: usize = 16;
++
++/// A texture followed: the title resource and the mip level the named program's view names, where
++/// it was seen (`<program> r<slot>+<dword>`), the frame of its last clear and its clears.
++struct Followed {
++    resource: usize,
++    mip: u32,
++    seen: String,
++    last: u64,
++    clears: u64,
++}
++
++static FOLLOWED: Mutex<Vec<Followed>> = Mutex::new(Vec::new());
++/// Set once a texture is followed: until then no pass is looked at.
++static ANY: AtomicBool = AtomicBool::new(false);
++
++/// Whether a pass's writes are to be looked at: a texture is followed and the lever is on now.
++#[inline]
++pub(crate) fn looking() -> bool {
++    ANY.load(Relaxed) && crate::f7phases::on(crate::f7phases::Lever::Clear)
++}
++
++/// The entry naming each program seen, by hash.
++static BY_HASH: Mutex<Option<HashMap<u64, Option<usize>>>> = Mutex::new(None);
++
++/// The places the variable names for the program of `stage`, if it names it.
++pub(crate) fn places_of(stage: &crate::pipeline::host::Stage) -> Option<&'static [(u8, u32)]> {
++    let entries = asked();
++    if entries.is_empty() {
++        return None;
++    }
++    let hash = u64::from_str_radix(&stage.shader.hash, 16).ok()?;
++    let at = {
++        let mut all = BY_HASH.lock().unwrap_or_else(|e| e.into_inner());
++        let all = all.get_or_insert_with(HashMap::new);
++        *all.entry(hash).or_insert_with(|| {
++            let name = crate::f7census::program_name(stage);
++            entries.iter().position(|e| pure::names(e, hash, name.as_deref()))
++        })
++    }?;
++    Some(entries[at].places.as_slice())
++}
++
++/// The named program's texture `resource` (mip `mip`) seen at `seen`: followed from now on.
++pub(crate) fn follow(resource: usize, mip: u32, seen: &str) {
++    let mut all = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
++    if all.iter().any(|f| f.resource == resource && f.mip == mip) {
++        return;
++    }
++    if all.len() >= MOST {
++        drop(all);
++        not_cleared(seen, "more textures than the clear follows (16)");
++        return;
++    }
++    all.push(Followed { resource, mip, seen: seen.to_owned(), last: u64::MAX, clears: 0 });
++    ANY.store(true, Relaxed);
++    tracing::info!("clear (LARP_F7_CLEAR_AT): follows the texture at {seen} (mip {mip}) from now on");
++}
++
++/// Whether `resource` (mip `mip`), bound for writing by a pass about to run, is followed and not
++/// yet cleared this frame: then it is taken as cleared, and the caller clears it. Its label.
++pub(crate) fn due(resource: usize, mip: u32) -> Option<String> {
++    let frame = crate::queue::presented();
++    let mut all = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
++    let f = all.iter_mut().find(|f| f.resource == resource && f.mip == mip && f.last != frame)?;
++    f.last = frame;
++    f.clears += 1;
++    let n = f.clears;
++    (n == 1 || n % 600 == 0).then(|| format!("{} (clear {n})", f.seen)).or_else(|| Some(String::new()))
++}
++
++/// Whether `resource` is followed at all (any mip): a cheap first look before views are made.
++pub(crate) fn follows(resource: usize) -> bool {
++    FOLLOWED.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|f| f.resource == resource)
++}
++
++/// Says a clear where `label` is not empty (the first and every 600th of a texture).
++fn said(label: &str, by: &str, texture: &ID3D12Resource, mip: u32, format: u32) {
++    if label.is_empty() {
++        return;
++    }
++    // SAFETY: a plain query of a live resource.
++    let desc = unsafe { texture.GetDesc() };
++    tracing::info!(
++        "clear (LARP_F7_CLEAR_AT): the texture seen at {label} cleared before {by}, {}x{} mip {mip}, format {format} \
++         (frame {}){}",
++        desc.Width >> mip,
++        desc.Height >> mip,
++        crate::queue::presented(),
++        crate::f7phases::tag()
++    );
++}
++
++/// A heap of one place of `kind` for our views (the host reads a view when the clear is recorded,
++/// so one place serves every clear, under [`PLACE`]).
++fn heap(kind: D3D12_DESCRIPTOR_HEAP_TYPE) -> Option<ID3D12DescriptorHeap> {
++    let host = crate::host::host()?;
++    // SAFETY: plain creation of a descriptor heap.
++    unsafe { host.device.CreateDescriptorHeap(&D3D12_DESCRIPTOR_HEAP_DESC { Type: kind, NumDescriptors: 1, Flags: D3D12_DESCRIPTOR_HEAP_FLAG_NONE, NodeMask: 0 }) }
++        .map_err(|e| tracing::warn!("clear (LARP_F7_CLEAR_AT): a view heap could not be made ({e}); nothing is cleared"))
++        .ok()
++}
++
++fn views() -> Option<&'static ID3D12DescriptorHeap> {
++    static HEAP: OnceLock<Option<ID3D12DescriptorHeap>> = OnceLock::new();
++    HEAP.get_or_init(|| heap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV)).as_ref()
++}
++
++fn targets() -> Option<&'static ID3D12DescriptorHeap> {
++    static HEAP: OnceLock<Option<ID3D12DescriptorHeap>> = OnceLock::new();
++    HEAP.get_or_init(|| heap(D3D12_DESCRIPTOR_HEAP_TYPE_RTV)).as_ref()
++}
++
++static PLACE: Mutex<()> = Mutex::new(());
++
++/// Clears `texture`'s mip level `mip`, bound for unordered access in `format`, into `list`; `gpu`
++/// is the pass's own view of it in the title's host heap, set on the list. The caller puts one
++/// barrier for unordered access ([`barrier`]) after the clears and before the pass.
++pub(crate) fn clear_unordered(
++    list: &crate::host::HostList,
++    label: &str,
++    by: &str,
++    texture: &ID3D12Resource,
++    format: u32,
++    mip: u32,
++    gpu: D3D12_GPU_DESCRIPTOR_HANDLE,
++) {
++    let Some(host) = crate::host::host() else { return };
++    let Some(heap) = views() else { return };
++    let _held = PLACE.lock().unwrap_or_else(|e| e.into_inner());
++    // SAFETY: a live texture of the host's; the view lands in our own heap's one place; an open
++    // list, the title's host heap set on it (where `gpu` lies).
++    unsafe {
++        let cpu = heap.GetCPUDescriptorHandleForHeapStart();
++        host.device.CreateUnorderedAccessView(
++            texture,
++            None,
++            Some(&D3D12_UNORDERED_ACCESS_VIEW_DESC {
++                Format: windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT(format as i32),
++                ViewDimension: D3D12_UAV_DIMENSION_TEXTURE2D,
++                Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 { Texture2D: D3D12_TEX2D_UAV { MipSlice: mip, PlaneSlice: 0 } },
++            }),
++            cpu,
++        );
++        list.list.ClearUnorderedAccessViewUint(gpu, cpu, texture, &[0; 4], &[]);
++    }
++    list.note_gpu_work();
++    said(label, by, texture, mip, format);
++}
++
++/// Clears the render target `texture` through a view of ours as `view` describes it, into `list`
++/// (a draw about to run, which binds it as a render target).
++pub(crate) fn clear_target(list: &crate::host::HostList, label: &str, texture: &ID3D12Resource, view: &D3D12_RENDER_TARGET_VIEW_DESC, mip: u32) {
++    let Some(host) = crate::host::host() else { return };
++    let Some(heap) = targets() else { return };
++    let _held = PLACE.lock().unwrap_or_else(|e| e.into_inner());
++    // SAFETY: a live texture of the host's, in the render-target layout for the draw; the view
++    // lands in our own heap's one place; an open list.
++    unsafe {
++        let cpu = heap.GetCPUDescriptorHandleForHeapStart();
++        host.device.CreateRenderTargetView(texture, Some(view), cpu);
++        list.list.ClearRenderTargetView(cpu, &[0.0; 4], None);
++    }
++    list.note_gpu_work();
++    said(label, "a draw that renders to it", texture, mip, view.Format.0 as u32);
++}
++
++/// Why a place named was not cleared or followed, said once for each reason.
++pub(crate) fn not_cleared(binding: &str, why: &'static str) {
++    static SAID: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if !said.contains(&why) {
++        said.push(why);
++        tracing::warn!("clear (LARP_F7_CLEAR_AT): {binding}: {why} (said once for each reason)");
++    }
++}
++
++/// One barrier for unordered access: the clears land before the pass.
++pub(crate) fn barrier(list: &crate::host::HostList) {
++    let barrier = D3D12_RESOURCE_BARRIER { Type: D3D12_RESOURCE_BARRIER_TYPE_UAV, ..Default::default() };
++    // SAFETY: an open list; the barrier names no resource.
++    unsafe { list.list.ResourceBarrier(&[barrier]) };
++}
+diff --git a/crates/larp-gpu/src/f7clear/pure.rs b/crates/larp-gpu/src/f7clear/pure.rs
+new file mode 100644
+index 0000000..6e69a55
+--- /dev/null
++++ b/crates/larp-gpu/src/f7clear/pure.rs
+@@ -0,0 +1,112 @@
++//! The clear lever's pure parts (`crate::f7clear`): the variable and the lines.
++
++/// One program `LARP_F7_CLEAR_AT` names and the places of its outputs to clear.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct Entry {
++    /// The program: 16 hex digits (lower case), or a part of its name (lower case).
++    pub(crate) program: String,
++    pub(crate) hash: Option<u64>,
++    /// Its places, as `(slot, dword)`: `r1+96` is the table at root slot 1, its entry at dword 96.
++    pub(crate) places: Vec<(u8, u32)>,
++}
++
++/// Programs the variable may name, and places of each.
++pub(crate) const MOST_PROGRAMS: usize = 4;
++pub(crate) const MOST_PLACES: usize = 8;
++
++/// A place as the census writes it: `r<slot>+<dword>`, a leading `UAV ` allowed.
++pub(crate) fn place(text: &str) -> Option<(u8, u32)> {
++    let t = text.trim();
++    let t = t.strip_prefix("UAV ").or_else(|| t.strip_prefix("uav ")).unwrap_or(t).trim();
++    let t = t.strip_prefix('r').or_else(|| t.strip_prefix('R'))?;
++    let (slot, dword) = t.split_once('+')?;
++    Some((slot.trim().parse().ok()?, dword.trim().parse().ok()?))
++}
++
++/// Reads `LARP_F7_CLEAR_AT`: `<program>:<place>[,<place>...]`, entries joined by `;`. A
++/// program is 16 hex digits or at least three letters, digits or underscores of its name.
++/// `Ok(empty)`: off.
++pub(crate) fn parse(value: Option<&str>) -> Result<Vec<Entry>, String> {
++    let Some(said) = value.map(str::trim).filter(|s| !s.is_empty() && *s != "0") else { return Ok(Vec::new()) };
++    let mut out = Vec::new();
++    for part in said.split(';').map(str::trim).filter(|p| !p.is_empty()) {
++        let (program, places) = part.split_once(':').ok_or_else(|| format!("{part:?} has no ':' before its places"))?;
++        let program = program.trim().to_ascii_lowercase();
++        if program.len() < 3 || !program.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
++            return Err(format!("{part:?}: {program:?} is not a program (16 hex digits, or 3 or more of its name)"));
++        }
++        let hash = (program.len() == 16).then(|| u64::from_str_radix(&program, 16).ok()).flatten();
++        let mut list = Vec::new();
++        for p in places.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++            let at = place(p).ok_or_else(|| format!("{part:?}: {p:?} is not a place such as r1+96"))?;
++            if !list.contains(&at) {
++                list.push(at);
++            }
++        }
++        if list.is_empty() {
++            return Err(format!("{part:?} names no place"));
++        }
++        if list.len() > MOST_PLACES {
++            return Err(format!("{part:?}: at most {MOST_PLACES} places"));
++        }
++        out.push(Entry { program, hash, places: list });
++    }
++    if out.len() > MOST_PROGRAMS {
++        return Err(format!("at most {MOST_PROGRAMS} programs"));
++    }
++    Ok(out)
++}
++
++/// Whether `entry` names the program of hash `hash` named `name`.
++pub(crate) fn names(entry: &Entry, hash: u64, name: Option<&str>) -> bool {
++    match entry.hash {
++        Some(h) => h == hash,
++        None => name.is_some_and(|n| n.to_ascii_lowercase().contains(&entry.program)),
++    }
++}
++
++/// The start line.
++pub(crate) fn start_line(entries: &[Entry], phased: bool) -> String {
++    let text: Vec<String> = entries
++        .iter()
++        .map(|e| {
++            let places: Vec<String> = e.places.iter().map(|(s, d)| format!("r{s}+{d}")).collect();
++            format!("{} at {}", e.program, places.join(", "))
++        })
++        .collect();
++    format!(
++        "clear (LARP_F7_CLEAR_AT, f7.46): the textures bound at {} (as unordered access, once seen there) are cleared \
++         to zero right before the first pass of each frame that binds them for writing (a dispatch or draw's \
++         unordered access, a draw's render target; the mip level the view names, whole), as at the frame's start for \
++         every pass that writes them; {}",
++        text.join("; "),
++        if phased { "only in the phases that name the lever clear (LARP_F7_PHASES)" } else { "in every frame" }
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f746_clear_reads_programs_and_places() {
++        assert_eq!(parse(None), Ok(Vec::new()));
++        assert_eq!(parse(Some("0")), Ok(Vec::new()));
++        let e = parse(Some("00AA11BB22CC33DD:r1+96, UAV r1+88,r1+96; PassAlpha:r0+8")).unwrap();
++        assert_eq!(e.len(), 2);
++        assert_eq!(e[0].hash, Some(0x00aa_11bb_22cc_33dd));
++        assert_eq!(e[0].places, vec![(1, 96), (1, 88)]);
++        assert_eq!(e[1].hash, None);
++        assert_eq!(e[1].program, "passalpha");
++        assert!(names(&e[0], 0x00aa_11bb_22cc_33dd, None));
++        assert!(!names(&e[0], 1, Some("x")));
++        assert!(names(&e[1], 7, Some("CS_PassAlphaTiled")));
++        assert!(!names(&e[1], 7, None));
++        assert!(parse(Some("ab:r1+96")).is_err());
++        assert!(parse(Some("PassAlpha")).is_err());
++        assert!(parse(Some("PassAlpha:t1+96")).is_err());
++        assert!(parse(Some("PassAlpha:")).is_err());
++        let line = start_line(&e, true);
++        assert!(line.contains("00aa11bb22cc33dd at r1+96, r1+88; passalpha at r0+8"), "{line}");
++    }
++}
+diff --git a/crates/larp-gpu/src/f7formats.rs b/crates/larp-gpu/src/f7formats.rs
+new file mode 100644
+index 0000000..69532a8
+--- /dev/null
++++ b/crates/larp-gpu/src/f7formats.rs
+@@ -0,0 +1,348 @@
++//! F7 (f7.46 format probe, `LARP_F7_FORMAT_PROBE`): what this host's driver does with the
++//! shared-exponent format and with 32-bit words read, stored and exchanged through views of
++//! the other class, measured once at the first frame presented on a queue of its own.
++//!
++//! - Shared exponent (`R9G9B9E5_SHAREDEXP`): eight words written into such a texture by a copy
++//!   (which moves bytes as they are), read back by a load and by a point sample, each channel
++//!   compared bit for bit with the word's exact decode ([`pure::e5_decode`]). With it the host's
++//!   support for the format (load, sample, render target, typed unordered access) and whether
++//!   the runner makes the title's targets of it in 16-bit float RGBA instead
++//!   (`crate::resource::target_format`).
++//! - 32-bit words ([`pure::WORDS32`]: one, a denormal, infinity, NaNs with payloads, all ones,
++//!   256): read through an `R32_UINT` view by a program that declares float (the console moves
++//!   the bits) and through an `R32_FLOAT` view; stored as floats through an `R32_UINT` view;
++//!   exchanged atomically through an `R32_UINT` view (what came back and what stayed); and, last
++//!   and alone (`1` or `all`, not `safe`), exchanged through an `R32_FLOAT` view declared
++//!   `uint`, which the API leaves undefined: its line is said before it runs, so a run that ends
++//!   there says why.
++//!
++//! Log only, runtime only: no translation, pipeline, cache or warm manifest changes.
++
++use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
++
++pub(crate) mod pure;
++
++/// At each frame presented: the probe, once, at the first with the host made.
++#[inline]
++pub(crate) fn frame() {
++    static DONE: AtomicBool = AtomicBool::new(false);
++    if DONE.load(Relaxed) {
++        return;
++    }
++    let asked = {
++        let value = std::env::var("LARP_F7_FORMAT_PROBE").ok();
++        pure::parse(value.as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("format probe (LARP_F7_FORMAT_PROBE): {why}; off");
++            pure::Asked::Off
++        })
++    };
++    if asked == pure::Asked::Off {
++        DONE.store(true, Relaxed);
++        return;
++    }
++    let Some(host) = crate::host::host() else { return };
++    if DONE.swap(true, Relaxed) {
++        return;
++    }
++    if let Err(why) = probe(&host.device, asked) {
++        tracing::warn!("format probe (LARP_F7_FORMAT_PROBE, f7.46): did not run: {why}");
++    }
++}
++
++/// The host's words on the shared-exponent format, and the runner's choice for its targets.
++fn support(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device) -> String {
++    use windows::Win32::Graphics::Direct3D12::*;
++    use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_R9G9B9E5_SHAREDEXP;
++    let mut s = D3D12_FEATURE_DATA_FORMAT_SUPPORT { Format: DXGI_FORMAT_R9G9B9E5_SHAREDEXP, ..Default::default() };
++    // SAFETY: a plain query into our own structure.
++    let asked = unsafe {
++        device.CheckFeatureSupport(D3D12_FEATURE_FORMAT_SUPPORT, (&raw mut s).cast(), size_of_val(&s) as u32)
++    };
++    let yes = |flag: D3D12_FORMAT_SUPPORT1| if s.Support1.0 & flag.0 != 0 { "yes" } else { "no" };
++    let host = if asked.is_ok() {
++        format!(
++            "the host: load {}, sample {}, render target {}, typed unordered access {}",
++            yes(D3D12_FORMAT_SUPPORT1_SHADER_LOAD),
++            yes(D3D12_FORMAT_SUPPORT1_SHADER_SAMPLE),
++            yes(D3D12_FORMAT_SUPPORT1_RENDER_TARGET),
++            yes(D3D12_FORMAT_SUPPORT1_TYPED_UNORDERED_ACCESS_VIEW),
++        )
++    } else {
++        "the host's support not read".to_owned()
++    };
++    let targets = match crate::resource::target_format(67) {
++        67 => "the runner makes the title's targets of it in that format",
++        10 => "the runner makes the title's targets of it in R16G16B16A16_FLOAT instead",
++        other => {
++            return format!("{host}; the runner makes the title's targets of it in format {other}");
++        }
++    };
++    format!("{host}; {targets}")
++}
++
++fn probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device, asked: pure::Asked) -> Result<(), String> {
++    use windows::Win32::Foundation::CloseHandle;
++    use windows::Win32::Graphics::Direct3D12::*;
++    use windows::Win32::Graphics::Dxgi::Common::*;
++    use windows::Win32::System::Threading::{CreateEventW, WaitForSingleObject};
++    use windows::core::{Interface, s};
++
++    fn e(what: &'static str) -> impl Fn(windows::core::Error) -> String {
++        move |err| format!("{what}: {err}")
++    }
++    let support = support(device);
++    let code = crate::host::compile(pure::SOURCE, s!("main"), s!("cs_5_1")).map_err(e("its program does not compile"))?;
++    let made = |heap: D3D12_HEAP_TYPE, desc: &D3D12_RESOURCE_DESC, state: D3D12_RESOURCE_STATES| {
++        let heap = D3D12_HEAP_PROPERTIES { Type: heap, ..Default::default() };
++        let mut made: Option<ID3D12Resource> = None;
++        // SAFETY: plain creation of a committed resource.
++        unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, desc, state, None, &mut made) }
++            .map_err(e("a resource"))?;
++        made.ok_or_else(|| "a resource: none made".to_owned())
++    };
++    let buffer_desc = |bytes: u64, flags: D3D12_RESOURCE_FLAGS| D3D12_RESOURCE_DESC {
++        Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
++        Width: bytes,
++        Height: 1,
++        DepthOrArraySize: 1,
++        MipLevels: 1,
++        SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++        Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
++        Flags: flags,
++        ..Default::default()
++    };
++    let texture_desc = |format: DXGI_FORMAT, flags: D3D12_RESOURCE_FLAGS| D3D12_RESOURCE_DESC {
++        Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
++        Width: 8,
++        Height: 1,
++        DepthOrArraySize: 1,
++        MipLevels: 1,
++        Format: format,
++        SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++        Layout: D3D12_TEXTURE_LAYOUT_UNKNOWN,
++        Flags: flags,
++        ..Default::default()
++    };
++    let uav = D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS;
++    let upload = made(D3D12_HEAP_TYPE_UPLOAD, &buffer_desc(1024, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_GENERIC_READ)?;
++    let raw = made(D3D12_HEAP_TYPE_DEFAULT, &buffer_desc(512, uav), D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
++    let back = made(D3D12_HEAP_TYPE_READBACK, &buffer_desc(2048, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let e5 = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R9G9B9E5_SHAREDEXP, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let read32 = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R32_TYPELESS, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let stored = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R32_TYPELESS, uav), D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
++    let atomic_uint = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R32_TYPELESS, uav), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let atomic_float = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R32_TYPELESS, uav), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    // SAFETY: the upload buffer is mapped whole and written inside: the shared-exponent words at
++    // 0, the 32-bit words at 512.
++    unsafe {
++        let mut data = std::ptr::null_mut();
++        upload.Map(0, None, Some(&mut data)).map_err(e("its upload buffer"))?;
++        if data.is_null() {
++            return Err("its upload buffer maps to nothing".to_owned());
++        }
++        let data = data.cast::<u8>();
++        std::ptr::copy_nonoverlapping(pure::E5_WORDS.as_ptr().cast::<u8>(), data, 32);
++        std::ptr::copy_nonoverlapping(pure::WORDS32.as_ptr().cast::<u8>(), data.add(512), 32);
++        upload.Unmap(0, None);
++    }
++    // SAFETY: standalone objects on the host device, used only here; every descriptor written
++    // names a live resource of this function, every copy lies inside its resources.
++    unsafe {
++        let root: ID3D12RootSignature = device.CreateRootSignature(0, &code).map_err(e("its root signature"))?;
++        let pipeline: ID3D12PipelineState = device
++            .CreateComputePipelineState(&D3D12_COMPUTE_PIPELINE_STATE_DESC {
++                pRootSignature: std::mem::transmute_copy(&root),
++                CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++                ..Default::default()
++            })
++            .map_err(e("its pipeline"))?;
++        let heap: ID3D12DescriptorHeap = device
++            .CreateDescriptorHeap(&D3D12_DESCRIPTOR_HEAP_DESC {
++                Type: D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
++                NumDescriptors: 6,
++                Flags: D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
++                NodeMask: 0,
++            })
++            .map_err(e("its view heap"))?;
++        let step = device.GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV) as usize;
++        let cpu = heap.GetCPUDescriptorHandleForHeapStart();
++        let at = |i: usize| D3D12_CPU_DESCRIPTOR_HANDLE { ptr: cpu.ptr + i * step };
++        for (i, (texture, format)) in
++            [(&e5, DXGI_FORMAT_R9G9B9E5_SHAREDEXP), (&read32, DXGI_FORMAT_R32_UINT), (&read32, DXGI_FORMAT_R32_FLOAT)]
++                .into_iter()
++                .enumerate()
++        {
++            device.CreateShaderResourceView(
++                texture,
++                Some(&D3D12_SHADER_RESOURCE_VIEW_DESC {
++                    Format: format,
++                    ViewDimension: D3D12_SRV_DIMENSION_TEXTURE2D,
++                    Shader4ComponentMapping: D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING,
++                    Anonymous: D3D12_SHADER_RESOURCE_VIEW_DESC_0 {
++                        Texture2D: D3D12_TEX2D_SRV { MostDetailedMip: 0, MipLevels: 1, PlaneSlice: 0, ResourceMinLODClamp: 0.0 },
++                    },
++                }),
++                at(i),
++            );
++        }
++        for (i, (texture, format)) in
++            [(&stored, DXGI_FORMAT_R32_UINT), (&atomic_uint, DXGI_FORMAT_R32_UINT), (&atomic_float, DXGI_FORMAT_R32_FLOAT)]
++                .into_iter()
++                .enumerate()
++        {
++            device.CreateUnorderedAccessView(
++                texture,
++                None,
++                Some(&D3D12_UNORDERED_ACCESS_VIEW_DESC {
++                    Format: format,
++                    ViewDimension: D3D12_UAV_DIMENSION_TEXTURE2D,
++                    Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 { Texture2D: D3D12_TEX2D_UAV { MipSlice: 0, PlaneSlice: 0 } },
++                }),
++                at(3 + i),
++            );
++        }
++        let queue: ID3D12CommandQueue = device
++            .CreateCommandQueue(&D3D12_COMMAND_QUEUE_DESC { Type: D3D12_COMMAND_LIST_TYPE_DIRECT, ..Default::default() })
++            .map_err(e("its queue"))?;
++        let allocator: ID3D12CommandAllocator =
++            device.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT).map_err(e("its allocator"))?;
++        let list: ID3D12GraphicsCommandList =
++            device.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, &allocator, None).map_err(e("its list"))?;
++        let fence: ID3D12Fence = device.CreateFence(0, D3D12_FENCE_FLAG_NONE).map_err(e("its fence"))?;
++        let transition = |resource: &ID3D12Resource, before: D3D12_RESOURCE_STATES, after: D3D12_RESOURCE_STATES| D3D12_RESOURCE_BARRIER {
++            Type: D3D12_RESOURCE_BARRIER_TYPE_TRANSITION,
++            Flags: D3D12_RESOURCE_BARRIER_FLAG_NONE,
++            Anonymous: D3D12_RESOURCE_BARRIER_0 {
++                Transition: std::mem::ManuallyDrop::new(D3D12_RESOURCE_TRANSITION_BARRIER {
++                    pResource: std::mem::transmute_copy(resource),
++                    Subresource: D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES,
++                    StateBefore: before,
++                    StateAfter: after,
++                }),
++            },
++        };
++        // The copy locations hold their resources without a count: each is forgotten, not
++        // released, once used.
++        let texture_at = |texture: &ID3D12Resource| D3D12_TEXTURE_COPY_LOCATION {
++            pResource: std::mem::transmute_copy(texture),
++            Type: D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
++            Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { SubresourceIndex: 0 },
++        };
++        let footprint = |buffer: &ID3D12Resource, offset: u64, format: DXGI_FORMAT| D3D12_TEXTURE_COPY_LOCATION {
++            pResource: std::mem::transmute_copy(buffer),
++            Type: D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT,
++            Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 {
++                PlacedFootprint: D3D12_PLACED_SUBRESOURCE_FOOTPRINT {
++                    Offset: offset,
++                    Footprint: D3D12_SUBRESOURCE_FOOTPRINT { Format: format, Width: 8, Height: 1, Depth: 1, RowPitch: 256 },
++                },
++            },
++        };
++        let copy = |dst: D3D12_TEXTURE_COPY_LOCATION, src: D3D12_TEXTURE_COPY_LOCATION| {
++            list.CopyTextureRegion(&dst, 0, 0, 0, &src, None);
++            std::mem::forget((dst, src));
++        };
++        // Runs what the list holds and waits for it (5 s at most).
++        let run = |what: &'static str| -> Result<(), String> {
++            static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
++            let value = NEXT.fetch_add(1, Relaxed);
++            list.Close().map_err(e("its list closing"))?;
++            queue.ExecuteCommandLists(&[Some(list.cast().map_err(e("its list"))?)]);
++            queue.Signal(&fence, value).map_err(e("its signal"))?;
++            let event = CreateEventW(None, false, false, None).map_err(e("its event"))?;
++            fence.SetEventOnCompletion(value, event).map_err(e("its wait"))?;
++            let waited = WaitForSingleObject(event, 5_000);
++            let _ = CloseHandle(event);
++            if waited.0 != 0 || fence.GetCompletedValue() < value {
++                return Err(format!("{what} did not finish in 5 s"));
++            }
++            Ok(())
++        };
++        // Reads `n` words at byte `from` of the read-back buffer.
++        let read = |from: usize, n: usize| -> Result<Vec<u32>, String> {
++            let mut data = std::ptr::null_mut();
++            back.Map(0, Some(&D3D12_RANGE { Begin: from, End: from + 4 * n }), Some(&mut data)).map_err(e("its read-back"))?;
++            if data.is_null() {
++                return Err("its read-back maps to nothing".to_owned());
++            }
++            let words = std::slice::from_raw_parts(data.cast::<u8>().add(from).cast::<u32>(), n).to_vec();
++            back.Unmap(0, Some(&D3D12_RANGE::default()));
++            Ok(words)
++        };
++        let keep = || {
++            // The card may still use them: kept for the run, never freed.
++            std::mem::forget((
++                queue.clone(),
++                allocator.clone(),
++                list.clone(),
++                fence.clone(),
++                heap.clone(),
++                root.clone(),
++                pipeline.clone(),
++                [upload.clone(), raw.clone(), back.clone(), e5.clone(), read32.clone()],
++                [stored.clone(), atomic_uint.clone(), atomic_float.clone()],
++            ));
++        };
++        let start = |part: u32| {
++            list.SetDescriptorHeaps(&[Some(heap.clone())]);
++            list.SetComputeRootSignature(&root);
++            list.SetPipelineState(&pipeline);
++            let constants = pure::constants(part);
++            list.SetComputeRoot32BitConstants(0, 12, constants.as_ptr().cast(), 0);
++            list.SetComputeRootDescriptorTable(1, heap.GetGPUDescriptorHandleForHeapStart());
++            list.SetComputeRootUnorderedAccessView(2, raw.GetGPUVirtualAddress());
++            list.Dispatch(1, 1, 1);
++        };
++        // Part 0.
++        copy(texture_at(&e5), footprint(&upload, 0, DXGI_FORMAT_R9G9B9E5_SHAREDEXP));
++        copy(texture_at(&read32), footprint(&upload, 512, DXGI_FORMAT_R32_TYPELESS));
++        copy(texture_at(&atomic_uint), footprint(&upload, 512, DXGI_FORMAT_R32_TYPELESS));
++        copy(texture_at(&atomic_float), footprint(&upload, 512, DXGI_FORMAT_R32_TYPELESS));
++        let read_state = D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE;
++        list.ResourceBarrier(&[
++            transition(&e5, D3D12_RESOURCE_STATE_COPY_DEST, read_state),
++            transition(&read32, D3D12_RESOURCE_STATE_COPY_DEST, read_state),
++            transition(&atomic_uint, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
++            transition(&atomic_float, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
++        ]);
++        start(0);
++        let uav = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
++        let source = D3D12_RESOURCE_STATE_COPY_SOURCE;
++        list.ResourceBarrier(&[transition(&raw, uav, source), transition(&stored, uav, source), transition(&atomic_uint, uav, source)]);
++        list.CopyBufferRegion(&back, 0, &raw, 0, 512);
++        copy(footprint(&back, 512, DXGI_FORMAT_R32_TYPELESS), texture_at(&stored));
++        copy(footprint(&back, 1024, DXGI_FORMAT_R32_TYPELESS), texture_at(&atomic_uint));
++        if let Err(why) = run("its first part") {
++            keep();
++            return Err(why);
++        }
++        let raw_words = read(0, pure::RAW_WORDS)?;
++        let stored_words = read(512, 8)?;
++        let left_uint = read(1024, 8)?;
++        tracing::info!("{}", pure::line(&raw_words, &stored_words, &left_uint, &support));
++        if asked != pure::Asked::All {
++            return Ok(());
++        }
++        // Part 1: the atomic through a float view, alone.
++        tracing::info!(
++            "format probe (LARP_F7_FORMAT_PROBE, f7.46): its last part runs now, an atomic exchange through an R32_FLOAT \
++             view declared uint (undefined in the API): if the run ends here, that was it; LARP_F7_FORMAT_PROBE=safe \
++             leaves it out"
++        );
++        allocator.Reset().map_err(e("its allocator"))?;
++        list.Reset(&allocator, None).map_err(e("its list"))?;
++        list.ResourceBarrier(&[transition(&raw, source, uav)]);
++        start(1);
++        list.ResourceBarrier(&[transition(&raw, uav, source), transition(&atomic_float, uav, source)]);
++        list.CopyBufferRegion(&back, 0, &raw, 0, 512);
++        copy(footprint(&back, 1536, DXGI_FORMAT_R32_TYPELESS), texture_at(&atomic_float));
++        if let Err(why) = run("its last part") {
++            keep();
++            return Err(why);
++        }
++        let raw_words = read(0, pure::RAW_WORDS)?;
++        let left = read(1536, 8)?;
++        tracing::info!("{}", pure::float_atomic_line(&raw_words, &left));
++        Ok(())
++    }
++}
+diff --git a/crates/larp-gpu/src/f7formats/pure.rs b/crates/larp-gpu/src/f7formats/pure.rs
+new file mode 100644
+index 0000000..4ce5fb6
+--- /dev/null
++++ b/crates/larp-gpu/src/f7formats/pure.rs
+@@ -0,0 +1,223 @@
++//! The format probe's pure parts (`crate::f7formats`): the variable, the words it writes, the
++//! exact decode of a shared-exponent word, its program and its lines.
++
++/// What `LARP_F7_FORMAT_PROBE` asks for.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Asked {
++    Off,
++    /// The probe without its last part (an atomic through a float view, which the API leaves
++    /// undefined): `safe`.
++    Safe,
++    /// Everything (`1`, `all`).
++    All,
++}
++
++/// Reads the variable: unset, empty or `0` is off; `1` or `all` everything; `safe` everything but
++/// the atomic through a float view.
++pub(crate) fn parse(value: Option<&str>) -> Result<Asked, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(Asked::Off),
++        Some("1" | "all") => Ok(Asked::All),
++        Some("safe") => Ok(Asked::Safe),
++        Some(other) => Err(format!("{other:?} is not 0, 1, all or safe")),
++    }
++}
++
++/// Shared-exponent words (`R9G9B9E5_SHAREDEXP`: red in bits 0-8, green 9-17, blue 18-26, the
++/// exponent 27-31), one a texel: zero; exponent 1 with red's largest mantissa; exponent 15 with
++/// green's top bit; exponent 31 with blue's largest mantissa; exponent 0 with red's smallest;
++/// exponent 16 with every mantissa largest; exponent 31 with every mantissa largest (the
++/// format's largest value in each channel); exponent 15 with 1, 2, 3.
++pub(crate) const E5_WORDS: [u32; 8] = [
++    0,
++    1 << 27 | 511,
++    15 << 27 | 256 << 9,
++    31 << 27 | 511 << 18,
++    1,
++    16 << 27 | 511 << 18 | 511 << 9 | 511,
++    31 << 27 | 511 << 18 | 511 << 9 | 511,
++    15 << 27 | 3 << 18 | 2 << 9 | 1,
++];
++
++/// The exact value of a shared-exponent word's three channels: mantissa times two to the
++/// exponent less 24 (a bias of 15 and nine bits of mantissa), each exact in a 32-bit float.
++pub(crate) fn e5_decode(word: u32) -> [f32; 3] {
++    let e = (word >> 27) as i32 - 24;
++    let scale = 2f32.powi(e);
++    [word & 511, word >> 9 & 511, word >> 18 & 511].map(|m| m as f32 * scale)
++}
++
++/// The 32-bit words of the float-and-integer part, one a texel: one, five (a denormal as a
++/// float), infinity, a quiet NaN with a payload, a signalling NaN with a payload, a negative
++/// denormal, all ones, 256.
++pub(crate) const WORDS32: [u32; 8] = [0x3f80_0000, 5, 0x7f80_0000, 0x7fc0_0001, 0x7f80_0001, 0x8000_0001, u32::MAX, 256];
++
++/// Bytes of the raw results: the shared-exponent loads (8 texels of 3 words), its point
++/// samples (the same), the 32-bit texture read through an `R32_UINT` view declared float, the
++/// same through an `R32_FLOAT` view, then what each atomic exchange returned: through an
++/// `R32_UINT` view, and (the last part) through an `R32_FLOAT` view declared `uint`.
++pub(crate) const AT_E5_LOAD: usize = 0;
++pub(crate) const AT_E5_SAMPLE: usize = 24;
++pub(crate) const AT_UINT_AS_FLOAT: usize = 48;
++pub(crate) const AT_FLOAT_VIEW: usize = 56;
++pub(crate) const AT_ATOMIC_UINT: usize = 64;
++pub(crate) const AT_ATOMIC_FLOAT: usize = 72;
++/// Words of the raw results.
++pub(crate) const RAW_WORDS: usize = 80;
++
++/// The program: root constant 0 picks the part (0: everything but the last; 1: the atomic
++/// through an `R32_FLOAT` view alone), constants 1 to 3 are unused and 4 to 11 are [`WORDS32`]
++/// ([`constants`]). Each of the eight
++/// threads takes one texel. t0 the shared-exponent texture, t1 and t2 a 32-bit texture through
++/// an `R32_UINT` and an `R32_FLOAT` view (both declared float), u1 a 32-bit texture through an
++/// `R32_UINT` view declared float (a float store), u2 and u3 32-bit textures holding the words,
++/// through an `R32_UINT` and an `R32_FLOAT` view (both declared `uint`), each exchanged with the
++/// word's complement.
++pub(crate) const SOURCE: &str = r#"
++#define RS "RootConstants(num32BitConstants=12, b0), DescriptorTable(SRV(t0, numDescriptors=3), UAV(u1, numDescriptors=3)), UAV(u0), StaticSampler(s0, filter=FILTER_MIN_MAG_MIP_POINT, addressU=TEXTURE_ADDRESS_CLAMP, addressV=TEXTURE_ADDRESS_CLAMP)"
++cbuffer C : register(b0) { uint4 g_head; uint4 g_words[2]; };
++Texture2D<float4> g_e5 : register(t0);
++Texture2D<float> g_uint_view : register(t1);
++Texture2D<float> g_float_view : register(t2);
++RWTexture2D<float> g_store : register(u1);
++RWTexture2D<uint> g_atomic_uint : register(u2);
++RWTexture2D<uint> g_atomic_float : register(u3);
++SamplerState g_point : register(s0);
++RWByteAddressBuffer g_raw : register(u0);
++
++[RootSignature(RS)]
++[numthreads(8, 1, 1)]
++void main(uint i : SV_GroupThreadID) {
++    uint word = g_words[i / 4][i % 4];
++    uint was = 0;
++    if (g_head.x == 0) {
++        g_raw.Store3(0 + i * 12, asuint(g_e5.Load(int3(i, 0, 0)).rgb));
++        g_raw.Store3(96 + i * 12, asuint(g_e5.SampleLevel(g_point, float2((i + 0.5) / 8.0, 0.5), 0).rgb));
++        g_raw.Store(192 + i * 4, asuint(g_uint_view.Load(int3(i, 0, 0))));
++        g_raw.Store(224 + i * 4, asuint(g_float_view.Load(int3(i, 0, 0))));
++        g_store[uint2(i, 0)] = asfloat(word);
++        InterlockedExchange(g_atomic_uint[uint2(i, 0)], ~word, was);
++        g_raw.Store(256 + i * 4, was);
++    } else {
++        InterlockedExchange(g_atomic_float[uint2(i, 0)], ~word, was);
++        g_raw.Store(288 + i * 4, was);
++    }
++}
++"#;
++
++/// The program's twelve root constants for `part`.
++pub(crate) fn constants(part: u32) -> [u32; 12] {
++    let mut c = [0; 12];
++    c[0] = part;
++    c[4..].copy_from_slice(&WORDS32);
++    c
++}
++
++/// What the probe found for one comparison: how many of the eight texels came back as wanted,
++/// and the first few that did not, as `texel: got want`.
++fn verdict(got: &[u32], want: &[u32], per: usize) -> String {
++    let n = want.len() / per;
++    let mut wrong = Vec::new();
++    for t in 0..n {
++        let g = &got[t * per..(t + 1) * per];
++        let w = &want[t * per..(t + 1) * per];
++        if g != w {
++            let hex = |s: &[u32]| s.iter().map(|x| format!("{x:08x}")).collect::<Vec<_>>().join("/");
++            wrong.push(format!("texel {t}: {} for {}", hex(g), hex(w)));
++        }
++    }
++    let exact = n - wrong.len();
++    if wrong.is_empty() {
++        format!("{exact} of {n} exact")
++    } else {
++        wrong.truncate(3);
++        format!("{exact} of {n} exact ({})", wrong.join("; "))
++    }
++}
++
++/// The shared-exponent words' exact decode, three words a texel.
++fn e5_want() -> Vec<u32> {
++    E5_WORDS.iter().flat_map(|&w| e5_decode(w).map(f32::to_bits)).collect()
++}
++
++/// The probe's line: `raw` the raw results ([`RAW_WORDS`]), `stored` what the float store left
++/// in its texture, `left_uint` what the atomic left in its `R32_UINT` view's texture; `support`
++/// the host's words on the shared-exponent format and whether the runner's 16-bit float
++/// stand-in replaces it for targets.
++pub(crate) fn line(raw: &[u32], stored: &[u32], left_uint: &[u32], support: &str) -> String {
++    let words = WORDS32.to_vec();
++    let complements: Vec<u32> = WORDS32.iter().map(|w| !w).collect();
++    let e5 = e5_want();
++    format!(
++        "format probe (LARP_F7_FORMAT_PROBE, f7.46): R9G9B9E5_SHAREDEXP ({support}): written by a copy, read by a load \
++         {}, by a point sample {}; 32-bit words: an R32_UINT view read as float {}, an R32_FLOAT view {}, a float \
++         stored through an R32_UINT view {}, an atomic exchange through an R32_UINT view returned {} and left {}",
++        verdict(&raw[AT_E5_LOAD..AT_E5_SAMPLE], &e5, 3),
++        verdict(&raw[AT_E5_SAMPLE..AT_UINT_AS_FLOAT], &e5, 3),
++        verdict(&raw[AT_UINT_AS_FLOAT..AT_FLOAT_VIEW], &words, 1),
++        verdict(&raw[AT_FLOAT_VIEW..AT_ATOMIC_UINT], &words, 1),
++        verdict(stored, &words, 1),
++        verdict(&raw[AT_ATOMIC_UINT..AT_ATOMIC_FLOAT], &words, 1),
++        verdict(left_uint, &complements, 1),
++    )
++}
++
++/// The last part's line: what the atomic exchange through an `R32_FLOAT` view declared `uint`
++/// returned and left.
++pub(crate) fn float_atomic_line(raw: &[u32], left: &[u32]) -> String {
++    let complements: Vec<u32> = WORDS32.iter().map(|w| !w).collect();
++    format!(
++        "format probe (LARP_F7_FORMAT_PROBE, f7.46): an atomic exchange through an R32_FLOAT view declared uint \
++         returned {} and left {}",
++        verdict(&raw[AT_ATOMIC_FLOAT..RAW_WORDS], &WORDS32, 1),
++        verdict(left, &complements, 1),
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f746_probe_parses_its_variable() {
++        assert_eq!(parse(None), Ok(Asked::Off));
++        assert_eq!(parse(Some(" 0 ")), Ok(Asked::Off));
++        assert_eq!(parse(Some("1")), Ok(Asked::All));
++        assert_eq!(parse(Some("all")), Ok(Asked::All));
++        assert_eq!(parse(Some("safe")), Ok(Asked::Safe));
++        assert!(parse(Some("yes")).is_err());
++    }
++
++    #[test]
++    fn f746_shared_exponent_decodes_exactly() {
++        assert_eq!(e5_decode(0), [0.0; 3]);
++        // The smallest: 2^-24 in red.
++        assert_eq!(e5_decode(1), [2f32.powi(-24), 0.0, 0.0]);
++        // Exponent 15 with green's top bit: 256 * 2^-9 = 0.5.
++        assert_eq!(e5_decode(E5_WORDS[2]), [0.0, 0.5, 0.0]);
++        // The largest: 511 * 2^7 = 65408 in each channel.
++        assert_eq!(e5_decode(E5_WORDS[6]), [65408.0; 3]);
++        assert_eq!(e5_decode(E5_WORDS[7]), [1.0 / 512.0, 2.0 / 512.0, 3.0 / 512.0]);
++        assert_eq!(e5_decode(E5_WORDS[5]), [511.0 / 256.0; 3]);
++    }
++
++    #[test]
++    fn f746_lines_count_exact_texels_and_name_the_first_wrong() {
++        let mut raw = vec![0u32; RAW_WORDS];
++        raw[AT_E5_LOAD..AT_E5_SAMPLE].copy_from_slice(&e5_want());
++        raw[AT_E5_SAMPLE..AT_UINT_AS_FLOAT].copy_from_slice(&e5_want());
++        raw[AT_E5_SAMPLE + 3 * 6] = 0x7f80_0000;
++        raw[AT_UINT_AS_FLOAT..AT_FLOAT_VIEW].copy_from_slice(&WORDS32.map(|w| (w as f32).to_bits()));
++        raw[AT_FLOAT_VIEW..AT_ATOMIC_UINT].copy_from_slice(&WORDS32);
++        raw[AT_ATOMIC_UINT..AT_ATOMIC_FLOAT].copy_from_slice(&WORDS32);
++        let left: Vec<u32> = WORDS32.iter().map(|w| !w).collect();
++        let text = line(&raw, &WORDS32, &left, "sampled; no typed unordered access");
++        assert!(text.contains("by a load 8 of 8 exact"), "{text}");
++        assert!(text.contains("by a point sample 7 of 8 exact (texel 6: 7f800000/477f8000/477f8000 for 477f8000/477f8000/477f8000)"), "{text}");
++        assert!(text.contains("an R32_FLOAT view 8 of 8 exact"), "{text}");
++        assert!(text.contains("an R32_UINT view read as float 0 of 8 exact"), "{text}");
++        assert!(text.contains("returned 8 of 8 exact and left 8 of 8 exact"), "{text}");
++        let text = float_atomic_line(&raw, &[0; 8]);
++        assert!(text.contains("returned 0 of 8 exact"), "{text}");
++    }
++}
+diff --git a/crates/larp-gpu/src/f7phases.rs b/crates/larp-gpu/src/f7phases.rs
+index 3f46a77..b58be4d 100644
+--- a/crates/larp-gpu/src/f7phases.rs
++++ b/crates/larp-gpu/src/f7phases.rs
+@@ -15,7 +15,9 @@
+ //! - `graph`: the frame graph (`LARP_F7_FRAME_GRAPH`) captured in the phase;
+ //! - `twins` (f7.41): `LARP_F7_FLOAT_TWINS`'s float twins shown (`crate::f7twins`);
+ //! - `narrow` (f7.44): of them, only the narrow integer textures' normalized twins
+-//!   (`LARP_F7_FLOAT_TWINS=narrow`), the 32-bit twins staying as `twins` says.
++//!   (`LARP_F7_FLOAT_TWINS=narrow`), the 32-bit twins staying as `twins` says;
++//! - `clear` (f7.46): `LARP_F7_CLEAR_AT`'s clears of a named program's outputs before its first
++//!   dispatch of each frame (`crate::f7clear`).
+ //!
+ //! A lever no phase names stays as its variable says; a lever some phase names is on only in the
+ //! phases that name it (and its variable must be set for it to do anything). Before the first
+@@ -43,9 +45,11 @@ pub(crate) enum Lever {
+     Twins = 64,
+     /// F7 (f7.44): `LARP_F7_FLOAT_TWINS=narrow`'s normalized twins only.
+     Narrow = 128,
++    /// F7 (f7.46): `LARP_F7_CLEAR_AT`'s clears (`crate::f7clear`).
++    Clear = 256,
+ }
+ 
+-const LEVERS: [(&str, Lever, &str); 8] = [
++const LEVERS: [(&str, Lever, &str); 9] = [
+     ("compact", Lever::Compact, "LARP_F7_MESH_COMPACT"),
+     ("onepass", Lever::Onepass, "LARP_F7_MESH_ONEPASS"),
+     ("scanless", Lever::Scanless, "LARP_F7_MESH_SCANLESS"),
+@@ -54,6 +58,7 @@ const LEVERS: [(&str, Lever, &str); 8] = [
+     ("graph", Lever::Graph, "LARP_F7_FRAME_GRAPH"),
+     ("twins", Lever::Twins, "LARP_F7_FLOAT_TWINS"),
+     ("narrow", Lever::Narrow, "LARP_F7_FLOAT_TWINS"),
++    ("clear", Lever::Clear, "LARP_F7_CLEAR_AT"),
+ ];
+ 
+ /// One phase of the plan.
+@@ -115,7 +120,7 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Option<Plan>, String> {
+             let (_, lever, _) = LEVERS
+                 .iter()
+                 .find(|(n, _, _)| *n == word)
+-                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins, narrow)"))?;
++                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins, narrow, clear)"))?;
+             levers |= *lever as u32;
+             names.push(word);
+         }
+@@ -349,6 +354,9 @@ mod tests {
+         let narrow = parse(Some("narrow:40;base:40")).unwrap().unwrap();
+         assert_eq!(narrow.phases[0].levers, Lever::Narrow as u32);
+         assert_eq!(narrow.named, 128);
++        let clear = parse(Some("clear:40;base:40")).unwrap().unwrap();
++        assert_eq!(clear.phases[0].levers, Lever::Clear as u32);
++        assert_eq!(clear.named, 256);
+         assert!(parse(Some("compact:5")).is_err());
+         assert!(parse(Some(";")).is_err());
+     }
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 4b3ed30..897f15d 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -204,6 +204,29 @@ const ENTRIES_SAID: usize = 48;
+ const RECORDS_READ: u32 = 4;
+ const COUNT_AT: u64 = 12 * RECORDS_READ as u64;
+ const BACK_BYTES: u64 = 256;
++/// F7 (f7.46 frame records): the indirect dispatches of a named program read back at a look
++/// with `LARP_F7_PROGRAM_RECORDS=frame`: the look's own and those after it in the same frame.
++const FRAME_RECORDS: u8 = 8;
++
++/// F7 (f7.46 frame records, `LARP_F7_PROGRAM_RECORDS=frame`): at each look at a named program
++/// (every [`EVERY_S`] s), the record of every indirect dispatch of it in the look's frame is read
++/// back, up to [`FRAME_RECORDS`], each said with its number where it differs from that
++/// number's last; without it, the look's own alone. For a program dispatched several times a
++/// frame (a tiled pass, one execution per tile class), each execution's group counts.
++fn frame_records() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = matches!(variable("LARP_F7_PROGRAM_RECORDS").as_deref().map(str::trim), Some("frame" | "1"));
++        if on {
++            tracing::info!(
++                "program info (LARP_F7_PROGRAM_RECORDS=frame, f7.46): at each look at a program LARP_F7_PROGRAM_INFO \
++                 names, the record of every indirect dispatch of it in that frame is read back (up to {FRAME_RECORDS}), \
++                 each said with its number"
++            );
++        }
++        on
++    })
++}
+ /// F7 (f7.15 views): the bytes a views read-back copies of each view, its
+ /// first four words, each view at its place times these in the buffer.
+ const VIEW_BYTES: u64 = 16;
+@@ -1506,7 +1529,9 @@ thread_local! {
+     /// The named program whose look the bind on this thread just took, for
+     /// an indirect dispatch with no read-back of it in the air: its record
+     /// is read back right before the execution ([`read_back`]).
+-    static READ_DUE: Cell<Option<u64>> = const { Cell::new(None) };
++    /// F7 (f7.46): with the dispatch's number in the look's frame ([`frame_records`]), 0 for
++    /// the look's own.
++    static READ_DUE: Cell<Option<(u64, u8)>> = const { Cell::new(None) };
+     /// F7 (f7.15 views): the named program whose look the bind on this
+     /// thread just took, direct or indirect, with no read-back of its views
+     /// in the air: they are read back right after the dispatch
+@@ -2108,9 +2133,13 @@ struct Seen {
+     figure: &'static str,
+     /// A read-back of its record is in the air ([`read_back`]), the
+     /// buffer read-backs go to, and what the last landed one said.
+-    reading: bool,
+-    back: Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
+-    back_said: String,
++    /// F7 (f7.46): one of each per indirect dispatch of the look's frame ([`frame_records`]):
++    /// `reading` a bit each, the frame of the last look and the dispatches of it taken.
++    reading: u8,
++    backs: [Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>; FRAME_RECORDS as usize],
++    back_said: [String; FRAME_RECORDS as usize],
++    look_frame: u64,
++    look_order: u8,
+     /// F7 (f7.15 views): a read-back of its views is in the air
+     /// ([`views_back`]), and the buffer those go to.
+     viewing: bool,
+@@ -2134,9 +2163,11 @@ fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
+                 line: String::new(),
+                 container: None,
+                 figure,
+-                reading: false,
+-                back: None,
+-                back_said: String::new(),
++                reading: 0,
++                backs: Default::default(),
++                back_said: Default::default(),
++                look_frame: u64::MAX,
++                look_order: 0,
+                 viewing: false,
+                 views: None,
+             });
+@@ -2204,13 +2235,28 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+         let seen = seen_of(&mut all, hash);
+         seen.dispatches += 1;
+         let now = Instant::now();
++        let indirect = matches!(asked, Some(Asked::Indirect { .. }));
+         if seen.looked.is_some_and(|at| now.duration_since(at) < Duration::from_secs(EVERY_S)) {
++            // F7 (f7.46): the look's frame's further indirect dispatches, each read back too.
++            let order = seen.look_order;
++            if indirect
++                && frame_records()
++                && seen.look_frame == crate::queue::presented()
++                && order < FRAME_RECORDS
++                && seen.reading & 1 << order == 0
++            {
++                READ_DUE.set(Some((hash, order)));
++                seen.look_order += 1;
++            }
+             return;
+         }
+         seen.looked = Some(now);
++        seen.look_frame = crate::queue::presented();
++        seen.look_order = 0;
+         // f7.9: the record the card will read, read back at this look.
+-        if matches!(asked, Some(Asked::Indirect { .. })) && !seen.reading {
+-            READ_DUE.set(Some(hash));
++        if indirect && seen.reading & 1 == 0 {
++            READ_DUE.set(Some((hash, 0)));
++            seen.look_order = 1;
+         }
+         // F7 (f7.15 views): its views as the card holds them, read back right after the dispatch.
+         if !seen.viewing {
+@@ -2287,6 +2333,8 @@ fn back_words(bytes: &[u8], records: u32, counted: bool) -> (Vec<[u32; 3]>, Opti
+ /// before it ran) frees the program's place for the next look.
+ pub(crate) struct RecordBack {
+     hash: u64,
++    /// F7 (f7.46): its dispatch's number in the look's frame ([`frame_records`]).
++    order: u8,
+     buffer: windows::Win32::Graphics::Direct3D12::ID3D12Resource,
+     /// Records copied, and those the execution has.
+     records: u32,
+@@ -2306,7 +2354,7 @@ impl Drop for RecordBack {
+     fn drop(&mut self) {
+         let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+         if let Some(seen) = all.iter_mut().find(|s| s.hash == self.hash) {
+-            seen.reading = false;
++            seen.reading &= !(1 << self.order);
+         }
+         drop(all);
+         if !self.landed {
+@@ -2392,7 +2440,7 @@ pub(crate) struct ToRead<'a> {
+ /// generic read under the layer's legacy barriers, where
+ /// `HostList::legacy_buffer_use` puts them).
+ pub(crate) fn read_back(list: &crate::host::HostList, hash: &str, r: ToRead<'_>) {
+-    let Some(due) = READ_DUE.take() else { return };
++    let Some((due, order)) = READ_DUE.take() else { return };
+     if u64::from_str_radix(hash, 16) != Ok(due) || r.records == 0 {
+         return;
+     }
+@@ -2413,23 +2461,25 @@ pub(crate) fn read_back(list: &crate::host::HostList, hash: &str, r: ToRead<'_>)
+     let buffer = {
+         let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+         let Some(seen) = all.iter_mut().find(|s| s.hash == due) else { return };
+-        if seen.reading {
++        if seen.reading & 1 << order != 0 {
+             return;
+         }
+-        if seen.back.is_none() {
+-            seen.back = back_buffer();
++        let slot = &mut seen.backs[usize::from(order)];
++        if slot.is_none() {
++            *slot = back_buffer();
+         }
+-        let Some(buffer) = seen.back.clone() else {
++        let Some(buffer) = slot.clone() else {
+             drop(all);
+             not_read_back("no read-back buffer could be made");
+             return;
+         };
+-        seen.reading = true;
++        seen.reading |= 1 << order;
+         buffer
+     };
+     // From here the place is held: a `RecordBack` frees it, landed or not.
+     let back = RecordBack {
+         hash: due,
++        order,
+         buffer,
+         records: n,
+         of: r.records,
+@@ -2495,15 +2545,22 @@ pub(crate) fn records_landed(backs: Vec<RecordBack>) {
+         {
+             let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+             let Some(seen) = all.iter_mut().find(|s| s.hash == back.hash) else { continue };
+-            if seen.back_said == text {
++            let said = &mut seen.back_said[usize::from(back.order)];
++            if *said == text {
+                 continue;
+             }
+-            seen.back_said = text.clone();
++            *said = text.clone();
+         }
++        // F7 (f7.46): which of the look's frame's indirect dispatches it was.
++        let which = if frame_records() {
++            format!(" (indirect dispatch {} of the program in the look's frame, in the order translated)", back.order + 1)
++        } else {
++            String::new()
++        };
+         tracing::info!(
+-            "program info (LARP_F7_PROGRAM_INFO): compute {:016x}: the card's record read back: {text} (frame {}; the \
+-             record at {:#x} as the title made it, copied from host copy {} right before the execution; the execution: \
+-             {})",
++            "program info (LARP_F7_PROGRAM_INFO): compute {:016x}: the card's record read back{which}: {text} (frame {}; \
++             the record at {:#x} as the title made it, copied from host copy {} right before the execution; the \
++             execution: {})",
+             back.hash,
+             back.frame,
+             back.at,
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 67437a0..9a738ed 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -127,6 +127,10 @@ mod f7graph;
+ /// F7 (f7.39 phases): runtime levers switched by time in one session, each phase summed and pictured, by variable.
+ mod f7phases;
+ mod f7twins;
++/// F7 (f7.46 format probe): the shared-exponent format and 32-bit words through views of the other class, measured once, by variable.
++mod f7formats;
++/// F7 (f7.46 clear): a named program's outputs cleared before its first dispatch of each frame, a phase lever.
++mod f7clear;
+ /// F7 (f7.21 bind VA): the host's GPU addresses of the named programs' views and indirect records, logged by variable.
+ mod f7bindva;
+ /// F7 (f7.20 view mismatch): typed places whose declared component type is not the bound view's class, logged by variable.
+-- 
+2.43.0
+
