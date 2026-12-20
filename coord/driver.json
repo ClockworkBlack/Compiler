@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T20:10Z",
+ "updated": "2026-12-20T20:25Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -894,6 +894,32 @@
    ],
    "expect": "UINT: the phone matches the console and the twin stays off; normalized: a mapping fix (the twin by default at those places) and a picture A/B on a cool start",
    "updated": "2026-12-20T20:10Z"
+  },
+  {
+   "id": "speckle.e5-selftest",
+   "kind": "build",
+   "status": "open",
+   "owner": "runner",
+   "title": "A start self-test: known shared-exponent words (zero exponent, exponents 1, 15 and 31, largest mantissas, one channel at a time) written through an R32_UINT view and read back through the E5B9G9R9 view by load and sample, compared with the exact decode per channel; and the 32-bit float/uint probe split by load, store and atomic",
+   "evidence": [
+    "MRL96",
+    "MRD148"
+   ],
+   "expect": "Matches (the format is standard in Turnip's table and the cast size-compatible): the shared-exponent path is out. Wrong decode in any channel: the cause of the per-channel patches is found",
+   "updated": "2026-12-20T20:25Z"
+  },
+  {
+   "id": "speckle.clear-haze-targets",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "title": "With the self-test build: a host clear of the heat-haze program's two outputs (r1+96, r1+88) at each frame start, alternating on and off by phase; a cool, unplugged start, screenshots of the cell, the door streaks, the fence haze and one wet surface",
+   "evidence": [
+    "MRL96",
+    "MRD150"
+   ],
+   "expect": "The patches thin out in the clear phases if they come from texels the title never writes; wrong if the pictures match",
+   "updated": "2026-12-20T20:25Z"
   }
  ]
 }
