@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T20:25Z",
+ "updated": "2026-12-20T20:35Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -826,13 +826,14 @@
     "MRD148",
     "MRD149",
     "MRD150",
+    "MRD151",
     "MRL92",
     "MRL93",
     "MRL95"
    ],
    "expect": "If they are the material passes, a translator fix that keeps the integer bits removes the coloured patches on lit surfaces. Wrong if the patches stay after the fix",
-   "next": "Out unless the runner finds the console descriptor says normalized (MRL95)",
-   "updated": "2026-12-20T20:10Z"
+   "next": "Out: the title asks for UINT and the phone returns its bits as the console does (MRD149, MRD151)",
+   "updated": "2026-12-20T20:35Z"
   },
   {
    "id": "speckle.census-haze",
@@ -885,28 +886,31 @@
   {
    "id": "speckle.descriptor-format",
    "kind": "learn",
-   "status": "open",
+   "status": "done",
    "owner": "runner",
    "title": "What number format does the title's own descriptor give the R8G8B8A8 texture the 60 material and 25 weathering programs read as float: UINT, or normalized with the runner mapping it to UINT?",
    "evidence": [
     "MRD149",
+    "MRD151",
     "MRL95"
    ],
    "expect": "UINT: the phone matches the console and the twin stays off; normalized: a mapping fix (the twin by default at those places) and a picture A/B on a cool start",
-   "updated": "2026-12-20T20:10Z"
+   "updated": "2026-12-20T20:35Z",
+   "next": "UINT, named by the title itself (MRD151): the phone matches the console; the narrow twin stays off and never becomes a default"
   },
   {
    "id": "speckle.e5-selftest",
    "kind": "build",
    "status": "open",
    "owner": "runner",
-   "title": "A start self-test: known shared-exponent words (zero exponent, exponents 1, 15 and 31, largest mantissas, one channel at a time) written through an R32_UINT view and read back through the E5B9G9R9 view by load and sample, compared with the exact decode per channel; and the 32-bit float/uint probe split by load, store and atomic",
+   "title": "A start self-test: known shared-exponent words (zero exponent, exponents 1, 15 and 31, largest mantissas, one channel at a time) written through an R32_UINT view and read back through the E5B9G9R9 view by load and sample, compared with the exact decode per channel; and the 32-bit float/uint probe split by load, store and atomic; plus a read of the G-buffer resolve tiles' indirect group counts (empty class or zero groups, MRD151)",
    "evidence": [
-    "MRL96",
-    "MRD148"
+    "MRD148",
+    "MRD151",
+    "MRL96"
    ],
    "expect": "Matches (the format is standard in Turnip's table and the cast size-compatible): the shared-exponent path is out. Wrong decode in any channel: the cause of the per-channel patches is found",
-   "updated": "2026-12-20T20:25Z"
+   "updated": "2026-12-20T20:35Z"
   },
   {
    "id": "speckle.clear-haze-targets",
