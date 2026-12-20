@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T20:35Z",
+ "updated": "2026-12-20T20:50Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -901,7 +901,7 @@
   {
    "id": "speckle.e5-selftest",
    "kind": "build",
-   "status": "open",
+   "status": "testing",
    "owner": "runner",
    "title": "A start self-test: known shared-exponent words (zero exponent, exponents 1, 15 and 31, largest mantissas, one channel at a time) written through an R32_UINT view and read back through the E5B9G9R9 view by load and sample, compared with the exact decode per channel; and the 32-bit float/uint probe split by load, store and atomic; plus a read of the G-buffer resolve tiles' indirect group counts (empty class or zero groups, MRD151)",
    "evidence": [
@@ -910,20 +910,20 @@
     "MRL96"
    ],
    "expect": "Matches (the format is standard in Turnip's table and the cast size-compatible): the shared-exponent path is out. Wrong decode in any channel: the cause of the per-channel patches is found",
-   "updated": "2026-12-20T20:35Z"
+   "updated": "2026-12-20T20:50Z"
   },
   {
    "id": "speckle.clear-haze-targets",
    "kind": "run",
-   "status": "open",
+   "status": "ready",
    "owner": "owner",
-   "title": "With the self-test build: a host clear of the heat-haze program's two outputs (r1+96, r1+88) at each frame start, alternating on and off by phase; a cool, unplugged start, screenshots of the cell, the door streaks, the fence haze and one wet surface",
+   "title": "Runner f7.46 (release run 156, vodka-legacy.exe 31,739,392 bytes, SHA-256 6e1e0e85a3bce1bdadeb3bd2031e69ccda0d60884c0136c815de558bc0b7a15e; runtime-only, no warm-up), profile clear-haze: narrow-twins with FLOAT_TWINS=1, FORMAT_PROBE=safe, CLEAR_AT=731a39171b568298:r1+96 only (r1+88 is the motion-vector target, whose title clear the lever cannot see), phases compact+clear:40 / compact:40 eight times then the mesh levers, the tile classes in PROGRAM_INFO with PROGRAM_RECORDS=frame; a cool, unplugged start over 50 %, 4 to 5 min standing still, screenshots of the cell, the door streaks, the fence haze and one wet surface in both kinds of phase",
    "evidence": [
     "MRL96",
     "MRD150"
    ],
    "expect": "The patches thin out in the clear phases if they come from texels the title never writes; wrong if the pictures match",
-   "updated": "2026-12-20T20:25Z",
+   "updated": "2026-12-20T20:50Z",
    "order": 1
   }
  ]
