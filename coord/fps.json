@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-20T23:30Z",
+ "updated": "2026-12-20T23:35Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -223,8 +223,8 @@
     "PMO8"
    ],
    "expect": "E (ONEPASS) cuts world compaction ms by half or more; F (ONEPASS+INDEXED) cuts drawing ms too, culled triangles still removed; wrong for E if compaction ms do not fall (each one-group dispatch then runs alone). B (SCANLESS) about a third; D (compaction off) loses on drawing (world live share 59.6 %)",
-   "updated": "2026-12-20T23:30Z",
-   "next": "20 Dec: the 22:33 run (f7.47) logged that the one-pass and two-pass programs could not be made, so ONEPASS and SCANLESS have never run and that run's 43.1 ms compaction is the old passes (PMD31). Patch 0101 (on f7.48) fixes both, checked with Microsoft's fxc; the runner to merge it. Then arm E's first real run: LARP_F7_MESH_ONEPASS=1 on the 0101 build, the log must NOT say 'could not be made' and the per-frame one-pass line must show items > 0; then F (+INDEXED), judged on settled world windows."
+   "updated": "2026-12-20T23:35Z",
+   "next": "20 Dec: the 22:33 run (f7.47) logged that the one-pass and two-pass programs could not be made, so ONEPASS and SCANLESS have never run and that run's 43.1 ms compaction is the old passes (PMD31). Patch 0101 fixes both, checked with Microsoft's fxc; merged by the runner as f7.49 (f7.48 plus 0101 only, CI run 165). Then arm E's first real run: LARP_F7_MESH_ONEPASS=1 on f7.49 or later, the log must NOT say 'could not be made' and the per-frame one-pass line must show items > 0; then F (+INDEXED), judged on settled world windows."
   }
  ]
 }
