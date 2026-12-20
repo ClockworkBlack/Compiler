@@ -1,4 +1,4 @@
-From ad7a6bbb8009dac7bc0fc57a95c6010891bffc96 Mon Sep 17 00:00:00 2001
+From 1fe3de21433996c1b6c6be541ea96ca75db7a54e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 20 Dec 2026 00:12:51 +0000
 Subject: [PATCH] f7.45: colour census reads draws' render targets and several
@@ -15,10 +15,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
 ---
  crates/larp-gpu/src/barriers.rs      |   2 +-
- crates/larp-gpu/src/draw.rs          |  93 ++++++++++++-
- crates/larp-gpu/src/f7census.rs      | 164 +++++++++++++++++++---
- crates/larp-gpu/src/f7census/pure.rs | 199 ++++++++++++++++++++++++---
- 4 files changed, 410 insertions(+), 48 deletions(-)
+ crates/larp-gpu/src/draw.rs          | 102 ++++++++++++-
+ crates/larp-gpu/src/f7census.rs      | 164 ++++++++++++++++++---
+ crates/larp-gpu/src/f7census/pure.rs | 211 ++++++++++++++++++++++++---
+ 4 files changed, 431 insertions(+), 48 deletions(-)
 
 diff --git a/crates/larp-gpu/src/barriers.rs b/crates/larp-gpu/src/barriers.rs
 index 7044541..169b247 100644
@@ -34,7 +34,7 @@ index 7044541..169b247 100644
  const LAYOUT_DEPTH_STENCIL_WRITE: u32 = 4;
  const LAYOUT_DEPTH_STENCIL_READ: u32 = 5;
 diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
-index 722cb3f..a7f99df 100644
+index 722cb3f..0cb46de 100644
 --- a/crates/larp-gpu/src/draw.rs
 +++ b/crates/larp-gpu/src/draw.rs
 @@ -432,6 +432,10 @@ pub(crate) struct State {
@@ -86,7 +86,7 @@ index 722cb3f..a7f99df 100644
          let (written, _, images) = self.f7_census_views(stage, true, ResourceType::Uav, point.is_some() || seq.is_some());
          crate::f7census::wrote(written, stage, true);
          let mut sampled = false;
-@@ -5712,7 +5724,9 @@ impl State {
+@@ -5712,10 +5724,21 @@ impl State {
          // F7 (f7.42): the program `LARP_F7_COLOUR_CENSUS_AT` names, before its dispatch: the textures
          // it writes as they hold now, each with its last writer.
          let before = crate::f7census::F719Point::NamedBefore;
@@ -97,7 +97,19 @@ index 722cb3f..a7f99df 100644
              let out = self.f7_census_views(stage, true, ResourceType::Uav, true).2;
              sampled |= crate::f7census::sample(list, before, stage, true, &out);
          }
-@@ -5776,7 +5790,7 @@ impl State {
++        // F7 (f7.45): and what it reads, each with its last writer (a compute reader of a draw's
++        // target, as the temporal resolve reads the motion vectors).
++        let inputs = crate::f7census::F719Point::NamedIn;
++        if crate::f7census::point_of(stage, true) == Some(crate::f7census::F719Point::Named)
++            && crate::f7census::open_for(inputs, stage, true)
++        {
++            let images = self.f7_census_views(stage, true, ResourceType::Srv, true).2;
++            sampled |= crate::f7census::sample(list, inputs, stage, true, &images);
++        }
+         if sampled {
+             list.bump_indirect_epoch();
+             self.host_roots[1] = 0;
+@@ -5776,7 +5799,7 @@ impl State {
              return;
          };
          if let Some(point) = crate::f7census::point_of(stage, false)
@@ -106,7 +118,7 @@ index 722cb3f..a7f99df 100644
          {
              let (_, _, images) = self.f7_census_views(stage, false, ResourceType::Srv, true);
              sampled |= crate::f7census::sample(list, point, stage, false, &images);
-@@ -5893,11 +5907,84 @@ impl State {
+@@ -5893,11 +5916,84 @@ impl State {
                  format,
                  handle,
                  unordered,
@@ -497,10 +509,17 @@ index 5fd0a0d..77f98a6 100644
          }
          said.minute.get_or_insert_with(F719Minute::default).add(&row, back.frame, &counts);
 diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
-index e244409..20a90f3 100644
+index e244409..b48f87d 100644
 --- a/crates/larp-gpu/src/f7census/pure.rs
 +++ b/crates/larp-gpu/src/f7census/pure.rs
-@@ -41,13 +41,19 @@ pub(crate) enum F719Point {
+@@ -38,24 +38,36 @@ pub(crate) enum F719Point {
+     /// last wrote it; a pass that reads its own output and writes it back (or writes only part of
+     /// it) is then seen on both sides.
+     NamedBefore,
++    /// F7 (f7.45): `LARP_F7_COLOUR_CENSUS_AT`'s name part, before a dispatch: the float textures
++    /// it reads (its shader resource views), each with the program that last wrote it, so a
++    /// compute reader of a draw's target (the temporal resolve's motion vectors) is a point too.
++    NamedIn,
      /// `LARP_F7_COLOUR_CENSUS_AT`'s name part: after a dispatch or before a
      /// draw, as [`F719Point::Pattern`].
      Named,
@@ -517,35 +536,39 @@ index e244409..20a90f3 100644
  impl F719Point {
      /// Every point, in the frame order assumed.
 -    pub(crate) const ALL: [F719Point; 9] = [
-+    pub(crate) const ALL: [F719Point; 10] = [
++    pub(crate) const ALL: [F719Point; 11] = [
          F719Point::Miss,
          F719Point::SpatialIn,
          F719Point::Spatial,
-@@ -56,6 +62,7 @@ impl F719Point {
+         F719Point::Temporal,
+         F719Point::Exposure,
          F719Point::Pattern,
++        F719Point::NamedIn,
          F719Point::NamedBefore,
          F719Point::Named,
 +        F719Point::Targets,
          F719Point::Composite,
      ];
  
-@@ -70,6 +77,7 @@ impl F719Point {
+@@ -70,6 +82,8 @@ impl F719Point {
              F719Point::Composite => 6,
              F719Point::SpatialIn => 7,
              F719Point::NamedBefore => 8,
 +            F719Point::Targets => 9,
++            F719Point::NamedIn => 10,
          }
      }
  
-@@ -84,6 +92,7 @@ impl F719Point {
+@@ -84,6 +98,8 @@ impl F719Point {
              F719Point::Pattern => "post effect by name word (not identified)",
              F719Point::NamedBefore => "named by LARP_F7_COLOUR_CENSUS_AT, before it (what it will write, as it holds now)",
              F719Point::Named => "named by LARP_F7_COLOUR_CENSUS_AT",
++            F719Point::NamedIn => "named by LARP_F7_COLOUR_CENSUS_AT, what it reads before its dispatch",
 +            F719Point::Targets => "render targets of a named draw, or of the draw after one (as they hold before the draw)",
              F719Point::Composite => "composite's inputs, before tone mapping",
          }
      }
-@@ -100,12 +109,12 @@ impl F719Point {
+@@ -100,12 +116,12 @@ impl F719Point {
  pub(crate) const F719_PER_POINT: u8 = 2;
  /// Most textures counted in one frame, over all points (f7.42: 12, from 8, so that the named
  /// program's look before it does not use up the other points' textures).
@@ -560,7 +583,7 @@ index e244409..20a90f3 100644
  /// The largest texture counted, in texels (4096 x 4096).
  pub(crate) const F719_MOST_TEXELS: u64 = 4096 * 4096;
  /// The bright limit when `LARP_F7_COLOUR_CENSUS_BRIGHT` is not set.
-@@ -140,15 +149,32 @@ pub(crate) fn f719_parse_bright(value: Option<&str>) -> Result<f32, String> {
+@@ -140,15 +156,32 @@ pub(crate) fn f719_parse_bright(value: Option<&str>) -> Result<f32, String> {
      }
  }
  
@@ -598,7 +621,7 @@ index e244409..20a90f3 100644
  }
  
  /// The names a container carries that begin with `prefix` (`CS_`, `PS_`):
-@@ -245,7 +271,7 @@ fn f719_point_in(known: &F719Known, compute: bool, names: &[&str], at: Option<&s
+@@ -245,7 +278,7 @@ fn f719_point_in(known: &F719Known, compute: bool, names: &[&str], at: Option<&s
          return Some(F719Point::Composite);
      }
      if let Some(at) = at
@@ -607,7 +630,7 @@ index e244409..20a90f3 100644
      {
          return Some(F719Point::Named);
      }
-@@ -467,6 +493,9 @@ pub(crate) struct F719Row {
+@@ -467,6 +500,9 @@ pub(crate) struct F719Row {
      pub(crate) size: [u32; 2],
      pub(crate) program: String,
      pub(crate) writer: Option<String>,
@@ -617,7 +640,7 @@ index e244409..20a90f3 100644
  }
  
  impl F719Row {
-@@ -474,6 +503,8 @@ impl F719Row {
+@@ -474,6 +510,8 @@ impl F719Row {
          let writer = match (&self.writer, self.point) {
              (Some(w), F719Point::NamedBefore) => format!("before it; last written by {w}"),
              (None, F719Point::NamedBefore) => "before it; last writer not seen".to_owned(),
@@ -626,7 +649,7 @@ index e244409..20a90f3 100644
              (_, p) if !matches!(p, F719Point::Composite | F719Point::SpatialIn) && self.binding.starts_with("UAV") => {
                  "written by it".to_owned()
              }
-@@ -481,12 +512,13 @@ impl F719Row {
+@@ -481,12 +519,13 @@ impl F719Row {
              (None, _) => "last writer not seen".to_owned(),
          };
          format!(
@@ -642,7 +665,7 @@ index e244409..20a90f3 100644
          )
      }
  }
-@@ -660,8 +692,10 @@ pub(crate) fn f719_first_line(m: &F719Minute) -> String {
+@@ -660,8 +699,11 @@ pub(crate) fn f719_first_line(m: &F719Minute) -> String {
  pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
      let named = at.map_or(String::new(), |a| {
          format!(
@@ -650,12 +673,13 @@ index e244409..20a90f3 100644
 -             it holds then, with its last writer)"
 +            ", and programs whose name holds any of `{a}` (f7.42: also before each of its dispatches, what it will \
 +             write as it holds then, with its last writer; f7.45: before each of its draws, and before the draw after \
-+             one that binds the same target, its render targets, with their last writer; at most {F719_PER_POINT} \
++             one that binds the same target, its render targets, with their last writer, and before each of its \
++             dispatches what it reads; at most {F719_PER_POINT} \
 +             calls a program)"
          )
      });
      format!(
-@@ -678,26 +712,90 @@ pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
+@@ -678,26 +720,90 @@ pub(crate) fn f719_start_line(bright: f32, at: Option<&str>) -> String {
      )
  }
  
@@ -686,7 +710,7 @@ index e244409..20a90f3 100644
 +impl F719Point {
 +    /// F7 (f7.45): whether this point's calls are counted by program.
 +    pub(crate) const fn by_program(self) -> bool {
-+        matches!(self, F719Point::Named | F719Point::NamedBefore | F719Point::Targets)
++        matches!(self, F719Point::Named | F719Point::NamedBefore | F719Point::NamedIn | F719Point::Targets)
 +    }
  }
  
@@ -750,7 +774,7 @@ index e244409..20a90f3 100644
      }
  
      /// One countable texture of a call of `point` in `frame` (`first`: the
-@@ -705,17 +803,22 @@ impl F719Budget {
+@@ -705,17 +811,22 @@ impl F719Budget {
      /// call with its first. A call with no countable texture spends
      /// nothing, so passes that write buffers or other formats do not use up
      /// a point's calls.
@@ -776,7 +800,7 @@ index e244409..20a90f3 100644
          }
          self.textures += 1;
          true
-@@ -846,6 +949,7 @@ mod tests {
+@@ -846,6 +957,7 @@ mod tests {
              size: [640, 368],
              program: "CS_ProgMiss_0a0a0a01 d020000000000002".to_owned(),
              writer: None,
@@ -784,7 +808,7 @@ index e244409..20a90f3 100644
          }
      }
  
-@@ -972,7 +1076,7 @@ mod tests {
+@@ -972,7 +1084,7 @@ mod tests {
              assert!(b.open(3, p) && b.take(3, p, true) && b.take(3, p, false));
          }
          assert!(!b.open(3, F719Point::Named) && !b.open(3, F719Point::NamedBefore));
@@ -793,7 +817,7 @@ index e244409..20a90f3 100644
          assert!(f719_start_line(256.0, Some("Haze")).contains("also before each of its dispatches"));
      }
  
-@@ -1002,6 +1106,57 @@ mod tests {
+@@ -1002,6 +1114,61 @@ mod tests {
          assert!(!b.open(5, F719Point::Temporal));
          // A new frame starts afresh.
          assert!(b.open(6, F719Point::Miss) && b.take(6, F719Point::Miss, true));
@@ -815,6 +839,10 @@ index e244409..20a90f3 100644
 +        assert!(!f719_named("PS_PassOmega", at));
 +        assert_eq!(f719_point_in(&F719_KNOWN, false, &["PS_PassGamma_3"], Some(at)), Some(F719Point::Named));
 +        assert_eq!(f719_point_in(&F719_KNOWN, true, &["CS_PassAlphaTiles"], Some(at)), Some(F719Point::Named));
++        let mut input = row(F719Point::NamedIn, "SRV r1+48");
++        input.writer = Some("PS_PassAlpha 0123456789abcdef".to_owned());
++        assert!(f719_sample_line(&input, 1, &F719Counts::default(), 256.0).contains("last written by PS_PassAlpha"));
++        assert!(F719Point::NamedIn.by_program() && !F719Point::Composite.by_program());
 +        // Each named program has its own two calls a frame at each of its points.
 +        let mut b = F719Budget::default();
 +        for program in [1u64, 2, 3] {
