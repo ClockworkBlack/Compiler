@@ -1,6 +1,6 @@
-From 3418fd3c6ef874f87319fd0ce31710d14bca6af8 Mon Sep 17 00:00:00 2001
+From 7f9cdca0648b0f3ce893dc56f507fdd030c170d3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Sun, 20 Dec 2026 23:19:11 +0000
+Date: Sun, 20 Dec 2026 23:22:30 +0000
 Subject: [PATCH] f7.48: a marker lever, phase counts, one record frame, record
  writers
 
@@ -8,7 +8,8 @@ Subject: [PATCH] f7.48: a marker lever, phase counts, one record frame, record
   program binds for unordered access at named places are filled with a
   marker (64, 0, 64, 0.3125) in the same list right before the program's
   first dispatch of each frame; float views of four channels only.
-- The colour census counts the texels that hold the marker exactly at
+- The colour census counts the texels that hold the marker exactly, and
+  the box they lie in, at
   each of its points and says the count while the variable is set.
 - The clear and the marker each say one count line at every phase's end:
   done, left out (the title's own clear first, a later dispatch in the
@@ -26,13 +27,13 @@ Runtime only: no translation, pipeline, cache or warm manifest change.
 ---
  crates/larp-gpu/src/draw.rs          |  41 +++++
  crates/larp-gpu/src/f7bindva.rs      | 160 ++++++++++++++++++
- crates/larp-gpu/src/f7census.rs      |  18 +-
- crates/larp-gpu/src/f7census/pure.rs |  23 +++
+ crates/larp-gpu/src/f7census.rs      |  34 +++-
+ crates/larp-gpu/src/f7census/pure.rs |  43 +++++
  crates/larp-gpu/src/f7clear.rs       | 237 ++++++++++++++++++++++++++-
  crates/larp-gpu/src/f7clear/pure.rs  |  54 ++++++
  crates/larp-gpu/src/f7phases.rs      |  17 +-
  crates/larp-gpu/src/f7programs.rs    |  77 ++++++++-
- 8 files changed, 614 insertions(+), 13 deletions(-)
+ 8 files changed, 650 insertions(+), 13 deletions(-)
 
 diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
 index 94f6a83..0080a9f 100644
@@ -283,7 +284,7 @@ index 2304660..46fe61a 100644
  /// addresses changed. `record_va`: where the execution reads its record, and
  /// where the layer rewrites the record, the title's own in its host copy;
 diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
-index 2db4939..1f4ebb0 100644
+index 2db4939..835d345 100644
 --- a/crates/larp-gpu/src/f7census.rs
 +++ b/crates/larp-gpu/src/f7census.rs
 @@ -334,7 +334,7 @@ const SLOTS: u32 = 256;
@@ -295,35 +296,47 @@ index 2db4939..1f4ebb0 100644
  /// F7 (f7.37 frame graph): the frame graph's own places, many, as it counts every pass's
  /// textures in a few frames and a place is free again only once its list has run.
  const GRAPH_SLOTS: u32 = 16384;
-@@ -401,6 +401,9 @@ cbuffer C : register(b0) {
+@@ -401,6 +401,12 @@ cbuffer C : register(b0) {
  #define C_BRIGHT 16u
  
  groupshared uint s_counts[7];
 +// F7 (f7.48): texels that hold the marker of LARP_F7_MARK_AT exactly, in every channel.
 +groupshared uint s_mark;
++// The marker's texels' bounds: least x and y kept as the greatest complement, greatest x and y
++// plus one (0: none).
++groupshared uint s_box[4];
 +#define MARK_BITS uint4(asuint(64.0), 0u, asuint(64.0), asuint(0.3125))
  // F7 (f7.37): each channel's greatest finite value, and its least (kept as the greatest of the
  // complement), as order keys: a float's bits with the sign flipped, or all of them when negative.
  groupshared uint s_hi[4];
-@@ -442,6 +445,9 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+@@ -442,6 +448,12 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
      if (gi < 7u) {
          s_counts[gi] = 0u;
      }
 +    if (gi == 7u) {
 +        s_mark = 0u;
 +    }
++    if (gi >= 8u && gi < 12u) {
++        s_box[gi - 8u] = 0u;
++    }
      if (gi < 4u) {
          s_hi[gi] = 0u;
          s_lo[gi] = 0u;
-@@ -466,6 +472,7 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+@@ -466,6 +478,13 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
          if ((c & C_BIG) != 0u) { InterlockedAdd(s_counts[4], 1u, was); }
          if ((c & C_BRIGHT) != 0u) { InterlockedAdd(s_counts[5], 1u, was); }
          if ((c & (C_NAN | C_INF | C_NEG | C_BIG)) != 0u) { InterlockedAdd(s_counts[6], 1u, was); }
-+        if (all(asuint(v) == MARK_BITS)) { InterlockedAdd(s_mark, 1u, was); }
++        if (all(asuint(v) == MARK_BITS)) {
++            InterlockedAdd(s_mark, 1u, was);
++            InterlockedMax(s_box[0], ~tid.x, was);
++            InterlockedMax(s_box[1], ~tid.y, was);
++            InterlockedMax(s_box[2], tid.x + 1u, was);
++            InterlockedMax(s_box[3], tid.y + 1u, was);
++        }
          [unroll] for (uint k = 0u; k < 4u; ++k) {
              uint u = asuint(v[k]);
              if ((u & 0x7f800000u) != 0x7f800000u) {
-@@ -480,6 +487,10 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+@@ -480,6 +499,14 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
          uint was;
          g_counts.InterlockedAdd(g_at + gi * 4u, s_counts[gi], was);
      }
@@ -331,10 +344,14 @@ index 2db4939..1f4ebb0 100644
 +        uint was;
 +        g_counts.InterlockedAdd(g_at + 68u, s_mark, was);
 +    }
++    if (gi >= 8u && gi < 12u && s_box[gi - 8u] != 0u) {
++        uint was;
++        g_counts.InterlockedMax(g_at + 72u + (gi - 8u) * 4u, s_box[gi - 8u], was);
++    }
      if (gi < 4u) {
          uint was;
          if (s_hi[gi] != 0u) { g_counts.InterlockedMax(g_at + 36u + gi * 4u, s_hi[gi], was); }
-@@ -1126,9 +1137,10 @@ pub(crate) fn landed(backs: Vec<Back>) {
+@@ -1126,9 +1153,10 @@ pub(crate) fn landed(backs: Vec<Back>) {
              // F7 (f7.44): the phase, so arms of one session can be told apart (f7.45: in the row,
              // as recorded).
              tracing::info!(
@@ -348,15 +365,16 @@ index 2db4939..1f4ebb0 100644
          }
          said.minute.get_or_insert_with(F719Minute::default).add(&row, back.frame, &counts);
 diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
-index b48f87d..ce4ba22 100644
+index b48f87d..b9fbf8a 100644
 --- a/crates/larp-gpu/src/f7census/pure.rs
 +++ b/crates/larp-gpu/src/f7census/pure.rs
-@@ -425,6 +425,20 @@ pub(crate) const F719_WORDS: usize = 9;
+@@ -425,6 +425,32 @@ pub(crate) const F719_WORDS: usize = 9;
  /// F7 (f7.37): the place's words with each channel's greatest and least finite value after
  /// them (four order keys each, [`f737_range`]).
  pub(crate) const F737_WORDS: usize = F719_WORDS + 8;
-+/// F7 (f7.48): one more word, the texels that hold the marker of `LARP_F7_MARK_AT`.
-+pub(crate) const F748_WORDS: usize = F737_WORDS + 1;
++/// F7 (f7.48): five more words: the texels that hold the marker of `LARP_F7_MARK_AT`, then their
++/// bounds (least x and y as the greatest complement, greatest x and y plus one; 0 for none).
++pub(crate) const F748_WORDS: usize = F737_WORDS + 5;
 +/// F7 (f7.48): the marker `LARP_F7_MARK_AT` fills a texture with: a bright magenta with an odd
 +/// alpha, each exact in half precision, that no pass of the title is expected to write whole.
 +pub(crate) const F748_MARK: [f32; 4] = [64.0, 0.0, 64.0, 0.3125];
@@ -366,13 +384,24 @@ index b48f87d..ce4ba22 100644
 +    if !marking {
 +        return String::new();
 +    }
-+    let n = words.get(F737_WORDS).copied().unwrap_or(0);
-+    format!("; {n} texels hold the marker (64, 0, 64, 0.3125)")
++    let at = |i: usize| words.get(F737_WORDS + i).copied().unwrap_or(0);
++    let n = at(0);
++    let (x0, y0, x1, y1) = (at(1), at(2), at(3), at(4));
++    if n == 0 || x0 == 0 || y0 == 0 || x1 == 0 || y1 == 0 {
++        return format!("; {n} texels hold the marker (64, 0, 64, 0.3125)");
++    }
++    format!(
++        "; {n} texels hold the marker (64, 0, 64, 0.3125), all within x {} to {}, y {} to {}",
++        !x0,
++        x1 - 1,
++        !y0,
++        y1 - 1
++    )
 +}
  
  /// F7 (f7.37): the float of an order key the census's pass keeps (a float's bits with the sign
  /// flipped, or all of them flipped when it is negative).
-@@ -947,6 +961,15 @@ mod tests {
+@@ -947,6 +973,23 @@ mod tests {
          assert!(f719_read_of(42, F719Point::SpatialIn, false).is_err());
          assert!(f719_read_of(28, F719Point::Composite, false).unwrap_err().contains("format 28"));
          assert_eq!(f719_format_name(10), "R16G16B16A16_FLOAT (10)");
@@ -380,6 +409,14 @@ index b48f87d..ce4ba22 100644
 +        let mut words = vec![0u32; F748_WORDS];
 +        words[F737_WORDS] = 12;
 +        assert_eq!(f748_mark_text(&words, true), "; 12 texels hold the marker (64, 0, 64, 0.3125)");
++        words[F737_WORDS + 1] = !840;
++        words[F737_WORDS + 2] = !0;
++        words[F737_WORDS + 3] = 853;
++        words[F737_WORDS + 4] = 480;
++        assert_eq!(
++            f748_mark_text(&words, true),
++            "; 12 texels hold the marker (64, 0, 64, 0.3125), all within x 840 to 852, y 0 to 479"
++        );
 +        assert_eq!(f748_mark_text(&words, false), "");
 +        // Each channel exact in half precision: no more than 10 bits of fraction, in its range.
 +        for v in F748_MARK {
