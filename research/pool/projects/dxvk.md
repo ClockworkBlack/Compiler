@@ -39,7 +39,6 @@
 
 - [#6096](https://github.com/doitsujin/dxvk/pull/6096) “\[dxvk\] Do not link preraster-only pipelines on Turnip” · 3 Dec 2026 · matches "Turnip"
 - [#6057](https://github.com/doitsujin/dxvk/pull/6057) “Add ARM64 NEON support for bit utilities in util\_bit.h” · 21 Nov 2026 · matches "arm64ec", "ARM64"
-- [#6056](https://github.com/doitsujin/dxvk/pull/6056) “修复 DXVK 在 ARM64EC MinGW 环境下的架构识别问题” · 20 Nov 2026 · matches "arm64ec"
 
 ## Issues and pull requests that match our questions
 

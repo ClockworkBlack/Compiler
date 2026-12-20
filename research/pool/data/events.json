@@ -1,6 +1,406 @@
 {
  "events": [
   {
+   "date": "2026-12-20",
+   "id": "release:banana-native:r0.4.0-preview",
+   "section": "look",
+   "title": "**Banana Native** released **r0.4.0-preview** (pre-release) (19 Dec 2026) · newer than the research knows (v0.3.54, 28 Nov 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/r0.4.0-preview",
+   "why": "Open item 9: the next official release installs as a new app under the new team's key, so back up saves and export the pack first. Then check which of #629, #661, #697 and #776 it contains (the F7 build carries them) and whether Automatic settings (patch 0015) still applies. Rule signing-key: Open item 9: Banana Native's next release installs as a new app under the new key. Back up saves and export the pack first."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1048",
+   "section": "merged",
+   "title": "**Banana Native** merged #1048 “Read Visual Concepts shader archives and add NBA 2K26 updates 1.03 and 1.10” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1048"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1051",
+   "section": "merged",
+   "title": "**Banana Native** merged #1051 “Match Fast Prepare sources to the installed update of a union profile” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1051"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1052",
+   "section": "merged",
+   "title": "**Banana Native** merged #1052 “Allow LZNA shader blocks through the desktop pyooz fallback” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1052"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1053",
+   "section": "merged",
+   "title": "**Banana Native** merged #1053 “Complete Fast Prepare lists for Pokémon Sword, Shield and Kirby’s Return to Dream Land Deluxe” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1053"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1054",
+   "section": "merged",
+   "title": "**Banana Native** merged #1054 “Prepare shaders by default and warm pipelines after a GPU driver switch” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1054"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1055",
+   "section": "merged",
+   "title": "**Banana Native** merged #1055 “Credit Android dependencies and check notice links” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1055"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1056",
+   "section": "merged",
+   "title": "**Banana Native** merged #1056 “Vulkan: protect placement tracking and report memory churn” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1056"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1057",
+   "section": "merged",
+   "title": "**Banana Native** merged #1057 “Textures: deswizzle large block-linear levels in eight-row bands” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1057"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1058",
+   "section": "merged",
+   "title": "**Banana Native** merged #1058 “Vulkan: keep replaced replay resources alive through submission” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1058"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1059",
+   "section": "merged",
+   "title": "**Banana Native** merged #1059 “Switch 1: add four experimental PICROSS S profiles” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1059"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1060",
+   "section": "merged",
+   "title": "**Banana Native** merged #1060 “Android: prewarm shaders for 120 game profiles with startup progress and Skip” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1060"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1061",
+   "section": "merged",
+   "title": "**Banana Native** merged #1061 “Prepare NUP updates that keep main.npdm in the base package” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1061"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1063",
+   "section": "merged",
+   "title": "**Banana Native** merged #1063 “Vulkan: reduce repeated searches for unmapped addresses” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1063"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1064",
+   "section": "merged",
+   "title": "**Banana Native** merged #1064 “Android: stage only changed save files on shared storage” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1064"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1065",
+   "section": "merged",
+   "title": "**Banana Native** merged #1065 “Android: reject preparation jobs owned by another app package” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1065"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1066",
+   "section": "merged",
+   "title": "**Banana Native** merged #1066 “Fast Prepare: add targeted shader file lists for seven Switch builds” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1066"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1067",
+   "section": "look",
+   "title": "**Banana Native** merged #1067 “Switch: add experimental Iconoclasts, Inscryption and INSIDE profiles” (20 Dec 2026) [doc] · matches qualcomm-driver https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1067",
+   "why": "Rule qualcomm-driver: The phone has Qualcomm driver 512.800.39 (0x80320027). A driver change is a separate A/B arm."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1068",
+   "section": "merged",
+   "title": "**Banana Native** merged #1068 “Android: select compute build gates and Vulkan recipes per catalog profile” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1068"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1069",
+   "section": "merged",
+   "title": "**Banana Native** merged #1069 “Restore the pinned-level and driver recommendation checks on android” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1069"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1070",
+   "section": "merged",
+   "title": "**Banana Native** merged #1070 “Prepare Unreal shaders without replaying compressed NUP prefixes” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1070"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1071",
+   "section": "merged",
+   "title": "**Banana Native** merged #1071 “Move shader layer cleanup off the Android launch thread” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1071"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1072",
+   "section": "merged",
+   "title": "**Banana Native** merged #1072 “Use NVN sparse mappings for GPU transfers and indirect commands” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1072"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1073",
+   "section": "merged",
+   "title": "**Banana Native** merged #1073 “Add opt-in GPU diagnostics to each game and summarize timing samples” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1073"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1074",
+   "section": "merged",
+   "title": "**Banana Native** merged #1074 “Host: respect keyboard output capacity and validate mount names” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1074"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1075",
+   "section": "merged",
+   "title": "**Banana Native** merged #1075 “NVN: validate viewport ranges during recording and replay” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1075"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1076",
+   "section": "merged",
+   "title": "**Banana Native** merged #1076 “Batch adjacent Vulkan pool joins and update each owner once” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1076"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1077",
+   "section": "merged",
+   "title": "**Banana Native** merged #1077 “Resolve copied Vulkan uniform handles in command order” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1077"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1078",
+   "section": "merged",
+   "title": "**Banana Native** merged #1078 “Fire Emblem Engage: match Unity compute kernels and target 182 shader files” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1078"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1079",
+   "section": "merged",
+   "title": "**Banana Native** merged #1079 “Switch: add experimental profiles for 80's OVERDRIVE, Broforce and Is This Seat Taken?” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1079"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:banana-native:#1081",
+   "section": "merged",
+   "title": "**Banana Native** merged #1081 “Vulkan: restore fast segment cache hits and retain hashed gap lookups” (20 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1081"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "match:banana-native:#1016",
+   "section": "issue",
+   "title": "**Banana Native** #1016 “Crash in vkResetCommandBuffer on the system Qualcomm driver (Dec 2023 build) with DM\\_VK\\_HOSTMEM\\_ARENA on; runs with it …” (open, 19 Dec 2026) [report] · matches qualcomm-driver https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1016"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "match:banana-native:#1062",
+   "section": "issue",
+   "title": "**Banana Native** #1062 “The Legend of Zelda fails to boot (crashes immediately)” (open, 20 Dec 2026) [report] · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1062"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2636",
+   "section": "merged",
+   "title": "**GameNative** merged #2636 “Ubisoft: find a game executable that sits in the working directory” (19 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2636"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2637",
+   "section": "look",
+   "title": "**GameNative** merged #2637 “Manifest: Turnip v27.0.0-GN1 as an optional driver” (19 Dec 2026) [doc] · matches adreno-830, \"Adreno 830\" https://github.com/utkarshdalal/GameNative/pull/2637",
+   "why": "Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2638",
+   "section": "look",
+   "title": "**GameNative** merged #2638 “Add Proton 11.0-3 ARM64ec (5) to the component manifest” (19 Dec 2026) [doc] · matches windows-arm, \"arm64ec\" https://github.com/utkarshdalal/GameNative/pull/2638",
+   "why": "Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6)."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2639",
+   "section": "merged",
+   "title": "**GameNative** merged #2639 “EA sign-out: clear the web session so another account can sign in” (19 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2639"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2640",
+   "section": "merged",
+   "title": "**GameNative** merged #2640 “Ubisoft sign-in: forget the last account so another one can sign in” (19 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2640"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2641",
+   "section": "look",
+   "title": "**GameNative** merged #2641 “Rockstar helper version from the download server” (19 Dec 2026) [doc] · matches gtav-activation, \"Rockstar\" https://github.com/utkarshdalal/GameNative/pull/2641",
+   "why": "Rule gtav-activation: GTA V Legacy is blocked at Activation Required: the account, not the code (STATE, open item 3)."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2643",
+   "section": "merged",
+   "title": "**GameNative** merged #2643 “Overlay: a drive root is a folder, not a link” (19 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2643"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2629",
+   "section": "merged",
+   "title": "**GameNative** merged #2629 “refactor: edit container with tabs on the left side and easier navigation with controller” (20 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2629"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2630",
+   "section": "merged",
+   "title": "**GameNative** merged #2630 “DX wrapper: one DXVK + VKD3D entry” (20 Dec 2026) [doc] · matches \"vkd3d\", \"D3D12\" https://github.com/utkarshdalal/GameNative/pull/2630"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2645",
+   "section": "merged",
+   "title": "**GameNative** merged #2645 “Shader cache: Fossilize layer and replay tool no longer load libandroid.so” (20 Dec 2026) [doc] · matches \"Samsung\" https://github.com/utkarshdalal/GameNative/pull/2645"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2646",
+   "section": "merged",
+   "title": "**GameNative** merged #2646 “Processor affinity: cores grouped by cluster, wrapped onto more lines” (20 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2646"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:gamenative:#2647",
+   "section": "look",
+   "title": "**GameNative** merged #2647 “x64 guest runtime 20261220: Anti-Cheat mode starts on stock Android phones” (20 Dec 2026) [doc] · matches firmware, \"Android 17\" https://github.com/utkarshdalal/GameNative/pull/2647",
+   "why": "Rule firmware: STATE: the phone runs Android 16; One UI 9 / Android 17 exists and is not installed. Do not update until a cool-start baseline exists."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "commit:gamenative:3f1eaf6c4d3c",
+   "section": "commit",
+   "title": "**GameNative** commit 3f1eaf6c4d3c “Add Proton 11.0-3 ARM64ec (5) to the component manifest (#2638)” (19 Dec 2026) [doc] · matches windows-arm, \"arm64ec\" https://github.com/utkarshdalal/GameNative/commit/3f1eaf6c4d3c828266fa1955563a0cde4702b7de"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "commit:gamenative:02f37538362c",
+   "section": "commit",
+   "title": "**GameNative** commit 02f37538362c “Rockstar helper version from the download server (#2641)” (19 Dec 2026) [doc] · matches \"Rockstar\" https://github.com/utkarshdalal/GameNative/commit/02f37538362c59926e2a4d408c4810ab107fdf3d"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "commit:gamenative:aecdfb8f9eb8",
+   "section": "commit",
+   "title": "**GameNative** commit aecdfb8f9eb8 “DX wrapper: one DXVK + VKD3D entry (#2630)” (20 Dec 2026) [doc] · matches \"vkd3d\" https://github.com/utkarshdalal/GameNative/commit/aecdfb8f9eb8f541fe028e796e706e1e4a35b4d0"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "release:proton-wine:proton-11.0-3-20261219",
+   "section": "look",
+   "title": "**GameNative proton-wine** released **proton-11.0-3-20261219** “Proton Wine 11.0-3 (proton-11.0-3-20261219)” (19 Dec 2026) · newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261219",
+   "why": "F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild (STATE open item 6, the lean build). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6)."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "release:proton-wine:proton-11.0-3-20261220",
+   "section": "look",
+   "title": "**GameNative proton-wine** released **proton-11.0-3-20261220** “Proton Wine 11.0-3 (proton-11.0-3-20261220)” (20 Dec 2026) · newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261220",
+   "why": "F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild (STATE open item 6, the lean build). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6)."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:proton-wine:#174",
+   "section": "merged",
+   "title": "**GameNative proton-wine** merged #174 “build-scripts: ship the ICU 68 DLLs from Valve's Proton” (19 Dec 2026) [doc] https://github.com/GameNative/proton-wine/pull/174"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "merged:proton-wine:#177",
+   "section": "look",
+   "title": "**GameNative proton-wine** merged #177 “android: x86-64 child processes start with the preloader beside the loader” (20 Dec 2026) [doc] · matches windows-arm, \"arm64ec\" https://github.com/GameNative/proton-wine/pull/177",
+   "why": "Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6)."
+  },
+  {
+   "date": "2026-12-20",
+   "id": "match:proton-wine:#176",
+   "section": "issue",
+   "title": "**GameNative proton-wine** #176 “ntdll: Detect an ARM64 leaf unwind returning to the same context PC” (open, 20 Dec 2026) [report] · matches windows-arm, \"arm64ec\", \"FEX\" https://github.com/GameNative/proton-wine/pull/176"
+  },
+  {
+   "date": "2026-12-20",
+   "detail": [
+    "added: With GameNative, Grand Theft Auto V Legacy is rated Unreliable on the Samsung Galaxy Z Fold7 : 184 of 265 play sessions ( 69% ) were playable , with a median of 32 FPS .",
+    "added: From sessions in the 180 days up to December 19, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "added: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,602 of 5,231 sessions ( 69% ) were playable.",
+    "added: - Grand Theft Auto V Legacy is rated Great or Works on 94 of 187 devices with enough data (50%); it is Unreliable on 90 and Broken on 3. Grand Theft Auto V Legacy on every device",
+    "added: - On the Samsung Galaxy Z Fold7, 1,066 of 1,265 games with enough data (84%) are rated Great or Works; 153 are Unreliable and 46 are Broken. All games on the Samsung Galaxy Z Fold7",
+    "added: With GameNative, Grand Theft Auto V Legacy is rated Unreliable on the Samsung Galaxy Z Fold7: 184 of 265 sessions (69%) were playable, with a median of 32 FPS. A verdict can be worse than the …",
+    "removed: With GameNative, Grand Theft Auto V Legacy is rated Unreliable on the Samsung Galaxy Z Fold7 : 139 of 207 play sessions ( 67% ) were playable , with a median of 32 FPS .",
+    "removed: From sessions in the 180 days up to November 14, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "removed: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 1,988 of 2,926 sessions ( 68% ) were playable.",
+    "removed: - Grand Theft Auto V Legacy is rated Great or Works on 66 of 135 devices with enough data (49%); it is Unreliable on 64 and Broken on 5. Grand Theft Auto V Legacy on every device",
+    "removed: - On the Samsung Galaxy Z Fold7, 1,035 of 1,242 games with enough data (83%) are rated Great or Works; 150 are Unreliable and 57 are Broken. All games on the Samsung Galaxy Z Fold7",
+    "removed: With GameNative, Grand Theft Auto V Legacy is rated Unreliable on the Samsung Galaxy Z Fold7: 139 of 207 sessions (67%) were playable, with a median of 32 FPS. A verdict can be worse than the …"
+   ],
+   "id": "page:gn-gtav-legacy-fold7:6a74609d6f4017e5",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (6 lines added, 6 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04)."
+  },
+  {
+   "date": "2026-12-20",
+   "detail": [
+    "added: On the Samsung Galaxy Z Fold7, 1,066 of 1,265 games with enough data (84%) are rated Great or Works; 153 are Unreliable and 46 are Broken.",
+    "added: Based on 52,347 play sessions in the 180 days up to December 19, 2026, of which 42,748 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …",
+    "added: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 199 in total.",
+    "added: - Grand Theft Auto IV: The Complete Edition ! Unreliable · 151 of 275 sessions playable ( 55% )",
+    "added: - Grand Theft Auto V Legacy ! Unreliable · 184 of 265 sessions playable ( 69% )",
+    "added: - The Sims™ 4 ! Unreliable · 47 of 200 sessions playable ( 24% )",
+    "added: - Grim Dawn ! Unreliable · 126 of 193 sessions playable ( 65% )",
+    "added: - Astral Party ! Unreliable · 94 of 178 sessions playable ( 53% )",
+    "removed: On the Samsung Galaxy Z Fold7, 1,035 of 1,242 games with enough data (83%) are rated Great or Works; 150 are Unreliable and 57 are Broken.",
+    "removed: Based on 45,252 play sessions in the 180 days up to November 14, 2026, of which 36,757 (81%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …",
+    "removed: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 207 in total.",
+    "removed: - Grand Theft Auto IV: The Complete Edition ! Unreliable · 115 of 220 sessions playable ( 52% )",
+    "removed: - Grand Theft Auto V Legacy ! Unreliable · 139 of 207 sessions playable ( 67% )",
+    "removed: - Monster Hunter: World ! Unreliable · 117 of 182 sessions playable ( 64% )",
+    "removed: - Grim Dawn ! Unreliable · 108 of 173 sessions playable ( 62% )",
+    "removed: - Lands Of Lore - Guardians of Destiny ! Unreliable · 82 of 164 sessions playable ( 50% )",
+    "… and 200 more lines"
+   ],
+   "id": "page:gn-fold7:0a812734c87f95ca",
+   "section": "look",
+   "title": "**Will GameNative run on the Samsung Galaxy Z Fold7? 1,265 games tested** changed (108 lines added, 108 removed) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md."
+  },
+  {
+   "date": "2026-12-20",
+   "detail": [
+    "added: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 57 of 168 devices with enough data (34%); it is Unreliable on 104 and Broken on 7.",
+    "added: Based on 8,186 play sessions in the 180 days up to December 19, 2026, of which 4,317 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "added: ## Grand Theft Auto V Enhanced by device (168)",
+    "added: \\| AYN Thor · Adreno 740 \\| Unreliable \\| 1,050 \\| 54% \\| 50 \\|",
+    "added: \\| AYN Odin3 · Adreno 830 \\| Unreliable \\| 431 \\| 59% \\| 57 \\|",
+    "added: \\| Samsung SM-S948B · Adreno 840 \\| Works \\| 407 \\| 67% \\| 39 \\|",
+    "added: \\| Retroid Pocket 6 · Adreno 740 \\| Unreliable \\| 336 \\| 54% \\| 42 \\|",
+    "added: \\| Samsung Galaxy S24 Ultra · Adreno 750 \\| Unreliable \\| 227 \\| 47% \\| 49 \\|",
+    "removed: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 31 of 148 devices with enough data (21%); it is Unreliable on 111 and Broken on 6.",
+    "removed: Based on 5,881 play sessions in the 180 days up to November 14, 2026, of which 3,157 (54%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "removed: ## Grand Theft Auto V Enhanced by device (148)",
+    "removed: \\| AYN Thor · Adreno 740 \\| Unreliable \\| 757 \\| 57% \\| 51 \\|",
+    "removed: \\| AYN Odin3 · Adreno 830 \\| Unreliable \\| 372 \\| 59% \\| 56 \\|",
+    "removed: \\| Retroid Pocket 6 · Adreno 740 \\| Unreliable \\| 270 \\| 51% \\| 42 \\|",
+    "removed: \\| Samsung SM-S948B · Adreno 840 \\| Unreliable \\| 250 \\| 62% \\| 43 \\|",
+    "removed: \\| Samsung Galaxy S24 Ultra · Adreno 750 \\| Unreliable \\| 181 \\| 49% \\| 50 \\|",
+    "… and 301 more lines"
+   ],
+   "id": "page:gn-gtav-enhanced:c424489cbcb1999d",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices** changed (170 lines added, 147 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md. Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3."
+  },
+  {
    "date": "2026-12-19",
    "id": "item:banana-native:#224:closed:2026-12-19",
    "section": "look",

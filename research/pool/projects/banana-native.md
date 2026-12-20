@@ -18,10 +18,12 @@
 
 **Not this project (look-alike copies):** git.eden-emu.dev/inazuma2k8/BananaNative · github.com/Raphix91/BananaNative
 
-**The research is built on:** v0.3.54 (28 Nov 2026). Nothing newer has been released.
+**The research is built on:** v0.3.54 (28 Nov 2026). **Newer:** r0.4.0-preview (19 Dec 2026)
 
 ## Releases
 
+- [**r0.4.0-preview**](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/r0.4.0-preview) · 19 Dec 2026 · pre-release · 1 file
+  - Banana Native 0.4.0 Preview Update type: preview APK SHA-256 for banana-native-0.4.0-preview.apk 712b0cd014522d8625639f71ada6b07b9374c95e0f8fc1019fa7075dd6b9ec91 On 30 November, Banana Native’s creator @moceure handed the project over to a team led by @Wick3dPhant0m. Thank you, moceure, for …
 - [**v0.3.54**](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.54) · 28 Nov 2026 · 1 file
   - Update type: major Updates are moving to a new lead maintainer. The next Banana Native release is built and signed by the new maintainer from now on. It installs once as a new app and receives updates from there. Previous versions keep working. This release is the last one signed with the current …
 - [**v0.3.55-preview**](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.55-preview) · 28 Nov 2026 · pre-release · 1 file
@@ -40,8 +42,6 @@
   - Pokopia native 4:3, a wider Donkey Kong Bananza camera, a GPU clock floor, a Mario Tennis Fever 30 fps cap, and community fixes. Install over v0.3.43 or update in the app. Games, packs, saves and settings are kept. Your shaders keep working (the shader update is optional); the app rewrites each …
 - [**v0.3.43**](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.43) · 17 Nov 2026 · 1 file
   - New: Korean, Ukrainian, German and Italian, Screen scaling, a RAM saver Strong level, and many community fixes. Install over v0.3.42 or update in the app. Games, packs, saves and settings are kept. Nothing needs to be Prepared again. Player wiki: https://git.eden-emu.dev/moceure/BananaNative/wiki …
-- [**v0.3.42**](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.42) · 17 Nov 2026 · 1 file
-  - Hotfixes can now be toggled off, and critical updates will continue to appear at launch. Settings \> Updates \> Small fix updates decides whether small fix releases are offered when the app starts; releases marked critical are always offered. Headline: you choose whether small fix updates are …
 
 ## Pull requests and issues the research follows
 
@@ -177,41 +177,44 @@
 
 ## Merged in the last 30 days
 
-- [#997](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/997) “Keep per-location interpolation on indexed Vulkan fragment inputs” · 19 Dec 2026
-- [#996](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/996) “Reduce Ampere jump-table branches and fold redundant shader min/max operations” · 19 Dec 2026
-- [#993](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/993) “Update Ryujinx shader sources for Ampere AL2P and SURED and Maxwell PIXLD coverage” · 19 Dec 2026
-- [#965](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/965) “Demote early OpKill selections ahead of implicit derivatives in fragment shaders” · 19 Dec 2026
-- [#961](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/961) “Add the ELDEN RING Tarnished Edition Switch 2 profile” · 19 Dec 2026
-- [#891](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/891) “nn::codec: VP8 / VP9 on the phone's hardware decoder (Android MediaCodec), libvpx after a failure” · 19 Dec 2026
-- [#842](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/842) “Docs: Fast Fusion's GRAPHICS modes take effect once confirmed with A; all five measured on the AYN Odin 3 Ultra” · 19 Dec 2026
-- [#999](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/999) “Skip NVN page scans when a texture pool has no newer writes” · 17 Dec 2026
-- [#998](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/998) “Share Vulkan raw load lookups across noncontiguous structure fields” · 17 Dec 2026
-- [#995](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/995) “Reuse the unwind index and lazy executable text snapshot during patch discovery” · 17 Dec 2026
-- [#994](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/994) “Give guest AudioOut producers time to refill short blocks” · 17 Dec 2026
-- [#992](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/992) “Read launch Smash archives, external Frostbite manifests and CryEngine and Saber shader caches” · 17 Dec 2026
-- [#991](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/991) “Match SDK memory allocators structurally and pack small alias regions from below” · 17 Dec 2026
-- [#990](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/990) “Rewrite split ARM64 exclusive windows across unconditional branches” · 17 Dec 2026
-- [#989](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/989) “Signal writable OutputStreams, honor forced lookups and preserve fd zero” · 17 Dec 2026
-- [#983](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/983) “hid: let the touch screen drive an emulated mouse through Nmouse” · 17 Dec 2026
-- [#978](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/978) “vk\_android: a guest\_vk profile key; the surface lists MAILBOX where a profile asks” · 17 Dec 2026
-- [#976](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/976) “Prepare: no shaders step for a game with no NVN shaders” · 17 Dec 2026
-- [#959](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/959) “Wire domain-shader c0 storage buffer slots for Vulkan tessellation” · 17 Dec 2026
-- [#1004](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1004) “Bring #995 patch discovery reuse into Android” · 17 Dec 2026
-- [#1002](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1002) “Vulkan: honor RGB9E5 compression limits on mixed-format Turnip storage images” · 17 Dec 2026
-- [#1001](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1001) “Bring up Jamboree TV Switch 2 Edition on Android” · 17 Dec 2026
-- [#1000](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1000) “Add Android bring-up for Overcooked! 2 Switch 2 Edition” · 17 Dec 2026
-- [#973](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/973) “Grow submission command-buffer slots dynamically and retire idle slots” · 16 Dec 2026
-- [#963](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/963) “Start Vulkan occlusion counting on the first SAMPLES\_PASSED report” · 15 Dec 2026 · matches "occlusion"
-- [#958](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/958) “Scan embedded FromSoftware CGSB shaders and skip non-shader DCX assets” · 15 Dec 2026
-- [#940](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/940) “Read controller motion from a DSU server on Android” · 15 Dec 2026
-- [#972](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/972) “vk\_android: keep GSR 2's history alive through a NaN texel” · 14 Dec 2026
-- [#970](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/970) “Compare render targets by texture serial so repeated SetRenderTargets keeps passes open” · 14 Dec 2026 · matches "occlusion"
-- [#969](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/969) “Raise submission command-buffer slot ring to 64 (DM\_VK\_SUB\_SLOTS)” · 14 Dec 2026
+- [#1081](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1081) “Vulkan: restore fast segment cache hits and retain hashed gap lookups” · 20 Dec 2026
+- [#1079](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1079) “Switch: add experimental profiles for 80's OVERDRIVE, Broforce and Is This Seat Taken?” · 20 Dec 2026
+- [#1078](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1078) “Fire Emblem Engage: match Unity compute kernels and target 182 shader files” · 20 Dec 2026
+- [#1077](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1077) “Resolve copied Vulkan uniform handles in command order” · 20 Dec 2026
+- [#1076](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1076) “Batch adjacent Vulkan pool joins and update each owner once” · 20 Dec 2026
+- [#1075](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1075) “NVN: validate viewport ranges during recording and replay” · 20 Dec 2026
+- [#1074](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1074) “Host: respect keyboard output capacity and validate mount names” · 20 Dec 2026
+- [#1073](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1073) “Add opt-in GPU diagnostics to each game and summarize timing samples” · 20 Dec 2026
+- [#1072](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1072) “Use NVN sparse mappings for GPU transfers and indirect commands” · 20 Dec 2026
+- [#1071](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1071) “Move shader layer cleanup off the Android launch thread” · 20 Dec 2026
+- [#1070](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1070) “Prepare Unreal shaders without replaying compressed NUP prefixes” · 20 Dec 2026
+- [#1069](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1069) “Restore the pinned-level and driver recommendation checks on android” · 20 Dec 2026
+- [#1068](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1068) “Android: select compute build gates and Vulkan recipes per catalog profile” · 20 Dec 2026
+- [#1067](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1067) “Switch: add experimental Iconoclasts, Inscryption and INSIDE profiles” · 20 Dec 2026 · matches qualcomm-driver
+- [#1066](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1066) “Fast Prepare: add targeted shader file lists for seven Switch builds” · 20 Dec 2026
+- [#1065](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1065) “Android: reject preparation jobs owned by another app package” · 20 Dec 2026
+- [#1064](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1064) “Android: stage only changed save files on shared storage” · 20 Dec 2026
+- [#1063](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1063) “Vulkan: reduce repeated searches for unmapped addresses” · 20 Dec 2026
+- [#1061](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1061) “Prepare NUP updates that keep main.npdm in the base package” · 20 Dec 2026
+- [#1060](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1060) “Android: prewarm shaders for 120 game profiles with startup progress and Skip” · 20 Dec 2026
+- [#1059](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1059) “Switch 1: add four experimental PICROSS S profiles” · 20 Dec 2026
+- [#1058](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1058) “Vulkan: keep replaced replay resources alive through submission” · 20 Dec 2026
+- [#1057](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1057) “Textures: deswizzle large block-linear levels in eight-row bands” · 20 Dec 2026
+- [#1056](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1056) “Vulkan: protect placement tracking and report memory churn” · 20 Dec 2026
+- [#1055](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1055) “Credit Android dependencies and check notice links” · 20 Dec 2026
+- [#1054](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1054) “Prepare shaders by default and warm pipelines after a GPU driver switch” · 20 Dec 2026
+- [#1053](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1053) “Complete Fast Prepare lists for Pokémon Sword, Shield and Kirby’s Return to Dream Land Deluxe” · 20 Dec 2026
+- [#1052](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1052) “Allow LZNA shader blocks through the desktop pyooz fallback” · 20 Dec 2026
+- [#1051](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1051) “Match Fast Prepare sources to the installed update of a union profile” · 20 Dec 2026
+- [#1048](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1048) “Read Visual Concepts shader archives and add NBA 2K26 updates 1.03 and 1.10” · 20 Dec 2026
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#1062](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1062) “The Legend of Zelda fails to boot (crashes immediately)” · open 20 Dec 2026 · matches adreno-830, "8 Elite"
+- [#1010](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1010) “Mario Kart World on Mali-G1-Ultra (PanVK): killed for low memory while the race loads, game process at 10 GB rss” · open 20 Dec 2026 · matches "RAM saver", "low memory"
+- [#1006](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1006) “Zelda ocarina of time on galaxy s21 ultra(runs)” · open 20 Dec 2026 · matches "Samsung"
 - [#930](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/930) “vk\_android,android: relieve the GPU clock floor and the encoder spin when the phone is hot” · open 19 Dec 2026 · matches heat, frame-generation, "thermal", "GPU clock", "clock floor", "frame generation"
 - [#638](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/638) “Runs with no crashes but lags” · closed 19 Dec 2026 · matches "Samsung"
 - [#632](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/632) “Hyrule Warriors: Age of imprisonment crashing after first loading screen” · open 19 Dec 2026 · matches "low memory"
@@ -225,16 +228,15 @@ Reports, not facts: what users or developers say, unchecked.
 - [#287](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/287) “Add cheats to Fortune Weave” · closed 19 Dec 2026 · matches "gold"
 - [#207](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/207) “Donkey Kong Bananza skips drawing some shaders + the game randomly speeds up” · closed 19 Dec 2026 · matches adreno-830, "8 Elite"
 - [#177](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/177) “\[Pokopia\] Proposal: optional Link Play with PC (Wi-Fi / Tailscale)” · closed 19 Dec 2026 · matches the-phone, adreno-830, "Adreno 830", "Fold 7", "Samsung"
+- [#1016](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1016) “Crash in vkResetCommandBuffer on the system Qualcomm driver (Dec 2023 build) with DM\_VK\_HOSTMEM\_ARENA on; runs with it off” · open 19 Dec 2026 · matches qualcomm-driver
 - [#1011](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1011) “vk\_android: run Lossless Scaling 4's DXBC frame generation” · open 19 Dec 2026 · matches "frame generation"
-- [#1006](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1006) “Zelda ocarina of time on galaxy s21 ultra(runs)” · open 19 Dec 2026 · matches "Samsung"
-- [#1010](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1010) “Mario Kart World on Mali-G1-Ultra (PanVK): killed for low memory while the race loads, game process at 10 GB rss” · open 18 Dec 2026 · matches "RAM saver", "low memory"
 - [#981](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/981) “vk\_android: the host's pipeline cache for pipelines made without one, where a profile asks” · open 17 Dec 2026 · matches "pipeline cache"
 - [#932](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932) “vk\_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU” · open 13 Dec 2026 · matches frame-generation, "frame generation"
 - [#888](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/888) “Star Fox: Prepare is killed by lmkd ("critical pressure") at 3.4–4.8 GB on a 16 GB AYN Thor with ~12 GB free” · open 12 Dec 2026 · matches memory
 - [#890](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/890) “Shader translator at \`608df60c\`: median +28.4 % ir3 instructions across 20 Ocarina pixel shaders” · open 9 Dec 2026 · matches adreno-830, "Adreno 830", "Kokiri"
 - [#878](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/878) “Donkey Kong Bananza on Adreno 830: 42 -\> 58 fps with two runtime switches and a decor-distance overlay” · open 8 Dec 2026 · matches adreno-830, "Adreno 830", "8 Elite"
 
-## Commits that match our words (44 commits in the window)
+## Commits that match our words (74 commits in the window)
 
 - [028232c0a683](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/028232c0a6833dd86317e241b39002640f8f31b9) “Merge pull request 'Skip a pipeline cache save whose blob is the file already written, and save after prewarm' (#851) from …” · 19 Dec 2026 · matches "pipeline cache"
 

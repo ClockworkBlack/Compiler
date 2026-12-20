@@ -37,7 +37,6 @@ Reports, not facts: what users or developers say, unchecked.
 
 - [#60](https://github.com/pavelgajdo/Hokkaido/issues/60) “\[Feature Request\] LSFG for Banana Native” · open 9 Dec 2026 · matches frame-generation
 - [#43](https://github.com/pavelgajdo/Hokkaido/issues/43) “\[Feature Request\] Force maximum clocks (PC and All Mobile)” · open 26 Nov 2026 · matches heat
-- [#22](https://github.com/pavelgajdo/Hokkaido/issues/22) “Mali GPU (Xiaomi 18 Fold, XRING O3, Mali-G2-Ultra-NX MC16): Fire Emblem: Fortune's Weave boots and compiles shaders but the picture is black” · closed 19 Nov 2026 · matches firmware
 
 ## Code the research quotes
 

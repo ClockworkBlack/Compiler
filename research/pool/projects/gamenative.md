@@ -132,6 +132,18 @@
 
 ## Merged in the last 30 days
 
+- [#2647](https://github.com/utkarshdalal/GameNative/pull/2647) “x64 guest runtime 20261220: Anti-Cheat mode starts on stock Android phones” · 20 Dec 2026 · matches firmware, "Android 17"
+- [#2646](https://github.com/utkarshdalal/GameNative/pull/2646) “Processor affinity: cores grouped by cluster, wrapped onto more lines” · 20 Dec 2026
+- [#2645](https://github.com/utkarshdalal/GameNative/pull/2645) “Shader cache: Fossilize layer and replay tool no longer load libandroid.so” · 20 Dec 2026 · matches "Samsung"
+- [#2630](https://github.com/utkarshdalal/GameNative/pull/2630) “DX wrapper: one DXVK + VKD3D entry” · 20 Dec 2026 · matches "vkd3d", "D3D12"
+- [#2629](https://github.com/utkarshdalal/GameNative/pull/2629) “refactor: edit container with tabs on the left side and easier navigation with controller” · 20 Dec 2026
+- [#2643](https://github.com/utkarshdalal/GameNative/pull/2643) “Overlay: a drive root is a folder, not a link” · 19 Dec 2026
+- [#2641](https://github.com/utkarshdalal/GameNative/pull/2641) “Rockstar helper version from the download server” · 19 Dec 2026 · matches gtav-activation, "Rockstar"
+- [#2640](https://github.com/utkarshdalal/GameNative/pull/2640) “Ubisoft sign-in: forget the last account so another one can sign in” · 19 Dec 2026
+- [#2639](https://github.com/utkarshdalal/GameNative/pull/2639) “EA sign-out: clear the web session so another account can sign in” · 19 Dec 2026
+- [#2638](https://github.com/utkarshdalal/GameNative/pull/2638) “Add Proton 11.0-3 ARM64ec (5) to the component manifest” · 19 Dec 2026 · matches windows-arm, "arm64ec"
+- [#2637](https://github.com/utkarshdalal/GameNative/pull/2637) “Manifest: Turnip v27.0.0-GN1 as an optional driver” · 19 Dec 2026 · matches adreno-830, "Adreno 830"
+- [#2636](https://github.com/utkarshdalal/GameNative/pull/2636) “Ubisoft: find a game executable that sits in the working directory” · 19 Dec 2026
 - [#2635](https://github.com/utkarshdalal/GameNative/pull/2635) “Async follows the DXVK that is loaded, not the stored keys” · 19 Dec 2026
 - [#2634](https://github.com/utkarshdalal/GameNative/pull/2634) “Best config request sends the app version name” · 19 Dec 2026
 - [#2633](https://github.com/utkarshdalal/GameNative/pull/2633) “A vkd3d container with an old DXVK loads the default DXVK” · 19 Dec 2026 · matches "vkd3d"
@@ -150,32 +162,22 @@
 - [#2613](https://github.com/utkarshdalal/GameNative/pull/2613) “Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles” · 13 Dec 2026 · matches adreno-830, qualcomm-driver, "Adreno 830", "8 Elite", "Android 17", "Gamescope"
 - [#2617](https://github.com/utkarshdalal/GameNative/pull/2617) “Manage DLC: list owned DLC that has no download as included with the game” · 12 Dec 2026
 - [#2615](https://github.com/utkarshdalal/GameNative/pull/2615) “wrapper-gamenative 20261212: vkd3d-proton 3.2 and DXVK 3 on Mali, PowerVR and Xclipse” · 12 Dec 2026 · matches d3d12-arm, "vkd3d", "D3D12", "Android 17"
-- [#2609](https://github.com/utkarshdalal/GameNative/pull/2609) “Rockstar helper archive 20261211: sign-in on Social Club 2.4.0.319” · 11 Dec 2026 · matches gtav-activation, "Rockstar", "GTA"
-- [#2608](https://github.com/utkarshdalal/GameNative/pull/2608) “Gamescope: send the 32-bit CPU list only when it was set explicitly” · 11 Dec 2026 · matches "Gamescope"
-- [#2607](https://github.com/utkarshdalal/GameNative/pull/2607) “Ubisoft helper 20261211.1 and vkd3d-proton 3.2 in the manifest” · 11 Dec 2026 · matches "vkd3d"
-- [#2605](https://github.com/utkarshdalal/GameNative/pull/2605) “Ubisoft helper 20261211: Rayman Legends Retold” · 11 Dec 2026
-- [#2603](https://github.com/utkarshdalal/GameNative/pull/2603) “Rockstar helper archive 20261210: Social Club 2.4.0.319” · 10 Dec 2026 · matches gtav-activation, "Rockstar", "GTA"
-- [#2602](https://github.com/utkarshdalal/GameNative/pull/2602) “HTML5 C3 pack: fix the shader precision test” · 10 Dec 2026
-- [#2601](https://github.com/utkarshdalal/GameNative/pull/2601) “HTML5 C3 pack: run effect shaders at high precision” · 10 Dec 2026 · matches adreno-830, "Adreno 830"
-- [#2600](https://github.com/utkarshdalal/GameNative/pull/2600) “Fix tModLoader and other games that depend on a base game” · 10 Dec 2026
-- [#2599](https://github.com/utkarshdalal/GameNative/pull/2599) “Epic: x86-64 processes setting for Epic games” · 10 Dec 2026
-- [#2598](https://github.com/utkarshdalal/GameNative/pull/2598) “Epic: launch the executable and arguments the manifest names” · 10 Dec 2026
-- [#2595](https://github.com/utkarshdalal/GameNative/pull/2595) “Save upload waits for a connection after an offline exit” · 9 Dec 2026
-- [#2593](https://github.com/utkarshdalal/GameNative/pull/2593) “x64 guest runtime 20261209 and gamescope payload 20261209” · 9 Dec 2026 · matches "Gamescope"
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
-- [#2630](https://github.com/utkarshdalal/GameNative/pull/2630) “DX wrapper: one DXVK + VKD3D entry” · open 19 Dec 2026 · matches "vkd3d", "D3D12"
 - [#2612](https://github.com/utkarshdalal/GameNative/pull/2612) “Emulation: run cross86 in place of FEXCore on arm64ec prefixes” · open 11 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2546](https://github.com/utkarshdalal/GameNative/pull/2546) “Add Proton 11.0-3 to the component manifest” · closed 1 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2525](https://github.com/utkarshdalal/GameNative/pull/2525) “feat: raise vm.max\_map\_count on Retroid & AYN devices to support large game” · closed 29 Nov 2026 · matches memory, d3d12-arm, "vkd3d", "D3D12"
 - [#2498](https://github.com/utkarshdalal/GameNative/pull/2498) “Gamescope: the cursor follows the show-cursor setting” · open 24 Nov 2026 · matches "Gamescope"
 - [#2475](https://github.com/utkarshdalal/GameNative/pull/2475) “fix: gamescope issues in 1.4.1 (lsfg fps limit)” · closed 20 Nov 2026 · matches frame-cap, "Gamescope"
 
-## Commits that match our words (38 commits in the window)
+## Commits that match our words (50 commits in the window)
 
+- [aecdfb8f9eb8](https://github.com/utkarshdalal/GameNative/commit/aecdfb8f9eb8f541fe028e796e706e1e4a35b4d0) “DX wrapper: one DXVK + VKD3D entry (#2630)” · 20 Dec 2026 · matches "vkd3d"
+- [02f37538362c](https://github.com/utkarshdalal/GameNative/commit/02f37538362c59926e2a4d408c4810ab107fdf3d) “Rockstar helper version from the download server (#2641)” · 19 Dec 2026 · matches "Rockstar"
+- [3f1eaf6c4d3c](https://github.com/utkarshdalal/GameNative/commit/3f1eaf6c4d3c828266fa1955563a0cde4702b7de) “Add Proton 11.0-3 ARM64ec (5) to the component manifest (#2638)” · 19 Dec 2026 · matches windows-arm, "arm64ec"
 - [9b4ea3a16bce](https://github.com/utkarshdalal/GameNative/commit/9b4ea3a16bceee345d20036cd366a92455008a47) “A vkd3d container with an old DXVK loads the default DXVK (#2633)” · 19 Dec 2026 · matches "vkd3d"
 - [ebfc85ecb85c](https://github.com/utkarshdalal/GameNative/commit/ebfc85ecb85c26d7116757ff67c9b782d61be40c) “DXVK 3.2.1, VKD3D 3.2 and Turnip v27.0.0-R4 defaults (#2631)” · 19 Dec 2026 · matches "vkd3d"
 - [2ff40e1829e9](https://github.com/utkarshdalal/GameNative/commit/2ff40e1829e9002b90af8fc2a211ec580a62446d) “VKD3D 3.2 ARM64EC build on ARM64EC Proton; Turnip v27.0.0-R4 and Gen8 V41 in the manifest, V41 default on Adreno 83x (#2628)” · 18 Dec 2026 · matches windows-arm, "vkd3d", "arm64ec"

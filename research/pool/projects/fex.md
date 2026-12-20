@@ -57,7 +57,6 @@
 - [#6154](https://github.com/FEX-Emu/FEX/pull/6154) “Wow64: Implement fault-free synchronous signals” · 23 Nov 2026 · matches "arm64ec"
 - [#6148](https://github.com/FEX-Emu/FEX/pull/6148) “FEXMingwTests: Adds AVX fault test” · 21 Nov 2026 · matches windows-arm, "arm64ec", "AVX"
 - [#6147](https://github.com/FEX-Emu/FEX/pull/6147) “WOW64: Enable AVX support” · 21 Nov 2026 · matches "AVX"
-- [#6143](https://github.com/FEX-Emu/FEX/pull/6143) “FEXGetConfig: Use new LSE2Size field to see unaligned granulrity” · 20 Nov 2026 · matches adreno-830, "Oryon"
 
 ## Issues and pull requests that match our questions
 
