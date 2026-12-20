@@ -7774,105 +7774,123 @@
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:46",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no source cell",
-    "no link named"
-   ]
+   "notes": []
+  },
+  {
+   "id": "PMD32",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMD33",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": []
   },
   {
    "id": "PML1",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "PML2",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "PML3",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:54",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML4",
+   "id": "PML2",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:55",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML5",
+   "id": "PML3",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:56",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML6",
+   "id": "PML4",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:57",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML7",
+   "id": "PML5",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:58",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PML8",
+   "id": "PML6",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:59",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
+   "id": "PML7",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PML8",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PML9",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PMO1",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:65",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "PMO2",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:66",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "PMO3",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:67",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "PMO4",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:68",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PMO5",
+   "id": "PMO2",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:69",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "PMO6",
+   "id": "PMO3",
    "where": "chain-inbox/2026-12-18-pace-monitors/README.md:70",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO4",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:71",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO5",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:72",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO6",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:73",
    "ok": true,
    "problems": [],
    "notes": [
@@ -7881,14 +7899,21 @@
   },
   {
    "id": "PMO7",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:71",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:74",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "PMO8",
-   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:72",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:75",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO9",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:76",
    "ok": true,
    "problems": [],
    "notes": []
