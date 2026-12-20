@@ -1,0 +1,152 @@
+From 697793041574f63d1250f46dd2ca178d0649f6d5 Mon Sep 17 00:00:00 2001
+From: F7 fps <noreply@anthropic.com>
+Date: Sun, 20 Dec 2026 23:20:40 +0000
+Subject: [PATCH] f7mesh, mesh_emu: LARP_F7_MESH_ONEPASS's and
+ LARP_F7_MESH_SCANLESS's programs now compile with Microsoft's D3DCompile,
+ which the phone uses: the item's count reaches the group through group memory
+ and a barrier before any barrier depends on it; a compaction program that
+ does not compile logs the compiler's words (F7)
+
+On the phone (20 Dec, f7.47) both programs failed to be made ("could not
+be made"), so neither switch has run. Microsoft's fxc (Windows SDK
+10.0.22000, cs_5_1, under Wine) gives the reasons: the one-pass loop's
+bound came straight from the header word of the writable buffer (X3663,
+a barrier in varying flow control), and the summed pass returned early on
+it before its barriers (X4026). One thread now reads the count into group
+memory, and every thread takes it after the first barrier; fxc accepts
+both programs, and the three passes, the header pass and the ordered pass
+as before. Same indices, order and count (lavapipe against the passes,
+host Turnip: 1,341 instructions, 16 waves, no spills).
+---
+ crates/larp-gpu/src/f7mesh.rs   | 30 ++++++++++++++++++++++++++----
+ crates/larp-gpu/src/mesh_emu.rs | 23 ++++++++++++++++++++---
+ 2 files changed, 46 insertions(+), 7 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7mesh.rs b/crates/larp-gpu/src/f7mesh.rs
+index 740c180..7ca386a 100644
+--- a/crates/larp-gpu/src/f7mesh.rs
++++ b/crates/larp-gpu/src/f7mesh.rs
+@@ -694,9 +694,11 @@ void main(uint3 gid : SV_GroupID, uint3 gtid : SV_GroupThreadID) {
+ /// draw's index count, as the scan did (the header pass left it 0, so an
+ /// item with no block draws nothing). `blocks` is the scan's: the declared
+ /// primitives' blocks, at most `max_blocks`; a group past it does nothing,
+-/// as the whole group returns before its first barrier.
++/// as the whole group returns after its first barrier, which hands it
++/// `blocks` (see [`ONEPASS_MAIN`] on why through group memory).
+ pub(crate) const WRITE_SUMMED_MAIN: &str = r#"
+ groupshared uint sh_sum[128];
++groupshared uint sh_blocks;
+ 
+ uint block_live4(uint4 m) {
+     return popc(m.x) + popc(m.y) + popc(m.z) + popc(m.w);
+@@ -706,7 +708,12 @@ uint block_live4(uint4 m) {
+ void main(uint3 gid : SV_GroupID, uint3 gtid : SV_GroupThreadID) {
+     uint tid = gtid.x;
+     uint block = gid.x;
+-    uint blocks = min((declared() + 127u) / 128u, max_blocks);
++    // Microsoft's compiler refuses a barrier under flow control that
++    // depends on a value read from a writable buffer (X4026) unless that
++    // value goes through group memory and a barrier first.
++    if (tid == 0u) sh_blocks = min((declared() + 127u) / 128u, max_blocks);
++    GroupMemoryBarrierWithGroupSync();
++    uint blocks = sh_blocks;
+     if (block >= blocks) return;
+     uint sum = 0u;
+     for (uint j = tid; j < block; j += 128u) {
+@@ -773,14 +780,20 @@ pub(crate) const ONEPASS_CONSTANTS: u32 = 14;
+ /// `max_blocks` and `max_indices` bound it as they bound the passes.
+ pub(crate) const ONEPASS_MAIN: &str = r#"
+ groupshared uint sh_words[96];
++groupshared uint sh_total;
+ 
+ [numthreads(1024, 1, 1)]
+ void main(uint3 gtid : SV_GroupThreadID) {
+     uint tid = gtid.x;
+-    uint total = declared();
+-    uint limit = min(total, max_blocks * 128u);
++    // The rounds' bound reaches every thread through group memory and the
++    // first barrier: Microsoft's compiler refuses a barrier in a loop whose
++    // bound comes straight from a writable buffer (X3663), and that is the
++    // indirect item's declared count, in the header.
+     if (tid < 32u) sh_words[tid] = 0u;
++    if (tid == 0u) sh_total = declared();
+     GroupMemoryBarrierWithGroupSync();
++    uint total = sh_total;
++    uint limit = min(total, max_blocks * 128u);
+     uint base = 0u;
+     uint set = 0u;
+     for (uint first = 0u; first < limit; first += 1024u) {
+@@ -1118,6 +1131,11 @@ mod tests {
+         for missing in ["Interlocked", "countbits", "Wave", "start_offset"] {
+             assert!(!WRITE_SUMMED_MAIN.contains(missing), "{missing}");
+         }
++        // Microsoft's compiler (the phone's D3DCompile) refuses a barrier
++        // after an early return on a count read from the writable header
++        // (X4026): the count reaches the group through group memory.
++        assert_eq!(WRITE_SUMMED_MAIN.matches("declared()").count(), 1);
++        assert!(WRITE_SUMMED_MAIN.contains("if (tid == 0u) sh_blocks = min((declared() + 127u) / 128u, max_blocks);\n    GroupMemoryBarrierWithGroupSync();\n    uint blocks = sh_blocks;"));
+     }
+ 
+     #[test]
+@@ -1177,6 +1195,10 @@ mod tests {
+         assert_eq!(ONEPASS_THREADS, 1024);
+         // One barrier before the rounds and one a round.
+         assert_eq!(ONEPASS_MAIN.matches("GroupMemoryBarrierWithGroupSync").count(), 2);
++        // The rounds' bound comes through group memory and the first
++        // barrier, never straight from the header (X3663 on the phone).
++        assert_eq!(ONEPASS_MAIN.matches("declared()").count(), 1);
++        assert!(ONEPASS_MAIN.contains("if (tid == 0u) sh_total = declared();\n    GroupMemoryBarrierWithGroupSync();\n    uint total = sh_total;"));
+         // The cbuffer's words: the eleven of COMMON and three more.
+         let cb = src.split("cbuffer F7Args : register(b0) {").nth(1).unwrap().split("};").next().unwrap();
+         assert_eq!(cb.matches(';').count() as u32, ONEPASS_CONSTANTS);
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 42f623b..7f97546 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -76,6 +76,7 @@ pub(crate) fn report(frames: f64) {
+ }
+ 
+ use windows::Win32::Graphics::Direct3D::Fxc::D3DCompile;
++use windows::Win32::Graphics::Direct3D::ID3DBlob;
+ use windows::Win32::Graphics::Direct3D12::*;
+ use windows::core::s;
+ 
+@@ -2924,8 +2925,9 @@ fn create_compact_pipeline(
+     };
+     let root: ID3D12RootSignature = unsafe { device.CreateRootSignature(0, sig_slice) }.ok()?;
+     let mut code = None;
+-    let mut compile_err = None;
+-    unsafe {
++    let mut compile_err: Option<ID3DBlob> = None;
++    // SAFETY: the source and names live through the call; out pointers ours.
++    let compiled = unsafe {
+         D3DCompile(
+             source.as_ptr().cast(),
+             source.len(),
+@@ -2939,7 +2941,22 @@ fn create_compact_pipeline(
+             &mut code,
+             Some(&mut compile_err),
+         )
+-        .ok()?;
++    };
++    if compiled.is_err() {
++        // The compiler's own words, so a refused program says why (f7.38's
++        // one-pass and summed programs failed on the phone with none).
++        let text = compile_err.map(|errors| {
++            // SAFETY: the blob's own bytes.
++            let bytes = unsafe {
++                std::slice::from_raw_parts(errors.GetBufferPointer().cast::<u8>(), errors.GetBufferSize())
++            };
++            String::from_utf8_lossy(bytes).trim_end_matches('\0').trim().to_owned()
++        });
++        tracing::warn!(
++            "mesh emulation: a compaction program did not compile: {}",
++            text.as_deref().unwrap_or("(the compiler gave no message)")
++        );
++        return None;
+     }
+     let code = code?;
+     let pso_desc = D3D12_COMPUTE_PIPELINE_STATE_DESC {
+-- 
+2.43.0
+
