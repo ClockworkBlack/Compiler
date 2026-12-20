@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-20T23:35Z",
+ "updated": "2026-12-20T23:55Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -225,6 +225,22 @@
    "expect": "E (ONEPASS) cuts world compaction ms by half or more; F (ONEPASS+INDEXED) cuts drawing ms too, culled triangles still removed; wrong for E if compaction ms do not fall (each one-group dispatch then runs alone). B (SCANLESS) about a third; D (compaction off) loses on drawing (world live share 59.6 %)",
    "updated": "2026-12-20T23:35Z",
    "next": "20 Dec: the 22:33 run (f7.47) logged that the one-pass and two-pass programs could not be made, so ONEPASS and SCANLESS have never run and that run's 43.1 ms compaction is the old passes (PMD31). Patch 0101 fixes both, checked with Microsoft's fxc; merged by the runner as f7.49 (f7.48 plus 0101 only, CI run 165). Then arm E's first real run: LARP_F7_MESH_ONEPASS=1 on f7.49 or later, the log must NOT say 'could not be made' and the per-frame one-pass line must show items > 0; then F (+INDEXED), judged on settled world windows."
+  },
+  {
+   "id": "pace.knowledge-gaps",
+   "kind": "learn",
+   "status": "ready",
+   "owner": "fps",
+   "title": "What we know of the game and what is missing, audited over the whole private workbench (all branches merged into the fps branch there): nearly every program created so far is held, few are understood, no whole frame is held in order, the CPU side is unread, every run is the opening spot. The ordered list of what to get is PMO9",
+   "evidence": [
+    "PMD32",
+    "PMD33",
+    "PML9",
+    "PMO9"
+   ],
+   "expect": "A capture of one whole world frame shows a few hundred distinct passes over about 4,000 commands, under 100 of them holding 90 % of the time, and makes most heavy programs' inputs nameable; a tour run adds several thousand programs. Wrong if the capture stops the frame from finishing",
+   "updated": "2026-12-20T23:55Z",
+   "next": "Proposals, each the owning session's and the owner's call: runner: frame capture of every pass with reads, writes, time and a resource table; a pipeline-state list; a no-code list of the programs in the game's 187 containers; one line per game thread at start. driver: the named dump of the 40 heaviest world programs. mods: the script extender's first run. owner: upload the two capture files in Download/F7/framegraph and the runner patch's folder of replaced programs. fps, at the desk: reading cards for the 30 programs that carry the world's time"
   }
  ]
 }

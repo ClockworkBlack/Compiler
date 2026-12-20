@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 18 Dec: monitors, logs and switches for steady frame pacing (GTA VI)
-- **Labels used:** [F7] [other] [doc] [inferred]
+- **Labels used:** [F7] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
