@@ -1,6 +1,6 @@
-From 153246fbb24d931f2707faa8a2320b360b1bcaf0 Mon Sep 17 00:00:00 2001
+From 3418fd3c6ef874f87319fd0ce31710d14bca6af8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Sun, 20 Dec 2026 23:14:51 +0000
+Date: Sun, 20 Dec 2026 23:19:11 +0000
 Subject: [PATCH] f7.48: a marker lever, phase counts, one record frame, record
  writers
 
@@ -19,6 +19,8 @@ Subject: [PATCH] f7.48: a marker lever, phase counts, one record frame, record
 - LARP_F7_RECORD_WRITERS=1 (with LARP_F7_BIND_VA): every program's
   unordered buffer views kept at its last bind; at a named program's
   indirect execution the newest bind over its record or count is named.
+- A named program's first look says the lane count its host program
+  asks the driver for (PSV0 WaveSize), with its console group.
 
 Runtime only: no translation, pipeline, cache or warm manifest change.
 ---
@@ -29,8 +31,8 @@ Runtime only: no translation, pipeline, cache or warm manifest change.
  crates/larp-gpu/src/f7clear.rs       | 237 ++++++++++++++++++++++++++-
  crates/larp-gpu/src/f7clear/pure.rs  |  54 ++++++
  crates/larp-gpu/src/f7phases.rs      |  17 +-
- crates/larp-gpu/src/f7programs.rs    |  50 +++++-
- 8 files changed, 587 insertions(+), 13 deletions(-)
+ crates/larp-gpu/src/f7programs.rs    |  77 ++++++++-
+ 8 files changed, 614 insertions(+), 13 deletions(-)
 
 diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
 index 94f6a83..0080a9f 100644
@@ -815,10 +817,10 @@ index b58be4d..9525a99 100644
          assert!(parse(Some(";")).is_err());
      }
 diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
-index 897f15d..07a005c 100644
+index 897f15d..fd6144f 100644
 --- a/crates/larp-gpu/src/f7programs.rs
 +++ b/crates/larp-gpu/src/f7programs.rs
-@@ -219,14 +219,35 @@ fn frame_records() -> bool {
+@@ -219,14 +219,58 @@ fn frame_records() -> bool {
          let on = matches!(variable("LARP_F7_PROGRAM_RECORDS").as_deref().map(str::trim), Some("frame" | "1"));
          if on {
              tracing::info!(
@@ -854,10 +856,33 @@ index 897f15d..07a005c 100644
 +    }
 +}
 +
++/// F7 (f7.48): a named program's host program's wave size as its `PSV0` gives it to the driver
++/// (min = max = N where the translation requires N lanes, else 0 and the greatest: the driver's
++/// choice), with the console's: said once a program, at its first look.
++fn say_wave(stage: &Stage, hash: u64) {
++    use larp_shader::{Container, FourCC};
++    let Some(bytes) = stage.shader.dxil_bytes(stage.quad, stage.fallback) else { return };
++    let Ok(c) = Container::parse(&bytes) else { return };
++    let Some(psv) = c.part(FourCC::PSV0) else { return };
++    let word = |at: usize| psv.data.get(at..at + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
++    let (Some(min), Some(max)) = (word(4 + 16), word(4 + 20)) else { return };
++    let asked = if min == max && min != 0 {
++        format!("requires {min} lanes (WaveSize {min})")
++    } else {
++        "asks no lane count (WaveSize none: the driver's choice)".to_owned()
++    };
++    tracing::info!(
++        "program info (LARP_F7_PROGRAM_INFO): {} {hash:016x}: the host program {asked}; console group {:?} \
++         (f7.48)",
++        stage.shader.stage,
++        stage.translated().threads,
++    );
++}
++
  /// F7 (f7.15 views): the bytes a views read-back copies of each view, its
  /// first four words, each view at its place times these in the buffer.
  const VIEW_BYTES: u64 = 16;
-@@ -2236,7 +2257,19 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+@@ -2236,7 +2280,19 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
          seen.dispatches += 1;
          let now = Instant::now();
          let indirect = matches!(asked, Some(Asked::Indirect { .. }));
@@ -878,7 +903,18 @@ index 897f15d..07a005c 100644
              // F7 (f7.46): the look's frame's further indirect dispatches, each read back too.
              let order = seen.look_order;
              if indirect
-@@ -2546,14 +2579,19 @@ pub(crate) fn records_landed(backs: Vec<RecordBack>) {
+@@ -2265,6 +2321,10 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+         (seen.dispatches, seen.container.clone())
+     };
+     let first = made.is_none();
++    // F7 (f7.48): at the first look, the lane count the host program asks the driver for.
++    if first {
++        say_wave(stage, hash);
++    }
+     let (names, code, container) =
+         made.unwrap_or_else(|| container_facts(stage.shader.container(), stage.shader.stage));
+     let kept = first.then(|| (names.clone(), code.clone(), container.clone()));
+@@ -2546,14 +2606,19 @@ pub(crate) fn records_landed(backs: Vec<RecordBack>) {
              let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
              let Some(seen) = all.iter_mut().find(|s| s.hash == back.hash) else { continue };
              let said = &mut seen.back_said[usize::from(back.order)];
