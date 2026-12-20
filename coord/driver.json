@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T21:25Z",
+ "updated": "2026-12-20T23:03Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -901,30 +901,104 @@
   {
    "id": "speckle.e5-selftest",
    "kind": "build",
-   "status": "testing",
+   "status": "confirmed",
    "owner": "runner",
    "title": "A start self-test: known shared-exponent words (zero exponent, exponents 1, 15 and 31, largest mantissas, one channel at a time) written through an R32_UINT view and read back through the E5B9G9R9 view by load and sample, compared with the exact decode per channel; and the 32-bit float/uint probe split by load, store and atomic; plus a read of the G-buffer resolve tiles' indirect group counts (empty class or zero groups, MRD151)",
    "evidence": [
     "MRD148",
     "MRD151",
-    "MRL96"
+    "MRL96",
+    "MRD154",
+    "MRD155",
+    "MRL97"
    ],
    "expect": "Matches (the format is standard in Turnip's table and the cast size-compatible): the shared-exponent path is out. Wrong decode in any channel: the cause of the per-channel patches is found",
-   "updated": "2026-12-20T20:50Z"
+   "updated": "2026-12-20T23:03Z",
+   "next": "Ran in the 22:33 UTC run of 20 Dec (f7.47): every probe count 8 of 8 exact, so the shared-exponent decode and the 32-bit view casts are out (MRD154, MRL97). The record read-back works too: classes 1 to 7 of the G-buffer resolve read 0 groups in all ten records read (MRD155)"
   },
   {
    "id": "speckle.clear-haze-targets",
    "kind": "run",
-   "status": "ready",
+   "status": "done",
    "owner": "owner",
    "title": "Runner f7.47 (release run 157, vodka-legacy.exe 31,755,264 bytes, SHA-256 cad08c892191dac4a6ffa231517b8db24cffabdde228265e0618f9821f6cd357; runtime-only, no warm-up; it skips our clear where the title clears a followed texture itself), profile clear-haze: narrow-twins with FLOAT_TWINS=1, FORMAT_PROBE=safe, CLEAR_AT=731a39171b568298:r1+96,r1+88 (sheet Codebreakers b92bad34), phases compact+clear:40 / compact:40 eight times then the mesh levers, the tile classes in PROGRAM_INFO with PROGRAM_RECORDS=frame; a cool, unplugged start over 50 %, 4 to 5 min standing still, screenshots of the cell, the door streaks, the fence haze and one wet surface in both kinds of phase",
    "evidence": [
     "MRL96",
-    "MRD150"
+    "MRD150",
+    "MRD152",
+    "MRD154",
+    "MRD155",
+    "MRD156",
+    "MRD157",
+    "MRD158",
+    "MRL97",
+    "MRL98",
+    "MRL99"
    ],
    "expect": "The patches thin out in the clear phases if they come from texels the title never writes; wrong if the pictures match",
-   "updated": "2026-12-20T21:25Z",
-   "order": 1
+   "updated": "2026-12-20T23:03Z",
+   "order": 1,
+   "next": "Ran 22:33 UTC 20 Dec on f7.47 (cool start, but on the charger at 5 %; thermal 3 from 123 s; about 3 fps in the world; no crash; no screenshots uploaded). Format probe exact on every count: the shared-exponent path is out (MRD154, MRL97). The title clears the motion target itself to -10000 each frame, so that half is answered and our clear of r1+88 comes out (MRD156, MRL98). The scene colour is never cleared whole by the title; its material-mask pass zeroes part and leaves the rest, the bright texels among them (MRD157). Our clear fell at a different point of the frame each time, so the counts decide nothing (MRD158, MRL99). Next: the phase pictures from the phone (speckle.phase-pictures), the marker lever (speckle.mask-marker) and the tile classes (speckle.tile-classes)"
+  },
+  {
+   "id": "speckle.phase-pictures",
+   "kind": "learn",
+   "status": "ready",
+   "owner": "owner",
+   "title": "Upload the runner's own phase pictures of the 22:33 UTC run: on the phone, Files › Downloads › F7 › phases (one picture for the middle of each phase); no new run",
+   "evidence": [
+    "MRD152",
+    "MRD158",
+    "MRO45"
+   ],
+   "expect": "Phases 1 and 3 (clear) against 2 and 4 (plain): holes or missing parts in the clear phases would confirm the wipe landed after passes had drawn; the speckle itself is expected to look the same",
+   "updated": "2026-12-20T23:03Z"
+  },
+  {
+   "id": "speckle.mask-marker",
+   "kind": "build",
+   "status": "open",
+   "owner": "runner",
+   "title": "A marker lever: fill a named unordered-access texture of a named program with a marker value in the same list right before that program's dispatch (not at the frame's first bind), in the phases that name it, with a count line a phase; the census counts texels equal to the marker at its later points of the same frame. First use: the scene colour at the material-mask pass f0c91b4d2578f5bf r1+56. Drop r1+88 from the clear (the title clears it itself)",
+   "evidence": [
+    "MRD157",
+    "MRD158",
+    "MRL99",
+    "MRO43"
+   ],
+   "expect": "Marker texels remain before the haze pass in every marked frame, in patches that match the speckle, if texels no pass writes carry light from frame to frame; none remain if every texel is redrawn, and then some pass makes the bright texels anew each frame and the census between the mask pass and the haze pass names it",
+   "updated": "2026-12-20T23:03Z"
+  },
+  {
+   "id": "speckle.tile-classes",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "any",
+   "title": "Seven of the eight tile classes of the G-buffer resolve run no work on the phone (0 groups in all ten records read; class 0 ran 115 to 2,061); if they should not be empty, their texels get no G-buffer data and are lit from stale planes. The counts are made on the card by a pass the log does not name",
+   "evidence": [
+    "MRD155",
+    "MRD150",
+    "MRL100",
+    "MRO44"
+   ],
+   "expect": "If the classes are material kinds, several are non-zero in a street scene with a person and vehicles, and the zeros point at the counting pass (its inputs or its translation; if a wave operation counts them, speckle.wave32 comes back up). Wrong if they are rare features that such a scene need not hold",
+   "next": "gpu: name from the programs' code the pass that writes the eight records and what the classes stand for. runner: log all eight records of both dispatches in one frame, a few frames a phase",
+   "updated": "2026-12-20T23:03Z"
+  },
+  {
+   "id": "memory.stream-size",
+   "kind": "learn",
+   "status": "open",
+   "owner": "any",
+   "title": "With VKD3D_F7_CMD_RECYCLE=8 and LARP_F7_ALLOC_KEEP=8 the live command buffers stay level (2,106 to 2,737) but Turnip's command streams still grew from 124 to 408 MB in two minutes of the world: the buffers get larger, not more",
+   "evidence": [
+    "MRD153",
+    "MRL101",
+    "MRD87",
+    "MRL58"
+   ],
+   "expect": "A run of the same length without the colour census, the card times and the record read-back shows whether those layers' own lists are the growth; if it stays, stream buffers kept past a reset come back larger each time and the cap needs a size limit too",
+   "updated": "2026-12-20T23:03Z"
   }
  ]
 }
