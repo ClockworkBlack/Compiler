@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T00:05Z",
+ "updated": "2026-12-20T00:52Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -857,6 +857,21 @@
    ],
    "expect": "The census before the heat haze names the last writer of its colour target; if the over-256 texels are already there before it runs, they are older content from that writer and the haze leaves them in place; if they appear only after, its guard is failing. The frame graph names the first pass to write a bright value. Wrong if neither look shows the over-256 texels",
    "next": "First start 23:29Z crashed before the world, a title-code null read at the offset that crashed on 18 Dec 00:09 (MRD147); nothing f7.42 adds ran. Owner reruns from a cool start; if it crashes again at that offset, try the vector-TSO run before more census runs"
+  },
+  {
+   "id": "speckle.narrow-twins",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 1,
+   "title": "Runner f7.45 (dispatch run 153, 31,654,912 bytes, SHA-256 27832f2e920be2dee47b58aa9e3be614e7153b746f6197958030fb097e1d5b4a; runtime-only, no warm-up), profile narrow-twins = census-haze2 with LARP_F7_FLOAT_TWINS=narrow, a plan of eight pairs compact+narrow:40 / compact:40 then a 10 s phase naming onepass, scanless and indexed, and ten census names (Codebreakers be1ad6e1, checked); stand still at one spot 4 to 5 min",
+   "evidence": [
+    "MRD148",
+    "MRL93",
+    "MRL94"
+   ],
+   "expect": "The narrow probe line says what this driver returns for an R8G8B8A8_UINT view read as float; the scene colour's peak is far lower in the compact+narrow phases than in the compact ones (thousands toward tens), the phase pictures show the blotches fading; each census row names the pass writing the bright and broken texels. Wrong if the peak and the pictures match between phases: then the sample is not converted here and the next suspects are the motion vectors' Inf and the light-statistics buffer",
+   "next": "Sent to the owner 00:52 (the exe was sent earlier by the runner). The first plan (narrow:40;base:40) would have let four mesh paths draw at once; fixed to name them, and the sheet script now checks every profile for it"
   }
  ]
 }
