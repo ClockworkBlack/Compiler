@@ -1,0 +1,905 @@
+From 153246fbb24d931f2707faa8a2320b360b1bcaf0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 20 Dec 2026 23:14:51 +0000
+Subject: [PATCH] f7.48: a marker lever, phase counts, one record frame, record
+ writers
+
+- LARP_F7_MARK_AT (phase lever mark): the textures a named compute
+  program binds for unordered access at named places are filled with a
+  marker (64, 0, 64, 0.3125) in the same list right before the program's
+  first dispatch of each frame; float views of four channels only.
+- The colour census counts the texels that hold the marker exactly at
+  each of its points and says the count while the variable is set.
+- The clear and the marker each say one count line at every phase's end:
+  done, left out (the title's own clear first, a later dispatch in the
+  frame) and why.
+- LARP_F7_PROGRAM_RECORDS=frame: every 10 s one frame is chosen and
+  every named program is looked at in that same frame, each indirect
+  dispatch's record read back and said, changed or not, with the phase.
+- LARP_F7_RECORD_WRITERS=1 (with LARP_F7_BIND_VA): every program's
+  unordered buffer views kept at its last bind; at a named program's
+  indirect execution the newest bind over its record or count is named.
+
+Runtime only: no translation, pipeline, cache or warm manifest change.
+---
+ crates/larp-gpu/src/draw.rs          |  41 +++++
+ crates/larp-gpu/src/f7bindva.rs      | 160 ++++++++++++++++++
+ crates/larp-gpu/src/f7census.rs      |  18 +-
+ crates/larp-gpu/src/f7census/pure.rs |  23 +++
+ crates/larp-gpu/src/f7clear.rs       | 237 ++++++++++++++++++++++++++-
+ crates/larp-gpu/src/f7clear/pure.rs  |  54 ++++++
+ crates/larp-gpu/src/f7phases.rs      |  17 +-
+ crates/larp-gpu/src/f7programs.rs    |  50 +++++-
+ 8 files changed, 587 insertions(+), 13 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 94f6a83..0080a9f 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5584,6 +5584,11 @@ impl State {
+         if crate::f7clear::on() {
+             self.f7_clear(list, p, true);
+         }
++        // F7 (f7.48 marker): a named program's outputs filled with the marker right before its
++        // first dispatch of the frame (after the census's reading before it).
++        if crate::f7clear::mark_on() {
++            self.f7_mark(list, p);
++        }
+         if let Some(w) = &mut who {
+             w.ran();
+         }
+@@ -6003,6 +6008,39 @@ impl State {
+         }
+     }
+ 
++    /// F7 (f7.48 marker, `LARP_F7_MARK_AT`): before a dispatch of `p`, where its program is named
++    /// and this is its first dispatch of the frame in a phase that marks, the textures at the named
++    /// places filled with the marker, then one barrier for unordered access.
++    fn f7_mark(&mut self, list: &HostList, p: &HostPipeline) {
++        let Some(stage) = p.stages.first() else { return };
++        let Some((hash, places)) = crate::f7clear::mark_places_of(stage) else { return };
++        if !crate::f7clear::mark_due(hash) {
++            return;
++        }
++        let (_, _, images) = self.f7_census_views(stage, true, ResourceType::Uav, true);
++        let name = crate::f7census::program_name(stage).unwrap_or_else(|| stage.shader.hash.clone());
++        let mut marked = false;
++        for &(slot, dword) in places {
++            let binding = format!("UAV r{slot}+{dword}");
++            let Some(image) = images.iter().find(|i| i.binding == binding) else {
++                crate::f7clear::not_marked(&binding, "no view of a 2D one-sample texture bound there that the host heap holds (or a buffer view)");
++                continue;
++            };
++            let Some(format) = image.format else {
++                crate::f7clear::not_marked(&binding, "the format of the host view bound there is not known");
++                continue;
++            };
++            let Some(host) = crate::resource::host_copy_made(image.resource as This) else {
++                crate::f7clear::not_marked(&binding, "its texture has no host copy");
++                continue;
++            };
++            marked |= crate::f7clear::mark_unordered(list, &binding, &name, &host.texture, format, image.mip, image.handle);
++        }
++        if marked {
++            crate::f7clear::barrier(list);
++        }
++    }
++
+     /// F7 (f7.45 colour census, `LARP_F7_COLOUR_CENSUS_AT`): before the bind of a draw of `p`, the
+     /// render targets it binds that the census looks at: all of them where its pixel program is a
+     /// named one, and those the last draw left where that draw's was ([`State::f7_after`]); each
+@@ -10663,6 +10701,9 @@ impl State {
+         if exec_kind == DISPATCH && crate::f7clear::on() {
+             self.f7_clear(list, p, true);
+         }
++        if exec_kind == DISPATCH && crate::f7clear::mark_on() {
++            self.f7_mark(list, p);
++        }
+         // F7 (f7.21 bind VA, `LARP_F7_BIND_VA`, off unless set): the host addresses this
+         // execution reads its record and count at, for a named program's or one a named
+         // program's unordered view covers (`crate::f7bindva`). Log only; off, one read.
+diff --git a/crates/larp-gpu/src/f7bindva.rs b/crates/larp-gpu/src/f7bindva.rs
+index 2304660..46fe61a 100644
+--- a/crates/larp-gpu/src/f7bindva.rs
++++ b/crates/larp-gpu/src/f7bindva.rs
+@@ -377,6 +377,10 @@ fn say(said: &mut pure::F721Said, identity: (u64, u8, u32, u64), line: &str) {
+ /// if it is a named program's, each of its views whose binding changed.
+ pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+     use larp_shader::{ResourceType, RootType};
++    // F7 (f7.48 record writers): every program's unordered views, kept for the lookup.
++    if writers_on() {
++        note_uavs(stage, root);
++    }
+     if !named(stage) {
+         return;
+     }
+@@ -471,10 +475,166 @@ pub(crate) fn indirect_wanted(stages: &[Stage], record: u64, len: u64, count: Op
+             ranges.meets(at, at.saturating_add(4), &mut fed);
+         }
+     }
++    // F7 (f7.48 record writers): the program whose last bind held an unordered view over the
++    // record, among every program's.
++    if writers_on()
++        && let Some(at) = named_stage
++    {
++        writer_of_record(&stages[at], record, len.max(1), count);
++    }
+     let stage = named_stage.or((fed.n > 0).then_some(0))?;
+     (stage < stages.len()).then_some(Wanted { stage, fed })
+ }
+ 
++// ---- F7 (f7.48 record writers, `LARP_F7_RECORD_WRITERS=1`, with `LARP_F7_BIND_VA`) ----
++//
++// Every program's unordered buffer views at its last bind (title addresses), with a bind
++// number, so that at a named program's indirect execution the program whose last bind held an
++// unordered view over the record (or the count) can be named, the most recent first: the pass
++// that most likely wrote it. By view, not proof of a write; in the order binds are translated
++// (on several threads), not the order the card runs them; a record written by a copy, by the
++// layer itself or through a view the program's used list does not hold shows no writer.
++
++/// Shards of the store, by program hash.
++const WRITER_SHARDS: usize = 8;
++/// Places kept in a shard before it is emptied.
++const WRITER_PLACES: usize = 4096;
++
++type Places = std::collections::HashMap<(u64, u8, u32), (u64, u64, u64)>;
++static WRITERS: [Mutex<Option<Places>>; WRITER_SHARDS] = [const { Mutex::new(None) }; WRITER_SHARDS];
++static BIND_SEQ: AtomicU64 = AtomicU64::new(0);
++/// Each program's name, by hash, once seen.
++static WRITER_NAMES: Mutex<Option<std::collections::HashMap<u64, String>>> = Mutex::new(None);
++/// (named program, writer, record or count) said already.
++static WRITER_SAID: Mutex<Vec<(u64, u64, bool)>> = Mutex::new(Vec::new());
++
++/// Whether `LARP_F7_RECORD_WRITERS=1` is set, with bind VA on (read once).
++fn writers_on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = on() && matches!(std::env::var("LARP_F7_RECORD_WRITERS").ok().as_deref().map(str::trim), Some("1"));
++        if on {
++            tracing::info!(
++                "bind VA (LARP_F7_RECORD_WRITERS, f7.48): every program's unordered buffer views are kept at its last \
++                 bind; at a named program's indirect execution the program whose last bind held one over the record \
++                 or the count is named, once a pair (by view, not proof of a write; in the order binds are translated)"
++            );
++        }
++        on
++    })
++}
++
++/// A stage's unordered buffer views as bound now, kept under its program (a place with no buffer
++/// view there is taken away).
++fn note_uavs(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
++    use larp_shader::{ResourceType, RootType};
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return };
++    let t = stage.translated();
++    let mut first = true;
++    for u in t.used.iter().filter(|u| u.kind == ResourceType::Uav) {
++        let (dword, range) = match (u.root, root(u.slot)) {
++            (RootType::Table, RootArg::Table(table)) => {
++                let dword = u.table_offset_dwords;
++                let range = crate::descriptor::view(table + u64::from(dword) * 4)
++                    .and_then(|view| crate::descriptor::host::buffer_range(&view))
++                    .map(|(at, len)| (at, at.saturating_add(len)));
++                (dword, range)
++            }
++            (_, RootArg::View(at, size)) => (u32::MAX, Some((at, if size == 0 { u64::MAX } else { at.saturating_add(size) }))),
++            (RootType::Table, _) => continue,
++            _ => (u32::MAX, None),
++        };
++        let mut shard = WRITERS[(hash as usize) % WRITER_SHARDS].lock().unwrap_or_else(|e| e.into_inner());
++        let places = shard.get_or_insert_with(Places::new);
++        match range {
++            Some((at, end)) if at != 0 => {
++                if places.len() >= WRITER_PLACES {
++                    places.clear();
++                }
++                places.insert((hash, u.slot, dword), (at, end, BIND_SEQ.fetch_add(1, Relaxed)));
++                if first {
++                    first = false;
++                    let mut names = WRITER_NAMES.lock().unwrap_or_else(|e| e.into_inner());
++                    names.get_or_insert_with(Default::default).entry(hash).or_insert_with(|| {
++                        crate::f7programs::program_name(stage.shader.container(), stage.shader.stage).unwrap_or_default()
++                    });
++                }
++            }
++            _ => {
++                places.remove(&(hash, u.slot, dword));
++            }
++        }
++    }
++}
++
++/// The newest bind of any program whose unordered view covers `[at, end)`: its hash and place,
++/// and how many other programs' views cover it.
++fn newest_over(at: u64, end: u64) -> Option<((u64, u8, u32), usize)> {
++    let mut best: Option<((u64, u8, u32), u64)> = None;
++    let mut programs: Vec<u64> = Vec::new();
++    for shard in &WRITERS {
++        let shard = shard.lock().unwrap_or_else(|e| e.into_inner());
++        let Some(places) = shard.as_ref() else { continue };
++        for (key, &(a, e, seq)) in places {
++            if a < end && at < e {
++                if !programs.contains(&key.0) {
++                    programs.push(key.0);
++                }
++                if best.is_none_or(|b| seq > b.1) {
++                    best = Some((*key, seq));
++                }
++            }
++        }
++    }
++    best.map(|(key, _)| (key, programs.len().saturating_sub(1)))
++}
++
++/// At a named program's indirect execution: its record's (and count's) writer, said once a pair.
++fn writer_of_record(stage: &Stage, record: u64, len: u64, count: Option<u64>) {
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return };
++    for (is_count, at, len) in std::iter::once((false, record, len)).chain(count.map(|c| (true, c, 4))) {
++        let found = newest_over(at, at.saturating_add(len));
++        let writer = found.map_or(0, |((w, _, _), _)| w);
++        {
++            let mut said = WRITER_SAID.lock().unwrap_or_else(|e| e.into_inner());
++            if said.contains(&(hash, writer, is_count)) || said.len() >= 4096 {
++                continue;
++            }
++            said.push((hash, writer, is_count));
++        }
++        let name = crate::f7programs::program_name(stage.shader.container(), stage.shader.stage).unwrap_or_default();
++        let what = if is_count { "count" } else { "record" };
++        let line = match found {
++            Some(((w, slot, dword), others)) => {
++                let wname = WRITER_NAMES
++                    .lock()
++                    .unwrap_or_else(|e| e.into_inner())
++                    .as_ref()
++                    .and_then(|n| n.get(&w).cloned())
++                    .unwrap_or_default();
++                let place = if dword == u32::MAX { format!("r{slot} root") } else { format!("r{slot}+{dword}") };
++                format!(
++                    "bind VA (LARP_F7_RECORD_WRITERS): the {what} of {name} {hash:016x} at {at:#x} ({len} B) lies in an \
++                     unordered view of {wname} {w:016x} at {place} at its last bind, the newest such bind ({others} other \
++                     programs' views cover it too; by view, not proof of a write; in the order binds are translated; frame \
++                     {}{})",
++                    crate::queue::presented(),
++                    crate::f7phases::tag()
++                )
++            }
++            None => format!(
++                "bind VA (LARP_F7_RECORD_WRITERS): the {what} of {name} {hash:016x} at {at:#x} ({len} B) lies in no \
++                 unordered buffer view of any program's last bind (written by a copy, by the layer, or through a view \
++                 not in a program's used list; frame {})",
++                crate::queue::presented()
++            ),
++        };
++        tracing::info!("{line}");
++        let mut kept = KEPT.lock().unwrap_or_else(|e| e.into_inner());
++        kept.get_or_insert_with(kept_new).executions.push(line);
++    }
++}
++
+ /// An indirect execution [`indirect_wanted`] wants: said when its
+ /// addresses changed. `record_va`: where the execution reads its record, and
+ /// where the layer rewrites the record, the title's own in its host copy;
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 2db4939..1f4ebb0 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -334,7 +334,7 @@ const SLOTS: u32 = 256;
+ /// greatest finite value ([`pure::f737_range`]), rounded up).
+ const SLOT_BYTES: u64 = 128;
+ /// Words a place's read-back copies.
+-const WORDS_READ: usize = pure::F737_WORDS;
++const WORDS_READ: usize = pure::F748_WORDS;
+ /// F7 (f7.37 frame graph): the frame graph's own places, many, as it counts every pass's
+ /// textures in a few frames and a place is free again only once its list has run.
+ const GRAPH_SLOTS: u32 = 16384;
+@@ -401,6 +401,9 @@ cbuffer C : register(b0) {
+ #define C_BRIGHT 16u
+ 
+ groupshared uint s_counts[7];
++// F7 (f7.48): texels that hold the marker of LARP_F7_MARK_AT exactly, in every channel.
++groupshared uint s_mark;
++#define MARK_BITS uint4(asuint(64.0), 0u, asuint(64.0), asuint(0.3125))
+ // F7 (f7.37): each channel's greatest finite value, and its least (kept as the greatest of the
+ // complement), as order keys: a float's bits with the sign flipped, or all of them when negative.
+ groupshared uint s_hi[4];
+@@ -442,6 +445,9 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+     if (gi < 7u) {
+         s_counts[gi] = 0u;
+     }
++    if (gi == 7u) {
++        s_mark = 0u;
++    }
+     if (gi < 4u) {
+         s_hi[gi] = 0u;
+         s_lo[gi] = 0u;
+@@ -466,6 +472,7 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+         if ((c & C_BIG) != 0u) { InterlockedAdd(s_counts[4], 1u, was); }
+         if ((c & C_BRIGHT) != 0u) { InterlockedAdd(s_counts[5], 1u, was); }
+         if ((c & (C_NAN | C_INF | C_NEG | C_BIG)) != 0u) { InterlockedAdd(s_counts[6], 1u, was); }
++        if (all(asuint(v) == MARK_BITS)) { InterlockedAdd(s_mark, 1u, was); }
+         [unroll] for (uint k = 0u; k < 4u; ++k) {
+             uint u = asuint(v[k]);
+             if ((u & 0x7f800000u) != 0x7f800000u) {
+@@ -480,6 +487,10 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+         uint was;
+         g_counts.InterlockedAdd(g_at + gi * 4u, s_counts[gi], was);
+     }
++    if (gi == 7u && s_mark != 0u) {
++        uint was;
++        g_counts.InterlockedAdd(g_at + 68u, s_mark, was);
++    }
+     if (gi < 4u) {
+         uint was;
+         if (s_hi[gi] != 0u) { g_counts.InterlockedMax(g_at + 36u + gi * 4u, s_hi[gi], was); }
+@@ -1126,9 +1137,10 @@ pub(crate) fn landed(backs: Vec<Back>) {
+             // F7 (f7.44): the phase, so arms of one session can be told apart (f7.45: in the row,
+             // as recorded).
+             tracing::info!(
+-                "{}{}",
++                "{}{}{}",
+                 pure::f719_sample_line(&row, back.frame, &counts, bright),
+-                pure::f737_range_text(range)
++                pure::f737_range_text(range),
++                pure::f748_mark_text(&words, crate::f7clear::marking())
+             );
+         }
+         said.minute.get_or_insert_with(F719Minute::default).add(&row, back.frame, &counts);
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index b48f87d..ce4ba22 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -425,6 +425,20 @@ pub(crate) const F719_WORDS: usize = 9;
+ /// F7 (f7.37): the place's words with each channel's greatest and least finite value after
+ /// them (four order keys each, [`f737_range`]).
+ pub(crate) const F737_WORDS: usize = F719_WORDS + 8;
++/// F7 (f7.48): one more word, the texels that hold the marker of `LARP_F7_MARK_AT`.
++pub(crate) const F748_WORDS: usize = F737_WORDS + 1;
++/// F7 (f7.48): the marker `LARP_F7_MARK_AT` fills a texture with: a bright magenta with an odd
++/// alpha, each exact in half precision, that no pass of the title is expected to write whole.
++pub(crate) const F748_MARK: [f32; 4] = [64.0, 0.0, 64.0, 0.3125];
++
++/// F7 (f7.48): the marker's texels in a place's words, said where the marker lever is set.
++pub(crate) fn f748_mark_text(words: &[u32], marking: bool) -> String {
++    if !marking {
++        return String::new();
++    }
++    let n = words.get(F737_WORDS).copied().unwrap_or(0);
++    format!("; {n} texels hold the marker (64, 0, 64, 0.3125)")
++}
+ 
+ /// F7 (f7.37): the float of an order key the census's pass keeps (a float's bits with the sign
+ /// flipped, or all of them flipped when it is negative).
+@@ -947,6 +961,15 @@ mod tests {
+         assert!(f719_read_of(42, F719Point::SpatialIn, false).is_err());
+         assert!(f719_read_of(28, F719Point::Composite, false).unwrap_err().contains("format 28"));
+         assert_eq!(f719_format_name(10), "R16G16B16A16_FLOAT (10)");
++        // f7.48: the marker's count, the word after the ranges.
++        let mut words = vec![0u32; F748_WORDS];
++        words[F737_WORDS] = 12;
++        assert_eq!(f748_mark_text(&words, true), "; 12 texels hold the marker (64, 0, 64, 0.3125)");
++        assert_eq!(f748_mark_text(&words, false), "");
++        // Each channel exact in half precision: no more than 10 bits of fraction, in its range.
++        for v in F748_MARK {
++            assert!(v.to_bits() & 0x1fff == 0 && (v == 0.0 || (6.2e-5..=65504.0).contains(&v)));
++        }
+     }
+ 
+     fn row(point: F719Point, binding: &str) -> F719Row {
+diff --git a/crates/larp-gpu/src/f7clear.rs b/crates/larp-gpu/src/f7clear.rs
+index 3489ded..5ade1a7 100644
+--- a/crates/larp-gpu/src/f7clear.rs
++++ b/crates/larp-gpu/src/f7clear.rs
+@@ -16,6 +16,20 @@
+ //! has bound and the mip level it names, whole; after an unordered-access clear, one barrier for
+ //! unordered access before the pass. Runtime only: no translation, pipeline, cache or warm
+ //! manifest changes.
++//!
++//! F7 (f7.48 marker, `LARP_F7_MARK_AT`, the same form): the textures a named compute program
++//! binds for unordered access at named places filled with a marker
++//! ([`crate::f7census::pure::F748_MARK`], a bright magenta with an odd alpha) recorded in the same
++//! list right before that program's first dispatch of each frame, so that the colour census can
++//! count, at its later points of the frame, the texels no pass wrote since: every texel the
++//! program and the passes after it write loses the marker, every texel they leave keeps it. Unlike
++//! the clear it stands right before the named dispatch in the list that holds it, wherever that
++//! list runs in the frame. A later dispatch of the program in the same frame is not marked again
++//! (it would wipe the first's output). A phase lever (`mark`). Only a float view of four channels
++//! (`R16G16B16A16_FLOAT`, `R32G32B32A32_FLOAT`) takes the marker; any other is left and counted.
++//!
++//! F7 (f7.48 counts): at each phase's end (and the run's), one line for the clear and one for the
++//! marker: done, left out and why.
+ 
+ use std::collections::HashMap;
+ use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+@@ -45,6 +59,216 @@ pub(crate) fn on() -> bool {
+     !asked().is_empty()
+ }
+ 
++/// F7 (f7.48): what `LARP_F7_MARK_AT` names.
++fn marks() -> &'static [pure::Entry] {
++    static MARKS: OnceLock<Vec<pure::Entry>> = OnceLock::new();
++    MARKS.get_or_init(|| {
++        let entries = pure::parse(std::env::var("LARP_F7_MARK_AT").ok().as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("marker (LARP_F7_MARK_AT): {why}; off");
++            Vec::new()
++        });
++        if !entries.is_empty() {
++            tracing::info!("{}", pure::mark_start_line(&entries, crate::f7phases::names(crate::f7phases::Lever::Mark)));
++        }
++        entries
++    })
++}
++
++/// F7 (f7.48): whether `LARP_F7_MARK_AT` names any program.
++#[inline]
++pub(crate) fn mark_on() -> bool {
++    !marks().is_empty()
++}
++
++/// F7 (f7.48): whether the census is to say the marker's texels (the variable is set).
++#[inline]
++pub(crate) fn marking() -> bool {
++    mark_on()
++}
++
++/// F7 (f7.48): the marker's entry naming each program seen, by hash.
++static MARK_BY_HASH: Mutex<Option<HashMap<u64, Option<usize>>>> = Mutex::new(None);
++/// F7 (f7.48): the frame of each marked program's last marked dispatch, by hash.
++static MARKED: Mutex<Vec<(u64, u64)>> = Mutex::new(Vec::new());
++
++/// F7 (f7.48): the places `LARP_F7_MARK_AT` names for the program of `stage`, with its hash.
++pub(crate) fn mark_places_of(stage: &crate::pipeline::host::Stage) -> Option<(u64, &'static [(u8, u32)])> {
++    let entries = marks();
++    if entries.is_empty() {
++        return None;
++    }
++    let hash = u64::from_str_radix(&stage.shader.hash, 16).ok()?;
++    let at = {
++        let mut all = MARK_BY_HASH.lock().unwrap_or_else(|e| e.into_inner());
++        let all = all.get_or_insert_with(HashMap::new);
++        *all.entry(hash).or_insert_with(|| {
++            let name = crate::f7census::program_name(stage);
++            entries.iter().position(|e| pure::names(e, hash, name.as_deref()))
++        })
++    }?;
++    Some((hash, entries[at].places.as_slice()))
++}
++
++/// F7 (f7.48): whether the program `hash`'s dispatch about to be recorded is its first of the
++/// frame, in the phases that mark: then it is taken as marked. A later one in the frame is
++/// counted as left.
++pub(crate) fn mark_due(hash: u64) -> bool {
++    if !crate::f7phases::on(crate::f7phases::Lever::Mark) {
++        return false;
++    }
++    let frame = crate::queue::presented();
++    let mut all = MARKED.lock().unwrap_or_else(|e| e.into_inner());
++    match all.iter_mut().find(|m| m.0 == hash) {
++        Some(m) if m.1 == frame => {
++            drop(all);
++            tally(MARK, Event::Later);
++            false
++        }
++        Some(m) => {
++            m.1 = frame;
++            true
++        }
++        None => {
++            all.push((hash, frame));
++            true
++        }
++    }
++}
++
++/// F7 (f7.48): fills `texture`'s mip level `mip`, bound for unordered access in `format` at
++/// `binding` by `by`, with the marker, into `list`; `gpu` is the pass's own view of it in the
++/// title's host heap, set on the list. Whether it was filled (else counted with why). The caller
++/// puts one barrier for unordered access ([`barrier`]) after the fills and before the pass.
++pub(crate) fn mark_unordered(
++    list: &crate::host::HostList,
++    binding: &str,
++    by: &str,
++    texture: &ID3D12Resource,
++    format: u32,
++    mip: u32,
++    gpu: D3D12_GPU_DESCRIPTOR_HANDLE,
++) -> bool {
++    use crate::f7census::pure::fmt::{R16G16B16A16_FLOAT, R32G32B32A32_FLOAT};
++    if format != R16G16B16A16_FLOAT && format != R32G32B32A32_FLOAT {
++        not_marked(binding, "the host view bound there is not a float view of four channels");
++        return false;
++    }
++    let Some(host) = crate::host::host() else { return false };
++    let Some(heap) = views() else { return false };
++    let _held = PLACE.lock().unwrap_or_else(|e| e.into_inner());
++    // SAFETY: as in `clear_unordered`.
++    unsafe {
++        let cpu = heap.GetCPUDescriptorHandleForHeapStart();
++        host.device.CreateUnorderedAccessView(
++            texture,
++            None,
++            Some(&D3D12_UNORDERED_ACCESS_VIEW_DESC {
++                Format: windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT(format as i32),
++                ViewDimension: D3D12_UAV_DIMENSION_TEXTURE2D,
++                Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 { Texture2D: D3D12_TEX2D_UAV { MipSlice: mip, PlaneSlice: 0 } },
++            }),
++            cpu,
++        );
++        list.list.ClearUnorderedAccessViewFloat(gpu, cpu, texture, &crate::f7census::pure::F748_MARK, &[]);
++    }
++    list.note_gpu_work();
++    let n = tally(MARK, Event::Done);
++    if n == 1 || n % 600 == 0 {
++        // SAFETY: a plain query of a live resource.
++        let desc = unsafe { texture.GetDesc() };
++        tracing::info!(
++            "marker (LARP_F7_MARK_AT): {by} {binding} filled with the marker {:?} right before its dispatch, {}x{} mip \
++             {mip}, format {format} (frame {}; fill {n} of the run){}",
++            crate::f7census::pure::F748_MARK,
++            desc.Width >> mip,
++            desc.Height >> mip,
++            crate::queue::presented(),
++            crate::f7phases::tag()
++        );
++    }
++    true
++}
++
++/// F7 (f7.48): why a place named was not marked, said once for each reason and counted.
++pub(crate) fn not_marked(binding: &str, why: &'static str) {
++    tally(MARK, Event::Left(why));
++    static SAID: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if !said.contains(&why) {
++        said.push(why);
++        tracing::warn!("marker (LARP_F7_MARK_AT): {binding}: {why} (said once for each reason)");
++    }
++}
++
++// ---- F7 (f7.48 counts): the clears and the marker fills of each phase ----
++
++const CLEAR: usize = 0;
++const MARK: usize = 1;
++
++/// What happened at a place.
++#[derive(Clone, Copy)]
++enum Event {
++    /// Cleared, or filled with the marker.
++    Done,
++    /// The clear: the title cleared the texture itself before its first writer, so ours was left.
++    Title,
++    /// The marker: a later dispatch of the program in the frame, left unmarked.
++    Later,
++    /// Not done, and why.
++    Left(&'static str),
++}
++
++/// One kind's counts in the phase in hand, with the phase's tag as the first event saw it.
++#[derive(Default)]
++struct Tally {
++    tag: String,
++    done: u64,
++    title: u64,
++    later: u64,
++    left: Vec<(&'static str, u64)>,
++    /// The run's total of `done`, for the first and every 600th line.
++    run: u64,
++}
++
++static TALLIES: Mutex<[Option<Tally>; 2]> = Mutex::new([None, None]);
++
++/// Counts an event of `kind`; the run's count of those done.
++fn tally(kind: usize, event: Event) -> u64 {
++    let tag = crate::f7phases::tag();
++    let mut all = TALLIES.lock().unwrap_or_else(|e| e.into_inner());
++    let t = all[kind].get_or_insert_with(Tally::default);
++    if t.tag.is_empty() {
++        t.tag = tag;
++    }
++    match event {
++        Event::Done => {
++            t.done += 1;
++            t.run += 1;
++        }
++        Event::Title => t.title += 1,
++        Event::Later => t.later += 1,
++        Event::Left(why) => match t.left.iter_mut().find(|l| l.0 == why) {
++            Some(l) => l.1 += 1,
++            None => t.left.push((why, 1)),
++        },
++    }
++    t.run
++}
++
++/// At a phase's end (and the run's): one line for each kind with anything counted in it, then
++/// the counts begin again (the run's total stays). Never takes the phases' own lock.
++pub(crate) fn phase_ended() {
++    let mut all = TALLIES.lock().unwrap_or_else(|e| e.into_inner());
++    for (kind, slot) in all.iter_mut().enumerate() {
++        let Some(t) = slot.as_mut() else { continue };
++        if t.done == 0 && t.title == 0 && t.later == 0 && t.left.is_empty() {
++            continue;
++        }
++        tracing::info!("{}", pure::tally_line(kind == MARK, &t.tag, t.done, t.title, t.later, &t.left));
++        *t = Tally { run: t.run, ..Tally::default() };
++    }
++}
++
+ /// Textures followed at most.
+ const MOST: usize = 16;
+ 
+@@ -116,7 +340,10 @@ pub(crate) fn due(resource: usize, mip: u32) -> Option<String> {
+     f.last = frame;
+     f.clears += 1;
+     let n = f.clears;
+-    (n == 1 || n % 600 == 0).then(|| format!("{} (clear {n})", f.seen)).or_else(|| Some(String::new()))
++    let label = if n == 1 || n % 600 == 0 { format!("{} (clear {n})", f.seen) } else { String::new() };
++    drop(all);
++    tally(CLEAR, Event::Done);
++    Some(label)
+ }
+ 
+ /// The title clears `resource` itself (`crate::list` `clear_rtv`: to `color`, over `rects`
+@@ -130,10 +357,14 @@ pub(crate) fn title_cleared(resource: usize, color: &[f32; 4], rects: u32) {
+     }
+     let frame = crate::queue::presented();
+     let mut said = Vec::new();
++    let mut title_first = 0;
+     {
+         let mut all = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
+         for f in all.iter_mut().filter(|f| f.resource == resource) {
+             let before = f.last != frame;
++            if before && looking() {
++                title_first += 1;
++            }
+             f.last = frame;
+             f.title += 1;
+             if f.title == 1 || f.title % 600 == 0 {
+@@ -141,6 +372,9 @@ pub(crate) fn title_cleared(resource: usize, color: &[f32; 4], rects: u32) {
+             }
+         }
+     }
++    for _ in 0..title_first {
++        tally(CLEAR, Event::Title);
++    }
+     for (seen, n, before) in said {
+         tracing::info!(
+             "clear (LARP_F7_CLEAR_AT): the title clears the texture seen at {seen} itself (clear {n} of it), to {color:?}, \
+@@ -255,6 +489,7 @@ pub(crate) fn clear_target(list: &crate::host::HostList, label: &str, texture: &
+ 
+ /// Why a place named was not cleared or followed, said once for each reason.
+ pub(crate) fn not_cleared(binding: &str, why: &'static str) {
++    tally(CLEAR, Event::Left(why));
+     static SAID: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
+     let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
+     if !said.contains(&why) {
+diff --git a/crates/larp-gpu/src/f7clear/pure.rs b/crates/larp-gpu/src/f7clear/pure.rs
+index ccbb005..aa2cc93 100644
+--- a/crates/larp-gpu/src/f7clear/pure.rs
++++ b/crates/larp-gpu/src/f7clear/pure.rs
+@@ -85,10 +85,64 @@ pub(crate) fn start_line(entries: &[Entry], phased: bool) -> String {
+     )
+ }
+ 
++/// F7 (f7.48): the marker's start line.
++pub(crate) fn mark_start_line(entries: &[Entry], phased: bool) -> String {
++    let text: Vec<String> = entries
++        .iter()
++        .map(|e| {
++            let places: Vec<String> = e.places.iter().map(|(s, d)| format!("r{s}+{d}")).collect();
++            format!("{} at {}", e.program, places.join(", "))
++        })
++        .collect();
++    format!(
++        "marker (LARP_F7_MARK_AT, f7.48): the textures bound at {} (as unordered access) are filled with the marker \
++         (64, 0, 64, 0.3125) right before the program's first dispatch of each frame, in the same list (the mip level \
++         the view names, whole; float views of four channels only); the colour census then counts the texels that \
++         still hold it at its points; {}",
++        text.join("; "),
++        if phased { "only in the phases that name the lever mark (LARP_F7_PHASES)" } else { "in every frame" }
++    )
++}
++
++/// F7 (f7.48): a phase's count line for the clear (`mark` false) or the marker.
++pub(crate) fn tally_line(mark: bool, tag: &str, done: u64, title: u64, later: u64, left: &[(&str, u64)]) -> String {
++    let mut s = if mark {
++        format!("marker (LARP_F7_MARK_AT) in the phase{tag}: {done} fills done")
++    } else {
++        format!("clear (LARP_F7_CLEAR_AT) in the phase{tag}: {done} clears done")
++    };
++    if !mark {
++        s.push_str(&format!(", {title} left out as the title cleared the texture itself first"));
++    } else {
++        s.push_str(&format!(", {later} later dispatches of the program in a frame left unmarked"));
++    }
++    for (why, n) in left {
++        s.push_str(&format!(", {n} left: {why}"));
++    }
++    s
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn f748_marker_and_count_lines() {
++        let e = parse(Some("00AA11BB22CC33DD:r1+56")).unwrap();
++        let line = mark_start_line(&e, true);
++        assert!(line.contains("00aa11bb22cc33dd at r1+56") || line.contains("00AA11BB22CC33DD at r1+56"), "{line}");
++        assert!(line.ends_with("only in the phases that name the lever mark (LARP_F7_PHASES)"));
++        assert_eq!(
++            tally_line(true, " [phase 1 compact+mark]", 40, 0, 3, &[("not a float view", 2)]),
++            "marker (LARP_F7_MARK_AT) in the phase [phase 1 compact+mark]: 40 fills done, 3 later dispatches of the \
++             program in a frame left unmarked, 2 left: not a float view"
++        );
++        assert_eq!(
++            tally_line(false, "", 5, 7, 0, &[]),
++            "clear (LARP_F7_CLEAR_AT) in the phase: 5 clears done, 7 left out as the title cleared the texture itself first"
++        );
++    }
++
+     #[test]
+     fn f746_clear_reads_programs_and_places() {
+         assert_eq!(parse(None), Ok(Vec::new()));
+diff --git a/crates/larp-gpu/src/f7phases.rs b/crates/larp-gpu/src/f7phases.rs
+index b58be4d..9525a99 100644
+--- a/crates/larp-gpu/src/f7phases.rs
++++ b/crates/larp-gpu/src/f7phases.rs
+@@ -17,7 +17,9 @@
+ //! - `narrow` (f7.44): of them, only the narrow integer textures' normalized twins
+ //!   (`LARP_F7_FLOAT_TWINS=narrow`), the 32-bit twins staying as `twins` says;
+ //! - `clear` (f7.46): `LARP_F7_CLEAR_AT`'s clears of a named program's outputs before its first
+-//!   dispatch of each frame (`crate::f7clear`).
++//!   dispatch of each frame (`crate::f7clear`);
++//! - `mark` (f7.48): `LARP_F7_MARK_AT`'s marker fills of a named program's outputs right before
++//!   its first dispatch of each frame (`crate::f7clear`).
+ //!
+ //! A lever no phase names stays as its variable says; a lever some phase names is on only in the
+ //! phases that name it (and its variable must be set for it to do anything). Before the first
+@@ -47,9 +49,11 @@ pub(crate) enum Lever {
+     Narrow = 128,
+     /// F7 (f7.46): `LARP_F7_CLEAR_AT`'s clears (`crate::f7clear`).
+     Clear = 256,
++    /// F7 (f7.48): `LARP_F7_MARK_AT`'s marker fills (`crate::f7clear`).
++    Mark = 512,
+ }
+ 
+-const LEVERS: [(&str, Lever, &str); 9] = [
++const LEVERS: [(&str, Lever, &str); 10] = [
+     ("compact", Lever::Compact, "LARP_F7_MESH_COMPACT"),
+     ("onepass", Lever::Onepass, "LARP_F7_MESH_ONEPASS"),
+     ("scanless", Lever::Scanless, "LARP_F7_MESH_SCANLESS"),
+@@ -59,6 +63,7 @@ const LEVERS: [(&str, Lever, &str); 9] = [
+     ("twins", Lever::Twins, "LARP_F7_FLOAT_TWINS"),
+     ("narrow", Lever::Narrow, "LARP_F7_FLOAT_TWINS"),
+     ("clear", Lever::Clear, "LARP_F7_CLEAR_AT"),
++    ("mark", Lever::Mark, "LARP_F7_MARK_AT"),
+ ];
+ 
+ /// One phase of the plan.
+@@ -120,7 +125,7 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Option<Plan>, String> {
+             let (_, lever, _) = LEVERS
+                 .iter()
+                 .find(|(n, _, _)| *n == word)
+-                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins, narrow, clear)"))?;
++                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins, narrow, clear, mark)"))?;
+             levers |= *lever as u32;
+             names.push(word);
+         }
+@@ -262,6 +267,8 @@ pub(crate) fn frame() {
+     if cur.as_ref().is_none_or(|c| c.number != number) {
+         if let Some(c) = cur.as_ref() {
+             say_end(c);
++            // F7 (f7.48): the clears and marker fills of the phase that ends, counted.
++            crate::f7clear::phase_ended();
+         }
+         MASK.store(phase.levers, Relaxed);
+         let left = (phase.secs as f64 - into).max(0.0);
+@@ -331,6 +338,7 @@ pub(crate) fn finish() {
+     if let Some(c) = CUR.lock().unwrap_or_else(|e| e.into_inner()).take() {
+         say_end(&c);
+     }
++    crate::f7clear::phase_ended();
+ }
+ 
+ #[cfg(test)]
+@@ -357,6 +365,9 @@ mod tests {
+         let clear = parse(Some("clear:40;base:40")).unwrap().unwrap();
+         assert_eq!(clear.phases[0].levers, Lever::Clear as u32);
+         assert_eq!(clear.named, 256);
++        let mark = parse(Some("compact+mark:40;compact:40")).unwrap().unwrap();
++        assert_eq!(mark.phases[0].levers, Lever::Compact as u32 | Lever::Mark as u32);
++        assert_eq!(mark.named, 513);
+         assert!(parse(Some("compact:5")).is_err());
+         assert!(parse(Some(";")).is_err());
+     }
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 897f15d..07a005c 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -219,14 +219,35 @@ fn frame_records() -> bool {
+         let on = matches!(variable("LARP_F7_PROGRAM_RECORDS").as_deref().map(str::trim), Some("frame" | "1"));
+         if on {
+             tracing::info!(
+-                "program info (LARP_F7_PROGRAM_RECORDS=frame, f7.46): at each look at a program LARP_F7_PROGRAM_INFO \
+-                 names, the record of every indirect dispatch of it in that frame is read back (up to {FRAME_RECORDS}), \
+-                 each said with its number"
++                "program info (LARP_F7_PROGRAM_RECORDS=frame, f7.48): every {EVERY_S} s one frame is chosen (the next \
++                 one), and every program LARP_F7_PROGRAM_INFO names is looked at in that same frame: the record of each \
++                 indirect dispatch of it there is read back (up to {FRAME_RECORDS} a program) and each is said, changed or \
++                 not, with its number in the frame; a program not dispatched in a chosen frame for {} s is looked at where \
++                 it is",
++                EVERY_S * 3
+             );
+         }
+         on
+     })
+ }
++/// F7 (f7.48 one record frame): the frame in which every named program is looked at, with
++/// `LARP_F7_PROGRAM_RECORDS=frame`: chosen as the next frame once [`EVERY_S`] s have passed since
++/// the last was chosen, so that the records of all of them come from one frame (in f7.46 each
++/// program's look fell in a frame of its own, at whichever of its dispatches crossed its timer).
++fn record_frame() -> u64 {
++    static CHOSEN: Mutex<Option<(u64, Instant)>> = Mutex::new(None);
++    let now = Instant::now();
++    let frame = crate::queue::presented();
++    let mut chosen = CHOSEN.lock().unwrap_or_else(|e| e.into_inner());
++    match *chosen {
++        Some((at, when)) if at >= frame || now.duration_since(when) < Duration::from_secs(EVERY_S) => at,
++        _ => {
++            *chosen = Some((frame + 1, now));
++            frame + 1
++        }
++    }
++}
++
+ /// F7 (f7.15 views): the bytes a views read-back copies of each view, its
+ /// first four words, each view at its place times these in the buffer.
+ const VIEW_BYTES: u64 = 16;
+@@ -2236,7 +2257,19 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+         seen.dispatches += 1;
+         let now = Instant::now();
+         let indirect = matches!(asked, Some(Asked::Indirect { .. }));
+-        if seen.looked.is_some_and(|at| now.duration_since(at) < Duration::from_secs(EVERY_S)) {
++        // F7 (f7.48): with frame records, a look only in the chosen frame ([`record_frame`]), at the
++        // program's first dispatch there; one long without it is looked at where it is.
++        let chosen = frame_records().then(|| {
++            let frame = crate::queue::presented();
++            let first_here = frame == record_frame() && seen.look_frame != frame;
++            let overdue = seen.looked.is_none_or(|at| now.duration_since(at) >= Duration::from_secs(EVERY_S * 3));
++            first_here || overdue
++        });
++        let wait = match chosen {
++            Some(look) => !look,
++            None => seen.looked.is_some_and(|at| now.duration_since(at) < Duration::from_secs(EVERY_S)),
++        };
++        if wait {
+             // F7 (f7.46): the look's frame's further indirect dispatches, each read back too.
+             let order = seen.look_order;
+             if indirect
+@@ -2546,14 +2579,19 @@ pub(crate) fn records_landed(backs: Vec<RecordBack>) {
+             let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+             let Some(seen) = all.iter_mut().find(|s| s.hash == back.hash) else { continue };
+             let said = &mut seen.back_said[usize::from(back.order)];
+-            if *said == text {
++            // F7 (f7.48): with frame records each is said, changed or not.
++            if *said == text && !frame_records() {
+                 continue;
+             }
+             *said = text.clone();
+         }
+         // F7 (f7.46): which of the look's frame's indirect dispatches it was.
+         let which = if frame_records() {
+-            format!(" (indirect dispatch {} of the program in the look's frame, in the order translated)", back.order + 1)
++            format!(
++                " (indirect dispatch {} of the program in the look's frame, in the order translated{})",
++                back.order + 1,
++                crate::f7phases::tag()
++            )
+         } else {
+             String::new()
+         };
+-- 
+2.43.0
+
