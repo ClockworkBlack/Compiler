@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T23:03Z",
+ "updated": "2026-12-20T23:23Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -901,7 +901,7 @@
   {
    "id": "speckle.e5-selftest",
    "kind": "build",
-   "status": "confirmed",
+   "status": "done",
    "owner": "runner",
    "title": "A start self-test: known shared-exponent words (zero exponent, exponents 1, 15 and 31, largest mantissas, one channel at a time) written through an R32_UINT view and read back through the E5B9G9R9 view by load and sample, compared with the exact decode per channel; and the 32-bit float/uint probe split by load, store and atomic; plus a read of the G-buffer resolve tiles' indirect group counts (empty class or zero groups, MRD151)",
    "evidence": [
@@ -910,11 +910,13 @@
     "MRL96",
     "MRD154",
     "MRD155",
-    "MRL97"
+    "MRL97",
+    "MRD160",
+    "MRL102"
    ],
    "expect": "Matches (the format is standard in Turnip's table and the cast size-compatible): the shared-exponent path is out. Wrong decode in any channel: the cause of the per-channel patches is found",
-   "updated": "2026-12-20T23:03Z",
-   "next": "Ran in the 22:33 UTC run of 20 Dec (f7.47): every probe count 8 of 8 exact, so the shared-exponent decode and the 32-bit view casts are out (MRD154, MRL97). The record read-back works too: classes 1 to 7 of the G-buffer resolve read 0 groups in all ten records read (MRD155)"
+   "updated": "2026-12-20T23:23Z",
+   "next": "Ran in the 22:33 UTC run of 20 Dec (f7.47): every probe count 8 of 8 exact, for words copied into a texture made in the shared-exponent format and for the 32-bit view casts on R32 textures (MRD154). It did not take the game's own path, a cast view of a mutable R32_UINT texture (MRD160, MRL102): that is speckle.e5-cast-path and its probe, speckle.e5-cast-probe. The record read-back works too: classes 1 to 7 of the G-buffer resolve read 0 groups in all ten records read (MRD155)"
   },
   {
    "id": "speckle.clear-haze-targets",
@@ -933,12 +935,14 @@
     "MRD158",
     "MRL97",
     "MRL98",
-    "MRL99"
+    "MRL99",
+    "MRD160",
+    "MRL102"
    ],
    "expect": "The patches thin out in the clear phases if they come from texels the title never writes; wrong if the pictures match",
-   "updated": "2026-12-20T23:03Z",
+   "updated": "2026-12-20T23:23Z",
    "order": 1,
-   "next": "Ran 22:33 UTC 20 Dec on f7.47 (cool start, but on the charger at 5 %; thermal 3 from 123 s; about 3 fps in the world; no crash; no screenshots uploaded). Format probe exact on every count: the shared-exponent path is out (MRD154, MRL97). The title clears the motion target itself to -10000 each frame, so that half is answered and our clear of r1+88 comes out (MRD156, MRL98). The scene colour is never cleared whole by the title; its material-mask pass zeroes part and leaves the rest, the bright texels among them (MRD157). Our clear fell at a different point of the frame each time, so the counts decide nothing (MRD158, MRL99). Next: the phase pictures from the phone (speckle.phase-pictures), the marker lever (speckle.mask-marker) and the tile classes (speckle.tile-classes)"
+   "next": "Ran 22:33 UTC 20 Dec on f7.47 (cool start, but on the charger at 5 %; thermal 3 from 123 s; about 3 fps in the world; no crash; no screenshots uploaded). Format probe exact on every count, but for a texture made in the shared-exponent format; the game's cast path is untested and open again (MRD154, MRD160, MRL102). The title clears the motion target itself to -10000 each frame, so that half is answered and our clear of r1+88 comes out (MRD156, MRL98). The scene colour is never cleared whole by the title; its material-mask pass zeroes part and leaves the rest, the bright texels among them (MRD157). Our clear fell at a different point of the frame each time, so the counts decide nothing (MRD158, MRL99). Next: the phase pictures from the phone (speckle.phase-pictures), the marker lever (speckle.mask-marker) and the tile classes (speckle.tile-classes)"
   },
   {
    "id": "speckle.phase-pictures",
@@ -999,6 +1003,69 @@
    ],
    "expect": "A run of the same length without the colour census, the card times and the record read-back shows whether those layers' own lists are the growth; if it stays, stream buffers kept past a reset come back larger each time and the cap needs a size limit too",
    "updated": "2026-12-20T23:03Z"
+  },
+  {
+   "id": "speckle.e5-cast-path",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "any",
+   "title": "The game's packed light is stored by compute through the integer view of a mutable, tiled R32_UINT texture and read through a shared-exponent view of the same texture, with the hardware's mutable bit set; if the Adreno 830 decodes that wrongly, the indirect light comes out in saturated single colours. The f7.46 probe copied into a texture made in the format, so it did not measure this",
+   "evidence": [
+    "MRD160",
+    "MRD161",
+    "MRD162",
+    "MRD163",
+    "MRD164",
+    "MRD145",
+    "MRL102",
+    "MRO46"
+   ],
+   "expect": "The probe on the game's own path reads exact (compression is off for these images by the driver's rule and the formats share the texel), and the lead closes for good. Wrong decode in any read, or patches that go in the copy phases: the cause is found; the copy lever is the runner's fix and an untiled or unmarked image the driver's",
+   "next": "runner: speckle.e5-cast-probe. driver: read Banana Native #1002 (speckle.banana-1002); a Turnip patch only if the probe fails",
+   "updated": "2026-12-20T23:23Z"
+  },
+  {
+   "id": "speckle.e5-cast-probe",
+   "kind": "build",
+   "status": "open",
+   "owner": "runner",
+   "title": "The format probe on the game's own path: a 427x240 (and one 64x64) R32_UINT texture with unordered access made castable to the shared-exponent format as host textures are, words stored by compute through the integer view, read through the shared-exponent view of the same texture by load, point sample and linear sample at places spread over it, against the exact decode. A phase lever that leaves the pair to the copy (the placed view gets a texture of its own), with a picture a phase. And how the census reads a shared-exponent view: words copied out and decoded by the runner, or through the GPU's view",
+   "evidence": [
+    "MRD160",
+    "MRD161",
+    "MRL102",
+    "MRO46"
+   ],
+   "expect": "Exact on every read; the copy phases look the same as the cast phases",
+   "updated": "2026-12-20T23:23Z"
+  },
+  {
+   "id": "speckle.colour-difference",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "any",
+   "title": "The bright texels of the packed-light textures are lopsided: red or blue or both in the hundreds to thousands with the greatest green under a tenth of it, in 13 of 15 readings. That is what a picture rebuilt from brightness and two colour-difference values gives when a difference is wrong in size or sign (and what a saturated lamp gives, so it proves nothing by itself)",
+   "evidence": [
+    "MRD164",
+    "MRD148",
+    "MRL103"
+   ],
+   "expect": "If the temporal passes or the light cache keep colour as brightness plus differences, the fault is where the differences are stored and read back. Wrong if no such form exists between the lighting and the packed-light textures",
+   "next": "gpu: one look in the temporal resolve's and the light cache's code for a brightness and colour-difference form, and which textures and views carry the differences",
+   "updated": "2026-12-20T23:23Z"
+  },
+  {
+   "id": "speckle.banana-1002",
+   "kind": "learn",
+   "status": "open",
+   "owner": "driver",
+   "title": "Read Banana Native #1002 (merged 17 Dec, RGB9E5 limits on mixed-format Turnip storage images, commit 76159735295e): which limit it honours and on which Turnip build and GPU. Its site is not on this session's network list and answers other readers with a browser check",
+   "evidence": [
+    "MRD163",
+    "MRO47"
+   ],
+   "expect": "It names the rule that compression must be off, which this stack already meets (MRD161); wrong if it names the mutable mark, the tiling or a storage write",
+   "updated": "2026-12-20T23:23Z"
   }
  ]
 }
