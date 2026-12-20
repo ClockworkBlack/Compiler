@@ -1,0 +1,128 @@
+From 3b6f85e499d125f5ff7f56f9c277250e6aad7fcc Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 20 Dec 2026 20:33:39 +0000
+Subject: [PATCH] f7.47: the clear lever leaves a texture the title clears
+ itself
+
+Where the title clears a followed texture with a render-target clear
+before its first writer of the frame (a marker such as "no motion
+here"), LARP_F7_CLEAR_AT's clear is left out for that frame, so the
+title's clear value stands; each such clear is said (the first and
+every 600th) with its colour, whole or rectangles, and whether it came
+before or after ours. Runtime only.
+---
+ crates/larp-gpu/src/f7clear.rs      | 46 +++++++++++++++++++++++++++--
+ crates/larp-gpu/src/f7clear/pure.rs |  3 +-
+ crates/larp-gpu/src/list.rs         |  4 +++
+ 3 files changed, 50 insertions(+), 3 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7clear.rs b/crates/larp-gpu/src/f7clear.rs
+index 9257cf1..3489ded 100644
+--- a/crates/larp-gpu/src/f7clear.rs
++++ b/crates/larp-gpu/src/f7clear.rs
+@@ -6,7 +6,9 @@
+ //! writer, while every write of this frame stays. A probe of where bad values in a pass's inputs
+ //! come from: left over from earlier frames in texels nobody writes again, or written in this
+ //! frame. A pass that only reads a texture before its first writer of the frame still reads the
+-//! last frame's content. A phase lever (`clear`, `crate::f7phases`): with a plan that names it,
++//! last frame's content. Where the title clears a followed texture itself before its first writer
++//! (a render-target clear, as a "no motion here" marker may be set), ours is left out for that
++//! frame, so the title's clear value stands ([`title_cleared`]). A phase lever (`clear`, `crate::f7phases`): with a plan that names it,
+ //! only in its phases, so that one session alternates cleared and as made.
+ //!
+ //! The clears are the host's own (`ClearUnorderedAccessViewUint` or `ClearRenderTargetView`, all
+@@ -54,6 +56,8 @@ struct Followed {
+     seen: String,
+     last: u64,
+     clears: u64,
++    /// The title's own clears of it (`ClearRenderTargetView`), counted.
++    title: u64,
+ }
+ 
+ static FOLLOWED: Mutex<Vec<Followed>> = Mutex::new(Vec::new());
+@@ -98,7 +102,7 @@ pub(crate) fn follow(resource: usize, mip: u32, seen: &str) {
+         not_cleared(seen, "more textures than the clear follows (16)");
+         return;
+     }
+-    all.push(Followed { resource, mip, seen: seen.to_owned(), last: u64::MAX, clears: 0 });
++    all.push(Followed { resource, mip, seen: seen.to_owned(), last: u64::MAX, clears: 0, title: 0 });
+     ANY.store(true, Relaxed);
+     tracing::info!("clear (LARP_F7_CLEAR_AT): follows the texture at {seen} (mip {mip}) from now on");
+ }
+@@ -115,6 +119,44 @@ pub(crate) fn due(resource: usize, mip: u32) -> Option<String> {
+     (n == 1 || n % 600 == 0).then(|| format!("{} (clear {n})", f.seen)).or_else(|| Some(String::new()))
+ }
+ 
++/// The title clears `resource` itself (`crate::list` `clear_rtv`: to `color`, over `rects`
++/// rectangles, 0 for the whole view). Where that comes before the texture's first writer of the
++/// frame, our clear is left out for the frame: what the title clears to (a marker such as "no
++/// motion here") stays, and no texel of it is stale. Said at the first and every 600th, with
++/// whether it came before or after our clear.
++pub(crate) fn title_cleared(resource: usize, color: &[f32; 4], rects: u32) {
++    if !ANY.load(Relaxed) {
++        return;
++    }
++    let frame = crate::queue::presented();
++    let mut said = Vec::new();
++    {
++        let mut all = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
++        for f in all.iter_mut().filter(|f| f.resource == resource) {
++            let before = f.last != frame;
++            f.last = frame;
++            f.title += 1;
++            if f.title == 1 || f.title % 600 == 0 {
++                said.push((f.seen.clone(), f.title, before));
++            }
++        }
++    }
++    for (seen, n, before) in said {
++        tracing::info!(
++            "clear (LARP_F7_CLEAR_AT): the title clears the texture seen at {seen} itself (clear {n} of it), to {color:?}, \
++             {} (frame {}){}: {}",
++            if rects == 0 { "whole".to_owned() } else { format!("{rects} rectangle(s)") },
++            frame,
++            crate::f7phases::tag(),
++            if before {
++                "before its first writer of the frame, so ours is left out this frame"
++            } else {
++                "after ours this frame, so what it clears to stands"
++            }
++        );
++    }
++}
++
+ /// Whether `resource` is followed at all (any mip): a cheap first look before views are made.
+ pub(crate) fn follows(resource: usize) -> bool {
+     FOLLOWED.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|f| f.resource == resource)
+diff --git a/crates/larp-gpu/src/f7clear/pure.rs b/crates/larp-gpu/src/f7clear/pure.rs
+index 6e69a55..ccbb005 100644
+--- a/crates/larp-gpu/src/f7clear/pure.rs
++++ b/crates/larp-gpu/src/f7clear/pure.rs
+@@ -78,7 +78,8 @@ pub(crate) fn start_line(entries: &[Entry], phased: bool) -> String {
+         "clear (LARP_F7_CLEAR_AT, f7.46): the textures bound at {} (as unordered access, once seen there) are cleared \
+          to zero right before the first pass of each frame that binds them for writing (a dispatch or draw's \
+          unordered access, a draw's render target; the mip level the view names, whole), as at the frame's start for \
+-         every pass that writes them; {}",
++         every pass that writes them; left out in a frame where the title clears one itself before its first \
++         writer, so the title's clear value stands; {}",
+         text.join("; "),
+         if phased { "only in the phases that name the lever clear (LARP_F7_PHASES)" } else { "in every frame" }
+     )
+diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
+index fc2b991..caf596b 100644
+--- a/crates/larp-gpu/src/list.rs
++++ b/crates/larp-gpu/src/list.rs
+@@ -1932,6 +1932,10 @@ extern "system" fn clear_rtv(
+     let Some(color) = (unsafe { color.as_ref() }) else {
+         return;
+     };
++    // F7 (f7.46 clear): a followed texture the title clears itself keeps the title's clear value.
++    if crate::f7clear::on() {
++        crate::f7clear::title_cleared(record.resource as usize, color, if rects.is_null() { 0 } else { count });
++    }
+     let rects = (count > 0 && !rects.is_null()).then(|| {
+         // SAFETY: the title passes `count` rectangles, laid out as the host's.
+         unsafe { std::slice::from_raw_parts(rects.cast(), count as usize) }
+-- 
+2.43.0
+
