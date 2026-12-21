@@ -1,0 +1,173 @@
+From 7d84cc467442510b38044fd42f94534b3c745d15 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 04:21:31 +0000
+Subject: [PATCH] f7.57: LARP_F7_ALIAS_OWN, alias-pool members in the listed
+ DXGI formats (26: R11G11B10_FLOAT) share host memory with no other member,
+ placed or in tiles, as upstream Vodka 0.7.1's AliasPolicy; one line a layout
+ with the count and MB; runtime only
+
+---
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ crates/larp-gpu/src/poolheap.rs          | 103 +++++++++++++++++++++++
+ 2 files changed, 107 insertions(+)
+
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index be17c62..5f8774b 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -260,6 +260,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7 (f7.13 alias clear): pooled render targets discarded into a read layout are cleared
+     // first, at the title's barriers (`crate::f7aliasclear`); no pipeline is described by it.
+     "LARP_F7_ALIAS_CLEAR",
++    // F7 (f7.57 own): which alias-pool members share host memory (`crate::poolheap`); no
++    // pipeline or translation is described by it.
++    "LARP_F7_ALIAS_OWN",
+     // F7 (f7.14): the indirect conversion with the record's x cut to its signature's field first.
+     "LARP_F7_INDIRECT_CAP",
+     "LARP_F7_TARGET_WRITERS", // F7 (f7.18 target writers): log lines only (`crate::f7targets`).
+@@ -950,6 +953,7 @@ mod tests {
+             "LARP_F7_INDIRECT_THREADS",
+             // F7 (f7.13 alias clear): changes barriers and clears only.
+             "LARP_F7_ALIAS_CLEAR", "LARP_F7_INDIRECT_CAP",
++            "LARP_F7_ALIAS_OWN", // F7 (f7.57 own): host memory of the alias pool only.
+             "LARP_F7_TARGET_WRITERS", // F7 (f7.18 target writers): log lines only.
+             // F7 (f7.17 save): writes files only.
+             "LARP_SHADER_SAVE", "LARP_F7_SHADER_SAVE_ONLY",
+diff --git a/crates/larp-gpu/src/poolheap.rs b/crates/larp-gpu/src/poolheap.rs
+index f3dd5a6..62701d1 100644
+--- a/crates/larp-gpu/src/poolheap.rs
++++ b/crates/larp-gpu/src/poolheap.rs
+@@ -645,6 +645,8 @@ fn lay_out(members: &BTreeMap<usize, Member>, range: (usize, usize), placement:
+         /// Console byte span and per-page sub-ranges (`larpcity/larp#1816`).
+         bytes: u64,
+         spans: Vec<([usize; 2], usize, usize)>,
++        /// F7 (f7.57 own): in a format of `LARP_F7_ALIAS_OWN` ([`alias_own`]).
++        own: bool,
+     }
+     let mut options = D3D12_FEATURE_DATA_D3D12_OPTIONS::default();
+     // SAFETY: a plain query into a structure of the size given.
+@@ -719,6 +721,7 @@ fn lay_out(members: &BTreeMap<usize, Member>, range: (usize, usize), placement:
+             heap: if one_heap { 0 } else { kind(&m.desc) },
+             bytes: (m.end - address) as u64,
+             spans,
++            own: own_member(alias_own(), &m.desc),
+         });
+     }
+     let mut shares: Vec<Vec<bool>> = vec![vec![false; ones.len()]; ones.len()];
+@@ -753,6 +756,34 @@ fn lay_out(members: &BTreeMap<usize, Member>, range: (usize, usize), placement:
+         total
+     };
+     let mut isolate_tiled: Vec<usize> = Vec::new();
++    // F7 (f7.57 own): a member in a format of `LARP_F7_ALIAS_OWN` shares host memory with no
++    // other member, placed or in tiles, as upstream Vodka 0.7.1's `AliasPolicy` does for
++    // R11G11B10_FLOAT ("even a whole-page overlap can destroy the previous frame's R11G11B10
++    // scene colour"). Unset, nothing here runs.
++    let mut owned = (0usize, 0u64);
++    for i in 0..ones.len() {
++        if !ones[i].own {
++            continue;
++        }
++        owned.0 += 1;
++        owned.1 += ones[i].size;
++        for j in 0..ones.len() {
++            shares[i][j] = false;
++            shares[j][i] = false;
++        }
++        if tiled && !isolate_tiled.contains(&i) {
++            isolate_tiled.push(i);
++        }
++    }
++    if owned.0 > 0 {
++        tracing::info!(
++            "alias pool: F7 members with memory of their own (LARP_F7_ALIAS_OWN): {} of {}, {} MB ({:.1} MB more at most)",
++            owned.0,
++            ones.len(),
++            owned.1 >> 20,
++            owned.1 as f64 / 1048576.0,
++        );
++    }
+     for i in 0..ones.len() {
+         for j in (i + 1)..ones.len() {
+             if !shares[i][j] {
+@@ -1262,6 +1293,78 @@ fn alias_tiled_on_wine() -> bool {
+     })
+ }
+ 
++/// F7 (f7.57 own): the DXGI formats whose alias-pool members get host memory of
++/// their own (`LARP_F7_ALIAS_OWN`: a comma list of format numbers, such as `26` for
++/// R11G11B10_FLOAT; unset, empty, `0` or `off`: none, as upstream v0.8.5). The title
++/// still has them share its pages; only the host copies stop sharing memory, at the
++/// cost of their sizes (one line a layout). Read once.
++fn alias_own() -> &'static [u32] {
++    static OWN: std::sync::OnceLock<Box<[u32]>> = std::sync::OnceLock::new();
++    OWN.get_or_init(|| {
++        let asked = std::env::var("LARP_F7_ALIAS_OWN").ok();
++        let own = parse_own(asked.as_deref());
++        if !own.is_empty() {
++            tracing::info!("alias pool: members in DXGI formats {own:?} get memory of their own (LARP_F7_ALIAS_OWN)");
++        } else if let Some(v) = asked.as_deref().map(str::trim)
++            && !matches!(v, "" | "0" | "off")
++        {
++            tracing::warn!("alias pool: LARP_F7_ALIAS_OWN={v:?} names no format number; nothing changes");
++        }
++        own.into()
++    })
++}
++
++/// [`alias_own`]'s list from the variable's value: format numbers 1 to 255, sorted, each once.
++fn parse_own(asked: Option<&str>) -> Vec<u32> {
++    let Some(v) = asked.map(str::trim) else { return Vec::new() };
++    if matches!(v, "" | "0" | "off") {
++        return Vec::new();
++    }
++    let mut own: Vec<u32> =
++        v.split(',').filter_map(|f| f.trim().parse::<u32>().ok()).filter(|&f| (1..256).contains(&f)).collect();
++    own.sort_unstable();
++    own.dedup();
++    own
++}
++
++/// Whether a member of `desc` is a texture in a format of `own` ([`alias_own`]).
++fn own_member(own: &[u32], desc: &D3D12_RESOURCE_DESC) -> bool {
++    desc.Dimension != D3D12_RESOURCE_DIMENSION_BUFFER && own.contains(&(desc.Format.0 as u32))
++}
++
++#[cfg(test)]
++mod f757_own_tests {
++    use super::*;
++    use windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_DIMENSION_TEXTURE2D;
++    use windows::Win32::Graphics::Dxgi::Common::{DXGI_FORMAT_R11G11B10_FLOAT, DXGI_FORMAT_R16G16B16A16_FLOAT};
++
++    #[test]
++    fn the_own_list_reads_format_numbers_and_nothing_else() {
++        assert!(parse_own(None).is_empty());
++        for off in ["", " ", "0", "off", "x", "0,256", "-1"] {
++            assert!(parse_own(Some(off)).is_empty(), "{off:?}");
++        }
++        assert_eq!(parse_own(Some("26")), [26]);
++        assert_eq!(parse_own(Some(" 26 , 10,26,x")), [10, 26]);
++    }
++
++    #[test]
++    fn only_textures_in_a_listed_format_get_memory_of_their_own() {
++        let texture = |format| D3D12_RESOURCE_DESC {
++            Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
++            Format: format,
++            ..Default::default()
++        };
++        let own = parse_own(Some("26"));
++        assert!(own_member(&own, &texture(DXGI_FORMAT_R11G11B10_FLOAT)));
++        assert!(!own_member(&own, &texture(DXGI_FORMAT_R16G16B16A16_FLOAT)));
++        assert!(!own_member(&[], &texture(DXGI_FORMAT_R11G11B10_FLOAT)));
++        let buffer = D3D12_RESOURCE_DESC { Dimension: D3D12_RESOURCE_DIMENSION_BUFFER, ..texture(DXGI_FORMAT_R11G11B10_FLOAT) };
++        assert!(!own_member(&own, &buffer));
++        assert_eq!(DXGI_FORMAT_R11G11B10_FLOAT.0, 26);
++    }
++}
++
+ /// Whether the alias pool's heaps are kept at `D3D12_RESIDENCY_PRIORITY_HIGH`
+ /// (`LARP_RESIDENCY_ALIAS_POOL`: unset or anything but `0` is on), on every card.
+ fn alias_pool_high() -> bool {
+-- 
+2.43.0
+
