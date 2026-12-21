@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T13:08Z",
+ "updated": "2026-12-21T13:10Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1962,11 +1962,12 @@
    "title": "The runner's mesh-live sample (LARP_F7_MESH_LIVE) opens only at a frame's first compacting batch, so that every line holds a whole frame: runtime only, no warm-up; for the runner's next build made for another reason, never an exe swap of its own",
    "evidence": [
     "MRD274",
-    "MRL139"
+    "MRL139",
+    "MRD280"
    ],
    "expect": "Every line then holds one whole frame (up to 4,096 items), and the whole-frame cut of pace.twin-picture can go for logs of that build. It does not help arm E or its twin, which stay on f7.50",
-   "next": "12:08 UTC 21 Dec: offered by the runner session after reading why lines are small (a sample opens wherever its 10 s timer runs out in a frame's recording); accepted by the driver and pace sessions for its next build made anyway",
-   "updated": "2026-12-21T12:08Z"
+   "next": "12:08 UTC 21 Dec: offered by the runner session after reading why lines are small (a sample opens wherever its 10 s timer runs out in a frame's recording); accepted by the driver and pace sessions for its next build made anyway 13:10 UTC 21 Dec: the runner's next build made anyway will also write a running 'so far' line for the phase in hand every 5 s, worded so the 'ended' pattern cannot match it and with the same fields in the same order, because a quit from the quick menu never lets the last phase be summed (MRD280). When its exact text arrives: teach the run reader to take the last such line for an unsummed phase, marked as such.",
+   "updated": "2026-12-21T13:10Z"
   },
   {
    "id": "pace.wave-prim-limit",
