@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T03:50Z",
+ "updated": "2026-12-21T04:05Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -324,11 +324,12 @@
    "owner": "owner",
    "title": "The shader-replace folder rebuilt from the runner's own sources with the compiler version they name, for the three refused replacements (private workbench only, the owner's choice)",
    "evidence": [
-    "PMD38"
+    "PMD38",
+    "PMD39"
    ],
    "expect": "The folder's start line reads no refusals and the three are replaced; about 9 ms of world time behind them. Wrong if any of the three is still refused (then the runner's binding differs from its sources)",
-   "updated": "2026-12-21T03:40Z",
-   "next": "owner: back up the phone's folder, swap in the private set, one session of its own after the colour sessions"
+   "updated": "2026-12-21T04:05Z",
+   "next": "owner: back up the phone's folder and swap in the private set. driver slots it as the first session of the next sitting, before arm E, with f7.50 and the marker entry otherwise unchanged; arm E and every later session run on the same folder, and no rate is compared across the swap. Read: the folder line (no refusals), a 'shader replaced' line for each of the three, no pipeline failure, the replaced programs' card times by program, the census formats and sizes at the material-mask pass against the marker run (the same, PMD39), and pictures of probe-lit and translucent surfaces"
   }
  ]
 }
