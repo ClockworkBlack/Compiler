@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-20T23:27Z",
+ "updated": "2026-12-21T00:09Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -36,11 +36,13 @@
     "MRD89",
     "MRL59",
     "MRD166",
-    "MRL105"
+    "MRL105",
+    "MRD172",
+    "MRL110"
    ],
    "expect": "Ranked low for the speckle as a whole (AMD cards with native 32-lane waves show a speckle too), but exact for the tile counts: they are right only if the fill pass's 64 threads run as one wave",
-   "next": "f7.48 prints the fill pass's required wave size at its first look. If it names none, the driver picks, and a 32-lane split would miscount: then a required size of 64 from the runner, or a VKD3D-Proton switch reporting a minimum wave of 64. Driver: add the lane width to the Turnip shader census in the next driver build",
-   "updated": "2026-12-20T23:27Z"
+   "next": "The driver's half is read: a host program that declares no wave size runs at 64 lanes on this driver (128 is off, 32 only on request), so the fill pass's 64 threads are one wave unless its host program declares 32 (MRL110). Runner f7.48 and later print each named program's declared size; the driver with patch 0019 prints the lanes each compiled shader got. The marker run's log gives the first, the first run on F7cs1 the second",
+   "updated": "2026-12-21T00:09Z"
   },
   {
    "id": "gpu.symptom",
@@ -963,7 +965,7 @@
   {
    "id": "speckle.mask-marker",
    "kind": "build",
-   "status": "testing",
+   "status": "done",
    "owner": "runner",
    "title": "A marker lever: fill a named unordered-access texture of a named program with a marker value in the same list right before that program's dispatch (not at the frame's first bind), in the phases that name it, with a count line a phase; the census counts texels equal to the marker at its later points of the same frame. First use: the scene colour at the material-mask pass f0c91b4d2578f5bf r1+56. Drop r1+88 from the clear (the title clears it itself)",
    "evidence": [
@@ -972,11 +974,13 @@
     "MRL99",
     "MRO43",
     "MRD165",
-    "MRL104"
+    "MRL104",
+    "MRD174",
+    "MRO50"
    ],
    "expect": "Marker texels remain before the haze pass in every marked frame, in patches that match the speckle, if texels no pass writes carry light from frame to frame; none remain if every texel is redrawn, and then some pass makes the bright texels anew each frame and the census between the mask pass and the haze pass names it",
-   "updated": "2026-12-20T23:27Z",
-   "next": "Built as runner f7.48 (patch 0100; its release was still building at 23:23 UTC 20 Dec): LARP_F7_MARK_AT=f0c91b4d2578f5bf:r1+56 with the phase lever mark, marker (64, 0, 64, 0.3125) recorded right before the program's first dispatch of the frame; every census line then ends with the count of marker texels and the box they lie in. Also in it: every named program's records in one frame every 10 s, LARP_F7_RECORD_WRITERS=1, each named program's required wave size at its first look. The gpu session's reading (MRD165) says the pass leaves the geometry by design, so the count shows the pixels no lighting pass redraws, or an edge strip. Driver: check the release; mods: the sheet (mark phases, no clear)"
+   "updated": "2026-12-21T00:09Z",
+   "next": "Built: patch 0100 (f7.48), carried in runner f7.50 with the fps session's 0101 and the cast probe 0102. The runner confirmed that with the mark lever off nothing of the marker is recorded, and that a marker count above 0 in the first plain phase after a mark phase is light carried over. The run is speckle.run-marker"
   },
   {
    "id": "speckle.tile-classes",
@@ -990,16 +994,17 @@
     "MRL100",
     "MRO44",
     "MRD166",
-    "MRL105"
+    "MRL105",
+    "MRL110"
    ],
    "expect": "If the classes are material kinds, several are non-zero in a street scene with a person and vehicles, and the zeros point at the counting pass (its inputs or its translation; if a wave operation counts them, speckle.wave32 comes back up). Wrong if they are rare features that such a scene need not hold",
    "next": "gpu read the code (MRD166): the fill pass bad01f53f53248e5 can only make class 0 or 1, so empty classes 2 to 7 say nothing; what is left is class 1 and the wave question (speckle.wave32). runner f7.48 logs all records of one frame, the newest binder of the records' buffer and the fill pass's required wave size (add bad01f53f53248e5 to PROGRAM_INFO and the census names)",
-   "updated": "2026-12-20T23:27Z"
+   "updated": "2026-12-21T00:09Z"
   },
   {
    "id": "memory.stream-size",
    "kind": "learn",
-   "status": "lead",
+   "status": "ready",
    "owner": "driver",
    "title": "With VKD3D_F7_CMD_RECYCLE=8 and LARP_F7_ALLOC_KEEP=8 the live command buffers stay level (2,106 to 2,737) but Turnip's command streams still grew from 124 to 408 MB in two minutes of the world: the buffers get larger, not more",
    "evidence": [
@@ -1009,11 +1014,16 @@
     "MRL58",
     "MRD167",
     "MRL106",
-    "MRO48"
+    "MRO48",
+    "MRD170",
+    "MRD171",
+    "MRD173",
+    "MRL107",
+    "MRO49"
    ],
-   "expect": "A Turnip patch that frees an oversized kept buffer at a stream's reset holds the command-stream total near 124 MB instead of 408 MB at 232 s; wrong if it still climbs",
-   "updated": "2026-12-20T23:27Z",
-   "next": "Answered from the driver's source (MRD167, first read by gpu): a stream keeps the size it grew to; the runner's logging adds no lists. Driver: build the patch (MRO48) with the next Turnip build"
+   "expect": "In the world's `cs at rest` lines (F7 Turnip patch 0019) most of what the streams keep was used by the last recording and few streams are light four resets running, because a command buffer lived two to three recordings: the growth is then work held by about 2,600 command buffers, and the lever is a shared store of spare stream buffers or a higher VKD3D_F7_CMD_RECYCLE, not a trim. Wrong if most of the kept megabytes are unused at several resets running: then TU_F7_CS_TRIM=4 on the same driver should hold the total near 124 MB instead of 408 MB at 232 s",
+   "updated": "2026-12-21T00:09Z",
+   "next": "Half right as first written (MRD167): the phone's driver already carries Droid-Deck's trim, which only frees a stream left unused (MRD170). Patch 0019 is written and tested at the desk: it counts what the streams keep and use, and trims a lightly used one only with TU_F7_CS_TRIM=N. The driver build is F7cs1; it goes to the owner with the next change that needs a driver swap, not for the marker run. Also seen: about 1,000 stream buffers made and freed a second, from command buffers being made and destroyed under the two count caps (MRD171)"
   },
   {
    "id": "speckle.e5-cast-path",
@@ -1030,41 +1040,51 @@
     "MRD145",
     "MRL102",
     "MRO46",
-    "MRD89"
+    "MRD89",
+    "MRD174",
+    "MRD175",
+    "MRL108",
+    "MRO50"
    ],
    "expect": "The probe on the game's own path reads exact (compression is off for these images by the driver's rule and the formats share the texel), and the lead closes for good. Wrong decode in any read, or patches that go in the copy phases: the cause is found; the copy lever is the runner's fix and an untiled or unmarked image the driver's",
-   "next": "runner: speckle.e5-cast-probe. driver: read Banana Native #1002 (speckle.banana-1002); a Turnip patch only if the probe fails",
-   "updated": "2026-12-20T23:27Z"
+   "next": "Only the read side is in question: every writer packs the word by hand and stores an integer, and the census decodes the raw words itself, so nothing before f7.50 measured what the GPU's cast view returns (MRL108). The marker run's three probe lines decide. If a read is wrong: the e5-copy run the same day, then a Turnip patch. Still to read: Banana Native #1002 (speckle.banana-1002)",
+   "updated": "2026-12-21T00:09Z"
   },
   {
    "id": "speckle.e5-cast-probe",
    "kind": "build",
-   "status": "open",
+   "status": "done",
    "owner": "runner",
    "title": "The format probe on the game's own path: a 427x240 (and one 64x64) R32_UINT texture with unordered access made castable to the shared-exponent format as host textures are, words stored by compute through the integer view, read through the shared-exponent view of the same texture by load, point sample and linear sample at places spread over it, against the exact decode. A phase lever that leaves the pair to the copy (the placed view gets a texture of its own), with a picture a phase. And how the census reads a shared-exponent view: words copied out and decoded by the runner, or through the GPU's view",
    "evidence": [
     "MRD160",
     "MRD161",
     "MRL102",
-    "MRO46"
+    "MRO46",
+    "MRD174",
+    "MRL108",
+    "MRO50"
    ],
    "expect": "Exact on every read; the copy phases look the same as the cast phases",
-   "updated": "2026-12-20T23:23Z"
+   "updated": "2026-12-21T00:09Z",
+   "next": "Built as runner patch 0102 in f7.50 (prerelease f7-runner-vodka-legacy-0.8.5-f7.50-run168, exe 31,809,024 bytes, SHA-256 8a1c450b…28dd, checked 21 Dec): LARP_F7_E5_CAST_PROBE=1 reads three castable R32_UINT textures (427x240 and 64x64 committed, 427x240 placed) through the shared-exponent view by load, point sample and linear sample; LARP_F7_E5_COPY=1 is a start switch, so the A/B is two sessions. The census decodes the raw words itself. The run is speckle.run-marker"
   },
   {
    "id": "speckle.colour-difference",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "out",
    "owner": "any",
    "title": "The bright texels of the packed-light textures are lopsided: red or blue or both in the hundreds to thousands with the greatest green under a tenth of it, in 13 of 15 readings. That is what a picture rebuilt from brightness and two colour-difference values gives when a difference is wrong in size or sign (and what a saturated lamp gives, so it proves nothing by itself)",
    "evidence": [
     "MRD164",
     "MRD148",
-    "MRL103"
+    "MRL103",
+    "MRD175",
+    "MRL109"
    ],
    "expect": "If the temporal passes or the light cache keep colour as brightness plus differences, the fault is where the differences are stored and read back. Wrong if no such form exists between the lighting and the packed-light textures",
-   "next": "gpu: one look in the temporal resolve's and the light cache's code for a brightness and colour-difference form, and which textures and views carry the differences",
-   "updated": "2026-12-20T23:23Z"
+   "next": "Out as written (gpu, 23:45 UTC 20 Dec): no texture between the lighting and the packed-light textures stores colour as differences. What is left is inside one pass: the temporal resolve's clamp box in its difference space can make green negative, the pack cuts it to 0, and its inverse tone map grows without bound near its pole (MRL109). The marker run's census at that pass has its inputs and output in one frame",
+   "updated": "2026-12-21T00:09Z"
   },
   {
    "id": "speckle.banana-1002",
@@ -1078,6 +1098,26 @@
    ],
    "expect": "It names the rule that compression must be off, which this stack already meets (MRD161); wrong if it names the mutable mark, the tiling or a storage write",
    "updated": "2026-12-20T23:23Z"
+  },
+  {
+   "id": "speckle.run-marker",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 1,
+   "title": "The marker run: runner f7.50 (prerelease f7-runner-vodka-legacy-0.8.5-f7.50-run168, vodka-legacy.exe 31,809,024 bytes, SHA-256 8a1c450b023e43cf84ef42189b26542663f91c0c13189e9800c697a6c07728dd), app 1.4.32, Turnip F7passes1 (no driver change), the run sheet's marker entry: clear-haze's variables with the marker at the material-mask pass, the cast probe on, the frame graph, and a 190 s phase plan that repeats (mark 40, plain 40, graph 20, mark 40, two 10 s mesh phases, plain 30). Charged over 50 %, unplugged, cool start; stand still at one spot for 4 minutes after the world appears; upload the logs, the phase pictures and the frame-graph folder",
+   "evidence": [
+    "MRD174",
+    "MRD175",
+    "MRL104",
+    "MRL108",
+    "MRL109",
+    "MRO43",
+    "MRO50"
+   ],
+   "expect": "The cast probe's three lines read exact on every read. Marker texels before the haze pass are 0 if every texel is redrawn each frame; texels left, magenta in the mark phases' pictures, are the part no pass writes. The temporal resolve's output is no brighter than its inputs unless that pass makes the spikes. Wrong reads at the probe would name the driver's decode of the cast view as the cause of the single-colour patches, and the e5-copy run follows",
+   "next": "The exe is checked. The mods session is making four small edits to the sheet (the two split mesh phases, the judge text, the upload line, the builds line) and clearing the draft flag; the owner gets the exe and the generated file once that file is checked here",
+   "updated": "2026-12-21T00:09Z"
   }
  ]
 }

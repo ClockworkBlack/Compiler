@@ -1,0 +1,492 @@
+From 944a7dcd0f6fd44cc4d4096a7ca07bbb43dcffd2 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 00:05:00 +0000
+Subject: [PATCH] tu: say what the command streams keep at rest, trim a light
+ one on request (F7 0019)
+
+F7 patch 0019. On the Fold 7 (Adreno 830, 20 Dec 22:33 UTC run) the
+census's command-stream kind grew from 124 MB to 408 MB in two minutes
+while the live command buffers stayed near 2,600. The Banners-AIO leg's
+own trim (its one/dd/tu/0003) counts what a stream recorded only while
+cs->start is still at the base of the stream's last BO. Ending a
+recording or a sub-stream moves cs->start up to cs->cur, so in practice
+that rule gives back the BO of a stream left unused since the reset
+before, and a stream that is used in every recording keeps the largest
+BO it ever needed.
+
+Count at every reset what each stream keeps and how much of that the
+recording just ended used, by the stream's kind, and write it as a second
+census line ("cs at rest"), with the streams found under a quarter full
+at their last reset and at several resets in a row, and the BOs each
+rule has given back.
+TU_F7_CS_TRIM=N makes such a stream give its BO back at the Nth such
+reset in a row and size the next one from the largest use among them;
+unset or 0, the default, frees and keeps exactly what the driver did
+before. TU_F7_MEM_PERIOD sets the seconds between census lines (30).
+The shader census line now ends with the lanes of one subgroup and the
+wave-size choice behind it.
+---
+ src/freedreno/vulkan/tu_cs.cc     | 142 +++++++++++++++++++++++++++++-
+ src/freedreno/vulkan/tu_cs.h      |  10 +++
+ src/freedreno/vulkan/tu_device.cc |  95 +++++++++++++++++++-
+ src/freedreno/vulkan/tu_device.h  |  40 +++++++++
+ src/freedreno/vulkan/tu_shader.cc |  31 ++++++-
+ 5 files changed, 313 insertions(+), 5 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_cs.cc b/src/freedreno/vulkan/tu_cs.cc
+index 3a8374ac1f4..41a7ca6950e 100644
+--- a/src/freedreno/vulkan/tu_cs.cc
++++ b/src/freedreno/vulkan/tu_cs.cc
+@@ -22,6 +22,74 @@ tu_sanitize_ib_size(uint32_t size)
+    return MIN2(size, 0x0fffff);
+ }
+ 
++/* F7 (kit/turnip patch 0019): whose a stream is, from the name its owner
++ * gives it.
++ */
++static uint8_t
++tu_f7_cs_kind_of(const char *name)
++{
++   if (!name)
++      return TU_F7_CS_OTHER;
++   if (!strcmp(name, "cmd cs"))
++      return TU_F7_CS_CMD;
++   if (!strcmp(name, "draw cs"))
++      return TU_F7_CS_DRAW;
++   if (!strcmp(name, "tile store cs"))
++      return TU_F7_CS_TILE_STORE;
++   if (!strcmp(name, "draw epilogue cs"))
++      return TU_F7_CS_EPILOGUE;
++   if (!strcmp(name, "draw sub cs"))
++      return TU_F7_CS_SUB;
++   if (!strncmp(name, "prechain", 8))
++      return TU_F7_CS_PRECHAIN;
++   return TU_F7_CS_OTHER;
++}
++
++/* F7 patch 0019: count what a stream holds from now until its next reset
++ * into the device's census: the bytes of the BO it kept (0 for none) and, of
++ * those, the bytes its last recording used; and whether it was under a
++ * quarter full at this reset, and at tu_f7_cs_light_after() resets in a row.
++ * Takes out what the stream counted before.
++ */
++static void
++tu_f7_cs_rest(struct tu_cs *cs, uint32_t kept, uint32_t used)
++{
++   if (!cs->f7_kept && !kept && !cs->f7_light_counted &&
++       !cs->f7_light1_counted)
++      return;
++
++   struct tu_f7_mem *mem = &cs->device->f7_mem;
++   const unsigned kind = cs->f7_kind;
++
++   if (cs->f7_light_counted) {
++      p_atomic_dec(&mem->cs_light_streams);
++      p_atomic_add(&mem->cs_light_bytes, -(int64_t) cs->f7_kept);
++   }
++   cs->f7_light_counted = kept && cs->f7_light >= tu_f7_cs_light_after();
++   if (cs->f7_light_counted) {
++      p_atomic_inc(&mem->cs_light_streams);
++      p_atomic_add(&mem->cs_light_bytes, (int64_t) kept);
++   }
++   if (cs->f7_light1_counted) {
++      p_atomic_dec(&mem->cs_light1_streams);
++      p_atomic_add(&mem->cs_light1_bytes, -(int64_t) cs->f7_kept);
++   }
++   cs->f7_light1_counted = kept && cs->f7_light >= 1;
++   if (cs->f7_light1_counted) {
++      p_atomic_inc(&mem->cs_light1_streams);
++      p_atomic_add(&mem->cs_light1_bytes, (int64_t) kept);
++   }
++
++   if (!cs->f7_kept != !kept)
++      p_atomic_add(&mem->cs_streams[kind], kept ? 1 : -1);
++   if (kept != cs->f7_kept)
++      p_atomic_add(&mem->cs_kept[kind], (int64_t) kept - cs->f7_kept);
++   if (used != cs->f7_used)
++      p_atomic_add(&mem->cs_used[kind], (int64_t) used - cs->f7_used);
++   cs->f7_kept = kept;
++   cs->f7_used = used;
++}
++
+ /**
+  * Initialize a command stream.
+  */
+@@ -40,6 +108,7 @@ tu_cs_init(struct tu_cs *cs,
+    cs->initial_size = initial_size;
+    cs->next_bo_size = initial_size;
+    cs->name = name;
++   cs->f7_kind = tu_f7_cs_kind_of(name);
+ }
+ 
+ /**
+@@ -96,6 +165,10 @@ tu_cs_init_suballoc(struct tu_cs *cs, struct tu_device *device,
+ void
+ tu_cs_finish(struct tu_cs *cs)
+ {
++   /* F7 patch 0019: the stream leaves the census of streams at rest. */
++   cs->f7_light = 0;
++   tu_f7_cs_rest(cs, 0, 0);
++
+    for (uint32_t i = 0; i < cs->read_only.bo_count; ++i) {
+       TU_RMV(resource_destroy, cs->device, cs->read_only.bos[i]);
+       tu_bo_finish(cs->device, cs->read_only.bos[i]);
+@@ -569,6 +642,28 @@ tu_cs_reset(struct tu_cs *cs)
+          used += cs->read_only.bos[i]->size / sizeof(uint32_t);
+    }
+ 
++   /* F7 (kit/turnip patch 0019): the count above only sees a stream with
++    * nothing recorded in its last BO, which in practice is a stream left
++    * unused since the reset before: ending a recording or a sub-stream moves
++    * cs->start up to cs->cur. Count the same for a stream that was used:
++    * the dwords up to cs->cur in the last BO and all of the BOs before it.
++    * Not for a stream that failed (cs->cur is then in the fail sink) or that
++    * has writeable BOs.
++    */
++   uint32_t f7_used = UINT32_MAX;
++   if (cs->read_only.bo_count && !cs->read_write.bo_count) {
++      const struct tu_bo *bo = cs->read_only.bos[cs->read_only.bo_count - 1];
++      const uint32_t *map = static_cast<const uint32_t *>(bo->map);
++      const uintptr_t at = (uintptr_t) cs->cur, from = (uintptr_t) map;
++      if (at >= from && at - from <= bo->size) {
++         uint64_t dwords = cs->cur - map;
++         for (uint32_t i = 0; i + 1 < cs->read_only.bo_count; ++i)
++            dwords += cs->read_only.bos[i]->size / sizeof(uint32_t);
++         f7_used = (uint32_t) MIN2(dwords, (uint64_t) UINT32_MAX - 1);
++      }
++   }
++   uint32_t f7_rest_kept = 0, f7_rest_used = 0;
++
+    for (uint32_t i = 0; i + 1 < cs->read_only.bo_count; ++i) {
+       TU_RMV(resource_destroy, cs->device, cs->read_only.bos[i]);
+       tu_bo_finish(cs->device, cs->read_only.bos[i]);
+@@ -591,8 +686,50 @@ tu_cs_reset(struct tu_cs *cs)
+        * Apps that recycle thousands of command buffers accumulate hundreds
+        * of MiB this way.
+        */
+-      if (used != UINT32_MAX && last_size > cs->initial_size &&
+-          last_size / 4 > used) {
++      bool trim = used != UINT32_MAX && last_size > cs->initial_size &&
++                  last_size / 4 > used;
++
++      /* F7 patch 0019: a stream that was used, but for under a quarter of
++       * the BO it kept, counts as light. The census says how many streams
++       * have been light for several resets in a row and what they hold;
++       * with TU_F7_CS_TRIM=N such a stream gives its BO back at the Nth
++       * such reset in a row, and sizes the next one from the largest use
++       * among them. Waiting for N keeps a command buffer that takes heavy
++       * and light work in turn from growing its streams again every time.
++       */
++      struct tu_f7_mem *f7_mem = &cs->device->f7_mem;
++      const uint64_t last_bytes = last->size;
++      if (trim) {
++         p_atomic_inc(&f7_mem->cs_trim_idle);
++         p_atomic_add(&f7_mem->cs_trim_idle_bytes, (int64_t) last_bytes);
++         cs->f7_light = 0;
++         cs->f7_light_peak = 0;
++      } else if (f7_used != UINT32_MAX && last_size > cs->initial_size &&
++                 last_size / 4 > f7_used) {
++         if (cs->f7_light < UINT8_MAX)
++            cs->f7_light++;
++         cs->f7_light_peak = MAX2(cs->f7_light_peak, f7_used);
++         const unsigned after = tu_f7_cs_trim_after();
++         if (after && cs->f7_light >= after) {
++            trim = true;
++            used = cs->f7_light_peak;
++            p_atomic_inc(&f7_mem->cs_trim_light);
++            p_atomic_add(&f7_mem->cs_trim_light_bytes, (int64_t) last_bytes);
++            cs->f7_light = 0;
++            cs->f7_light_peak = 0;
++         }
++      } else {
++         cs->f7_light = 0;
++         cs->f7_light_peak = 0;
++      }
++      if (!trim) {
++         f7_rest_kept = (uint32_t) MIN2(last_bytes, (uint64_t) UINT32_MAX);
++         f7_rest_used = f7_used == UINT32_MAX ? f7_rest_kept :
++            (uint32_t) MIN2((uint64_t) f7_used * sizeof(uint32_t),
++                            (uint64_t) f7_rest_kept);
++      }
++
++      if (trim) {
+          TU_RMV(resource_destroy, cs->device, last);
+          tu_bo_finish(cs->device, last);
+          cs->read_only.bo_count = 0;
+@@ -607,6 +744,7 @@ tu_cs_reset(struct tu_cs *cs)
+          cs->end = cs->start + last_size;
+       }
+    }
++   tu_f7_cs_rest(cs, f7_rest_kept, f7_rest_used);
+ 
+    if (cs->read_write.bo_count) {
+       cs->read_write.bos[0] = cs->read_write.bos[cs->read_write.bo_count - 1];
+diff --git a/src/freedreno/vulkan/tu_cs.h b/src/freedreno/vulkan/tu_cs.h
+index f9905c3f5c0..0a128c965d2 100644
+--- a/src/freedreno/vulkan/tu_cs.h
++++ b/src/freedreno/vulkan/tu_cs.h
+@@ -119,6 +119,16 @@ struct tu_cs
+    bool ib1;
+    uint32_t initial_size;
+    uint32_t next_bo_size;
++   /* F7 (kit/turnip patch 0019): what this stream holds at rest, as it was
++    * counted into the device's memory census at its last reset: the bytes
++    * of the BO it kept and, of those, the bytes its last recording used;
++    * how many resets in a row found the kept BO under a quarter full, and
++    * the largest use among them, in dwords; and whether the stream is counted
++    * among those light for several resets and among those light at the last.
++    */
++   uint32_t f7_kept, f7_used, f7_light_peak;
++   uint8_t f7_light, f7_kind;
++   bool f7_light_counted, f7_light1_counted;
+    VkResult status;
+ 
+    struct tu_cs_entry *entries;
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 2e7ae303eca..95851ea8b4b 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -5159,6 +5159,80 @@ tu_f7_pvtmem_floor(bool per_wave)
+    return per_wave ? wave : fiber;
+ }
+ 
++/* F7 (kit/turnip patch 0019): TU_F7_CS_TRIM=N makes a command stream give
++ * back the BO it kept once N resets in a row found it under a quarter full
++ * (tu_cs_reset). 0, the default, leaves that to the Banners-AIO leg's own
++ * rule, which only gives back the BO of a stream left unused since the
++ * reset before.
++ */
++unsigned
++tu_f7_cs_trim_after(void)
++{
++   static int after = -1;
++   int n = p_atomic_read(&after);
++   if (n < 0) {
++      const char *env = getenv("TU_F7_CS_TRIM");
++      n = env && *env ? (int) MIN2(strtoul(env, NULL, 10), 255ul) : 0;
++      p_atomic_set(&after, n);
++   }
++   return (unsigned) n;
++}
++
++unsigned
++tu_f7_cs_light_after(void)
++{
++   const unsigned after = tu_f7_cs_trim_after();
++   return after ? after : 4;
++}
++
++/* The census's second line: what the command streams hold at rest. */
++static void
++tu_f7_cs_report(struct tu_device *dev)
++{
++   static const char *const names[TU_F7_CS_KINDS] = {
++      "cmd", "draw", "tile store", "draw epilogue", "sub", "prechain",
++      "other",
++   };
++   struct tu_f7_mem *mem = &dev->f7_mem;
++   char kinds[448];
++   int n = 0;
++   int32_t streams = 0;
++   int64_t kept = 0, used = 0;
++   kinds[0] = 0;
++   for (unsigned i = 0; i < TU_F7_CS_KINDS; i++) {
++      const int32_t s = p_atomic_read(&mem->cs_streams[i]);
++      const int64_t k = p_atomic_read(&mem->cs_kept[i]);
++      const int64_t u = p_atomic_read(&mem->cs_used[i]);
++      streams += s;
++      kept += k;
++      used += u;
++      if (s && n < (int) sizeof(kinds))
++         n += snprintf(kinds + n, sizeof(kinds) - n, "%s%s %.1f/%.1f in %d",
++                       n ? ", " : "", names[i], k / 1048576.0, u / 1048576.0,
++                       s);
++   }
++   const unsigned after = tu_f7_cs_trim_after();
++   tu_f7_mem_log("cs at rest: %d streams keep %.1f MB, of which their last "
++                 "recordings used %.1f MB; MB kept/used and streams by kind: "
++                 "%s; under a quarter full at their last reset: %d streams "
++                 "keeping %.1f MB, of which %u resets in a row: %d streams "
++                 "keeping %.1f MB; BOs given back at a reset so far: %d "
++                 "(%.1f MB) of streams unused since the reset before, %d "
++                 "(%.1f MB) of streams used lightly (TU_F7_CS_TRIM=%u%s)",
++                 streams, kept / 1048576.0, used / 1048576.0,
++                 n ? kinds : "none",
++                 p_atomic_read(&mem->cs_light1_streams),
++                 p_atomic_read(&mem->cs_light1_bytes) / 1048576.0,
++                 tu_f7_cs_light_after(),
++                 p_atomic_read(&mem->cs_light_streams),
++                 p_atomic_read(&mem->cs_light_bytes) / 1048576.0,
++                 p_atomic_read(&mem->cs_trim_idle),
++                 p_atomic_read(&mem->cs_trim_idle_bytes) / 1048576.0,
++                 p_atomic_read(&mem->cs_trim_light),
++                 p_atomic_read(&mem->cs_trim_light_bytes) / 1048576.0,
++                 after, after ? "" : ": off, the count only");
++}
++
+ void
+ tu_f7_mem_suballoc(const struct tu_suballocator *suballoc, int64_t bytes,
+                    int32_t pieces)
+@@ -5215,6 +5289,23 @@ tu_f7_mem_log(const char *fmt, ...)
+    (void) ret;
+ }
+ 
++/* F7 patch 0019: the seconds between two census lines, 30 unless
++ * TU_F7_MEM_PERIOD names another number (1 to 3600).
++ */
++static uint64_t
++tu_f7_mem_period_ns(void)
++{
++   static uint64_t period;
++   uint64_t ns = p_atomic_read(&period);
++   if (!ns) {
++      const char *env = getenv("TU_F7_MEM_PERIOD");
++      unsigned long s = env && *env ? strtoul(env, NULL, 10) : 30;
++      ns = (uint64_t) CLAMP(s, 1ul, 3600ul) * 1000000000ull;
++      p_atomic_set(&period, ns);
++   }
++   return ns;
++}
++
+ /* Called after every submit (now = false: writes only when due) and when a
+  * private-memory layout grows (now = true).
+  */
+@@ -5244,7 +5335,7 @@ tu_f7_mem_report(struct tu_device *dev, bool now)
+    uint64_t t = os_time_get_nano();
+    uint64_t last = p_atomic_read(&mem->last_ns);
+    int64_t moved = total - p_atomic_read(&mem->last_total);
+-   bool due = last == 0 || t - last >= 30ull * 1000000000ull ||
++   bool due = last == 0 || t - last >= tu_f7_mem_period_ns() ||
+               ((moved >= (256ll << 20) || moved <= -(256ll << 20)) &&
+                t - last >= 2ull * 1000000000ull);
+    if (!now && !due)
+@@ -5280,6 +5371,8 @@ tu_f7_mem_report(struct tu_device *dev, bool now)
+                  p_atomic_read(&mem->cmdbuf_live),
+                  p_atomic_read(&mem->cmdbuf_resets),
+                  p_atomic_read(&mem->cmdbuf_released));
++   /* F7 patch 0019: with it, what the command streams hold at rest. */
++   tu_f7_cs_report(dev);
+    /* F7 patch 0016: with it, what the pipeline caches hold. */
+    tu_f7_cache_report(dev);
+ }
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 23a1f7b5f52..3ce46d6551a 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -329,6 +329,20 @@ enum tu_f7_mem_kind {
+    TU_F7_MEM_KINDS,
+ };
+ 
++/* F7 (kit/turnip patch 0019): whose a command stream is, for the census of
++ * what the streams hold at rest.
++ */
++enum tu_f7_cs_kind {
++   TU_F7_CS_CMD,        /* a command buffer's "cmd cs" */
++   TU_F7_CS_DRAW,       /* its "draw cs" */
++   TU_F7_CS_TILE_STORE,
++   TU_F7_CS_EPILOGUE,
++   TU_F7_CS_SUB,        /* its "draw sub cs": draw states, constants */
++   TU_F7_CS_PRECHAIN,   /* both streams of a suspended render pass chain */
++   TU_F7_CS_OTHER,
++   TU_F7_CS_KINDS,
++};
++
+ struct tu_f7_mem {
+    int64_t bytes[TU_F7_MEM_KINDS];
+    int32_t count[TU_F7_MEM_KINDS];
+@@ -338,6 +352,21 @@ struct tu_f7_mem {
+     * since the device was made, those asked to release resources apart.
+     */
+    int32_t cmdbuf_made, cmdbuf_live, cmdbuf_resets, cmdbuf_released;
++   /* F7 patch 0019: command streams at rest, between one reset and the next
++    * recording: those that kept a BO, the bytes kept and, of those, the
++    * bytes the stream's last recording used, by kind; the streams found
++    * under a quarter full at their last reset (light1) and at several resets
++    * in a row (light), and what they hold; and
++    * the BOs given back at a reset since the device was made, by the rule
++    * that gave them back (unused since the reset before: the Banners-AIO
++    * leg's own; lightly used: TU_F7_CS_TRIM).
++    */
++   int32_t cs_streams[TU_F7_CS_KINDS];
++   int64_t cs_kept[TU_F7_CS_KINDS], cs_used[TU_F7_CS_KINDS];
++   int32_t cs_light_streams, cs_light1_streams;
++   int64_t cs_light_bytes, cs_light1_bytes;
++   int32_t cs_trim_idle, cs_trim_light;
++   int64_t cs_trim_idle_bytes, cs_trim_light_bytes;
+    /* What pipeline_suballoc's pieces hold now, against its BOs' size. */
+    int64_t pipeline_live;
+    int32_t pipeline_pieces;
+@@ -810,6 +839,17 @@ tu_f7_mem_report(struct tu_device *dev, bool now);
+ void
+ tu_f7_mem_log(const char *fmt, ...) PRINTFLIKE(1, 2);
+ 
++/* F7 patch 0019: after how many resets in a row with its kept BO under a
++ * quarter full a command stream gives that BO back (TU_F7_CS_TRIM; 0, the
++ * default, never: only a stream left unused since the reset before does).
++ */
++unsigned
++tu_f7_cs_trim_after(void);
++
++/* The streak the census counts as light: TU_F7_CS_TRIM, or 4 when it is 0. */
++unsigned
++tu_f7_cs_light_after(void);
++
+ /* F7 patch 0004: the floor of a private-memory layout, in bytes a fiber. */
+ uint32_t
+ tu_f7_pvtmem_floor(bool per_wave);
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 8eb34306c98..cfe19a8f4af 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -3811,11 +3811,38 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+                v->local_size[0], v->local_size[1], v->local_size[2],
+                v->local_size_variable ? " (variable)" : "", v->shared_size);
+ 
++   /* F7 (kit/turnip patch 0019): the lanes of one subgroup, which is what a
++    * Direct3D program sees as its wave: the hardware wave (64 threads, or
++    * 128 with the double size), or half of a 64-thread wave when the
++    * pipeline asks for subgroups of 32, which the A8xx series emulates.
++    * A program that sums over a wave is right only if this is the size its
++    * author counted on.
++    */
++   const bool half = v->shader_options.api_wavesize == IR3_HALF_ONLY;
++   const unsigned lanes = half ? v->compiler->info->threadsize_base / 2 :
++                                 v->info.subgroup_size;
++   const char *wavesize = "?";
++   switch (v->shader_options.api_wavesize) {
++   case IR3_SINGLE_ONLY:
++      wavesize = "single only";
++      break;
++   case IR3_SINGLE_OR_DOUBLE:
++      wavesize = "single or double";
++      break;
++   case IR3_DOUBLE_ONLY:
++      wavesize = "double only";
++      break;
++   case IR3_HALF_ONLY:
++      wavesize = "half, two to a hardware wave";
++      break;
++   }
++
+    tu_f7_mem_log("shader %s %s%s%.96s key %s: %u instructions (preamble %u, "
+                  "%u loops), registers %d full and %d half (vec4), %d waves a "
+                  "core%s, private stores %u and loads %u (components), private "
+                  "memory %u B a fiber (%s), sync waits ss %u sy %u (stall "
+-                 "estimate %u and %u), constlen %u, branch stack %u%s",
++                 "estimate %u and %u), constlen %u, branch stack %u%s, "
++                 "subgroup %u lanes (%s)",
+                  upload ? "uploaded" : "of pipeline",
+                  _mesa_shader_stage_to_abbrev(v->type),
+                  upload ? "" : " ", upload ? "" : name, key,
+@@ -3826,7 +3853,7 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+                  v->info.stp_count, v->info.ldp_count, v->pvtmem_size,
+                  v->pvtmem_per_wave ? "per wave" : "per fiber", v->info.ss,
+                  v->info.sy, v->info.sstall, v->info.systall, v->constlen,
+-                 v->branchstack, cs);
++                 v->branchstack, cs, lanes, wavesize);
+ }
+ 
+ /* F7 (kit/turnip patch 0009): the pipeline cache verdict.
+-- 
+2.43.0
+
