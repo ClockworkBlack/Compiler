@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T22:56Z",
+ "updated": "2026-12-21T22:57Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2260,7 +2260,7 @@
    "owner": "owner",
    "order": 2,
    "title": "Fix try 11 (with the owner since 21 Dec 22:57 UTC, not run yet): fix try 10's settings on runner f7.59 plus no dropped jobs (the wait bound unset, written as 0), lists translated when recorded (LARP_DEFER_LISTS=0; never run on the phone), a guard on the grading bake's store, and program-info lines for the bake, its made-once table and the statistics program",
-   "next": "The owner runs Fix try 11 (Fix try 10 if it does not reach the world): cool, unplugged, a minute in the world after any standstill, a 30 to 60 s video with the camera still. Read first: the taken-as-unset line, no drop line, the count line, the info lines; then the video for the cast, the hair dots and the shapes.",
+   "next": "The owner runs Fix try 11 (Fix try 10 if it does not reach the world): cool, unplugged, a minute in the world after any standstill, a 30 to 60 s video with the camera still. Read in this order: the taken-as-unset line and no drop line; the deferred-lists start line; the count line, its guarded and skipped figures before its drops (a drop count of 0 proves nothing if few items were guarded); any line that a page shaders read has no copy; the info lines for the bake; frame times and the 5 s GPU line against fix try 9 (0.9 fps, 339 ms), which prices the guard and the list switch; then the video for the cast, the hair dots and the shapes.",
    "evidence": [
     "MRD321",
     "MRD320",
