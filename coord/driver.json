@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T21:57Z",
+ "updated": "2026-12-21T22:41Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -10,7 +10,8 @@
    "title": "Coloured dots in dark rooms around lights and windows, a magenta tint; in every run since 16 Dec, on every switch tried",
    "evidence": [
     "MRD88",
-    "MRD90"
+    "MRD90",
+    "MRD321"
    ],
    "updated": "2026-12-17T23:10Z"
   },
@@ -1284,20 +1285,22 @@
   {
    "id": "speckle.standin-unwritten-vertices",
    "kind": "fix",
-   "status": "lead",
-   "owner": "runner",
+   "status": "testing",
+   "owner": "owner",
    "order": 1,
-   "title": "Fix try 10 (being built): runner f7.59 = f7.58 plus LARP_F7_MESH_UNWRITTEN (on: a preset pass marks every vertex position of a batch's output before its emitters run, and a check pass culls and counts each live triangle that still has a marked corner, on every draw path), LARP_F7_MESH_ORDER (on) and a count line every 5 s; runtime-only, no warm-up, driver unchanged (MRD315, MRD316, MRD318)",
+   "title": "Fix try 10: runner f7.59 (published and checked, MRD320) with LARP_F7_MESH_UNWRITTEN and LARP_F7_MESH_ORDER on by default: a preset pass marks every vertex position of a batch before its emitters run, and a check pass culls and counts each live triangle that still has a marked corner; with the owner since 21 Dec 22:40 UTC, not run yet",
    "evidence": [
     "MRD305",
     "MRD307",
     "MRD314",
     "MRD315",
     "MRD316",
-    "MRD318"
+    "MRD318",
+    "MRD319",
+    "MRD320"
    ],
    "expect": "The GPU session: the wrong shapes go at about 50 to 60 %. The runner: the streaks from the centre may go and the slabs stay, since whole objects replaced look like wrong input. The colour cast and the dots stay. The count line says whether unwritten vertices are drawn at all",
-   "next": "Runner: push f7.59 and name the tag. Driver: check the release and the run list, then hand both to the owner (cool, unplugged, one minute in the world, then a 30 to 60 s video). Read the count line first, the video second",
+   "next": "The owner runs Fix try 10 (or Fix try 11, its twin with the colour levers, once settled): cool and unplugged start, a minute in the world, a 30 to 60 s video with the camera still. Read the count line first (drops, checked, guarded), then the video.",
    "updated": "2026-12-21T21:57Z"
   },
   {
@@ -2217,6 +2220,44 @@
    "expect": "About 10 % (the runner, from its source, MRD312): indirect mesh draws are covered by the stand-in's own global barrier; the gap is direct-only batches and title barriers scoped to the console's mesh stage",
    "next": "Rides on runner f7.59 together with the stand-in guard (speckle.standin-unwritten-vertices), fix try 10",
    "updated": "2026-12-21T21:53Z"
+  },
+  {
+   "id": "speckle.cast-follows-frame",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "gpu",
+   "order": 2,
+   "title": "The cast changes colour every frame and the hair dots take its colour (fix try 9 video): one fault. Two readings, both open: the grading table that program 052a2316a03b9ba1 bakes each frame goes wrong (the GPU session, about 30 % for its guard), and the light stand-in, fed by the frame before, is tinted by large wrong surfaces (read here in the base's own description)",
+   "next": "Runner: the table's format and range, and whether the bake was ever dropped. Then fix try 11 = fix try 10 plus the levers that cannot change a healthy frame.",
+   "evidence": [
+    "MRD321",
+    "MRD314"
+   ]
+  },
+  {
+   "id": "speckle.jobs-dropped-at-bound",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "order": 3,
+   "title": "Every world run of 21 Dec dropped 72 to 350 compute jobs at the container's 500 ms wait bound, a memory move, character skinning and hair strand interpolation among them, and 30 to 174 draw program pairs; the base warns that dropped set-once work stays wrong for minutes",
+   "next": "Runner: which dropped programs carry state between frames, what an unbounded wait costs at world start with the blobs on disk, and why draws drop while every pipeline is said to be waited for.",
+   "evidence": [
+    "MRD321"
+   ]
+  },
+  {
+   "id": "speckle.fix11-colour",
+   "kind": "fix",
+   "status": "lead",
+   "owner": "driver",
+   "order": 2,
+   "title": "Fix try 11 (being settled): fix try 10's settings on runner f7.59 plus colour levers that are settings only: a store guard on the grading table's bake, the stand-in's one-bounce switch, no dropped jobs; each goes in only if the runner confirms it changes nothing on a healthy frame",
+   "next": "Wait for the runner's and GPU session's answers of MRD321 (6); send mods the values; check the list by script; hand it to the owner.",
+   "evidence": [
+    "MRD321",
+    "MRD320"
+   ]
   }
  ]
 }
