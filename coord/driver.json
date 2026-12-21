@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T01:59Z",
+ "updated": "2026-12-21T02:16Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1143,11 +1143,12 @@
     "MRD176",
     "MRL111",
     "MRD177",
-    "MRD183"
+    "MRD183",
+    "MRD197"
    ],
    "expect": "The cast probe's three lines read exact on every read. Marker texels before the haze pass are 0 if every texel is redrawn each frame; texels left, magenta in the mark phases' pictures, are the part no pass writes. The temporal resolve's output is no brighter than its inputs unless that pass makes the spikes. Wrong reads at the probe would name the driver's decode of the cast view as the cause of the single-colour patches, and the e5-copy run follows",
-   "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177) The owner's run list was replaced at 00:41 UTC by the one at Codebreakers 61f02890 (SHA-256 c1500a25…ff4c): the marker entry is the same in effect (it now also sets TU_DEBUG to the value the container already had)",
-   "updated": "2026-12-21T00:42Z"
+   "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177) The owner's run list was replaced at 00:41 UTC by the one at Codebreakers 61f02890 (SHA-256 c1500a25…ff4c): the marker entry is the same in effect (it now also sets TU_DEBUG to the value the container already had) 02:16 UTC 21 Dec: on this run's logs (f7.50) a census count over 256 takes alpha too, so colour is judged by the channel maxima; the combined deferred pass's name part matches both of its programs, so its written place is read before and after it; its two volume inputs are not read (MRD197).",
+   "updated": "2026-12-21T02:16Z"
   },
   {
    "id": "speckle.run-fault-switches",
@@ -1223,11 +1224,12 @@
     "MRO53",
     "MRD190",
     "MRD191",
-    "MRD195"
+    "MRD195",
+    "MRD197"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "01:59 UTC 21 Dec: f7.54 is published and checked here (MRD195): prerelease f7-runner-vodka-legacy-0.8.5-f7.54-run184, 32,037,376 bytes, SHA-256 a74875db...1d35, every name of the run list in it. It goes to the owner after the marker run is read; the mods session writes the entry (draft until then), with LARP_F7_PIPELINE_LIST as the fps session sent it once the runner confirms the form. f7.52 is the checked fallback. The combined deferred pass is already a census point of the marker entry, so the marker run reads its scene-colour place before and after it (the gpu session's ask).",
-   "updated": "2026-12-21T01:59Z"
+   "next": "02:16 UTC 21 Dec: the mods session has the entry as a draft (colour-f754, on its branch, not the owner's file) against the checked f7.54 (MRD195), with the judge text sent from here. Read first in that session: the census's count of texels over luma 100 with almost no green, new from f7.52, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker run is read. f7.52 is the checked fallback.",
+   "updated": "2026-12-21T02:16Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1244,8 +1246,8 @@
     "MRD195"
    ],
    "expect": "The character programs' time falls about in step with the characters on screen and the frame rate rises by less (the fps session's); each phase is judged on its last 60 s. It would surprise if the rate did not move at all between 1 and 0.25. Its census counts are not compared with other sessions'",
-   "next": "Agreed with the fps session at 01:14 UTC 21 Dec. f7.54 is checked (MRD195, 01:59 UTC). Waits for arm E and for that exe's first session (the colour session); the mods session turns its crowd draft into the entry.",
-   "updated": "2026-12-21T01:59Z"
+   "next": "Agreed with the fps session at 01:14 UTC 21 Dec; f7.54 is checked (MRD195). 02:16 UTC: the mods session cannot write the entry from 'arm E's profile' alone, as arm E is not on its sheet: the fps session is asked to send mods arm E's exact list and to say whether the old fixed-density crowd draft can go. Waits for arm E and for that exe's first session (the colour session).",
+   "updated": "2026-12-21T02:16Z"
   },
   {
    "id": "other.release-refused",
@@ -1265,17 +1267,18 @@
    "status": "open",
    "owner": "owner",
    "order": 6,
-   "title": "An optional colour A/B on the forward-lit draw's own cap (from the fps session's PMO14): the colour profile with that draw's entry (4eb407bd8e8d0223) at 2048 in place of 256 and the draw named as a census point, every other entry and setting unchanged; a session of its own, last in the queue, cool start, unplugged, the same spot with lit surfaces in view",
+   "title": "An optional colour A/B on the forward-lit draw's own cap (from the fps session's PMO14): the colour profile with that draw's entry (4eb407bd8e8d0223) at 2048 in place of 256, every other entry and setting unchanged, the census list too (the draw has no name to point the census at, MRD197); a session of its own, last in the queue, cool start, unplugged, the same spot with lit surfaces in view",
    "evidence": [
     "MRO56",
     "MRD194",
     "MRD192",
     "MRO55",
-    "MRL111"
+    "MRL111",
+    "MRD197"
    ],
-   "expect": "The census of the draw's own targets, before and after it, shows what it writes above 256: with almost no green (the speckle's kind) the cap stays at 256; all channels rising together on lit surfaces means light that was meant to be bright, and 2,048 can stay. The picture at large should not change: the cut seen at the luminance downsample is most likely the haze pass's guard, and the 1,607 is the target's alpha (MRD194). If the texels over 1,000 grow from frame to frame, the cap goes back. Moot if the marker run names the source of the bright texels and it is fixed there",
-   "next": "01:48 UTC 21 Dec: the phone's own logs changed what this run can show (MRD194): both of the draw's stores are guarded, the disc has no entry and is drawn after the haze pass, and the cut at 256 in the frame the proposal rests on is most likely the haze pass's, on over-bright texels with almost no green. Sent to the fps and gpu sessions for their check. The entry stays a draft; the haze pass's entry is not raised while the speckle's source is unfixed.",
-   "updated": "2026-12-21T01:48Z"
+   "expect": "The census rows whose last writer is that draw (at the luminance downsample's input and at the haze pass's place before it) show what it leaves above 256: with almost no green (the speckle's kind) the cap stays at 256; all channels rising together on lit surfaces means light that was meant to be bright, and 2,048 can stay. The picture at large should not change: the cut seen at the luminance downsample is most likely the haze pass's guard, and the 1,607 is the target's alpha (MRD194). If the texels over 1,000 grow from frame to frame, the cap goes back. Moot if the marker run names the source of the bright texels and it is fixed there",
+   "next": "02:16 UTC 21 Dec: the draw cannot be a census point (MRD197), so the entry is the guard change alone; told the mods, fps and runner sessions. The fps session checked its cards and agrees that the cut at 256 contains the speckle (its PMD37, PML13). The entry stays a draft; the haze pass's entry is not raised while the speckle's source is unfixed. If the A/B ever gets its slot and the rows prove too few, a census part that matches a program's hash is a runner change for the held f7.55, not asked now.",
+   "updated": "2026-12-21T02:16Z"
   },
   {
    "id": "speckle.atomic-guard",
@@ -1309,6 +1312,20 @@
    "expect": "Stands while VKD3D-Proton passes the read-without-format option, which needs Turnip to report it for all 18 formats asked about. Wrong if a program turns up that both does an atomic on a texture and stores colour to it: its store would write one channel",
    "next": "Offline readings made before 21 Dec show such textures as one-channel 32-bit float: the workbench's viewer left the option out. It is fixed; run it again before reading an image format off an old file. The atomic-only textures stay MRD190's case.",
    "updated": "2026-12-21T01:59Z"
+  },
+  {
+   "id": "speckle.census-reading",
+   "kind": "rule",
+   "status": "confirmed",
+   "owner": "any",
+   "title": "Reading the colour census: a count over the bright mark takes alpha too, so colour is judged by the channel maxima or, from runner f7.52 on, by the count of texels with almost no green; a census point is a named program only; 3D textures are not read",
+   "evidence": [
+    "MRD197",
+    "MRD194"
+   ],
+   "expect": "Stands for runner builds up to f7.54. After a guarded pass the count over 256 at the scene colour is the alpha's. It would change with a runner build that counts colour apart from alpha, matches a program by its hash, or adds a volume pass",
+   "next": "Use it when reading the marker run (f7.50: channel maxima) and the colour session (f7.54: the green-starved count). The workbench's reader pairs a pass's before and after samples by frame and shows that count in every table.",
+   "updated": "2026-12-21T02:16Z"
   }
  ]
 }
