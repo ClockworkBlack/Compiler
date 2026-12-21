@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T03:55Z",
+ "updated": "2026-12-21T04:01Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1286,11 +1286,12 @@
     "MRO57",
     "MRD200",
     "MRL117",
-    "MRD201"
+    "MRD201",
+    "MRD211"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "02:16 UTC 21 Dec: the mods session has the entry as a draft (colour-f754, on its branch, not the owner's file) against the checked f7.54 (MRD195), with the judge text sent from here. Read first in that session: the census's count of texels over luma 100 with almost no green, new from f7.52, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker run is read. f7.52 is the checked fallback. 02:37 UTC: its counts are also the baseline for the stand-in session that follows it (speckle.rays-blocked, MRO57); the miss-shading programs' store maps and census names may be added to the draft if the fps session names them. 03:10 UTC: it moves to runner f7.55 once that is published and checked, guard unset (MRL117): the translations are f7.54's, so nothing in its reading changes. It may also save the 11 pre-pass programs for the desk (MRO58). 03:16 UTC: its draft gains two program-info names (67e181d3a101bd72, 06bb6e728c7c99bf) and one census name part for the miss shading, all read at run time; no guard map, as any change to the guard line costs a slower start (MRD201).",
-   "updated": "2026-12-21T03:16Z"
+   "next": "04:01 UTC 21 Dec: runner f7.55 is published and checked here (prerelease f7-runner-vodka-legacy-0.8.5-f7.55-run188, vodka-legacy.exe 32,109,056 bytes, SHA-256 fcc230a9f49d605b3d7261934aaeebc77f0b2f675d6eaebab731e1f576b46e86, MRD211), so the run-sheet session's draft entry moves from f7.54 to it; f7.54 stays the checked fallback. The entry saves the 11 alpha pre-pass programs and names the cube maps' writers for info lines. Read first in that session: the census's count of texels over luma 100 with almost no green, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read. A runner f7.56 is in build; it takes this slot only if it is published and checked before then.",
+   "updated": "2026-12-21T04:01Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1347,7 +1348,7 @@
    "kind": "build",
    "status": "open",
    "owner": "runner",
-   "title": "Runner f7.55, pushed on the runner's branch (34615c45, patches 0111 to 0113), build check running, not published: it keeps f7.54's shader cache key, so the phone keeps its translations and pays only the warm-list rebuild every new exe costs. LARP_F7_ATOMIC_GUARD is now asked for per program: a named program's 32-bit image atomics do nothing where the view bound is not a 32-bit one-channel format, with a record of the heap index used; plus LARP_F7_MATH_LIST, which only counts",
+   "title": "Runner f7.55 (published and checked, MRD211): it keeps f7.54's shader cache key, so the phone keeps its translations and pays only the warm-list rebuild every new exe costs. LARP_F7_ATOMIC_GUARD is asked for per program: a named program's 32-bit image atomics do nothing where the view bound is not a 32-bit one-channel format. Unset in every entry until the 11 alpha pre-pass programs the phone names are saved and translated with it at the desk",
    "switch": {
     "name": "LARP_F7_ATOMIC_GUARD",
     "value": "<hash>,<hash> (records) | skip:<hash>,<hash>; never all on the phone; needs LARP_F7_VIEW_CLASS=1",
@@ -1359,11 +1360,13 @@
     "MRD200",
     "MRL117",
     "MRO58",
-    "MRD203"
+    "MRD203",
+    "MRD211",
+    "MRD212"
    ],
    "expect": "With the guard unset f7.55 behaves as f7.54 (the runner's desk test: every saved program translates identically). With the pre-pass programs named, the guard's lines name the heap index and the view the atomics landed on, and the texture's values stop being integer-like; whether the picture changes depends on who reads that texture. Wrong if the pre-pass atomics take the 64-bit path, which the guard leaves alone: the 11 programs the phone's mismatch file names are not among the saved ones, so the desk has not shown the guard reaches them (MRD200)",
-   "next": "03:10 UTC 21 Dec: f7.55 takes f7.54's place as the owner's next exe once it is published and checked here, with the guard unset (MRL117); f7.54 stays the checked fallback. Asked the runner to publish when workflow run 186 is green, which hashes the guard line must name, whether the pre-pass atomics take the 32-bit path, and whether saving the 11 programs in the colour session costs a slower start; asked the fps session the same of its cards. The guard's own session comes only after the desk has translated those programs with it (MRO58); it costs a warm-list rebuild in and out. 03:31 UTC: the fps session read three saved programs of the pre-pass family: two 32-bit atomics each (an unsigned minimum, an or), no 64-bit one, and f7.55's guard changes all three translations at the desk (MRD203). For the 11 the phone names this is inferred; saving them in the colour session stays the settling step, and what reads the two textures is still to be learned before skip is chosen over a fix.",
-   "updated": "2026-12-21T03:31Z"
+   "next": "04:01 UTC 21 Dec: the release is checked (32,109,056 bytes, SHA-256 fcc230a9…6e86, run 188); it goes to the owner for the colour session after the three runs on f7.50 are uploaded, guard unset. The fps session read what the family's two atomics hold: the nearest alpha-tested depth at half resolution and a class mask at quarter resolution, readers unknown; it would run the guard's skip mode as the first A/B, since a skip can only take integer bits out of a float texture (MRD212). Order unchanged: the colour session saves the 11 programs, the desk translates them with the guard (MRO58), then the guard's own session, which costs a warm-list rebuild in and out.",
+   "updated": "2026-12-21T04:01Z"
   },
   {
    "id": "speckle.read-format",
@@ -1404,11 +1407,12 @@
     "MRD208",
     "MRD209",
     "MRL120",
-    "MRO60"
+    "MRO60",
+    "MRD212"
    ],
-   "expect": "The start line reports no usable replacement and no \"shader replaced\" line follows. Census points and pictures stay as in the marker run (the 23 files are the exe's own sources by size, and the temporal light pass among them uses no wave operation); frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall: then a replacement in use carries the fault, first suspects the four that use wave operations under the emulated half waves, then the one file the exe's tree lacks (0aa7934094794dbf)",
+   "expect": "The start line reports no usable replacement and no \"shader replaced\" line follows. Census points and pictures stay as in the marker run (the 23 files are the exe's own sources by size, and the temporal light pass among them uses no wave operation); frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall: then a replacement in use carries the fault, first suspects the four that use wave operations under the emulated half waves, then the one file the exe's tree lacks (0aa7934094794dbf). A second thing it gives: the view-mismatch file covers those 23 programs for the first time, since a replaced program is never checked (MRD212)",
    "next": "03:55 UTC 21 Dec: proposed to the runner, fps, gpu and run-sheet sessions as the partner of the matching-folder session, after the present sitting is read. Open, asked of the runner: what the runner does when the named folder is empty or missing, whether a relative path is taken from the exe's folder, and what the first start costs (the replacements are in the warm list's identity). Not for the owner until those are answered and the run-sheet session has generated the entry.",
-   "updated": "2026-12-21T03:55Z"
+   "updated": "2026-12-21T04:01Z"
   },
   {
    "id": "pace.run-replacement-set",
@@ -1423,11 +1427,12 @@
     "MRD208",
     "MRD209",
     "MRL120",
-    "MRL121"
+    "MRL121",
+    "MRD212"
    ],
    "expect": "The start line reads usable=94 and refused=0, and the three programs log \"shader replaced\". Their card times fall (the fps session expects up to 9.2 ms a frame back in the world). For colour, against the marker run phase for phase: no change expected, since the hand-written files do the translation's steps (MRL121); a change would point at the translations of the three or at the emulated half waves the replacements run in (MRL120)",
-   "next": "03:55 UTC 21 Dec: a speed session first (MRL121), after the no-replacement run. The folder can be named with LARP_SHADER_REPLACE, so nothing on the phone has to be renamed: proposed to the fps session (a zip whose folder has its own name) and the run-sheet session (the variable in the entry), with the runner to confirm how the path is taken. Still open: whether the marker, the census and the info lines bind to a replaced program (asked of the runner); whether the stand-in is on in it (decided when the stand-in run is read). The fps session's zip stays private and goes to the owner directly, never into this repository.",
-   "updated": "2026-12-21T03:55Z"
+   "next": "04:01 UTC 21 Dec: a speed session first (MRL121), after the no-replacement run. The marker, the census and the info lines bind to a replaced mask pass as before, by the fps session's reading of the code (MRD212); the fps session agrees to it running before its mesh arm if that arm and everything after stay on the same folder. The folder can be named with LARP_SHADER_REPLACE, so nothing on the phone has to be renamed: proposed to the fps session (a zip whose folder has its own name) and the run-sheet session (the variable in the entry), with the runner to confirm how the path is taken. Still open: whether the stand-in is on in it (decided when the stand-in run is read). The fps session's zip stays private and goes to the owner directly, never into this repository.",
+   "updated": "2026-12-21T04:01Z"
   },
   {
    "id": "other.upstream-ahead",
