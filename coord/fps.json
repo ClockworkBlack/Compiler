@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T18:25Z",
+ "updated": "2026-12-21T22:05Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -50,13 +50,13 @@
     "PMD19"
    ],
    "expect": "Both work under the runner's Gamescope session with no build; wrong if the meter shows only the app's own counter (then a present timestamp in the runner)",
-   "updated": "2026-12-21T14:45Z",
+   "updated": "2026-12-21T22:05Z",
    "switch": {
     "name": "F7_RUNLOG",
     "value": "1",
     "build": "GameNative F7 (patch 0076); plus the Frame meter's Panel over the game"
    },
-   "next": "Run log on the 01:16 and 01:27 UTC runs (both warm, status 3-4): the world read about 1 fps both times; every 16-30 fps window was a menu or loading (PMD16, PMD19). The frame meter's panel is still untried. Keep F7_RUNLOG=1 on every run 14:45 UTC: under the owner's rule other.owner-run-limit only as the logs of ordinary play, never a run of its own"
+   "next": "Run log on the 01:16 and 01:27 UTC runs (both warm, status 3-4): the world read about 1 fps both times; every 16-30 fps window was a menu or loading (PMD16, PMD19). The frame meter's panel is still untried. Keep F7_RUNLOG=1 on every run 14:45 UTC: under the owner's rule other.owner-run-limit only as the logs of ordinary play, never a run of its own 22:05 UTC, from the app's half-minute lines of 17:44, 18:47, 19:14 and 21:32 (world only): the one world at heat 2 (18:47) held 2.4-2.9 fps with about 7,000 major faults a second, close to the GPU's own count; the two hot ones (19:14, 21:32, heat 3 to 4, CPU caps 960/1,017 MHz) fell to 0.25-1.3 fps with 8,000-28,000 faults a second, and the busiest game thread waited 12-45 % of each second for a free core. Threads were almost never in D state, so the faults are most likely compressed-RAM swap-ins paid in CPU time [inferred]: heat and paging act together and these logs cannot separate them. Judge a try's rate only from world minutes at heat 2 or lower, unplugged"
   },
   {
    "id": "pace.perfetto-sched",
