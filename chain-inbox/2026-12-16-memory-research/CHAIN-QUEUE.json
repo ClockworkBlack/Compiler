@@ -5,6 +5,6 @@
  "sections": [
   {"file": "chain-inbox/2026-12-16-memory-research/README.md", "file_labels": ["[F7]", "[8E]", "[other]", "[doc]", "[report]", "[inferred]", "[lead]"], "folder_label": "", "labels": {"[8E]": 1, "[F7]": 174, "[doc]": 108, "[inferred]": 20, "[lead]": 4, "[other]": 2, "[report]": 12}, "level": 2, "line": 12, "lines_with_figures": 191, "links": [3, 12], "section": "Data", "sources": 3, "status": "ready", "words": 36065},
   {"file": "chain-inbox/2026-12-16-memory-research/README.md", "file_labels": ["[F7]", "[8E]", "[other]", "[doc]", "[report]", "[inferred]", "[lead]"], "folder_label": "", "labels": {"[doc]": 3, "[inferred]": 45, "[report]": 3}, "level": 2, "line": 208, "lines_with_figures": 115, "links": [3, 15], "section": "Logic", "sources": 0, "status": "ready", "words": 18564},
-  {"file": "chain-inbox/2026-12-16-memory-research/README.md", "file_labels": ["[F7]", "[8E]", "[other]", "[doc]", "[report]", "[inferred]", "[lead]"], "folder_label": "", "labels": {"[inferred]": 2}, "level": 2, "line": 328, "lines_with_figures": 55, "links": [3, 12], "section": "Open items", "sources": 0, "status": "ready", "words": 6424}
+  {"file": "chain-inbox/2026-12-16-memory-research/README.md", "file_labels": ["[F7]", "[8E]", "[other]", "[doc]", "[report]", "[inferred]", "[lead]"], "folder_label": "", "labels": {"[inferred]": 2}, "level": 2, "line": 328, "lines_with_figures": 56, "links": [3, 12], "section": "Open items", "sources": 0, "status": "ready", "words": 6678}
  ]
 }

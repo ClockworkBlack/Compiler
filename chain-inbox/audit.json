@@ -8887,6 +8887,13 @@
    "notes": []
   },
   {
+   "id": "MRO56",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:387",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "SCD1",
    "where": "chain-inbox/2026-12-17-shader-census/README.md:15",
    "ok": true,

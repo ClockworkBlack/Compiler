@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T01:32Z",
+ "updated": "2026-12-21T01:34Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -292,7 +292,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 9,
+   "order": 10,
    "title": "The fps session's adb Perfetto trace of a minute in the world (kit/tools/perfetto-pace.cfg, on the Chromebook), on any cool run after the mesh and generator runs; never commit the trace",
    "switch": {
     "name": "perfetto",
@@ -303,7 +303,7 @@
     "MRD97"
    ],
    "expect": "See the fps board's pace.perfetto-sched: what the title's threads do in the not-yet-sent gap",
-   "updated": "2026-12-21T01:16Z",
+   "updated": "2026-12-21T01:34Z",
    "next": "21 Dec: open to any cool session with the Chromebook on adb; not in the queue (the fps board's pace.perfetto-sched)."
   },
   {
@@ -600,7 +600,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 8,
+   "order": 9,
    "title": "After the f7.21 speckle run and the VKD3D-dump run (order 5): one run with VISE (MIT script extender, built from source or hash-checked by the mods session, in its own folder) freezing clock, weather and time-cycle at one spot, through WINEDLLOVERRIDES=xinput1_4=n,b; nothing else changed from the run before it",
    "evidence": [
     "MRD118",
@@ -608,21 +608,21 @@
    ],
    "expect": "VISE loads under GameNative's Wine and FEX and costs a few ms a frame at most; two runs at the frozen scene differ much less than today's 2.7 to 4.1 fps swing, and the speckle screenshots and colour census become comparable run to run. Wrong if it will not load, or its own cost hides the difference",
    "next": "Owner's word on running a verified third-party DLL given 18 Dec (relayed by the runner session). Waits for the mods session's verified build and the two runs before it; kept out of the speckle runs, which test the count fix while a GPU hang is open. 22:06: run 6 is VISE's load-and-cost check (pace.run-vise-load); this freeze run follows only if the cost is within noise. The mods session builds VISE once the owner confirms in its own session.",
-   "updated": "2026-12-21T01:16Z"
+   "updated": "2026-12-21T01:34Z"
   },
   {
    "id": "pace.run-vise-load",
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 7,
+   "order": 8,
    "title": "VISE loaded with no script, overlay and tracer off, on the run-5 settings (WINEDLLOVERRIDES=xinput1_4=n,b, LARP_CARD_TIMES=1, F7_RUNLOG=1); nothing else changed",
    "evidence": [
     "MRD118"
    ],
    "expect": "vise.log shows the proxy loaded and the build matched; card ms a frame and per-thread waits within the run-to-run noise of run 5. Wrong if it will not load or costs more than a few ms a frame",
    "next": "22:25: VISE v0.8.0 built and inspected by the mods session, never run, in the private Codebreakers repo (branch claude/jolly-einstein-iziuda, vise/dist): six files go beside vodka-legacy.exe, no subfolders; xinput1_4.dll 704,232 B sha256 38e36042…a090; vise_core.dll 6,275,220 B 4b42a539…e23c; vise-luau.asi 5,331,479 B 728166e4…c5f5; vise.ini 407 B a4586e2e…c731 (overlay, DevBridge and tracer off); two data files. The load is NOT to use a container-wide WINEDLLOVERRIDES (the runner: it may displace GameNative's own list; Wine skips a game-folder xinput1_4 by default): use f7.22's one-line 'VISE:' start line and LARP_F7_VISE_ORDER=1 (the rule for the runner exe only, then restart). Steps for the owner are written once f7.22 is published and after runs 4 and 5. 22:36: f7.22 published (run 86, vodka-legacy.exe 31,262,720 B, SHA-256 757f613a…e8bb, downloaded and checked): it is f7.21 plus the VISE line and LARP_F7_VISE_ORDER=1. Steps written for the owner in chat; this run still follows runs 4 and 5. 21 Dec: not in the owner's queue: a draft entry on the run sheet; it waits behind the colour and mesh sessions.",
-   "updated": "2026-12-21T01:16Z"
+   "updated": "2026-12-21T01:34Z"
   },
   {
    "id": "speckle.vkd3d-override",
@@ -643,7 +643,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 10,
+   "order": 11,
    "title": "After the budget run: the same set-up plus FEX_VECTORTSOENABLED=1 and FEX_MEMCPYSETTSOENABLED=1 in Edit container › Environment (the Intermediate preset keeps scalar TSO on but vector and memcpy/memset ordering off); nothing else changed. Proof the variables reached the game: fex-runtime.log's vodka-legacy.exe line reads fex_vtso \"1\"",
    "evidence": [
     "MRD130",
@@ -654,7 +654,7 @@
    ],
    "expect": "If the world-entry crash (a null first field read on the title thread, 1 of 3 loads, warm starts) is a store-ordering race under FEX, it stops; judged on 3 or more cool world entries per arm, with crash count and world-entry time (the slower vector code's cost). Wrong if it still crashes with fex_vtso 1 (then not ordering)",
    "next": "Agreed with the runner session 19 Dec 05:10 UTC; the app passes container FEX_* variables to every process (BionicProgramLauncherComponent), so no build is needed 21 Dec: held: a draft entry on the run sheet, offered only if the crash comes back; neither run of 20 Dec crashed (MRD150, MRD152).",
-   "updated": "2026-12-21T01:16Z"
+   "updated": "2026-12-21T01:34Z"
   },
   {
    "id": "gpu.run-clamp",
@@ -760,7 +760,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 6,
+   "order": 7,
    "title": "Rays (a lead from gpu, [inferred]): every traced ray misses on the phone, so the GI probes and gathers see open sky and sun everywhere. Test, no new build: after the frame-graph run, on the same runner (f7.38) and settings plus LARP_F7_DROP_PROGRAMS=f22a76fcb967ee59,6d7fe7745ab9c6d8,3592426e3e9142d8 (screen-probe ray trace, the V-buffer ray trace and the primary gather; the irradiance-cache gather is already skipped), screenshots at the same places. Arm B only if arm A's picture breaks badly: the same without 3592426e3e9142d8",
    "evidence": [
     "MRD139",
@@ -769,7 +769,7 @@
    ],
    "expect": "Isolated bright dots gone or far fewer; GI stale or darker, so judge only the dots, not the overall colour. If the dots stay, the ray lead is closed",
    "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time 21 Dec: not run as a test of its own. The lead stands (MRL111: light that counts on ray-traced occlusion is the likeliest source of the over-bright texels). The fps session has proposed a drop-phase test to the runner, after the marker run and arm E; the colour reading of that phase is the driver session's.",
-   "updated": "2026-12-21T01:16Z"
+   "updated": "2026-12-21T01:34Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -1256,6 +1256,22 @@
    ],
    "next": "Told the runner at 01:29 UTC 21 Dec, while run 182 (f7.54) was building: no label bump until it has published, no re-run of run 177 (f7.53), then move the label out of the workflow file. 01:32 UTC: the runner agrees: nothing touching the workflow file until run 184 has published, run 177 is not re-run, f7.53 is dropped, and after run 184 the label moves to a one-line file under kit/xbox-series/runner/.",
    "updated": "2026-12-21T01:32Z"
+  },
+  {
+   "id": "speckle.run-guard-cap",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 6,
+   "title": "A colour A/B on the store guard's cap (the fps session's PMO14): the colour profile with 65504 in place of 256 on the guard's entries for the sun or moon disc and the forward-lit draw (4eb407bd8e8d0223), nothing else changed; a session of its own after the crowd arm, cool start, unplugged, the same spot with the sun in view",
+   "evidence": [
+    "MRO56",
+    "MRO55",
+    "MRL111"
+   ],
+   "expect": "The disc and the forward-lit surfaces come out brighter and closer to what the exposure assumes; the over-bright texels may grow again (the caps were set to stop the speckle growing): a trade, not a fix. Wrong if the picture does not change. Moot if the marker run names the source of the bright texels and it is fixed there",
+   "next": "Accepted at 01:34 UTC 21 Dec, after the marker run's reading. Open: which entry of the sheet's guard is the disc's (asked of the fps session), and the gpu session's view, as it chose the programs and the cap. The mods session gets the entry once the value is settled.",
+   "updated": "2026-12-21T01:34Z"
   }
  ]
 }
