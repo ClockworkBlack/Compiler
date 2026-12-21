@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T06:33Z",
+ "updated": "2026-12-21T06:34Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1615,12 +1615,13 @@
    "owner": "any",
    "title": "A session with the runner's indexed mesh lever (LARP_F7_MESH_INDEXED, the phase lever indexed) runs only on a Turnip that has Mesa's work-around for indexed draws with many degenerate triangles on the Adreno 830 (Mesa !47305, in main since 11 Dec 2026): every F7 build on the base of 15 Dec, F7passes1 and F7cs2 among them. Not GameNative's stock Turnips, nor any build from Mesa main before 11 Dec",
    "expect": "Stands while the runner's ordered index path writes culled and dead triangles as (0, 0, 0). It would fall away if that path wrote only live triples. Wrong if a session with the lever on loses the GPU on an F7 driver: then the work-around does not cover this draw pattern",
-   "next": "06:31 UTC 21 Dec: found while reading the recipe's newest release; told the fps, runner and gpu sessions. With the work-around the dead triangles reach the rasterizer's zero-area test, so they are not free on this phone (unmeasured): one candidate if arm F's draw time does not fall.",
+   "next": "06:31 UTC 21 Dec: found while reading the recipe's newest release; told the fps, runner and gpu sessions. With the work-around the dead triangles reach the rasterizer's zero-area test, so they are not free on this phone (unmeasured): one candidate if arm F's draw time does not fall. 06:34 UTC 21 Dec: the gpu session read the code at our pin and expects the dead triangles to cost microseconds a frame, so they are not a likely reason for a slow indexed path; the runner agrees with the rule and notes live-only triples for its next mesh build; the mods session's sheet tool now refuses an indexed entry on a driver that is not an F7 build (MRD243).",
    "evidence": [
     "MRD241",
-    "MRD239"
+    "MRD239",
+    "MRD243"
    ],
-   "updated": "2026-12-21T06:31Z"
+   "updated": "2026-12-21T06:34Z"
   }
  ]
 }
