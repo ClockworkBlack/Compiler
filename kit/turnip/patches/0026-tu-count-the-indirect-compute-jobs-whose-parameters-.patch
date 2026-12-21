@@ -1,0 +1,186 @@
+From 49c6228938dcf11d72a3fe6d3821bbc405f10961 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 08:56:53 +0000
+Subject: [PATCH] tu: count the indirect compute jobs whose parameters take the
+ shared copy (F7 0026)
+
+On A7XX gen3 and later the driver parameters of a compute shader reach it
+through a small uniform buffer. A direct dispatch fills it on the CPU. An
+indirect one can point it at the argument buffer only when the shader reads
+no more than the three group counts and the argument address is a multiple
+of 16; every other indirect job goes through one shared slot: a full wait
+for idle, three copies by the command processor, a write, a wait for memory
+writes, a cache invalidation and a second full wait.
+
+Any shader that reads gl_WorkGroupID or gl_GlobalInvocationID reads the
+base group (parameters 4 to 6), because compute system values are lowered
+with a base work-group ID, so every indirect job of such a shader pays the
+two waits.
+
+Count the indirect jobs by how their parameters reached the shader, in a
+line of their own beside the wait line, take the copies' waits out of that
+line's "other full waits", and add 2 to the timeline's "waited" for a job
+that went through the copy.
+---
+ src/freedreno/vulkan/tu_cmd_buffer.cc  | 46 ++++++++++++++++++++++++--
+ src/freedreno/vulkan/tu_cmd_buffer.h   |  5 +++
+ src/freedreno/vulkan/tu_device.h       |  8 +++++
+ src/freedreno/vulkan/tu_tracepoints.py |  4 ++-
+ 4 files changed, 59 insertions(+), 4 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 79f92b9de2e..ed6992e00c4 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -4426,6 +4426,15 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+          const uint32_t clears = p_atomic_xchg(&mem->wait_clear, 0);
+          const uint32_t blits = p_atomic_xchg(&mem->wait_blit, 0);
+          const uint32_t inits = p_atomic_xchg(&mem->wait_init, 0);
++         /* F7 patch 0026: the indirect compute jobs by how their driver
++          * parameters reached the shader.
++          */
++         const uint32_t ind_none = p_atomic_xchg(&mem->cs_ind_none, 0);
++         const uint32_t ind_direct = p_atomic_xchg(&mem->cs_ind_direct, 0);
++         const uint32_t ind_params =
++            p_atomic_xchg(&mem->cs_ind_copy_params, 0);
++         const uint32_t ind_align = p_atomic_xchg(&mem->cs_ind_copy_align, 0);
++         const uint32_t ind_copies = ind_params + ind_align;
+          tu_f7_mem_log("GPU waits recorded in the last %.0f s: %u full waits "
+                        "for idle in all. Compute jobs: %u (%u indirect), %u "
+                        "of them after a full wait (%u for a barrier's "
+@@ -4442,12 +4451,23 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+                        pts[1], idle[1], cche[1], pts[2], idle[2], cche[2],
+                        pts[0], idle[0], cche[0], ts, clears, blits, inits,
+                        all - MIN2(all, in_flushes + ts + clears + blits +
+-                                          2 * inits),
++                                          2 * inits + 2 * ind_copies),
+                        p_atomic_xchg(&mem->wait_mem, 0),
+                        p_atomic_xchg(&mem->wait_me, 0), slice,
+                        p_atomic_xchg(&mem->uche_clean, 0),
+                        p_atomic_xchg(&mem->uche_invalidate, 0),
+                        p_atomic_xchg(&mem->flushes_emitted, 0));
++         tu_f7_mem_log("Indirect compute jobs recorded in the last %.0f s: "
++                       "%u. How their parameters reached the shader: %u "
++                       "read none, %u straight from the argument buffer, %u "
++                       "through the driver's shared copy, with two full "
++                       "waits and a cache invalidation each, which the "
++                       "line above leaves out of its other full waits (%u "
++                       "because the shader reads more than the three group "
++                       "counts, %u only because the argument address is not "
++                       "a multiple of 16)",
++                       (t - mem->rp_last_ns) / 1e9, jobs_ind, ind_none,
++                       ind_direct, ind_copies, ind_params, ind_align);
+       }
+       mem->rp_buckets = 0;
+       mem->rp_dropped = 0;
+@@ -10620,8 +10640,11 @@ tu_emit_compute_driver_params(struct tu_cmd_buffer *cmd,
+ 
+    if (cmd->device->physical_device->info->props.load_shader_consts_via_preamble) {
+       uint32_t num_consts = const_state->driver_params_ubo.size;
+-      if (num_consts == 0)
++      if (num_consts == 0) {
++         if (info->indirect) /* F7 patch 0026 */
++            p_atomic_inc(&cmd->device->f7_mem.cs_ind_none);
+          return;
++      }
+ 
+       bool direct_indirect_load =
+          !(info->indirect & 0xf) &&
+@@ -10646,6 +10669,7 @@ tu_emit_compute_driver_params(struct tu_cmd_buffer *cmd,
+          iova = consts.iova;
+       } else if (direct_indirect_load) {
+          iova = info->indirect;
++         p_atomic_inc(&cmd->device->f7_mem.cs_ind_direct); /* F7 patch 0026 */
+       } else {
+          /* Vulkan guarantees only 4 byte alignment for indirect_offset.
+           * However, CP_LOAD_STATE.EXT_SRC_ADDR needs 16 byte alignment.
+@@ -10653,6 +10677,16 @@ tu_emit_compute_driver_params(struct tu_cmd_buffer *cmd,
+ 
+          uint64_t indirect_iova = info->indirect;
+ 
++         /* F7 patch 0026: this path has two full waits and a cache
++          * invalidation for every job. Count it by what sent the job here,
++          * and tell the timeline.
++          */
++         if (num_consts > IR3_DP_CS(base_group_x))
++            p_atomic_inc(&cmd->device->f7_mem.cs_ind_copy_params);
++         else
++            p_atomic_inc(&cmd->device->f7_mem.cs_ind_copy_align);
++         cmd->state.f7_params_copied = true;
++
+          /* Wait for any previous uses to finish. */
+          tu_cs_emit_wfi(cs);
+ 
+@@ -10866,12 +10900,18 @@ tu_dispatch(struct tu_cmd_buffer *cmd,
+    cmd->state.f7_flush_site = 1;
+    tu_emit_cache_flush<CHIP>(cmd);
+    cmd->state.f7_flush_site = 0;
+-   const bool f7_waited_cs = cmd->state.f7_flush_waited; /* F7 patch 0023 */
++   uint8_t f7_waited_cs = cmd->state.f7_flush_waited ? 1 : 0; /* F7 patch 0023 */
+ 
+    /* note: no reason to have this in a separate IB */
+    tu_cs_emit_state_ib(cs, tu_emit_consts<CHIP>(cmd, true));
+ 
++   cmd->state.f7_params_copied = false;
+    tu_emit_compute_driver_params<CHIP>(cmd, cs, shader, info);
++   /* F7 patch 0026: the timeline's "waited" gets 2 added when the job's
++    * parameters went through the shared copy.
++    */
++   if (cmd->state.f7_params_copied)
++      f7_waited_cs |= 2;
+ 
+    if (cmd->state.dirty & TU_CMD_DIRTY_COMPUTE_DESC_SETS) {
+       tu6_emit_descriptor_sets<CHIP>(cmd, VK_PIPELINE_BIND_POINT_COMPUTE);
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.h b/src/freedreno/vulkan/tu_cmd_buffer.h
+index bf448c1b38d..b0a30a7974f 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.h
++++ b/src/freedreno/vulkan/tu_cmd_buffer.h
+@@ -630,6 +630,11 @@ struct tu_cmd_state
+     * the timeline's compute lines.
+     */
+    bool f7_flush_waited;
++   /* F7 patch 0026: whether the parameters of the compute job being
++    * recorded went through the driver's shared copy, with its two full
++    * waits.
++    */
++   bool f7_params_copied;
+ 
+    bool predication_active;
+    bool msaa_disable;
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index cee5e7ed93b..6b6fdc08aa0 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -411,6 +411,14 @@ struct tu_f7_mem {
+     */
+    uint32_t wait_clear, wait_blit, wait_init;
+    uint32_t wfi_all_last;
++   /* F7 patch 0026: the indirect compute jobs since the last line, by how
++    * their driver parameters reached the shader: the shader reads none;
++    * straight from the argument buffer; through the driver's one shared
++    * copy, which costs two full waits and a cache invalidation a job
++    * (because the shader reads more than the three group counts, or only
++    * because the argument address is not a multiple of 16). Atomics.
++    */
++   uint32_t cs_ind_none, cs_ind_direct, cs_ind_copy_params, cs_ind_copy_align;
+    int64_t peak;
+    int64_t last_total;
+    uint64_t start_ns;
+diff --git a/src/freedreno/vulkan/tu_tracepoints.py b/src/freedreno/vulkan/tu_tracepoints.py
+index 4d4a7fc29a0..92d47a14c69 100644
+--- a/src/freedreno/vulkan/tu_tracepoints.py
++++ b/src/freedreno/vulkan/tu_tracepoints.py
+@@ -280,7 +280,9 @@ begin_end_tp('compute',
+           Arg(type='tu_sha1_str', var='cs_sha1',
+               c_format='%s', copy_func='strcpy'),
+           # F7 patch 0023: 1 when the flush before this job carried a full
+-          # wait for idle (a barrier's stages, or the constant cache).
++          # wait for idle (a barrier's stages, or the constant cache). F7
++          # patch 0026 adds 2 when an indirect job's parameters went through
++          # the driver's shared copy, with two full waits of its own.
+           Arg(type='uint8_t',  var='waited',         c_format='%u'),
+           ])
+ 
+-- 
+2.43.0
+

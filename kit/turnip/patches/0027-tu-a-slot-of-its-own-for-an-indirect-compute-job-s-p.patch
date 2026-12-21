@@ -1,0 +1,157 @@
+From 9bdbb5b625e7fb22e5a171497eda0317944eb452 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 08:57:01 +0000
+Subject: [PATCH] tu: a slot of its own for an indirect compute job's
+ parameters, on request (F7 0027)
+
+With TU_F7_INDIRECT_SLOT=1 an indirect compute job whose driver parameters
+would go through the one shared copy, with a full wait before it and a cache
+invalidation and a second full wait after it, gets a 64-byte slot of its own
+in the command buffer's writable memory instead. What the driver knows
+(base group zero, the subgroup size and shift) is written on the CPU while
+recording, as for a direct dispatch; the command processor copies the three
+group counts in from the argument buffer and waits for its own writes.
+
+Nothing used the slot before in this command buffer, so there is no earlier
+use to wait for, and no shader read it before, so no cache holds a line of
+it; every primary command buffer starts with a cache invalidation, as the
+CPU-written parameters of a direct dispatch already rely on.
+
+Only the three group counts are written while the GPU runs. A shader that
+reads gl_NumWorkGroups is therefore the one kind that could see a stale
+value, if the GPU's cache had the slot's line before the copy landed (a
+neighbouring slot's read, should a cache line be wider than a slot; a
+secondary command buffer run twice in one primary). The start-up test of
+patch 0028 checks the first on the device at hand.
+
+Off unless asked for; the line of indirect jobs counts the jobs that took
+it.
+---
+ src/freedreno/vulkan/tu_cmd_buffer.cc | 47 +++++++++++++++++++++++++--
+ src/freedreno/vulkan/tu_device.cc     | 11 +++++++
+ src/freedreno/vulkan/tu_device.h      |  7 ++++
+ 3 files changed, 63 insertions(+), 2 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index ed6992e00c4..b8490dd49d3 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -4435,6 +4435,7 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+             p_atomic_xchg(&mem->cs_ind_copy_params, 0);
+          const uint32_t ind_align = p_atomic_xchg(&mem->cs_ind_copy_align, 0);
+          const uint32_t ind_copies = ind_params + ind_align;
++         const uint32_t ind_slot = p_atomic_xchg(&mem->cs_ind_slot, 0);
+          tu_f7_mem_log("GPU waits recorded in the last %.0f s: %u full waits "
+                        "for idle in all. Compute jobs: %u (%u indirect), %u "
+                        "of them after a full wait (%u for a barrier's "
+@@ -4465,9 +4466,11 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+                        "line above leaves out of its other full waits (%u "
+                        "because the shader reads more than the three group "
+                        "counts, %u only because the argument address is not "
+-                       "a multiple of 16)",
++                       "a multiple of 16), %u through a slot of their own "
++                       "with no wait (TU_F7_INDIRECT_SLOT)",
+                        (t - mem->rp_last_ns) / 1e9, jobs_ind, ind_none,
+-                       ind_direct, ind_copies, ind_params, ind_align);
++                       ind_direct, ind_copies, ind_params, ind_align,
++                       ind_slot);
+       }
+       mem->rp_buckets = 0;
+       mem->rp_dropped = 0;
+@@ -10670,6 +10673,46 @@ tu_emit_compute_driver_params(struct tu_cmd_buffer *cmd,
+       } else if (direct_indirect_load) {
+          iova = info->indirect;
+          p_atomic_inc(&cmd->device->f7_mem.cs_ind_direct); /* F7 patch 0026 */
++      } else if (cmd->device->f7_indirect_slot) {
++         /* F7 patch 0027: a slot of this job's own instead of the shared
++          * one below. Nothing has used it, so there is no earlier use to
++          * wait for, and no shader has read it, so no cache holds a line of
++          * it. What the driver knows is written now, as for a direct
++          * dispatch (the base group of an indirect dispatch is zero); the
++          * command processor copies the three group counts in from the
++          * argument buffer, as it does below. The slot is 64 bytes aligned
++          * to 64, in memory the GPU may write.
++          */
++         const struct tu_dispatch_info no_groups = {};
++         struct ir3_driver_params_cs driver_params =
++            build_driver_params_cs(variant, &no_groups);
++
++         static_assert(dword_sizeof(driver_params) == 16,
++                       "a slot is one 64-byte line");
++         assert(num_consts <= dword_sizeof(driver_params));
++
++         struct tu_cs_memory slot;
++         tu_cs_set_writeable(&cmd->sub_cs, true);
++         VkResult result = tu_cs_alloc(&cmd->sub_cs, 1,
++                                       dword_sizeof(driver_params), &slot);
++         tu_cs_set_writeable(&cmd->sub_cs, false);
++         if (result != VK_SUCCESS) {
++            vk_command_buffer_set_error(&cmd->vk, result);
++            return;
++         }
++         assert(slot.writeable && !(slot.iova & 63));
++         memcpy(slot.map, &driver_params, sizeof(driver_params));
++
++         for (uint32_t i = 0; i < 3; i++) {
++            tu_cs_emit_pkt7(cs, CP_MEM_TO_MEM, 5);
++            tu_cs_emit(cs, 0);
++            tu_cs_emit_qw(cs, slot.iova + i * sizeof(uint32_t));
++            tu_cs_emit_qw(cs, info->indirect + i * sizeof(uint32_t));
++         }
++         tu_cs_emit_pkt7(cs, CP_WAIT_MEM_WRITES, 0);
++
++         iova = slot.iova;
++         p_atomic_inc(&cmd->device->f7_mem.cs_ind_slot);
+       } else {
+          /* Vulkan guarantees only 4 byte alignment for indirect_offset.
+           * However, CP_LOAD_STATE.EXT_SRC_ADDR needs 16 byte alignment.
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index e586ee1209b..a1e96f573b4 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -3585,6 +3585,17 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+ 
+    device->vis_stream_count = 0;
+ 
++   {
++      /* F7 patch 0027 */
++      const char *opt = os_get_option("TU_F7_INDIRECT_SLOT");
++      device->f7_indirect_slot = opt && atoi(opt) > 0;
++      if (device->f7_indirect_slot)
++         tu_f7_mem_log("indirect compute jobs whose parameters would go "
++                       "through the driver's shared copy get a slot of "
++                       "their own instead, with no wait "
++                       "(TU_F7_INDIRECT_SLOT)");
++   }
++
+    tu_f7_wait_probe(device); /* F7 patch 0024: only when asked for */
+ 
+    *pDevice = tu_device_to_handle(device);
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 6b6fdc08aa0..5dcc1b2885c 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -419,6 +419,8 @@ struct tu_f7_mem {
+     * because the argument address is not a multiple of 16). Atomics.
+     */
+    uint32_t cs_ind_none, cs_ind_direct, cs_ind_copy_params, cs_ind_copy_align;
++   /* F7 patch 0027: those that got a slot of their own instead. */
++   uint32_t cs_ind_slot;
+    int64_t peak;
+    int64_t last_total;
+    uint64_t start_ns;
+@@ -638,6 +640,11 @@ struct tu_device
+ 
+    /* F7: the driver's own census of its GPU memory, by kind (tu_f7_mem_*). */
+    struct tu_f7_mem f7_mem;
++   /* F7 patch 0027: TU_F7_INDIRECT_SLOT=1. An indirect compute job whose
++    * driver parameters would go through the one shared copy, with its two
++    * full waits, gets a slot of its own in the command buffer's memory.
++    */
++   bool f7_indirect_slot;
+ };
+ VK_DEFINE_HANDLE_CASTS(tu_device, vk.base, VkDevice, VK_OBJECT_TYPE_DEVICE)
+ 
+-- 
+2.43.0
+
