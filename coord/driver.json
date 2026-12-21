@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T14:08Z",
+ "updated": "2026-12-21T14:13Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1203,7 +1203,7 @@
    "status": "ready",
    "owner": "owner",
    "order": 1,
-   "title": "Marker entry on f7.50: first try 21 Dec 13:55 lost the GPU in the world's first seconds (one unlit frame read); run it again, cool and unplugged, 4 min after the city appears",
+   "title": "Marker entry on f7.50 again, with LARP_F7_PHASES_START=150 and nothing else changed (the first try, 21 Dec 13:55, lost the GPU at the world's start); cool, unplugged, 4 min after the city appears",
    "evidence": [
     "MRD174",
     "MRD175",
@@ -1213,17 +1213,19 @@
     "MRD197",
     "MRD202",
     "MRD281",
+    "MRD282",
     "MRL104",
     "MRL108",
     "MRL109",
     "MRL111",
     "MRL142",
+    "MRL143",
     "MRO43",
     "MRO50"
    ],
    "expect": "The cast probe's three lines read exact on every read. Marker texels before the haze pass are 0 if every texel is redrawn each frame; texels left, magenta in the mark phases' pictures, are the part no pass writes. The temporal resolve's output is no brighter than its inputs unless that pass makes the spikes. Wrong reads at the probe would name the driver's decode of the cast view as the cause of the single-colour patches, and the e5-copy run follows",
    "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177) The owner's run list was replaced at 00:41 UTC by the one at Codebreakers 61f02890 (SHA-256 c1500a25…ff4c): the marker entry is the same in effect (it now also sets TU_DEBUG to the value the container already had) 02:16 UTC 21 Dec: on this run's logs (f7.50) a census count over 256 takes alpha too, so colour is judged by the channel maxima; the combined deferred pass's name part matches both of its programs, so its written place is read before and after it; its two volume inputs are not read (MRD197). 03:31 UTC: the owner's run list was replaced again (SHA-256 eb93b3a6…5680, MRD202): the marker entry is the same in effect (it now also sets the two ambient names to 0, the values the container already had), and the stand-in run follows it in the same sitting. Its reflection census points are the baseline the stand-in run is read against (MRL118).",
-   "updated": "2026-12-21T14:08Z"
+   "updated": "2026-12-21T14:13Z"
   },
   {
    "id": "speckle.run-standin",
@@ -1997,13 +1999,15 @@
    "kind": "hypothesis",
    "status": "lead",
    "owner": "runner",
-   "title": "A lost GPU (a hang, no page fault) one frame after the world's first frame on f7.50, 21 Dec 13:55; new against f7.47; a second one in the same place makes it a fault. Runner asked: does anything f7.50 added act on the world's first frames; phase clock from the first full world frame; near-marker counts",
+   "title": "A lost GPU (a hang, no page fault) in the GPU work right after the world's first full frame on f7.50, 21 Dec 13:55. The runner reads none of f7.50's five world-start changes as the cause (MRD282). A second hang there brings a session with the reflection jobs guarded (MRL143)",
    "evidence": [
     "MRD281",
+    "MRD282",
     "MRL142",
+    "MRL143",
     "MRO77"
    ],
-   "updated": "2026-12-21T14:08Z"
+   "updated": "2026-12-21T14:13Z"
   }
  ]
 }
