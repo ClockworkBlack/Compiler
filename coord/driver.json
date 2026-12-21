@@ -1252,6 +1252,19 @@
    "updated": "2026-12-21T15:50Z"
   },
   {
+   "id": "speckle.fix4-filtercap",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 1,
+   "title": "Fix try 4 (reflection filter cap) handed over 21 Dec ~16:55 (MRD291); waiting for the owner's run. Fix try 5 (integer lighting-history replacement) waits behind it",
+   "evidence": [
+    "MRD290",
+    "MRD291"
+   ],
+   "expect": "The confetti thins or goes and the purple cast weakens; watch for flat white highlights (fallback cap 256). If nothing changes, the spikes enter after the filters and fix try 5 is next"
+  },
+  {
    "id": "speckle.fix3-motionguard",
    "kind": "run",
    "status": "done",
