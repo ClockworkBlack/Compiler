@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T00:09Z",
+ "updated": "2026-12-21T00:12Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1080,11 +1080,14 @@
     "MRD148",
     "MRL103",
     "MRD175",
-    "MRL109"
+    "MRL109",
+    "MRD176",
+    "MRL111",
+    "MRO51"
    ],
    "expect": "If the temporal passes or the light cache keep colour as brightness plus differences, the fault is where the differences are stored and read back. Wrong if no such form exists between the lighting and the packed-light textures",
-   "next": "Out as written (gpu, 23:45 UTC 20 Dec): no texture between the lighting and the packed-light textures stores colour as differences. What is left is inside one pass: the temporal resolve's clamp box in its difference space can make green negative, the pack cuts it to 0, and its inverse tone map grows without bound near its pole (MRL109). The marker run's census at that pass has its inputs and output in one frame",
-   "updated": "2026-12-21T00:09Z"
+   "next": "Out as written (gpu, 23:45 UTC 20 Dec): no texture between the lighting and the packed-light textures stores colour as differences. What is left is inside one pass: the temporal resolve's clamp box in its difference space can make green negative, the pack cuts it to 0, and its inverse tone map grows without bound near its pole (MRL109). The marker run's census at that pass has its inputs and output in one frame. gpu's fit (00:01 UTC 21 Dec): the resolve can recolour brightness but not make it, so the bright texels come from upstream (MRD176, MRL111); four counts at that pass would settle it (MRO51, for a runner build after the marker run)",
+   "updated": "2026-12-21T00:12Z"
   },
   {
    "id": "speckle.banana-1002",
@@ -1102,10 +1105,10 @@
   {
    "id": "speckle.run-marker",
    "kind": "run",
-   "status": "open",
+   "status": "ready",
    "owner": "owner",
    "order": 1,
-   "title": "The marker run: runner f7.50 (prerelease f7-runner-vodka-legacy-0.8.5-f7.50-run168, vodka-legacy.exe 31,809,024 bytes, SHA-256 8a1c450b023e43cf84ef42189b26542663f91c0c13189e9800c697a6c07728dd), app 1.4.32, Turnip F7passes1 (no driver change), the run sheet's marker entry: clear-haze's variables with the marker at the material-mask pass, the cast probe on, the frame graph, and a 190 s phase plan that repeats (mark 40, plain 40, graph 20, mark 40, two 10 s mesh phases, plain 30). Charged over 50 %, unplugged, cool start; stand still at one spot for 4 minutes after the world appears; upload the logs, the phase pictures and the frame-graph folder",
+   "title": "The marker run: runner f7.50 (prerelease f7-runner-vodka-legacy-0.8.5-f7.50-run168, vodka-legacy.exe 31,809,024 bytes, SHA-256 8a1c450b023e43cf84ef42189b26542663f91c0c13189e9800c697a6c07728dd), app 1.4.32, Turnip F7passes1 (no driver change), the run sheet's marker entry: clear-haze's variables with the marker at the material-mask pass, the cast probe on, the frame graph, and a 190 s phase plan that repeats (mark 40, plain 40, graph 20, mark 40, two 10 s mesh phases, plain 30; Codebreakers 8736947a, f7-runs.json SHA-256 87910888…b830). Charged over 50 %, unplugged, cool start; stand still at one spot for 4 minutes after the world appears; upload the logs, the phase pictures and the frame-graph folder",
    "evidence": [
     "MRD174",
     "MRD175",
@@ -1113,11 +1116,14 @@
     "MRL108",
     "MRL109",
     "MRO43",
-    "MRO50"
+    "MRO50",
+    "MRD176",
+    "MRL111",
+    "MRD177"
    ],
    "expect": "The cast probe's three lines read exact on every read. Marker texels before the haze pass are 0 if every texel is redrawn each frame; texels left, magenta in the mark phases' pictures, are the part no pass writes. The temporal resolve's output is no brighter than its inputs unless that pass makes the spikes. Wrong reads at the probe would name the driver's decode of the cast view as the cause of the single-colour patches, and the e5-copy run follows",
-   "next": "The exe is checked. The mods session is making four small edits to the sheet (the two split mesh phases, the judge text, the upload line, the builds line) and clearing the draft flag; the owner gets the exe and the generated file once that file is checked here",
-   "updated": "2026-12-21T00:09Z"
+   "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177)",
+   "updated": "2026-12-21T00:12Z"
   }
  ]
 }
