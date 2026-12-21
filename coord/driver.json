@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T18:22Z",
+ "updated": "2026-12-21T19:05Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1269,36 +1269,35 @@
   {
    "id": "speckle.fix6-directoff",
    "kind": "run",
-   "status": "testing",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
-   "title": "Fix try 6: fix try 3 with direct memory off (the three direct-memory settings at 0), runtime-only (MRD302); the list is checked and with the owner since 21 Dec about 18:20 UTC (MRD303)",
+   "title": "Fix try 6: fix try 3 with direct memory off; ran 21 Dec 18:47 UTC as set, the picture not fixed (MRD304)",
    "evidence": [
-    "MRD297",
-    "MRD299",
-    "MRD300",
     "MRD302",
-    "MRD303"
+    "MRD303",
+    "MRD304"
    ],
    "expect": "The runner's prediction: props keep their shape from frame to frame and the three-picture replays stop; the dots may weaken. About 1.6 GB more memory on paper, so a lower rate or an end for lack of memory is possible. Props still swapping clears direct memory and makes compaction off the next try",
-   "next": "Wait for the owner's run and its 10-second video at the same place. In the log first: the in-place line gone, the heap fed, the minute line's true bytes of copies against 687 and 706 MB; then prop identity from frame to frame and any three-picture repeat"
+   "next": "None: direct memory is cleared as the cause. The repeat of three pictures went and the frame rate rose to 3 fps, so whether it stays off is the runner's call"
   },
   {
    "id": "speckle.fix6-nocompact",
    "kind": "run",
-   "status": "lead",
+   "status": "ready",
    "owner": "owner",
-   "order": 2,
+   "order": 1,
    "title": "Fix try 7, only if props still swap with direct memory off: fix try 3 with the mesh compaction off (MRD301); on the owner's list as the second entry (MRD303)",
    "evidence": [
     "MRD297",
     "MRD300",
     "MRD301",
     "MRD302",
-    "MRD303"
+    "MRD303",
+    "MRD304"
    ],
    "expect": "The runner's prediction: the props still swap and the world runs at 1.5 to 2 fps. If the props keep their shape from frame to frame, the fault is in the compaction's slot buffers and the old path ships. The same three pictures again in order clears compaction",
-   "next": "Held until fix try 6 (direct memory off) has run; not for the owner before that"
+   "next": "On the owner's list as the second entry; the runner's stated next try, with low odds by its own reading. The owner decides whether to run it before the runner names a better one"
   },
   {
    "id": "speckle.geometry-per-frame",
@@ -1313,11 +1312,12 @@
     "MRD299",
     "MRD300",
     "MRD302",
+    "MRD304",
     "MRL144",
     "MRO78"
    ],
-   "expect": "The runner's reading (MRD302): with direct memory on the GPU reads the title's memory in place and 300 to 375 ms late, so a per-frame ring three deep is read after the title has moved on. Wrong if props still swap with direct memory off",
-   "next": "Fix try 6 decides: fix try 3 with direct memory off (speckle.fix6-directoff). The pages read by address are light only (MRD300)"
+   "expect": "Open again: with direct memory off (MRD304) wrong shapes still fill single frames, so late in-place reads are not the cause. Left: the mesh stand-in's compaction (on in every run), the culls' lists and indirect arguments on the card, or the order of the card's jobs",
+   "next": "The runner names the next single lever; fix try 7 (compaction off) is on the owner's list"
   },
   {
    "id": "speckle.fix4b-plainrefl",
