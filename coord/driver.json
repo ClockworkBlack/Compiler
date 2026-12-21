@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T16:55Z",
+ "updated": "2026-12-21T17:00Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1254,13 +1254,14 @@
   {
    "id": "speckle.fix4-filtercap",
    "kind": "run",
-   "status": "open",
+   "status": "out",
    "owner": "owner",
    "order": 1,
-   "title": "Fix try 4 (reflection filter cap) handed over 21 Dec ~16:55 (MRD291); waiting for the owner's run. Fix try 5 (integer lighting-history replacement) waits behind it",
+   "title": "Withdrawn 21 Dec ~17:00 before it ran: a fixed cap would darken real daylight reflections, so it fails the ship test (MRD292). Next: the stencil fix if it confirms at the desk, else fix try 5",
    "evidence": [
     "MRD290",
-    "MRD291"
+    "MRD291",
+    "MRD292"
    ],
    "expect": "The confetti thins or goes and the purple cast weakens; watch for flat white highlights (fallback cap 256). If nothing changes, the spikes enter after the filters and fix try 5 is next"
   },
