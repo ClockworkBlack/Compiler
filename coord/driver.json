@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T22:54Z",
+ "updated": "2026-12-21T22:56Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2244,11 +2244,12 @@
    "owner": "runner",
    "order": 3,
    "title": "All 20 stored world runs since 19 Dec dropped compute jobs at the container's 500 ms wait bound (48 to 14,206 a run); the grading bake was the first job dropped in two of them, and its set-once feeder table, character skinning and hair strand jobs are at risk; the base warns that dropped set-once work stays wrong for minutes. The GPU session ranks removing the drops first among settings (about 40 % for tint and hair dots)",
-   "next": "On fix try 11 as LARP_F7_COMPUTE_WAIT_MS=60000: the drop line should not appear; expect one to two minutes of standstill at world start.",
+   "next": "On fix try 11 as LARP_F7_COMPUTE_WAIT_MS=0 (taken as unset): the warning line should appear and the drop line should not; expect 60 to 80 s of standstill at world start, as on f7.24.",
    "evidence": [
     "MRD321",
     "MRD323",
-    "MRD324"
+    "MRD324",
+    "MRD325"
    ]
   },
   {
@@ -2257,14 +2258,15 @@
    "status": "ready",
    "owner": "driver",
    "order": 2,
-   "title": "Fix try 11 (settled, list being drafted): fix try 10's settings on runner f7.59 plus no dropped jobs (a 60 s wait bound), lists translated when recorded (LARP_DEFER_LISTS=0, the no-build form of upstream's hair colour fix; never run on the phone), a guard on the grading bake's store, and program-info lines for the bake",
+   "title": "Fix try 11 (settled, list being corrected): fix try 10's settings on runner f7.59 plus no dropped jobs (the wait bound unset, written as 0: a set bound does not feed the title's watchdog), lists translated when recorded (LARP_DEFER_LISTS=0, the no-build form of upstream's hair colour fix; never run on the phone), a guard on the grading bake's store, and program-info lines for the bake",
    "next": "Check mods' list by script, hand it to the owner: one run only means fix try 11; fix try 10 is the fallback if 11 does not reach the world.",
    "evidence": [
     "MRD321",
     "MRD320",
     "MRD322",
     "MRD323",
-    "MRD324"
+    "MRD324",
+    "MRD325"
    ]
   }
  ]
