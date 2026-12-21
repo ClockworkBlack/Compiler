@@ -1,0 +1,415 @@
+From c3ef12b4a910d7e4955af89c79267516ba6c33a4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 19:34:12 +0000
+Subject: [PATCH] f7.58: a released streamed piece's space waits three frames
+ before the submissions started then, and a refill's copy waits for the work
+ already sent (LARP_F7_PIECE_REST, LARP_F7_FILL_WAIT)
+
+---
+ crates/larp-gpu/src/host.rs              |  27 +++
+ crates/larp-gpu/src/pieces.rs            | 263 ++++++++++++++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   3 +
+ 3 files changed, 289 insertions(+), 4 deletions(-)
+
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 8a82ef2..79cd879 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -8951,11 +8951,16 @@ impl Host {
+     fn pieces_send(&self, number: u64) {
+         let _zone = larp_tracy::zone!("pieces_send");
+         let copies = crate::pieces::take();
++        // F7 (f7.58 fill wait): read with the copies, cleared either way.
++        let fill = crate::pieces::fill_pending_take();
+         if copies.is_empty() {
+             return;
+         }
+         crate::sparse::send(self);
+         self.copies_behind_tiles();
++        if fill {
++            self.copies_behind_sent();
++        }
+         self.copy_send(number, &copies);
+         crate::pieces::sent(&copies);
+         // Until this submission has finished (it is counted started), whose
+@@ -11147,6 +11152,28 @@ impl Host {
+     /// graphics queue before this wait is on the copy queue, and a host
+     /// queue's wait for the copy queue ([`Host::behind_copies`]) is for a
+     /// signal the copy queue got before or gets behind this.
++    /// F7 (f7.58 fill wait): the copy queue waits for everything sent to
++    /// the graphics and compute queues so far, ahead of a refill's copies
++    /// (`crate::pieces::fill_wait`). Every value waited for is signalled
++    /// on its queue already, behind work that waits for no copy sent
++    /// after it, so the wait ends.
++    fn copies_behind_sent(&self) {
++        let mut waited = false;
++        for queue in [crate::queues::GRAPHICS, crate::queues::COMPUTE] {
++            let value = self.signalled[queue].load(Ordering::Acquire);
++            if value == 0 || crate::fence::host_completed(&self.fences[queue]) >= value {
++                continue;
++            }
++            // SAFETY: our queue and a fence of ours, at a value already
++            // signalled on its queue.
++            if let Err(e) = unsafe { self.copy_queue.Wait(&self.fences[queue], value) } {
++                fail(format_args!("the copy queue could not be told to wait for the work sent before a refill ({e})"));
++            }
++            waited = true;
++        }
++        crate::pieces::fill_waited(waited);
++    }
++
+     fn copies_behind_tiles(&self) {
+         let value = self.tiles_sent.load(Ordering::Relaxed);
+         if value <= self.tiles_waited.load(Ordering::Relaxed) {
+diff --git a/crates/larp-gpu/src/pieces.rs b/crates/larp-gpu/src/pieces.rs
+index 897cae8..c24ab78 100644
+--- a/crates/larp-gpu/src/pieces.rs
++++ b/crates/larp-gpu/src/pieces.rs
+@@ -297,6 +297,13 @@ struct State {
+     /// A buffer object's piece.
+     by_object: HashMap<usize, u64>,
+     resting: VecDeque<(u64, Rest)>,
++    /// F7 (f7.58 rest): released spaces waiting for [`rest_frames`] frames
++    /// to begin before they join [`State::resting`]: the frame of the
++    /// release, the submission started then (the old rule's stamp), the
++    /// space and its bytes.
++    waiting: VecDeque<(u64, u64, Rest, u64)>,
++    /// F7 (f7.58 fill wait): [`State::copies`] holds a refill's bytes.
++    fill: bool,
+     /// Copies waiting for the next submission, and their bytes.
+     copies: Vec<crate::host::CopyUp>,
+     bytes: u64,
+@@ -374,6 +381,24 @@ impl State {
+ 
+     /// What waited for submissions that have now finished is free again.
+     fn settle(&mut self) {
++        // F7 (f7.58 rest): spaces whose frames have passed take the stamp of
++        // the submissions started now, as `crate::slotfree` does for view
++        // slots; past [`REST_LIMIT`] the oldest go on at once, counted.
++        if !self.waiting.is_empty() {
++            let frames = rest_frames();
++            let now = crate::frame::current();
++            let (started, finished) = crate::host::submissions();
++            while let Some(&(frame, old, _, _)) = self.waiting.front() {
++                let over = self.waiting.len() > REST_LIMIT || REST[R_BYTES].load(Relaxed) > REST_MOST_BYTES;
++                if !over && !rest_over(frame, frames, now) {
++                    break;
++                }
++                let Some((_, _, rest, bytes)) = self.waiting.pop_front() else { break };
++                rest_note_moved(bytes, old <= finished, over);
++                self.resting.push_back((started, rest));
++            }
++        }
++        rest_line();
+         let finished = crate::host::submissions().1;
+         while self.resting.front().is_some_and(|r| r.0 <= finished) {
+             let Some((_, rest)) = self.resting.pop_front() else { break };
+@@ -556,7 +581,18 @@ impl State {
+         let started = crate::host::submissions().0;
+         let own = self.buffers.get(&p.slot).is_some_and(|b| b.free.is_none());
+         let rest = if own { Rest::Own(p.slot) } else { Rest::Units(p.slot, (p.offset / UNIT) as u32, (p.len / UNIT) as u32, p.span) };
+-        self.resting.push_back((started, rest));
++        // F7 (f7.58 rest): the space waits for the lists the title recorded
++        // before the release and sends after it (module comment, `rest`).
++        if rest_frames() == 0 {
++            self.resting.push_back((started, rest));
++        } else {
++            let bytes = match &rest {
++                Rest::Own(slot) => self.buffers.get(slot).map_or(0, |b| u64::from(b.slots) * LARGE),
++                Rest::Units(_, _, n, _) => u64::from(*n) * UNIT,
++            };
++            rest_note_held(bytes);
++            self.waiting.push_back((crate::frame::current(), started, rest, bytes));
++        }
+     }
+ 
+     /// `len` bytes of upload memory, cut from the current upload buffer, or
+@@ -681,6 +717,186 @@ fn said_once(once: &'static std::sync::Once, text: &'static str) {
+     once.call_once(|| tracing::warn!("{text}"));
+ }
+ 
++// F7 (f7.58 rest). A released piece's space was free again once the
++// submissions started at the release had finished (module comment). The
++// title's pipeline here is three deep (update, render, submit), while the
++// console runs at most one frame ahead: a list the title recorded before
++// a release and sends after it would then draw from a space that already
++// holds another buffer's bytes, uploaded ahead of the next submission (a
++// table's vertices read as a barrel's, a fan of triangles over the
++// picture). `crate::slotfree` makes the title's view slots wait the same
++// way, for the same reason: three frames of the submit thread first, then
++// the submissions started by then. `LARP_F7_PIECE_REST`: those frames,
++// 0 to 8 (0: as before); 3 without it.
++
++/// Spaces that may wait at most: past it the oldest go on, counted (a
++/// fault of this module's; a driven run releases some hundreds a second).
++const REST_LIMIT: usize = 65_536;
++/// Bytes that may wait at most: past them the oldest go on, counted. A
++/// load that presents no frames for a while would otherwise hold every
++/// space it releases.
++const REST_MOST_BYTES: u64 = 256 << 20;
++
++/// `LARP_F7_PIECE_REST`: frames a released space waits (module section).
++pub(crate) fn rest_frames() -> u64 {
++    static N: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
++    *N.get_or_init(|| {
++        let value = std::env::var("LARP_F7_PIECE_REST").ok();
++        let (n, understood) = rest_frames_for(value.as_deref());
++        if understood {
++            tracing::info!(
++                "pieces (LARP_F7_PIECE_REST={n}{}, f7.58): a released piece's space waits for {n} frames of the \
++                 submit thread to begin, then for the submissions started by then to finish, before another piece \
++                 may take it{}",
++                if value.is_none() { ", the default" } else { "" },
++                if n == 0 { " (0: it waits only for the submissions started at the release, as before f7.58)" } else { "" }
++            );
++        } else {
++            tracing::warn!(
++                "pieces: LARP_F7_PIECE_REST is not understood (0 to 8 frames); a released space waits {n} frames"
++            );
++        }
++        n
++    })
++}
++
++/// The frames and whether the value was understood; 3 for a value that
++/// was not.
++fn rest_frames_for(value: Option<&str>) -> (u64, bool) {
++    match value.map(str::trim) {
++        None => (3, true),
++        Some(v) => match v.parse::<u64>() {
++            Ok(n) if n <= 8 => (n, true),
++            _ => (3, false),
++        },
++    }
++}
++
++/// Whether a space released at `frame` has waited its `frames` when the
++/// submit thread is at frame `now`.
++fn rest_over(frame: u64, frames: u64, now: u64) -> bool {
++    now >= frame.saturating_add(frames)
++}
++
++/// Released spaces waiting, their bytes, the most bytes seen waiting;
++/// since the last line: released into the wait, moved on, of those held past
++/// the old rule (the submissions started at the release had already
++/// finished), pushed on early (over [`REST_LIMIT`]); fills whose copies
++/// waited for the card's earlier work, and copy waits made for them.
++static REST: [AtomicU64; 9] = [const { AtomicU64::new(0) }; 9];
++const R_COUNT: usize = 0;
++const R_BYTES: usize = 1;
++const R_MOST: usize = 2;
++const R_IN: usize = 3;
++const R_OUT: usize = 4;
++const R_PAST_OLD: usize = 5;
++const R_EARLY: usize = 6;
++const R_FILLS: usize = 7;
++const R_WAITS: usize = 8;
++
++fn rest_note_held(bytes: u64) {
++    REST[R_COUNT].fetch_add(1, Relaxed);
++    let now = REST[R_BYTES].fetch_add(bytes, Relaxed) + bytes;
++    REST[R_MOST].fetch_max(now, Relaxed);
++    REST[R_IN].fetch_add(1, Relaxed);
++}
++
++fn rest_note_moved(bytes: u64, past_old: bool, early: bool) {
++    REST[R_COUNT].fetch_sub(1, Relaxed);
++    let _ = REST[R_BYTES].fetch_update(Relaxed, Relaxed, |b| Some(b.saturating_sub(bytes)));
++    REST[R_OUT].fetch_add(1, Relaxed);
++    if past_old {
++        REST[R_PAST_OLD].fetch_add(1, Relaxed);
++    }
++    if early {
++        REST[R_EARLY].fetch_add(1, Relaxed);
++    }
++}
++
++/// Once a minute, while anything moved: what the rest held and did.
++fn rest_line() {
++    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
++    static LAST: AtomicU64 = AtomicU64::new(0);
++    let secs = START.get_or_init(std::time::Instant::now).elapsed().as_secs();
++    let last = LAST.load(Relaxed);
++    if secs < last + 60 || LAST.compare_exchange(last, secs, Relaxed, Relaxed).is_err() {
++        return;
++    }
++    let take = |i: usize| REST[i].swap(0, Relaxed);
++    let (released, moved, past_old, early, fills, waits) =
++        (take(R_IN), take(R_OUT), take(R_PAST_OLD), take(R_EARLY), take(R_FILLS), take(R_WAITS));
++    if released == 0 && moved == 0 && fills == 0 {
++        return;
++    }
++    let mb = |b: u64| b as f64 / (1u64 << 20) as f64;
++    tracing::info!(
++        "pieces (f7.58 rest, LARP_F7_PIECE_REST={} LARP_F7_FILL_WAIT={}): in the last minute {released} spaces \
++         released, {moved} moved on; of those {past_old} were held past the old rule (the submissions started at \
++         their release had finished: the old rule would have let another piece take them then), {early} pushed on \
++         early (over {REST_LIMIT} spaces or {} MB waiting); waiting now {} ({:.1} MB), most {:.1} MB; refills whose copies \
++         waited for the card's earlier work {fills}, copy-queue waits made for them {waits}",
++        rest_frames(),
++        u8::from(fill_wait()),
++        REST_MOST_BYTES >> 20,
++        REST[R_COUNT].load(Relaxed),
++        mb(REST[R_BYTES].load(Relaxed)),
++        mb(REST[R_MOST].load(Relaxed)),
++    );
++}
++
++// F7 (f7.58 fill wait). A vertex copy filled again goes up into its pieces'
++// own space ([`filled`]) on the copy queue, ahead of the next submission,
++// and nothing held that copy behind the work already sent that may still
++// read the bytes it replaces: here up to three frames of it. With
++// `LARP_F7_FILL_WAIT` (1 without it; 0: as before) the copy queue waits
++// first for everything sent to the graphics and compute queues
++// (`Host::pieces_send`).
++
++/// `LARP_F7_FILL_WAIT`: refills' copies wait for the card's earlier work.
++pub(crate) fn fill_wait() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        let value = std::env::var("LARP_F7_FILL_WAIT").ok();
++        let on = fill_wait_for(value.as_deref());
++        tracing::info!(
++            "pieces (LARP_F7_FILL_WAIT={}{}, f7.58): {}",
++            u8::from(on),
++            if value.is_none() { ", the default" } else { "" },
++            if on {
++                "a vertex copy's bytes filled again go up only after the work already sent to the card, which may \
++                 still read the bytes they replace"
++            } else {
++                "a vertex copy's bytes filled again go up ahead of the next submission, not waiting for the work \
++                 already sent (as before f7.58)"
++            }
++        );
++        on
++    })
++}
++
++/// On unless the value is `0` (or `off`, `false`, `no`).
++fn fill_wait_for(value: Option<&str>) -> bool {
++    !matches!(value.map(|v| v.trim().to_ascii_lowercase()).as_deref(), Some("0" | "off" | "false" | "no"))
++}
++
++/// The copies [`take`] last handed out hold a refill's bytes.
++static FILL_PENDING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++
++/// For `Host::pieces_send`: whether the copies it takes hold a refill's
++/// bytes, with [`fill_wait`] on (the flag is cleared).
++pub(crate) fn fill_pending_take() -> bool {
++    FILL_PENDING.swap(false, Relaxed)
++}
++
++/// For `Host::pieces_send`: the copy queue was told to wait for the card's
++/// earlier work (`waited`: a wait was needed, not all of it had finished).
++pub(crate) fn fill_waited(waited: bool) {
++    REST[R_FILLS].fetch_add(1, Relaxed);
++    if waited {
++        REST[R_WAITS].fetch_add(1, Relaxed);
++    }
++}
++
+ /// The title creates buffer object `object` (its vtable `vtable`, bind
+ /// `bind`) over `len` bytes of memory at `system` (`gbuf_create_resource`,
+ /// replaced by the front end). Memory in the arena gets a piece: its
+@@ -813,7 +1029,7 @@ pub fn make(object: usize, vtable: usize, system: usize, len: usize, bind: u16)
+     add(MADE + kind as usize, 1);
+     #[cfg(feature = "diagnostics")]
+     made_bind(bind, kind, vtable);
+-    go_up(address, id, system, len, 0);
++    go_up(address, id, system, len, 0, false);
+     add(MADE_BYTES, len as u64);
+     #[cfg(feature = "diagnostics")]
+     add(MADE_US, began.elapsed().as_micros() as u64);
+@@ -857,7 +1073,7 @@ pub fn ended(object: usize, system: usize) {
+ /// `len` bytes of the system copy at `system` go up to `at` bytes into the
+ /// piece `id` at `address`, queued for the next submission; dropped if the
+ /// piece is gone by then.
+-fn go_up(address: u64, id: u64, system: usize, len: usize, at: u64) {
++fn go_up(address: u64, id: u64, system: usize, len: usize, at: u64, fill: bool) {
+     if len == 0 {
+         return;
+     }
+@@ -882,6 +1098,9 @@ fn go_up(address: u64, id: u64, system: usize, len: usize, at: u64) {
+         return;
+     };
+     let (to, offset_in) = to;
++    if fill {
++        s.fill = true;
++    }
+     s.copies.push(crate::host::CopyUp {
+         class: crate::host::CopyClass::Pieces,
+         to,
+@@ -925,6 +1144,8 @@ pub(crate) fn take() -> Vec<crate::host::CopyUp> {
+     let Some(s) = g.as_mut() else { return Vec::new() };
+     s.settle();
+     let copies = std::mem::take(&mut s.copies);
++    // F7 (f7.58 fill wait): under the lock, with the copies it marks.
++    FILL_PENDING.store(std::mem::take(&mut s.fill), Relaxed);
+     let had = s.bytes;
+     s.bytes = 0;
+     drop(g);
+@@ -972,8 +1193,11 @@ pub(crate) fn filled(system: usize, len: usize) {
+     if found.is_empty() {
+         add(FILLS_NO_PIECE, 1);
+     }
++    // F7 (f7.58 fill wait): each copy marks the table under its lock as it
++    // is queued ([`go_up`]), and [`take`] hands the mark on with the copies.
++    let fill = fill_wait();
+     for (address, id, from, n, at) in found {
+-        go_up(address, id, from, n, at);
++        go_up(address, id, from, n, at, fill);
+         add(FILLS, 1);
+         add(FILL_BYTES, n as u64);
+     }
+@@ -1658,3 +1882,34 @@ pub(crate) fn report(frames: f64) {
+         }
+     }
+ }
++
++#[test]
++fn piece_rest_switch_reads_frames() {
++    assert_eq!(rest_frames_for(None), (3, true));
++    assert_eq!(rest_frames_for(Some("0")), (0, true));
++    assert_eq!(rest_frames_for(Some(" 4 ")), (4, true));
++    assert_eq!(rest_frames_for(Some("8")), (8, true));
++    assert_eq!(rest_frames_for(Some("9")), (3, false));
++    assert_eq!(rest_frames_for(Some("on")), (3, false));
++    assert_eq!(rest_frames_for(Some("")), (3, false));
++}
++
++#[test]
++fn piece_rest_waits_its_frames() {
++    // Released at frame 10 with 3 frames: not before frame 13.
++    assert!(!rest_over(10, 3, 10));
++    assert!(!rest_over(10, 3, 12));
++    assert!(rest_over(10, 3, 13));
++    assert!(rest_over(10, 0, 10));
++    assert!(!rest_over(u64::MAX - 1, 3, u64::MAX - 1));
++}
++
++#[test]
++fn fill_wait_switch_is_on_unless_off() {
++    assert!(fill_wait_for(None));
++    assert!(fill_wait_for(Some("1")));
++    assert!(!fill_wait_for(Some("0")));
++    assert!(!fill_wait_for(Some(" OFF ")));
++    assert!(!fill_wait_for(Some("false")));
++    assert!(fill_wait_for(Some("yes")));
++}
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 5f8774b..9f5c970 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -240,6 +240,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // compaction programs are compiled at run time and named nowhere (`crate::f7mesh`).
+     "LARP_F7_MESH_COMPACT",
+     "LARP_F7_MESH_CULL",
++    // F7 (f7.58): when a released streamed piece's space and a refill's copy may go.
++    "LARP_F7_PIECE_REST",
++    "LARP_F7_FILL_WAIT",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+-- 
+2.43.0
+
