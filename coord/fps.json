@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T04:40Z",
+ "updated": "2026-12-21T04:48Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -343,8 +343,8 @@
     "PMO15"
    ],
    "expect": "Some draws do: the smallest capacities at the phone's 4 MB slot are about 120 groups. Wrong if a counter of groups past the capacity stays at 0 in a dense city view",
-   "updated": "2026-12-21T04:40Z",
-   "next": "the driver's board carries it (owner runner): no 8 MB session for now; fps drafts the counter as 0153 only if the runner says it will take it; the 8 MB session moves up if the owner reports missing or popping scenery"
+   "updated": "2026-12-21T04:48Z",
+   "next": "the counter is drafted as 0153 (in Codebreakers, on f7.56; the runner's held 0118 applies after it): logging only, runtime only; a line each minute, \"groups past the cap N (draws cut M)\", with how many caps the cut draws asked for (up to 2x: an 8 MB slot holds them; up to 4x: upstream's four chunks; more: neither); waits for the runner's merge into f7.57 and one run with it"
   }
  ]
 }
