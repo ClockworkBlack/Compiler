@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T06:36Z",
+ "updated": "2026-12-21T07:41Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1623,6 +1623,32 @@
     "MRD244"
    ],
    "updated": "2026-12-21T06:36Z"
+  },
+  {
+   "id": "pace.gpu-waits",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "driver",
+   "title": "How often the driver makes the GPU wait in full between jobs, and what one wait costs. The driver puts a full wait for idle before the job that follows most barriers, two where a compute job's write is read by a shader (read in its source; 50 barriers gave 100 full waits at the desk). A world frame has thousands of such jobs. Turnip F7 patch 0021 counts the waits in the memory log; patches 0022 and 0023 make the driver's own timeline (the pace session's P3) safe, small and tied to programs, so that one session can price a wait",
+   "switch": {
+    "name": "TU_F7_LINE_SECONDS",
+    "value": "10",
+    "build": "Turnip F7waits1 (patches 0001-0023; building). The timeline session adds MESA_GPU_TRACES=print_csv and TU_F7_TIMELINE_WINDOW=2/30, with no file name"
+   },
+   "evidence": [
+    "MRD245",
+    "MRD246",
+    "MRD247",
+    "MRD248",
+    "MRD249",
+    "MRL131",
+    "MRL132",
+    "MRO66",
+    "MRO67"
+   ],
+   "expect": "Plain mesh-emulation phases: a full wait before most of the emulation's compute jobs or most of its draws, thousands a frame; arm E's batched phases clearly fewer. Wrong if fewer than one compute job in ten follows a wait in a plain phase (then the waits are not where the compute time goes). What one wait costs is not predicted",
+   "next": "07:41 UTC 21 Dec: the three patches are in kit/turnip and checked at the desk; the labelled build F7waits1 is running. Proposed to the fps and mods sessions: arm E and the sessions after it on this driver in place of F7cs2 (same pin, same pipeline cache), with TU_F7_LINE_SECONDS=10, and one late timeline session not judged on its rate. Nothing changes for the three sessions on runner f7.50. Early depth rejection and the render mode get no session now: all drawing is about a fifth of the stamped frame (MRL131)",
+   "updated": "2026-12-21T07:41Z"
   }
  ]
 }
