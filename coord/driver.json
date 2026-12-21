@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T20:32Z",
+ "updated": "2026-12-21T21:49Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1284,20 +1284,22 @@
   {
    "id": "speckle.f758-piece-rest",
    "kind": "run",
-   "status": "testing",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
-   "title": "Fix try 9: runner f7.58 (run 200, exe SHA-256 737f2dce…8ca5), released streamed-geometry space rests three frames before reuse and refills in place wait for the card; handed over 21 Dec 20:35 UTC with the run list c81ec208…9ae4 (MRD313)",
+   "title": "Fix try 9: runner f7.58, released streamed-geometry space rests three frames before reuse. Ran 21 Dec 21:32 UTC as set; the picture is not fixed (wrong large shapes on about 4 of 15 pictures) and the build's count shows the rest held all 151,338 released spaces (MRD314)",
    "evidence": [
     "MRD297",
     "MRD304",
     "MRD307",
     "MRD308",
     "MRD311",
-    "MRD313"
+    "MRD313",
+    "MRD314"
    ],
-   "expect": "The runner about 50 %: fans, flat surfaces and blank walls go, on fix try 6's profile with batching and compaction on, at about 3 fps. The build's count of releases reused within three frames reading 0 ends the lead without a picture",
-   "next": "Owner: one run from a cool start with a 30-second video at the window. Then read the proof line first, the video second"
+   "expect": "Was about 50 % (the runner). Result: the lead is out as the cause; the run was hot and plugged in at the start, so its frame rate is void",
+   "next": "None for this lead. The next try is settled with the runner and the GPU session (speckle.title-waits-dropped, speckle.cs-draw-wait)",
+   "updated": "2026-12-21T21:49Z"
   },
   {
    "id": "speckle.fix8-nobatch",
