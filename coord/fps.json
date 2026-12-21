@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T01:00Z",
+ "updated": "2026-12-21T01:40Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -247,16 +247,19 @@
    "kind": "learn",
    "status": "ready",
    "owner": "fps",
-   "title": "Reading cards for the 100 programs with the most world card time (86.5 % of the listed time): what each does, its inputs, what grows its cost, levers and risks; in the private workbench, plain-words summary in PMD34",
+   "title": "Reading cards for the 200 programs with the most world card time (98.9 % of the listed time): what each does, its inputs, what grows its cost, levers and risks; in the private workbench, plain-words summaries in PMD34 and PMD35",
    "evidence": [
     "PMD34",
+    "PMD35",
     "PML10",
+    "PML11",
     "PMO10",
-    "PMO11"
+    "PMO11",
+    "PMO12"
    ],
    "expect": "Lower crowd density cuts the character programs' card time about in step with the characters on screen; the 32-thread programs run 64 lanes wide with half idle. Wrong if neither moves",
-   "updated": "2026-12-21T01:00Z",
-   "next": "Proposals, each the owning session's and the owner's call. runner: a per-program switch that drops the exact console float maths (half-float rounding, multiply guards) for named programs; the host declaration the three refused replacements ask for (b128 space1); crowd density as an arm (PMO10). driver: name F7cs1's subgroup-lanes line, read on arm E's run (PMO11). mods: the crowd-density arm in the profile once the runner agrees. gpu: the refused replacements are in the phone's shader-replace folder; their side files are refused as wrongly named"
+   "updated": "2026-12-21T01:40Z",
+   "next": "Proposals, each the owning session's and the owner's call. runner: a per-program switch that drops the exact console float maths (half-float rounding, multiply guards) for named programs; the host declaration the three refused replacements ask for (b128 space1); crowd density as an arm (PMO10). driver: name F7cs1's subgroup-lanes line, read on arm E's run (PMO11). mods: the crowd-density arm in the profile once the runner agrees. gpu: the refused replacements are in the phone's shader-replace folder; their side files are refused as wrongly named. Added 21 Dec (ranks 101-200): runner: a switch that skips the ray trace while no ray structures exist (PMO12, 20.5 ms chain); build the 14 late pipelines at load (f7.51's pipeline list names them). Runner's answer of 21 Dec: crowd phase lever in f7.53; per-hash count report before any fast-maths list; refused replacements to be fixed on the replacements' side"
   }
  ]
 }
