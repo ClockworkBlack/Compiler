@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T00:12Z",
+ "updated": "2026-12-21T00:15Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1022,8 +1022,8 @@
     "MRO49"
    ],
    "expect": "In the world's `cs at rest` lines (F7 Turnip patch 0019) most of what the streams keep was used by the last recording and few streams are light four resets running, because a command buffer lived two to three recordings: the growth is then work held by about 2,600 command buffers, and the lever is a shared store of spare stream buffers or a higher VKD3D_F7_CMD_RECYCLE, not a trim. Wrong if most of the kept megabytes are unused at several resets running: then TU_F7_CS_TRIM=4 on the same driver should hold the total near 124 MB instead of 408 MB at 232 s",
-   "updated": "2026-12-21T00:09Z",
-   "next": "Half right as first written (MRD167): the phone's driver already carries Droid-Deck's trim, which only frees a stream left unused (MRD170). Patch 0019 is written and tested at the desk: it counts what the streams keep and use, and trims a lightly used one only with TU_F7_CS_TRIM=N. The driver build is F7cs1; it goes to the owner with the next change that needs a driver swap, not for the marker run. Also seen: about 1,000 stream buffers made and freed a second, from command buffers being made and destroyed under the two count caps (MRD171)"
+   "updated": "2026-12-21T00:15Z",
+   "next": "Half right as first written (MRD167): the phone's driver already carries Droid-Deck's trim, which only frees a stream left unused (MRD170). Patch 0019 counts what the streams keep and use, and trims a lightly used one only with TU_F7_CS_TRIM=N. Published as F7cs1 (prerelease f7-turnip-v27.0.0-20261215-r2-F7cs1-run65, zip 2,698,245 bytes, SHA-256 4a36cba5…26fd, checked; same pinned build ID, so the saved pipelines stay). Not for the marker run, which stays on F7passes1; it goes on the session after (the fps session's arm E, judged within the session by phases, so a driver change between sessions does not spoil it). Also seen: about 1,000 stream buffers made and freed a second, from command buffers being made and destroyed under the two count caps (MRD171)"
   },
   {
    "id": "speckle.e5-cast-path",
