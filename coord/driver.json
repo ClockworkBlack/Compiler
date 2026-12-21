@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T04:48Z",
+ "updated": "2026-12-21T04:50Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1299,11 +1299,12 @@
     "MRD217",
     "MRL123",
     "MRD220",
-    "MRD222"
+    "MRD222",
+    "MRD223"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50.",
-   "updated": "2026-12-21T04:48Z"
+   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once.",
+   "updated": "2026-12-21T04:50Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1495,11 +1496,12 @@
     "MRD207",
     "MRO62",
     "MRD217",
-    "MRD220"
+    "MRD220",
+    "MRD223"
    ],
    "expect": "In dense views some draws pass the capacity; then the cure is upstream's chunk loop, carried over. Wrong if a counter of the dropped groups stays at 0 through a session at the usual spot",
-   "next": "04:43 UTC 21 Dec: the runner takes the fps session's counter of dropped groups in the build after f7.56 (MRD220); the four-chunk loop is built only if the counter shows drops. LARP_MESH_INDIRECT_SPLIT=1 stays the free test, held for the case that the owner sees scenery missing (MRD217).",
-   "updated": "2026-12-21T04:43Z"
+   "next": "04:50 UTC 21 Dec: the counter is drafted by the fps session and goes into the runner's next build (MRD223): no switch, no warm-up, one line a minute with the groups past the cap, the draws cut and whether an 8 MB slot or four chunks would hold them. Expected: some draws cut in dense city views; wrong if the count stays 0 there. The 8 MB session waits for that line; LARP_MESH_INDIRECT_SPLIT=1 stays the free test if the owner sees scenery missing.",
+   "updated": "2026-12-21T04:50Z"
   },
   {
    "id": "memory.alias-own",
@@ -1534,11 +1536,12 @@
     "MRD154",
     "MRD145",
     "MRD221",
-    "MRL125"
+    "MRL125",
+    "MRD223"
    ],
    "expect": "Yes: the probe's new cases come back exact, as the load, the point sample and the 32-bit store do (that store kept 5 and 256). Wrong if the gather or a narrow store loses a small integer: then the indirect light has had no history on this phone, which would be the speckle",
-   "next": "04:46 UTC 21 Dec: the compiler side is clear (both replacements compiled at the desk: no float operation on the words, MRD221), and the gpu session withdraws its sentence on gathers and expects the bits; what is left is the hardware's gather and its store into 8- and 16-bit integer texels (MRL125). The runner session is asked for four probe cases in the build after f7.56, by the gpu session's design; the fps session prepares a one-file variant of the phone's folder with integer declarations in that pass, not handed out. The control run (speckle.run-replacements-off) tests the same on the phone first.",
-   "updated": "2026-12-21T04:46Z"
+   "next": "04:50 UTC 21 Dec: the runner session is writing the probe cases into its next build (f7.56 plus the alias switch, the probe and the mesh counter, MRD223); the gpu session agrees the compiler side is clear (MRD221) and that only the hardware's gather and narrow store are open. That exe's first start prints the answer, and it should be read before the matching-set session's colour is judged. The control run (speckle.run-replacements-off) tests the same on the phone on f7.50; the fps session prepares a one-file variant of the phone's folder, not handed out.",
+   "updated": "2026-12-21T04:50Z"
   }
  ]
 }
