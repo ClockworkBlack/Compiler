@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T23:05Z",
+ "updated": "2026-12-21T23:45Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -366,6 +366,19 @@
    "expect": "Some draws do: the smallest capacities at the phone's 4 MB slot are about 120 groups. Wrong if a counter of groups past the capacity stays at 0 in a dense city view",
    "updated": "2026-12-21T04:48Z",
    "next": "the counter is drafted as 0153 (in Codebreakers, on f7.56; the runner's held 0118 applies after it): logging only, runtime only; a line each minute, \"groups past the cap N (draws cut M)\", with how many caps the cut draws asked for (up to 2x: an 8 MB slot holds them; up to 4x: upstream's four chunks; more: neither); waits for the runner's merge into f7.57 and one run with it"
+  },
+  {
+   "id": "pace.wb-neutral",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "A stand-in for the colour-grading bake with its white balance off (the title's own off switch held on), the fallback for the moving colour cast; private workbench only",
+   "evidence": [
+    "PMD44"
+   ],
+   "expect": "If the cast comes from the grade's white balance, the session with the stand-in shows no moving cast and a steadier, more neutral picture, with the art's warm and cool grading gone too; the bake's time falls a little (desk: 15 % fewer instructions). Wrong if the cast stays as it was (it then comes from lighting or reflections, not the grade), or if the folder's start line refuses the file",
+   "updated": "2026-12-21T23:45Z",
+   "next": "held for the driver: run it only if the reflection filters' store cap takes the hair dots away and the cast stays. Two files to add to the phone's own replacement folder, keeping their paths (the folder has no file for this program, so nothing is overwritten); to go back, delete them. A changed folder rebuilds the warm manifest once, so the first start is slow and not a pace run. The log should show the folder's usable and wide counts one higher than now and a replaced line for the bake. If the look is too flat, a gentler variant would keep the art's temperature and drop only the texture-driven part, which needs that texture's writer found first"
   }
  ]
 }
