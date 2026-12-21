@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T13:10Z",
+ "updated": "2026-12-21T14:08Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1109,34 +1109,36 @@
   {
    "id": "speckle.e5-cast-path",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "out",
    "owner": "any",
-   "title": "The game's packed light is stored by compute through the integer view of a mutable, tiled R32_UINT texture and read through a shared-exponent view of the same texture, with the hardware's mutable bit set; if the Adreno 830 decodes that wrongly, the indirect light comes out in saturated single colours. The f7.46 probe copied into a texture made in the format, so it did not measure this",
+   "title": "Out (MRD281, MRL142): the cast probe on f7.50 read the shared-exponent view exact on every read, load, point and linear sample. The game's packed light is stored by compute through the integer view of a mutable, tiled R32_UINT texture and read through a shared-exponent view of the same texture, with the hardware's mutable bit set; if the Adreno 830 decodes that wrongly, the indirect light comes out in saturated single colours. The f7.46 probe copied into a texture made in the format, so it did not measure this",
    "evidence": [
+    "MRD145",
     "MRD160",
     "MRD161",
     "MRD162",
     "MRD163",
     "MRD164",
-    "MRD145",
-    "MRL102",
-    "MRO46",
-    "MRD89",
     "MRD174",
     "MRD175",
-    "MRL108",
-    "MRO50",
     "MRD179",
     "MRD180",
-    "MRL112",
     "MRD185",
     "MRD186",
     "MRD240",
-    "MRD242"
+    "MRD242",
+    "MRD281",
+    "MRD89",
+    "MRL102",
+    "MRL108",
+    "MRL112",
+    "MRL142",
+    "MRO46",
+    "MRO50"
    ],
    "expect": "The probe on the game's own path reads exact: the light texture is uncompressed on either path (by VKD3D-Proton's request if it is stored to only, by the driver's rule if it is also a render target: host test, MRD180, MRD186), the formats share the texel, and the same cast draws clean on an Adreno 740 with Turnip once uncompressed (MRD179). The lead then closes for good. Wrong decode in any read, or patches that go in the copy session: the cause is found; the copy switch is the runner's fix and an untiled or unmarked image the driver's",
    "next": "Only the read side is in question: every writer packs the word by hand and stores an integer, and the census decodes the raw words itself, so nothing before f7.50 measured what the GPU's cast view returns (MRL108). The marker run's three probe lines decide. If a read is wrong: the e5-copy run the same day, then a Turnip patch 06:25 UTC 21 Dec: where the copy run sits is settled (MRD240 (7)): right after the three runs on f7.50 are read, before the control and matching-set sessions (it must share the marker run's replacement folder and its driver, F7passes1), or never. 06:33 UTC 21 Dec: on the draft the copy run now sits right after the compression-off run, ahead of the control session; the owner's page is back as handed over (MRD242).",
-   "updated": "2026-12-21T06:33Z"
+   "updated": "2026-12-21T14:08Z"
   },
   {
    "id": "speckle.e5-cast-probe",
@@ -1147,14 +1149,15 @@
    "evidence": [
     "MRD160",
     "MRD161",
-    "MRL102",
-    "MRO46",
     "MRD174",
+    "MRD281",
+    "MRL102",
     "MRL108",
+    "MRO46",
     "MRO50"
    ],
    "expect": "Exact on every read; the copy phases look the same as the cast phases",
-   "updated": "2026-12-21T00:09Z",
+   "updated": "2026-12-21T14:08Z",
    "next": "Built as runner patch 0102 in f7.50 (prerelease f7-runner-vodka-legacy-0.8.5-f7.50-run168, exe 31,809,024 bytes, SHA-256 8a1c450b…28dd, checked 21 Dec): LARP_F7_E5_CAST_PROBE=1 reads three castable R32_UINT textures (427x240 and 64x64 committed, 427x240 placed) through the shared-exponent view by load, point sample and linear sample; LARP_F7_E5_COPY=1 is a start switch, so the A/B is two sessions. The census decodes the raw words itself. The run is speckle.run-marker"
   },
   {
@@ -1200,25 +1203,27 @@
    "status": "ready",
    "owner": "owner",
    "order": 1,
-   "title": "The marker run: runner f7.50 (prerelease f7-runner-vodka-legacy-0.8.5-f7.50-run168, vodka-legacy.exe 31,809,024 bytes, SHA-256 8a1c450b023e43cf84ef42189b26542663f91c0c13189e9800c697a6c07728dd), app 1.4.32, Turnip F7passes1 (no driver change), the run sheet's marker entry: clear-haze's variables with the marker at the material-mask pass, the cast probe on, the frame graph, and a 190 s phase plan that repeats (mark 40, plain 40, graph 20, mark 40, two 10 s mesh phases, plain 30; Codebreakers 8736947a, f7-runs.json SHA-256 87910888…b830). Charged over 50 %, unplugged, cool start; stand still at one spot for 4 minutes after the world appears; upload the logs, the phase pictures and the frame-graph folder",
+   "title": "Marker entry on f7.50: first try 21 Dec 13:55 lost the GPU in the world's first seconds (one unlit frame read); run it again, cool and unplugged, 4 min after the city appears",
    "evidence": [
     "MRD174",
     "MRD175",
-    "MRL104",
-    "MRL108",
-    "MRL109",
-    "MRO43",
-    "MRO50",
     "MRD176",
-    "MRL111",
     "MRD177",
     "MRD183",
     "MRD197",
-    "MRD202"
+    "MRD202",
+    "MRD281",
+    "MRL104",
+    "MRL108",
+    "MRL109",
+    "MRL111",
+    "MRL142",
+    "MRO43",
+    "MRO50"
    ],
    "expect": "The cast probe's three lines read exact on every read. Marker texels before the haze pass are 0 if every texel is redrawn each frame; texels left, magenta in the mark phases' pictures, are the part no pass writes. The temporal resolve's output is no brighter than its inputs unless that pass makes the spikes. Wrong reads at the probe would name the driver's decode of the cast view as the cause of the single-colour patches, and the e5-copy run follows",
    "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177) The owner's run list was replaced at 00:41 UTC by the one at Codebreakers 61f02890 (SHA-256 c1500a25…ff4c): the marker entry is the same in effect (it now also sets TU_DEBUG to the value the container already had) 02:16 UTC 21 Dec: on this run's logs (f7.50) a census count over 256 takes alpha too, so colour is judged by the channel maxima; the combined deferred pass's name part matches both of its programs, so its written place is read before and after it; its two volume inputs are not read (MRD197). 03:31 UTC: the owner's run list was replaced again (SHA-256 eb93b3a6…5680, MRD202): the marker entry is the same in effect (it now also sets the two ambient names to 0, the values the container already had), and the stand-in run follows it in the same sitting. Its reflection census points are the baseline the stand-in run is read against (MRL118).",
-   "updated": "2026-12-21T03:31Z"
+   "updated": "2026-12-21T14:08Z"
   },
   {
    "id": "speckle.run-standin",
@@ -1226,19 +1231,20 @@
    "status": "ready",
    "owner": "owner",
    "order": 2,
-   "title": "One session of the run list's entry \"Run: indoor-light stand-in on (after the marker run)\": the marker entry on runner f7.50 with LARP_AMBIENT=0.72 and LARP_AMBIENT_SPECULAR=0.75 (the runner's own stand-in for light without rays, off on the phone since 17 Dec) and one more program named for an info line; after the marker run, from a cool start, at the same spot",
+   "title": "Stand-in entry on f7.50: first try 21 Dec 13:59 ended in a crash of the title on the loading screen; run it again after the marker entry",
    "evidence": [
     "MRD198",
-    "MRL116",
-    "MRO57",
     "MRD201",
     "MRD202",
     "MRD204",
-    "MRL118"
+    "MRD281",
+    "MRL116",
+    "MRL118",
+    "MRO57"
    ],
    "expect": "The stand-in's own lines show it ran. Against the marker run, phase for phase, the reflection chain's census points fall by orders of magnitude (in the 22:33 UTC run of 20 Dec the miss shading's output had up to 3,159 texels over 256 with red up to 45,568, the spatial filter's output up to 64,422 with red up to 56,320 against green up to 6,848: MRD204), the channel maxima at the fog-apply pass's target and the haze pass's inputs fall with them, and the plain-phase pictures lose most of the magenta dots indoors, at about 3 to 4 ms a frame more. Wrong if those points and the pictures stay as they were with the stand-in's lines present: then the bright texels are not miss light the stand-in bounds, and the marker run's first-writer reading decides (MRL118)",
    "next": "03:31 UTC 21 Dec: with the owner as a pick in the run list (SHA-256 eb93b3a6…5680, MRD202), second in the sitting: marker, stand-in on, compression off; the first two if there is time for only two. Its start is slower once, and so is the next start with the stand-in off again. Read first: the stand-in's lines (\"no stand-in for the indirect light\" means the run tested nothing); then the reflection chain's census points and the fog-apply and haze points against the marker run; then a program-info line for 67e181d3a101bd72, or none. No rate verdict from it.",
-   "updated": "2026-12-21T03:31Z"
+   "updated": "2026-12-21T14:08Z"
   },
   {
    "id": "speckle.run-fault-switches",
@@ -1985,6 +1991,19 @@
    "expect": "A gain inside a session's noise, a few percent of the frame at most: drawing is about a fifth of the frame and only its small-triangle passes can gain. Wrong if the mesh passes' GPU time falls clearly (then the limit becomes a standing part of the F7 driver) or the picture breaks (then the fourth bit is something else on this chip)",
    "next": "13:00 UTC 21 Dec: staged, not placed. The gpu session ranks it low and wants the value confirmed first: a capture of Qualcomm's driver on an Adreno 830, Mesa main taking it, or field reports of GameNative's driver on this chip. Then a two-line switch in an F7 build, off by default, and one session after the levers on the indirect jobs.",
    "updated": "2026-12-21T13:00Z"
+  },
+  {
+   "id": "other.world-start-hang",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "title": "A lost GPU (a hang, no page fault) one frame after the world's first frame on f7.50, 21 Dec 13:55; new against f7.47; a second one in the same place makes it a fault. Runner asked: does anything f7.50 added act on the world's first frames; phase clock from the first full world frame; near-marker counts",
+   "evidence": [
+    "MRD281",
+    "MRL142",
+    "MRO77"
+   ],
+   "updated": "2026-12-21T14:08Z"
   }
  ]
 }
