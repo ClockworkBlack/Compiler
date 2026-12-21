@@ -1,0 +1,1001 @@
+From 4bea6102ed2692e7bb432ec49f28f1d8c4009b4f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 02:40:13 +0000
+Subject: [PATCH 112/113] f7.55: LARP_F7_ATOMIC_GUARD, a named program's 32-bit
+ image atomics through a view that is not 32-bit single-channel skipped at run
+ time, and recorded
+
+- larp-shader: for each program the switch names (emit::atomic_guard:
+  LARP_F7_ATOMIC_GUARD=<hash>,<hash>, record: or skip: before them, or all,
+  which translates every program afresh once), with LARP_F7_VIEW_CLASS on,
+  each 32-bit image atomic whose view class is read at run time (not the
+  64-bit path) first tests a bit of the host's slot dword (VIEW_ATOMIC_OFF,
+  bit 29 of the SLOT_STRIDES word; a buffer view's stride never reaches it,
+  and VIEW_STRIDE_BITS stays f7.54's). Set: the atomic does nothing,
+  returns 0, and stores a record (program hash, heap index, slot dword,
+  check) through a view-heap slot three past the heap view's
+  (atomic_guard_slot). Clear: the atomic as before. A named program is keyed
+  by tag 16 of rules_for (with emit::atomic_guard::VERSION); every other
+  program translates byte for byte as in f7.54, so the phone keeps every
+  translation it has.
+- larp-gpu: with the switch on, the host marks each title slot written with
+  a texture view of a known host format other than R32_UINT, R32_SINT,
+  R32_FLOAT and R32_TYPELESS (never a buffer view, nor a slot of no view or
+  an unknown format). record (the default) shows a record buffer at the
+  reserved slot, read once a second: a line a (program, heap index) pair, at
+  most 64 a run, with the format last written at that slot; skip guards
+  without records (a null view there). Minute-line figures: slot writes
+  marked, pairs, programs, mixed records. Unset: no slot marked, no slot
+  reserved, nothing read or said.
+- The warm manifest keeps LARP_F7_ATOMIC_GUARD in its identity, as
+  LARP_F7_UINT_PLACES: it changes the DXIL of the programs it names.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/descriptor/host.rs      |  18 +-
+ crates/larp-gpu/src/f7atomicguard.rs        | 237 ++++++++++++++++++++
+ crates/larp-gpu/src/f7atomicguard/pure.rs   | 130 +++++++++++
+ crates/larp-gpu/src/lib.rs                  |   2 +
+ crates/larp-gpu/src/pipeline/manifest.rs    |   1 +
+ crates/larp-gpu/src/sessionwatch.rs         |   7 +
+ crates/larp-shader/src/emit/atomic_guard.rs | 104 +++++++++
+ crates/larp-shader/src/emit/by_hash.rs      |  13 ++
+ crates/larp-shader/src/emit/lower.rs        | 114 +++++++++-
+ crates/larp-shader/src/emit/mod.rs          |   2 +
+ crates/larp-shader/src/emit/shader.rs       |  77 +++++++
+ crates/larp-shader/tests/sources.rs         |   9 +-
+ 12 files changed, 706 insertions(+), 8 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7atomicguard.rs
+ create mode 100644 crates/larp-gpu/src/f7atomicguard/pure.rs
+ create mode 100644 crates/larp-shader/src/emit/atomic_guard.rs
+
+diff --git a/crates/larp-gpu/src/descriptor/host.rs b/crates/larp-gpu/src/descriptor/host.rs
+index d9aadd0..9275ee2 100644
+--- a/crates/larp-gpu/src/descriptor/host.rs
++++ b/crates/larp-gpu/src/descriptor/host.rs
+@@ -530,7 +530,11 @@ impl HostHeap {
+         // and never touches `HostHeap::kept`.
+         let kept_len = if sampler { count } else { dynamic_base + SINGLES };
+         // The dynamic slots that are never handed out.
+-        let fixed = if cfg!(feature = "diagnostics") && larp_shader::emit::loop_report() { 2 } else { 1 };
++        let mut fixed = if cfg!(feature = "diagnostics") && larp_shader::emit::loop_report() { 2 } else { 1 };
++        // F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): with it on, its record's slot, the fourth, too.
++        if !sampler && crate::f7atomicguard::on() {
++            fixed = fixed.max(crate::f7atomicguard::FIXED_SLOTS);
++        }
+         let h = HostHeap {
+             heap,
+             cpu,
+@@ -589,6 +593,7 @@ impl HostHeap {
+             crate::shows::heap(h.cpu, h.step, [dynamic_base, dynamic_base + SINGLES, slots_end]);
+             #[cfg(feature = "diagnostics")]
+             crate::loopreport::show(&h, dynamic_base);
++            crate::f7atomicguard::show(&h, dynamic_base);
+         }
+         Some(h)
+     }
+@@ -1547,7 +1552,16 @@ impl HostHeap {
+         }
+         let stride = view.and_then(view_stride);
+         let kind = view.map_or(0, view_kind);
+-        let stride_val = stride.unwrap_or(0) | kind;
++        // F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): with it on, whether a 32-bit image atomic through
++        // the slot is skipped (`VIEW_ATOMIC_OFF`), by the host's format of a texture view; never
++        // on a buffer view, whose dword replacement programs read whole as its stride. 0 with
++        // it off.
++        let guard = if crate::f7atomicguard::on() {
++            crate::f7atomicguard::slot_bits(index, view.and_then(texture_format))
++        } else {
++            0
++        };
++        let stride_val = stride.unwrap_or(0) | kind | guard;
+         if let Some((_, _, data)) = &self.strides
+             && index < larp_shader::emit::SLOT_STRIDES_COUNT
+         {
+diff --git a/crates/larp-gpu/src/f7atomicguard.rs b/crates/larp-gpu/src/f7atomicguard.rs
+new file mode 100644
+index 0000000..e6bac06
+--- /dev/null
++++ b/crates/larp-gpu/src/f7atomicguard.rs
+@@ -0,0 +1,237 @@
++//! F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): 32-bit image atomics through a view that is not
++//! 32-bit single-channel, skipped at run time, and recorded.
++//!
++//! Why: D3D12 allows typed UAV atomics only on `R32_UINT` and `R32_SINT` views, Vulkan only on
++//! formats with `STORAGE_IMAGE_ATOMIC`. On the Adreno 830 (Turnip) a family of programs does
++//! 32-bit `imageAtomicMin` and `imageAtomicOr` through a heap slot the title made
++//! `R32G32_FLOAT`: undefined, and it may corrupt a float texture.
++//!
++//! **How:** the translation of each program the switch names (`larp_shader::emit::atomic_guard`:
++//! `LARP_F7_ATOMIC_GUARD=<hash>,<hash>`, `skip:<hash>,...`, or `all`, which translates every
++//! program afresh once), with `LARP_F7_VIEW_CLASS` on, tests, before each 32-bit image atomic
++//! whose view class it reads at run time (not the 64-bit path),
++//! `larp_shader::emit::VIEW_ATOMIC_OFF` in the host's dword for the slot
++//! (`larp_shader::emit::SLOT_STRIDES`, `descriptor::host` `note_buffer`); where it is set the
++//! atomic does nothing, returns 0, and stores a record. The host sets the bit only with this
++//! switch on, on a slot whose texture view is of a known host format that is not `R32_UINT`,
++//! `R32_SINT`, `R32_FLOAT` or `R32_TYPELESS` ([`pure::atomic_runs`]); never on a buffer view
++//! (replacement programs read a buffer slot's dword whole as its stride), nor on a slot of no
++//! view or of a format not known, whose atomics run as before. Every program it does not name
++//! translates as f7.54 made it, so the phone keeps the translations it has; a named program is
++//! translated afresh (keyed by tag 16 of `larp_shader::emit::rules_for`). With the switch unset no
++//! slot is marked and every atomic runs as before.
++//!
++//! **Record** (the default, or `record:`; `skip:` guards without it): the guarded atomic stores the
++//! program's hash, the heap index it used and the slot's dword into a buffer every view heap
++//! shows at `larp_shader::emit::atomic_guard_slot` (kept from the lists while the switch is
++//! on; a null view there with `skip`). Read once a second ([`second`]): a line a (program,
++//! index) pair the first time it is found, at most [`pure::LINES`] a run, with the format of
++//! the view written last at that slot where the host recorded one (else the class the dword
++//! shows); counts on the minute line ([`figures`]).
++
++use std::collections::{BTreeMap, BTreeSet};
++use std::sync::atomic::{AtomicU8, AtomicU64, Ordering::Relaxed};
++use std::sync::{Mutex, OnceLock};
++
++use windows::Win32::Graphics::Direct3D12::ID3D12Resource;
++
++mod pure;
++
++pub(crate) use pure::Mode;
++
++const _: () = assert!(
++    pure::INTEGER == larp_shader::emit::VIEW_INTEGER
++        && pure::SIGNED == larp_shader::emit::VIEW_SIGNED
++        && pure::STRIDE_BITS | larp_shader::emit::VIEW_ATOMIC_OFF == larp_shader::emit::VIEW_STRIDE_BITS
++        && larp_shader::emit::VIEW_ATOMIC_OFF & (pure::INTEGER | pure::SIGNED | pure::STRIDE_BITS) == 0
++);
++
++/// The record buffer's dwords: eight an entry.
++const DWORDS: usize = larp_shader::emit::ATOMIC_GUARD_ENTRIES as usize * 8;
++
++/// What the switch asks for (read once; its start line said then).
++pub(crate) fn mode() -> Mode {
++    static MODE: OnceLock<Mode> = OnceLock::new();
++    *MODE.get_or_init(|| {
++        let (mode, programs) = match larp_shader::emit::atomic_guard::atomic_guard() {
++            Ok(None) => (Mode::Off, None),
++            Ok(Some(g)) => {
++                let programs = if g.all { usize::MAX } else { g.programs.len() };
++                (if g.skip { Mode::Skip } else { Mode::Record }, Some(programs))
++            }
++            Err(why) => {
++                tracing::warn!("atomic guard (LARP_F7_ATOMIC_GUARD, f7.55): {why}; off");
++                (Mode::Off, None)
++            }
++        };
++        if let Some(programs) = programs {
++            tracing::info!("{}", pure::start_line(mode, larp_shader::emit::view_class_on(), programs));
++        }
++        mode
++    })
++}
++
++/// Whether the switch is on (a read of a `OnceLock` after the first).
++#[inline]
++pub(crate) fn on() -> bool {
++    mode() != Mode::Off
++}
++
++/// Writes of title slots with a view a 32-bit image atomic is skipped through, since the start.
++static MARKED: AtomicU64 = AtomicU64::new(0);
++
++/// With [`Mode::Record`]: the host format of the view written last at each title slot (0:
++/// none recorded; formats past 254 as 255), for the record lines.
++fn formats() -> &'static [AtomicU8] {
++    static FORMATS: OnceLock<Box<[AtomicU8]>> = OnceLock::new();
++    FORMATS.get_or_init(|| {
++        (0..larp_shader::emit::SLOT_STRIDES_COUNT).map(|_| AtomicU8::new(0)).collect()
++    })
++}
++
++/// With the switch on: the bits for title slot `index`'s dword in the host's table by slot,
++/// now written with a texture view of host format `format` (0 or `None`: not known, no view,
++/// or a view of another kind):
++/// [`larp_shader::emit::VIEW_ATOMIC_OFF`] where a 32-bit image atomic through it is to be
++/// skipped, else 0. Counted, and the format kept for the record lines.
++pub(crate) fn slot_bits(index: u32, format: Option<u32>) -> u32 {
++    let format = format.unwrap_or(0);
++    if mode() == Mode::Record
++        && let Some(f) = formats().get(index as usize)
++    {
++        f.store(format.min(255) as u8, Relaxed);
++    }
++    if pure::atomic_runs(format) {
++        return 0;
++    }
++    MARKED.fetch_add(1, Relaxed);
++    larp_shader::emit::VIEW_ATOMIC_OFF
++}
++
++/// The fixed dynamic slots of a view heap the lists may not take while the switch is on: the
++/// heap view's, the loop and mesh reports', and the record's.
++pub(crate) const FIXED_SLOTS: u32 = 4;
++
++struct Made {
++    buffer: ID3D12Resource,
++    data: usize,
++}
++
++// SAFETY: D3D12 objects are free-threaded; `data` is a persistent mapping.
++unsafe impl Send for Made {}
++// SAFETY: as above.
++unsafe impl Sync for Made {}
++
++static MADE: OnceLock<Option<Made>> = OnceLock::new();
++
++fn made() -> Option<&'static Made> {
++    MADE.get_or_init(|| {
++        let (buffer, data) =
++            crate::host::host()?.shared_buffer(crate::hostmem::Pool::Diagnostics, DWORDS as u64 * 4)?;
++        crate::host::name(&buffer, || "atomic guard records".into());
++        Some(Made { buffer, data: data as usize })
++    })
++    .as_ref()
++}
++
++/// Shows the record buffer (with [`Mode::Record`]; a null view with [`Mode::Skip`]) in view
++/// heap `heap` at the slot guarded atomics store through, if the switch is on and
++/// `first_dynamic`, the heap's first dynamic slot, puts that slot where shaders know it.
++pub(crate) fn show(heap: &crate::descriptor::host::HostHeap, first_dynamic: u32) {
++    if !on() {
++        return;
++    }
++    let slot = larp_shader::emit::atomic_guard_slot();
++    if first_dynamic + 3 != slot {
++        tracing::warn!(
++            first_dynamic,
++            slot,
++            "atomic guard (LARP_F7_ATOMIC_GUARD, f7.55): no record slot in a view heap whose slots lie elsewhere"
++        );
++        return;
++    }
++    match (mode() == Mode::Record).then(made).flatten() {
++        Some(made) => heap.raw_uav_at(slot, &made.buffer, 0, DWORDS as u64 * 4),
++        None => heap.null_raw_uav_at(slot),
++    }
++}
++
++#[derive(Default)]
++struct Found {
++    /// Records read, by (program, heap index).
++    pairs: BTreeMap<(u64, u32), u64>,
++    /// Entries read in the middle of a store, or two pairs' stores mixed.
++    torn: u64,
++    /// Record lines said.
++    said: u64,
++}
++
++static FOUND: Mutex<Option<Found>> = Mutex::new(None);
++
++/// Once a second: the records stored since the last read, each pair said the first time it is
++/// found (at most [`pure::LINES`] a run), and the buffer cleared where read.
++pub(crate) fn second() {
++    if mode() != Mode::Record {
++        return;
++    }
++    let Some(Some(made)) = MADE.get() else { return };
++    let data = made.data as *mut u32;
++    let mut found = FOUND.lock().unwrap_or_else(|e| e.into_inner());
++    let found = found.get_or_insert_with(Found::default);
++    for entry in 0..DWORDS / 8 {
++        // SAFETY: the mapping of DWORDS dwords. Shaders store into it while it is read and
++        // cleared: an entry read or cleared in the middle of a store fails its check, and its
++        // pair stores again at its next skip.
++        let d: [u32; 8] = std::array::from_fn(|i| unsafe { data.add(entry * 8 + i).read_volatile() });
++        if d == [0; 8] {
++            continue;
++        }
++        for i in 0..8 {
++            // SAFETY: as above.
++            unsafe { data.add(entry * 8 + i).write_volatile(0) };
++        }
++        let Some((hash, index, word)) = larp_shader::emit::atomic_guard_read(d) else {
++            found.torn += 1;
++            continue;
++        };
++        let reads = found.pairs.entry((hash, index)).or_insert(0);
++        *reads += 1;
++        if *reads > 1 || found.said > pure::LINES {
++            continue;
++        }
++        found.said += 1;
++        if found.said > pure::LINES {
++            tracing::info!("{}", pure::lines_ended_line());
++            continue;
++        }
++        let format = formats()
++            .get(index as usize)
++            .map(|f| f.load(Relaxed))
++            .filter(|&f| f != 0)
++            .map(|f| crate::f7targets::format_text(u32::from(f)));
++        tracing::info!("{}", pure::record_line(hash, index, word, format.as_deref()));
++    }
++}
++
++/// The minute line's figures (none while the switch is off).
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    if !on() {
++        return Vec::new();
++    }
++    let mut out = vec![(
++        "heap slot writes of a texture view a 32-bit image atomic is skipped through (LARP_F7_ATOMIC_GUARD), since \
++         the start",
++        MARKED.load(Relaxed),
++    )];
++    if mode() == Mode::Record {
++        let found = FOUND.lock().unwrap_or_else(|e| e.into_inner());
++        let (pairs, programs, torn) = found.as_ref().map_or((0, 0, 0), |f| {
++            let programs = f.pairs.keys().map(|k| k.0).collect::<BTreeSet<_>>().len();
++            (f.pairs.len() as u64, programs as u64, f.torn)
++        });
++        out.push(("32-bit image atomics skipped (LARP_F7_ATOMIC_GUARD), (program, heap index) pairs found", pairs));
++        out.push(("programs that skipped a 32-bit image atomic (LARP_F7_ATOMIC_GUARD)", programs));
++        out.push(("atomic guard records read mixed or mid-store (LARP_F7_ATOMIC_GUARD)", torn));
++    }
++    out
++}
+diff --git a/crates/larp-gpu/src/f7atomicguard/pure.rs b/crates/larp-gpu/src/f7atomicguard/pure.rs
+new file mode 100644
+index 0000000..3ad8a3d
+--- /dev/null
++++ b/crates/larp-gpu/src/f7atomicguard/pure.rs
+@@ -0,0 +1,130 @@
++//! F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): the switch's values, the formats a 32-bit image atomic
++//! may go through, and the log's lines; pure, so `rustc --edition 2024 --test pure.rs` runs
++//! its tests.
++
++/// What `LARP_F7_ATOMIC_GUARD` asks for (read by `larp_shader::emit::atomic_guard`, which also
++/// says which programs).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Mode {
++    /// Unset, empty, `0`, `off`, `false` or `no`, or a value it does not understand: no slot is
++    /// marked; every atomic runs as before.
++    Off,
++    /// `skip:<hash>,...`: atomics of the programs named through a marked slot do nothing and
++    /// return 0; no record.
++    Skip,
++    /// `<hash>,...` or `record:<hash>,...`: as [`Mode::Skip`], and the first skips of each
++    /// (program, heap index) pair are recorded, read back and said.
++    Record,
++}
++
++/// `DXGI_FORMAT` numbers of the 32-bit single-channel formats: `R32_TYPELESS`, `R32_FLOAT`,
++/// `R32_UINT`, `R32_SINT`.
++pub(crate) const ATOMIC32_FORMATS: [u32; 4] = [39, 41, 42, 43];
++
++/// Whether a 32-bit image atomic through a view of `format` runs: a 32-bit single-channel
++/// format, or one not known (0, `UNKNOWN`: a structured buffer, a view whose format the host
++/// could not tell), which is left as before.
++pub(crate) fn atomic_runs(format: u32) -> bool {
++    format == 0 || ATOMIC32_FORMATS.contains(&format)
++}
++
++/// The record lines said in a run; the pairs past them are counted on the minute line only.
++pub(crate) const LINES: u64 = 64;
++
++/// The slot dword's bits as `larp_shader::emit` has them (`VIEW_INTEGER`, `VIEW_SIGNED`,
++/// `VIEW_STRIDE_BITS` without `VIEW_ATOMIC_OFF`), checked against it where this is used.
++pub(crate) const INTEGER: u32 = 1 << 31;
++pub(crate) const SIGNED: u32 = 1 << 30;
++pub(crate) const STRIDE_BITS: u32 = (1 << 29) - 1;
++
++/// The class of the view the slot dword `word` the program read marks: an integer class, and
++/// a buffer view's element bytes where it has them.
++pub(crate) fn class_text(word: u32) -> String {
++    let class = match (word & INTEGER != 0, word & SIGNED != 0) {
++        (true, true) => "a signed integer format",
++        (true, false) => "an unsigned integer format",
++        _ => "a float or non-integer format",
++    };
++    match word & STRIDE_BITS {
++        0 => class.to_owned(),
++        stride => format!("{class}, a buffer view of {stride} bytes an element"),
++    }
++}
++
++/// The start line, with whether the programs' view class is read at run time
++/// (`LARP_F7_VIEW_CLASS`), without which no atomic is guarded, and how many programs the switch
++/// names (`usize::MAX`: `all`).
++pub(crate) fn start_line(mode: Mode, view_class: bool, programs: usize) -> String {
++    let what = match mode {
++        Mode::Off => return "atomic guard (LARP_F7_ATOMIC_GUARD, f7.55): off".to_owned(),
++        Mode::Skip => "on, not recording",
++        Mode::Record => "on, recording",
++    };
++    let named = if programs == usize::MAX {
++        "every program (each translated afresh once: a full warm-up)".to_owned()
++    } else {
++        format!("{programs} program{} named (each translated afresh once; every other as before)", if programs == 1 { "" } else { "s" })
++    };
++    let reach = if view_class {
++        "their 32-bit image atomics through a heap slot whose view is not R32_UINT, R32_SINT, R32_FLOAT or \
++         R32_TYPELESS do nothing and return 0"
++    } else {
++        "but LARP_F7_VIEW_CLASS is off, so no translated atomic tests the slot: nothing is skipped"
++    };
++    format!("atomic guard (LARP_F7_ATOMIC_GUARD, f7.55): {what}, {named}; {reach}")
++}
++
++/// A record's line: program `hash` skipped a 32-bit image atomic through heap index `index`,
++/// whose slot dword was `word`; `format`, the name of the format of the view written last at
++/// that slot, where the host recorded one.
++pub(crate) fn record_line(hash: u64, index: u32, word: u32, format: Option<&str>) -> String {
++    let class = class_text(word);
++    let view = match format {
++        Some(format) => format!("the view written there last is {format} ({class} when the program read it)"),
++        None => format!("the view there was of {class} (its format not recorded)"),
++    };
++    format!(
++        "atomic guard (LARP_F7_ATOMIC_GUARD, f7.55): program {hash:016x} skipped a 32-bit image atomic through \
++         heap index {index}: {view}; slot dword {word:#010x}"
++    )
++}
++
++/// The line after the last record line said.
++pub(crate) fn lines_ended_line() -> String {
++    format!(
++        "atomic guard (LARP_F7_ATOMIC_GUARD, f7.55): {LINES} pairs said; the pairs found after them are counted on \
++         the minute line only"
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f755_only_32_bit_single_channel_formats_and_unknown_ones_run() {
++        for f in [0, 39, 41, 42, 43] {
++            assert!(atomic_runs(f), "format {f}");
++        }
++        // R32G32_FLOAT, R32G32B32A32_UINT, D32_FLOAT, R16G16_UINT, R8G8B8A8_UNORM, R16_UINT.
++        for f in [16, 3, 40, 36, 28, 57] {
++            assert!(!atomic_runs(f), "format {f}");
++        }
++    }
++
++    #[test]
++    fn f755_lines_name_the_program_the_index_and_the_view() {
++        let line = record_line(0x0011_2233_4455_6677, 4242, 1 << 29, Some("R32G32_FLOAT (16)"));
++        assert!(line.starts_with("atomic guard (LARP_F7_ATOMIC_GUARD, f7.55): program 0011223344556677"), "{line}");
++        assert!(line.contains("heap index 4242"), "{line}");
++        assert!(line.contains("R32G32_FLOAT (16) (a float or non-integer format"), "{line}");
++        assert!(line.ends_with("slot dword 0x20000000"), "{line}");
++        let line = record_line(1, 7, INTEGER | 1 << 29 | 8, None);
++        assert!(line.contains("an unsigned integer format, a buffer view of 8 bytes an element (its format not recorded)"), "{line}");
++        assert_eq!(class_text(INTEGER | SIGNED), "a signed integer format");
++        assert!(start_line(Mode::Record, true, 2).contains("on, recording, 2 programs named"));
++        assert!(start_line(Mode::Record, true, usize::MAX).contains("a full warm-up"));
++        assert!(start_line(Mode::Skip, false, 1).contains("LARP_F7_VIEW_CLASS is off"));
++        assert!(lines_ended_line().contains("64 pairs"));
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 4e586b6..8f3c7c5 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -134,6 +134,8 @@ pub fn f7phases_crowd() -> Option<f32> {
+     f7phases::crowd()
+ }
+ mod f7twins;
++/// F7 (f7.55 atomic guard): 32-bit image atomics through a view that is not 32-bit single-channel skipped at run time and recorded, by variable.
++mod f7atomicguard;
+ /// F7 (f7.46 format probe): the shared-exponent format and 32-bit words through views of the other class, measured once, by variable.
+ mod f7formats;
+ mod f7castprobe;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 9f6b3fe..9db4c50 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -993,6 +993,7 @@ mod tests {
+             "LARP_INPUT_SCRIPT_2", "LARP_DS_UNKNOWN", "LARP_MIP_BIAS", "LARP_SHADER_REPLACE", "LARP_DLSS_INT8",
+             "LARP_MFG_UNLOCKER", "LARP_RT", "LARP_AMD_GLASS_PREPASS", "VKD3D_CONFIG",
+             "LARP_F7_UINT_PLACES", // F7 (f7.20): changes the DXIL of the programs it names.
++            "LARP_F7_ATOMIC_GUARD", // F7 (f7.55): likewise.
+         ] {
+             assert!(with(key).is_none(), "{key} must stay in the identity");
+         }
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 9acc386..b8efc08 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -541,6 +541,11 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::f7viewclass::figures() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.55 atomic guard): `LARP_F7_ATOMIC_GUARD`, the slots marked and the skips recorded
++    // since the start (none while it is not set).
++    for (name, count) in crate::f7atomicguard::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7 (f7.21 bind VA): `LARP_F7_BIND_VA`, the binds not said past its bound, and the
+     // makings it recorded (none while it is off).
+     for (name, count) in crate::f7bindva::figures() {
+@@ -735,6 +740,8 @@ fn memory_maintenance() {
+ /// the card of a frame and draws a frame.
+ pub(crate) fn second(secs: f64, fps: f64, gpu_ms: f64, draws: f64) {
+     memory_maintenance();
++    // F7 (f7.55): the atomic guard's records, read once a second (none while it is not recording).
++    crate::f7atomicguard::second();
+     if !enabled() {
+         return;
+     }
+diff --git a/crates/larp-shader/src/emit/atomic_guard.rs b/crates/larp-shader/src/emit/atomic_guard.rs
+new file mode 100644
+index 0000000..e8df955
+--- /dev/null
++++ b/crates/larp-shader/src/emit/atomic_guard.rs
+@@ -0,0 +1,104 @@
++//! F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): which programs' 32-bit image atomics test the host's
++//! [`super::shader::VIEW_ATOMIC_OFF`] bit (`larp-gpu`'s `f7atomicguard` says what the guard does).
++//!
++//! **Only the programs it names**, so that every other program translates byte for byte as in
++//! f7.54 and the phone keeps the translations it has: the value is an optional `record:` (the
++//! default) or `skip:`, then the programs' 16-digit hashes, separated by commas or spaces;
++//! `all` in place of a hash names every program (each then translates afresh once, a full
++//! warm-up). A named program is keyed on it by tag 16 of [`super::rules_for`], with [`VERSION`];
++//! and only with `LARP_F7_VIEW_CLASS` on, as only the programs whose view class is read at run
++//! time have the slot's dword to test. Unset, empty, `0`, `off`, `false` or `no`: off.
++//!
++//! This file is not among the translator's sources ([`crate::sources`]): what it changes is
++//! keyed per program; a change here moves [`VERSION`] (and its digest in `tests/sources.rs`).
++
++use std::sync::OnceLock;
++
++/// Fed after tag 16 of [`super::rules_for`]: a change to what the guard emits moves it, so the
++/// named programs translate afresh and no other does.
++pub const VERSION: u64 = 1;
++
++/// What `LARP_F7_ATOMIC_GUARD` asks for, when on.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct AtomicGuard {
++    /// `skip:`: no record kept.
++    pub skip: bool,
++    /// `all`: every program.
++    pub all: bool,
++    /// The programs named, by hash.
++    pub programs: Vec<u64>,
++}
++
++impl AtomicGuard {
++    /// Whether the program of hash `h` is guarded.
++    pub fn names(&self, h: u64) -> bool {
++        self.all || self.programs.contains(&h)
++    }
++}
++
++/// The switch's value (spaces around ignored, any case): `None` when off; an error names what it
++/// does not understand.
++pub fn parse(raw: Option<&str>) -> Result<Option<AtomicGuard>, String> {
++    let v = raw.map(str::trim).unwrap_or("");
++    if ["", "0", "off", "false", "no"].iter().any(|w| v.eq_ignore_ascii_case(w)) {
++        return Ok(None);
++    }
++    let lower = v.to_ascii_lowercase();
++    let (skip, rest) = if let Some(rest) = lower.strip_prefix("skip:") {
++        (true, rest)
++    } else if let Some(rest) = lower.strip_prefix("record:") {
++        (false, rest)
++    } else {
++        (false, lower.as_str())
++    };
++    let mut guard = AtomicGuard { skip, all: false, programs: Vec::new() };
++    for item in rest.split([',', ' ', ';']).map(str::trim).filter(|s| !s.is_empty()) {
++        if item == "all" {
++            guard.all = true;
++        } else if item.len() == 16 && item.bytes().all(|b| b.is_ascii_hexdigit()) {
++            let h = u64::from_str_radix(item, 16).map_err(|e| e.to_string())?;
++            if !guard.programs.contains(&h) {
++                guard.programs.push(h);
++            }
++        } else {
++            return Err(format!("{item:?} is neither a program's 16-digit hash nor all"));
++        }
++    }
++    if !guard.all && guard.programs.is_empty() {
++        return Err(format!("{v:?} names no program: give their 16-digit hashes (or all: a full warm-up)"));
++    }
++    Ok(Some(guard))
++}
++
++/// The switch as read once at the start.
++pub fn atomic_guard() -> &'static Result<Option<AtomicGuard>, String> {
++    static GUARD: OnceLock<Result<Option<AtomicGuard>, String>> = OnceLock::new();
++    GUARD.get_or_init(|| parse(std::env::var("LARP_F7_ATOMIC_GUARD").ok().as_deref()))
++}
++
++/// Whether the program of hash `h` is guarded (an error in the switch guards none).
++pub(super) fn of(h: u64) -> bool {
++    matches!(atomic_guard(), Ok(Some(g)) if g.names(h))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f755_the_guard_names_programs() {
++        for raw in [None, Some(""), Some(" 0 "), Some("off"), Some("FALSE"), Some("no")] {
++            assert_eq!(parse(raw), Ok(None), "{raw:?}");
++        }
++        let g = parse(Some("00ff00ff00ff00ff, 0123456789ABCDEF")).unwrap().unwrap();
++        assert_eq!(g, AtomicGuard { skip: false, all: false, programs: vec![0x00ff_00ff_00ff_00ff, 0x0123_4567_89ab_cdef] });
++        assert!(g.names(0x0123_4567_89ab_cdef) && !g.names(1));
++        let g = parse(Some("skip:00ff00ff00ff00ff")).unwrap().unwrap();
++        assert!(g.skip && g.programs.len() == 1);
++        let g = parse(Some("Record: all")).unwrap().unwrap();
++        assert!(!g.skip && g.all && g.names(42));
++        for bad in ["1", "record", "skip:", "00ff", "00ff00ff00ff00fg", "every"] {
++            assert!(parse(Some(bad)).is_err(), "{bad}");
++        }
++    }
++}
+diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
+index 946dc60..9fca277 100644
+--- a/crates/larp-shader/src/emit/by_hash.rs
++++ b/crates/larp-shader/src/emit/by_hash.rs
+@@ -398,6 +398,10 @@ pub(super) struct Lowering {
+     /// buffer loads and stores through heap views take the class of the bound view at run
+     /// time ([`view_class_on`]).
+     pub view_class: bool,
++    /// F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): its 32-bit image atomics through views of a class read
++    /// at run time test the host's [`super::shader::VIEW_ATOMIC_OFF`] bit
++    /// ([`super::atomic_guard`]); only for a program the switch names, with view class on.
++    pub atomic_guard: bool,
+ }
+ 
+ /// The lowering details of the program in `c`.
+@@ -428,6 +432,7 @@ fn lowering_of(h: u64) -> Lowering {
+         uint_places: uint_places_of(h),
+         store_guard: super::store_guard::of(h),
+         view_class: view_class_on(),
++        atomic_guard: view_class_on() && super::atomic_guard::of(h),
+     }
+ }
+ 
+@@ -635,6 +640,7 @@ thread_local! {
+             uint_places: &[],
+             store_guard: None,
+             view_class: false,
++            atomic_guard: false,
+         }) };
+ }
+ 
+@@ -801,6 +807,7 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+ 
+         alike, halves, batch, counted, chosen_samplers, own_barriers, ordered_views, exchanged_adds,
+         bounded_scalar_reads, rounded_points, uint_buffer, uint_places, store_guard, view_class,
++        atomic_guard,
+     } = l;
+     f.u64(4);
+     for on in [alike, halves, batch, counted, chosen_samplers] {
+@@ -843,6 +850,12 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+     if view_class {
+         f.u64(15);
+     }
++    // F7 (`LARP_F7_ATOMIC_GUARD`, tag 16): only for a program the variable names, so every
++    // other program's digest stays as it was.
++    if atomic_guard {
++        f.u64(16);
++        f.u64(super::atomic_guard::VERSION);
++    }
+     true
+ }
+ 
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index 79d7f7f..acbf5c0 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -1309,6 +1309,15 @@ struct ViewClass {
+     index: V,
+     /// Whether the slot may differ between lanes.
+     per_lane: bool,
++    /// The host's dword for the slot ([`super::shader::SLOT_STRIDES`]), for f7.55's atomic
++    /// guard ([`super::shader::VIEW_ATOMIC_OFF`]).
++    word: V,
++}
++
++#[cfg(test)]
++thread_local! {
++    /// F7 (f7.55): 32-bit image atomics lowered with the atomic guard's branch on this thread.
++    static ATOMIC_GUARDS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+ }
+ 
+ struct Lower<'a> {
+@@ -12007,7 +12016,7 @@ impl<'a> Lower<'a> {
+             let x = self.s.m.bin(c, Bin::And, word, bit);
+             self.s.m.cmp(c, pred::NE, x, zero)
+         });
+-        Some(ViewClass { int, signed, index, per_lane })
++        Some(ViewClass { int, signed, index, per_lane, word })
+     }
+ 
+     /// F7 (f7.40): the access in three blocks, by the class [`Self::view_class`] read: float
+@@ -15298,7 +15307,8 @@ impl<'a> Lower<'a> {
+             let at = self.begin_guarded(guard);
+             let r = match vc {
+                 None => self.s.op(self.cur, intrinsic, Attr::NoUnwind, ty, opcode, &args),
+-                Some(vc) => {
++                // As f7.54 made it, for every program `LARP_F7_ATOMIC_GUARD` does not name.
++                Some(vc) if !super::by_hash::current_lowering().atomic_guard => {
+                     let rest = args[1..].to_vec();
+                     self.by_class(vc, &mut |l, class| {
+                         let component = if class == 0x404 { 0x104 } else { 0x105 };
+@@ -15308,6 +15318,39 @@ impl<'a> Lower<'a> {
+                         Ok(vec![l.s.op(l.cur, intrinsic, Attr::NoUnwind, ty, opcode, &a)])
+                     })?[0]
+                 }
++                Some(vc) => {
++                    // F7 (f7.55, `LARP_F7_ATOMIC_GUARD`, a program it names): skipped, returning
++                    // 0, where the host marks the slot's view as not 32-bit single-channel
++                    // (`super::shader::VIEW_ATOMIC_OFF`, set only with the guard on), its record
++                    // left for the host. Where the bit is clear: the atomic as before.
++                    #[cfg(test)]
++                    ATOMIC_GUARDS.with(|n| n.set(n.get() + 1));
++                    let [on_skip, on_run, join] = [(); 3].map(|()| self.s.m.new_block());
++                    let c = self.cur;
++                    let bit = self.s.m.i32(super::shader::VIEW_ATOMIC_OFF);
++                    let marked = self.s.m.bin(c, Bin::And, vc.word, bit);
++                    let zero = self.s.m.i32(0);
++                    let skip = self.s.m.cmp(c, pred::NE, marked, zero);
++                    self.s.m.terminate(c, Term::CondBr(skip, on_skip, on_run));
++                    let hash = super::by_hash::current_hash();
++                    self.s.report_atomic_guard(on_skip, hash, vc.index, vc.word);
++                    self.s.m.terminate(on_skip, Term::Br(join));
++                    self.cur = on_run;
++                    let rest = args[1..].to_vec();
++                    let ran = self.by_class(vc, &mut |l, class| {
++                        let component = if class == 0x404 { 0x104 } else { 0x105 };
++                        let hh = l.s.heap_handle(l.cur, vc.index, false, vc.per_lane, (kind | 0x1000, component));
++                        let mut a = vec![hh];
++                        a.extend(&rest);
++                        Ok(vec![l.s.op(l.cur, intrinsic, Attr::NoUnwind, ty, opcode, &a)])
++                    })?[0];
++                    let ran_end = self.cur;
++                    self.s.m.terminate(ran_end, Term::Br(join));
++                    self.cur = join;
++                    let phi = self.s.m.phi(join, ty);
++                    self.s.m.set_phi(phi, vec![(ran, ran_end), (zero, on_skip)]);
++                    phi
++                }
+             };
+             if cache.glc {
+                 let old = self.end_guarded(at, &[(r, original)])[0];
+@@ -18786,8 +18829,13 @@ mod int_image_load_tests {
+ 
+     /// The program of [`lower_image_load_cs_with`] lowered with `LARP_F7_VIEW_CLASS` on or off.
+     fn lower_with_view_class(on: bool, load: [u32; 2], body: &[u32]) -> super::Lowered {
++        lower_with_view_class_guarded(on, false, load, body)
++    }
++
++    fn lower_with_view_class_guarded(on: bool, atomic_guard: bool, load: [u32; 2], body: &[u32]) -> super::Lowered {
+         let _l = super::super::by_hash::enter_lowering(super::super::by_hash::Lowering {
+             view_class: on,
++            atomic_guard,
+             ..Default::default()
+         });
+         lower_image_load_cs_with(load, body)
+@@ -18878,6 +18926,68 @@ mod int_image_load_tests {
+         assert!(!listed.iter().any(|n| n == "dx.op.bufferStore.f32"), "{listed:?}");
+     }
+ 
++    /// `image_atomic_<op> v5.., v[1:2], s[16:23] dmask <dmask> glc` (2D).
++    const fn image_atomic_2d(op: u32, dmask: u8) -> [u32; 2] {
++        [
++            0x3C << 26 | (op & 0x7F) << 18 | 1 << 13 | (dmask as u32 & 0xF) << 8 | 1 << 3,
++            (16 >> 2) << 16 | 5 << 8 | 1,
++        ]
++    }
++
++    #[test]
++    fn f755_a_32_bit_image_atomic_under_view_class_takes_the_atomic_guard() {
++        // F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): a 32-bit image atomic (`image_atomic_or`, then
++        // `image_atomic_umin`, dmask 0x1, glc, its old value copied) through a heap handle
++        // whose view class is read at run time gets the guard's branch: the host's bit tested,
++        // the record's two stores, and a phi of the atomic's value and 0. The 64-bit path
++        // (`image_atomic_umin`, dmask 0x3) and the translation without view class do not.
++        let guarded = |on: bool, named: bool, atomic: [u32; 2]| {
++            super::ATOMIC_GUARDS.with(|n| n.set(0));
++            let body = [atomic[0], atomic[1], vop1(0x001, 0, 256 + 5)]; // v_mov_b32 v0, v5
++            let l = lower_with_view_class_guarded(on, named, image_load_2d(6, 1, 16, 1), &body);
++            (super::ATOMIC_GUARDS.with(|n| n.get()), l)
++        };
++        let guards = |on: bool, atomic: [u32; 2]| guarded(on, on, atomic);
++        for op in [0x19, 0x15] {
++            let (n_on, on) = guards(true, image_atomic_2d(op, 1));
++            let (n_off, off) = guards(false, image_atomic_2d(op, 1));
++            assert_eq!((n_on, n_off), (1, 0), "op {op:#x}");
++            // View class on, the program not named: no guard, the atomic as f7.54 made it.
++            let (n_unnamed, unnamed) = guarded(true, false, image_atomic_2d(op, 1));
++            assert_eq!(n_unnamed, 0, "op {op:#x}");
++            assert_ne!(unnamed.dxil, on.dxil);
++            let loads = |l: &super::Lowered| dxil_names(&l.dxil).iter().filter(|n| *n == "dx.op.rawBufferLoad.i32").count();
++            assert_eq!(loads(&unnamed), loads(&on), "op {op:#x}: the slot's dword is read either way");
++            assert!(unnamed.dxil.len() < on.dxil.len(), "op {op:#x}: no record stores, no branch");
++            let adapts = |l: &super::Lowered| l.typed_views.iter().any(|t| (t.0, t.1) == (2, 0) && t.2 & super::super::TYPED_ADAPTS != 0);
++            assert!(adapts(&on) && !adapts(&off), "{:?} / {:?}", on.typed_views, off.typed_views);
++            let names = dxil_names(&on.dxil);
++            for name in ["dx.op.atomicBinOp.i32", "dx.op.rawBufferStore.i32", "dx.op.rawBufferLoad.i32"] {
++                assert!(names.iter().any(|n| n == name), "{name}: {names:?}");
++            }
++            assert_ne!(on.dxil, off.dxil);
++        }
++        let (n_wide, _) = guards(true, image_atomic_2d(0x15, 3));
++        assert_eq!(n_wide, 0, "the 64-bit path takes no guard");
++    }
++
++    #[test]
++    fn f755_atomic_guard_entries_read_back_whole() {
++        use super::super::shader::{ATOMIC_GUARD_ENTRIES, atomic_guard_entry, atomic_guard_read};
++        let (hash, index, word) = (0x0123_4567_89ab_cdef, 70_001, 0x2000_0000 | 1 << 31);
++        let (entry, d) = atomic_guard_entry(hash, index, word);
++        assert!(entry < ATOMIC_GUARD_ENTRIES);
++        let full = [d[0], d[1], d[2], d[3], d[4], 0, 0, 0];
++        assert_eq!(atomic_guard_read(full), Some((hash, index, word)));
++        // Two pairs' stores mixed in one entry fail the check.
++        let (_, other) = atomic_guard_entry(hash ^ 1, index + 1, word);
++        assert_eq!(atomic_guard_read([d[0], d[1], other[2], d[3], d[4], 0, 0, 0]), None);
++        assert_eq!(atomic_guard_read([0; 8]), None);
++        // The entry spreads by index within one program.
++        let entries: std::collections::HashSet<u32> = (0..64).map(|i| atomic_guard_entry(hash, i, 0).0).collect();
++        assert_eq!(entries.len(), 64);
++    }
++
+     fn lower_with_store_guard(
+         guard: Option<super::super::store_guard::Guard>, places: &'static [(u8, u32)], load: [u32; 2], body: &[u32],
+     ) -> super::Lowered {
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
+index 6ad5cd8..3b01d73 100644
+--- a/crates/larp-shader/src/emit/mod.rs
++++ b/crates/larp-shader/src/emit/mod.rs
+@@ -112,6 +112,7 @@ mod counted;
+ pub mod f64_as_f32;
+ /// F7 (f7.32): `LARP_F7_STORE_GUARD`, named programs' float stores made finite and capped.
+ pub mod store_guard;
++pub mod atomic_guard;
+ mod f16native;
+ #[cfg(feature = "host")]
+ pub mod host;
+@@ -144,6 +145,7 @@ pub use shader::{
+     USER_VIEW_ADDRESS, USER_VIEW_BIAS, VIEW_INTEGER, VIEW_SIGNED, VIEW_STRIDE_BITS, heap_view_slot, set_view_heap_limit, set_view_title_limit, view_heap_limit, view_title_limit,
+ };
+ pub use shader::{LOOP_REPORT_ENTRIES, loop_report_read, loop_report_slot};
++pub use shader::{ATOMIC_GUARD_ENTRIES, VIEW_ATOMIC_OFF, atomic_guard_entry, atomic_guard_read, atomic_guard_slot};
+ pub use meshexact::{MeshExact, mesh_exact, mesh_exact_setting, summary as mesh_exact_summary};
+ pub use f16native::{
+     F16Native, f16_native, f16_native_live, f16_native_setting,
+diff --git a/crates/larp-shader/src/emit/shader.rs b/crates/larp-shader/src/emit/shader.rs
+index 8638b88..cd678ff 100644
+--- a/crates/larp-shader/src/emit/shader.rs
++++ b/crates/larp-shader/src/emit/shader.rs
+@@ -38,6 +38,17 @@ pub const SLOT_STRIDES: u8 = 255;
+ pub const SLOT_STRIDES_COUNT: u32 = 1 << 21;
+ /// Low bits of each [`SLOT_STRIDES`] dword holding the element stride.
+ pub const VIEW_STRIDE_BITS: u32 = (1 << 30) - 1;
++/// F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): bit of a [`SLOT_STRIDES`] dword the host sets only with
++/// the guard on, on a slot whose texture view is of a known format that is not 32-bit
++/// single-channel (`R32_UINT`, `R32_SINT`, `R32_FLOAT`, `R32_TYPELESS`); never on a buffer
++/// view's, whose dword programs read as its stride (a few KiB at most, so below this bit;
++/// [`VIEW_STRIDE_BITS`] is f7.54's, so that no other program translates differently). A 32-bit
++/// image atomic of a program the switch names, which takes its view's class at run time
++/// (`LARP_F7_VIEW_CLASS`), through such a slot does nothing and returns 0
++/// ([`report_atomic_guard`](Shader::report_atomic_guard)): D3D12 allows typed atomics only on
++/// `R32_UINT` and `R32_SINT` views, Vulkan only on formats with `STORAGE_IMAGE_ATOMIC`. With the
++/// guard off the host never sets it and the atomic runs as before.
++pub const VIEW_ATOMIC_OFF: u32 = 1 << 29;
+ /// High bit of a [`SLOT_STRIDES`] dword: typed integer buffer view (`UINT`/`SINT`).
+ pub const VIEW_INTEGER: u32 = 1 << 31;
+ /// With [`VIEW_INTEGER`]: a signed (`SINT`) integer buffer format.
+@@ -189,6 +200,38 @@ pub mod mesh_report_cell {
+     pub const USED: u32 = 11;
+ }
+ 
++/// F7 (f7.55): entries of the atomic guard's record buffer ([`atomic_guard_slot`]), a power
++/// of two; an entry is eight dwords ([`atomic_guard_entry`]).
++pub const ATOMIC_GUARD_ENTRIES: u32 = 1 << 12;
++
++/// F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): the view-heap slot of the atomic guard's record buffer:
++/// three past [`heap_view_slot`] (after the loop and mesh reports' slots), the same in every
++/// shader translated under one limit. A guarded atomic stores its record there only when the
++/// host has set [`VIEW_ATOMIC_OFF`], which it does only with the guard on; the host then keeps
++/// the slot from the lists and shows the buffer there (or a null view, not recording).
++pub fn atomic_guard_slot() -> u32 {
++    heap_view_slot() + 3
++}
++
++const ATOMIC_GUARD_MARK: u32 = 0x4154_4f4d;
++
++/// F7 (f7.55): what a 32-bit image atomic of program `hash` skipped through heap index `index`,
++/// whose [`SLOT_STRIDES`] dword was `word`, stores: the entry (by the program and the index) and
++/// its first five dwords (the hash's halves, the index, the word, and the four exclusive-ored
++/// with a mark, by which [`atomic_guard_read`] tells an entry two stores mixed from a whole one).
++pub fn atomic_guard_entry(hash: u64, index: u32, word: u32) -> (u32, [u32; 5]) {
++    let (hi, lo) = ((hash >> 32) as u32, hash as u32);
++    let entry = (lo ^ index.wrapping_mul(0x9e37_79b1)) & (ATOMIC_GUARD_ENTRIES - 1);
++    (entry, [hi, lo, index, word, hi ^ lo ^ index ^ word ^ ATOMIC_GUARD_MARK])
++}
++
++/// F7 (f7.55): the program, heap index and slot dword of an atomic guard entry, if whole
++/// ([`atomic_guard_entry`]).
++pub fn atomic_guard_read(d: [u32; 8]) -> Option<(u64, u32, u32)> {
++    (d[4] == d[0] ^ d[1] ^ d[2] ^ d[3] ^ ATOMIC_GUARD_MARK && d[5..] == [0; 3])
++        .then(|| (u64::from(d[0]) << 32 | u64::from(d[1]), d[2], d[3]))
++}
++
+ /// The view-heap slot of the mesh count report's buffer: two past
+ /// [`heap_view_slot`] (the slot after the loop report's), the same in every
+ /// shader translated under one limit. The host shows the buffer there,
+@@ -1139,6 +1182,40 @@ impl Shader {
+         self.op(block, "rawBufferStore.i32", Attr::NoUnwind, void, 140, &[h, at, undef, d0, d1, d2, d3, all, align]);
+     }
+ 
++    /// F7 (f7.55, `LARP_F7_ATOMIC_GUARD`): in `block`, the record of a 32-bit image atomic of
++    /// program `hash` skipped through heap index `index`, whose [`SLOT_STRIDES`] dword is `word`
++    /// ([`atomic_guard_entry`], its entry and check computed here at run time), through the view
++    /// at [`atomic_guard_slot`]. Every lane that gets here stores; lanes of one pair store the
++    /// same dwords, and an entry two pairs mixed fails its check.
++    pub fn report_atomic_guard(&mut self, block: usize, hash: u64, index: V, word: V) {
++        use super::bitcode::Bin;
++        let (hi, lo) = ((hash >> 32) as u32, hash as u32);
++        let slot = self.m.i32(atomic_guard_slot());
++        let (s, n) = (self.m.bool(false), self.m.bool(false));
++        let h = self.op(block, "createHandleFromHeap", Attr::ReadNone, self.t.handle, 218, &[slot, s, n]);
++        // (a raw buffer, writable)
++        let h = self.annotate(block, h, 11 | 0x1000, 0);
++        self.flags |= flags::RESOURCE_HEAP | flags::RAW_BUFFERS;
++        let spread = self.m.i32(0x9e37_79b1);
++        let spread = self.m.bin(block, Bin::Mul, index, spread);
++        let (hi_v, lo_v) = (self.m.i32(hi), self.m.i32(lo));
++        let entry = self.m.bin(block, Bin::Xor, spread, lo_v);
++        let last = self.m.i32(ATOMIC_GUARD_ENTRIES - 1);
++        let entry = self.m.bin(block, Bin::And, entry, last);
++        let five = self.m.i32(5);
++        let at = self.m.bin(block, Bin::Shl, entry, five);
++        let undef = self.m.undef(self.t.i32);
++        let (all, one, align) = (self.m.i8(15), self.m.i8(1), self.m.i32(4));
++        let void = self.t.void;
++        self.op(block, "rawBufferStore.i32", Attr::NoUnwind, void, 140, &[h, at, undef, hi_v, lo_v, index, word, all, align]);
++        let fixed = self.m.i32(hi ^ lo ^ ATOMIC_GUARD_MARK);
++        let check = self.m.bin(block, Bin::Xor, index, word);
++        let check = self.m.bin(block, Bin::Xor, check, fixed);
++        let sixteen = self.m.i32(16);
++        let at = self.m.bin(block, Bin::Add, at, sixteen);
++        self.op(block, "rawBufferStore.i32", Attr::NoUnwind, void, 140, &[h, at, undef, check, undef, undef, undef, one, align]);
++    }
++
+     /// The mesh count report's buffer ([`mesh_report_slot`]) as a writable
+     /// raw buffer, made in `block`.
+     pub fn mesh_report_handle(&mut self, block: usize) -> V {
+diff --git a/crates/larp-shader/tests/sources.rs b/crates/larp-shader/tests/sources.rs
+index e111da2..1cfa4b0 100644
+--- a/crates/larp-shader/tests/sources.rs
++++ b/crates/larp-shader/tests/sources.rs
+@@ -22,11 +22,11 @@ const DATA_ENTRIES: &str = "// The entries of ";
+ /// programs it is asked for are keyed by a tag of `emit::rules_for` of its own; else take the
+ /// file out of `key/f754/` and `sources` and accept one full warm-up.
+ const KEYED_AS_F754: &[(&str, &str)] = &[
+-    ("emit/by_hash.rs", "5adde59f154d3dc7"),
++    ("emit/by_hash.rs", "32e221e1eada3664"),
+     ("emit/f16native.rs", "753de4d9c42595e4"),
+-    ("emit/lower.rs", "c8dfe83e8d2f4563"),
+-    ("emit/mod.rs", "b73c0d620d0c9b6e"),
+-    ("emit/shader.rs", "874ff7377a332e1d"),
++    ("emit/lower.rs", "ec3011671c57ccfe"),
++    ("emit/mod.rs", "f0167b6f88638311"),
++    ("emit/shader.rs", "2c4abf1bd1ac36a0"),
+     ("lib.rs", "89b6a6c15ad0f30d"),
+ ];
+ 
+@@ -34,6 +34,7 @@ const KEYED_AS_F754: &[(&str, &str)] = &[
+ /// they change is keyed per program by a tag of `emit::rules_for` (with a version the file
+ /// feeds there), pinned the same way: a change to one moves its version, and its digest here.
+ const KEYED_PER_PROGRAM: &[(&str, &str)] = &[
++    ("emit/atomic_guard.rs", "6557ad6fa914f9dd"),
+ ];
+ 
+ fn digest(text: &str) -> String {
+-- 
+2.43.0
+

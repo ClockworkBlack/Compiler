@@ -1,0 +1,516 @@
+From 6118f43ef52e83aa98197cf6f98a7b4bf6cb5726 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 02:41:34 +0000
+Subject: [PATCH 113/113] f7.55: LARP_F7_MATH_LIST, per-program float
+ narrowings and legacy multiplies
+
+Held from f7.53. Counting only: every program translates as f7.54 made
+it, and the shader cache keeps f7.54's key, so the phone lists only the
+programs it translates afresh; examples/f7_batch.rs lists every saved
+one on the desk (LARP_F7_MATH_LIST=1, F7_BATCH_MATH_TSV=<file>). Log
+only, to a file.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7mathlist.rs        | 77 +++++++++++++++++++
+ crates/larp-gpu/src/f7mathlist/pure.rs   | 96 ++++++++++++++++++++++++
+ crates/larp-gpu/src/lib.rs               |  2 +
+ crates/larp-gpu/src/pipeline/make.rs     |  2 +
+ crates/larp-gpu/src/pipeline/manifest.rs |  4 +
+ crates/larp-shader/examples/f7_batch.rs  | 15 ++++
+ crates/larp-shader/src/emit/f16native.rs | 93 ++++++++++++++++++++++-
+ crates/larp-shader/src/emit/lower.rs     |  3 +
+ crates/larp-shader/src/emit/mod.rs       |  5 +-
+ crates/larp-shader/tests/sources.rs      |  6 +-
+ 10 files changed, 294 insertions(+), 9 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7mathlist.rs
+ create mode 100644 crates/larp-gpu/src/f7mathlist/pure.rs
+
+diff --git a/crates/larp-gpu/src/f7mathlist.rs b/crates/larp-gpu/src/f7mathlist.rs
+new file mode 100644
+index 0000000..bb0e05d
+--- /dev/null
++++ b/crates/larp-gpu/src/f7mathlist.rs
+@@ -0,0 +1,77 @@
++//! F7 (f7.55 math list, `LARP_F7_MATH_LIST=1`): per program translated this run, how many 16-bit
++//! float narrowings and legacy multiplies its lowering emitted, as one TSV row each.
++//!
++//! The counts are `larp-shader`'s (`emit::math_rows`, plain data; `f16native`'s tally): the
++//! narrowings by what they are (sites, exact-valued, toward zero, taken in the short form) and
++//! the console's legacy multiply (`0 × anything = 0`) by the form the lowering took (the product
++//! alone, or the zero-preserving form). The file is
++//! `<folder>\<F7_SESSION_ID, else run-<unix seconds>>.tsv`, the folder `D:\F7\math` unless
++//! `LARP_F7_MATH_LIST_DIR` names another ([`pure::HEAD`] first). A thread of its own, started at the
++//! title's first pipeline creation, writes the whole file at most once a minute, only when a
++//! program was added since (no write at exit: a run shorter than a minute lists nothing). With
++//! `LARP_F16_NATIVE=0` the f16 columns are 0, said once.
++//!
++//! Counting only, runtime only: no operation emitted, no shader cache key and no warm manifest
++//! change (the two variables are in the warm manifest's runtime-only list). So a program the
++//! phone already holds a translation of is not counted on the phone: the list there holds only
++//! the programs translated afresh. Every saved program's row comes from the desk instead:
++//! `LARP_F7_MATH_LIST=1 F7_BATCH_MATH_TSV=<file> cargo run --release -p larp-shader --example
++//! f7_batch -- <saved programs>` (the desk's host settings, not the phone's: wave size and the
++//! like can move a count).
++
++pub(crate) mod pure;
++
++/// `LARP_F7_MATH_LIST` as read once; a value not understood is said and off.
++fn on() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        pure::parse(std::env::var("LARP_F7_MATH_LIST").ok().as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("math list (LARP_F7_MATH_LIST): {why}; off");
++            false
++        })
++    })
++}
++
++/// At the title's first pipeline creation (`crate::pipeline` `make::created`): with
++/// `LARP_F7_MATH_LIST=1`, the writer's thread; otherwise one read of a `OnceLock`.
++pub(crate) fn at_start() {
++    if !on() {
++        return;
++    }
++    let spawned = std::thread::Builder::new().name("larp-f7-math-list".into()).spawn(|| {
++        let folder = crate::f7lists::pure::folder(std::env::var("LARP_F7_MATH_LIST_DIR").ok().as_deref(), pure::DIR);
++        let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
++        let path = crate::f7lists::pure::file_path(&folder, std::env::var("F7_SESSION_ID").ok().as_deref(), secs);
++        tracing::info!("{}", pure::start_line(&path));
++        if larp_shader::emit::f16_native() == larp_shader::emit::F16Native::Off {
++            tracing::info!("{}", pure::f16_off_line());
++        }
++        let mut last = 0usize;
++        loop {
++            std::thread::sleep(std::time::Duration::from_secs(pure::EVERY_SECS));
++            let rows = larp_shader::emit::math_rows();
++            if rows.len() == last {
++                continue;
++            }
++            let text = pure::file_text(rows.iter().map(|r| pure::row(r.hash, r.stage, r.f16, r.legacy)));
++            // Whole file to a side name and renamed over, so a reader never sees half of it.
++            let tmp = format!("{path}.tmp");
++            let wrote = std::fs::create_dir_all(&folder)
++                .and_then(|()| std::fs::write(&tmp, text))
++                .and_then(|()| std::fs::rename(&tmp, &path));
++            match wrote {
++                Ok(()) => {
++                    last = rows.len();
++                    tracing::info!("{}", pure::written_line(&path, rows.len()));
++                }
++                Err(e) => {
++                    tracing::warn!("math list (LARP_F7_MATH_LIST): {path} could not be written ({e}); the list stops");
++                    return;
++                }
++            }
++        }
++    });
++    if let Err(e) = spawned {
++        tracing::warn!("math list (LARP_F7_MATH_LIST): no thread to write it ({e}); nothing is listed");
++    }
++}
+diff --git a/crates/larp-gpu/src/f7mathlist/pure.rs b/crates/larp-gpu/src/f7mathlist/pure.rs
+new file mode 100644
+index 0000000..dadd149
+--- /dev/null
++++ b/crates/larp-gpu/src/f7mathlist/pure.rs
+@@ -0,0 +1,96 @@
++//! The math list's pure part (`crate::f7mathlist`): the variable, the folder, the head line, a
++//! program's row and the log lines.
++
++/// Reads `LARP_F7_MATH_LIST`: unset, empty or `0` is off, `1` on.
++pub(crate) fn parse(value: Option<&str>) -> Result<bool, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(false),
++        Some("1") => Ok(true),
++        Some(other) => Err(format!("{other:?} is not 0 or 1")),
++    }
++}
++
++/// The list's folder unless `LARP_F7_MATH_LIST_DIR` names another.
++pub(crate) const DIR: &str = r"D:\F7\math";
++
++/// The seconds between two writes of the file (it is written whole, only if a program was added).
++pub(crate) const EVERY_SECS: u64 = 60;
++
++/// The head line: per program, the narrowings to 16-bit floats (sites; of them exact-valued, toward
++/// zero, taken in the short form) and the legacy multiplies (sites; of them the product alone, the
++/// zero-preserving form).
++pub(crate) const HEAD: &str = "hash\tstage\tf16_sites\tf16_exact\tf16_toward_zero\tf16_short\t\
++                               legacy_sites\tlegacy_fast\tlegacy_exact";
++
++/// One program's row: its hash (16 hex digits, as the runner logs it), its stage, and the counts.
++pub(crate) fn row(hash: u64, stage: &str, f16: [u64; 4], legacy: [u64; 3]) -> String {
++    let [a, b, c, d] = f16;
++    let [e, f, g] = legacy;
++    let stage: String = stage.chars().map(|c| if matches!(c, '\t' | '\n' | '\r') { ' ' } else { c }).collect();
++    format!("{hash:016x}\t{stage}\t{a}\t{b}\t{c}\t{d}\t{e}\t{f}\t{g}")
++}
++
++/// The whole file's text: the head line, then a row each, a line break after every line.
++pub(crate) fn file_text(rows: impl IntoIterator<Item = String>) -> String {
++    let mut text = format!("{HEAD}\n");
++    for r in rows {
++        text.push_str(&r);
++        text.push('\n');
++    }
++    text
++}
++
++/// Said once when the list starts.
++pub(crate) fn start_line(path: &str) -> String {
++    format!(
++        "math list (LARP_F7_MATH_LIST, f7.55): per program translated this run, a row of 16-bit float narrowings \
++         and legacy multiplies (by form) goes to {path}, written whole at most once a minute and only when a \
++         program was added (not at exit); counting only, the shaders and the cache are as without it"
++    )
++}
++
++/// Said once when `LARP_F16_NATIVE=0`: the narrowing columns are 0.
++pub(crate) fn f16_off_line() -> String {
++    "math list (LARP_F7_MATH_LIST, f7.55): LARP_F16_NATIVE is 0, so the f16 columns are 0; f16 counts need \
++     LARP_F16_NATIVE unset, 1 or report (the legacy multiply columns are counted)"
++        .to_owned()
++}
++
++/// Said at each write: `n` programs in `path`.
++pub(crate) fn written_line(path: &str, n: usize) -> String {
++    format!("math list (LARP_F7_MATH_LIST, f7.55): {n} programs written to {path}")
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f753_math_list_variable() {
++        assert_eq!(parse(None), Ok(false));
++        assert_eq!(parse(Some("")), Ok(false));
++        assert_eq!(parse(Some("0")), Ok(false));
++        assert_eq!(parse(Some(" 1 ")), Ok(true));
++        assert!(parse(Some("yes")).is_err());
++    }
++
++    #[test]
++    fn f753_math_list_header_and_row() {
++        assert_eq!(HEAD.split('\t').count(), 9);
++        assert!(HEAD.starts_with("hash\tstage\tf16_sites"));
++        let r = row(0x0123456789abcdef, "pixel", [5, 2, 1, 4], [7, 3, 4]);
++        assert_eq!(r, "0123456789abcdef\tpixel\t5\t2\t1\t4\t7\t3\t4");
++        assert_eq!(r.split('\t').count(), HEAD.split('\t').count());
++        assert_eq!(row(0xab, "a\tb", [0; 4], [0; 3]).split('\t').count(), 9);
++        let text = file_text([r]);
++        assert_eq!(text.lines().count(), 2);
++        assert!(text.starts_with(HEAD) && text.ends_with("\n"));
++    }
++
++    #[test]
++    fn f753_math_list_lines_name_their_variable() {
++        assert!(start_line("x").contains("LARP_F7_MATH_LIST"));
++        assert!(f16_off_line().contains("LARP_F16_NATIVE"));
++        assert!(written_line("p", 3).contains("3 programs"));
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 8f3c7c5..49cedd5 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -141,6 +141,8 @@ mod f7formats;
+ mod f7castprobe;
+ /// F7 (f7.51 lists): the host pipelines made and the programs the cache keeps, a line each without code, to files, by variable.
+ mod f7lists;
++/// F7 (f7.55 math list): per program, its 16-bit float narrowings and legacy multiplies by form, to a file, by variable.
++mod f7mathlist;
+ /// F7 (f7.46 clear): a named program's outputs cleared before its first dispatch of each frame, a phase lever.
+ mod f7clear;
+ /// F7 (f7.21 bind VA): the host's GPU addresses of the named programs' views and indirect records, logged by variable.
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 1943894..63edb0b 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -1712,6 +1712,8 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
+         // F7 (f7.51 lists): the cache's index and containers listed, by variable, on a thread
+         // of their own.
+         crate::f7lists::at_start();
++        // F7 (f7.55 math list): the per-program counts' writer, by variable.
++        crate::f7mathlist::at_start();
+         if lazy {
+             if !no_hold() { set_worker_phase(&HOLD, true); }
+             LISTED_QUEUED.store(true, Ordering::Relaxed);
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 9db4c50..2fe13dc 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -336,6 +336,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_CAST_USES",
+     // F7 (f7.54): names places whose texture the view mismatch log describes; log only.
+     "LARP_F7_TEXTURE_AT",
++    // F7 (f7.55): per-program counts of float narrowings and legacy multiplies, to a file.
++    "LARP_F7_MATH_LIST",
++    "LARP_F7_MATH_LIST_DIR",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -971,6 +974,7 @@ mod tests {
+             "LARP_F7_FLOAT_TWINS_UAV",
+             "LARP_F7_CAST_USES",
+             "LARP_F7_TEXTURE_AT",
++            "LARP_F7_MATH_LIST", "LARP_F7_MATH_LIST_DIR",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-shader/examples/f7_batch.rs b/crates/larp-shader/examples/f7_batch.rs
+index 16b7f43..f01046e 100644
+--- a/crates/larp-shader/examples/f7_batch.rs
++++ b/crates/larp-shader/examples/f7_batch.rs
+@@ -43,6 +43,21 @@ fn main() {
+         println!("{name}\t{rules}\t{what}");
+     }
+     eprintln!("{} files: {ok} translated, {failed} not", files.len());
++    // With `LARP_F7_MATH_LIST=1`: every program's counts (`emit::math_rows`), as the runner's
++    // math list writes them, to the file `F7_BATCH_MATH_TSV` names.
++    if let Ok(path) = std::env::var("F7_BATCH_MATH_TSV")
++        && larp_shader::emit::math_list_wanted()
++    {
++        let mut text = String::from("program\tstage\tf16_sites\tf16_exact\tf16_rtz\tf16_short\tlegacy_sites\tlegacy_fast\tlegacy_exact\n");
++        for r in larp_shader::emit::math_rows() {
++            let [a, b, c, d] = r.f16;
++            let [e, f, g] = r.legacy;
++            text.push_str(&format!("{:016x}\t{}\t{a}\t{b}\t{c}\t{d}\t{e}\t{f}\t{g}\n", r.hash, r.stage));
++        }
++        if let Err(e) = std::fs::write(&path, text) {
++            eprintln!("{path}: {e}");
++        }
++    }
+ }
+ 
+ fn collect(path: &Path, files: &mut Vec<PathBuf>) {
+diff --git a/crates/larp-shader/src/emit/f16native.rs b/crates/larp-shader/src/emit/f16native.rs
+index df55a88..ce83e73 100644
+--- a/crates/larp-shader/src/emit/f16native.rs
++++ b/crates/larp-shader/src/emit/f16native.rs
+@@ -18,6 +18,13 @@
+ //!   counted by its producing operation, per program and in total.
+ //! - `1` (default): the short exact form (19–24 ops) at every non-`FAST_FP`
+ //!   narrowing; the same counts.
++//!
++//! F7 (f7.55): the same tally also counts, per program, the console's legacy multiplies
++//! (`0 × anything = 0`: `Lower::legacy_mul`) by the form the lowering took, and
++//! [`math_rows`] hands both counts out as plain data for `LARP_F7_MATH_LIST=1` (written by
++//! `larp-gpu`'s `f7mathlist`). With that switch set the tally runs in every mode (in `0` there are
++//! legacy counts and no narrowing counts). Counting only: no operation emitted and no cache key
++//! changes.
+ 
+ use std::cell::RefCell;
+ use std::collections::{BTreeMap, HashSet};
+@@ -116,10 +123,31 @@ impl Kind {
+     }
+ }
+ 
+-/// A lowering's narrowings by producing operation.
++/// F7 (f7.55): a lowering's legacy multiplies (`Lower::legacy_mul`).
++#[derive(Default, Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) struct Legacy {
++    pub sites: u64,
++    /// Of them: the product alone (a source times itself, or `FAST_MUL_LEGACY` with both factors
++    /// bounded and finite): no zero test emitted.
++    pub fast: u64,
++    /// Of them: the zero-preserving form (the product, and a select of 0 where either factor
++    /// is 0).
++    pub exact: u64,
++}
++
++impl Legacy {
++    pub fn add(&mut self, fast: bool) {
++        self.sites += 1;
++        self.fast += u64::from(fast);
++        self.exact += u64::from(!fast);
++    }
++}
++
++/// A lowering's narrowings by producing operation, and (f7.55) its legacy multiplies.
+ #[derive(Default, Clone, Debug)]
+ pub(crate) struct Sites {
+     pub by_kind: BTreeMap<String, Kind>,
++    pub legacy: Legacy,
+ }
+ 
+ impl Sites {
+@@ -158,16 +186,28 @@ fn dxil_key(dxil: &[u8]) -> u64 {
+     h.finish()
+ }
+ 
++/// F7 (f7.55): whether `LARP_F7_MATH_LIST=1` asks for the per-program counts (read once; the
++/// value is understood as `larp-gpu`'s `f7mathlist` understands it: only `1` is on).
++pub fn math_list_wanted() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| std::env::var("LARP_F7_MATH_LIST").is_ok_and(|v| v.trim() == "1"))
++}
++
++/// Whether programs are tallied: `LARP_F16_NATIVE` is `report` or `1`, or the math list is asked for.
++pub(super) fn counting() -> bool {
++    f16_native() != F16Native::Off || math_list_wanted()
++}
++
+ /// Before a program's forms are tried.
+ pub(super) fn begin() {
+-    if f16_native() != F16Native::Off {
++    if counting() {
+         ATTEMPTS.with_borrow_mut(Vec::clear);
+     }
+ }
+ 
+ /// A lowering that produced `dxil`, with its narrowings.
+ pub(super) fn attempt(dxil: &[u8], sites: Sites) {
+-    if f16_native() != F16Native::Off {
++    if counting() {
+         let key = dxil_key(dxil);
+         ATTEMPTS.with_borrow_mut(|a| a.push((key, sites)));
+     }
+@@ -179,6 +219,32 @@ struct Program {
+     sites: Sites,
+ }
+ 
++/// F7 (f7.55): one translated program's counts, for `LARP_F7_MATH_LIST`'s file.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct MathRow {
++    /// The program's hash, as the runner logs it (16 hex digits).
++    pub hash: u64,
++    /// `vertex`, `pixel`, `mesh`, `compute`, or the merged stages' `ls`, `hs`, `es`, `gs`.
++    pub stage: &'static str,
++    /// Narrowings: sites, exact-valued, toward zero, taken in the short form.
++    pub f16: [u64; 4],
++    /// Legacy multiplies: sites, product alone, zero-preserving form.
++    pub legacy: [u64; 3],
++}
++
++fn stage_name(stage: HwStage) -> &'static str {
++    match stage {
++        HwStage::Ls => "ls",
++        HwStage::Hs => "hs",
++        HwStage::Es => "es",
++        HwStage::Gs => "gs",
++        HwStage::Vs => "vertex",
++        HwStage::Ps => "pixel",
++        HwStage::Ms => "mesh",
++        HwStage::Cs => "compute",
++    }
++}
++
+ #[derive(Default)]
+ struct Tally {
+     seen: HashSet<u64>,
+@@ -187,6 +253,8 @@ struct Tally {
+     with_sites: Vec<Program>,
+     /// Programs whose standing form was not found among the attempts (the last one taken).
+     unmatched: u64,
++    /// F7 (f7.55): every program's counts, in the order translated.
++    rows: Vec<MathRow>,
+ }
+ 
+ static TALLY: Mutex<Option<Tally>> = Mutex::new(None);
+@@ -194,7 +262,7 @@ static TALLY: Mutex<Option<Tally>> = Mutex::new(None);
+ /// The program (hash `hash`, of `stage`) was emitted as `dxil`: its standing
+ /// lowering's narrowings counted, once per program.
+ pub(super) fn settle(hash: u64, stage: HwStage, dxil: &[u8]) {
+-    if f16_native() == F16Native::Off {
++    if !counting() {
+         return;
+     }
+     let key = dxil_key(dxil);
+@@ -214,6 +282,13 @@ pub(super) fn settle(hash: u64, stage: HwStage, dxil: &[u8]) {
+     }
+     t.programs += 1;
+     t.unmatched += u64::from(!matched);
++    let total = sites.total();
++    t.rows.push(MathRow {
++        hash,
++        stage: stage_name(stage),
++        f16: [total.sites, total.exact, total.rtz, total.short],
++        legacy: [sites.legacy.sites, sites.legacy.fast, sites.legacy.exact],
++    });
+     for (name, k) in &sites.by_kind {
+         t.total.by_kind.entry(name.clone()).or_default().merge(k);
+     }
+@@ -222,6 +297,16 @@ pub(super) fn settle(hash: u64, stage: HwStage, dxil: &[u8]) {
+     }
+ }
+ 
++/// F7 (f7.55): the counts of every program translated this run, by hash (what
++/// `LARP_F7_MATH_LIST=1` lists). Empty unless the tally runs ([`math_list_wanted`] or
++/// `LARP_F16_NATIVE` `report` or `1`). With `LARP_F16_NATIVE=0` the narrowing counts are 0.
++pub fn math_rows() -> Vec<MathRow> {
++    let t = TALLY.lock().unwrap_or_else(|e| e.into_inner());
++    let mut rows = t.as_ref().map(|t| t.rows.clone()).unwrap_or_default();
++    rows.sort_by_key(|r| r.hash);
++    rows
++}
++
+ fn kinds_text(s: &Sites) -> String {
+     let mut kinds: Vec<(&String, &Kind)> = s.by_kind.iter().collect();
+     kinds.sort_by(|a, b| b.1.sites.cmp(&a.1.sites).then(a.0.cmp(b.0)));
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index acbf5c0..cdaa0a6 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -7112,6 +7112,8 @@ impl<'a> Lower<'a> {
+     fn legacy_mul(&mut self, inst: &Inst, a: V, b: V) -> V {
+         let c = self.cur;
+         if self.same_fsrc(inst, 0, 1) {
++            // F7 (f7.55): counted for `LARP_F7_MATH_LIST`: the plain product, no zero test.
++            self.f16_sites.legacy.add(true);
+             return self.s.m.bin(c, Bin::Mul, a, a);
+         }
+         let fast = super::shader_opt() & super::FAST_MUL_LEGACY != 0
+@@ -7120,6 +7122,7 @@ impl<'a> Lower<'a> {
+             && self.s.m.bounded(b, 5).is_some()
+             && !self.s.m.may_be_non_finite(a, 3)
+             && !self.s.m.may_be_non_finite(b, 3);
++        self.f16_sites.legacy.add(fast);
+         legacy_product(&mut self.s.m, c, a, b, fast)
+     }
+ 
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
+index 3b01d73..6408b84 100644
+--- a/crates/larp-shader/src/emit/mod.rs
++++ b/crates/larp-shader/src/emit/mod.rs
+@@ -149,7 +149,8 @@ pub use shader::{ATOMIC_GUARD_ENTRIES, VIEW_ATOMIC_OFF, atomic_guard_entry, atom
+ pub use meshexact::{MeshExact, mesh_exact, mesh_exact_setting, summary as mesh_exact_summary};
+ pub use f16native::{
+     F16Native, f16_native, f16_native_live, f16_native_setting,
+-    program_lines as f16_native_programs, summary as f16_native_summary,
++    MathRow, math_list_wanted, math_rows, program_lines as f16_native_programs,
++    summary as f16_native_summary,
+ };
+ pub use interphigh::{
+     InterpHigh, interp_high_half, interp_high_half_setting, summary as interp_high_half_summary,
+@@ -1236,7 +1237,7 @@ pub fn emit(
+             r => r,
+         })
+     });
+-    if f16native::f16_native() != f16native::F16Native::Off
++    if f16native::counting()
+         && let Ok(shader) = &r
+     {
+         f16native::settle(by_hash::hash(c), native.stage, &shader.dxil);
+diff --git a/crates/larp-shader/tests/sources.rs b/crates/larp-shader/tests/sources.rs
+index 1cfa4b0..e512d1b 100644
+--- a/crates/larp-shader/tests/sources.rs
++++ b/crates/larp-shader/tests/sources.rs
+@@ -23,9 +23,9 @@ const DATA_ENTRIES: &str = "// The entries of ";
+ /// file out of `key/f754/` and `sources` and accept one full warm-up.
+ const KEYED_AS_F754: &[(&str, &str)] = &[
+     ("emit/by_hash.rs", "32e221e1eada3664"),
+-    ("emit/f16native.rs", "753de4d9c42595e4"),
+-    ("emit/lower.rs", "ec3011671c57ccfe"),
+-    ("emit/mod.rs", "f0167b6f88638311"),
++    ("emit/f16native.rs", "4639b02edf16d4dc"),
++    ("emit/lower.rs", "0fdb4cc6b4ad12b4"),
++    ("emit/mod.rs", "918999fbc362986b"),
+     ("emit/shader.rs", "2c4abf1bd1ac36a0"),
+     ("lib.rs", "89b6a6c15ad0f30d"),
+ ];
+-- 
+2.43.0
+

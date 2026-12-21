@@ -1,0 +1,270 @@
+From 526f06018f00a58e06d2548f3dc6d88be9ecf745 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 02:37:16 +0000
+Subject: [PATCH 111/113] f7.55: the shader cache's key stays f7.54's
+
+larp_shader::sources gives six files as they were in f7.54 (key/f754/), so the
+translations the phone keeps stay good across f7.55: no warm-up. tests/sources.rs
+pins the key (the_translators_key_is_f754s) and each live file's digest; a change to
+one must first be shown, with examples/f7_batch.rs over the saved programs, to leave
+every program it is not asked for translated byte for byte as before.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-shader/examples/f7_batch.rs       | 58 +++++++++++++++++++
+ .../{src => key/f754}/emit/by_hash.rs         |  0
+ .../{src => key/f754}/emit/f16native.rs       |  0
+ .../{src => key/f754}/emit/lower.rs           |  0
+ .../larp-shader/{src => key/f754}/emit/mod.rs |  0
+ .../{src => key/f754}/emit/shader.rs          |  0
+ crates/larp-shader/{src => key/f754}/lib.rs   |  0
+ crates/larp-shader/src/lib.rs                 | 20 +++++--
+ crates/larp-shader/tests/sources.rs           | 58 ++++++++++++++++++-
+ 9 files changed, 129 insertions(+), 7 deletions(-)
+ create mode 100644 crates/larp-shader/examples/f7_batch.rs
+ copy crates/larp-shader/{src => key/f754}/emit/by_hash.rs (100%)
+ copy crates/larp-shader/{src => key/f754}/emit/f16native.rs (100%)
+ copy crates/larp-shader/{src => key/f754}/emit/lower.rs (100%)
+ copy crates/larp-shader/{src => key/f754}/emit/mod.rs (100%)
+ copy crates/larp-shader/{src => key/f754}/emit/shader.rs (100%)
+ copy crates/larp-shader/{src => key/f754}/lib.rs (100%)
+
+diff --git a/crates/larp-shader/examples/f7_batch.rs b/crates/larp-shader/examples/f7_batch.rs
+new file mode 100644
+index 0000000..16b7f43
+--- /dev/null
++++ b/crates/larp-shader/examples/f7_batch.rs
+@@ -0,0 +1,58 @@
++//! F7 (f7.55): translate saved shader containers on any host (Linux included) and print, per
++//! file, the digest of its rules by hash (`emit::rules_for`) and of what it translated to:
++//! `cargo run --release -p larp-shader --example f7_batch -- <folder or file.cdxil>...`.
++//! Two runner builds' outputs compared line by line show which programs a change makes
++//! translate differently, so whether the shader cache it keeps stays good. Lines name the
++//! title's programs by hash: they belong with the saved files, never in a public repository.
++
++use std::path::{Path, PathBuf};
++
++fn main() {
++    let mut files = Vec::new();
++    for arg in std::env::args().skip(1) {
++        collect(Path::new(&arg), &mut files);
++    }
++    if files.is_empty() {
++        eprintln!("usage: f7_batch <folder or file.cdxil>...");
++        std::process::exit(2);
++    }
++    files.sort();
++    let (mut ok, mut failed) = (0u64, 0u64);
++    for path in &files {
++        let Ok(bytes) = std::fs::read(path) else {
++            continue;
++        };
++        let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
++        let rules = larp_shader::emit::rules_for(&bytes);
++        let rules = blake3::hash(&rules).to_hex()[..16].to_owned();
++        let out = std::panic::catch_unwind(|| larp_shader::emit::translate(&bytes));
++        let what = match out {
++            Ok(Ok(shader)) => {
++                ok += 1;
++                format!("ok {} {}", shader.dxil.len(), &blake3::hash(&shader.dxil).to_hex()[..32])
++            }
++            Ok(Err(e)) => {
++                failed += 1;
++                format!("err {e}")
++            }
++            Err(_) => {
++                failed += 1;
++                "panic".to_owned()
++            }
++        };
++        println!("{name}\t{rules}\t{what}");
++    }
++    eprintln!("{} files: {ok} translated, {failed} not", files.len());
++}
++
++fn collect(path: &Path, files: &mut Vec<PathBuf>) {
++    if path.is_dir() {
++        if let Ok(entries) = std::fs::read_dir(path) {
++            for e in entries.flatten() {
++                collect(&e.path(), files);
++            }
++        }
++    } else if path.extension().is_some_and(|e| e == "cdxil") {
++        files.push(path.to_owned());
++    }
++}
+diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/key/f754/emit/by_hash.rs
+similarity index 100%
+copy from crates/larp-shader/src/emit/by_hash.rs
+copy to crates/larp-shader/key/f754/emit/by_hash.rs
+diff --git a/crates/larp-shader/src/emit/f16native.rs b/crates/larp-shader/key/f754/emit/f16native.rs
+similarity index 100%
+copy from crates/larp-shader/src/emit/f16native.rs
+copy to crates/larp-shader/key/f754/emit/f16native.rs
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/key/f754/emit/lower.rs
+similarity index 100%
+copy from crates/larp-shader/src/emit/lower.rs
+copy to crates/larp-shader/key/f754/emit/lower.rs
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/key/f754/emit/mod.rs
+similarity index 100%
+copy from crates/larp-shader/src/emit/mod.rs
+copy to crates/larp-shader/key/f754/emit/mod.rs
+diff --git a/crates/larp-shader/src/emit/shader.rs b/crates/larp-shader/key/f754/emit/shader.rs
+similarity index 100%
+copy from crates/larp-shader/src/emit/shader.rs
+copy to crates/larp-shader/key/f754/emit/shader.rs
+diff --git a/crates/larp-shader/src/lib.rs b/crates/larp-shader/key/f754/lib.rs
+similarity index 100%
+copy from crates/larp-shader/src/lib.rs
+copy to crates/larp-shader/key/f754/lib.rs
+diff --git a/crates/larp-shader/src/lib.rs b/crates/larp-shader/src/lib.rs
+index 3a7f5fb..3acae0f 100644
+--- a/crates/larp-shader/src/lib.rs
++++ b/crates/larp-shader/src/lib.rs
+@@ -45,6 +45,14 @@ pub enum ShaderError {
+ /// tables read by the code of `emit::by_hash` and `emit::sites`): each
+ /// translation is kept by what of them applies to its program instead
+ /// ([`emit::rules_for`]).
++///
++/// F7 (f7.55): six of them are given as they were in f7.54 (`key/f754/`), so the key stays
++/// f7.54's and the phone keeps every translation it has: a change to those six files must leave
++/// the translation of every program it is not asked for byte for byte as f7.54 made it (shown
++/// over the saved programs with `examples/f7_batch.rs`), and key the programs it is asked for
++/// by a tag of [`emit::rules_for`] of its own. `tests/sources.rs` pins each live file's digest,
++/// so no change to one goes in without that check; a change that cannot keep every other
++/// program's translation drops the copies (one full warm-up).
+ pub fn sources() -> &'static [&'static str] {
+     &[
+         include_str!("bvh.rs"),
+@@ -56,27 +64,27 @@ pub fn sources() -> &'static [&'static str] {
+         include_str!("emit/bitcode/loops.rs"),
+         include_str!("emit/bitcode/opt.rs"),
+         include_str!("emit/bitcode/pairs.rs"),
+-        include_str!("emit/by_hash.rs"),
++        include_str!("../key/f754/emit/by_hash.rs"),
+         include_str!("emit/container.rs"),
+         include_str!("emit/counted.rs"),
+-        include_str!("emit/f16native.rs"),
++        include_str!("../key/f754/emit/f16native.rs"),
+         include_str!("emit/f64_as_f32.rs"),
+         include_str!("emit/halves.rs"),
+         include_str!("emit/host.rs"),
+         include_str!("emit/interphigh.rs"),
+         include_str!("emit/intersect.rs"),
+-        include_str!("emit/lower.rs"),
++        include_str!("../key/f754/emit/lower.rs"),
+         include_str!("emit/made.rs"),
+         include_str!("emit/meshcounts.rs"),
+         include_str!("emit/meshexact.rs"),
+         include_str!("emit/mesh_emu.rs"),
+-        include_str!("emit/mod.rs"),
++        include_str!("../key/f754/emit/mod.rs"),
+         include_str!("emit/own_bits.rs"),
+         include_str!("emit/postfx.rs"),
+         include_str!("emit/rect.rs"),
+         include_str!("emit/rayquery.rs"),
+         include_str!("emit/sampler.rs"),
+-        include_str!("emit/shader.rs"),
++        include_str!("../key/f754/emit/shader.rs"),
+         include_str!("emit/sites.rs"),
+         include_str!("emit/store_guard.rs"),
+         include_str!("emit/threading.rs"),
+@@ -88,7 +96,7 @@ pub fn sources() -> &'static [&'static str] {
+         include_str!("gfx10/sp3.rs"),
+         include_str!("io.rs"),
+         include_str!("ir.rs"),
+-        include_str!("lib.rs"),
++        include_str!("../key/f754/lib.rs"),
+         include_str!("native.rs"),
+         include_str!("resource.rs"),
+         include_str!("spill.rs"),
+diff --git a/crates/larp-shader/tests/sources.rs b/crates/larp-shader/tests/sources.rs
+index 575b67d..e111da2 100644
+--- a/crates/larp-shader/tests/sources.rs
++++ b/crates/larp-shader/tests/sources.rs
+@@ -13,6 +13,33 @@ use std::path::{Path, PathBuf};
+ /// the translator's.
+ const DATA_ENTRIES: &str = "// The entries of ";
+ 
++/// F7 (f7.55): the files `larp_shader::sources` gives as they were in f7.54 (`key/f754/`),
++/// each with the digest of the live file the key stands for (blake3 of its text, `\r\n` read as
++/// `\n`, first 16 hex digits). A live file that no longer matches its digest has changed
++/// under a key that did not: before its digest here is moved, show that the change leaves the
++/// translation of every program it is not asked for byte for byte as before
++/// (`examples/f7_batch.rs` over the saved programs, both builds, the same switches) and that the
++/// programs it is asked for are keyed by a tag of `emit::rules_for` of its own; else take the
++/// file out of `key/f754/` and `sources` and accept one full warm-up.
++const KEYED_AS_F754: &[(&str, &str)] = &[
++    ("emit/by_hash.rs", "5adde59f154d3dc7"),
++    ("emit/f16native.rs", "753de4d9c42595e4"),
++    ("emit/lower.rs", "c8dfe83e8d2f4563"),
++    ("emit/mod.rs", "b73c0d620d0c9b6e"),
++    ("emit/shader.rs", "874ff7377a332e1d"),
++    ("lib.rs", "89b6a6c15ad0f30d"),
++];
++
++/// F7 (f7.55): files the translator compiles that are not among its sources, because what
++/// they change is keyed per program by a tag of `emit::rules_for` (with a version the file
++/// feeds there), pinned the same way: a change to one moves its version, and its digest here.
++const KEYED_PER_PROGRAM: &[(&str, &str)] = &[
++];
++
++fn digest(text: &str) -> String {
++    blake3::hash(text.replace("\r\n", "\n").as_bytes()).to_hex()[..16].to_owned()
++}
++
+ /// Whether `name` (relative to `src`, `/`-separated) is a module its parent
+ /// declares only for tests: `#[cfg(test)]` on the line before `mod <stem>;`.
+ /// Such a file is never compiled into the translator, so editing it must not
+@@ -85,13 +112,29 @@ fn sources_holds_every_source_but_the_data_entries_once() {
+                 !in_sources,
+                 "{name}: only tests compile it; it is not the translator's source"
+             );
++        } else if let Some(&(_, want)) = KEYED_PER_PROGRAM.iter().find(|e| e.0 == name) {
++            assert!(!in_sources, "{name}: keyed per program, not among the sources");
++            assert_eq!(digest(&text), want, "{name} changed: move its version in `emit::rules_for` and its digest here");
+         } else {
+             code += 1;
+-            if !in_sources {
++            let frozen = Path::new(env!("CARGO_MANIFEST_DIR")).join("key/f754").join(&name);
++            if let Some(&(_, want)) = KEYED_AS_F754.iter().find(|e| e.0 == name) {
++                let frozen = std::fs::read_to_string(&frozen).unwrap_or_else(|e| panic!("key/f754/{name}: {e}"));
++                assert!(listed.contains(frozen.as_str()), "{name}: `sources` must give key/f754/{name}");
++                assert_eq!(
++                    digest(&text),
++                    want,
++                    "{name} changed under f7.54's key: show with examples/f7_batch.rs that every program not \
++                     asked for translates as before, then move its digest in KEYED_AS_F754 (see there)"
++                );
++            } else if !in_sources {
+                 missing.push(name);
+             }
+         }
+     }
++    for (name, _) in KEYED_AS_F754 {
++        assert!(src.join(name).is_file(), "{name}: no such live file");
++    }
+     assert!(
+         missing.is_empty(),
+         "add to `larp_shader::sources`: {}",
+@@ -124,3 +167,16 @@ fn only_modules_declared_for_tests_are_left_out() {
+         );
+     }
+ }
++
++/// F7 (f7.55): what the shader cache's key is made from (`larp_shader::sources`, in order) is
++/// f7.54's, byte for byte, so the phone keeps every translation f7.54 made. A build that must
++/// change it says so in its notes: one full warm-up.
++#[test]
++fn the_translators_key_is_f754s() {
++    let mut h = blake3::Hasher::new();
++    for s in larp_shader::sources() {
++        h.update(s.as_bytes());
++        h.update(&[0]);
++    }
++    assert_eq!(&h.finalize().to_hex()[..32], "2da621667944630fba0d0ae486fbfd01");
++}
+-- 
+2.43.0
+
