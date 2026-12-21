@@ -2225,7 +2225,7 @@
    "id": "speckle.cast-follows-frame",
    "kind": "hypothesis",
    "status": "lead",
-   "owner": "gpu",
+   "owner": "any",
    "order": 2,
    "title": "The cast changes colour every frame and the hair dots take its colour (fix try 9 video): one fault. Two readings, both open: the grading table that program 052a2316a03b9ba1 bakes each frame goes wrong (the GPU session, about 30 % for its guard), and the light stand-in, fed by the frame before, is tinted by large wrong surfaces (read here in the base's own description)",
    "next": "Runner: the table's format and range, and whether the bake was ever dropped. Then fix try 11 = fix try 10 plus the levers that cannot change a healthy frame.",
