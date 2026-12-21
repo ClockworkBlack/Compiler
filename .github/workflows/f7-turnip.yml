@@ -6,7 +6,7 @@ name: F7 Turnip build
 # distances only for the values that have one: the stock spiller took 8.9 GB for one shader of a Direct3D 12 game
 # on the Fold 7 (16 Dec naming run). 0002 adds VK_EXT_external_memory_host on KGSL; 0003 writes a census of the
 # driver's GPU memory by kind; 0004 makes private memory one size; 0005 logs the submits in flight, and what each ran on the GPU, when a wait takes a second or more; 0006 counts command buffers made, alive and reset; 0007 logs each shader's registers, waves and private-memory use (kit/turnip/README.md). The zip is a driver for GameNative's Driver Manager (Import ZIP); it is never
-# committed, only attached to a prerelease and to refs/builds/f7-turnip with the patches beside it.
+# committed, only attached to a prerelease and, by a build started by hand, to refs/builds/f7-turnip with the patches beside it.
 # Mesa is MIT-licensed; Banners-Turnip's scripts are its own (see its repository). A test build.
 
 on:
@@ -122,7 +122,10 @@ jobs:
           mkdir -p source && cp compiler/kit/turnip/patches/*.patch compiler/kit/turnip/apply_f7.py banners.txt source/
           echo "$MESA_COMMIT" > source/mesa-commit.txt
 
+      # Only a build started by hand writes the hand-over ref. A push build has the default label and no pinned
+      # build ID, and on 21 Dec one finished after the labelled build of the same commit and took its place there.
       - name: Hand the driver over (refs/builds/f7-turnip)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           rm -rf handover && mkdir handover && cp Turnip-*.zip SHA256SUMS handover/ && cp -r source handover/
           cd handover && git init -q && git add . \
