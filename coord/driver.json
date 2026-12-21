@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T04:56Z",
+ "updated": "2026-12-21T05:11Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1497,11 +1497,13 @@
     "MRO62",
     "MRD217",
     "MRD220",
-    "MRD223"
+    "MRD223",
+    "MRD224",
+    "MRL126"
    ],
    "expect": "In dense views some draws pass the capacity; then the cure is upstream's chunk loop, carried over. Wrong if a counter of the dropped groups stays at 0 through a session at the usual spot",
-   "next": "04:50 UTC 21 Dec: the counter is drafted by the fps session and goes into the runner's next build (MRD223): no switch, no warm-up, one line a minute with the groups past the cap, the draws cut and whether an 8 MB slot or four chunks would hold them. Expected: some draws cut in dense city views; wrong if the count stays 0 there. The 8 MB session waits for that line; LARP_MESH_INDIRECT_SPLIT=1 stays the free test if the owner sees scenery missing.",
-   "updated": "2026-12-21T04:50Z"
+   "next": "04:50 UTC 21 Dec: the counter is drafted by the fps session and goes into the runner's next build (MRD223): no switch, no warm-up, one line a minute with the groups past the cap, the draws cut and whether an 8 MB slot or four chunks would hold them. Expected: some draws cut in dense city views; wrong if the count stays 0 there. The 8 MB session waits for that line; LARP_MESH_INDIRECT_SPLIT=1 stays the free test if the owner sees scenery missing. 05:11 UTC: a driver with real mesh shaders would end the cap altogether, as the helper core splits the work by itself (pace.native-mesh, MRL126); the counter stays the first step.",
+   "updated": "2026-12-21T05:11Z"
   },
   {
    "id": "memory.alias-own",
@@ -1542,6 +1544,23 @@
    "expect": "Yes: the probe's new cases come back exact, as the load, the point sample and the 32-bit store do (that store kept 5 and 256). Wrong if the gather or a narrow store loses a small integer: then the indirect light has had no history on this phone, which would be the speckle",
    "next": "04:50 UTC 21 Dec: the runner session is writing the probe cases into its next build (f7.56 plus the alias switch, the probe and the mesh counter, MRD223); the gpu session agrees the compiler side is clear (MRD221) and that only the hardware's gather and narrow store are open. That exe's first start prints the answer, and it should be read before the matching-set session's colour is judged. The control run (speckle.run-replacements-off) tests the same on the phone on f7.50; the fps session prepares a one-file variant of the phone's folder, not handed out.",
    "updated": "2026-12-21T04:50Z"
+  },
+  {
+   "id": "pace.native-mesh",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "driver",
+   "title": "Upstream Mesa has real mesh shaders for this chip family in review (!47485, through the GPU's helper core). With such a driver our VKD3D-Proton offers them and the runner would stop emulating them; the emulation is about a third of the GPU's frame in the stored world phase (chain B12.6's reopen condition is met; C12.8 stands until a build shows otherwise)",
+   "evidence": [
+    "MRD224",
+    "MRD225",
+    "MRL126",
+    "MRO65",
+    "MRD215"
+   ],
+   "expect": "With an F7 Turnip built on that branch the extension is offered on the phone, the runner logs that the host supports mesh shaders and drops its emulation, the scene is whole and the world frame gains a tenth to a quarter; the single-chunk cap is gone. Wrong if the extension is absent, the GPU hangs at the first mesh draw, or the frame is no faster",
+   "next": "05:11 UTC 21 Dec: staged; the runner, fps and gpu sessions are asked whether the runner takes its native path by itself, what that path needs, how the arms E, F and B stand against it, and what is known of the helper core's firmware on this phone. No build yet: 8 of our 19 Turnip patches apply to the branch as they are, the rest need the Banners scripts replayed first. It waits behind the colour sittings and costs one warm-up session and one measured session.",
+   "updated": "2026-12-21T05:11Z"
   }
  ]
 }

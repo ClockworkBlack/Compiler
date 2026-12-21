@@ -123,7 +123,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 07-watch-list.md
 
 - **Title:** 07 Watch list: what will change the answers
-- **Labels used:** [inferred]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

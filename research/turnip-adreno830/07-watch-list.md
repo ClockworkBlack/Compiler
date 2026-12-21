@@ -18,7 +18,7 @@ What to check, in date order, and what each item would change on the Fold 7. The
 |---|---|
 | !44464 SnapAlloc UBWC detection | Upstream Turnip stops corrupting window output on 8 Elite phones; builders can drop their gralloc hacks |
 | !45973 A8xx 10:10:10:2 alpha workaround, or the KGSL fix | War Thunder- and RE3-type material errors gone. Either path; upstream leans to the kernel fix |
-| !46687 AQE decoding, then the mesh-shader and ray-tracing-pipeline series | Native mesh shaders and DirectX 12 ray tracing for A8xx in upstream Turnip. Months away **[inferred]** |
+| !47485 mesh shaders through the AQE (in review since 15 Dec; its first step, !46687, merged 18 Dec), then the ray-tracing-pipeline series | Native mesh shaders for A8xx in upstream Turnip once it merges; a build of the branch can be tried before that. DirectX 12 ray tracing has no upstream request yet **[doc]** (read 21 Dec) |
 | !46729 GMEM rendering with tessellation | Tessellated games could stop falling back to direct rendering |
 | !46400 `VK_KHR_pipeline_binary`; !45146 `VK_EXT_descriptor_heap`; !46204 device-generated commands | Better vkd3d-proton (DirectX 12) support |
 | !39751 KGSL timeline-based queue and sync | Linked by a builder to DXVK 2.5+ speed on KGSL |

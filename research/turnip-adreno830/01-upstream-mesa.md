@@ -82,7 +82,10 @@ From `src/freedreno/vulkan/tu_device.cc` and `tu_knl_kgsl.cc` in `main`:
 | !46400 | `VK_KHR_pipeline_binary` | Apps could store and reload compiled pipelines directly | Open |
 | !45146, !46204 | `VK_EXT_descriptor_heap`; device-generated commands (A7xx and later) | Both help vkd3d-proton (DirectX 12) | Open |
 | !46726 | `VK_KHR_maintenance10` | | Open |
-| !46687 | Decode the AQE (the GPU's asynchronous queue engine) in Mesa's tools | "The first step towards upstreaming mesh shader and RT pipeline support" (Connor Abbott) | Open since 24 Nov |
+| !46687 | Decode the AQE (the GPU's asynchronous queue engine) in Mesa's tools | "The first step towards upstreaming mesh shader and RT pipeline support" (Connor Abbott) | Merged 18 Dec (opened 24 Nov) |
+| !47485 | `VK_EXT_mesh_shader` on A8xx through the AQE: mesh and task shaders run as compute, the AQE draws each meshlet (71 commits, Connor Abbott) | Native mesh shaders for the A830 wherever the kernel reports the AQE on; the A750 is left out for firmware bugs | Open since 15 Dec, needs a rebase (read 21 Dec) |
+| !47572 | Pipeline memory: reserve generously, then trim to the exact size | Less driver memory per pipeline; follows an out-of-memory report from an AYANEO Pocket FIT Elite, Adreno 830 (work item 16970) | Open since 17 Dec |
+| !47671 | Indirect draws keep their per-draw constants when the vertex shader reads the draw index | Fixes a fault seen on an Adreno 830 in Detroit: Become Human; only for shaders that read the draw index, which Direct3D translations do not | Open since 20 Dec |
 | !39751 | KGSL timeline-based queues and sync | A builder's notes link it to DXVK 2.5+ speed on KGSL | Draft since Feb |
 | !47010, !47011 | 32-bit image layout overflow; VM_BIND fence wait at device destroy | Large images; clean shutdown | Opened 2 Dec |
 | !46692 | Wildcard chip IDs for KGSL entries | No change for the A830, which already has a KGSL entry | Open |
@@ -117,4 +120,4 @@ Builders already label their builds "27.0.0-devel". A "27.0" build today means M
 
 - A Turnip built from Mesa **`main` after 24 November 2026** has every upstream A830 fix listed here **[doc]**. A build from a **26.3.x release** lacks the November A8xx fixes, apart from the 1 GiB buffer fix **[doc]**.
 - No upstream build fixes the Samsung-side problems yet: the SnapAlloc gralloc (!44464) and the alpha bits (!45973 or a kernel fix). Community builds patch the first; nobody patches the second for KGSL **[doc]**.
-- Upstream Turnip will not give the Fold 7 mesh shaders or DirectX 12 ray tracing before 27.0. The work towards both has only begun (!46687) **[doc]**.
+- No Mesa release gives the Fold 7 mesh shaders or DirectX 12 ray tracing yet. For mesh shaders the first step merged on 18 December (!46687) and the series itself is in review (!47485, opened 15 December): whether 27.0 has it depends on a merge before that branch is cut. No request for ray-tracing pipelines was among the 60 open Turnip requests on 21 December **[doc]**.
