@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T02:17Z",
+ "updated": "2026-12-21T02:37Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -760,16 +760,22 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 7,
-   "title": "Rays (a lead from gpu, [inferred]): every traced ray misses on the phone, so the GI probes and gathers see open sky and sun everywhere. Test, no new build: after the frame-graph run, on the same runner (f7.38) and settings plus LARP_F7_DROP_PROGRAMS=f22a76fcb967ee59,6d7fe7745ab9c6d8,3592426e3e9142d8 (screen-probe ray trace, the V-buffer ray trace and the primary gather; the irradiance-cache gather is already skipped), screenshots at the same places. Arm B only if arm A's picture breaks badly: the same without 3592426e3e9142d8",
+   "order": 5,
+   "title": "Rays (MRL111's likeliest source of the over-bright texels): without rays the title's probe light is the sky's light, or what the probes' memory held, and the air is lit by the same probes. The runner's own stand-in for it (LARP_AMBIENT and LARP_AMBIENT_SPECULAR, with its scrub of green-poor probe light) has been off on the phone since 17 Dec. Test, no new build: one session on runner f7.54 with the stand-in on, right after the colour session, on its settings and at the same spot, 4 minutes, cool start, unplugged",
    "evidence": [
     "MRD139",
     "MRL89",
-    "MRL111"
+    "MRL111",
+    "MRD198",
+    "MRL116",
+    "MRO57",
+    "MRD194",
+    "MRD57",
+    "MRD58"
    ],
-   "expect": "Isolated bright dots gone or far fewer; GI stale or darker, so judge only the dots, not the overall colour. If the dots stay, the ray lead is closed",
-   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time 21 Dec: not run as a test of its own. The lead stands (MRL111: light that counts on ray-traced occlusion is the likeliest source of the over-bright texels). The fps session has proposed a drop-phase test to the runner, after the marker run and arm E; the colour reading of that phase is the driver session's.",
-   "updated": "2026-12-21T01:34Z"
+   "expect": "The census's green-starved count at the scene colour and at the haze pass's input falls to a small fraction and the indoor picture gets an even light, at about 3 to 4 ms a frame (MRD58, MRL116). Wrong if the count stays: then the texels are not probe light, and the marker run's first-writer reading decides. Flat or too-bright areas with the speckle gone mean the share needs tuning, not that the lead is wrong",
+   "next": "02:37 UTC 21 Dec: the old drop phase (the last phase of the f7.41 phase entry) was never reached in any stored run and could not judge colour, as a dropped pass keeps last frame's misses (MRD198); it is no longer the test. Asked: the runner for the values that equal the automatic start, the start cost and the lines that show the stand-in ran; the mods session for a draft entry and whether an entry can override the two variables the container sets to 0; the gpu session for its reading; the fps session for the miss-shading programs, whose store maps and census names can ride in the colour session (MRO57). A second arm with LARP_PROBE_NEUTRAL only if coloured patches stay.",
+   "updated": "2026-12-21T02:37Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -1225,18 +1231,20 @@
     "MRD190",
     "MRD191",
     "MRD195",
-    "MRD197"
+    "MRD197",
+    "MRD198",
+    "MRO57"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "02:16 UTC 21 Dec: the mods session has the entry as a draft (colour-f754, on its branch, not the owner's file) against the checked f7.54 (MRD195), with the judge text sent from here. Read first in that session: the census's count of texels over luma 100 with almost no green, new from f7.52, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker run is read. f7.52 is the checked fallback.",
-   "updated": "2026-12-21T02:16Z"
+   "next": "02:16 UTC 21 Dec: the mods session has the entry as a draft (colour-f754, on its branch, not the owner's file) against the checked f7.54 (MRD195), with the judge text sent from here. Read first in that session: the census's count of texels over luma 100 with almost no green, new from f7.52, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker run is read. f7.52 is the checked fallback. 02:37 UTC: its counts are also the baseline for the stand-in session that follows it (speckle.rays-blocked, MRO57); the miss-shading programs' store maps and census names may be added to the draft if the fps session names them.",
+   "updated": "2026-12-21T02:37Z"
   },
   {
    "id": "pace.run-crowd",
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 5,
+   "order": 6,
    "title": "The fps session's crowd-density arm, the second session on runner f7.54: arm E's profile with only the phase plan changed to compact+crowd=1:90;compact+crowd=0.5:90;compact+crowd=1:90;compact+crowd=0.25:90; cool start, unplugged, Turnip F7cs1 kept from arm E",
    "evidence": [
     "MRO55",
@@ -1246,8 +1254,8 @@
     "MRD195"
    ],
    "expect": "The character programs' time falls about in step with the characters on screen and the frame rate rises by less (the fps session's); each phase is judged on its last 60 s. It would surprise if the rate did not move at all between 1 and 0.25. Its census counts are not compared with other sessions'",
-   "next": "Agreed with the fps session at 01:14 UTC 21 Dec; f7.54 is checked (MRD195). 02:16 UTC: the mods session cannot write the entry from 'arm E's profile' alone, as arm E is not on its sheet: the fps session is asked to send mods arm E's exact list and to say whether the old fixed-density crowd draft can go. Waits for arm E and for that exe's first session (the colour session).",
-   "updated": "2026-12-21T02:16Z"
+   "next": "Agreed with the fps session at 01:14 UTC 21 Dec; f7.54 is checked (MRD195). 02:16 UTC: the mods session cannot write the entry from 'arm E's profile' alone, as arm E is not on its sheet: the fps session is asked to send mods arm E's exact list and to say whether the old fixed-density crowd draft can go. Waits for arm E and for that exe's first session (the colour session). 02:37 UTC 21 Dec: moved to sixth; the stand-in session (speckle.rays-blocked) takes the slot right after the colour session.",
+   "updated": "2026-12-21T02:37Z"
   },
   {
    "id": "other.release-refused",
@@ -1267,7 +1275,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 6,
+   "order": 7,
    "title": "An optional colour A/B on the forward-lit draw's own cap (from the fps session's PMO14): the colour profile with that draw's entry (4eb407bd8e8d0223) at 2048 in place of 256, every other entry and setting unchanged, the census list too (the draw has no name to point the census at, MRD197); a session of its own, last in the queue, cool start, unplugged, the same spot with lit surfaces in view",
    "evidence": [
     "MRO56",
@@ -1279,7 +1287,7 @@
    ],
    "expect": "The census rows whose last writer is that draw (at the luminance downsample's input and at the haze pass's place before it) show what it leaves above 256: with almost no green (the speckle's kind) the cap stays at 256; all channels rising together on lit surfaces means light that was meant to be bright, and 2,048 can stay. The picture at large should not change: the cut seen at the luminance downsample is most likely the haze pass's guard, and the 1,607 is the target's alpha (MRD194). If the texels over 1,000 grow from frame to frame, the cap goes back. Moot if the marker run names the source of the bright texels and it is fixed there",
    "next": "02:16 UTC 21 Dec: the draw cannot be a census point (MRD197), so the entry is the guard change alone; told the mods, fps and runner sessions. The fps session checked its cards and agrees that the cut at 256 contains the speckle (its PMD37, PML13). The entry stays a draft; the haze pass's entry is not raised while the speckle's source is unfixed. If the A/B ever gets its slot and the rows prove too few, a census part that matches a program's hash is a runner change for the held f7.55, not asked now.",
-   "updated": "2026-12-21T02:16Z"
+   "updated": "2026-12-21T02:37Z"
   },
   {
    "id": "speckle.atomic-guard",
