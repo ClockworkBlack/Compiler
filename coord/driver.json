@@ -1297,10 +1297,11 @@
     "MRD316",
     "MRD318",
     "MRD319",
-    "MRD320"
+    "MRD320",
+    "MRD326"
    ],
    "expect": "The GPU session: the wrong shapes go at about 50 to 60 %. The runner: the streaks from the centre may go and the slabs stay, since whole objects replaced look like wrong input. The colour cast and the dots stay. The count line says whether unwritten vertices are drawn at all",
-   "next": "The owner runs Fix try 10 (or Fix try 11, its twin with the colour levers, once settled): cool and unplugged start, a minute in the world, a 30 to 60 s video with the camera still. Read the count line first (drops, checked, guarded), then the video.",
+   "next": "The owner runs Fix try 11, which holds fix try 10 whole (or Fix try 10 itself if 11 does not reach the world). Read the count line first (drops, checked, guarded), then the video.",
    "updated": "2026-12-21T21:57Z"
   },
   {
@@ -2255,18 +2256,19 @@
   {
    "id": "speckle.fix11-colour",
    "kind": "fix",
-   "status": "ready",
-   "owner": "driver",
+   "status": "testing",
+   "owner": "owner",
    "order": 2,
-   "title": "Fix try 11 (settled, list being corrected): fix try 10's settings on runner f7.59 plus no dropped jobs (the wait bound unset, written as 0: a set bound does not feed the title's watchdog), lists translated when recorded (LARP_DEFER_LISTS=0, the no-build form of upstream's hair colour fix; never run on the phone), a guard on the grading bake's store, and program-info lines for the bake",
-   "next": "Check mods' list by script, hand it to the owner: one run only means fix try 11; fix try 10 is the fallback if 11 does not reach the world.",
+   "title": "Fix try 11 (with the owner since 21 Dec 22:57 UTC, not run yet): fix try 10's settings on runner f7.59 plus no dropped jobs (the wait bound unset, written as 0), lists translated when recorded (LARP_DEFER_LISTS=0; never run on the phone), a guard on the grading bake's store, and program-info lines for the bake, its made-once table and the statistics program",
+   "next": "The owner runs Fix try 11 (Fix try 10 if it does not reach the world): cool, unplugged, a minute in the world after any standstill, a 30 to 60 s video with the camera still. Read first: the taken-as-unset line, no drop line, the count line, the info lines; then the video for the cast, the hair dots and the shapes.",
    "evidence": [
     "MRD321",
     "MRD320",
     "MRD322",
     "MRD323",
     "MRD324",
-    "MRD325"
+    "MRD325",
+    "MRD326"
    ]
   }
  ]
