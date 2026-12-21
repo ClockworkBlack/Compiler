@@ -1,0 +1,392 @@
+From 2eae399e3672db754b89ecff5ec4a85c3672900e Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 03:28:05 +0000
+Subject: [PATCH 114/117] f7.56: LARP_F7_MUL_FORM, named programs' console
+ multiplies with a one-compare zero test (min(|a|,|b|) == 0: the same bits for
+ every input) and, with :const, the plain product for a finite non-zero
+ constant factor; fewer values live at the register cap, keyed by tag 17 for
+ the named programs only
+
+Drafted by the fps session; merged by the runner session (tag 17 and VERSION, so the guard keeps tag 16).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/host.rs             |   1 +
+ crates/larp-gpu/src/pipeline/host.rs    |  10 ++
+ crates/larp-shader/src/emit/by_hash.rs  |  30 ++++-
+ crates/larp-shader/src/emit/lower.rs    |  22 +++-
+ crates/larp-shader/src/emit/mod.rs      |   2 +
+ crates/larp-shader/src/emit/mul_form.rs | 160 ++++++++++++++++++++++++
+ crates/larp-shader/src/lib.rs           |   3 +-
+ crates/larp-shader/tests/sources.rs     |   9 +-
+ 8 files changed, 230 insertions(+), 7 deletions(-)
+ create mode 100644 crates/larp-shader/src/emit/mul_form.rs
+
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 80b2a83..44cd3de 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -2575,6 +2575,7 @@ fn require_ray_queries(device: &ID3D12Device) -> windows::core::Result<()> {
+     crate::f7census::prepare(device); // F7 (f7.19 colour census): its passes made before any frame
+     crate::pipeline::host::f64_as_f32_start();
+     crate::pipeline::host::store_guard_start(); // F7 (f7.32)
++    crate::pipeline::host::mul_form_start(); // F7
+     crate::f7cpu::cache_watch(); // F7 (f7.34): the shader cache's counts each minute
+     Ok(())
+ }
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index a40fc35..e24a8b2 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -1406,6 +1406,16 @@ pub(crate) fn store_guard_start() {
+     }
+ }
+ 
++/// F7. The start line of `LARP_F7_MUL_FORM` ([`larp_shader::emit::mul_form::start_text`]),
++/// said once beside the store guard's; a warning when it is not understood.
++pub(crate) fn mul_form_start() {
++    match larp_shader::emit::mul_form::start_text(larp_shader::emit::mul_form::mul_form()) {
++        Some(Ok(text)) => tracing::info!("{text}"),
++        Some(Err(text)) => tracing::warn!("{text}"),
++        None => {}
++    }
++}
++
+ /// F7 (f7.32). What the start says of `LARP_F7_STORE_GUARD` as `asked`: nothing when it is
+ /// off; a warning's text when it is not understood (it is off then).
+ fn store_guard_text(
+diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
+index 9fca277..bc1f9a0 100644
+--- a/crates/larp-shader/src/emit/by_hash.rs
++++ b/crates/larp-shader/src/emit/by_hash.rs
+@@ -402,6 +402,8 @@ pub(super) struct Lowering {
+     /// at run time test the host's [`super::shader::VIEW_ATOMIC_OFF`] bit
+     /// ([`super::atomic_guard`]); only for a program the switch names, with view class on.
+     pub atomic_guard: bool,
++    /// F7 (`LARP_F7_MUL_FORM`): its console multiplies' zero test ([`super::mul_form`]).
++    pub mul_form: Option<super::mul_form::Form>,
+ }
+ 
+ /// The lowering details of the program in `c`.
+@@ -433,6 +435,7 @@ fn lowering_of(h: u64) -> Lowering {
+         store_guard: super::store_guard::of(h),
+         view_class: view_class_on(),
+         atomic_guard: view_class_on() && super::atomic_guard::of(h),
++        mul_form: super::mul_form::of(h),
+     }
+ }
+ 
+@@ -622,6 +625,23 @@ fn f740_view_class_switch_reads_and_keys_only_when_on() {
+     assert_ne!(on.0.finalize(), guard.0.finalize());
+ }
+ 
++#[test]
++fn f7_mul_form_keys_only_named_programs() {
++    use super::mul_form::Form;
++    assert!(!crate::SWITCHES.contains(&"LARP_F7_MUL_FORM"));
++    let fed = |l: Lowering| {
++        let mut f = Feed(blake3::Hasher::new());
++        let any = feed_lowering(&mut f, l);
++        (any, f.0.finalize())
++    };
++    assert!(!fed(Lowering::default()).0);
++    let plain = fed(Lowering { mul_form: Some(Form { constant: false }), ..Lowering::default() });
++    let constant = fed(Lowering { mul_form: Some(Form { constant: true }), ..Lowering::default() });
++    assert!(plain.0 && constant.0);
++    assert_ne!(plain.1, constant.1);
++    assert_ne!(plain.1, fed(Lowering { view_class: true, ..Lowering::default() }).1);
++}
++
+ thread_local! {
+     /// The lowering details of the program being emitted on this thread ([`enter_lowering`]).
+     static LOWERING: std::cell::Cell<Lowering> =
+@@ -641,6 +661,7 @@ thread_local! {
+             store_guard: None,
+             view_class: false,
+             atomic_guard: false,
++            mul_form: None,
+         }) };
+ }
+ 
+@@ -807,7 +828,7 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+ 
+         alike, halves, batch, counted, chosen_samplers, own_barriers, ordered_views, exchanged_adds,
+         bounded_scalar_reads, rounded_points, uint_buffer, uint_places, store_guard, view_class,
+-        atomic_guard,
++        atomic_guard, mul_form,
+     } = l;
+     f.u64(4);
+     for on in [alike, halves, batch, counted, chosen_samplers] {
+@@ -856,6 +877,13 @@ fn feed_lowering(f: &mut Feed, l: Lowering) -> bool {
+         f.u64(16);
+         f.u64(super::atomic_guard::VERSION);
+     }
++    // F7 (`LARP_F7_MUL_FORM`, tag 17): only for a program the variable names, so every
++    // other program's digest stays as it was.
++    if let Some(form) = mul_form {
++        f.u64(17);
++        f.u64(super::mul_form::VERSION);
++        f.bool(form.constant);
++    }
+     true
+ }
+ 
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index cdaa0a6..8a7a665 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -7123,7 +7123,27 @@ impl<'a> Lower<'a> {
+             && !self.s.m.may_be_non_finite(a, 3)
+             && !self.s.m.may_be_non_finite(b, 3);
+         self.f16_sites.legacy.add(fast);
+-        legacy_product(&mut self.s.m, c, a, b, fast)
++        // F7 (`LARP_F7_MUL_FORM`, [`super::mul_form`]): named programs only.
++        let Some(form) = super::by_hash::current_lowering().mul_form.filter(|_| !fast) else {
++            return legacy_product(&mut self.s.m, c, a, b, fast);
++        };
++        let nonzero = |m: &Module, v: V| m.float_k(v).is_some_and(|k| k.is_finite() && k != 0.0);
++        if form.constant
++            && super::shader_opt() & super::FAST_MUL_LEGACY != 0
++            && !self.has_class_check
++            && (nonzero(&self.s.m, a) || nonzero(&self.s.m, b))
++        {
++            return self.s.m.bin(c, Bin::Mul, a, b);
++        }
++        // min(|a|, |b|) == 0 exactly where a == 0 || b == 0.
++        let f32t = self.s.t.f32;
++        let abs_a = self.s.op(c, "unary.f32", Attr::ReadNone, f32t, 6, &[a]);
++        let abs_b = self.s.op(c, "unary.f32", Attr::ReadNone, f32t, 6, &[b]);
++        let low = self.s.op(c, "binary.f32", Attr::ReadNone, f32t, 36, &[abs_a, abs_b]);
++        let zero = self.s.m.f32(0);
++        let either_zero = self.s.m.cmp(c, pred::OEQ, low, zero);
++        let product = self.s.m.bin(c, Bin::Mul, a, b);
++        self.s.m.select(c, either_zero, zero, product)
+     }
+ 
+     // ---- lane booleans ----
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
+index 6408b84..aaad7ea 100644
+--- a/crates/larp-shader/src/emit/mod.rs
++++ b/crates/larp-shader/src/emit/mod.rs
+@@ -113,6 +113,8 @@ pub mod f64_as_f32;
+ /// F7 (f7.32): `LARP_F7_STORE_GUARD`, named programs' float stores made finite and capped.
+ pub mod store_guard;
+ pub mod atomic_guard;
++/// F7: `LARP_F7_MUL_FORM`, named programs' console multiplies with a one-compare zero test.
++pub mod mul_form;
+ mod f16native;
+ #[cfg(feature = "host")]
+ pub mod host;
+diff --git a/crates/larp-shader/src/emit/mul_form.rs b/crates/larp-shader/src/emit/mul_form.rs
+new file mode 100644
+index 0000000..4b4a2a3
+--- /dev/null
++++ b/crates/larp-shader/src/emit/mul_form.rs
+@@ -0,0 +1,160 @@
++//! F7: `LARP_F7_MUL_FORM` (programs by hash; off unless set). The console's multiply family
++//! gives 0 where either factor is 0, whatever the other is (`0 x Inf = 0`, `0 x NaN = 0`); the
++//! translation keeps that with two compares, an `or` and a select around the product
++//! ([`super::lower`]'s `legacy_product`) wherever it cannot prove both factors finite. In a
++//! program at the register cap those guards are part of what spills: a compare of a factor
++//! that does not change in a loop is made once before it and its answer held as one more live
++//! value through the loop.
++//!
++//! **`LARP_F7_MUL_FORM=<hash>[:const][,...]`**: for each named program (16 hex digits),
++//! - the zero test is one compare, `min(|a|, |b|) == 0`, in place of `a == 0 || b == 0`. It
++//!   holds for exactly the same values: DXIL's `FMin` returns the number of a NaN and a number,
++//!   `NaN == 0` is false, and `|x| == 0` where `x == 0` does (denormals as the host compares
++//!   them, the same in both). The result is the same bits for every input. The test depends on
++//!   both factors, so it is not made before a loop and held through it;
++//! - `:const` also takes the plain product where one factor is a finite non-zero constant `k`.
++//!   For every value of the other factor `x` that is the console's result but for the sign of
++//!   a zero (`k x 0` is `-0` when `k < 0` or `x` is `-0`; the console gives `+0`), the same
++//!   difference `LARP_SHADER_OPT`'s bit 256 (`FAST_MUL_LEGACY`) already takes where it proves
++//!   both factors finite. Only with that bit on, and not in a program that tests a float's
++//!   class.
++//!
++//! Desk (Codebreakers, host F7 Turnip as an Adreno 830, f7.54's translation): the nine
++//! spilling compute programs of the world's card lists went from 1,754 private-memory stores
++//! to 1,485 with both, by program from -42 % to +29 %: so it is a list of programs, chosen by
++//! their compile, never every program. The other programs, and any replacement, are as they
++//! were; each named program is keyed by [`super::rules_for`]'s tag 17, with [`VERSION`]. This file is
++//! not among the translator's sources ([`crate::sources`]): a change here moves [`VERSION`] (and
++//! its digest in `tests/sources.rs`).
++
++/// Fed after tag 17 of [`super::rules_for`]: a change to what a named program's multiplies
++/// become moves it, so the named programs translate afresh and no other does.
++pub const VERSION: u64 = 1;
++
++/// What a named program takes.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub struct Form {
++    /// `:const`: the plain product for a finite non-zero constant factor.
++    pub constant: bool,
++}
++
++/// `LARP_F7_MUL_FORM` as it is written: `None` when off, else the programs, each once (its
++/// first entry).
++pub fn parse(asked: Option<&str>) -> Result<Option<Vec<(u64, Form)>>, String> {
++    let Some(said) = asked.map(str::trim) else { return Ok(None) };
++    if said.is_empty() || ["0", "off", "false", "no"].iter().any(|o| said.eq_ignore_ascii_case(o)) {
++        return Ok(None);
++    }
++    let mut named: Vec<(u64, Form)> = Vec::new();
++    for entry in said.split(',').map(str::trim).filter(|e| !e.is_empty()) {
++        let mut parts = entry.split(':').map(str::trim);
++        let hash = parts.next().unwrap_or("");
++        if hash.len() != 16 || !hash.bytes().all(|b| b.is_ascii_hexdigit()) {
++            return Err(format!("{hash:?} is not a program's 16 hex digits"));
++        }
++        let hash = u64::from_str_radix(hash, 16).map_err(|e| format!("{hash:?}: {e}"))?;
++        let mut form = Form::default();
++        for part in parts.filter(|p| !p.is_empty()) {
++            if part.eq_ignore_ascii_case("const") {
++                form.constant = true;
++            } else {
++                return Err(format!("{part:?} is not `const`"));
++            }
++        }
++        if !named.iter().any(|n| n.0 == hash) {
++            named.push((hash, form));
++        }
++    }
++    if named.is_empty() {
++        return Err(format!("{said:?} names no program"));
++    }
++    Ok(Some(named))
++}
++
++/// `LARP_F7_MUL_FORM`, read once.
++pub fn mul_form() -> &'static Result<Option<Vec<(u64, Form)>>, String> {
++    static ASKED: std::sync::OnceLock<Result<Option<Vec<(u64, Form)>>, String>> = std::sync::OnceLock::new();
++    ASKED.get_or_init(|| parse(std::env::var("LARP_F7_MUL_FORM").ok().as_deref()))
++}
++
++/// The form of program `hash`, if the variable names it.
++pub(crate) fn of(hash: u64) -> Option<Form> {
++    match mul_form() {
++        Ok(Some(named)) => named.iter().find(|n| n.0 == hash).map(|n| n.1),
++        _ => None,
++    }
++}
++
++/// What the host says of the variable at the start: nothing when it is off, a warning's text
++/// when it is not understood (it is off then).
++pub fn start_text(asked: &Result<Option<Vec<(u64, Form)>>, String>) -> Option<Result<String, String>> {
++    match asked {
++        Ok(None) => None,
++        Ok(Some(named)) => {
++            let names = named
++                .iter()
++                .map(|(h, f)| format!("{h:016x}{}", if f.constant { ":const" } else { "" }))
++                .collect::<Vec<_>>()
++                .join(",");
++            Some(Ok(format!(
++                "host pipeline: LARP_F7_MUL_FORM names {} program(s) (untested on the phone): {names}; their \
++                 console multiplies test for a zero factor with one compare, min(|a|,|b|) == 0, which gives the \
++                 same bits for every input (with :const, a finite non-zero constant factor takes the plain \
++                 product, which differs only in the sign of a zero). Each named program is translated again \
++                 once; every other program, and any replacement, is as it was",
++                named.len()
++            )))
++        }
++        Err(why) => Some(Err(format!(
++            "host pipeline: LARP_F7_MUL_FORM is not understood and is off ({why}; programs' hashes of 16 hex \
++             digits, each with :const or not, separated by commas)"
++        ))),
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn off_unless_named() {
++        for off in [None, Some(""), Some(" 0 "), Some("off"), Some("No")] {
++            assert_eq!(parse(off), Ok(None));
++        }
++    }
++
++    #[test]
++    fn entries() {
++        let named = parse(Some("0123456789abcdef, FEDCBA9876543210:const,0123456789abcdef:const")).unwrap().unwrap();
++        assert_eq!(
++            named,
++            vec![(0x0123456789abcdef, Form { constant: false }), (0xfedcba9876543210, Form { constant: true })]
++        );
++    }
++
++    #[test]
++    fn refused() {
++        assert!(parse(Some("0123456789abcde")).is_err());
++        assert!(parse(Some("0123456789abcdef:fast")).is_err());
++        assert!(parse(Some(",")).is_err());
++        assert!(start_text(&parse(Some("xyz"))).unwrap().is_err());
++    }
++
++    /// The one-compare test against the two-compare test, over the values that tell them apart.
++    #[test]
++    fn same_zero_test() {
++        let values = [
++            0.0f32, -0.0, 1.0, -1.0, f32::MIN_POSITIVE, f32::from_bits(1), -f32::from_bits(1), f32::MAX,
++            f32::INFINITY, f32::NEG_INFINITY, f32::NAN, -f32::NAN,
++        ];
++        // DXIL FMin (IEEE minNum): the number of a NaN and a number.
++        let fmin = |a: f32, b: f32| if a.is_nan() { b } else if b.is_nan() { a } else { a.min(b) };
++        for a in values {
++            for b in values {
++                let two = a == 0.0 || b == 0.0;
++                let one = fmin(a.abs(), b.abs()) == 0.0;
++                assert_eq!(two, one, "{a:?} {b:?}");
++            }
++        }
++    }
++}
+diff --git a/crates/larp-shader/src/lib.rs b/crates/larp-shader/src/lib.rs
+index 3acae0f..e6f714e 100644
+--- a/crates/larp-shader/src/lib.rs
++++ b/crates/larp-shader/src/lib.rs
+@@ -113,7 +113,8 @@ pub fn sources() -> &'static [&'static str] {
+ /// ([`emit::sites::miss_walks`]): only the programs it changes are keyed on it
+ /// ([`emit::rules_for`]), so with it unset every key is as it was. Nor, likewise, is
+ /// `LARP_F7_F64_AS_F32` ([`emit::f64_as_f32::f64_as_f32`]; tag 12 of [`emit::rules_for`]),
+-/// or `LARP_F7_STORE_GUARD` ([`emit::store_guard::store_guard`]; tag 14).
++/// or `LARP_F7_STORE_GUARD` ([`emit::store_guard::store_guard`]; tag 14), or
++/// `LARP_F7_MUL_FORM` ([`emit::mul_form::mul_form`]; tag 17).
+ pub const SWITCHES: &[&str] = &[
+     "LARP_COHERENT_VIEWS",
+     "LARP_EMULATE_BARYCENTRICS",
+diff --git a/crates/larp-shader/tests/sources.rs b/crates/larp-shader/tests/sources.rs
+index e512d1b..21598f1 100644
+--- a/crates/larp-shader/tests/sources.rs
++++ b/crates/larp-shader/tests/sources.rs
+@@ -22,12 +22,12 @@ const DATA_ENTRIES: &str = "// The entries of ";
+ /// programs it is asked for are keyed by a tag of `emit::rules_for` of its own; else take the
+ /// file out of `key/f754/` and `sources` and accept one full warm-up.
+ const KEYED_AS_F754: &[(&str, &str)] = &[
+-    ("emit/by_hash.rs", "32e221e1eada3664"),
++    ("emit/by_hash.rs", "4ae3d9daf12b864f"),
+     ("emit/f16native.rs", "4639b02edf16d4dc"),
+-    ("emit/lower.rs", "0fdb4cc6b4ad12b4"),
+-    ("emit/mod.rs", "918999fbc362986b"),
++    ("emit/lower.rs", "620bcb0e88ec4230"),
++    ("emit/mod.rs", "d067079dc5feb18a"),
+     ("emit/shader.rs", "2c4abf1bd1ac36a0"),
+-    ("lib.rs", "89b6a6c15ad0f30d"),
++    ("lib.rs", "d08bbdcc21d09d9f"),
+ ];
+ 
+ /// F7 (f7.55): files the translator compiles that are not among its sources, because what
+@@ -35,6 +35,7 @@ const KEYED_AS_F754: &[(&str, &str)] = &[
+ /// feeds there), pinned the same way: a change to one moves its version, and its digest here.
+ const KEYED_PER_PROGRAM: &[(&str, &str)] = &[
+     ("emit/atomic_guard.rs", "6557ad6fa914f9dd"),
++    ("emit/mul_form.rs", "f49e208b6fb11420"),
+ ];
+ 
+ fn digest(text: &str) -> String {
+-- 
+2.43.0
+

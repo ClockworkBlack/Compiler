@@ -1,0 +1,62 @@
+From db22d57cfedaf81a624be524ba6f7bbd3ebf5975 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 03:28:24 +0000
+Subject: [PATCH 115/117] f7.56: emit/bitcode/opt.rs keyed as in f7.54 too
+
+The next patch fixes a bound in opt.rs that changes no saved program's
+translation; keyed as f7.54 had it, the shader cache's key stays f7.54's
+(the_translators_key_is_f754s still passes), so f7.56 needs no warm-up.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-shader/{src => key/f754}/emit/bitcode/opt.rs | 0
+ crates/larp-shader/src/lib.rs                            | 6 +++---
+ crates/larp-shader/tests/sources.rs                      | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+ copy crates/larp-shader/{src => key/f754}/emit/bitcode/opt.rs (100%)
+
+diff --git a/crates/larp-shader/src/emit/bitcode/opt.rs b/crates/larp-shader/key/f754/emit/bitcode/opt.rs
+similarity index 100%
+copy from crates/larp-shader/src/emit/bitcode/opt.rs
+copy to crates/larp-shader/key/f754/emit/bitcode/opt.rs
+diff --git a/crates/larp-shader/src/lib.rs b/crates/larp-shader/src/lib.rs
+index e6f714e..05aac2a 100644
+--- a/crates/larp-shader/src/lib.rs
++++ b/crates/larp-shader/src/lib.rs
+@@ -46,8 +46,8 @@ pub enum ShaderError {
+ /// translation is kept by what of them applies to its program instead
+ /// ([`emit::rules_for`]).
+ ///
+-/// F7 (f7.55): six of them are given as they were in f7.54 (`key/f754/`), so the key stays
+-/// f7.54's and the phone keeps every translation it has: a change to those six files must leave
++/// F7 (f7.55, f7.56): seven of them are given as they were in f7.54 (`key/f754/`), so the key stays
++/// f7.54's and the phone keeps every translation it has: a change to those seven files must leave
+ /// the translation of every program it is not asked for byte for byte as f7.54 made it (shown
+ /// over the saved programs with `examples/f7_batch.rs`), and key the programs it is asked for
+ /// by a tag of [`emit::rules_for`] of its own. `tests/sources.rs` pins each live file's digest,
+@@ -62,7 +62,7 @@ pub fn sources() -> &'static [&'static str] {
+         include_str!("emit/bary_gs.rs"),
+         include_str!("emit/bitcode.rs"),
+         include_str!("emit/bitcode/loops.rs"),
+-        include_str!("emit/bitcode/opt.rs"),
++        include_str!("../key/f754/emit/bitcode/opt.rs"),
+         include_str!("emit/bitcode/pairs.rs"),
+         include_str!("../key/f754/emit/by_hash.rs"),
+         include_str!("emit/container.rs"),
+diff --git a/crates/larp-shader/tests/sources.rs b/crates/larp-shader/tests/sources.rs
+index 21598f1..8339f7f 100644
+--- a/crates/larp-shader/tests/sources.rs
++++ b/crates/larp-shader/tests/sources.rs
+@@ -27,7 +27,7 @@ const KEYED_AS_F754: &[(&str, &str)] = &[
+     ("emit/lower.rs", "620bcb0e88ec4230"),
+     ("emit/mod.rs", "d067079dc5feb18a"),
+     ("emit/shader.rs", "2c4abf1bd1ac36a0"),
+-    ("lib.rs", "d08bbdcc21d09d9f"),
++    ("lib.rs", "58904ec4d1d8dc1b"),
+ ];
+ 
+ /// F7 (f7.55): files the translator compiles that are not among its sources, because what
+-- 
+2.43.0
+

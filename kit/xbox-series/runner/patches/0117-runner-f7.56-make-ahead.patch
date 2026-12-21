@@ -1,0 +1,471 @@
+From 5f02ca3f55470f79954d731b02301e692a72c090 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 03:28:56 +0000
+Subject: [PATCH 117/117] f7.56: LARP_F7_MAKE_AHEAD, the pipelines of named
+ programs made at their creation, not their first use: a compute one past
+ LARP_F7_LAZY_COMPUTE, a graphics one as if an earlier session drew with it
+ (LARP_LAZY_PIPELINES); at most 1,024; lines at the start, at the end of the
+ start hold and for each one first used still being made, and session-watch
+ figures; runtime only
+
+Drafted by the fps session; merged by the runner session.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7ahead.rs           |  95 ++++++++++++++++
+ crates/larp-gpu/src/f7ahead/pure.rs      | 131 +++++++++++++++++++++++
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline/make.rs     |  56 +++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ crates/larp-gpu/src/sessionwatch.rs      |   8 ++
+ 6 files changed, 293 insertions(+), 3 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7ahead.rs
+ create mode 100644 crates/larp-gpu/src/f7ahead/pure.rs
+
+diff --git a/crates/larp-gpu/src/f7ahead.rs b/crates/larp-gpu/src/f7ahead.rs
+new file mode 100644
+index 0000000..a728897
+--- /dev/null
++++ b/crates/larp-gpu/src/f7ahead.rs
+@@ -0,0 +1,95 @@
++//! F7 (f7.56 make ahead, `LARP_F7_MAKE_AHEAD`): the pipelines of named programs made at their
++//! creation, not at their first use.
++//!
++//! With `LARP_F7_LAZY_COMPUTE=1` every compute pipeline waits for its first dispatch, which then
++//! waits for it (up to `LARP_F7_COMPUTE_WAIT_MS`, past which it is dropped); with
++//! `LARP_LAZY_PIPELINES=1` a graphics pipeline no earlier session drew with waits for its first
++//! draw. That keeps the start short and memory low, and costs a stall (or dropped work) the first
++//! time a scene needs one of them. The switch names the programs whose first use costs most
++//! (16 hex digits each, as the log names them): a pipeline with one of them goes to the workers
++//! when the title creates it (`crate::pipeline` `make::created`): a compute one is made then and
++//! kept, a graphics one is treated as if an earlier session had drawn with it (made then, kept
++//! while memory allows). The title creates most of its pipelines before its world, while the
++//! start hold waits for every queued one, so most are made by the end of the hold. At most
++//! [`pure::MOST_AHEAD`] pipelines.
++//!
++//! Log lines: one at the start, one at the end of the start hold (how many went to the workers,
++//! how many were made), one for each made-ahead pipeline first used while still being made (at most
++//! [`pure::MOST_LATE_TOLD`]); and the session watch's figures ([`figures`]). The stall and drop
++//! lines the runner already writes show the rest.
++//!
++//! Runtime only: what a pipeline is made of does not change, only when it is made (the variable is
++//! in the warm manifest's runtime-only list).
++
++use std::collections::HashSet;
++use std::sync::OnceLock;
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
++
++pub(crate) mod pure;
++
++/// Made ahead so far; of them compute and graphics; first used made; first used still being made.
++static ADMITTED: AtomicU64 = AtomicU64::new(0);
++static KINDS: [AtomicU64; 2] = [AtomicU64::new(0), AtomicU64::new(0)];
++static FIRST_USE: [AtomicU64; 2] = [AtomicU64::new(0), AtomicU64::new(0)];
++static FULL_TOLD: AtomicBool = AtomicBool::new(false);
++
++/// `LARP_F7_MAKE_AHEAD` as read once; a value not understood is said and off.
++fn named() -> Option<&'static HashSet<String>> {
++    static NAMED: OnceLock<Option<HashSet<String>>> = OnceLock::new();
++    NAMED
++        .get_or_init(|| {
++            pure::parse(std::env::var("LARP_F7_MAKE_AHEAD").ok().as_deref()).unwrap_or_else(|why| {
++                tracing::warn!("pipelines (f7.56 make ahead, LARP_F7_MAKE_AHEAD): {why}; off");
++                None
++            })
++        })
++        .as_ref()
++}
++
++/// At the title's first pipeline creation: the start line, if the switch is set.
++pub(crate) fn at_start(lazy_compute: bool, lazy_pipelines: bool) {
++    if let Some(named) = named() {
++        tracing::info!("{}", pure::start_line(named.len(), lazy_compute, lazy_pipelines));
++    }
++}
++
++/// Whether one of these programs is named. With the switch off, one read of a `OnceLock`.
++pub(crate) fn names<'a>(mut hashes: impl Iterator<Item = &'a str>) -> bool {
++    named().is_some_and(|named| hashes.any(|hash| named.contains(hash)))
++}
++
++/// Whether a pipeline of a named program ([`names`]) is made ahead: the bound is not reached.
++/// Counts it; its caller asks once per pipeline.
++pub(crate) fn admit(compute: bool) -> bool {
++    if ADMITTED.fetch_update(Relaxed, Relaxed, |n| pure::admits(n).then_some(n + 1)).is_err() {
++        if !FULL_TOLD.swap(true, Relaxed) {
++            tracing::info!("{}", pure::full_line());
++        }
++        return false;
++    }
++    KINDS[usize::from(!compute)].fetch_add(1, Relaxed);
++    true
++}
++
++/// At a made-ahead pipeline's first draw or dispatch: whether it was made by then; if not, said
++/// (at most [`pure::MOST_LATE_TOLD`] times) with its programs.
++pub(crate) fn first_use(made: bool, frame: u64, programs: impl FnOnce() -> String) {
++    let before = FIRST_USE[usize::from(!made)].fetch_add(1, Relaxed);
++    if !made && before < pure::MOST_LATE_TOLD {
++        tracing::info!("{}", pure::late_line(frame, &programs()));
++    }
++}
++
++/// When the title's start hold ends: what went to the workers by then, and `made` of them made.
++pub(crate) fn at_hold_end(made: u64) {
++    if named().is_some() {
++        tracing::info!("{}", pure::hold_line(KINDS[0].load(Relaxed), KINDS[1].load(Relaxed), made));
++    }
++}
++
++/// For the session watch: pipelines made ahead (compute, graphics), and of those first used, made
++/// by then and still being made. `None` while the switch is off.
++pub(crate) fn figures() -> Option<[u64; 4]> {
++    named()?;
++    Some([KINDS[0].load(Relaxed), KINDS[1].load(Relaxed), FIRST_USE[0].load(Relaxed), FIRST_USE[1].load(Relaxed)])
++}
+diff --git a/crates/larp-gpu/src/f7ahead/pure.rs b/crates/larp-gpu/src/f7ahead/pure.rs
+new file mode 100644
+index 0000000..5514478
+--- /dev/null
++++ b/crates/larp-gpu/src/f7ahead/pure.rs
+@@ -0,0 +1,131 @@
++//! The make-ahead switch's pure parts (`crate::f7ahead`): the variable, the bound on how many
++//! pipelines it makes ahead, and the log lines. No host in them, so they are tested on any host.
++
++use std::collections::HashSet;
++
++/// The most pipelines made ahead in a run. A named pixel or vertex program can be in many
++/// pipelines (one per state the title creates it with); past this many, a named program's
++/// pipeline waits for its first use as without the switch, said once.
++pub(crate) const MOST_AHEAD: u64 = 1024;
++
++/// The most lines said for made-ahead pipelines first used while still being made.
++pub(crate) const MOST_LATE_TOLD: u64 = 64;
++
++/// Reads `LARP_F7_MAKE_AHEAD`: unset, empty, `0` or `off` is off (`Ok(None)`); otherwise the
++/// programs named, each by its hash as the runner logs it (16 hex digits, `Shader::hash`),
++/// set apart by commas, semicolons or spaces. Any other entry refuses the whole value (`Err`,
++/// said, and off), as half a list would be judged as the whole.
++pub(crate) fn parse(value: Option<&str>) -> Result<Option<HashSet<String>>, String> {
++    let Some(value) = value.map(str::trim) else {
++        return Ok(None);
++    };
++    if value.is_empty() || value == "0" || value.eq_ignore_ascii_case("off") {
++        return Ok(None);
++    }
++    let mut named = HashSet::new();
++    for entry in value.split(|c: char| c == ',' || c == ';' || c.is_whitespace()).filter(|e| !e.is_empty()) {
++        if entry.len() != 16 || !entry.bytes().all(|b| b.is_ascii_hexdigit()) {
++            return Err(format!("{entry:?} is not a program's hash (16 hex digits, as the log names programs)"));
++        }
++        named.insert(entry.to_ascii_lowercase());
++    }
++    if named.is_empty() {
++        return Err(format!("{value:?} names no program"));
++    }
++    Ok(Some(named))
++}
++
++/// Whether one more pipeline is made ahead, `admitted` being made ahead so far.
++pub(crate) fn admits(admitted: u64) -> bool {
++    admitted < MOST_AHEAD
++}
++
++/// Said once, at the title's first pipeline creation.
++pub(crate) fn start_line(named: usize, lazy_compute: bool, lazy_pipelines: bool) -> String {
++    let compute = if lazy_compute {
++        "a compute one is made then and kept, though LARP_F7_LAZY_COMPUTE=1 leaves the others for their first dispatch"
++    } else {
++        "a compute one is made then and kept, as every compute pipeline already is without LARP_F7_LAZY_COMPUTE"
++    };
++    let graphics = if lazy_pipelines {
++        "a graphics one as if an earlier session had drawn with it (made then, and kept while memory allows), though \
++         LARP_LAZY_PIPELINES=1 leaves the others for their first draw"
++    } else {
++        "a graphics one as if an earlier session had drawn with it (kept while memory allows)"
++    };
++    format!(
++        "pipelines (f7.56 make ahead, LARP_F7_MAKE_AHEAD): {named} programs named; a pipeline with one of them goes to \
++         the workers at its creation: {compute}; {graphics}; at most {MOST_AHEAD} pipelines, and the start hold waits \
++         for them as for every queued one"
++    )
++}
++
++/// Said once when [`MOST_AHEAD`] is reached.
++pub(crate) fn full_line() -> String {
++    format!(
++        "pipelines (f7.56 make ahead): {MOST_AHEAD} pipelines of the named programs made ahead, the most; any further \
++         one waits for its first use, as without LARP_F7_MAKE_AHEAD"
++    )
++}
++
++/// Said when the title's start hold ends: what the switch had queued by then and how many were made.
++pub(crate) fn hold_line(compute: u64, graphics: u64, made: u64) -> String {
++    format!(
++        "pipelines (f7.56 make ahead): by the end of the start hold {} pipelines of the named programs went to the \
++         workers at their creation ({compute} compute, {graphics} graphics), {made} of them made",
++        compute + graphics
++    )
++}
++
++/// Said for a made-ahead pipeline first used while still being made (at most [`MOST_LATE_TOLD`]).
++pub(crate) fn late_line(frame: u64, programs: &str) -> String {
++    format!(
++        "pipelines (f7.56 make ahead): a pipeline made ahead was first used while still being made (frame {frame}): \
++         {programs}"
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn off_unless_named() {
++        for off in [None, Some(""), Some("  "), Some("0"), Some("off"), Some("OFF")] {
++            assert_eq!(parse(off), Ok(None), "{off:?}");
++        }
++    }
++
++    #[test]
++    fn programs_by_hash() {
++        let named = parse(Some(" 0123456789ABCDEF, fedcba9876543210;0123456789abcdef\tffffffffffffffff "))
++            .unwrap()
++            .unwrap();
++        assert_eq!(named.len(), 3);
++        for h in ["0123456789abcdef", "fedcba9876543210", "ffffffffffffffff"] {
++            assert!(named.contains(h), "{h}");
++        }
++    }
++
++    #[test]
++    fn refused_whole() {
++        for bad in ["0123456789abcde", "0123456789abcdef0", "0123456789abcdeg", "0123456789abcdef,1", "1", ",,", "on"] {
++            assert!(parse(Some(bad)).is_err(), "{bad:?}");
++        }
++    }
++
++    #[test]
++    fn bounded() {
++        assert!(admits(0));
++        assert!(admits(MOST_AHEAD - 1));
++        assert!(!admits(MOST_AHEAD));
++    }
++
++    #[test]
++    fn lines_say_what_is_counted() {
++        assert!(hold_line(46, 18, 60).contains("64 pipelines"));
++        assert!(start_line(64, true, true).contains("64 programs named"));
++        assert!(late_line(7, "compute 0123456789abcdef").contains("frame 7"));
++        assert!(full_line().contains(&MOST_AHEAD.to_string()));
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 49cedd5..7e71923 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -120,6 +120,8 @@ mod f7targets;
+ mod f7fsrguard;
+ /// F7 (f7.18d left out): reflection programs left out on a host without ray tracing, by variable; barycentrics refusals counted.
+ mod f7leftout;
++/// F7 (f7.55 make ahead): the pipelines of named programs made at their creation, not their first use, by variable.
++mod f7ahead;
+ /// F7 (f7.19 colour census): non-finite and out-of-range texels counted at named points of a frame, by variable.
+ mod f7census;
+ /// F7 (f7.37 frame graph): a few frames' every pass, with its programs, its textures and their counts, to a file, by variable.
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 63edb0b..82d3d36 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -305,6 +305,9 @@ pub(crate) struct Pending {
+     /// program (`crate::f7leftout::matched`), whether or not the host
+     /// traces rays ([`Pending::f7_left_out`]).
+     f7_left: Option<crate::f7leftout::Switch>,
++    /// F7 (f7.55 make ahead, `crate::f7ahead`): one of its programs is named, so it goes to the
++    /// workers at its creation ([`created`]), compute or not, lazy or not.
++    f7_ahead: AtomicBool,
+ }
+ 
+ // SAFETY: D3D12 objects are free-threaded; the graphics state (whose input
+@@ -358,6 +361,7 @@ impl Pending {
+             dropped: Mutex::new(None),
+             base: None,
+             f7_left,
++            f7_ahead: AtomicBool::new(false),
+         }
+     }
+ 
+@@ -379,6 +383,7 @@ impl Pending {
+             dropped: Mutex::new(None),
+             base: Some(base.clone()),
+             f7_left: None,
++            f7_ahead: AtomicBool::new(false),
+         }
+     }
+ 
+@@ -552,6 +557,9 @@ impl Pending {
+                 &KEPT_FOR_DRAWS
+             };
+             kept.fetch_add(u64::from(made.is_some()), Ordering::Relaxed);
++            if compute && self.f7_ahead.load(Ordering::Relaxed) {
++                F7_AHEAD_KEPT_COMPUTE.fetch_add(1, Ordering::Relaxed);
++            }
+             let _ = self.made.set(made);
+             // Full fence before reading `DONE_WAITERS` in `notify_done` so a waiter
+             // that increments `DONE_WAITERS` before re-checking `self.made.get()`
+@@ -806,6 +814,8 @@ pub(crate) fn missing(p: &Pending) -> Option<String> {
+ static KEPT_FOR_DRAWS: AtomicU64 = AtomicU64::new(0);
+ static KEPT_PRELOADED: AtomicU64 = AtomicU64::new(0);
+ static KEPT_COMPUTE: AtomicU64 = AtomicU64::new(0);
++/// F7 (f7.55 make ahead): of [`KEPT_COMPUTE`], those `LARP_F7_MAKE_AHEAD` queued at their creation.
++static F7_AHEAD_KEPT_COMPUTE: AtomicU64 = AtomicU64::new(0);
+ static RELEASED: AtomicU64 = AtomicU64::new(0);
+ 
+ /// Signalled whenever a worker has made a pipeline.
+@@ -869,6 +879,9 @@ fn ready_at(p: &Arc<Pending>, frame: u64) -> Option<&HostPipeline> {
+     if let Some(made) = p.made.get() {
+         if p.asked.load(Ordering::Relaxed) == u64::MAX {
+             if p.asked.compare_exchange(u64::MAX, frame, Ordering::Relaxed, Ordering::Relaxed).is_ok() {
++                if p.f7_ahead.load(Ordering::Relaxed) {
++                    crate::f7ahead::first_use(true, frame, String::new);
++                }
+                 if !p.computes() {
+                     super::created::note_drawn(&p.key);
+                 }
+@@ -883,6 +896,12 @@ fn ready_at(p: &Arc<Pending>, frame: u64) -> Option<&HostPipeline> {
+     if p.asked.load(Ordering::Relaxed) == u64::MAX
+         && p.asked.compare_exchange(u64::MAX, frame, Ordering::Relaxed, Ordering::Relaxed).is_ok()
+     {
++        // F7 (f7.55 make ahead): one queued at its creation and still not made.
++        if p.f7_ahead.load(Ordering::Relaxed) {
++            crate::f7ahead::first_use(false, frame, || {
++                crate::f7programs::stall_text(p.shaders.iter().map(|s| (s.stage, s.hash.as_str(), s.container())))
++            });
++        }
+         if !p.computes() {
+             super::created::note_drawn(&p.key);
+         }
+@@ -1635,7 +1654,8 @@ fn f7_lazy_made(p: &Pending, waited: Duration) {
+ 
+ /// F7 (`LARP_F7_LAZY_COMPUTE`), for the session watch: the compute
+ /// pipelines known and not yet made, those made at their first dispatch
+-/// and kept ([`KEPT_COMPUTE`]: with the switch nothing else makes one),
++/// and kept ([`KEPT_COMPUTE`]: with the switch nothing else makes one but `LARP_F7_MAKE_AHEAD`,
++/// whose are taken out: [`F7_AHEAD_KEPT_COMPUTE`]),
+ /// the dispatches that waited for one, and what they waited, in all and
+ /// at the longest (ms). `None` while the switch is not set, or does not
+ /// act ([`lazy_compute`]).
+@@ -1648,7 +1668,8 @@ pub(super) fn f7_lazy_figures() -> Option<[u64; 5]> {
+         shared.as_ref().map_or(0, |map| map.values().filter(|p| p.computes() && p.made.get().is_none()).count())
+     };
+     let [waits, total, longest] = [0, 1, 2].map(|i| F7_LAZY[i].load(Ordering::Relaxed));
+-    Some([waiting as u64, KEPT_COMPUTE.load(Ordering::Relaxed), waits, total / 1000, longest / 1000])
++    let at_first_dispatch = KEPT_COMPUTE.load(Ordering::Relaxed).saturating_sub(F7_AHEAD_KEPT_COMPUTE.load(Ordering::Relaxed));
++    Some([waiting as u64, at_first_dispatch, waits, total / 1000, longest / 1000])
+ }
+ 
+ /// The one pipeline with `p`'s key.
+@@ -1671,7 +1692,7 @@ fn queue(p: &Arc<Pending>) {
+     }
+     // F7 (`LARP_F7_LAZY_COMPUTE`): a compute pipeline waits for its first
+     // dispatch ([`ready_at`]), where the switch acts ([`lazy_compute`]).
+-    if lazy_compute() && p.computes() {
++    if lazy_compute() && p.computes() && !p.f7_ahead.load(Ordering::Relaxed) {
+         return;
+     }
+     if super::skipped_shader(&p.shaders).is_none() && !p.shaders.is_empty() {
+@@ -1714,6 +1735,8 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
+         crate::f7lists::at_start();
+         // F7 (f7.55 math list): the per-program counts' writer, by variable.
+         crate::f7mathlist::at_start();
++        // F7 (f7.56 make ahead): said once, if `LARP_F7_MAKE_AHEAD` is set.
++        crate::f7ahead::at_start(lazy_compute(), lazy);
+         if lazy {
+             if !no_hold() { set_worker_phase(&HOLD, true); }
+             LISTED_QUEUED.store(true, Ordering::Relaxed);
+@@ -1735,6 +1758,17 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
+     if !p.computes() && prior_draws().contains(p.key()) {
+         p.mark_preload_drawn();
+     }
++    // F7 (f7.55 make ahead, `LARP_F7_MAKE_AHEAD`): a pipeline of a named program goes to the
++    // workers now: a compute one past `LARP_F7_LAZY_COMPUTE` ([`queue`]), a graphics one as if
++    // drawn in an earlier session (made now, kept while memory allows). Admitted once per
++    // pipeline, whichever thread creates it first; past the bound it waits for its first use.
++    if crate::f7ahead::names(p.shaders.iter().map(|s| s.hash.as_str())) && !p.f7_ahead.swap(true, Ordering::Relaxed) {
++        if crate::f7ahead::admit(p.computes()) {
++            p.mark_preload_drawn();
++        } else {
++            p.f7_ahead.store(false, Ordering::Relaxed);
++        }
++    }
+     if preload_on_creation(lazy, p.computes(), p.preload_tier()) {
+         queue(&p);
+     }
+@@ -1931,6 +1965,22 @@ pub fn wait_until_all_made() {
+         ms = began.elapsed().as_millis() as u64,
+         "pipelines: the title's render phases are built, it was held until every queued pipeline was made"
+     );
++    // F7 (f7.55 make ahead): what the switch had queued by now, and how many of them are made.
++    crate::f7ahead::at_hold_end(f7_ahead_made());
++}
++
++/// F7 (f7.55 make ahead): the pipelines queued at their creation by `LARP_F7_MAKE_AHEAD` that are
++/// made (with a host pipeline). One pass over the known pipelines; 0 while the switch is off.
++fn f7_ahead_made() -> u64 {
++    if crate::f7ahead::figures().is_none() {
++        return 0;
++    }
++    let shared = SHARED.lock().unwrap_or_else(|e| e.into_inner());
++    shared.as_ref().map_or(0, |map| {
++        map.values()
++            .filter(|p| p.f7_ahead.load(Ordering::Relaxed) && p.made.get().is_some_and(Option::is_some))
++            .count() as u64
++    })
+ }
+ 
+ /// Pipelines made of those ever queued (by workers and by title threads).
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 2fe13dc..be17c62 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -281,6 +281,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_VISE_ORDER",
+     // F7 (f7.25): how long a dispatch waits for its compute pipeline; what is made is the same.
+     "LARP_F7_COMPUTE_WAIT_MS",
++    // F7 (f7.55 make ahead): when the named programs' pipelines are made (at their creation, not
++    // their first use); what is made is the same.
++    "LARP_F7_MAKE_AHEAD",
+     // F7 (f7.26): whether a stall report dumps the threads' stacks; logging only.
+     "LARP_STALL_STACKS",
+     // F7 (f7.31): the minute line of the busiest threads' CPU time; logging only.
+@@ -954,6 +957,7 @@ mod tests {
+             "VKD3D_SHADER_OVERRIDE", // F7 (f7.22 override): files only, ignore_spirv enforced as for the dump.
+             "LARP_F7_VISE_ORDER", // F7 (f7.22 VISE): a registry rule for xinput1_4 only.
+             "LARP_F7_COMPUTE_WAIT_MS", // F7 (f7.25): a wait limit only.
++            "LARP_F7_MAKE_AHEAD", // F7 (f7.55): when named programs' pipelines are made, only.
+             "LARP_STALL_STACKS", // F7 (f7.26): logging only.
+             "LARP_F7_THREAD_CPU", // F7 (f7.31): logging only.
+             // F7 (f7.18c FSR guard): our own pass around FSR, and the FSR version asked for.
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index b8efc08..5599db4 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -594,6 +594,14 @@ fn figures() -> Vec<Figure> {
+         out.push(Figure::count("ms dispatches waited for compute pipelines in all", total_ms));
+         out.push(Figure::count("ms the longest dispatch waited for a compute pipeline", longest_ms));
+     }
++    // F7 (f7.55 make ahead, `LARP_F7_MAKE_AHEAD`): the named programs' pipelines queued at their
++    // creation, and of those used so far, made by their first use or still being made then.
++    if let Some([compute, graphics, ready, late]) = crate::f7ahead::figures() {
++        out.push(Figure::count("compute pipelines made ahead (named programs)", compute));
++        out.push(Figure::count("graphics pipelines made ahead (named programs)", graphics));
++        out.push(Figure::count("pipelines made ahead and made by their first use", ready));
++        out.push(Figure::count("pipelines made ahead and first used while still being made", late));
++    }
+     for (name, value, bytes) in crate::f7mem::copy_figures() {
+         out.push(if bytes { Figure::bytes(name, value) } else { Figure::count(name, value) });
+     }
+-- 
+2.43.0
+

@@ -1,0 +1,209 @@
+From 3a6aca3dd07c60b8d7173b2cbe8a0ad7ee726751 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 03:28:56 +0000
+Subject: [PATCH 116/117] f7.56: a rounding's bound is at least 1's
+ (ceil(1e-30) is 1), so a product the console multiply takes plain is never
+ past the overflow check; a randomized test of every form the bound reads,
+ against the host's f32 arithmetic (FMin and FMax as minNum and maxNum,
+ saturate of NaN as 0)
+
+Drafted by the fps session; merged by the runner session (opt.rs keyed as in f7.54: no warm-up).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-shader/src/emit/bitcode/opt.rs | 161 ++++++++++++++++++++-
+ crates/larp-shader/tests/sources.rs        |   1 +
+ 2 files changed, 161 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-shader/src/emit/bitcode/opt.rs b/crates/larp-shader/src/emit/bitcode/opt.rs
+index f728042..2b08f07 100644
+--- a/crates/larp-shader/src/emit/bitcode/opt.rs
++++ b/crates/larp-shader/src/emit/bitcode/opt.rs
+@@ -1191,7 +1191,9 @@ impl Module {
+                     (7, [_]) => Some(0.0),
+                     (6, [x]) => of(*x),
+                     (22 | 12 | 13, [x]) => of(*x).map(|_| 0.0),
+-                    (26..=29, [x]) => held(of(*x)? + 1.0),
++                    // A rounding of a value below 1 can be 1 (`ceil(1e-30)`, `floor(-1e-30)`):
++                    // its bound is at least 1's.
++                    (26..=29, [x]) => held(of(*x)?.max(0.0) + 1.0),
+                     // Of two numbers; or one of them the other way round: the
+                     // minimum (36) of a constant and a maximum of another.
+                     (35 | 36, [a, b]) => match (of(*a), of(*b)) {
+@@ -13654,3 +13656,160 @@ mod pr3145_tests {
+         assert!(has_sat, "med3(x, 0.0, 1.0) should fold to Saturate(x)");
+     }
+ }
++
++/// F7: [`Module::bounded`] is what lets the console multiply take the host's plain product
++/// (`LARP_SHADER_OPT` bit 256): a bound it gives must hold for every value the program can read.
++/// Random trees of the forms it bounds, over integer inputs from their extremes, evaluated in
++/// f32 as the host does (FMin and FMax as DXIL's minNum and maxNum): wherever it gives a bound,
++/// the value is finite and its magnitude within it.
++#[cfg(test)]
++mod f7_bounded_holds {
++    use super::*;
++
++    struct Rng(u64);
++    impl Rng {
++        fn next(&mut self) -> u64 {
++            self.0 ^= self.0 << 13;
++            self.0 ^= self.0 >> 7;
++            self.0 ^= self.0 << 17;
++            self.0
++        }
++        fn below(&mut self, n: u64) -> u64 {
++            self.next() % n
++        }
++    }
++
++    const INTS: [u32; 10] = [0, 1, 2, 0x7fff_ffff, 0x8000_0000, 0xffff_ffff, 0x0100_0000, 0x00ff_ffff, 12345, 0xdead_beef];
++    const FLOATS: [f32; 10] = [0.0, -0.0, 1.0, -1.5, 3.0e-39, 1.0e-30, 65504.0, -1.0e20, 1.0e37, 0.25];
++
++    /// A tree's value for the inputs `ints`, by the host's arithmetic.
++    fn eval(m: &Module, v: V, ints: &[u32], loads: &[V]) -> f32 {
++        if let Some(k) = m.float_k(v) {
++            return k;
++        }
++        let V::Inst(i) = v else { panic!("leaf") };
++        let int_of = |x: V| -> u32 { ints[loads.iter().position(|&l| l == x).expect("an input")] };
++        match &m.insts[i as usize].op {
++            Op::Cast(Cast::UiToFp, x) => int_of(*x) as f32,
++            Op::Cast(Cast::SiToFp, x) => int_of(*x) as i32 as f32,
++            Op::Bin(Bin::Mul, a, b) => eval(m, *a, ints, loads) * eval(m, *b, ints, loads),
++            Op::Bin(Bin::Add, a, b) => eval(m, *a, ints, loads) + eval(m, *b, ints, loads),
++            Op::Bin(Bin::Sub, a, b) => eval(m, *a, ints, loads) - eval(m, *b, ints, loads),
++            Op::Select(c, a, b) => {
++                let pick = ints[0] & 1 == 1;
++                let _ = c;
++                if pick { eval(m, *a, ints, loads) } else { eval(m, *b, ints, loads) }
++            }
++            Op::Call(_, args) => {
++                let code = m.int_k(args[0]).unwrap().1;
++                let x = |k: usize| eval(m, args[k], ints, loads);
++                let min_num = |a: f32, b: f32| if a.is_nan() { b } else if b.is_nan() { a } else { a.min(b) };
++                let max_num = |a: f32, b: f32| if a.is_nan() { b } else if b.is_nan() { a } else { a.max(b) };
++                match code {
++                    6 => x(1).abs(),
++                    7 => if x(1).is_nan() { 0.0 } else { x(1).clamp(0.0, 1.0) },
++                    12 => x(1).cos(),
++                    13 => x(1).sin(),
++                    22 => x(1) - x(1).floor(),
++                    26 => x(1).round_ties_even(),
++                    27 => x(1).floor(),
++                    28 => x(1).ceil(),
++                    29 => x(1).trunc(),
++                    35 => max_num(x(1), x(2)),
++                    36 => min_num(x(1), x(2)),
++                    46 => x(1).mul_add(x(2), x(3)),
++                    _ => unreachable!(),
++                }
++            }
++            op => panic!("{op:?}"),
++        }
++    }
++
++    fn tree(m: &mut Module, b: usize, r: &mut Rng, depth: u32, loads: &[V], fns: &Fns) -> V {
++        let f32t = m.float();
++        if depth == 0 || r.below(5) == 0 {
++            return match r.below(3) {
++                0 => m.f32(FLOATS[r.below(FLOATS.len() as u64) as usize].to_bits()),
++                1 => m.cast(b, Cast::UiToFp, loads[r.below(loads.len() as u64) as usize], f32t),
++                _ => m.cast(b, Cast::SiToFp, loads[r.below(loads.len() as u64) as usize], f32t),
++            };
++        }
++        let mut sub = |m: &mut Module, r: &mut Rng| tree(m, b, r, depth - 1, loads, fns);
++        match r.below(9) {
++            0 => { let (x, y) = (sub(m, r), sub(m, r)); m.bin(b, Bin::Mul, x, y) }
++            1 => { let (x, y) = (sub(m, r), sub(m, r)); m.bin(b, Bin::Add, x, y) }
++            2 => { let (x, y) = (sub(m, r), sub(m, r)); m.bin(b, Bin::Sub, x, y) }
++            3 => {
++                let (x, y) = (sub(m, r), sub(m, r));
++                let t = m.bool(true);
++                m.select(b, t, x, y)
++            }
++            4 | 5 => {
++                let code = [6u32, 7, 12, 13, 22, 26, 27, 28, 29][r.below(9) as usize];
++                let x = sub(m, r);
++                let c = m.i32(code);
++                m.call(b, fns.unary, vec![c, x])
++            }
++            6 | 7 => {
++                let code = if r.below(2) == 0 { 35 } else { 36 };
++                let x = sub(m, r);
++                // Often a clamp: one side a constant, as the bound's mixed case reads.
++                let y = if r.below(2) == 0 { m.f32(FLOATS[r.below(FLOATS.len() as u64) as usize].to_bits()) } else { sub(m, r) };
++                let c = m.i32(code);
++                m.call(b, fns.binary, vec![c, x, y])
++            }
++            _ => {
++                let (x, y, z) = (sub(m, r), sub(m, r), sub(m, r));
++                let c = m.i32(46);
++                m.call(b, fns.tertiary, vec![c, x, y, z])
++            }
++        }
++    }
++
++    fn dump(m: &Module, v: V) -> String {
++        if let Some(k) = m.float_k(v) { return format!("{k:?}"); }
++        let V::Inst(i) = v else { return format!("{v:?}") };
++        match &m.insts[i as usize].op {
++            Op::Cast(c, _) => format!("{c:?}(in)"),
++            Op::Bin(o, a, b) => format!("{o:?}({}, {})", dump(m, *a), dump(m, *b)),
++            Op::Select(_, a, b) => format!("sel({}, {})", dump(m, *a), dump(m, *b)),
++            Op::Call(_, args) => format!("op{}({})", m.int_k(args[0]).unwrap().1, args[1..].iter().map(|a| dump(m, *a)).collect::<Vec<_>>().join(", ")),
++            op => format!("{op:?}"),
++        }
++    }
++
++    struct Fns {
++        unary: V,
++        binary: V,
++        tertiary: V,
++    }
++
++    #[test]
++    fn bound_holds_for_every_read() {
++        let mut r = Rng(0x9e37_79b9_7f4a_7c15);
++        let mut checked = 0;
++        for _ in 0..40000 {
++            let mut m = Module::default();
++            let b = m.new_block();
++            let (f32t, i32t) = (m.float(), m.int(32));
++            let ty = m.func_ty(f32t, vec![i32t, f32t]);
++            let unary = m.function("dx.op.unary.f32", ty, Some(Attr::ReadNone), false);
++            let ty = m.func_ty(f32t, vec![i32t, f32t, f32t]);
++            let binary = m.function("dx.op.binary.f32", ty, Some(Attr::ReadNone), false);
++            let ty = m.func_ty(f32t, vec![i32t, f32t, f32t, f32t]);
++            let tertiary = m.function("dx.op.tertiary.f32", ty, Some(Attr::ReadNone), false);
++            let fns = Fns { unary, binary, tertiary };
++            let ptr = m.global("x", i32t, 3);
++            let loads: Vec<V> = (0..3).map(|_| m.load(b, ptr)).collect();
++            let v = tree(&mut m, b, &mut r, 5, &loads, &fns);
++            let Some(bound) = m.bounded(v, 5) else { continue };
++            for _ in 0..24 {
++                let ints: Vec<u32> = (0..3).map(|_| INTS[r.below(INTS.len() as u64) as usize] ^ (r.below(4) as u32)).collect();
++                let x = eval(&m, v, &ints, &loads);
++                assert!(x.is_finite() && x.abs() <= 2f32.powf(bound), "{x} past 2^{bound} for {ints:?}: {}", dump(&m, v));
++                checked += 1;
++            }
++        }
++        assert!(checked > 10_000, "only {checked} bounded values were checked");
++    }
++}
+diff --git a/crates/larp-shader/tests/sources.rs b/crates/larp-shader/tests/sources.rs
+index 8339f7f..88e9301 100644
+--- a/crates/larp-shader/tests/sources.rs
++++ b/crates/larp-shader/tests/sources.rs
+@@ -22,6 +22,7 @@ const DATA_ENTRIES: &str = "// The entries of ";
+ /// programs it is asked for are keyed by a tag of `emit::rules_for` of its own; else take the
+ /// file out of `key/f754/` and `sources` and accept one full warm-up.
+ const KEYED_AS_F754: &[(&str, &str)] = &[
++    ("emit/bitcode/opt.rs", "d1aa149a7d957efb"),
+     ("emit/by_hash.rs", "4ae3d9daf12b864f"),
+     ("emit/f16native.rs", "4639b02edf16d4dc"),
+     ("emit/lower.rs", "620bcb0e88ec4230"),
+-- 
+2.43.0
+
