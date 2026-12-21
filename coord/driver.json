@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T19:51Z",
+ "updated": "2026-12-21T20:10Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1284,15 +1284,16 @@
   {
    "id": "speckle.f758-piece-rest",
    "kind": "run",
-   "status": "open",
+   "status": "ready",
    "owner": "runner",
    "order": 1,
-   "title": "Fix try 9: runner f7.58, released streamed-geometry space rests three frames before reuse and refills in place wait for the card (MRD308); being built by the runner, about three hours from 19:30 UTC",
+   "title": "Fix try 9: runner f7.58, released streamed-geometry space rests three frames before reuse and refills in place wait for the card (MRD308, MRD311); built (run 198), not yet published; run list checked (run sheet c2758ff9)",
    "evidence": [
     "MRD297",
     "MRD304",
     "MRD307",
-    "MRD308"
+    "MRD308",
+    "MRD311"
    ],
    "expect": "The runner about 50 %: fans, flat surfaces and blank walls go, on fix try 6's profile with batching and compaction on, at about 3 fps. The build's count of releases reused within three frames reading 0 ends the lead without a picture",
    "next": "Check the release (tag, SHA-256, size) and the run sheet's entry when the runner publishes; then hand over with a cool start and a video at the window"
@@ -2180,15 +2181,16 @@
   {
    "id": "speckle.title-waits-dropped",
    "kind": "learn",
-   "status": "open",
+   "status": "lead",
    "owner": "runner",
    "title": "Does the runner's translation drop or weaken any of the title's console barrier or wait forms, above all between the title's cull jobs and the stand-in's mesh compute that reads their lists? (MRD310; the GPU session puts it at about 30 %)",
    "evidence": [
     "MRD307",
-    "MRD310"
+    "MRD310",
+    "MRD312"
    ],
-   "expect": "A desk read of the runner's source, no run. A dropped form between the cull jobs and the mesh compute would be fixed by one barrier at the start of the stand-in's batch",
-   "next": "Asked of the runner 21 Dec, after f7.58 is out"
+   "expect": "About 10 % (the runner, from its source, MRD312): indirect mesh draws are covered by the stand-in's own global barrier; the gap is direct-only batches and title barriers scoped to the console's mesh stage",
+   "next": "Held as runner f7.59 (the barrier widening), fix try 10 if fix try 9 fails"
   }
  ]
 }
