@@ -1,0 +1,424 @@
+From d4d95a8fe9faf29d0580e1e3b15459af0b7700b0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 00:39:26 +0000
+Subject: [PATCH] f7.52 (2): the write-view twins only after a texture store
+ test, and the bind report says which places take the view's class
+
+- LARP_F7_FLOAT_TWINS_UAV=1 now turns on only after a test at its first
+  use: eight words (zero, one, five, the largest denormal, NaN payloads,
+  all ones, a negative denormal) stored through an R32_FLOAT unordered
+  view of an R32_UINT texture made castable to it, in the unordered
+  layout, then read back through an R32_UINT unordered view after an
+  enhanced barrier. Any word that comes back changed (a flushed denormal,
+  say) keeps it off for the run, and the line says which.
+- Places whose loads and stores take the bound view's class at run time
+  (LARP_F7_VIEW_CLASS=1) are never float places, so no twin, read or
+  write, reaches them; the bind report now says so ("declared float,
+  adapts ... no twin: takes the bound view's class at run time"). With
+  view class on, the write twins reach only float stores that do not
+  adapt.
+- f7castprobe's barrier layouts are shared with f7twins.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7castprobe.rs  |  26 ++--
+ crates/larp-gpu/src/f7twins.rs      | 205 +++++++++++++++++++++++++++-
+ crates/larp-gpu/src/f7twins/pure.rs |  65 ++++++++-
+ 3 files changed, 274 insertions(+), 22 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7castprobe.rs b/crates/larp-gpu/src/f7castprobe.rs
+index b348eeb..6ff7f24 100644
+--- a/crates/larp-gpu/src/f7castprobe.rs
++++ b/crates/larp-gpu/src/f7castprobe.rs
+@@ -51,23 +51,23 @@ pub(crate) fn frame() {
+ 
+ /// `D3D12_TEXTURE_BARRIER`'s layout, the texture borrowed.
+ #[repr(C)]
+-struct TextureBarrier {
+-    sync: [u32; 2],
+-    access: [u32; 2],
+-    layout: [u32; 2],
+-    resource: *mut core::ffi::c_void,
+-    sub: [u32; 6],
+-    flags: u32,
++pub(crate) struct TextureBarrier {
++    pub(crate) sync: [u32; 2],
++    pub(crate) access: [u32; 2],
++    pub(crate) layout: [u32; 2],
++    pub(crate) resource: *mut core::ffi::c_void,
++    pub(crate) sub: [u32; 6],
++    pub(crate) flags: u32,
+ }
+ 
+ /// `D3D12_BUFFER_BARRIER`'s layout, the buffer borrowed.
+ #[repr(C)]
+-struct BufferBarrier {
+-    sync: [u32; 2],
+-    access: [u32; 2],
+-    resource: *mut core::ffi::c_void,
+-    offset: u64,
+-    size: u64,
++pub(crate) struct BufferBarrier {
++    pub(crate) sync: [u32; 2],
++    pub(crate) access: [u32; 2],
++    pub(crate) resource: *mut core::ffi::c_void,
++    pub(crate) offset: u64,
++    pub(crate) size: u64,
+ }
+ 
+ fn probe(host: &crate::host::Host) -> Result<(), String> {
+diff --git a/crates/larp-gpu/src/f7twins.rs b/crates/larp-gpu/src/f7twins.rs
+index e8690e4..d9daeaa 100644
+--- a/crates/larp-gpu/src/f7twins.rs
++++ b/crates/larp-gpu/src/f7twins.rs
+@@ -73,14 +73,25 @@ pub(crate) fn unordered_on() -> bool {
+     static ON: OnceLock<bool> = OnceLock::new();
+     textures_on()
+         && *ON.get_or_init(|| {
+-            let on = pure::parse_unordered(std::env::var("LARP_F7_FLOAT_TWINS_UAV").ok().as_deref()).unwrap_or_else(|why| {
++            let asked = pure::parse_unordered(std::env::var("LARP_F7_FLOAT_TWINS_UAV").ok().as_deref()).unwrap_or_else(|why| {
+                 tracing::warn!("float twins (LARP_F7_FLOAT_TWINS_UAV): {why}; off");
+                 false
+             });
+-            if on {
+-                tracing::info!("{}", pure::UNORDERED_LINE);
++            if !asked {
++                return false;
++            }
++            // F7 (f7.52): only once this driver is seen to store every pattern bit-exact through a
++            // float unordered view of an integer texture (a denormal could be flushed).
++            match crate::host::host().ok_or_else(|| "no host device yet".to_owned()).and_then(unordered_test) {
++                Ok(()) => {
++                    tracing::info!("{}", pure::UNORDERED_LINE);
++                    true
++                }
++                Err(why) => {
++                    tracing::warn!("float twins (LARP_F7_FLOAT_TWINS_UAV, f7.52): OFF for this run, its texture store test: {why}");
++                    false
++                }
+             }
+-            on
+         })
+ }
+ 
+@@ -128,6 +139,7 @@ pub(crate) fn bind_report(
+             };
+             let shown = twinned.contains(&k);
+             let state = pure::PlaceState {
++                adapts: class & larp_shader::emit::TYPED_ADAPTS != 0,
+                 float_place: floats.iter().any(|d| d / 8 == k),
+                 mode,
+                 lever,
+@@ -289,6 +301,191 @@ pub(crate) fn report() {
+     tracing::info!("{line}");
+ }
+ 
++/// F7 (f7.52): the unordered twins' test (`pure::UNORDERED_TEST_SOURCE`): an 8x1 `R32_UINT`
++/// texture made castable to `R32_FLOAT` in the unordered-access layout, as `crate::resource`
++/// makes the title's; the patterns stored through the float view, an enhanced barrier, read back
++/// through the integer view. Ok if every word came back as it was stored.
++fn unordered_test(host: &crate::host::Host) -> Result<(), String> {
++    use crate::f7castprobe::{BufferBarrier, TextureBarrier};
++    use windows::Win32::Foundation::CloseHandle;
++    use windows::Win32::Graphics::Direct3D12::*;
++    use windows::Win32::Graphics::Dxgi::Common::*;
++    use windows::Win32::System::Threading::{CreateEventW, WaitForSingleObject};
++    use windows::core::{Interface, s};
++
++    fn e(what: &'static str) -> impl Fn(windows::core::Error) -> String {
++        move |err| format!("{what}: {err}")
++    }
++    if crate::barriers::legacy::enabled() {
++        return Err("the runner uses legacy barriers this run, so it makes no castable texture".to_owned());
++    }
++    let Some(device10) = host.device10() else {
++        return Err("the host has no ID3D12Device10".to_owned());
++    };
++    if crate::formatviews::casting().is_none() {
++        return Err("the host does not report relaxed format casting".to_owned());
++    }
++    let device = &host.device;
++    let code =
++        crate::host::compile(pure::UNORDERED_TEST_SOURCE, s!("main"), s!("cs_5_1")).map_err(e("its program does not compile"))?;
++    let n = pure::PATTERNS.len();
++    let buffer = |heap: D3D12_HEAP_TYPE, flags: D3D12_RESOURCE_FLAGS, state: D3D12_RESOURCE_STATES| {
++        let heap = D3D12_HEAP_PROPERTIES { Type: heap, ..Default::default() };
++        let desc = D3D12_RESOURCE_DESC {
++            Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
++            Width: 256,
++            Height: 1,
++            DepthOrArraySize: 1,
++            MipLevels: 1,
++            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++            Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
++            Flags: flags,
++            ..Default::default()
++        };
++        let mut made: Option<ID3D12Resource> = None;
++        // SAFETY: plain creation of a buffer.
++        unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut made) }
++            .map_err(e("a buffer"))?;
++        made.ok_or_else(|| "a buffer: none made".to_owned())
++    };
++    let raw = buffer(D3D12_HEAP_TYPE_DEFAULT, D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
++    let back = buffer(D3D12_HEAP_TYPE_READBACK, D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let desc = D3D12_RESOURCE_DESC1 {
++        Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
++        Width: n as u64,
++        Height: 1,
++        DepthOrArraySize: 1,
++        MipLevels: 1,
++        Format: DXGI_FORMAT_R32_UINT,
++        SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++        Layout: D3D12_TEXTURE_LAYOUT_UNKNOWN,
++        Flags: D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
++        ..Default::default()
++    };
++    let casts = [DXGI_FORMAT_R32_FLOAT];
++    let mut made: Option<ID3D12Resource> = None;
++    // SAFETY: as `crate::resource` `host_texture`: a description of the host's layout, no clear
++    // value, one castable format; out pointers ours.
++    unsafe {
++        device10.CreateCommittedResource3(
++            &D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_DEFAULT, ..Default::default() },
++            D3D12_HEAP_FLAG_NONE,
++            &desc,
++            D3D12_BARRIER_LAYOUT_UNORDERED_ACCESS,
++            None,
++            None::<&ID3D12ProtectedResourceSession>,
++            Some(&casts),
++            &mut made,
++        )
++    }
++    .map_err(e("its castable texture"))?;
++    let texture = made.ok_or_else(|| "its castable texture: none made".to_owned())?;
++    // SAFETY: standalone objects on the host device, used only here; every descriptor written
++    // names a live resource of this function; the barriers name live resources.
++    unsafe {
++        let root: ID3D12RootSignature = device.CreateRootSignature(0, &code).map_err(e("its root signature"))?;
++        let pipeline: ID3D12PipelineState = device
++            .CreateComputePipelineState(&D3D12_COMPUTE_PIPELINE_STATE_DESC {
++                pRootSignature: std::mem::transmute_copy(&root),
++                CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++                ..Default::default()
++            })
++            .map_err(e("its pipeline"))?;
++        let views: ID3D12DescriptorHeap = device
++            .CreateDescriptorHeap(&D3D12_DESCRIPTOR_HEAP_DESC {
++                Type: D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
++                NumDescriptors: 2,
++                Flags: D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
++                NodeMask: 0,
++            })
++            .map_err(e("its view heap"))?;
++        let step = device.GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV) as usize;
++        let cpu = views.GetCPUDescriptorHandleForHeapStart();
++        for (k, format) in [DXGI_FORMAT_R32_FLOAT, DXGI_FORMAT_R32_UINT].into_iter().enumerate() {
++            device.CreateUnorderedAccessView(
++                &texture,
++                None,
++                Some(&D3D12_UNORDERED_ACCESS_VIEW_DESC {
++                    Format: format,
++                    ViewDimension: D3D12_UAV_DIMENSION_TEXTURE2D,
++                    Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 { Texture2D: D3D12_TEX2D_UAV { MipSlice: 0, PlaneSlice: 0 } },
++                }),
++                D3D12_CPU_DESCRIPTOR_HANDLE { ptr: cpu.ptr + k * step },
++            );
++        }
++        let queue: ID3D12CommandQueue = device
++            .CreateCommandQueue(&D3D12_COMMAND_QUEUE_DESC { Type: D3D12_COMMAND_LIST_TYPE_DIRECT, ..Default::default() })
++            .map_err(e("its queue"))?;
++        let allocator: ID3D12CommandAllocator =
++            device.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT).map_err(e("its allocator"))?;
++        let list: ID3D12GraphicsCommandList =
++            device.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, &allocator, None).map_err(e("its list"))?;
++        let list7: ID3D12GraphicsCommandList7 = list.cast().map_err(e("its list has no enhanced barriers"))?;
++        let fence: ID3D12Fence = device.CreateFence(0, D3D12_FENCE_FLAG_NONE).map_err(e("its fence"))?;
++        let sync = |s: D3D12_BARRIER_SYNC| s.0 as u32;
++        let access = |a: D3D12_BARRIER_ACCESS| a.0 as u32;
++        let layout = D3D12_BARRIER_LAYOUT_UNORDERED_ACCESS.0 as u32;
++        let mut constants = [0u32; 12];
++        constants[..n].copy_from_slice(&pure::PATTERNS);
++        list.SetDescriptorHeaps(&[Some(views.clone())]);
++        list.SetComputeRootSignature(&root);
++        list.SetPipelineState(&pipeline);
++        list.SetComputeRootDescriptorTable(1, views.GetGPUDescriptorHandleForHeapStart());
++        list.SetComputeRootUnorderedAccessView(2, raw.GetGPUVirtualAddress());
++        list.SetComputeRoot32BitConstants(0, 12, constants.as_ptr().cast(), 0);
++        list.Dispatch(1, 1, 1);
++        let barrier = TextureBarrier {
++            sync: [sync(D3D12_BARRIER_SYNC_COMPUTE_SHADING), sync(D3D12_BARRIER_SYNC_COMPUTE_SHADING)],
++            access: [access(D3D12_BARRIER_ACCESS_UNORDERED_ACCESS), access(D3D12_BARRIER_ACCESS_UNORDERED_ACCESS)],
++            layout: [layout, layout],
++            resource: texture.as_raw(),
++            sub: [u32::MAX, 0, 0, 0, 0, 0],
++            flags: 0,
++        };
++        list7.Barrier(&[D3D12_BARRIER_GROUP {
++            Type: D3D12_BARRIER_TYPE_TEXTURE,
++            NumBarriers: 1,
++            Anonymous: D3D12_BARRIER_GROUP_0 { pTextureBarriers: (&raw const barrier).cast() },
++        }]);
++        constants[8] = 1;
++        list.SetComputeRoot32BitConstants(0, 12, constants.as_ptr().cast(), 0);
++        list.Dispatch(1, 1, 1);
++        let barrier = BufferBarrier {
++            sync: [sync(D3D12_BARRIER_SYNC_COMPUTE_SHADING), sync(D3D12_BARRIER_SYNC_COPY)],
++            access: [access(D3D12_BARRIER_ACCESS_UNORDERED_ACCESS), access(D3D12_BARRIER_ACCESS_COPY_SOURCE)],
++            resource: raw.as_raw(),
++            offset: 0,
++            size: u64::MAX,
++        };
++        list7.Barrier(&[D3D12_BARRIER_GROUP {
++            Type: D3D12_BARRIER_TYPE_BUFFER,
++            NumBarriers: 1,
++            Anonymous: D3D12_BARRIER_GROUP_0 { pBufferBarriers: (&raw const barrier).cast() },
++        }]);
++        list.CopyBufferRegion(&back, 0, &raw, 0, 256);
++        list.Close().map_err(e("its list closing"))?;
++        queue.ExecuteCommandLists(&[Some(list.cast().map_err(e("its list"))?)]);
++        queue.Signal(&fence, 1).map_err(e("its signal"))?;
++        let event = CreateEventW(None, false, false, None).map_err(e("its event"))?;
++        fence.SetEventOnCompletion(1, event).map_err(e("its wait"))?;
++        let waited = WaitForSingleObject(event, 5_000);
++        let _ = CloseHandle(event);
++        if waited.0 != 0 || fence.GetCompletedValue() < 1 {
++            // The card may still use them: kept for the run, never freed.
++            std::mem::forget((queue, allocator, list, fence, views, root, pipeline, texture, raw, back));
++            return Err("its passes did not finish in 5 s".to_owned());
++        }
++        let mut data = std::ptr::null_mut();
++        back.Map(0, None, Some(&mut data)).map_err(e("its read-back"))?;
++        if data.is_null() {
++            return Err("its read-back maps to nothing".to_owned());
++        }
++        let words = std::slice::from_raw_parts(data.cast::<u32>(), n).to_vec();
++        back.Unmap(0, Some(&D3D12_RANGE::default()));
++        pure::judge_unordered(&words)
++    }
++}
++
+ /// The start self-test (module notes): Ok if every pattern came back as it was stored.
+ fn self_test(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device) -> Result<(), String> {
+     use windows::Win32::Foundation::CloseHandle;
+diff --git a/crates/larp-gpu/src/f7twins/pure.rs b/crates/larp-gpu/src/f7twins/pure.rs
+index 735c453..73b2cda 100644
+--- a/crates/larp-gpu/src/f7twins/pure.rs
++++ b/crates/larp-gpu/src/f7twins/pure.rs
+@@ -222,6 +222,47 @@ pub(crate) fn minute_line(counts: [u64; 5], lever_on: bool) -> String {
+     )
+ }
+ 
++/// F7 (f7.52, `LARP_F7_FLOAT_TWINS_UAV`): the unordered twins' test program. Pass 0 (`g_mode.x`
++/// 0): thread i stores pattern i through an `R32_FLOAT` unordered view of an `R32_UINT` texture
++/// made castable to it (`asfloat`); pass 1: reads texel i back through an `R32_UINT` unordered view
++/// of the same texture and writes it raw.
++pub(crate) const UNORDERED_TEST_SOURCE: &str = r#"
++#define RS "RootConstants(num32BitConstants=12, b0), DescriptorTable(UAV(u1, numDescriptors=2)), UAV(u0)"
++cbuffer Patterns : register(b0) { uint4 g_patterns[2]; uint4 g_mode; };
++RWByteAddressBuffer g_raw : register(u0);
++RWTexture2D<float> g_float : register(u1);
++RWTexture2D<uint> g_uint : register(u2);
++
++[RootSignature(RS)]
++[numthreads(8, 1, 1)]
++void main(uint3 tid : SV_DispatchThreadID) {
++    uint i = tid.x;
++    uint4 four = g_patterns[i >> 2];
++    uint j = i & 3u;
++    uint pattern = j == 0u ? four.x : (j == 1u ? four.y : (j == 2u ? four.z : four.w));
++    if (g_mode.x == 0u) {
++        g_float[uint2(i, 0u)] = asfloat(pattern);
++    } else {
++        g_raw.Store(i * 4u, g_uint[uint2(i, 0u)]);
++    }
++}
++"#;
++
++/// F7 (f7.52): Ok if the words read back after the unordered twins' test are [`PATTERNS`], else
++/// which differ.
++pub(crate) fn judge_unordered(stored: &[u32]) -> Result<(), String> {
++    if stored.len() < PATTERNS.len() {
++        return Err(format!("{} of {} words read back", stored.len(), PATTERNS.len()));
++    }
++    let wrong: Vec<String> = PATTERNS
++        .iter()
++        .zip(stored)
++        .filter(|(want, got)| want != got)
++        .map(|(want, got)| format!("{want:#010x} came back {got:#010x}"))
++        .collect();
++    if wrong.is_empty() { Ok(()) } else { Err(format!("stored through the float view: {}", wrong.join(", "))) }
++}
++
+ /// F7 (f7.52): reads `LARP_F7_FLOAT_TWINS_UAV`: unset, empty or `0` off, `1` on.
+ pub(crate) fn parse_unordered(value: Option<&str>) -> Result<bool, String> {
+     match value.map(str::trim) {
+@@ -232,15 +273,18 @@ pub(crate) fn parse_unordered(value: Option<&str>) -> Result<bool, String> {
+ }
+ 
+ /// F7 (f7.52): said once when the unordered twins are on.
+-pub(crate) const UNORDERED_LINE: &str = "float twins (LARP_F7_FLOAT_TWINS_UAV=1, f7.52): a texture's unordered view at a \
+-     place declared float is shown its float twin too, made in the castable float format, so a float store writes the 32 \
+-     bits as they are (before: the view in the texture's own integer format, and the store converted)";
++pub(crate) const UNORDERED_LINE: &str = "float twins (LARP_F7_FLOAT_TWINS_UAV=1, f7.52): the eight patterns (a denormal \
++     and NaN payloads among them) came back bit-exact through an R32_FLOAT unordered view of an R32_UINT texture; a \
++     texture's unordered view at a place declared float (not one that takes the bound view's class, LARP_F7_VIEW_CLASS) \
++     is now shown its float twin too, so a float store writes the 32 bits as they are";
+ 
+ /// F7 (f7.52 bind report): what decides a place's twin.
+ #[derive(Clone, Copy, Debug)]
+ pub(crate) struct PlaceState {
+     /// The program declares float at the place (the table plan's float places).
+     pub(crate) float_place: bool,
++    /// Its typed accesses take the bound view's class at run time (`LARP_F7_VIEW_CLASS`).
++    pub(crate) adapts: bool,
+     pub(crate) mode: Mode,
+     /// The phase's `twins` lever.
+     pub(crate) lever: bool,
+@@ -257,7 +301,9 @@ pub(crate) struct PlaceState {
+ /// Why a place was shown no twin, or `None` when nothing in `s` refuses one (then the
+ /// narrow lever held it back, or no single slot was free).
+ pub(crate) fn no_twin_why(s: &PlaceState) -> Option<&'static str> {
+-    Some(if !s.float_place {
++    Some(if s.adapts {
++        "takes the bound view's class at run time (view class): its loads and stores move the bits, no twin needed"
++    } else if !s.float_place {
+         "not a float place"
+     } else if s.mode == Mode::Off {
+         "twins off"
+@@ -292,7 +338,7 @@ pub(crate) fn place_text(dword: u32, kind: &str, class: u8, view: Option<&str>,
+             if c & 4 != 0 {
+                 parts.push("sint");
+             }
+-            format!("declared {}", parts.join("+"))
++            format!("declared {}{}", parts.join("+"), if class & 8 != 0 { ", adapts" } else { "" })
+         }
+     };
+     let bound = match view {
+@@ -412,6 +458,7 @@ mod tests {
+         assert_eq!(parse_unordered(Some("1")), Ok(true));
+         assert!(parse_unordered(Some("yes")).is_err());
+         let on = PlaceState {
++            adapts: false,
+             float_place: true,
+             mode: Mode::All,
+             lever: true,
+@@ -426,6 +473,14 @@ mod tests {
+         assert_eq!(no_twin_why(&PlaceState { unordered_twins: true, ..on }), None);
+         assert_eq!(no_twin_why(&PlaceState { unordered: false, ..on }), None);
+         assert_eq!(no_twin_why(&PlaceState { float_place: false, ..on }), Some("not a float place"));
++        assert!(no_twin_why(&PlaceState { adapts: true, float_place: false, ..on }).unwrap().starts_with("takes the bound view's class"));
++        assert!(place_text(120, "write", 9, Some("unordered view"), &PlaceState { adapts: true, ..on }, false)
++            .starts_with("+120 write, declared float, adapts, unordered view, format 42, no twin: takes the bound view's class"));
++        assert_eq!(judge_unordered(&PATTERNS), Ok(()));
++        let mut flushed = PATTERNS;
++        flushed[3] = 0;
++        assert!(judge_unordered(&flushed).unwrap_err().contains("0x007fffff came back 0x00000000"));
++        assert!(UNORDERED_TEST_SOURCE.contains("[RootSignature(RS)]"));
+         assert_eq!(no_twin_why(&PlaceState { mode: Mode::Off, ..on }), Some("twins off"));
+         assert_eq!(no_twin_why(&PlaceState { format: 10, unordered: false, ..on }), Some("its format has no twin"));
+         assert_eq!(
+-- 
+2.43.0
+
