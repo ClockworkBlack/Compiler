@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T03:31Z",
+ "updated": "2026-12-21T03:55Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -38,11 +38,14 @@
     "MRD166",
     "MRL105",
     "MRD172",
-    "MRL110"
+    "MRL110",
+    "MRD209",
+    "MRL120",
+    "MRO60"
    ],
    "expect": "Ranked low for the speckle as a whole (AMD cards with native 32-lane waves show a speckle too), but exact for the tile counts: they are right only if the fill pass's 64 threads run as one wave",
-   "next": "The driver's half is read: a host program that declares no wave size runs at 64 lanes on this driver (128 is off, 32 only on request), so the fill pass's 64 threads are one wave unless its host program declares 32 (MRL110). Runner f7.48 and later print each named program's declared size; the driver with patch 0019 prints the lanes each compiled shader got. The marker run's log gives the first, the first run on F7cs1 the second",
-   "updated": "2026-12-21T00:09Z"
+   "next": "03:55 UTC 21 Dec: the translations are out of it at the desk: 2,730 of the 2,734 saved compute programs declare no wave size, the mask pass and the tile-record passes among them, so they run at 64 lanes (MRD209); the printed lines of runner f7.48 and later and of the driver with patch 0019 still confirm it on the phone. What is left of this lead are the eight hand-written replacements in use that declare 32 and run in the emulated half waves, four of them with real wave operations; the run with no replacements tests them in one step (speckle.run-replacements-off).",
+   "updated": "2026-12-21T03:55Z"
   },
   {
    "id": "gpu.symptom",
@@ -292,7 +295,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 12,
+   "order": 13,
    "title": "The fps session's adb Perfetto trace of a minute in the world (kit/tools/perfetto-pace.cfg, on the Chromebook), on any cool run after the mesh and generator runs; never commit the trace",
    "switch": {
     "name": "perfetto",
@@ -600,7 +603,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 11,
+   "order": 12,
    "title": "After the f7.21 speckle run and the VKD3D-dump run (order 5): one run with VISE (MIT script extender, built from source or hash-checked by the mods session, in its own folder) freezing clock, weather and time-cycle at one spot, through WINEDLLOVERRIDES=xinput1_4=n,b; nothing else changed from the run before it",
    "evidence": [
     "MRD118",
@@ -615,7 +618,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 10,
+   "order": 11,
    "title": "VISE loaded with no script, overlay and tracer off, on the run-5 settings (WINEDLLOVERRIDES=xinput1_4=n,b, LARP_CARD_TIMES=1, F7_RUNLOG=1); nothing else changed",
    "evidence": [
     "MRD118"
@@ -643,7 +646,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 13,
+   "order": 14,
    "title": "After the budget run: the same set-up plus FEX_VECTORTSOENABLED=1 and FEX_MEMCPYSETTSOENABLED=1 in Edit container › Environment (the Intermediate preset keeps scalar TSO on but vector and memcpy/memset ordering off); nothing else changed. Proof the variables reached the game: fex-runtime.log's vodka-legacy.exe line reads fex_vtso \"1\"",
    "evidence": [
     "MRD130",
@@ -727,7 +730,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 5,
+   "order": 6,
    "title": "Mesh emulation arms on a runner build carrying fps's SCANLESS, INDEXED and ONEPASS patches, after the frame-graph run: A today's settings, E A + LARP_F7_MESH_ONEPASS=1 (one one-workgroup dispatch per compacted draw instead of three), F A + ONEPASS=1 + INDEXED=1; in that order, each a cool start, unplugged, LARP_CARD_MESH_PIPELINES=1 on all; F needs one warm-up first (INDEXED adds pipelines and re-keys the warm manifest: runner 18:20). B (SCANLESS), C (INDEXED alone) and D (compaction off) only if E or F surprise",
    "evidence": [
     "MRD137",
@@ -761,7 +764,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 7,
+   "order": 8,
    "title": "Rays (MRL111's likeliest source of the over-bright texels): without rays the title's probe light is the sky's light, or what the probes' memory held, and the air is lit by the same probes. The runner's own stand-in for it (LARP_AMBIENT and LARP_AMBIENT_SPECULAR, with its scrub of green-poor probe light) has been off on the phone since 17 Dec. Test, no new build: one session on the colour session's exe (f7.55, or f7.54 as the fallback) with the stand-in on, right after the colour session, on its settings and at the same spot, 4 minutes, cool start, unplugged",
    "evidence": [
     "MRD139",
@@ -795,11 +798,12 @@
     "MRD201",
     "MRD204",
     "MRL118",
-    "MRO59"
+    "MRO59",
+    "MRD210"
    ],
    "expect": "A program-info line for 67e181d3a101bd72, or none, settles whether the title ever dispatches it: its pipeline was made (its container is among the saved programs) and nothing in the runner stops it, so most likely the title never runs it with global illumination and reflections on low, or it is too cheap to show (MRD201). If it never runs, the reflection rays' miss shading (06bb6e728c7c99bf, output at r1+104) samples cube maps nothing relights; the stand-in's reflection fill replaces that light. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
    "next": "03:16 UTC 21 Dec: the runner has answered (nothing of its own stops the program; the census cannot read a cube face before a later build). The program is named for a program-info line in the stand-in entry asked of the mods session for the owner's present sitting, and in the colour session's draft; the fps session was asked which programs write those cube maps. 03:31 UTC: the fps session named the cube maps' writers (five gather programs, the prefilter programs, three relight programs); in the 11 stored runs none has a line but one call of the paraboloid relight program (MRD204). The stand-in run tests the consequence, not this cause; the writers are named for info lines only if that run leaves the reflection points high (MRO59).",
-   "updated": "2026-12-21T03:31Z"
+   "updated": "2026-12-21T03:55Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -1266,7 +1270,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 6,
+   "order": 7,
    "title": "The colour session on runner f7.55 once that is published and checked (f7.54 is the checked fallback), that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all, LARP_F7_CAST_USES=1, LARP_F7_TEXTURE_AT=00ae3e9b98a0ae26:r1+0; cool start, unplugged, the same spot, 4 minutes",
    "evidence": [
     "MRD188",
@@ -1293,7 +1297,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 8,
+   "order": 9,
    "title": "The fps session's crowd-density arm, the second session on runner f7.54: arm E's profile with only the phase plan changed to compact+crowd=1:90;compact+crowd=0.5:90;compact+crowd=1:90;compact+crowd=0.25:90; cool start, unplugged, Turnip F7cs1 kept from arm E",
    "evidence": [
     "MRO55",
@@ -1324,7 +1328,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 9,
+   "order": 10,
    "title": "An optional colour A/B on the forward-lit draw's own cap (from the fps session's PMO14): the colour profile with that draw's entry (4eb407bd8e8d0223) at 2048 in place of 256, every other entry and setting unchanged, the census list too (the draw has no name to point the census at, MRD197); a session of its own, last in the queue, cool start, unplugged, the same spot with lit surfaces in view",
    "evidence": [
     "MRO56",
@@ -1390,19 +1394,56 @@
    "updated": "2026-12-21T02:16Z"
   },
   {
-   "id": "pace.run-replacement-set",
+   "id": "speckle.run-replacements-off",
    "kind": "run",
    "status": "open",
    "owner": "owner",
    "order": 4,
+   "title": "One session with no replacement shaders at all: runner f7.50 and the marker entry with LARP_SHADER_REPLACE naming an empty folder, so the 23 hand-written replacements in use, eight of them under the driver's emulated 32-lane waves, go back to translations at 64 lanes",
+   "evidence": [
+    "MRD208",
+    "MRD209",
+    "MRL120",
+    "MRO60"
+   ],
+   "expect": "The start line reports no usable replacement and no \"shader replaced\" line follows. Census points and pictures stay as in the marker run (the 23 files are the exe's own sources by size, and the temporal light pass among them uses no wave operation); frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall: then a replacement in use carries the fault, first suspects the four that use wave operations under the emulated half waves, then the one file the exe's tree lacks (0aa7934094794dbf)",
+   "next": "03:55 UTC 21 Dec: proposed to the runner, fps, gpu and run-sheet sessions as the partner of the matching-folder session, after the present sitting is read. Open, asked of the runner: what the runner does when the named folder is empty or missing, whether a relative path is taken from the exe's folder, and what the first start costs (the replacements are in the warm list's identity). Not for the owner until those are answered and the run-sheet session has generated the entry.",
+   "updated": "2026-12-21T03:55Z"
+  },
+  {
+   "id": "pace.run-replacement-set",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 5,
    "title": "One session with a replacement-shader folder that matches the runner: runner f7.50 and the marker entry unchanged, only the folder beside the exe swapped for the set the fps session built from the exe's own tree. Today three replacements are refused in every run (the material-mask pass and the two passes that sample the screen probes' light), so those three run as translations",
    "evidence": [
     "MRD206",
-    "MRL119"
+    "MRL119",
+    "MRD208",
+    "MRD209",
+    "MRL120",
+    "MRL121"
    ],
-   "expect": "The start line reads usable=94 and refused=0, and the three programs log \"shader replaced\". Their card times fall (the fps session expects up to 9.2 ms a frame back in the world). For colour, against the marker run phase for phase: no worse anywhere, and better at the scene colour if the translations of the probe-light passes carried the fault. Wrong as a colour lead if the pictures and census points do not move",
-   "next": "03:31 UTC 21 Dec: proposed to the fps and runner sessions as the first session of the next sitting, once the marker, stand-in and compression runs are read. Open: whether the marker, the census and the info lines still bind to a replaced program (asked of both); whether the stand-in is on or off in it (decided when the stand-in run is read); the hand-over of the folder (the fps session's zip is private and goes to the owner directly, never into this repository).",
-   "updated": "2026-12-21T03:31Z"
+   "expect": "The start line reads usable=94 and refused=0, and the three programs log \"shader replaced\". Their card times fall (the fps session expects up to 9.2 ms a frame back in the world). For colour, against the marker run phase for phase: no change expected, since the hand-written files do the translation's steps (MRL121); a change would point at the translations of the three or at the emulated half waves the replacements run in (MRL120)",
+   "next": "03:55 UTC 21 Dec: a speed session first (MRL121), after the no-replacement run. The folder can be named with LARP_SHADER_REPLACE, so nothing on the phone has to be renamed: proposed to the fps session (a zip whose folder has its own name) and the run-sheet session (the variable in the entry), with the runner to confirm how the path is taken. Still open: whether the marker, the census and the info lines bind to a replaced program (asked of the runner); whether the stand-in is on in it (decided when the stand-in run is read). The fps session's zip stays private and goes to the owner directly, never into this repository.",
+   "updated": "2026-12-21T03:55Z"
+  },
+  {
+   "id": "other.upstream-ahead",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "The runner's upstream is five releases past the F7 exe's base (Vodka Legacy v0.8.10 of 20 Dec against v0.8.5): which of its changes bear on light without rays and on pace, and can any be carried to the F7 base singly?",
+   "evidence": [
+    "MRD207",
+    "MRL121",
+    "MRO61",
+    "MRD8"
+   ],
+   "expect": "\"Stable ambient sampling\" is one or more variables the v0.8.10 launcher sets; the open half is whether the v0.8.5 exe reads them. Single changes or none: a move of the base costs a full warm-up and an unmeasured amount of memory",
+   "next": "03:55 UTC 21 Dec: asked of the runner session; nothing changes for the owner's present runs.",
+   "updated": "2026-12-21T03:55Z"
   }
  ]
 }
