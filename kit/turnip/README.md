@@ -888,3 +888,5 @@ One more line a repetition: `wait probe R of 3: small jobs started from an argum
 - **The tree:** 0033 applies with no fuzz on a tree that holds 0001–0032.
 
 **What it changes for the run list: nothing now.** The next fix try (runner f7.58) keeps the driver the phone has, F7passes1, so that one thing changes. If that try fails, a build with this patch is the driver for the try after it: the switch as the one lever, the count as the proof that it did something.
+
+**Published (run 84, 21 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7waits7-run84` (from commit `52cac099`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7waits7.zip`, 2,718,317 bytes, SHA-256 `2d1975d6c4d25c4bd28ce34176a163fead74ae04fb387e51cc8237e7fd7f5f77` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). It carries 0001–0033. Checked: `meta.json` declares the pinned `tuBuildId` `477940b5621f205cd36cd817f3dc54ee13242f69` and the 33 patches, so the app's pipeline guard keys it as it does F7passes1 and F7waits6, and the library holds the switch's name, the new count line and patch 0021's wait line. **It is not on the run list:** the phone keeps F7passes1 for the next fix try.

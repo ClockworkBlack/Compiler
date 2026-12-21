@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T19:41Z",
+ "updated": "2026-12-21T19:50Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2167,7 +2167,7 @@
    "kind": "build",
    "status": "ready",
    "owner": "driver",
-   "title": "Driver patch 0033: a count of draws that follow a compute job with no GPU wait between, and TU_F7_CS_DRAW_WAIT=1, off by default, that writes the wait (MRD309); desk-checked, not run on the phone",
+   "title": "Driver patch 0033: a count of draws that follow a compute job with no GPU wait between, and TU_F7_CS_DRAW_WAIT=1, off by default, that writes the wait (MRD309); desk-checked, not run on the phone; published as F7waits7 (run 84, zip SHA-256 2d1975d6…5f77, pinned build ID)",
    "evidence": [
     "MRD304",
     "MRD307",
