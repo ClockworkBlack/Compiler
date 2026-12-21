@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T18:20Z",
+ "updated": "2026-12-21T18:35Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1277,11 +1277,12 @@
     "MRD297",
     "MRD298",
     "MRD299",
+    "MRD300",
     "MRL144",
     "MRO78"
    ],
    "expect": "Host copies of the streamed geometry or of the tables lag the title while pieces churn at a full streaming pool; the by-address pages without a copy turn out to be the ray structures. Wrong if the copies are exact at draw time",
-   "next": "The runner is reading f7.50's source on five questions (since 18:03 UTC 21 Dec); the speed session answered one: every present is a frame, so look for something three deep read stale (MRD299). The run sheet is held; the next entry is one lever the runner names"
+   "next": "Try 6 is the runner's call between a build that repairs a late or misplaced host copy of a three-deep per-frame ring, and fix try 3 with the mesh compaction off (drafted by the run sheet, not a pick). The by-address pages are light only (MRD300)"
   },
   {
    "id": "speckle.fix4b-plainrefl",
