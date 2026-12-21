@@ -237,11 +237,12 @@ projects:
     tier: b
     tags: true
     known: {release: mesa-26.3.0, note: "Adreno 830 support upstream since 26.1.0; MR 46551 merged 20 Nov 2026 (report 03)."}
-    track: [46551, 47485, 47572]
+    track: [45077, 46551, 47485, 47572]
     keywords: [A830, Adreno 830, A8XX, A840, gen8, KGSL]
     learned:
       - "gitlab.freedesktop.org refuses automated reading (settings.yaml refused_hosts), so the pool lists this project to check by hand. New Mesa releases show up through the release notes page (pages.yaml `mesa-relnotes`); Turnip builds for the phone through Banners-Turnip and AdrenoToolsDrivers."
       - "Checking by hand, 21 Dec 2026: the forge's public REST API (/api/v4/projects/mesa%2Fmesa/...) answered without a login for commits by path, merge requests with their commit lists and changes, work items and the wiki, and refused notes and discussions (401); its web pages stay closed to fetch tools. Keep such reads few. Read that day: !46687 merged 18 Dec; !47485 (mesh shaders on A8xx through the AQE) open since 15 Dec; !47572 (pipeline memory) and !47671 (indirect draws that read the draw index) open (chain-inbox MRD224)."
+      - "u_trace, the drivers' own GPU timeline (src/util/perf/u_trace.c): on 21 Dec 2026 main still ended and closed a device's trace output before waiting for the thread that writes it (invalid memory accesses with a .gz or %i file; measured on the host build, MRD246). Merge request 45077 (open) mends a different race, the close at exit; issue 10061 (open since 2023) is the nearest report. kit/turnip patch 0022 carries the fix and 45077's trace-file part: drop it when upstream has both."
     why: "A Turnip change for the Adreno 830 is a driver A/B arm. For Ocarina, Qualcomm's own driver stays first (Turnip was about 20% slower, FPS 03)."
 
   - id: banners-turnip
