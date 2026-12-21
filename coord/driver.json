@@ -1252,6 +1252,19 @@
    "updated": "2026-12-21T15:50Z"
   },
   {
+   "id": "speckle.fix5-history",
+   "kind": "run",
+   "status": "testing",
+   "owner": "owner",
+   "order": 1,
+   "title": "Fix try 5 (integer lighting-history replacement, folder in Download/F7) handed over 21 Dec ~17:30 (MRD295); waiting for the owner's run",
+   "evidence": [
+    "MRD294",
+    "MRD295"
+   ],
+   "expect": "The log shows the variant loaded (15,448 bytes); by eye the picture stops drifting back into flashes and confetti after it settles"
+  },
+  {
    "id": "speckle.fix4b-plainrefl",
    "kind": "run",
    "status": "failed",
