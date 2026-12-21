@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T07:41Z",
+ "updated": "2026-12-21T07:44Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1633,7 +1633,7 @@
    "switch": {
     "name": "TU_F7_LINE_SECONDS",
     "value": "10",
-    "build": "Turnip F7waits1 (patches 0001-0023; building). The timeline session adds MESA_GPU_TRACES=print_csv and TU_F7_TIMELINE_WINDOW=2/30, with no file name"
+    "build": "Turnip F7waits1 (patches 0001-0023; prerelease f7-turnip-v27.0.0-20261215-r2-F7waits1-run70, zip SHA-256 65831bf9…2fbc, checked, not run on the phone). The timeline session adds MESA_GPU_TRACES=print_csv and TU_F7_TIMELINE_WINDOW=2/30, with no file name"
    },
    "evidence": [
     "MRD245",
@@ -1644,11 +1644,12 @@
     "MRL131",
     "MRL132",
     "MRO66",
-    "MRO67"
+    "MRO67",
+    "MRD250"
    ],
    "expect": "Plain mesh-emulation phases: a full wait before most of the emulation's compute jobs or most of its draws, thousands a frame; arm E's batched phases clearly fewer. Wrong if fewer than one compute job in ten follows a wait in a plain phase (then the waits are not where the compute time goes). What one wait costs is not predicted",
-   "next": "07:41 UTC 21 Dec: the three patches are in kit/turnip and checked at the desk; the labelled build F7waits1 is running. Proposed to the fps and mods sessions: arm E and the sessions after it on this driver in place of F7cs2 (same pin, same pipeline cache), with TU_F7_LINE_SECONDS=10, and one late timeline session not judged on its rate. Nothing changes for the three sessions on runner f7.50. Early depth rejection and the render mode get no session now: all drawing is about a fifth of the stamped frame (MRL131)",
-   "updated": "2026-12-21T07:41Z"
+   "next": "07:41 UTC 21 Dec: the three patches are in kit/turnip and checked at the desk; the labelled build F7waits1 is running. Proposed to the fps and mods sessions: arm E and the sessions after it on this driver in place of F7cs2 (same pin, same pipeline cache), with TU_F7_LINE_SECONDS=10, and one late timeline session not judged on its rate. Nothing changes for the three sessions on runner f7.50. Early depth rejection and the render mode get no session now: all drawing is about a fifth of the stamped frame (MRL131) 07:44 UTC 21 Dec: F7waits1 is published and checked (MRD250); the fps, gpu, runner and mods sessions have the findings and my questions; it goes to the owner only with a run list that names it, which waits for the fps session's yes",
+   "updated": "2026-12-21T07:44Z"
   }
  ]
 }
