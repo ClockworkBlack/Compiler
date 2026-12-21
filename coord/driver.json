@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T05:29Z",
+ "updated": "2026-12-21T05:45Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -739,11 +739,12 @@
     "MRD137",
     "MRD138",
     "MRD184",
-    "MRD205"
+    "MRD205",
+    "MRL128"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read.",
-   "updated": "2026-12-21T03:31Z"
+   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read. 05:45 UTC: against the native mesh lead (pace.native-mesh) the fps session keeps arm E in its slot (runtime only, the fallback if the native test fails), holds arm F until the native test has run, and drops arm B to E's fallback (MRL128 (2)).",
+   "updated": "2026-12-21T05:45Z"
   },
   {
    "id": "other.frame-graph-run",
@@ -1433,11 +1434,12 @@
     "MRD219",
     "MRL124",
     "MRD220",
-    "MRD226"
+    "MRD226",
+    "MRD230"
    ],
    "expect": "The start line reads usable=4 with three no-ray files and nothing refused; \"shader replaced\" lines only for the two ray programs and the animation-graph one. In the second session the census points and pictures most likely stay as in the marker run; frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall or the dots calm: the first suspect is then the pass that accumulates the indirect light, which as a replacement reads its history word by a gather through a float declaration, a kind of access no probe has covered, and as a translation gets the view-class rule (MRD219, MRL124). The run also puts the 20 programs under the view-mismatch file for the first time (MRD212, MRD217)",
-   "next": "04:43 UTC 21 Dec: the run-sheet session's draft entry is written and checked here: against the marker entry it differs only by the folder variable, and its builds line carries the control zip's hash (draft list SHA-256 5fbacead…1a94, not with the owner). The runner confirms the lookup rule and the cost: the first start compiles the pipelines of the 20 programs that go back, once, with no re-translation (MRD220). The run has a mechanism behind it (MRL124) and keeps its place right after the three runs the owner holds. 04:56 UTC: the run-sheet session's newer draft (SHA-256 b2d89954…3b09) is checked too: no variable differs from the draft before it, this entry sits fourth in its run order, and the owner's list is unchanged. Its note on why the folder is not empty is being corrected: an empty folder would be safe (MRD217); the ray files stay so that only the 20 rendering replacements change. 05:25 UTC: the run sheet's text fixes are in (private commit be5c8431; the draft list's hash is unchanged); the history pass's hash goes into the info names of this entry and the matching-set one, as the runner confirmed room and that a replaced program's info line still prints the bound formats (MRD226 (7)).",
-   "updated": "2026-12-21T05:25Z"
+   "next": "04:43 UTC 21 Dec: the run-sheet session's draft entry is written and checked here: against the marker entry it differs only by the folder variable, and its builds line carries the control zip's hash (draft list SHA-256 5fbacead…1a94, not with the owner). The runner confirms the lookup rule and the cost: the first start compiles the pipelines of the 20 programs that go back, once, with no re-translation (MRD220). The run has a mechanism behind it (MRL124) and keeps its place right after the three runs the owner holds. 04:56 UTC: the run-sheet session's newer draft (SHA-256 b2d89954…3b09) is checked too: no variable differs from the draft before it, this entry sits fourth in its run order, and the owner's list is unchanged. Its note on why the folder is not empty is being corrected: an empty folder would be safe (MRD217); the ray files stay so that only the 20 rendering replacements change. 05:25 UTC: the run sheet's text fixes are in (private commit be5c8431; the draft list's hash is unchanged); the history pass's hash goes into the info names of this entry and the matching-set one, as the runner confirmed room and that a replaced program's info line still prints the bound formats (MRD226 (7)). 05:45 UTC: the draft with the history pass's hash in this entry's info names is checked (private commit 1fd473f6, SHA-256 d178cdbf…a21d): nothing else differs, and the owner's list is untouched (MRD230).",
+   "updated": "2026-12-21T05:45Z"
   },
   {
    "id": "pace.run-replacement-set",
@@ -1461,11 +1463,12 @@
     "MRL123",
     "MRD219",
     "MRL124",
-    "MRD220"
+    "MRD220",
+    "MRD230"
    ],
    "expect": "The start line reads 95 usable and nothing refused, and the three programs log \"shader replaced\". Their card times fall: the fps session, from its desk compile, expects 2 to 4 ms off the 9.2 ms they cost in a world frame; wrong if less than 1 ms comes off or a gather's time rises (MRD214). For colour, against the marker run phase for phase: little change expected, though two things change for the three at once, the code and the view-class rule, which a replaced program does not get (MRD217, MRL123). Read first: what the mask pass writes, since its replacement stores two 8-bit integer words through float declarations, a store no probe has covered (MRD219)",
-   "next": "04:43 UTC 21 Dec: the draft entry is written and checked here: against the marker entry only the folder variable differs, and its builds line carries the matching set's hash (277 files, SHA-256 f7889a1b…0b95, MRD218). A speed session first (MRL121), after the control run; arm E and everything after run on the same folder. Still open: whether the stand-in is on in it (decided when the stand-in run is read), and the probe of MRO64, which should be read before it. The zip stays private and goes to the owner directly, never into this repository. 04:56 UTC: the newer draft (SHA-256 b2d89954…3b09) is checked: this entry is unchanged and sits fifth, after the control. Its judge line is being corrected to say that the marker still marks a replaced program (MRD217).",
-   "updated": "2026-12-21T04:56Z"
+   "next": "04:43 UTC 21 Dec: the draft entry is written and checked here: against the marker entry only the folder variable differs, and its builds line carries the matching set's hash (277 files, SHA-256 f7889a1b…0b95, MRD218). A speed session first (MRL121), after the control run; arm E and everything after run on the same folder. Still open: whether the stand-in is on in it (decided when the stand-in run is read), and the probe of MRO64, which should be read before it. The zip stays private and goes to the owner directly, never into this repository. 04:56 UTC: the newer draft (SHA-256 b2d89954…3b09) is checked: this entry is unchanged and sits fifth, after the control. Its judge line is being corrected to say that the marker still marks a replaced program (MRD217). 05:45 UTC: the draft with the history pass's hash in this entry's info names is checked (private commit 1fd473f6, SHA-256 d178cdbf…a21d): nothing else differs, and the owner's list is untouched (MRD230).",
+   "updated": "2026-12-21T05:45Z"
   },
   {
    "id": "other.upstream-ahead",
@@ -1563,11 +1566,14 @@
     "MRL126",
     "MRO65",
     "MRD215",
-    "MRD227"
+    "MRD227",
+    "MRD228",
+    "MRD229",
+    "MRL128"
    ],
-   "expect": "With an F7 Turnip built on that branch the extension is offered on the phone, the runner logs that the host supports mesh shaders and drops its emulation, the scene is whole and the world frame gains a tenth to a quarter; the single-chunk cap is gone. Wrong if the extension is absent, the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "05:11 UTC 21 Dec: staged; the runner, fps and gpu sessions are asked whether the runner takes its native path by itself, what that path needs, how the arms E, F and B stand against it, and what is known of the helper core's firmware on this phone. No build yet: 8 of our 19 Turnip patches apply to the branch as they are, the rest need the Banners scripts replayed first. It waits behind the colour sittings and costs one warm-up session and one measured session. 05:29 UTC: the three sessions are asked (runner: its native path and what it needs; fps: the emulation's share and the arms; gpu: the helper core on this phone). First step written: Turnip F7 patch 0020 prints the kernel's answer in the start log (MRD227); it rides in arm E's driver zip, built once the gpu session has said whether it wants more read in that line.",
-   "updated": "2026-12-21T05:29Z"
+   "expect": "With an F7 Turnip built on that branch the extension is offered on the phone, the runner logs that the host supports mesh shaders and drops its emulation, the scene is whole and the world frame gains a tenth to a fifth, most likely near an eighth (about 3.0 to 3.4 fps from 2.9 at the marker run's spot); the single-chunk cap is gone. Wrong if the extension is absent, the GPU faults or hangs at the first mesh draw (the likely failure: the helper core's firmware), or the frame is no faster",
+   "next": "05:11 UTC 21 Dec: staged; the runner, fps and gpu sessions are asked whether the runner takes its native path by itself, what that path needs, how the arms E, F and B stand against it, and what is known of the helper core's firmware on this phone. No build yet: 8 of our 19 Turnip patches apply to the branch as they are, the rest need the Banners scripts replayed first. It waits behind the colour sittings and costs one warm-up session and one measured session. 05:29 UTC: the three sessions are asked (runner: its native path and what it needs; fps: the emulation's share and the arms; gpu: the helper core on this phone). First step written: Turnip F7 patch 0020 prints the kernel's answer in the start log (MRD227); it rides in arm E's driver zip, built once the gpu session has said whether it wants more read in that line. 05:45 UTC: gpu and fps have answered (MRD229, MRL128). gpu: nothing from the phone on the helper core; the likely failure is a fault or hang at the first mesh draw, so a short session of its own, the native path behind a switch that is off by default, and a self-test at start; it will review the build. fps: the share stands, the fair gain is a tenth to a fifth; arm E keeps its slot, F waits for this test, B leaves the plan. Patch 0020 now writes three lines, and the second gives the helper core's firmware version (MRD228); it is built as F7cs2 for arm E's session. Gates in order: those lines from the phone, the runner's answers (its native path, a log mark for native mesh draws, the self-test), the build and its review, then the owner's two sessions; none before the colour sittings.",
+   "updated": "2026-12-21T05:45Z"
   }
  ]
 }

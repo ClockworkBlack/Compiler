@@ -1,6 +1,6 @@
-From e05e407ff9990843c449a00ea8aaaf52e4d42701 Mon Sep 17 00:00:00 2001
+From ce96ef7673e239e2c7b37a520bf0656f8e134292 Mon Sep 17 00:00:00 2001
 From: F7 kit <f7kit@users.noreply.github.com>
-Date: Mon, 21 Dec 2026 05:30:00 +0000
+Date: Mon, 21 Dec 2026 05:40:00 +0000
 Subject: [PATCH] tu/kgsl: say once what the kernel reports of the GPU's helper
  core (F7 0020)
 
@@ -11,47 +11,96 @@ Galaxy S25 and S25+ kernel source answers it from the chip entry's feature
 list, which both Adreno 830 entries carry, and loads the core's firmware at
 the first start for such an entry; the Fold 7's own kernel is unread.
 
-Ask the property once a process when the device is loaded and write the
-answer to the session log (turnip-memory.log) with the chip ID, the
-on-chip memory and the ray-tracing property:
+Ask the kernel once a process, when the device is loaded, and write three
+lines to the session log (turnip-memory.log):
 
-  kernel says: chip 0x44050001, GMEM 12288 KiB, helper core (AQE,
-  property 0x30) on, ray tracing off (F7 0020: asked only, nothing
-  depends on the answers)
+  kernel says: chip 0x44050001, model "...", speed bin N, GMEM 12288 KiB
+  at 0x0, UCHE GMEM address 0x..., trap base 0x..., UBWC mode N, highest
+  bank bit N
+  kernel says: helper core (AQE, property 0x30) on, LPAC on, ray tracing
+  off, fast blend off, MALU not answered (errno 19); microcode versions:
+  first slot (SQE) 0x..., second slot (AQE) 0x...
+  kernel says: the properties it knows: 30: 0x8 0x9 ... 0x30 (F7 0020: all
+  read for the log only)
 
-"unknown to this kernel (errno N)" when the kernel refuses the property.
-Logging only: the driver reads two properties more at start and uses
-neither answer.
+The second microcode slot is the AQE firmware's version on generation 7 and
+8 kernels of this family (the first is the SQE's), each as the kernel
+derives it from the firmware file's header words; 0 where it loaded none.
+The third line is KGSL's own list of the properties it answers, which tells
+one KGSL from another at a glance. "not answered (errno N)" stands where
+the kernel refuses a property; Samsung's S25 source gives 19 (ENODEV) for
+one it does not know.
+
+Logging only: plain property reads at start, and the driver uses none of
+these answers.
 ---
- src/freedreno/vulkan/tu_knl_kgsl.cc | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ src/freedreno/vulkan/tu_knl_kgsl.cc | 146 ++++++++++++++++++++++++++++
+ 1 file changed, 146 insertions(+)
 
 diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
-index 041d3fcbc30..49389ac2b1f 100644
+index 041d3fcbc30..1d37b656236 100644
 --- a/src/freedreno/vulkan/tu_knl_kgsl.cc
 +++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
-@@ -2938,6 +2938,45 @@ tu_kgsl_get_malu(int fd)
+@@ -2938,6 +2938,151 @@ tu_kgsl_get_malu(int fd)
     return value;
  }
  
-+/* F7 (0020): a u32 property as the kernel answers it: 1 on, 0 off, -1 when the
-+ * kernel does not know the property (errno kept for the caller).
++/* F7 (0020): one property read into a zeroed buffer: 0 when the kernel
++ * answered, else its errno.
 + */
 +static int
-+tu_f7_kgsl_prop_state(int fd, unsigned int type)
++tu_f7_kgsl_prop(int fd, unsigned int type, void *value, size_t size)
 +{
-+   uint32_t value = 0;
-+   if (get_kgsl_prop(fd, type, &value, sizeof(value)))
-+      return -1;
-+   return value ? 1 : 0;
++   memset(value, 0, size);
++   errno = 0;
++   if (get_kgsl_prop(fd, type, value, size))
++      return errno ? errno : EIO;
++   return 0;
++}
++
++enum tu_f7_kgsl_form {
++   TU_F7_KGSL_FLAG,
++   TU_F7_KGSL_DEC,
++};
++
++/* F7 (0020): a 32-bit property as words: a yes/no one as "on" or "off", a
++ * count as a number, and "not answered (errno N)" where the kernel refuses it.
++ */
++static const char *
++tu_f7_kgsl_u32(int fd, unsigned int type, enum tu_f7_kgsl_form form, char *buf,
++               size_t len)
++{
++   uint32_t value;
++   int err = tu_f7_kgsl_prop(fd, type, &value, sizeof(value));
++   if (err)
++      snprintf(buf, len, "not answered (errno %d)", err);
++   else if (form == TU_F7_KGSL_FLAG)
++      snprintf(buf, len, "%s", value ? "on" : "off");
++   else
++      snprintf(buf, len, "%u", value);
++   return buf;
++}
++
++static const char *
++tu_f7_kgsl_u64(int fd, unsigned int type, char *buf, size_t len)
++{
++   uint64_t value;
++   int err = tu_f7_kgsl_prop(fd, type, &value, sizeof(value));
++   if (err)
++      snprintf(buf, len, "not answered (errno %d)", err);
++   else
++      snprintf(buf, len, "0x%llx", (unsigned long long) value);
++   return buf;
 +}
 +
 +/* F7 (0020): once a process, what the kernel says of the GPU, in the session
-+ * log: the chip, its on-chip memory and whether its helper core (the AQE) is
-+ * on. Upstream's mesh shaders run through that core and are offered only where
-+ * the kernel answers yes (Mesa !47485); a kernel of this family that answers
-+ * yes has loaded the core's firmware at its first start. Asking is a plain
-+ * property read and nothing in this driver depends on the answer.
++ * log, in three lines: the chip; its helper core (the AQE) with the other
++ * switches and the two microcode versions; and every property this kernel
++ * knows. Upstream's mesh shaders run through the AQE and are offered only
++ * where the kernel answers yes (Mesa !47485); a kernel of this family that
++ * answers yes has loaded the core's firmware at its first start, and keeps
++ * that firmware's version in its second microcode slot (the first holds the
++ * SQE's). All of it is plain property reads, for the log only.
 + */
 +static void
 +tu_f7_kgsl_say_device(int fd, const struct kgsl_devinfo *info)
@@ -60,23 +109,91 @@ index 041d3fcbc30..49389ac2b1f 100644
 +   if (p_atomic_xchg(&said, 1))
 +      return;
 +
-+   static const char *const state[] = { "unknown to this kernel", "off", "on" };
-+   int aqe = tu_f7_kgsl_prop_state(fd, KGSL_PROP_IS_AQE_ENABLED);
-+   char aqe_errno[24] = "";
-+   if (aqe < 0)
-+      snprintf(aqe_errno, sizeof(aqe_errno), " (errno %d)", errno);
-+   int rt = tu_f7_kgsl_prop_state(fd, KGSL_PROP_IS_RAYTRACING_ENABLED);
-+   tu_f7_mem_log("kernel says: chip 0x%08x, GMEM %u KiB, helper core (AQE, property "
-+                 "0x%x) %s%s, ray tracing %s (F7 0020: asked only, nothing depends "
-+                 "on the answers)",
-+                 info->chip_id, (unsigned) (info->gmem_sizebytes / 1024),
-+                 KGSL_PROP_IS_AQE_ENABLED, state[aqe + 1], aqe_errno, state[rt + 1]);
++   char w[5][40];
++   int err;
++
++   /* The model as the kernel names it, kept to plain characters. */
++   struct kgsl_gpu_model model;
++   char name[sizeof(model.gpu_model) + 32];
++   err = tu_f7_kgsl_prop(fd, KGSL_PROP_GPU_MODEL, &model, sizeof(model));
++   if (err) {
++      snprintf(name, sizeof(name), "not answered (errno %d)", err);
++   } else {
++      size_t n = 0;
++      name[n++] = '"';
++      for (size_t i = 0; i < sizeof(model.gpu_model) - 1 && model.gpu_model[i]; i++) {
++         char c = model.gpu_model[i];
++         name[n++] = (c >= 0x20 && c < 0x7f && c != '"') ? c : '?';
++      }
++      name[n++] = '"';
++      name[n] = 0;
++   }
++
++   tu_f7_mem_log("kernel says: chip 0x%08x, model %s, speed bin %s, GMEM %u KiB at "
++                 "0x%lx, UCHE GMEM address %s, trap base %s, UBWC mode %s, highest "
++                 "bank bit %s",
++                 info->chip_id, name,
++                 tu_f7_kgsl_u32(fd, KGSL_PROP_SPEED_BIN, TU_F7_KGSL_DEC, w[0], sizeof(w[0])),
++                 (unsigned) (info->gmem_sizebytes / 1024),
++                 (unsigned long) info->gmem_gpubaseaddr,
++                 tu_f7_kgsl_u64(fd, KGSL_PROP_UCHE_GMEM_VADDR, w[1], sizeof(w[1])),
++                 tu_f7_kgsl_u64(fd, KGSL_PROP_UCHE_TRAP_BASE, w[2], sizeof(w[2])),
++                 tu_f7_kgsl_u32(fd, KGSL_PROP_UBWC_MODE, TU_F7_KGSL_DEC, w[3], sizeof(w[3])),
++                 tu_f7_kgsl_u32(fd, KGSL_PROP_HIGHEST_BANK_BIT, TU_F7_KGSL_DEC, w[4], sizeof(w[4])));
++
++   struct kgsl_ucode_version ucode;
++   char fw[96];
++   err = tu_f7_kgsl_prop(fd, KGSL_PROP_UCODE_VERSION, &ucode, sizeof(ucode));
++   if (err)
++      snprintf(fw, sizeof(fw), "not answered (errno %d)", err);
++   else
++      snprintf(fw, sizeof(fw), "first slot (SQE) 0x%08x, second slot (AQE) 0x%08x",
++               ucode.pfp, ucode.pm4);
++
++   tu_f7_mem_log("kernel says: helper core (AQE, property 0x%x) %s, LPAC %s, ray "
++                 "tracing %s, fast blend %s, MALU %s; microcode versions: %s",
++                 KGSL_PROP_IS_AQE_ENABLED,
++                 tu_f7_kgsl_u32(fd, KGSL_PROP_IS_AQE_ENABLED, TU_F7_KGSL_FLAG, w[0], sizeof(w[0])),
++                 tu_f7_kgsl_u32(fd, KGSL_PROP_IS_LPAC_ENABLED, TU_F7_KGSL_FLAG, w[1], sizeof(w[1])),
++                 tu_f7_kgsl_u32(fd, KGSL_PROP_IS_RAYTRACING_ENABLED, TU_F7_KGSL_FLAG, w[2], sizeof(w[2])),
++                 tu_f7_kgsl_u32(fd, KGSL_PROP_IS_FASTBLEND_ENABLED, TU_F7_KGSL_FLAG, w[3], sizeof(w[3])),
++                 tu_f7_kgsl_u32(fd, KGSL_PROP_IS_MALU_ENABLED, TU_F7_KGSL_FLAG, w[4], sizeof(w[4])),
++                 fw);
++
++   /* Every property this kernel knows: which KGSL it is, at a glance. */
++   uint32_t ids[96];
++   memset(ids, 0, sizeof(ids));
++   struct kgsl_capabilities_properties props = {
++      .list = (uint64_t) (uintptr_t) ids,
++      .count = ARRAY_SIZE(ids),
++   };
++   struct kgsl_capabilities caps = {
++      .data = (uint64_t) (uintptr_t) &props,
++      .size = sizeof(props),
++      .querytype = KGSL_QUERY_CAPS_PROPERTIES,
++   };
++   char known[720];
++   errno = 0;
++   if (get_kgsl_prop(fd, KGSL_PROP_QUERY_CAPABILITIES, &caps, sizeof(caps))) {
++      snprintf(known, sizeof(known), "not answered (errno %d)", errno ? errno : EIO);
++   } else {
++      uint32_t count = MIN2(props.count, (uint32_t) ARRAY_SIZE(ids));
++      uint32_t i = 0;
++      int n = snprintf(known, sizeof(known), "%u%s:", props.count,
++                       props.count >= ARRAY_SIZE(ids) ? " or more" : "");
++      for (; i < count && n + 16 < (int) sizeof(known); i++)
++         n += snprintf(known + n, sizeof(known) - n, " 0x%x", ids[i]);
++      if (i < count)
++         snprintf(known + n, sizeof(known) - n, " ...");
++   }
++   tu_f7_mem_log("kernel says: the properties it knows: %s (F7 0020: all read for "
++                 "the log only)", known);
 +}
 +
  VkResult
  tu_knl_kgsl_load(struct tu_instance *instance, int fd)
  {
-@@ -3020,6 +3059,7 @@ tu_knl_kgsl_load(struct tu_instance *instance, int fd)
+@@ -3020,6 +3165,7 @@ tu_knl_kgsl_load(struct tu_instance *instance, int fd)
  
     device->has_raytracing = tu_kgsl_get_raytracing(fd);
     device->has_malu = tu_kgsl_get_malu(fd);
