@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T03:40Z",
+ "updated": "2026-12-21T03:50Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -273,18 +273,18 @@
    "kind": "fix",
    "status": "ready",
    "owner": "runner",
-   "title": "Spills: a per-program switch for a one-compare zero test in the exact console multiply, and the plain product for a finite non-zero constant factor (runner draft 0150, private workbench); for the build after f7.55's held one, sharing its warm-up",
+   "title": "Spills: a per-program switch for a one-compare zero test in the exact console multiply, and the plain product for a finite non-zero constant factor (runner draft 0150, private workbench), rebased on f7.55 with no warm-up: only the named programs translate again",
    "switch": {
     "name": "LARP_F7_MUL_FORM",
     "value": "the 11 programs in the private workbench's fix table (row 12)",
-    "build": "runner draft 0150 on f7.54, not yet merged"
+    "build": "runner draft 0150 on f7.55, not yet merged"
    },
    "evidence": [
     "PMD38"
    ],
    "expect": "Desk (host F7 Turnip): the 16 spilling world programs' private-memory stores 4,174 -> 3,729 (-10.7 %). On the phone: the named programs' card ms fall on a cool A/B with the switch against without, the colour census unchanged; wrong if card ms do not move (then their spills are not what limits them)",
-   "updated": "2026-12-21T03:40Z",
-   "next": "runner: merge 0150-0152 into the build after f7.55; driver: one cool session with the list against one without"
+   "updated": "2026-12-21T03:50Z",
+   "next": "runner: merge 0150-0152 onto f7.55 (no warm-up); driver: one cool session with the list against one without"
   },
   {
    "id": "pace.fast-maths-check",
@@ -307,14 +307,14 @@
    "switch": {
     "name": "LARP_F7_MAKE_AHEAD",
     "value": "the 64 programs of the first-use list (private workbench, make-ahead.txt)",
-    "build": "runner draft 0152 on f7.54, not yet merged"
+    "build": "runner draft 0152 on f7.55, not yet merged"
    },
    "evidence": [
     "PMD37",
     "PMD38"
    ],
    "expect": "The start hold grows by a few seconds; the per-program first-use stall and drop lines vanish for the named programs, and the line for one still being made at its first use stays rare; memory rises by under 100 MB. Wrong if the stall lines stay (then the title creates them only just before their first use, and they need making from the cache's list instead)",
-   "updated": "2026-12-21T03:40Z",
+   "updated": "2026-12-21T03:50Z",
    "next": "after f7.54's colour session reads the cache check: merge, then one session with the value against the one before"
   },
   {
