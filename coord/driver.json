@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T00:36Z",
+ "updated": "2026-12-21T00:42Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1019,11 +1019,12 @@
     "MRD171",
     "MRD173",
     "MRL107",
-    "MRO49"
+    "MRO49",
+    "MRD184"
    ],
    "expect": "In the world's `cs at rest` lines (F7 Turnip patch 0019) most of what the streams keep was used by the last recording and few streams are light four resets running, because a command buffer lived two to three recordings: the growth is then work held by about 2,600 command buffers, and the lever is a shared store of spare stream buffers or a higher VKD3D_F7_CMD_RECYCLE, not a trim. Wrong if most of the kept megabytes are unused at several resets running: then TU_F7_CS_TRIM=4 on the same driver should hold the total near 124 MB instead of 408 MB at 232 s",
-   "updated": "2026-12-21T00:15Z",
-   "next": "Half right as first written (MRD167): the phone's driver already carries Droid-Deck's trim, which only frees a stream left unused (MRD170). Patch 0019 counts what the streams keep and use, and trims a lightly used one only with TU_F7_CS_TRIM=N. Published as F7cs1 (prerelease f7-turnip-v27.0.0-20261215-r2-F7cs1-run65, zip 2,698,245 bytes, SHA-256 4a36cba5…26fd, checked; same pinned build ID, so the saved pipelines stay). Not for the marker run, which stays on F7passes1; it goes on the session after (the fps session's arm E, judged within the session by phases, so a driver change between sessions does not spoil it). Also seen: about 1,000 stream buffers made and freed a second, from command buffers being made and destroyed under the two count caps (MRD171)"
+   "updated": "2026-12-21T00:42Z",
+   "next": "F7cs1 goes on the fps session's first mesh-arm session (arm E), agreed by fps (MRD184): read the 'cs at rest' lines there and the per-shader 'subgroup N lanes' field. Half right as first written (MRD167): the phone's driver already carries Droid-Deck's trim, which only frees a stream left unused (MRD170). Patch 0019 counts what the streams keep and use, and trims a lightly used one only with TU_F7_CS_TRIM=N. Published as F7cs1 (prerelease f7-turnip-v27.0.0-20261215-r2-F7cs1-run65, zip 2,698,245 bytes, SHA-256 4a36cba5…26fd, checked; same pinned build ID, so the saved pipelines stay). Not for the marker run, which stays on F7passes1; it goes on the session after (the fps session's arm E, judged within the session by phases, so a driver change between sessions does not spoil it). Also seen: about 1,000 stream buffers made and freed a second, from command buffers being made and destroyed under the two count caps (MRD171)"
   },
   {
    "id": "speckle.e5-cast-path",
@@ -1126,30 +1127,32 @@
     "MRO50",
     "MRD176",
     "MRL111",
-    "MRD177"
+    "MRD177",
+    "MRD183"
    ],
    "expect": "The cast probe's three lines read exact on every read. Marker texels before the haze pass are 0 if every texel is redrawn each frame; texels left, magenta in the mark phases' pictures, are the part no pass writes. The temporal resolve's output is no brighter than its inputs unless that pass makes the spikes. Wrong reads at the probe would name the driver's decode of the cast view as the cause of the single-colour patches, and the e5-copy run follows",
-   "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177)",
-   "updated": "2026-12-21T00:12Z"
+   "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177) The owner's run list was replaced at 00:41 UTC by the one at Codebreakers 61f02890 (SHA-256 c1500a25…ff4c): the marker entry is the same in effect (it now also sets TU_DEBUG to the value the container already had)",
+   "updated": "2026-12-21T00:42Z"
   },
   {
    "id": "speckle.run-fault-switches",
    "kind": "run",
-   "status": "open",
+   "status": "ready",
    "owner": "owner",
    "order": 2,
-   "title": "One session of the marker entry with compression off and all caches flushed (TU_DEBUG noubwc and flushall added, nothing else changed: runner f7.50, Turnip F7passes1), after the marker run, from a cool start. The chain's ladder against a seen fault (S12.8) was never walked for the colour fault: every stored run had TU_DEBUG=noconform,nolrz. Both names are ticks in the app, need no build and leave the saved pipelines and the runner's warm start alone",
+   "title": "One session of the run sheet's entry \"Run: compression off, caches flushed (after the marker run)\": the marker entry with TU_DEBUG=noconform,nolrz,noubwc,flushall and nothing else changed (runner f7.50, Turnip F7passes1), after the marker run, from a cool start, at the same spot. The chain's ladder against a seen fault (S12.8) was never walked for the colour fault: every stored run had TU_DEBUG=noconform,nolrz. No build; the saved pipelines and the runner's warm start stay",
    "evidence": [
     "MRD181",
     "MRL113",
     "MRO52",
     "MRD180",
     "MRD126",
-    "MRD164"
+    "MRD164",
+    "MRD183"
    ],
    "expect": "The same counts of over-bright texels at the haze pass and the same patches, at a somewhat lower frame rate: the fault fits the title's own arithmetic (MRL111) and a compression fault comes as blocks. That closes both classes on this driver. If the patches or the counts go: one more session with noubwc alone splits them; flushall then points at a missed barrier, noubwc at the driver's compression",
-   "next": "Asked of the mods session: carry TU_DEBUG in every entry of the run sheet (noconform,nolrz) and add a draft entry that extends marker with TU_DEBUG=noconform,nolrz,noubwc,flushall, so a pick always sets it. Until that sheet exists the two names are ticked by hand in Edit container › Environment and unticked afterwards. Ready once the marker run is uploaded; no rate verdict from it",
-   "updated": "2026-12-21T00:36Z"
+   "next": "Handed to the owner at 00:41 UTC 21 Dec as a pick in the new run list (Codebreakers 61f02890, f7-runs.json SHA-256 c1500a25…ff4c, checked here), offered as an optional second session of the same sitting. Read in its upload: the session record's TU_DEBUG line first, then the census counts of over-bright texels at the haze pass and the plain-phase pictures against the marker run's. No rate verdict from it",
+   "updated": "2026-12-21T00:42Z"
   }
  ]
 }
