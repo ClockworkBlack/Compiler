@@ -1,16 +1,69 @@
-From 3da79268c324b2ae210db4942c3606937018a8c8 Mon Sep 17 00:00:00 2001
+From 262a3f982e3e0e178df83356aeb01948f2a95bc0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Mon, 21 Dec 2026 19:44:25 +0000
+Date: Mon, 21 Dec 2026 19:51:35 +0000
 Subject: [PATCH] f7.58: a released streamed piece's space waits three frames
  before the submissions started then, and a refill's copy waits for the work
- already sent (LARP_F7_PIECE_REST, LARP_F7_FILL_WAIT)
+ already sent (LARP_F7_PIECE_REST, LARP_F7_FILL_WAIT); LARP_F7_MESH_CUT=0
+ takes the mesh cut counter's read-backs out of the title's lists
 
 ---
+ crates/larp-gpu/src/f7meshcut.rs         |  33 ++-
  crates/larp-gpu/src/host.rs              |  33 +++
- crates/larp-gpu/src/pieces.rs            | 290 ++++++++++++++++++++++-
- crates/larp-gpu/src/pipeline/manifest.rs |   3 +
- 3 files changed, 320 insertions(+), 6 deletions(-)
+ crates/larp-gpu/src/pieces.rs            | 349 ++++++++++++++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ 4 files changed, 412 insertions(+), 7 deletions(-)
 
+diff --git a/crates/larp-gpu/src/f7meshcut.rs b/crates/larp-gpu/src/f7meshcut.rs
+index 875bbd5..fd70c0d 100644
+--- a/crates/larp-gpu/src/f7meshcut.rs
++++ b/crates/larp-gpu/src/f7meshcut.rs
+@@ -83,6 +83,37 @@ pub(crate) fn tick() {
+     DUE.store(true, Relaxed);
+ }
+ 
++/// F7 (f7.58): `LARP_F7_MESH_CUT=0` takes no reading: no copy and no barrier of the counter's
++/// goes into a title list, as before f7.57. The prep programs still count into the buffer, which
++/// changes nothing they dispatch or draw, and the buffer's state still rides in the barriers a
++/// site issues anyway. On without it.
++pub(crate) fn reading_on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = reading_on_for(std::env::var("LARP_F7_MESH_CUT").ok().as_deref());
++        if !on {
++            tracing::info!(
++                "mesh emulation: LARP_F7_MESH_CUT=0: the groups past the cap are not read back or said; no copy or \
++                 barrier of the counter's goes into the title's lists (f7.58)"
++            );
++        }
++        on
++    })
++}
++
++/// Off only for `0` (or `off`, `false`, `no`).
++fn reading_on_for(value: Option<&str>) -> bool {
++    !matches!(value.map(|v| v.trim().to_ascii_lowercase()).as_deref(), Some("0" | "off" | "false" | "no"))
++}
++
++#[test]
++fn f758_mesh_cut_reading_is_on_unless_off() {
++    assert!(reading_on_for(None));
++    assert!(reading_on_for(Some("1")));
++    assert!(!reading_on_for(Some("0")));
++    assert!(!reading_on_for(Some(" Off")));
++}
++
+ /// When the last reading was taken, in milliseconds since [`START`].
+ static LAST_MS: AtomicU64 = AtomicU64::new(0);
+ 
+@@ -104,7 +135,7 @@ fn due() -> bool {
+ /// when a reading is due and none is in the air, the counts copied to the read-back buffer between
+ /// a barrier to COPY_SOURCE and one back, and read once the list has run.
+ pub(crate) fn read(list: &crate::host::HostList, counts: &ID3D12Resource) {
+-    if !due() || BUSY.swap(true, Acquire) {
++    if !reading_on() || !due() || BUSY.swap(true, Acquire) {
+         return;
+     }
+     let Some(back) = BACK.get_or_init(|| BackBuffer(crate::f7programs::back_buffer_of(pure::READ_BYTES))).0.clone() else {
 diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
 index 8a82ef2..563f170 100644
 --- a/crates/larp-gpu/src/host.rs
@@ -68,10 +121,31 @@ index 8a82ef2..563f170 100644
      /// graphics queue has applied the signalled tile changes to the pieces'
      /// buffers: a wait on the copy queue for the mappings' fence,
 diff --git a/crates/larp-gpu/src/pieces.rs b/crates/larp-gpu/src/pieces.rs
-index 897cae8..d92d970 100644
+index 897cae8..9a759a3 100644
 --- a/crates/larp-gpu/src/pieces.rs
 +++ b/crates/larp-gpu/src/pieces.rs
-@@ -297,6 +297,13 @@ struct State {
+@@ -268,6 +268,20 @@ struct Buffer {
+     sparse: Option<Arc<crate::sparse::Sparse>>,
+ }
+ 
++/// F7 (f7.58 rest): a released space in [`State::waiting`].
++struct Held {
++    /// The submit thread's frame at the release.
++    frame: u64,
++    /// The submissions started at the release: the old rule's stamp.
++    old: u64,
++    rest: Rest,
++    bytes: u64,
++    /// Once the old rule would have freed it (its stamp finished): whether
++    /// that was inside [`REST_WINDOW`] frames of the release, while a list
++    /// the title recorded before the release could still be unsent.
++    window: Option<bool>,
++}
++
+ /// What waits for the submissions started at a release to finish.
+ enum Rest {
+     /// Units of a large buffer, with the chunks the piece held: a list
+@@ -297,6 +311,16 @@ struct State {
      /// A buffer object's piece.
      by_object: HashMap<usize, u64>,
      resting: VecDeque<(u64, Rest)>,
@@ -79,13 +153,16 @@ index 897cae8..d92d970 100644
 +    /// to begin before they join [`State::resting`]: the frame of the
 +    /// release, the submission started then (the old rule's stamp), the
 +    /// space and its bytes.
-+    waiting: VecDeque<(u64, u64, Rest, u64)>,
++    waiting: VecDeque<Held>,
++    /// How many of [`State::waiting`]'s first entries the old rule would
++    /// already have freed (their [`Held::window`] is said).
++    judged: usize,
 +    /// F7 (f7.58 fill wait): [`State::copies`] holds a refill's bytes.
 +    fill: bool,
      /// Copies waiting for the next submission, and their bytes.
      copies: Vec<crate::host::CopyUp>,
      bytes: u64,
-@@ -374,6 +381,25 @@ impl State {
+@@ -374,6 +398,38 @@ impl State {
  
      /// What waited for submissions that have now finished is free again.
      fn settle(&mut self) {
@@ -96,22 +173,35 @@ index 897cae8..d92d970 100644
 +            let frames = rest_frames();
 +            let now = crate::frame::current();
 +            let (started, finished) = crate::host::submissions();
-+            while let Some(&(frame, old, _, _)) = self.waiting.front() {
++            // The old rule's moment: the first look at which the stamp of
++            // the release has finished. Stamps rise along the queue.
++            while let Some(h) = self.waiting.get_mut(self.judged) {
++                if h.old > finished {
++                    break;
++                }
++                h.window = Some(in_window(h.frame, now));
++                self.judged += 1;
++            }
++            while let Some(h) = self.waiting.front() {
 +                let over = self.waiting.len() > REST_LIMIT || REST[R_BYTES].load(Relaxed) > REST_MOST_BYTES;
-+                let waited = rest_over(frame, frames, now);
++                let waited = rest_over(h.frame, frames, now);
 +                if !over && !waited {
 +                    break;
 +                }
-+                let Some((_, _, rest, bytes)) = self.waiting.pop_front() else { break };
-+                rest_note_moved(bytes, old <= finished, !waited);
-+                self.resting.push_back((started, rest));
++                let Some(h) = self.waiting.pop_front() else { break };
++                self.judged = self.judged.saturating_sub(1);
++                // Not yet freed by the old rule after its frames: the old
++                // rule frees it later still, outside the window.
++                let window = h.window.or((waited && frames >= REST_WINDOW).then_some(false));
++                rest_note_moved(h.bytes, window, !waited);
++                self.resting.push_back((started, h.rest));
 +            }
 +        }
 +        rest_line();
          let finished = crate::host::submissions().1;
          while self.resting.front().is_some_and(|r| r.0 <= finished) {
              let Some((_, rest)) = self.resting.pop_front() else { break };
-@@ -530,7 +556,8 @@ impl State {
+@@ -530,7 +586,8 @@ impl State {
      }
  
      /// The piece at `address` is released: its space rests until the
@@ -121,7 +211,7 @@ index 897cae8..d92d970 100644
      /// of the views the title made of it end
      /// (`crate::descriptor::stage::left`).
      fn release(&mut self, address: u64) {
-@@ -556,7 +583,20 @@ impl State {
+@@ -556,7 +613,20 @@ impl State {
          let started = crate::host::submissions().0;
          let own = self.buffers.get(&p.slot).is_some_and(|b| b.free.is_none());
          let rest = if own { Rest::Own(p.slot) } else { Rest::Units(p.slot, (p.offset / UNIT) as u32, (p.len / UNIT) as u32, p.span) };
@@ -138,12 +228,12 @@ index 897cae8..d92d970 100644
 +                Rest::Units(_, _, n, _) => u64::from(*n) * UNIT,
 +            };
 +            rest_note_held(bytes);
-+            self.waiting.push_back((crate::frame::current(), started, rest, bytes));
++            self.waiting.push_back(Held { frame: crate::frame::current(), old: started, rest, bytes, window: None });
 +        }
      }
  
      /// `len` bytes of upload memory, cut from the current upload buffer, or
-@@ -681,6 +721,195 @@ fn said_once(once: &'static std::sync::Once, text: &'static str) {
+@@ -681,6 +751,215 @@ fn said_once(once: &'static std::sync::Once, text: &'static str) {
      once.call_once(|| tracing::warn!("{text}"));
  }
  
@@ -204,10 +294,23 @@ index 897cae8..d92d970 100644
 +
 +/// Seconds from the first piece made or released to the first rest line.
 +const REST_FIRST_LINE_S: u64 = 20;
++/// Seconds between rest lines after the first.
++const REST_LINE_EVERY_S: u64 = 30;
 +
 +/// Whether the rest line is due at `secs`, the next being due at `next`.
 +fn rest_line_due(secs: u64, next: u64) -> bool {
 +    secs >= next
++}
++
++/// Frames after a release during which a list the title recorded before
++/// it may still be unsent (`crate::slotfree`'s count: the submit thread's
++/// frames rise by three before every such list is submitted).
++const REST_WINDOW: u64 = 3;
++
++/// Whether the old rule freeing a space released at frame `frame` at
++/// frame `now` was inside [`REST_WINDOW`].
++fn in_window(frame: u64, now: u64) -> bool {
++    now < frame.saturating_add(REST_WINDOW)
 +}
 +
 +/// Whether a space released at `frame` has waited its `frames` when the
@@ -221,7 +324,7 @@ index 897cae8..d92d970 100644
 +/// the old rule (the submissions started at the release had already
 +/// finished), pushed on early (over [`REST_LIMIT`]); fills whose copies
 +/// waited for the card's earlier work, and copy waits made for them.
-+static REST: [AtomicU64; 9] = [const { AtomicU64::new(0) }; 9];
++static REST: [AtomicU64; 10] = [const { AtomicU64::new(0) }; 10];
 +const R_COUNT: usize = 0;
 +const R_BYTES: usize = 1;
 +const R_MOST: usize = 2;
@@ -231,6 +334,7 @@ index 897cae8..d92d970 100644
 +const R_EARLY: usize = 6;
 +const R_FILLS: usize = 7;
 +const R_WAITS: usize = 8;
++const R_UNJUDGED: usize = 9;
 +
 +fn rest_note_held(bytes: u64) {
 +    REST[R_COUNT].fetch_add(1, Relaxed);
@@ -239,40 +343,46 @@ index 897cae8..d92d970 100644
 +    REST[R_IN].fetch_add(1, Relaxed);
 +}
 +
-+fn rest_note_moved(bytes: u64, past_old: bool, early: bool) {
++fn rest_note_moved(bytes: u64, window: Option<bool>, early: bool) {
 +    REST[R_COUNT].fetch_sub(1, Relaxed);
 +    let _ = REST[R_BYTES].fetch_update(Relaxed, Relaxed, |b| Some(b.saturating_sub(bytes)));
 +    REST[R_OUT].fetch_add(1, Relaxed);
-+    if past_old {
-+        REST[R_PAST_OLD].fetch_add(1, Relaxed);
++    match window {
++        Some(true) => {
++            REST[R_PAST_OLD].fetch_add(1, Relaxed);
++        }
++        Some(false) => {}
++        None => {
++            REST[R_UNJUDGED].fetch_add(1, Relaxed);
++        }
 +    }
 +    if early {
 +        REST[R_EARLY].fetch_add(1, Relaxed);
 +    }
 +}
 +
-+/// 20 s after the first piece is made or released, then once a minute,
++/// 20 s after the first piece is made or released, then every 30 s,
 +/// while anything moved: what the rest held and did.
 +fn rest_line() {
 +    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
 +    static NEXT: AtomicU64 = AtomicU64::new(REST_FIRST_LINE_S);
 +    let secs = START.get_or_init(std::time::Instant::now).elapsed().as_secs();
 +    let next = NEXT.load(Relaxed);
-+    if !rest_line_due(secs, next) || NEXT.compare_exchange(next, secs + 60, Relaxed, Relaxed).is_err() {
++    if !rest_line_due(secs, next) || NEXT.compare_exchange(next, secs + REST_LINE_EVERY_S, Relaxed, Relaxed).is_err() {
 +        return;
 +    }
 +    let swap = |i: usize| REST[i].swap(0, Relaxed);
-+    let (released, moved, past_old, early, fills, waits) =
-+        (swap(R_IN), swap(R_OUT), swap(R_PAST_OLD), swap(R_EARLY), swap(R_FILLS), swap(R_WAITS));
++    let (released, moved, inside, early, fills, waits, unjudged) =
++        (swap(R_IN), swap(R_OUT), swap(R_PAST_OLD), swap(R_EARLY), swap(R_FILLS), swap(R_WAITS), swap(R_UNJUDGED));
 +    if released == 0 && moved == 0 && fills == 0 {
 +        return;
 +    }
 +    let mb = |b: u64| b as f64 / (1u64 << 20) as f64;
 +    tracing::info!(
 +        "pieces (f7.58 rest, LARP_F7_PIECE_REST={} LARP_F7_FILL_WAIT={}): since the last line {released} spaces \
-+         released, {moved} moved on; of those {past_old} were held past the old rule (the submissions started at \
-+         their release had finished: the old rule would have let another piece take them then), {early} pushed on \
-+         early (over {REST_LIMIT} spaces or {} MB waiting); waiting now {} ({:.1} MB), most {:.1} MB; submissions whose \
++         released, {moved} moved on; of those, freed by the old rule inside {REST_WINDOW} frames of their release, \
++         while a list the title recorded before the release could still be unsent (another piece could have taken \
++         the space and that list drawn from its bytes) {inside}, not judged {unjudged}; {early} pushed on early (over {REST_LIMIT} spaces or {} MB waiting); waiting now {} ({:.1} MB), most {:.1} MB; submissions whose \
 +         copies held a refill {fills}, of those that made the copy queue wait for the card's earlier work {waits}",
 +        rest_frames(),
 +        u8::from(fill_wait()),
@@ -339,7 +449,7 @@ index 897cae8..d92d970 100644
  /// The title creates buffer object `object` (its vtable `vtable`, bind
  /// `bind`) over `len` bytes of memory at `system` (`gbuf_create_resource`,
  /// replaced by the front end). Memory in the arena gets a piece: its
-@@ -813,7 +1042,7 @@ pub fn make(object: usize, vtable: usize, system: usize, len: usize, bind: u16)
+@@ -813,7 +1092,7 @@ pub fn make(object: usize, vtable: usize, system: usize, len: usize, bind: u16)
      add(MADE + kind as usize, 1);
      #[cfg(feature = "diagnostics")]
      made_bind(bind, kind, vtable);
@@ -348,7 +458,7 @@ index 897cae8..d92d970 100644
      add(MADE_BYTES, len as u64);
      #[cfg(feature = "diagnostics")]
      add(MADE_US, began.elapsed().as_micros() as u64);
-@@ -857,7 +1086,7 @@ pub fn ended(object: usize, system: usize) {
+@@ -857,7 +1136,7 @@ pub fn ended(object: usize, system: usize) {
  /// `len` bytes of the system copy at `system` go up to `at` bytes into the
  /// piece `id` at `address`, queued for the next submission; dropped if the
  /// piece is gone by then.
@@ -357,7 +467,7 @@ index 897cae8..d92d970 100644
      if len == 0 {
          return;
      }
-@@ -882,6 +1111,9 @@ fn go_up(address: u64, id: u64, system: usize, len: usize, at: u64) {
+@@ -882,6 +1161,9 @@ fn go_up(address: u64, id: u64, system: usize, len: usize, at: u64) {
          return;
      };
      let (to, offset_in) = to;
@@ -367,7 +477,7 @@ index 897cae8..d92d970 100644
      s.copies.push(crate::host::CopyUp {
          class: crate::host::CopyClass::Pieces,
          to,
-@@ -925,6 +1157,8 @@ pub(crate) fn take() -> Vec<crate::host::CopyUp> {
+@@ -925,6 +1207,8 @@ pub(crate) fn take() -> Vec<crate::host::CopyUp> {
      let Some(s) = g.as_mut() else { return Vec::new() };
      s.settle();
      let copies = std::mem::take(&mut s.copies);
@@ -376,7 +486,7 @@ index 897cae8..d92d970 100644
      let had = s.bytes;
      s.bytes = 0;
      drop(g);
-@@ -972,8 +1206,11 @@ pub(crate) fn filled(system: usize, len: usize) {
+@@ -972,8 +1256,11 @@ pub(crate) fn filled(system: usize, len: usize) {
      if found.is_empty() {
          add(FILLS_NO_PIECE, 1);
      }
@@ -389,7 +499,7 @@ index 897cae8..d92d970 100644
          add(FILLS, 1);
          add(FILL_BYTES, n as u64);
      }
-@@ -1500,7 +1737,7 @@ pub(crate) fn report(frames: f64) {
+@@ -1500,7 +1787,7 @@ pub(crate) fn report(frames: f64) {
              s.pieces.values().map(|p| p.len).sum::<u64>(),
              s.buffers.values().filter(|b| b.free.is_some()).count(),
              s.buffers.values().filter(|b| b.free.is_none()).count(),
@@ -398,7 +508,7 @@ index 897cae8..d92d970 100644
              s.bytes,
          )
      });
-@@ -1658,3 +1895,44 @@ pub(crate) fn report(frames: f64) {
+@@ -1658,3 +1945,53 @@ pub(crate) fn report(frames: f64) {
          }
      }
  }
@@ -439,21 +549,31 @@ index 897cae8..d92d970 100644
 +    assert!(!rest_line_due(0, REST_FIRST_LINE_S));
 +    assert!(!rest_line_due(19, REST_FIRST_LINE_S));
 +    assert!(rest_line_due(20, REST_FIRST_LINE_S));
-+    // After a line at 20 s the next is due at 80 s.
-+    assert!(!rest_line_due(79, 20 + 60));
-+    assert!(rest_line_due(80, 20 + 60));
++    // After a line at 20 s the next is due at 50 s.
++    assert!(!rest_line_due(49, 20 + REST_LINE_EVERY_S));
++    assert!(rest_line_due(50, 20 + REST_LINE_EVERY_S));
++}
++
++#[test]
++fn piece_rest_window_is_three_frames() {
++    // Released at frame 10: the old rule freeing it at 10, 11 or 12 is inside.
++    assert!(in_window(10, 10));
++    assert!(in_window(10, 12));
++    assert!(!in_window(10, 13));
++    assert!(!in_window(u64::MAX, u64::MAX));
 +}
 diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
-index 5f8774b..9f5c970 100644
+index 5f8774b..de40901 100644
 --- a/crates/larp-gpu/src/pipeline/manifest.rs
 +++ b/crates/larp-gpu/src/pipeline/manifest.rs
-@@ -240,6 +240,9 @@ const RUNTIME_ONLY: &[&str] = &[
+@@ -240,6 +240,10 @@ const RUNTIME_ONLY: &[&str] = &[
      // compaction programs are compiled at run time and named nowhere (`crate::f7mesh`).
      "LARP_F7_MESH_COMPACT",
      "LARP_F7_MESH_CULL",
 +    // F7 (f7.58): when a released streamed piece's space and a refill's copy may go.
 +    "LARP_F7_PIECE_REST",
 +    "LARP_F7_FILL_WAIT",
++    "LARP_F7_MESH_CUT",
      // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
      "LARP_F7_MESH_LIVE",
      // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
