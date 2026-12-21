@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T19:50Z",
+ "updated": "2026-12-21T19:51Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2165,16 +2165,30 @@
   {
    "id": "speckle.cs-draw-wait",
    "kind": "build",
-   "status": "ready",
+   "status": "lead",
    "owner": "driver",
    "title": "Driver patch 0033: a count of draws that follow a compute job with no GPU wait between, and TU_F7_CS_DRAW_WAIT=1, off by default, that writes the wait (MRD309); desk-checked, not run on the phone; published as F7waits7 (run 84, zip SHA-256 2d1975d6…5f77, pinned build ID)",
    "evidence": [
     "MRD304",
     "MRD307",
-    "MRD309"
+    "MRD309",
+    "MRD310"
    ],
-   "expect": "The stand-in's draws already wait (its state changes become barriers with a vertex stage): the count of draws with no wait reads near 0 and the lead dies. The GPU session puts the other outcome at about one in five",
+   "expect": "About 10 % (the GPU session, after reading the translation layer: the stand-in's own buffers are ordered, MRD310). What it can still catch: a title compute job whose output a draw reads with no barrier",
    "next": "Held: fix try 9 keeps F7passes1. Only if runner f7.58 fails, a build with 0033 is the next try's driver, the switch as its one lever"
+  },
+  {
+   "id": "speckle.title-waits-dropped",
+   "kind": "question",
+   "status": "open",
+   "owner": "runner",
+   "title": "Does the runner's translation drop or weaken any of the title's console barrier or wait forms, above all between the title's cull jobs and the stand-in's mesh compute that reads their lists? (MRD310; the GPU session puts it at about 30 %)",
+   "evidence": [
+    "MRD307",
+    "MRD310"
+   ],
+   "expect": "A desk read of the runner's source, no run. A dropped form between the cull jobs and the mesh compute would be fixed by one barrier at the start of the stand-in's batch",
+   "next": "Asked of the runner 21 Dec, after f7.58 is out"
   }
  ]
 }
