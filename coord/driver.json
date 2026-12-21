@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T18:35Z",
+ "updated": "2026-12-21T18:40Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1265,6 +1265,21 @@
    ],
    "expect": "The log shows the variant loaded (15,448 bytes); by eye the picture stops drifting back into flashes and confetti after it settles",
    "next": "None for this lever. The owner's video shows the mesh drawn at one place changes from frame to frame (MRD297): the fault sits before lighting (MRL144)"
+  },
+  {
+   "id": "speckle.fix6-nocompact",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 1,
+   "title": "Fix try 6: fix try 3 with the mesh compaction off (the stand-in's original draw path), runtime-only (MRD301); the run sheet's entry is being made, to be checked here before the owner gets it",
+   "evidence": [
+    "MRD297",
+    "MRD300",
+    "MRD301"
+   ],
+   "expect": "The runner's prediction: the props still swap and the world runs at 1.5 to 2 fps. If the props keep their shape from frame to frame, the fault is in the compaction's slot buffers and the old path ships. The same three pictures again in order clears compaction",
+   "next": "Check the sheet's entry (three names removed, nothing else changed against fix try 3), hand the list over, ask for a 10-second video at the same place"
   },
   {
    "id": "speckle.geometry-per-frame",
