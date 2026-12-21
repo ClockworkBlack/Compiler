@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T06:14Z",
+ "updated": "2026-12-21T06:25Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -745,11 +745,12 @@
     "MRL129",
     "MRD237",
     "MRD238",
-    "MRD239"
+    "MRD239",
+    "MRD240"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read. 05:45 UTC: against the native mesh lead (pace.native-mesh) the fps session keeps arm E in its slot (runtime only, the fallback if the native test fails), holds arm F until the native test has run, and drops arm B to E's fallback (MRL128 (2)). 05:52 UTC: arm E's driver zip is F7cs2 now (F7cs1 plus the three kernel lines, the same pinned build ID, 2,699,468 bytes, SHA-256 24a99816…bc2d, MRD232). The fps session wants arm E's session as the baseline of the native mesh test, so its entry keeps the GPU-time stamps and drops the colour census (MRL129 (2)); asked of the run-sheet session. 06:12 UTC: arm E's entry in the draft now names F7cs2 and has no colour census, the stamps and phases kept (MRD237); fps judges phase 1 only if its mesh figures are within a tenth of phase 3's (MRD238 (4)). 06:14 UTC: fps re-planned without a native test in sight (MRD239 (7)): E first; F returns after E's verdict as a phase session of its own (one-pass against one-pass with indexed drawing); B only as E's fallback. fps has asked the runner when the indexed path's pipelines are made.",
-   "updated": "2026-12-21T06:14Z"
+   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read. 05:45 UTC: against the native mesh lead (pace.native-mesh) the fps session keeps arm E in its slot (runtime only, the fallback if the native test fails), holds arm F until the native test has run, and drops arm B to E's fallback (MRL128 (2)). 05:52 UTC: arm E's driver zip is F7cs2 now (F7cs1 plus the three kernel lines, the same pinned build ID, 2,699,468 bytes, SHA-256 24a99816…bc2d, MRD232). The fps session wants arm E's session as the baseline of the native mesh test, so its entry keeps the GPU-time stamps and drops the colour census (MRL129 (2)); asked of the run-sheet session. 06:12 UTC: arm E's entry in the draft now names F7cs2 and has no colour census, the stamps and phases kept (MRD237); fps judges phase 1 only if its mesh figures are within a tenth of phase 3's (MRD238 (4)). 06:14 UTC: fps re-planned without a native test in sight (MRD239 (7)): E first; F returns after E's verdict as a phase session of its own (one-pass against one-pass with indexed drawing); B only as E's fallback. fps has asked the runner when the indexed path's pipelines are made. 06:25 UTC 21 Dec: arm E's play time on the draft was half a minute short for its fourth phase (the plan starts 30 s after the world is first drawn): 7 minutes asked of the mods session (MRD240 (5)). The indexed draws' pipelines are made at start when the variable is set (patch 0090's header); the runner is asked to confirm.",
+   "updated": "2026-12-21T06:25Z"
   },
   {
    "id": "other.frame-graph-run",
@@ -1111,11 +1112,12 @@
     "MRD180",
     "MRL112",
     "MRD185",
-    "MRD186"
+    "MRD186",
+    "MRD240"
    ],
    "expect": "The probe on the game's own path reads exact: the light texture is uncompressed on either path (by VKD3D-Proton's request if it is stored to only, by the driver's rule if it is also a render target: host test, MRD180, MRD186), the formats share the texel, and the same cast draws clean on an Adreno 740 with Turnip once uncompressed (MRD179). The lead then closes for good. Wrong decode in any read, or patches that go in the copy session: the cause is found; the copy switch is the runner's fix and an untiled or unmarked image the driver's",
-   "next": "Only the read side is in question: every writer packs the word by hand and stores an integer, and the census decodes the raw words itself, so nothing before f7.50 measured what the GPU's cast view returns (MRL108). The marker run's three probe lines decide. If a read is wrong: the e5-copy run the same day, then a Turnip patch",
-   "updated": "2026-12-21T01:03Z"
+   "next": "Only the read side is in question: every writer packs the word by hand and stores an integer, and the census decodes the raw words itself, so nothing before f7.50 measured what the GPU's cast view returns (MRL108). The marker run's three probe lines decide. If a read is wrong: the e5-copy run the same day, then a Turnip patch 06:25 UTC 21 Dec: where the copy run sits is settled (MRD240 (7)): right after the three runs on f7.50 are read, before the control and matching-set sessions (it must share the marker run's replacement folder and its driver, F7passes1), or never.",
+   "updated": "2026-12-21T06:25Z"
   },
   {
    "id": "speckle.e5-cast-probe",
@@ -1310,11 +1312,12 @@
     "MRD223",
     "MRD226",
     "MRD231",
-    "MRD237"
+    "MRD237",
+    "MRD240"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once. 04:56 UTC: the run-sheet session's draft now carries this entry on f7.56 with the checked tag, size and hash (draft list SHA-256 b2d89954…3b09, checked here: no variable changed, the owner's list untouched); it sits after arm E in the draft's order. 05:25 UTC: the runner is publishing f7.57 (reviewed as pushed, MRD226: nothing drawn differently, no warm-up); once its release is checked here the colour entry moves to it, with the format probe switched on. 05:52 UTC: runner f7.57 is published and checked here (tag f7-runner-vodka-legacy-0.8.5-f7.57-run195, 32,158,208 bytes, SHA-256 4b3a1d7c…8010, MRD231): the colour entry moves from f7.56 to it, with LARP_F7_FORMAT_PROBE=safe beside the cast probe (both can run in one session; the first frame may stall for a few 5 s waits). The run-sheet session is asked for the draft; f7.56 stays a checked fallback. 06:12 UTC: the run sheet's draft with this entry on f7.57 and the format probe at safe is checked (draft fa453c8f…f7ad, MRD237). Open in it: the entry names F7passes1 as its driver although it comes after arm E, which leaves the phone on F7cs2; asked of the run-sheet session.",
-   "updated": "2026-12-21T06:12Z"
+   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once. 04:56 UTC: the run-sheet session's draft now carries this entry on f7.56 with the checked tag, size and hash (draft list SHA-256 b2d89954…3b09, checked here: no variable changed, the owner's list untouched); it sits after arm E in the draft's order. 05:25 UTC: the runner is publishing f7.57 (reviewed as pushed, MRD226: nothing drawn differently, no warm-up); once its release is checked here the colour entry moves to it, with the format probe switched on. 05:52 UTC: runner f7.57 is published and checked here (tag f7-runner-vodka-legacy-0.8.5-f7.57-run195, 32,158,208 bytes, SHA-256 4b3a1d7c…8010, MRD231): the colour entry moves from f7.56 to it, with LARP_F7_FORMAT_PROBE=safe beside the cast probe (both can run in one session; the first frame may stall for a few 5 s waits). The run-sheet session is asked for the draft; f7.56 stays a checked fallback. 06:12 UTC: the run sheet's draft with this entry on f7.57 and the format probe at safe is checked (draft fa453c8f…f7ad, MRD237). Open in it: the entry names F7passes1 as its driver although it comes after arm E, which leaves the phone on F7cs2; asked of the run-sheet session. 06:25 UTC 21 Dec: the draft's Turnip line for this entry now follows arm E: F7cs2 if arm E's session has run, F7passes1 only if not (MRD240 (2)).",
+   "updated": "2026-12-21T06:25Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1322,18 +1325,21 @@
    "status": "open",
    "owner": "owner",
    "order": 9,
-   "title": "The fps session's crowd-density arm, the second session on runner f7.54: arm E's profile with only the phase plan changed to compact+crowd=1:90;compact+crowd=0.5:90;compact+crowd=1:90;compact+crowd=0.25:90; cool start, unplugged, Turnip F7cs1 kept from arm E",
+   "title": "The fps session's crowd-density arm on runner f7.57 (the colour session's exe) and Turnip F7cs2: arm E's profile with only the phase plan changed to compact+crowd=1:90;compact+crowd=0.5:90;compact+crowd=1:90;compact+crowd=0.25:90;compact+onepass+scanless+indexed:10 (the 10 s phase keeps one-pass, scanless and indexed off in the crowd phases); cool start, unplugged, one spot on a busy street for 7 minutes after the world appears",
    "evidence": [
     "MRO55",
     "MRD188",
     "MRD184",
     "MRD190",
     "MRD195",
-    "MRD237"
+    "MRD237",
+    "MRD240",
+    "MRD231",
+    "MRD232"
    ],
    "expect": "The character programs' time falls about in step with the characters on screen and the frame rate rises by less (the fps session's); each phase is judged on its last 60 s. It would surprise if the rate did not move at all between 1 and 0.25. Its census counts are not compared with other sessions'",
-   "next": "Agreed with the fps session at 01:14 UTC 21 Dec; f7.54 is checked (MRD195). 02:16 UTC: the mods session cannot write the entry from 'arm E's profile' alone, as arm E is not on its sheet: the fps session is asked to send mods arm E's exact list and to say whether the old fixed-density crowd draft can go. Waits for arm E and for that exe's first session (the colour session). 02:37 UTC 21 Dec: moved to sixth; the stand-in session (speckle.rays-blocked) takes the slot right after the colour session. 06:12 UTC: the draft's crowd entry is still the old fixed-density one on an older runner (MRD237); it waits for the fps session's list.",
-   "updated": "2026-12-21T06:12Z"
+   "next": "Agreed with the fps session at 01:14 UTC 21 Dec; f7.54 is checked (MRD195). 02:16 UTC: the mods session cannot write the entry from 'arm E's profile' alone, as arm E is not on its sheet: the fps session is asked to send mods arm E's exact list and to say whether the old fixed-density crowd draft can go. Waits for arm E and for that exe's first session (the colour session). 02:37 UTC 21 Dec: moved to sixth; the stand-in session (speckle.rays-blocked) takes the slot right after the colour session. 06:12 UTC: the draft's crowd entry is still the old fixed-density one on an older runner (MRD237); it waits for the fps session's list. 06:25 UTC 21 Dec: the mods session wrote the entry as crowd-arm on its draft (MRD240): arm E's 29 variables with only the plan changed, checked here; the plan parses on f7.57 and the crowd hooks are placed on the owner's build (3 of 3 in the 22:33 run of 20 Dec). Runner moved from f7.54 to f7.57 as the fps session chose, driver F7cs2. Two text fixes asked of mods: 7 minutes, not 6; the trailing phase gives the density back to the game's setting. Phases 2 and 4 are judged against phase 3; phase 1 counts only within about 10 % of phase 3. The old fixed-density entry leaves with the next owner's file.",
+   "updated": "2026-12-21T06:25Z"
   },
   {
    "id": "other.release-refused",
@@ -1361,11 +1367,12 @@
     "MRD192",
     "MRO55",
     "MRL111",
-    "MRD197"
+    "MRD197",
+    "MRD240"
    ],
    "expect": "The census rows whose last writer is that draw (at the luminance downsample's input and at the haze pass's place before it) show what it leaves above 256: with almost no green (the speckle's kind) the cap stays at 256; all channels rising together on lit surfaces means light that was meant to be bright, and 2,048 can stay. The picture at large should not change: the cut seen at the luminance downsample is most likely the haze pass's guard, and the 1,607 is the target's alpha (MRD194). If the texels over 1,000 grow from frame to frame, the cap goes back. Moot if the marker run names the source of the bright texels and it is fixed there",
-   "next": "02:16 UTC 21 Dec: the draw cannot be a census point (MRD197), so the entry is the guard change alone; told the mods, fps and runner sessions. The fps session checked its cards and agrees that the cut at 256 contains the speckle (its PMD37, PML13). The entry stays a draft; the haze pass's entry is not raised while the speckle's source is unfixed. If the A/B ever gets its slot and the rows prove too few, a census part that matches a program's hash is a runner change for the held f7.55, not asked now.",
-   "updated": "2026-12-21T02:37Z"
+   "next": "02:16 UTC 21 Dec: the draw cannot be a census point (MRD197), so the entry is the guard change alone; told the mods, fps and runner sessions. The fps session checked its cards and agrees that the cut at 256 contains the speckle (its PMD37, PML13). The entry stays a draft; the haze pass's entry is not raised while the speckle's source is unfixed. If the A/B ever gets its slot and the rows prove too few, a census part that matches a program's hash is a runner change for the held f7.55, not asked now. 06:25 UTC 21 Dec: the draft's Turnip line follows the colour entry's: F7cs2 after arm E (MRD240 (2)); the crowd arm comes before this one.",
+   "updated": "2026-12-21T06:25Z"
   },
   {
    "id": "speckle.atomic-guard",
