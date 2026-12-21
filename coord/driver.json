@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T05:45Z",
+ "updated": "2026-12-21T05:56Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -740,11 +740,13 @@
     "MRD138",
     "MRD184",
     "MRD205",
-    "MRL128"
+    "MRL128",
+    "MRD232",
+    "MRL129"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read. 05:45 UTC: against the native mesh lead (pace.native-mesh) the fps session keeps arm E in its slot (runtime only, the fallback if the native test fails), holds arm F until the native test has run, and drops arm B to E's fallback (MRL128 (2)).",
-   "updated": "2026-12-21T05:45Z"
+   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read. 05:45 UTC: against the native mesh lead (pace.native-mesh) the fps session keeps arm E in its slot (runtime only, the fallback if the native test fails), holds arm F until the native test has run, and drops arm B to E's fallback (MRL128 (2)). 05:52 UTC: arm E's driver zip is F7cs2 now (F7cs1 plus the three kernel lines, the same pinned build ID, 2,699,468 bytes, SHA-256 24a99816…bc2d, MRD232). The fps session wants arm E's session as the baseline of the native mesh test, so its entry keeps the GPU-time stamps and drops the colour census (MRL129 (2)); asked of the run-sheet session.",
+   "updated": "2026-12-21T05:52Z"
   },
   {
    "id": "other.frame-graph-run",
@@ -1075,11 +1077,12 @@
     "MRD173",
     "MRL107",
     "MRO49",
-    "MRD184"
+    "MRD184",
+    "MRD232"
    ],
    "expect": "In the world's `cs at rest` lines (F7 Turnip patch 0019) most of what the streams keep was used by the last recording and few streams are light four resets running, because a command buffer lived two to three recordings: the growth is then work held by about 2,600 command buffers, and the lever is a shared store of spare stream buffers or a higher VKD3D_F7_CMD_RECYCLE, not a trim. Wrong if most of the kept megabytes are unused at several resets running: then TU_F7_CS_TRIM=4 on the same driver should hold the total near 124 MB instead of 408 MB at 232 s",
-   "updated": "2026-12-21T00:42Z",
-   "next": "F7cs1 goes on the fps session's first mesh-arm session (arm E), agreed by fps (MRD184): read the 'cs at rest' lines there and the per-shader 'subgroup N lanes' field. Half right as first written (MRD167): the phone's driver already carries Droid-Deck's trim, which only frees a stream left unused (MRD170). Patch 0019 counts what the streams keep and use, and trims a lightly used one only with TU_F7_CS_TRIM=N. Published as F7cs1 (prerelease f7-turnip-v27.0.0-20261215-r2-F7cs1-run65, zip 2,698,245 bytes, SHA-256 4a36cba5…26fd, checked; same pinned build ID, so the saved pipelines stay). Not for the marker run, which stays on F7passes1; it goes on the session after (the fps session's arm E, judged within the session by phases, so a driver change between sessions does not spoil it). Also seen: about 1,000 stream buffers made and freed a second, from command buffers being made and destroyed under the two count caps (MRD171)"
+   "updated": "2026-12-21T05:56Z",
+   "next": "F7cs1 goes on the fps session's first mesh-arm session (arm E), agreed by fps (MRD184): read the 'cs at rest' lines there and the per-shader 'subgroup N lanes' field. Half right as first written (MRD167): the phone's driver already carries Droid-Deck's trim, which only frees a stream left unused (MRD170). Patch 0019 counts what the streams keep and use, and trims a lightly used one only with TU_F7_CS_TRIM=N. Published as F7cs1 (prerelease f7-turnip-v27.0.0-20261215-r2-F7cs1-run65, zip 2,698,245 bytes, SHA-256 4a36cba5…26fd, checked; same pinned build ID, so the saved pipelines stay). Not for the marker run, which stays on F7passes1; it goes on the session after (the fps session's arm E, judged within the session by phases, so a driver change between sessions does not spoil it). Also seen: about 1,000 stream buffers made and freed a second, from command buffers being made and destroyed under the two count caps (MRD171) 05:56 UTC 21 Dec: the build for that session is F7cs2 now (F7cs1 plus patch 0020's three start lines, same pin, MRD232); the 'cs at rest' lines are read there as planned."
   },
   {
    "id": "speckle.e5-cast-path",
@@ -1279,7 +1282,7 @@
    "status": "open",
    "owner": "owner",
    "order": 7,
-   "title": "The colour session on runner f7.56, published and checked (f7.55 and f7.54 are checked fallbacks), that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all, LARP_F7_CAST_USES=1, LARP_F7_TEXTURE_AT=00ae3e9b98a0ae26:r1+0; cool start, unplugged, the same spot, 4 minutes",
+   "title": "The colour session on runner f7.57, published and checked (f7.56, f7.55 and f7.54 are checked fallbacks), that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all, LARP_F7_CAST_USES=1, LARP_F7_TEXTURE_AT=00ae3e9b98a0ae26:r1+0; cool start, unplugged, the same spot, 4 minutes",
    "evidence": [
     "MRD188",
     "MRD189",
@@ -1302,11 +1305,12 @@
     "MRD220",
     "MRD222",
     "MRD223",
-    "MRD226"
+    "MRD226",
+    "MRD231"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once. 04:56 UTC: the run-sheet session's draft now carries this entry on f7.56 with the checked tag, size and hash (draft list SHA-256 b2d89954…3b09, checked here: no variable changed, the owner's list untouched); it sits after arm E in the draft's order. 05:25 UTC: the runner is publishing f7.57 (reviewed as pushed, MRD226: nothing drawn differently, no warm-up); once its release is checked here the colour entry moves to it, with the format probe switched on.",
-   "updated": "2026-12-21T05:25Z"
+   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once. 04:56 UTC: the run-sheet session's draft now carries this entry on f7.56 with the checked tag, size and hash (draft list SHA-256 b2d89954…3b09, checked here: no variable changed, the owner's list untouched); it sits after arm E in the draft's order. 05:25 UTC: the runner is publishing f7.57 (reviewed as pushed, MRD226: nothing drawn differently, no warm-up); once its release is checked here the colour entry moves to it, with the format probe switched on. 05:52 UTC: runner f7.57 is published and checked here (tag f7-runner-vodka-legacy-0.8.5-f7.57-run195, 32,158,208 bytes, SHA-256 4b3a1d7c…8010, MRD231): the colour entry moves from f7.56 to it, with LARP_F7_FORMAT_PROBE=safe beside the cast probe (both can run in one session; the first frame may stall for a few 5 s waits). The run-sheet session is asked for the draft; f7.56 stays a checked fallback.",
+   "updated": "2026-12-21T05:52Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1505,11 +1509,13 @@
     "MRD223",
     "MRD224",
     "MRL126",
-    "MRD226"
+    "MRD226",
+    "MRD231",
+    "MRD233"
    ],
    "expect": "In dense views some draws pass the capacity; then the cure is upstream's chunk loop, carried over. Wrong if a counter of the dropped groups stays at 0 through a session at the usual spot",
-   "next": "04:50 UTC 21 Dec: the counter is drafted by the fps session and goes into the runner's next build (MRD223): no switch, no warm-up, one line a minute with the groups past the cap, the draws cut and whether an 8 MB slot or four chunks would hold them. Expected: some draws cut in dense city views; wrong if the count stays 0 there. The 8 MB session waits for that line; LARP_MESH_INDIRECT_SPLIT=1 stays the free test if the owner sees scenery missing. 05:11 UTC: a driver with real mesh shaders would end the cap altogether, as the helper core splits the work by itself (pace.native-mesh, MRL126); the counter stays the first step. 05:25 UTC: the counter is in f7.57 as pushed and reviewed (MRD226 (2)): always on, log only, one line a minute.",
-   "updated": "2026-12-21T05:25Z"
+   "next": "04:50 UTC 21 Dec: the counter is drafted by the fps session and goes into the runner's next build (MRD223): no switch, no warm-up, one line a minute with the groups past the cap, the draws cut and whether an 8 MB slot or four chunks would hold them. Expected: some draws cut in dense city views; wrong if the count stays 0 there. The 8 MB session waits for that line; LARP_MESH_INDIRECT_SPLIT=1 stays the free test if the owner sees scenery missing. 05:11 UTC: a driver with real mesh shaders would end the cap altogether, as the helper core splits the work by itself (pace.native-mesh, MRL126); the counter stays the first step. 05:25 UTC: the counter is in f7.57 as pushed and reviewed (MRD226 (2)): always on, log only, one line a minute. 05:52 UTC: the counter is in a checked release (f7.57, MRD231); its minute line is read in f7.57's first session. On a native mesh path the counter goes quiet, as there is no cap to count (MRD233 (5)).",
+   "updated": "2026-12-21T05:52Z"
   },
   {
    "id": "memory.alias-own",
@@ -1525,11 +1531,12 @@
     "MRD88",
     "MRO63",
     "MRD220",
-    "MRD226"
+    "MRD226",
+    "MRD231"
    ],
    "expect": "For colour: nothing, since no member shares memory today. For memory: most of the 0.5 to 0.8 GB the off switch costs comes back with the pool on; wrong if the pool on brings back a fault the off switch hid, which the 17 Dec runs did not show",
-   "next": "04:43 UTC 21 Dec: the runner session confirms from its code that the off switch leaves no sharing (MRD220), so the idea is out for colour. It stays a memory lever: after the colour sittings, a two-run A/B, pool on with the runner's switch against today's pool off. 05:25 UTC: the switch is in f7.57 as pushed (the held patch unchanged, MRD226 (1)); still only after the colour sittings.",
-   "updated": "2026-12-21T05:25Z"
+   "next": "04:43 UTC 21 Dec: the runner session confirms from its code that the off switch leaves no sharing (MRD220), so the idea is out for colour. It stays a memory lever: after the colour sittings, a two-run A/B, pool on with the runner's switch against today's pool off. 05:25 UTC: the switch is in f7.57 as pushed (the held patch unchanged, MRD226 (1)); still only after the colour sittings. 05:52 UTC: the switch is in a checked release (f7.57, MRD231); still only after the colour sittings.",
+   "updated": "2026-12-21T05:52Z"
   },
   {
    "id": "speckle.replacement-bit-casts",
@@ -1548,11 +1555,12 @@
     "MRL125",
     "MRD223",
     "MRD226",
-    "MRL127"
+    "MRL127",
+    "MRD231"
    ],
    "expect": "Yes: the probe's new cases come back exact, as the load, the point sample and the 32-bit store do (that store kept 5 and 256). Wrong if the gather or a narrow store loses a small integer: then the indirect light has had no history on this phone, which would be the speckle",
-   "next": "04:50 UTC 21 Dec: the runner session is writing the probe cases into its next build (f7.56 plus the alias switch, the probe and the mesh counter, MRD223); the gpu session agrees the compiler side is clear (MRD221) and that only the hardware's gather and narrow store are open. That exe's first start prints the answer, and it should be read before the matching-set session's colour is judged. The control run (speckle.run-replacements-off) tests the same on the phone on f7.50; the fps session prepares a one-file variant of the phone's folder, not handed out. 05:25 UTC: f7.57 as pushed carries the probe's 8- and 16-bit cases and is reviewed (MRD226): on this stack every case runs; it rides in the colour sitting once the run sheet adds LARP_F7_FORMAT_PROBE=safe to that entry. The fps session's integer variant is verified and held; it runs only if the matching-set session or the probe asks for it (MRL127).",
-   "updated": "2026-12-21T05:25Z"
+   "next": "04:50 UTC 21 Dec: the runner session is writing the probe cases into its next build (f7.56 plus the alias switch, the probe and the mesh counter, MRD223); the gpu session agrees the compiler side is clear (MRD221) and that only the hardware's gather and narrow store are open. That exe's first start prints the answer, and it should be read before the matching-set session's colour is judged. The control run (speckle.run-replacements-off) tests the same on the phone on f7.50; the fps session prepares a one-file variant of the phone's folder, not handed out. 05:25 UTC: f7.57 as pushed carries the probe's 8- and 16-bit cases and is reviewed (MRD226): on this stack every case runs; it rides in the colour sitting once the run sheet adds LARP_F7_FORMAT_PROBE=safe to that entry. The fps session's integer variant is verified and held; it runs only if the matching-set session or the probe asks for it (MRL127). 05:52 UTC: the probe's 8- and 16-bit cases are in a checked release now (f7.57, MRD231); they are read in the colour sitting's start lines.",
+   "updated": "2026-12-21T05:52Z"
   },
   {
    "id": "pace.native-mesh",
@@ -1569,11 +1577,15 @@
     "MRD227",
     "MRD228",
     "MRD229",
-    "MRL128"
+    "MRL128",
+    "MRD232",
+    "MRD233",
+    "MRD234",
+    "MRL129"
    ],
    "expect": "With an F7 Turnip built on that branch the extension is offered on the phone, the runner logs that the host supports mesh shaders and drops its emulation, the scene is whole and the world frame gains a tenth to a fifth, most likely near an eighth (about 3.0 to 3.4 fps from 2.9 at the marker run's spot); the single-chunk cap is gone. Wrong if the extension is absent, the GPU faults or hangs at the first mesh draw (the likely failure: the helper core's firmware), or the frame is no faster",
-   "next": "05:11 UTC 21 Dec: staged; the runner, fps and gpu sessions are asked whether the runner takes its native path by itself, what that path needs, how the arms E, F and B stand against it, and what is known of the helper core's firmware on this phone. No build yet: 8 of our 19 Turnip patches apply to the branch as they are, the rest need the Banners scripts replayed first. It waits behind the colour sittings and costs one warm-up session and one measured session. 05:29 UTC: the three sessions are asked (runner: its native path and what it needs; fps: the emulation's share and the arms; gpu: the helper core on this phone). First step written: Turnip F7 patch 0020 prints the kernel's answer in the start log (MRD227); it rides in arm E's driver zip, built once the gpu session has said whether it wants more read in that line. 05:45 UTC: gpu and fps have answered (MRD229, MRL128). gpu: nothing from the phone on the helper core; the likely failure is a fault or hang at the first mesh draw, so a short session of its own, the native path behind a switch that is off by default, and a self-test at start; it will review the build. fps: the share stands, the fair gain is a tenth to a fifth; arm E keeps its slot, F waits for this test, B leaves the plan. Patch 0020 now writes three lines, and the second gives the helper core's firmware version (MRD228); it is built as F7cs2 for arm E's session. Gates in order: those lines from the phone, the runner's answers (its native path, a log mark for native mesh draws, the self-test), the build and its review, then the owner's two sessions; none before the colour sittings.",
-   "updated": "2026-12-21T05:45Z"
+   "next": "05:11 UTC 21 Dec: staged; the runner, fps and gpu sessions are asked whether the runner takes its native path by itself, what that path needs, how the arms E, F and B stand against it, and what is known of the helper core's firmware on this phone. No build yet: 8 of our 19 Turnip patches apply to the branch as they are, the rest need the Banners scripts replayed first. It waits behind the colour sittings and costs one warm-up session and one measured session. 05:29 UTC: the three sessions are asked (runner: its native path and what it needs; fps: the emulation's share and the arms; gpu: the helper core on this phone). First step written: Turnip F7 patch 0020 prints the kernel's answer in the start log (MRD227); it rides in arm E's driver zip, built once the gpu session has said whether it wants more read in that line. 05:45 UTC: gpu and fps have answered (MRD229, MRL128). gpu: nothing from the phone on the helper core; the likely failure is a fault or hang at the first mesh draw, so a short session of its own, the native path behind a switch that is off by default, and a self-test at start; it will review the build. fps: the share stands, the fair gain is a tenth to a fifth; arm E keeps its slot, F waits for this test, B leaves the plan. Patch 0020 now writes three lines, and the second gives the helper core's firmware version (MRD228); it is built as F7cs2 for arm E's session. Gates in order: those lines from the phone, the runner's answers (its native path, a log mark for native mesh draws, the self-test), the build and its review, then the owner's two sessions; none before the colour sittings. 05:52 UTC: second round of answers (MRL129). Runner: it goes native by itself, needs per-primitive outputs and indirect mesh draws but no task shaders; barycentrics must be real in the driver (TU_F7_BARYCENTRIC=1) or they turn into a constant; it will make one build first (a self-test at start, a kind of their own for native mesh draws, a per-program key so only 3,985 programs translate again) (MRD233). gpu: the public firmware set for this chip has helper-core version 0x01500014, the number to hold the phone's against (MRD234). fps: native warm-up first, then the measured session, with arm E's session as the baseline. F7cs2 is published and checked (MRD232); its first session on the phone answers the first gate.",
+   "updated": "2026-12-21T05:52Z"
   }
  ]
 }
