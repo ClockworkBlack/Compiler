@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-20T23:59Z",
+ "updated": "2026-12-21T01:00Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -239,8 +239,24 @@
     "PMO9"
    ],
    "expect": "A capture of one whole world frame shows a few hundred distinct passes over about 4,000 commands, under 100 of them holding 90 % of the time, and makes most heavy programs' inputs nameable; a tour run adds several thousand programs. Wrong if the capture stops the frame from finishing",
-   "updated": "2026-12-20T23:59Z",
-   "next": "Proposals, each the owning session's and the owner's call: runner: frame capture of every pass with reads, writes, time and a resource table; a pipeline-state list; a no-code list of the programs in the game's 187 containers; one line per game thread at start. driver: the named dump of the 40 heaviest world programs. mods: the script extender's first run. owner: upload the two capture files in Download/F7/framegraph and the runner patch's folder of replaced programs. fps, at the desk: reading cards for the 30 programs that carry the world's time. Runner's read (20 Dec): the frame capture's 21 to 22 passes are a limit of what it hooks (no mesh draws, indirect draws, copies or clears), medium to widen; the pipeline list, the container list and a card-time total are cheap and log-only; thread names medium. Its order after the marker run: the three cheap ones in one build, then the capture, then threads. Mods: the script extender's first run still waits on the run order; a once-a-second state log is plausible, unchecked"
+   "updated": "2026-12-21T01:00Z",
+   "next": "Proposals, each the owning session's and the owner's call: runner: frame capture of every pass with reads, writes, time and a resource table; a pipeline-state list; a no-code list of the programs in the game's 187 containers; one line per game thread at start. driver: the named dump of the 40 heaviest world programs. mods: the script extender's first run. owner: upload the two capture files in Download/F7/framegraph and the runner patch's folder of replaced programs. fps, at the desk: reading cards for the 100 heaviest programs, done 21 Dec (pace.reading-cards). Runner's read (20 Dec): the frame capture's 21 to 22 passes are a limit of what it hooks (no mesh draws, indirect draws, copies or clears), medium to widen; the pipeline list, the container list and a card-time total are cheap and log-only; thread names medium. Its order after the marker run: the three cheap ones in one build, then the capture, then threads. Mods: the script extender's first run still waits on the run order; a once-a-second state log is plausible, unchecked"
+  },
+  {
+   "id": "pace.reading-cards",
+   "kind": "learn",
+   "status": "ready",
+   "owner": "fps",
+   "title": "Reading cards for the 100 programs with the most world card time (86.5 % of the listed time): what each does, its inputs, what grows its cost, levers and risks; in the private workbench, plain-words summary in PMD34",
+   "evidence": [
+    "PMD34",
+    "PML10",
+    "PMO10",
+    "PMO11"
+   ],
+   "expect": "Lower crowd density cuts the character programs' card time about in step with the characters on screen; the 32-thread programs run 64 lanes wide with half idle. Wrong if neither moves",
+   "updated": "2026-12-21T01:00Z",
+   "next": "Proposals, each the owning session's and the owner's call. runner: a per-program switch that drops the exact console float maths (half-float rounding, multiply guards) for named programs; the host declaration the three refused replacements ask for (b128 space1); crowd density as an arm (PMO10). driver: name F7cs1's subgroup-lanes line, read on arm E's run (PMO11). mods: the crowd-density arm in the profile once the runner agrees. gpu: the refused replacements are in the phone's shader-replace folder; their side files are refused as wrongly named"
   }
  ]
 }
