@@ -42,12 +42,6 @@
 - [#473](https://github.com/enjoyerofslop/droidplay-core/pull/473) “Android: occlusion reports no longer push timestamps out of the pending render-condition list, so Ocarina of Time's water is not cleared to …” · 24 Nov 2026 · matches ocarina-picture
 - [#471](https://github.com/enjoyerofslop/droidplay-core/pull/471) “Android: a byte budget for the images (DM\_VK\_IMAGE\_BUDGET\_MB) evicts the least recently looked-up ones where memory pressure can't be read” · 24 Nov 2026 · matches memory
 
-## Issues and pull requests that match our questions
-
-Reports, not facts: what users or developers say, unchecked.
-
-- [#514](https://github.com/enjoyerofslop/droidplay-core/pull/514) “Android: the game above, the touch controls below” · closed 20 Nov 2026 · matches firmware
-
 ## Code the research quotes
 
 The latest commit that touched each file on its branch.

@@ -4,6 +4,18 @@
    "history": [
     {
      "android": "17",
+     "date": "2026-12-21",
+     "latest": "F966U1UESFCZL7/F966U1OYMFCZL7/F966U1UESFCZL7",
+     "region": "XAA"
+    },
+    {
+     "android": "17",
+     "date": "2026-12-21",
+     "latest": "F966U1UESFCZL7/F966U1OYMFCZL7/F966U1UESFCZL7",
+     "region": "USC"
+    },
+    {
+     "android": "17",
      "date": "2026-12-04",
      "latest": "F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
      "region": "XAA"
@@ -19,13 +31,13 @@
    "regions": {
     "USC": {
      "android": "17",
-     "latest": "F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
-     "since": "2026-12-04"
+     "latest": "F966U1UESFCZL7/F966U1OYMFCZL7/F966U1UESFCZL7",
+     "since": "2026-12-21"
     },
     "XAA": {
      "android": "17",
-     "latest": "F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
-     "since": "2026-12-04"
+     "latest": "F966U1UESFCZL7/F966U1OYMFCZL7/F966U1UESFCZL7",
+     "since": "2026-12-21"
     }
    }
   }

@@ -8,7 +8,7 @@ One page per project: its releases, the pull requests and issues the research ci
 
 - [Banana Native](banana-native.md) · git.eden-emu.dev/Wick3dPhant0m/BananaNative · newest r0.4.0-preview (19 Dec 2026) · 129 followed (30 open)
 - [GameNative](gamenative.md) · github.com/utkarshdalal/GameNative · newest v1.4.2 (7 Dec 2026) · 88 followed (3 open)
-- [GameNative proton-wine](proton-wine.md) · github.com/GameNative/proton-wine · newest proton-11.0-3-20261220 (20 Dec 2026) · 7 followed (2 open)
+- [GameNative proton-wine](proton-wine.md) · github.com/GameNative/proton-wine · newest proton-11.0-3-20261221 (21 Dec 2026) · 7 followed (2 open)
 
 ## Checked weekly
 

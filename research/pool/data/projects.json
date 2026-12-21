@@ -2197,8 +2197,37 @@
   },
   "banana-native": {
    "commits": {
-    "count": 74,
+    "count": 104,
     "matches": [
+     {
+      "date": "2026-12-21",
+      "sha": "83760a29c318",
+      "title": "Merge pull request 'vk_android: the host's pipeline cache for pipelines made without one, where a profile asks' (#981) from iH8Ecchi/BananaNative:mewg/gvk-pcache into android",
+      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/83760a29c318a0482b58e93bb6c5bcd62f4c7d74",
+      "why": [
+       "\"pipeline cache\""
+      ]
+     },
+     {
+      "date": "2026-12-21",
+      "sha": "3643c15566d8",
+      "title": "Merge pull request 'Android: Fix white grid flicker in Ocarina of Time on Turnip (Adreno 740)' (#1108) from fix/turnip-d16-array-flicker into android",
+      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/3643c15566d8434f3a82773cd7564c2a666a5a13",
+      "why": [
+       "ocarina-picture",
+       "\"flicker\""
+      ]
+     },
+     {
+      "date": "2026-12-21",
+      "sha": "b7edbda55ae1",
+      "title": "Avoid white grid flicker on Turnip by disabling compression for sampled D16 arrays on Adreno 740",
+      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/b7edbda55ae1347f31c92e37d70c6d6b9fb616a8",
+      "why": [
+       "ocarina-picture",
+       "\"flicker\""
+      ]
+     },
      {
       "date": "2026-12-19",
       "sha": "028232c0a683",
@@ -2239,12 +2268,12 @@
      "cited_in": [
       "research/13-banana-native/design-patterns-and-engines/sources.md"
      ],
-     "commit": "cc1296cafe62",
-     "date": "2026-12-13",
+     "commit": "21d578102410",
+     "date": "2026-12-21",
      "path": "README.md",
      "ref": "android",
      "status": "ok",
-     "title": "0400453019AA8001: Xenoblade Chronicles X: Definitive Edition - Nintendo Switch 2 Edition on Android",
+     "title": "Add Xenoblade Chronicles 3 - Nintendo Switch 2 Edition",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/README.md"
     },
     "android:android": {
@@ -2253,12 +2282,12 @@
       "chain-inbox/pool/pool.json",
       "research/13-banana-native/sources.md"
      ],
-     "commit": "d852096f743a",
-     "date": "2026-12-16",
+     "commit": "ce73ff22dd8c",
+     "date": "2026-12-21",
      "path": "android",
      "ref": "android",
      "status": "ok",
-     "title": "Prepare: no shaders step for a game with no NVN shaders",
+     "title": "040074F013262001: capture its geometry-shader particles",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android"
     },
     "android:android/GUI.md": {
@@ -2278,12 +2307,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "6e4ac765e93e",
-     "date": "2026-11-30",
+     "commit": "a11ff152a212",
+     "date": "2026-12-19",
      "path": "android/PORTING.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Movies: nv12-colorspace tells the game the stream's YUV matrix and range, H.264 in Annex B only (from upstream nxnative), and Kirby Star …",
+     "title": "Move the preview build to Gradle 9 and NDK r30, repair regression fixtures and expand the release post",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/PORTING.md"
     },
     "android:android/README.md": {
@@ -2301,12 +2330,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "08fe97be17d0",
-     "date": "2026-12-13",
+     "commit": "0dca6da48c13",
+     "date": "2026-12-20",
      "path": "android/README.md",
      "ref": "android",
      "status": "ok",
-     "title": "Route whole depth/stencil clears through a render pass on Qualcomm",
+     "title": "Prepare matching nxnative compute imports before gameplay on 23 Switch 2 profiles",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/README.md"
     },
     "android:android/SHADERS.md": {
@@ -2315,12 +2344,12 @@
       "research/objects/02-gold-flash.md",
       "research/objects/sources.md"
      ],
-     "commit": "d852096f743a",
-     "date": "2026-12-16",
+     "commit": "5be7822a62e8",
+     "date": "2026-12-21",
      "path": "android/SHADERS.md",
      "ref": "android",
      "status": "ok",
-     "title": "Prepare: no shaders step for a game with no NVN shaders",
+     "title": "Merge pull request 'linux: shaders while playing (Quick Prepare, layer_watch.py beside the host)' (#561) from 1982tito/BananaNative:linux-layer into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/SHADERS.md"
     },
     "android:android/TESTING.md": {
@@ -2328,12 +2357,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "6c9c2cf04a4b",
-     "date": "2026-12-05",
+     "commit": "25c8ae2ca703",
+     "date": "2026-12-20",
      "path": "android/TESTING.md",
      "ref": "android",
      "status": "ok",
-     "title": "Test runs: the stall watchdog counts no stall while a library applet waits for the player",
+     "title": "Add per-game GPU diagnostics and summarize timing samples",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/TESTING.md"
     },
     "android:android/app/src/main/AndroidManifest.xml": {
@@ -2344,12 +2373,12 @@
       "research/fps/05-frame-pacing-frame-generation-upscaling.md",
       "research/fps/notes/verification/cross-pacing-measurement.verify.md"
      ],
-     "commit": "db9182998ad4",
-     "date": "2026-12-04",
+     "commit": "85935552066e",
+     "date": "2026-12-19",
      "path": "android/app/src/main/AndroidManifest.xml",
      "ref": "android",
      "status": "ok",
-     "title": "Keep the game's own black screen on a two-screen phone's other display",
+     "title": "Share the Android runtime across game profiles and compact APK shader tables",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/AndroidManifest.xml"
     },
     "android:android/app/src/main/java/dev/nxnative/android/GameActivity.java": {
@@ -2358,24 +2387,24 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "9362bc00a47e",
-     "date": "2026-12-12",
+     "commit": "bf731ebf1898",
+     "date": "2026-12-21",
      "path": "android/app/src/main/java/dev/nxnative/android/GameActivity.java",
      "ref": "android",
      "status": "ok",
-     "title": "android/input: add per-controller button mappings and quick face-layout presets (#634)",
+     "title": "launcher: the frame limits follow Android's refresh setting",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/Prefs.java": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "556c4b76c170",
-     "date": "2026-12-13",
+     "commit": "bf731ebf1898",
+     "date": "2026-12-21",
      "path": "android/app/src/main/java/dev/nxnative/android/Prefs.java",
      "ref": "android",
      "status": "ok",
-     "title": "launcher: fps_own merges a game's own rate into one choice, Default, <fps> fps",
+     "title": "launcher: the frame limits follow Android's refresh setting",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/Prefs.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/Readiness.java": {
@@ -2394,12 +2423,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "eaa470d6764f",
-     "date": "2026-12-13",
+     "commit": "bf03e541a415",
+     "date": "2026-12-21",
      "path": "android/app/src/main/java/dev/nxnative/android/SidePanel.java",
      "ref": "android",
      "status": "ok",
-     "title": "0400453019AA8001: window_row keeps sides of 2 or more; the panel checks Default, 60 fps; DM_NVN_ACQ_BLOCKING's settings row",
+     "title": "launcher: one effective frame limit for launch, Game settings and the panel",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/SidePanel.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/SkipNotice.java": {
@@ -2418,12 +2447,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "556c4b76c170",
-     "date": "2026-12-13",
+     "commit": "7869301e60bd",
+     "date": "2026-12-21",
      "path": "android/app/src/main/res/values/strings.xml",
      "ref": "android",
      "status": "ok",
-     "title": "launcher: fps_own merges a game's own rate into one choice, Default, <fps> fps",
+     "title": "launcher: a touch_mouse profile key, Touch input and Mouse settings",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/res/values/strings.xml"
     },
     "android:android/tools/nxctl.sh": {
@@ -2442,12 +2471,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "76159735295e",
-     "date": "2026-12-17",
+     "commit": "b7edbda55ae1",
+     "date": "2026-12-21",
      "path": "dm/games/0400486024DEC000",
      "ref": "android",
      "status": "ok",
-     "title": "Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game",
+     "title": "Avoid white grid flicker on Turnip by disabling compression for sampled D16 arrays on Adreno 740",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000"
     },
     "android:dm/games/0400486024DEC000/README.md": {
@@ -2469,12 +2498,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "76159735295e",
-     "date": "2026-12-17",
+     "commit": "b7edbda55ae1",
+     "date": "2026-12-21",
      "path": "dm/games/0400486024DEC000/README.md",
      "ref": "android",
      "status": "ok",
-     "title": "Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game",
+     "title": "Avoid white grid flicker on Turnip by disabling compression for sampled D16 arrays on Adreno 740",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md"
     },
     "android:dm/games/0400486024DEC000/game.tsv": {
@@ -2519,12 +2548,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "def3fe10abde",
-     "date": "2026-12-17",
+     "commit": "ce73ff22dd8c",
+     "date": "2026-12-21",
      "path": "dm/games/README.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Bring up Jamboree TV Switch 2 Edition on Android' (#1001) from android-fixes/jamboree-tv-switch2 into android",
+     "title": "040074F013262001: capture its geometry-shader particles",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/README.md"
     },
     "android:dm/gfx/vk_android/vka_draw.c": {
@@ -2535,24 +2564,24 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "e3286c270b6a",
-     "date": "2026-12-16",
+     "commit": "55efcdc3d478",
+     "date": "2026-12-21",
      "path": "dm/gfx/vk_android/vka_draw.c",
      "ref": "android",
      "status": "ok",
-     "title": "Grow submission command-buffer slots dynamically and retire idle slots",
+     "title": "Vulkan: transform feedback from geometry shaders",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c"
     },
     "android:dm/gfx/vk_android/vka_exec.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "e3286c270b6a",
-     "date": "2026-12-16",
+     "commit": "55efcdc3d478",
+     "date": "2026-12-21",
      "path": "dm/gfx/vk_android/vka_exec.c",
      "ref": "android",
      "status": "ok",
-     "title": "Grow submission command-buffer slots dynamically and retire idle slots",
+     "title": "Vulkan: transform feedback from geometry shaders",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c"
     },
     "android:dm/gfx/vk_android/vka_memu.c": {
@@ -2571,12 +2600,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "7daac0fbd246",
-     "date": "2026-11-14",
+     "commit": "fe1fbaaac80a",
+     "date": "2026-12-20",
      "path": "dm/gfx/vk_android/vka_memu_draw.inc",
      "ref": "android",
      "status": "ok",
-     "title": "Banana Native: Switch 2 profiles from upstream, gyro aiming, Time of day on the Game tab, mesh compute fixes",
+     "title": "Reconstruct Bananza depth-copy coordinates on older Qualcomm drivers",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_memu_draw.inc"
     },
     "android:dm/gfx/vk_android/vka_poolslot.h": {
@@ -2595,36 +2624,36 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "75649b0d9e41",
-     "date": "2026-12-09",
+     "commit": "1e276301dea1",
+     "date": "2026-12-20",
      "path": "dm/gfx/vk_android/vka_present.c",
      "ref": "android",
      "status": "ok",
-     "title": "Keep experimental display pacing separate from VRR capability",
+     "title": "Merge pull request 'DLSS stand-in: write RCAS into the output, and an opt-in fit to the screen size' (#1017) from rseeley1188/gsr2-screen-fit into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_present.c"
     },
     "android:dm/gfx/vk_android/vka_pso.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "f99fdc906458",
-     "date": "2026-12-11",
+     "commit": "106f5dc7a7d0",
+     "date": "2026-12-21",
      "path": "dm/gfx/vk_android/vka_pso.c",
      "ref": "android",
      "status": "ok",
-     "title": "Drop prewarm records of an earlier shader library without a skipped-draw line",
+     "title": "Add experimental NVN2 direct ray queries to Android Vulkan replay",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_pso.c"
     },
     "android:dm/gfx/vk_android/vka_psogate.h": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "0b97da126c8e",
-     "date": "2026-11-25",
+     "commit": "32773e3150ed",
+     "date": "2026-12-20",
      "path": "dm/gfx/vk_android/vka_psogate.h",
      "ref": "android",
      "status": "ok",
-     "title": "Vulkan replay: a frame's waits for background pipelines can share one budget (DM_VK_PSO_WAIT_FRAME_MS)",
+     "title": "Rank idle pipelines by allocation growth, rebuild time and reuse under pressure",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_psogate.h"
     },
     "android:dm/gfx/vk_android/vka_qsched.h": {
@@ -2643,12 +2672,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "76159735295e",
-     "date": "2026-12-17",
+     "commit": "b7edbda55ae1",
+     "date": "2026-12-21",
      "path": "dm/gfx/vk_android/vka_tex.c",
      "ref": "android",
      "status": "ok",
-     "title": "Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game",
+     "title": "Avoid white grid flicker on Turnip by disabling compression for sampled D16 arrays on Adreno 740",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_tex.c"
     },
     "android:dm/gfx/vk_android/vka_worker.c": {
@@ -2669,36 +2698,36 @@
       "chain-inbox/pool/pool.json",
       "research/objects/01-symptoms-causes-fixes.md"
      ],
-     "commit": "0af42426c152",
-     "date": "2026-12-17",
+     "commit": "7785976c1440",
+     "date": "2026-12-20",
      "path": "dm/host/hle_fs.c",
      "ref": "android",
      "status": "ok",
-     "title": "Initialize filesystem logging before exercising descriptor zero",
+     "title": "Validate mount names before mount and commit",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c"
     },
     "android:dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/CodeGenContext.cs": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "d3a8ea404d39",
-     "date": "2026-11-30",
+     "commit": "f2d6fdb440ab",
+     "date": "2026-12-19",
      "path": "dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/CodeGenContext.cs",
      "ref": "android",
      "status": "ok",
-     "title": "Translator: upstream nxnative's shader translator at 8d62601f (from 99330eb8), source only",
+     "title": "Bump Ryujinx Android sources to 2026-12-19.2 to match indexed Vulkan stage interfaces",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/CodeGenContext.cs"
     },
     "android:dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/Instructions.cs": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "2c74dd106b9e",
-     "date": "2026-11-30",
+     "commit": "f2d6fdb440ab",
+     "date": "2026-12-19",
      "path": "dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/Instructions.cs",
      "ref": "android",
      "status": "ok",
-     "title": "chain/ampere: round packed HFMA2 once to half",
+     "title": "Bump Ryujinx Android sources to 2026-12-19.2 to match indexed Vulkan stage interfaces",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/Instructions.cs"
     },
     "android:dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/Instructions/InstEmitMemory.cs": {
@@ -2764,12 +2793,12 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "ea246ce3363f",
-     "date": "2026-12-17",
+     "commit": "21d578102410",
+     "date": "2026-12-21",
      "path": "docs/advanced_settings.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'hid: let the touch screen drive an emulated mouse through Nmouse' (#983) from iH8Ecchi/BananaNative:mewg/touch-mouse-host into android",
+     "title": "Add Xenoblade Chronicles 3 - Nintendo Switch 2 Edition",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
     },
     "android:docs/agents/04-graphics.md": {
@@ -2816,12 +2845,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "94e75f3b9d63",
-     "date": "2026-12-17",
+     "commit": "5be7822a62e8",
+     "date": "2026-12-21",
      "path": "docs/agents/symptoms.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Vulkan: honor RGB9E5 compression limits on mixed-format Turnip storage images' (#1002) from oot-turnip-artifacts into android",
+     "title": "Merge pull request 'linux: shaders while playing (Quick Prepare, layer_watch.py beside the host)' (#561) from 1982tito/BananaNative:linux-layer into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
     },
     "android:docs/env_switches.tsv": {
@@ -2837,24 +2866,24 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "ea246ce3363f",
-     "date": "2026-12-17",
+     "commit": "55efcdc3d478",
+     "date": "2026-12-21",
      "path": "docs/env_switches.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'hid: let the touch screen drive an emulated mouse through Nmouse' (#983) from iH8Ecchi/BananaNative:mewg/touch-mouse-host into android",
+     "title": "Vulkan: transform feedback from geometry shaders",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
     },
     "android:docs/guides/pc-mac-packing.md": {
      "cited_in": [
       "research/13-banana-native/sources.md"
      ],
-     "commit": "d652abeb5344",
-     "date": "2026-11-12",
+     "commit": "b44b4f10e8a4",
+     "date": "2026-12-19",
      "path": "docs/guides/pc-mac-packing.md",
      "ref": "android",
      "status": "ok",
-     "title": "Player pages: Star Fox and Fire Emblem Fortune's Weave in the games table, Ocarina of Time's current state",
+     "title": "Prepare Banana Native 0.4.0 preview and the one-time save migration",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/guides/pc-mac-packing.md"
     },
     "android:docs/maintainers/handover.md": {
@@ -2909,12 +2938,12 @@
       "research/fps/notes/verification/cross-pacing-measurement.verify.md",
       "research/objects/sources.md"
      ],
-     "commit": "d0c161e70cf7",
-     "date": "2026-12-13",
+     "commit": "ac204b077cda",
+     "date": "2026-12-20",
      "path": "docs/reference/frame-rate.md",
      "ref": "android",
      "status": "ok",
-     "title": "Support FromSoftware CSFlipper frame-time table unlocking on Android",
+     "title": "Validate GPU clock calibration against submission duration and reject stale part timestamps",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/frame-rate.md"
     },
     "android:docs/reference/memory.md": {
@@ -2934,24 +2963,24 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "dae78d76c1df",
-     "date": "2026-12-17",
+     "commit": "e79301bf9ad7",
+     "date": "2026-12-20",
      "path": "docs/reference/memory.md",
      "ref": "android",
      "status": "ok",
-     "title": "Keep deferred SDK placement fixups out of Apple packs",
+     "title": "Fix masked depth prepass flicker on older Qualcomm drivers and guard prewarm history",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md"
     },
     "android:docs/reference/movies.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "bb2aab4be45f",
-     "date": "2026-12-10",
+     "commit": "240ca73235d9",
+     "date": "2026-12-19",
      "path": "docs/reference/movies.md",
      "ref": "android",
      "status": "ok",
-     "title": "Preserve H.264 parameter sets in decoder initialization",
+     "title": "Movie pictures: convert to RGBA in bands on four threads, hle_movie.c at -O3",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/movies.md"
     },
     "android:docs/reference/nvn-objects.md": {
@@ -2963,12 +2992,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "46f1eb794ac6",
-     "date": "2026-12-17",
+     "commit": "547f0f940de2",
+     "date": "2026-12-21",
      "path": "docs/reference/nvn-objects.md",
      "ref": "android",
      "status": "ok",
-     "title": "Bring up Jamboree TV Switch 2 Edition on Android",
+     "title": "Keep inactive meshes out of TLAS traversal during shader reloads",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md"
     },
     "android:docs/reference/packing.md": {
@@ -2978,12 +3007,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "8b979332860c",
-     "date": "2026-12-17",
+     "commit": "d23e496a8f07",
+     "date": "2026-12-20",
      "path": "docs/reference/packing.md",
      "ref": "android",
      "status": "ok",
-     "title": "Read launch Smash archives, external Frostbite manifests and CryEngine and Saber shader caches",
+     "title": "Keep sequential Unreal pak reads in the compressed NUP stream",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md"
     },
     "android:docs/reference/rendering.md": {
@@ -2997,12 +3026,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "76159735295e",
-     "date": "2026-12-17",
+     "commit": "ce73ff22dd8c",
+     "date": "2026-12-21",
      "path": "docs/reference/rendering.md",
      "ref": "android",
      "status": "ok",
-     "title": "Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game",
+     "title": "040074F013262001: capture its geometry-shader particles",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md"
     },
     "android:docs/reference/services.md": {
@@ -3011,12 +3040,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "a931a975f3e7",
-     "date": "2026-12-17",
+     "commit": "f4b510851e82",
+     "date": "2026-12-21",
      "path": "docs/reference/services.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Signal writable OutputStreams, honor forced lookups and preserve fd zero' (#989) from nxnative-dec-host into android",
+     "title": "04009B802881A000: Mewgenics on Android at 60 fps",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
     },
     "android:docs/reference/shaders.md": {
@@ -3028,12 +3057,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "58a501c26ae7",
-     "date": "2026-12-17",
+     "commit": "5be7822a62e8",
+     "date": "2026-12-21",
      "path": "docs/reference/shaders.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Read launch Smash archives, external Frostbite manifests and CryEngine and Saber shader caches' (#992) from nxnative-dec-packing into …",
+     "title": "Merge pull request 'linux: shaders while playing (Quick Prepare, layer_watch.py beside the host)' (#561) from 1982tito/BananaNative:linux-layer into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md"
     },
     "android:docs/reference/threads.md": {
@@ -4783,6 +4812,105 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-21",
+     "key": "#932",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932",
+     "why": [
+      "frame-generation",
+      "\"frame generation\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#930",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android,android: relieve the GPU clock floor and the encoder spin when the phone is hot",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/930",
+     "why": [
+      "heat",
+      "frame-generation",
+      "\"thermal\"",
+      "\"GPU clock\"",
+      "\"clock floor\"",
+      "\"frame generation\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1113",
+     "kind": "pull",
+     "state": "open",
+     "title": "linux AppImage: RAM saver off by default with 12 GB of memory and zram; packs record their packer commit",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1113",
+     "why": [
+      "\"RAM saver\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1112",
+     "kind": "issue",
+     "state": "open",
+     "title": "Missing resolutions after latest release",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1112",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\"",
+      "\"Samsung\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1111",
+     "kind": "pull",
+     "state": "open",
+     "title": "Android: console mode, upscaler and compute fixes, conservative early depth bounds",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1111",
+     "why": [
+      "\"occlusion\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1105",
+     "kind": "pull",
+     "state": "open",
+     "title": "Android: keep recently needed scratch blocks for a short while",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1105",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\"",
+      "\"Kokiri\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1103",
+     "kind": "pull",
+     "state": "open",
+     "title": "gfx, vk_android: NEON GOB deswizzle, NVN block recycling, and encoder power tuning",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1103",
+     "why": [
+      "\"heat\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1011",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android: run Lossless Scaling 4's DXBC frame generation",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1011",
+     "why": [
+      "frame-generation",
+      "\"frame generation\""
+     ]
+    },
+    {
      "date": "2026-12-20",
      "key": "#1062",
      "kind": "issue",
@@ -4815,22 +4943,6 @@
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1006",
      "why": [
       "\"Samsung\""
-     ]
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#930",
-     "kind": "pull",
-     "state": "open",
-     "title": "vk_android,android: relieve the GPU clock floor and the encoder spin when the phone is hot",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/930",
-     "why": [
-      "heat",
-      "frame-generation",
-      "\"thermal\"",
-      "\"GPU clock\"",
-      "\"clock floor\"",
-      "\"frame generation\""
      ]
     },
     {
@@ -4991,40 +5103,6 @@
      ]
     },
     {
-     "date": "2026-12-19",
-     "key": "#1011",
-     "kind": "pull",
-     "state": "open",
-     "title": "vk_android: run Lossless Scaling 4's DXBC frame generation",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1011",
-     "why": [
-      "\"frame generation\""
-     ]
-    },
-    {
-     "date": "2026-12-17",
-     "key": "#981",
-     "kind": "pull",
-     "state": "open",
-     "title": "vk_android: the host's pipeline cache for pipelines made without one, where a profile asks",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/981",
-     "why": [
-      "\"pipeline cache\""
-     ]
-    },
-    {
-     "date": "2026-12-13",
-     "key": "#932",
-     "kind": "pull",
-     "state": "open",
-     "title": "vk_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932",
-     "why": [
-      "frame-generation",
-      "\"frame generation\""
-     ]
-    },
-    {
      "date": "2026-12-12",
      "key": "#888",
      "kind": "issue",
@@ -5060,191 +5138,227 @@
       "\"Adreno 830\"",
       "\"8 Elite\""
      ]
+    },
+    {
+     "date": "2026-11-12",
+     "key": "#1",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Adding Polish in the game",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\""
+     ]
     }
    ],
    "merged": [
     {
-     "date": "2026-12-20",
-     "key": "#1081",
-     "title": "Vulkan: restore fast segment cache hits and retain hashed gap lookups",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1081"
+     "date": "2026-12-21",
+     "key": "#987",
+     "title": "Mewgenics: 120 and 90 fps, with the game clock at real speed",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/987"
     },
     {
-     "date": "2026-12-20",
-     "key": "#1079",
-     "title": "Switch: add experimental profiles for 80's OVERDRIVE, Broforce and Is This Seat Taken?",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1079"
+     "date": "2026-12-21",
+     "key": "#986",
+     "title": "vk_android + launcher: frame limits 120 and 90 for a Vulkan game whose profile has high_rate",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/986"
     },
     {
-     "date": "2026-12-20",
-     "key": "#1078",
-     "title": "Fire Emblem Engage: match Unity compute kernels and target 182 shader files",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1078"
+     "date": "2026-12-21",
+     "key": "#985",
+     "title": "Add Mewgenics (04009B802881A000) on Android at 60 fps",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/985"
     },
     {
-     "date": "2026-12-20",
-     "key": "#1077",
-     "title": "Resolve copied Vulkan uniform handles in command order",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1077"
+     "date": "2026-12-21",
+     "key": "#984",
+     "title": "launcher: a touch_mouse profile key, Touch input and Mouse settings",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/984"
     },
     {
-     "date": "2026-12-20",
-     "key": "#1076",
-     "title": "Batch adjacent Vulkan pool joins and update each owner once",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1076"
+     "date": "2026-12-21",
+     "key": "#982",
+     "title": "vk_android: give back a pipeline made before with the same content, where a profile asks",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/982"
     },
     {
-     "date": "2026-12-20",
-     "key": "#1075",
-     "title": "NVN: validate viewport ranges during recording and replay",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1075"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1074",
-     "title": "Host: respect keyboard output capacity and validate mount names",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1074"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1073",
-     "title": "Add opt-in GPU diagnostics to each game and summarize timing samples",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1073"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1072",
-     "title": "Use NVN sparse mappings for GPU transfers and indirect commands",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1072"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1071",
-     "title": "Move shader layer cleanup off the Android launch thread",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1071"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1070",
-     "title": "Prepare Unreal shaders without replaying compressed NUP prefixes",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1070"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1069",
-     "title": "Restore the pinned-level and driver recommendation checks on android",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1069"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1068",
-     "title": "Android: select compute build gates and Vulkan recipes per catalog profile",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1068"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1067",
-     "title": "Switch: add experimental Iconoclasts, Inscryption and INSIDE profiles",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1067",
+     "date": "2026-12-21",
+     "key": "#981",
+     "title": "vk_android: the host's pipeline cache for pipelines made without one, where a profile asks",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/981",
      "why": [
-      "qualcomm-driver"
+      "\"pipeline cache\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#980",
+     "title": "vk_android: aligned buffer-to-image uploads, where a profile asks",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/980"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#979",
+     "title": "vk_android: resolve a pass's resolve attachments again, where a profile asks",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/979"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#977",
+     "title": "Prepare: the job starts by itself after the notification question",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/977"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#971",
+     "title": "Add viewport-intersected renderArea narrowing mode (DM_VK_RP_AREA=2)",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/971"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#873",
+     "title": "Vulkan: transform feedback from geometry shaders",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/873"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#868",
+     "title": "Add Xenoblade Chronicles 3 - Nintendo Switch 2 Edition",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/868"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#866",
+     "title": "Shader translator: vector attribute stores from RZ store 0",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/866"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#561",
+     "title": "linux: shaders while playing (Quick Prepare, layer_watch.py beside the host)",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/561"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1114",
+     "title": "Xenoblade Chronicles 3 - Nintendo Switch 2 Edition: capture its geometry-shader particles",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1114"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1108",
+     "title": "Android: Fix white grid flicker in Ocarina of Time on Turnip (Adreno 740)",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1108",
+     "why": [
+      "ocarina-picture",
+      "\"flicker\"",
+      "\"Kokiri\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1095",
+     "title": "vk_android: keep dynamic depth/stencil and vertex buffers across pipeline binds on conformant drivers",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1095"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#1003",
+     "title": "Add experimental NVN2 direct ray queries to Android Vulkan replay",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1003"
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#545",
+     "title": "WIP: Add Linux graphical packer launcher",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/545"
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#1098",
+     "title": "Android: limit pipeline memory and fix Bananza rendering on older Qualcomm drivers",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1098",
+     "why": [
+      "\"pipeline cache\""
      ]
     },
     {
      "date": "2026-12-20",
-     "key": "#1066",
-     "title": "Fast Prepare: add targeted shader file lists for seven Switch builds",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1066"
+     "key": "#1094",
+     "title": "Bound repeat Turnip startup waits with a matching cache",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1094"
     },
     {
      "date": "2026-12-20",
-     "key": "#1065",
-     "title": "Android: reject preparation jobs owned by another app package",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1065"
+     "key": "#1093",
+     "title": "Tests: run the Android SPIR-V input rewrite checks",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1093"
     },
     {
      "date": "2026-12-20",
-     "key": "#1064",
-     "title": "Android: stage only changed save files on shared storage",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1064"
+     "key": "#1092",
+     "title": "vk_android_spv: hoist uniform GMEM_MAP lookups for straight-line vertex shaders",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1092",
+     "why": [
+      "adreno-830",
+      "qualcomm-driver",
+      "\"Adreno 830\"",
+      "\"Kokiri\""
+     ]
     },
     {
      "date": "2026-12-20",
-     "key": "#1063",
-     "title": "Vulkan: reduce repeated searches for unmapped addresses",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1063"
+     "key": "#1091",
+     "title": "Vulkan: preserve file-backed pool data on allocation failure and address reuse",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1091"
     },
     {
      "date": "2026-12-20",
-     "key": "#1061",
-     "title": "Prepare NUP updates that keep main.npdm in the base package",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1061"
+     "key": "#1090",
+     "title": "Vulkan GPU timing checks for impossible calibration and stale query results",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1090"
     },
     {
      "date": "2026-12-20",
-     "key": "#1060",
-     "title": "Android: prewarm shaders for 120 game profiles with startup progress and Skip",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1060"
+     "key": "#1089",
+     "title": "Vulkan: narrow repeated pending GPU write scans by address",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1089"
     },
     {
      "date": "2026-12-20",
-     "key": "#1059",
-     "title": "Switch 1: add four experimental PICROSS S profiles",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1059"
+     "key": "#1088",
+     "title": "NVN: index CPU-written textures for large mapped-range flushes",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1088"
     },
     {
      "date": "2026-12-20",
-     "key": "#1058",
-     "title": "Vulkan: keep replaced replay resources alive through submission",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1058"
+     "key": "#1087",
+     "title": "Frame generation: preserve the previous input after a failed fence wait",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1087",
+     "why": [
+      "\"frame generation\""
+     ]
     },
     {
      "date": "2026-12-20",
-     "key": "#1057",
-     "title": "Textures: deswizzle large block-linear levels in eight-row bands",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1057"
+     "key": "#1086",
+     "title": "NVN: cache prep_write range lookups and skip clean-page CAS",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1086",
+     "why": [
+      "adreno-830",
+      "ocarina-picture",
+      "\"Adreno 830\"",
+      "\"occlusion\"",
+      "\"Kokiri\""
+     ]
     },
     {
      "date": "2026-12-20",
-     "key": "#1056",
-     "title": "Vulkan: protect placement tracking and report memory churn",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1056"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1055",
-     "title": "Credit Android dependencies and check notice links",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1055"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1054",
-     "title": "Prepare shaders by default and warm pipelines after a GPU driver switch",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1054"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1053",
-     "title": "Complete Fast Prepare lists for Pokémon Sword, Shield and Kirby’s Return to Dream Land Deluxe",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1053"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1052",
-     "title": "Allow LZNA shader blocks through the desktop pyooz fallback",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1052"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1051",
-     "title": "Match Fast Prepare sources to the installed update of a union profile",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1051"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1048",
-     "title": "Read Visual Concepts shader archives and add NBA 2K26 updates 1.03 and 1.10",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1048"
+     "key": "#1085",
+     "title": "Vulkan: reuse the placed segment list on the recording thread",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1085"
     }
    ],
    "name": "Banana Native",
@@ -9277,19 +9391,7 @@
     }
    },
    "label": "doc",
-   "matches": [
-    {
-     "date": "2026-11-20",
-     "key": "#514",
-     "kind": "pull",
-     "state": "closed",
-     "title": "Android: the game above, the touch controls below",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/514",
-     "why": [
-      "firmware"
-     ]
-    }
-   ],
+   "matches": [],
    "merged": [
     {
      "date": "2026-11-24",
@@ -9775,16 +9877,6 @@
      "url": "https://github.com/doitsujin/dxvk/pull/6096",
      "why": [
       "\"Turnip\""
-     ]
-    },
-    {
-     "date": "2026-11-21",
-     "key": "#6057",
-     "title": "Add ARM64 NEON support for bit utilities in util_bit.h",
-     "url": "https://github.com/doitsujin/dxvk/pull/6057",
-     "why": [
-      "\"arm64ec\"",
-      "\"ARM64\""
      ]
     }
    ],
@@ -10913,26 +11005,6 @@
      "why": [
       "\"arm64ec\""
      ]
-    },
-    {
-     "date": "2026-11-21",
-     "key": "#6148",
-     "title": "FEXMingwTests: Adds AVX fault test",
-     "url": "https://github.com/FEX-Emu/FEX/pull/6148",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\"",
-      "\"AVX\""
-     ]
-    },
-    {
-     "date": "2026-11-21",
-     "key": "#6147",
-     "title": "WOW64: Enable AVX support",
-     "url": "https://github.com/FEX-Emu/FEX/pull/6147",
-     "why": [
-      "\"AVX\""
-     ]
     }
    ],
    "name": "FEX",
@@ -11526,8 +11598,56 @@
   },
   "gamenative": {
    "commits": {
-    "count": 50,
+    "count": 72,
     "matches": [
+     {
+      "date": "2026-12-21",
+      "sha": "1ee9f2de0bb7",
+      "title": "Proton 11.0-3 ARM64ec rebuild 8: manifest entry and default for new containers (#2671)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/1ee9f2de0bb79c6dd3f93cefa88a58ae92beeef4",
+      "why": [
+       "windows-arm",
+       "\"arm64ec\""
+      ]
+     },
+     {
+      "date": "2026-12-21",
+      "sha": "1a76adeaaea5",
+      "title": "Manifest: Proton 11.0-3 ARM64ec rebuild 7 (#2668)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/1a76adeaaea5d59b6b25c25659f3211788fa3026",
+      "why": [
+       "windows-arm",
+       "\"arm64ec\""
+      ]
+     },
+     {
+      "date": "2026-12-21",
+      "sha": "f55390a6717d",
+      "title": "Stop forcing D3D12 shader model 6.0 in new containers (#2664)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/f55390a6717dd016aa9c72b90d205f0deb0e6445",
+      "why": [
+       "\"D3D12\""
+      ]
+     },
+     {
+      "date": "2026-12-20",
+      "sha": "aaaee97bdec1",
+      "title": "Proton 11.0-3 ARM64ec rebuild 6: manifest entry and default for new containers (#2653)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/aaaee97bdec1bf096fc87c67d79ce87061fce42c",
+      "why": [
+       "windows-arm",
+       "\"arm64ec\""
+      ]
+     },
+     {
+      "date": "2026-12-20",
+      "sha": "db3aae223e59",
+      "title": "Path of Exile 2: start on the DirectX 12 renderer (#2649)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/db3aae223e5922f530caad31e30f82e326d4725d",
+      "why": [
+       "\"DirectX 12\""
+      ]
+     },
      {
       "date": "2026-12-20",
       "sha": "aecdfb8f9eb8",
@@ -11732,12 +11852,12 @@
       "research/fps/notes/verification/device-samsung-software-levers.verify.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "1d4fd719a1d4",
-     "date": "2026-12-09",
+     "commit": "a7c859d566ef",
+     "date": "2026-12-21",
      "path": "app/src/main/AndroidManifest.xml",
      "ref": "master",
      "status": "ok",
-     "title": "Save upload waits for a connection after an offline exit (#2595)",
+     "title": "System menu: plan strip in the profile card (#2657)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/AndroidManifest.xml"
     },
     "master:app/src/main/java/app/gamenative/PrefManager.kt": {
@@ -11750,12 +11870,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "1c6e2a128568",
-     "date": "2026-12-15",
+     "commit": "10af8c994551",
+     "date": "2026-12-21",
      "path": "app/src/main/java/app/gamenative/PrefManager.kt",
      "ref": "master",
      "status": "ok",
-     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) …",
+     "title": "First run: first game follow-ups; plan sheet shows what Optimize improved (#2661)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt"
     },
     "master:app/src/main/java/app/gamenative/display/GameNativeDrm.kt": {
@@ -11893,24 +12013,24 @@
       "research/fps/notes/verification/cross-pacing-measurement.verify.md",
       "research/fps/notes/verification/gap-gtav-enhanced.verify.md"
      ],
-     "commit": "1c6e2a128568",
-     "date": "2026-12-15",
+     "commit": "923cb9894689",
+     "date": "2026-12-20",
      "path": "app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt",
      "ref": "master",
      "status": "ok",
-     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) …",
+     "title": "Controller input: cache device checks and binding lookups, skip per-event allocations (#2572)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/BestConfigService.kt": {
      "cited_in": [
       "research/fps/notes/gap-gtav-enhanced.md"
      ],
-     "commit": "34f3bddd13d8",
-     "date": "2026-12-01",
+     "commit": "aecdfb8f9eb8",
+     "date": "2026-12-20",
      "path": "app/src/main/java/app/gamenative/utils/BestConfigService.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Experimental build: x86-64 Wine processes in an ARM64EC container (#2548)",
+     "title": "DX wrapper: one DXVK + VKD3D entry (#2630)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/BestConfigService.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/ContainerUtils.kt": {
@@ -11926,12 +12046,12 @@
       "research/fps/notes/verification/gtav-gamenative-state.verify.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "1c6e2a128568",
-     "date": "2026-12-15",
+     "commit": "1ee9f2de0bb7",
+     "date": "2026-12-21",
      "path": "app/src/main/java/app/gamenative/utils/ContainerUtils.kt",
      "ref": "master",
      "status": "ok",
-     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) …",
+     "title": "Proton 11.0-3 ARM64ec rebuild 8: manifest entry and default for new containers (#2671)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/ContainerUtils.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/LsfgQuickMenuHelper.kt": {
@@ -11985,12 +12105,12 @@
       "research/fps/notes/verification/gtav-gamenative-state.verify.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "4129f1902b7e",
-     "date": "2026-12-14",
+     "commit": "f55390a6717d",
+     "date": "2026-12-21",
      "path": "app/src/main/java/com/winlator/container/Container.java",
      "ref": "master",
      "status": "ok",
-     "title": "Open the keyboard when a Steam game asks for it (#2611)",
+     "title": "Stop forcing D3D12 shader model 6.0 in new containers (#2664)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/container/Container.java"
     },
     "master:app/src/main/java/com/winlator/contents/AdrenotoolsManager.java": {
@@ -12019,12 +12139,12 @@
       "research/fps/notes/verification/gtav-settings.verify.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "93e0b157e88e",
-     "date": "2026-11-11",
+     "commit": "aecdfb8f9eb8",
+     "date": "2026-12-20",
      "path": "app/src/main/java/com/winlator/core/DXVKHelper.java",
      "ref": "master",
      "status": "ok",
-     "title": "Added feature for game optimization (#2363)",
+     "title": "DX wrapper: one DXVK + VKD3D entry (#2630)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/core/DXVKHelper.java"
     },
     "master:app/src/main/java/com/winlator/core/DefaultVersion.java": {
@@ -12033,12 +12153,12 @@
       "research/fps/notes/gtav-translation-stack.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "6eec1799f49c",
-     "date": "2026-12-02",
+     "commit": "ebfc85ecb85c",
+     "date": "2026-12-19",
      "path": "app/src/main/java/com/winlator/core/DefaultVersion.java",
      "ref": "master",
      "status": "ok",
-     "title": "Code maps: upload listed extension kinds unchanged, capture options from the upload reply, more upload metadata; FEX 2611-gn-13 in the manifest and the default …",
+     "title": "DXVK 3.2.1, VKD3D 3.2 and Turnip v27.0.0-R4 defaults (#2631)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/core/DefaultVersion.java"
     },
     "master:app/src/main/java/com/winlator/core/GPUHelper.java": {
@@ -12117,12 +12237,12 @@
       "research/fps/notes/gtav-translation-stack.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "41de9fdb3200",
-     "date": "2026-12-05",
+     "commit": "16db93dd2528",
+     "date": "2026-12-20",
      "path": "app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java",
      "ref": "master",
      "status": "ok",
-     "title": "neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU with FSR 4.1.1 on supported devices …",
+     "title": "FEX code caches: stop an image at once when the compiler cannot decode its recorded blocks (#2655)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java"
     },
     "master:app/src/main/java/com/winlator/xserver/extensions/PresentExtension.java": {
@@ -12142,12 +12262,12 @@
      "cited_in": [
       "research/adreno-830/notes/custom-drivers.md"
      ],
-     "commit": "c1dc119eeb41",
-     "date": "2026-11-30",
+     "commit": "aecdfb8f9eb8",
+     "date": "2026-12-20",
      "path": "app/src/main/res/values/arrays.xml",
      "ref": "master",
      "status": "ok",
-     "title": "feat: GNAudio, a new container's audio option, run with pulseaudio equivalent features and lower cpu usage (#2476)",
+     "title": "DX wrapper: one DXVK + VKD3D entry (#2630)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/arrays.xml"
     },
     "master:app/src/main/res/values/strings.xml": {
@@ -12160,12 +12280,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "1c6e2a128568",
-     "date": "2026-12-15",
+     "commit": "afffbeccf463",
+     "date": "2026-12-21",
      "path": "app/src/main/res/values/strings.xml",
      "ref": "master",
      "status": "ok",
-     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) …",
+     "title": "System menu: profile card scrolls with the list and is shorter on a paid plan (#2666)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
     },
     "master:manifest.json": {
@@ -12180,12 +12300,12 @@
       "research/fps/notes/verification/gtav-translation-stack.verify.md",
       "research/upstream-dxvk/sources.md"
      ],
-     "commit": "214de540231b",
-     "date": "2026-12-14",
+     "commit": "1ee9f2de0bb7",
+     "date": "2026-12-21",
      "path": "manifest.json",
      "ref": "master",
      "status": "ok",
-     "title": "Add Proton 11.0-3 rebuild 3 to the manifest (#2622)",
+     "title": "Proton 11.0-3 ARM64ec rebuild 8: manifest entry and default for new containers (#2671)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/manifest.json"
     }
    },
@@ -13173,6 +13293,17 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-21",
+     "key": "#2656",
+     "kind": "pull",
+     "state": "open",
+     "title": "Improve S-Pen stylus support in old Samsung devices (OneUI 5/Android 13 and older)",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2656",
+     "why": [
+      "\"Samsung\""
+     ]
+    },
+    {
      "date": "2026-12-11",
      "key": "#2612",
      "kind": "pull",
@@ -13236,6 +13367,158 @@
    ],
    "merged": [
     {
+     "date": "2026-12-21",
+     "key": "#2671",
+     "title": "Proton 11.0-3 ARM64ec rebuild 8: manifest entry and default for new containers",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2671",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2670",
+     "title": "Workshop: tell the Steam client which items are installed",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2670"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2669",
+     "title": "Ubisoft sign-in: keep the session the page stores, and close when none is found",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2669"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2668",
+     "title": "Manifest: Proton 11.0-3 ARM64ec rebuild 7",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2668",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2667",
+     "title": "Workshop: keep the app's files out of item folders",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2667"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2666",
+     "title": "System menu: profile card scrolls with the list and is shorter on a paid plan",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2666"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2664",
+     "title": "Stop forcing D3D12 shader model 6.0 in new containers",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2664",
+     "why": [
+      "\"vkd3d\"",
+      "\"D3D12\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2663",
+     "title": "Manifest: remove Turnip v27.0.0-GN1",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2663"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2662",
+     "title": "Manifest: Turnip v27.0.0-GN2 as an optional driver",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2662",
+     "why": [
+      "adreno-830",
+      "\"Adreno 830\""
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2661",
+     "title": "First run: first game follow-ups; plan sheet shows what Optimize improved",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2661"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2660",
+     "title": "Plan sheet: Manage subscription opens the billing page; plan strip and library tile fixes",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2660"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2659",
+     "title": "First run: an updated install never gets the first game screen",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2659"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2658",
+     "title": "First run: suggest a first game that works well on this device",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2658"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2657",
+     "title": "System menu: plan strip in the profile card",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2657"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#2627",
+     "title": "Detect Ubisoft loaders in Binaries/Win32",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2627"
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#2655",
+     "title": "FEX code caches: stop an image at once when the compiler cannot decode its recorded blocks",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2655"
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#2653",
+     "title": "Proton 11.0-3 ARM64ec rebuild 6: manifest entry and default for new containers",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2653",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#2652",
+     "title": "FEX code caches: stop retrying images whose compile fails or gets stuck",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2652"
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#2650",
+     "title": "Manifest: RADV Xclipse 27.0.0-devel as an optional driver",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2650",
+     "why": [
+      "\"Samsung\""
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#2649",
+     "title": "Path of Exile 2: start on the DirectX 12 renderer",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2649",
+     "why": [
+      "\"DirectX 12\""
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#2648",
+     "title": "Add Proton 11.0-3 x86-64 (4) to the component manifest",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2648"
+    },
+    {
      "date": "2026-12-20",
      "key": "#2647",
      "title": "x64 guest runtime 20261220: Anti-Cheat mode starts on stock Android phones",
@@ -13277,6 +13560,12 @@
      "url": "https://github.com/utkarshdalal/GameNative/pull/2629"
     },
     {
+     "date": "2026-12-20",
+     "key": "#2572",
+     "title": "Controller input: cache device checks and binding lookups, skip per-event allocations",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2572"
+    },
+    {
      "date": "2026-12-19",
      "key": "#2643",
      "title": "Overlay: a drive root is a folder, not a link",
@@ -13297,189 +13586,6 @@
      "key": "#2640",
      "title": "Ubisoft sign-in: forget the last account so another one can sign in",
      "url": "https://github.com/utkarshdalal/GameNative/pull/2640"
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2639",
-     "title": "EA sign-out: clear the web session so another account can sign in",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2639"
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2638",
-     "title": "Add Proton 11.0-3 ARM64ec (5) to the component manifest",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2638",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2637",
-     "title": "Manifest: Turnip v27.0.0-GN1 as an optional driver",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2637",
-     "why": [
-      "adreno-830",
-      "\"Adreno 830\""
-     ]
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2636",
-     "title": "Ubisoft: find a game executable that sits in the working directory",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2636"
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2635",
-     "title": "Async follows the DXVK that is loaded, not the stored keys",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2635"
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2634",
-     "title": "Best config request sends the app version name",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2634"
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2633",
-     "title": "A vkd3d container with an old DXVK loads the default DXVK",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2633",
-     "why": [
-      "\"vkd3d\""
-     ]
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2632",
-     "title": "Known configs on Adreno 6xx keep their DXVK version",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2632"
-    },
-    {
-     "date": "2026-12-19",
-     "key": "#2631",
-     "title": "DXVK 3.2.1, VKD3D 3.2 and Turnip v27.0.0-R4 defaults",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2631",
-     "why": [
-      "qualcomm-driver",
-      "\"vkd3d\""
-     ]
-    },
-    {
-     "date": "2026-12-18",
-     "key": "#2628",
-     "title": "VKD3D 3.2 ARM64EC build on ARM64EC Proton; Turnip v27.0.0-R4 and Gen8 V41 in the manifest, V41 default on Adreno 83x",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2628",
-     "why": [
-      "d3d12-arm",
-      "windows-arm",
-      "\"vkd3d\"",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-12-18",
-     "key": "#2626",
-     "title": "DXVK 3.2.1 in the manifest; its ARM64EC build is used on ARM64EC Proton",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2626",
-     "why": [
-      "windows-arm",
-      "\"vkd3d\"",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-12-18",
-     "key": "#2624",
-     "title": "Windows Media: Wine's decoders on arm64ec Proton 11; Proton 11.0-3 rebuild 4 is the default",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2624",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-12-16",
-     "key": "#2625",
-     "title": "NeuralScale: upscaling is detected on download and Edit Container, no first launch needed",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2625"
-    },
-    {
-     "date": "2026-12-15",
-     "key": "#2623",
-     "title": "fix: GNAudio resume issue and more games to support",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2623"
-    },
-    {
-     "date": "2026-12-15",
-     "key": "#2621",
-     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) without real root",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2621",
-     "why": [
-      "\"Gamescope\""
-     ]
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#2622",
-     "title": "Add Proton 11.0-3 rebuild 3 to the manifest",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2622",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#2620",
-     "title": "Record managed methods for 32-bit .NET Framework games (Wine Mono)",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2620"
-    },
-    {
-     "date": "2026-12-14",
-     "key": "#2611",
-     "title": "Open the keyboard when a Steam game asks for it",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2611"
-    },
-    {
-     "date": "2026-12-13",
-     "key": "#2619",
-     "title": "Membership: plan and purchase steps in usage analytics",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2619"
-    },
-    {
-     "date": "2026-12-13",
-     "key": "#2613",
-     "title": "Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2613",
-     "why": [
-      "adreno-830",
-      "qualcomm-driver",
-      "\"Adreno 830\"",
-      "\"8 Elite\"",
-      "\"Android 17\"",
-      "\"Gamescope\""
-     ]
-    },
-    {
-     "date": "2026-12-12",
-     "key": "#2617",
-     "title": "Manage DLC: list owned DLC that has no download as included with the game",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2617"
-    },
-    {
-     "date": "2026-12-12",
-     "key": "#2615",
-     "title": "wrapper-gamenative 20261212: vkd3d-proton 3.2 and DXVK 3 on Mali, PowerVR and Xclipse",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2615",
-     "why": [
-      "d3d12-arm",
-      "\"vkd3d\"",
-      "\"D3D12\"",
-      "\"Android 17\""
-     ]
     }
    ],
    "name": "GameNative",
@@ -22275,7 +22381,7 @@
   },
   "proton-wine": {
    "commits": {
-    "count": 14,
+    "count": 17,
     "matches": [
      {
       "date": "2026-12-18",
@@ -22426,6 +22532,30 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-21",
+     "key": "#181",
+     "kind": "pull",
+     "state": "open",
+     "title": "dwrite: try Tahoma for unmapped Retroma Vibes punctuation",
+     "url": "https://github.com/GameNative/proton-wine/pull/181",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#179",
+     "kind": "pull",
+     "state": "open",
+     "title": "Retry packaged ARM64 winebus when the prefix driver has the wrong machine",
+     "url": "https://github.com/GameNative/proton-wine/pull/179",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
      "date": "2026-12-20",
      "key": "#176",
      "kind": "pull",
@@ -22508,6 +22638,24 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-21",
+     "key": "#183",
+     "title": "android: scale a game allocator's arena to fit a 39-bit address space",
+     "url": "https://github.com/GameNative/proton-wine/pull/183"
+    },
+    {
+     "date": "2026-12-21",
+     "key": "#182",
+     "title": "android: stable network card address and a default route",
+     "url": "https://github.com/GameNative/proton-wine/pull/182"
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#178",
+     "title": "android: turn off heap pointer tagging in Wine processes",
+     "url": "https://github.com/GameNative/proton-wine/pull/178"
+    },
     {
      "date": "2026-12-20",
      "key": "#177",
@@ -22622,10 +22770,18 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-21",
+     "files": 4,
+     "name": "Proton Wine 11.0-3 (proton-11.0-3-20261221)",
+     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: aa20b309133f1797808d081397f54956fd45fca7 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
+     "tag": "proton-11.0-3-20261221",
+     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261221"
+    },
+    {
      "date": "2026-12-20",
      "files": 4,
      "name": "Proton Wine 11.0-3 (proton-11.0-3-20261220)",
-     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: 5a12f718098db669fe038d8fb57d8982199bf0d8 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
+     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: 058a97e491dbb31b6b26230168837c39df227493 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
      "tag": "proton-11.0-3-20261220",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261220"
     },
@@ -22692,14 +22848,6 @@
      "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: db338ed221b9bc989641c2d77693d72cc93a2ce7 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
      "tag": "proton-11.0-3-20261127",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261127"
-    },
-    {
-     "date": "2026-11-26",
-     "files": 4,
-     "name": "Proton Wine 11.0-3 (proton-11.0-3-20261126)",
-     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: c26df91d17218435a328791ba8434d51c9406da1 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
-     "tag": "proton-11.0-3-20261126",
-     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261126"
     }
    ],
    "repo": {
@@ -22708,6 +22856,11 @@
     "status": "ok"
    },
    "tags": [
+    {
+     "date": "2026-12-21",
+     "tag": "proton-11.0-3-20261221",
+     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261221"
+    },
     {
      "date": "2026-12-20",
      "tag": "proton-11.0-3-20261220",
@@ -22749,10 +22902,6 @@
     {
      "tag": "proton-11.0-3-20261127",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261127"
-    },
-    {
-     "tag": "proton-11.0-3-20261126",
-     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261126"
     }
    ],
    "tier": "a",
