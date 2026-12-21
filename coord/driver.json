@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T19:35Z",
+ "updated": "2026-12-21T19:40Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1282,6 +1282,22 @@
    "next": "None: direct memory is cleared as the cause. The repeat of three pictures went and the frame rate rose to 3 fps, so whether it stays off is the runner's call"
   },
   {
+   "id": "speckle.f758-piece-rest",
+   "kind": "run",
+   "status": "open",
+   "owner": "runner",
+   "order": 1,
+   "title": "Fix try 9: runner f7.58, released streamed-geometry space rests three frames before reuse and refills in place wait for the card (MRD308); being built by the runner, about three hours from 19:30 UTC",
+   "evidence": [
+    "MRD297",
+    "MRD304",
+    "MRD307",
+    "MRD308"
+   ],
+   "expect": "The runner about 50 %: fans, flat surfaces and blank walls go, on fix try 6's profile with batching and compaction on, at about 3 fps. The build's count of releases reused within three frames reading 0 ends the lead without a picture",
+   "next": "Check the release (tag, SHA-256, size) and the run sheet's entry when the runner publishes; then hand over with a cool start and a video at the window"
+  },
+  {
    "id": "speckle.fix8-nobatch",
    "kind": "run",
    "status": "failed",
@@ -1325,11 +1341,12 @@
     "MRD304",
     "MRD305",
     "MRD307",
+    "MRD308",
     "MRL144",
     "MRO78"
    ],
-   "expect": "Open: direct memory off, compaction off and one draw at a time all leave wrong shapes on single frames (MRD304, MRD307). Left: the title's cull lists and indirect arguments as the card sees them, or the driver's order between a compute write and the draw that reads it",
-   "next": "A build from the runner or a driver from this session, as one fix try; no owner run until one of them can ship"
+   "expect": "The runner's reading (MRD308): a late list reads streamed-geometry space that was freed and refilled with another mesh. Wrong if f7.58's count of early reuse reads 0, or the shapes stay with the rest on",
+   "next": "Fix try 9 on f7.58 decides (speckle.f758-piece-rest)"
   },
   {
    "id": "speckle.fix4b-plainrefl",
