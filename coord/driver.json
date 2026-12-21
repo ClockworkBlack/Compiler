@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T01:40Z",
+ "updated": "2026-12-21T01:48Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1263,16 +1263,17 @@
    "status": "open",
    "owner": "owner",
    "order": 6,
-   "title": "A colour A/B on the store guard's cap (the fps session's PMO14): the colour profile with the forward-lit draw's entry (4eb407bd8e8d0223) at 2048 in place of 256, every other entry and setting unchanged; a session of its own after the crowd arm, cool start, unplugged, the same spot with the sun or lit surfaces in view",
+   "title": "An optional colour A/B on the forward-lit draw's own cap (from the fps session's PMO14): the colour profile with that draw's entry (4eb407bd8e8d0223) at 2048 in place of 256 and the draw named as a census point, every other entry and setting unchanged; a session of its own, last in the queue, cool start, unplugged, the same spot with lit surfaces in view",
    "evidence": [
     "MRO56",
+    "MRD194",
     "MRD192",
     "MRO55",
     "MRL111"
    ],
-   "expect": "The forward-lit surfaces come out brighter and closer to what the exposure assumes, with the texels over 1,000 and the count at the haze pass's inputs flat from frame to frame: then 2,048 can stay. If the over-1,000 count grows frame on frame, the cap goes back to 256. Wrong if the draw's colour still stops at 256: then the clip comes from elsewhere (the runner's guard start line shows which stores are guarded). Moot if the marker run names the source of the bright texels and it is fixed there",
-   "next": "Settled with the fps and gpu sessions by 01:40 UTC 21 Dec (MRD192): one entry, 2,048; a944b2f732760372, the main lighting pass, keeps 256; the disc's program has no entry to raise. The mods session writes the entry as a draft now and clears the draft flag after the marker run is read; the runner is asked which of the draw's two stores its guard covers.",
-   "updated": "2026-12-21T01:40Z"
+   "expect": "The census of the draw's own targets, before and after it, shows what it writes above 256: with almost no green (the speckle's kind) the cap stays at 256; all channels rising together on lit surfaces means light that was meant to be bright, and 2,048 can stay. The picture at large should not change: the cut seen at the luminance downsample is most likely the haze pass's guard, and the 1,607 is the target's alpha (MRD194). If the texels over 1,000 grow from frame to frame, the cap goes back. Moot if the marker run names the source of the bright texels and it is fixed there",
+   "next": "01:48 UTC 21 Dec: the phone's own logs changed what this run can show (MRD194): both of the draw's stores are guarded, the disc has no entry and is drawn after the haze pass, and the cut at 256 in the frame the proposal rests on is most likely the haze pass's, on over-bright texels with almost no green. Sent to the fps and gpu sessions for their check. The entry stays a draft; the haze pass's entry is not raised while the speckle's source is unfixed.",
+   "updated": "2026-12-21T01:48Z"
   },
   {
    "id": "speckle.atomic-guard",
