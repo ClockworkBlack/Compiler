@@ -1,0 +1,216 @@
+From 1557a37e73e7d266a3f1605350bd4b217d44d4ee Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 01:07:41 +0000
+Subject: [PATCH] f7.53 (2): the depth twins', format views' and title castable
+ lists' counts on the info level, in every build
+
+- The depth twins' line (twin copies into depth textures and into
+  twins a frame, depth planes drawn from their twins, depth planes not
+  given back to a twin so far) was a debug line, and the release build
+  logs from INFO: no phone run had it. It is now also said on the info
+  level, once a minute.
+- The format views' line (castable textures made and alive, cast views,
+  alias copies a frame, views of another family refused, title
+  castable lists) was a diagnostics build's debug line. It is now in
+  every build, on the info level, once a minute, its per-frame counts
+  over the frames presented since the last line. The commands that
+  write a texture and read its cast view, by program, stay diagnostics
+  only (their hook is), and the line says so.
+- Each distinct castable list the title gives a committed resource
+  (its format, flags, size and the formats listed) is said once on the
+  info level, the first 32.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/copystat.rs    |  1 -
+ crates/larp-gpu/src/formatviews.rs | 80 ++++++++++++++++++++----------
+ crates/larp-gpu/src/host.rs        | 23 +++++++++
+ crates/larp-gpu/src/resource.rs    | 16 ++++++
+ 4 files changed, 93 insertions(+), 27 deletions(-)
+
+diff --git a/crates/larp-gpu/src/copystat.rs b/crates/larp-gpu/src/copystat.rs
+index 6d3a855..3a6bda5 100644
+--- a/crates/larp-gpu/src/copystat.rs
++++ b/crates/larp-gpu/src/copystat.rs
+@@ -1378,7 +1378,6 @@ pub(crate) fn log(frames: f64) {
+     crate::loopreport::report();
+     crate::query::report(frames);
+     crate::texevents::report(frames);
+-    crate::formatviews::report(frames);
+     crate::halves::report(frames);
+     crate::f7twins::report();
+     crate::copyback::report(frames);
+diff --git a/crates/larp-gpu/src/formatviews.rs b/crates/larp-gpu/src/formatviews.rs
+index b48c4eb..9f0fe96 100644
+--- a/crates/larp-gpu/src/formatviews.rs
++++ b/crates/larp-gpu/src/formatviews.rs
+@@ -181,31 +181,63 @@ pub(crate) fn same_family(own: u32, view: u32) {
+     }
+ }
+ 
+-/// The diagnostics report's line.
+-#[cfg(feature = "diagnostics")]
+-pub(crate) fn report(frames: f64) {
++/// F7 (f7.53): the format views' line, once a minute on the info level in every build (it was
++/// a diagnostics build's debug line, so no run of the phone had it), its per-frame counts over
++/// the frames presented since the last line. The commands writing a texture and reading its
++/// cast view, and the same-family pairs, are counted in diagnostics builds only.
++pub(crate) fn report() {
++    static LAST: std::sync::Mutex<Option<(std::time::Instant, u64)>> = std::sync::Mutex::new(None);
++    let presented = crate::queue::presented();
++    let frames = {
++        let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
++        match *last {
++            Some((at, _)) if at.elapsed().as_secs() < 60 => return,
++            Some((_, before)) => {
++                *last = Some((std::time::Instant::now(), presented));
++                presented.saturating_sub(before) as f64
++            }
++            None => {
++                // The first call starts the count.
++                *last = Some((std::time::Instant::now(), presented));
++                COUNT[N::Copies as usize].store(0, Relaxed);
++                return;
++            }
++        }
++    };
+     let c: [u64; COUNTS] = std::array::from_fn(|i| COUNT[i].load(Relaxed));
+     let per_frame = |n: N| COUNT[n as usize].swap(0, Relaxed) as f64 / frames.max(1.0);
+-    let (copies, both) = (per_frame(N::Copies), per_frame(N::Both));
+-    let programs: Vec<String> = BOTH
+-        .lock()
+-        .unwrap_or_else(|e| e.into_inner())
+-        .iter()
+-        .map(|(name, n)| format!("{name} ({n})"))
+-        .collect();
+-    let same: Vec<String> = SAME
+-        .lock()
+-        .unwrap_or_else(|e| e.into_inner())
+-        .iter()
+-        .map(|((own, view), n)| format!("{own}->{view} ({n})"))
+-        .collect();
++    let copies = per_frame(N::Copies);
++    #[cfg(feature = "diagnostics")]
++    let both_text = {
++        let both = per_frame(N::Both);
++        let programs: Vec<String> = BOTH
++            .lock()
++            .unwrap_or_else(|e| e.into_inner())
++            .iter()
++            .map(|(name, n)| format!("{name} ({n})"))
++            .collect();
++        let same: Vec<String> = SAME
++            .lock()
++            .unwrap_or_else(|e| e.into_inner())
++            .iter()
++            .map(|((own, view), n)| format!("{own}->{view} ({n})"))
++            .collect();
++        format!(
++            "commands writing a texture and reading its cast view {both:.1} a frame (since the start, by program: {}); \
++             same-family views given the texture's format, by pair (texture->view): {}, other pairs {}",
++            if programs.is_empty() { "none".into() } else { programs.join(", ") },
++            if same.is_empty() { "none".into() } else { same.join(", ") },
++            c[N::SameFamilyOther as usize],
++        )
++    };
++    #[cfg(not(feature = "diagnostics"))]
++    let both_text = "commands writing a texture and reading its cast view: counted in diagnostics builds only".to_owned();
+     let at = |n: N| c[n as usize];
+-    tracing::debug!(
+-        "  format views: castable host textures made {}, alive {} ({:.1} MB), alive with a cast view {}; made \
+-         not castable: no host answer {}, creation failed {}; cast views made {}; left to the copy: shape {}, not \
+-         castable {}; per frame: alias copies {:.1}, commands writing a texture and reading its cast view \
+-         {:.1} (since the start, by program: {}); views of another family refused {}; same-family views given the \
+-         texture's format, by pair (texture->view): {}, other pairs {}; title castable lists {}",
++    tracing::info!(
++        "format views (f7.53, once a minute): castable host textures made {}, alive {} ({:.1} MB), alive with a cast \
++         view {}; made not castable: no host answer {}, creation failed {}; cast views made {}; left to the copy: shape \
++         {}, not castable {}; alias copies {:.2} a frame over {frames:.0} frames; {both_text}; views of another family \
++         refused {}; title castable lists {}",
+         at(N::Made),
+         at(N::Alive),
+         at(N::AliveBytes) as f64 / 1e6,
+@@ -216,11 +248,7 @@ pub(crate) fn report(frames: f64) {
+         at(N::LeftShape),
+         at(N::LeftNotCastable),
+         copies,
+-        both,
+-        if programs.is_empty() { "none".into() } else { programs.join(", ") },
+         at(N::OtherFamily),
+-        if same.is_empty() { "none".into() } else { same.join(", ") },
+-        at(N::SameFamilyOther),
+         at(N::TitleLists),
+     );
+ }
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 39b2d2e..fbdec60 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -16446,6 +16446,27 @@ impl Meter {
+                 du2 = crate::resource::DEPTH_UNORDERED[2].load(Ordering::Relaxed),
+                 du3 = crate::resource::DEPTH_UNORDERED[3].load(Ordering::Relaxed),
+             );
++            // F7 (f7.53): the same on the info level once a minute (release builds log no debug),
++            // the second's copies as above.
++            {
++                static LAST: std::sync::Mutex<Option<std::time::Instant>> = std::sync::Mutex::new(None);
++                let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
++                if last.is_none_or(|t| t.elapsed().as_secs() >= 60) {
++                    *last = Some(std::time::Instant::now());
++                    tracing::info!(
++                        "depth twins (f7.53, once a minute): {} alive, {} depth textures with unordered access left \
++                         without one; the last second's frames: twin copies {twin_to_depth:.1} a frame into depth \
++                         textures and {twin_to_colour:.1} into twins, depth planes drawn from their twins {planes:.1}; \
++                         depth planes not given back to a twin, so far: {}; depth textures with unordered access made so \
++                         far {}, their unordered views refused {} times",
++                        crate::resource::TWINS[0].load(Ordering::Relaxed),
++                        crate::resource::TWINS[1].load(Ordering::Relaxed),
++                        crate::resource::PLANES[1].load(Ordering::Relaxed),
++                        crate::resource::DEPTH_UNORDERED[0].load(Ordering::Relaxed),
++                        crate::resource::DEPTH_UNORDERED[3].load(Ordering::Relaxed),
++                    );
++                }
++            }
+             tracing::info!(
+                 "{fps:.1} fps, {ms:.1} ms/frame ({cpu:.1} ms preparing: copies {copy_ms:.1} ms {copy_mb:.1} MB; {gpu:.1} ms \
+                  on the GPU; {back_ms:.1} ms copying back {back_mb:.1} MB), {draws:.0} draws/frame; dropped per frame: \
+@@ -16456,6 +16477,8 @@ impl Meter {
+             crate::cardzones::report();
+             // F7 (f7.18 target writers): its minute's line, by variable.
+             crate::f7targets::report();
++            // F7 (f7.53): the format views' line, once a minute, in every build.
++            crate::formatviews::report();
+             if let Some(report) = ON_EVERY_REPORT.get() {
+                 report();
+             }
+diff --git a/crates/larp-gpu/src/resource.rs b/crates/larp-gpu/src/resource.rs
+index cf36fac..acbf044 100644
+--- a/crates/larp-gpu/src/resource.rs
++++ b/crates/larp-gpu/src/resource.rs
+@@ -2821,6 +2821,22 @@ pub(crate) extern "system" fn create_committed3(
+     };
+     if !casts.is_empty() {
+         crate::formatviews::add(crate::formatviews::N::TitleLists, 1);
++        // F7 (f7.53): each distinct list (the resource's format, flags and the formats it lists)
++        // said once on the info level, the first 32.
++        static SAID_LISTS: std::sync::Mutex<Vec<(u32, u32, Vec<u32>)>> = std::sync::Mutex::new(Vec::new());
++        // SAFETY: the title passes a description (null is tolerated).
++        if let Some(d) = unsafe { desc.as_ref() } {
++            let key = (d.format, d.flags, casts.to_vec());
++            let mut said = SAID_LISTS.lock().unwrap_or_else(|e| e.into_inner());
++            if said.len() < 32 && !said.contains(&key) {
++                tracing::info!(
++                    "format views (f7.53): the title made a committed resource of format {} (flags {:#x}, {}x{}) castable to {:?} \
++                     (each distinct list said once, the first 32)",
++                    key.0, key.1, d.width, d.height, key.2
++                );
++                said.push(key);
++            }
++        }
+         static SAID: std::sync::Once = std::sync::Once::new();
+         SAID.call_once(|| {
+             // SAFETY: the title passes a description (null is tolerated).
+-- 
+2.43.0
+
