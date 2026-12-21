@@ -1,0 +1,351 @@
+From 36a6f271899cf1948219bff723170d4c8b7eaa79 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 01:15:12 +0000
+Subject: [PATCH] f7.54: view mismatch names the texture and its uses
+
+With LARP_F7_VIEW_MISMATCH set, a new mismatch pair that names a title
+texture also says the texture in brief (size, format, mips, the title's
+flags, how it came to be, its host copy's castable formats), and once a
+minute each mismatched texture (the first 8) is said with every use
+recorded since the start: the typed table places of any program that
+binds it (kind, declared type, view format) and the draws that render to
+it. Log only; no translated code changes, so no warm-up.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/descriptor.rs       |   6 ++
+ crates/larp-gpu/src/draw.rs             |   4 +
+ crates/larp-gpu/src/f7viewclass.rs      | 118 +++++++++++++++++++++++-
+ crates/larp-gpu/src/f7viewclass/pure.rs |  73 +++++++++++++++
+ crates/larp-gpu/src/host.rs             |   2 +
+ crates/larp-gpu/src/resource.rs         |  27 ++++++
+ 6 files changed, 228 insertions(+), 2 deletions(-)
+
+diff --git a/crates/larp-gpu/src/descriptor.rs b/crates/larp-gpu/src/descriptor.rs
+index 9e81ed0..97eda17 100644
+--- a/crates/larp-gpu/src/descriptor.rs
++++ b/crates/larp-gpu/src/descriptor.rs
+@@ -404,6 +404,12 @@ const RTV_TAG: u32 = u32::from_le_bytes(*b"vRTV");
+ const _: () = assert!(size_of::<RtvRecord>() <= 112);
+ 
+ impl RtvRecord {
++    /// F7 (f7.54): the title's view format, 0 where the view has no description (the
++    /// texture's own).
++    pub(crate) fn format(&self) -> u32 {
++        if self.described != 0 { self.desc[0] } else { 0 }
++    }
++
+     /// The view description in the host's type (the same layout).
+     pub(crate) fn desc(
+         &self,
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index dc1e8c0..bac1395 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4516,6 +4516,10 @@ impl State {
+                 let root = |slot: u8| f7_root(roots, slot);
+                 if f7_views & crate::f7viewclass::MISMATCH != 0 {
+                     crate::f7viewclass::bound(stage, &root);
++                    // F7 (f7.54): a draw's render targets, as uses of its last stage's program.
++                    if !compute_title && std::ptr::eq(stage, stages.last().unwrap_or(stage)) {
++                        crate::f7viewclass::targets(stage, &self.target_views);
++                    }
+                 }
+                 if f7_views & crate::f7viewclass::PLACES != 0 {
+                     crate::f7viewclass::places_bound(stage, &root);
+diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
+index 55d8af4..462e26a 100644
+--- a/crates/larp-gpu/src/f7viewclass.rs
++++ b/crates/larp-gpu/src/f7viewclass.rs
+@@ -34,7 +34,7 @@
+ //! [`pure::F720_LINES`] a run; pairs remembered up to [`pure::F720_PAIRS`];
+ //! three figures on the minute line.
+ 
+-use std::collections::HashSet;
++use std::collections::{HashMap, HashSet};
+ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
+ use std::sync::{Mutex, OnceLock};
+ 
+@@ -105,6 +105,96 @@ fn to_file(line: &str) {
+ static SAID: AtomicU64 = AtomicU64::new(0);
+ /// The pairs found mismatched (program hash, root slot, dword).
+ static PAIRS: Mutex<Option<HashSet<(u64, u8, u32)>>> = Mutex::new(None);
++/// F7 (f7.54): title textures by their uses at typed table places and as render targets, and
++/// the mismatched ones in the order found, each with its mismatched use.
++#[derive(Default)]
++struct Uses {
++    by_texture: HashMap<usize, Vec<pure::F754Use>>,
++    mismatched: Vec<(usize, pure::F754Use)>,
++    /// (texture, program, root slot, dword) already recorded: a bind's places are looked up
++    /// here before any text is made (render targets with slot 255 and their index).
++    seen: HashSet<(usize, u64, u8, u32)>,
++}
++
++impl Uses {
++    /// Whether the use keyed so is new and may be recorded (at most 65,536 are).
++    fn first(&mut self, key: (usize, u64, u8, u32)) -> bool {
++        self.seen.len() < 65_536 && self.seen.insert(key)
++    }
++}
++static USES: Mutex<Option<Uses>> = Mutex::new(None);
++
++/// F7 (f7.54): the title texture a view names (none for a buffer or a view of memory).
++fn texture_of(view: &View) -> Option<usize> {
++    match view {
++        View::Shader(r, _) | View::Unordered(r, _, _) if !view.is_buffer() && *r != 0 => Some(*r),
++        _ => None,
++    }
++}
++
++/// F7 (f7.54): `u` recorded among `texture`'s uses (each once, at most [`pure::F754_USERS`]).
++fn note_use(uses: &mut Uses, texture: usize, u: pure::F754Use) {
++    if uses.by_texture.len() >= pure::F754_TEXTURES && !uses.by_texture.contains_key(&texture) {
++        return;
++    }
++    let all = uses.by_texture.entry(texture).or_default();
++    if all.len() < pure::F754_USERS && !all.contains(&u) {
++        all.push(u);
++    }
++}
++
++fn program_text(stage: &Stage, hash: u64) -> String {
++    crate::f7programs::program_name(stage.shader.container(), stage.shader.stage)
++        .map_or_else(|| format!("{} {hash:016x}", stage.shader.stage), |n| format!("{} {n} {hash:016x}", stage.shader.stage))
++}
++
++/// F7 (f7.54, `LARP_F7_VIEW_MISMATCH`): at a draw's bind, its render targets as uses of the
++/// program of its last stage.
++pub(crate) fn targets(stage: &Stage, targets: &[crate::descriptor::RtvRecord]) {
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return };
++    let mut uses = USES.lock().unwrap_or_else(|e| e.into_inner());
++    let uses = uses.get_or_insert_with(Uses::default);
++    let mut program = None;
++    for (i, t) in targets.iter().enumerate().filter(|(_, t)| !t.resource.is_null()) {
++        if !uses.first((t.resource as usize, hash, 255, i as u32)) {
++            continue;
++        }
++        let program = program.get_or_insert_with(|| program_text(stage, hash)).clone();
++        let u = pure::F754Use { program, slot: 0, dword: 0, kind: "render target", declared: 0, format: t.format() };
++        note_use(uses, t.resource as usize, u);
++    }
++}
++
++/// F7 (f7.54): once a minute, each mismatched texture (the first [`pure::F754_SAID`]) with every
++/// use recorded.
++pub(crate) fn report() {
++    static LAST: Mutex<Option<std::time::Instant>> = Mutex::new(None);
++    if !on() {
++        return;
++    }
++    {
++        let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
++        let now = std::time::Instant::now();
++        if last.is_some_and(|t| now.duration_since(t).as_secs() < 60) {
++            return;
++        }
++        *last = Some(now);
++    }
++    let said: Vec<(usize, pure::F754Use, Vec<pure::F754Use>)> = {
++        let uses = USES.lock().unwrap_or_else(|e| e.into_inner());
++        let Some(uses) = uses.as_ref() else { return };
++        uses.mismatched
++            .iter()
++            .take(pure::F754_SAID)
++            .map(|(t, u)| (*t, u.clone(), uses.by_texture.get(t).cloned().unwrap_or_default()))
++            .collect()
++    };
++    for (texture, first, users) in said {
++        let brief = crate::resource::f754_brief(texture);
++        let full = users.len() >= pure::F754_USERS;
++        tracing::info!("{}", pure::f754_users_line(&first, brief.as_deref(), &users, full));
++    }
++}
+ 
+ /// Whether `LARP_F7_VIEW_MISMATCH` is set (read once; the start line said then).
+ pub(crate) fn on() -> bool {
+@@ -169,7 +259,20 @@ pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+         }
+         let RootArg::Table(table) = root(slot) else { continue };
+         let Some(view) = crate::descriptor::view(table + u64::from(dword) * 4) else { continue };
+-        let judged = bound_of(&view).and_then(|b| {
++        let bound = bound_of(&view);
++        // F7 (f7.54): each texture's uses, whether this place matches or not.
++        let texture = texture_of(&view);
++        let program_once = std::cell::OnceCell::new();
++        let program = || program_once.get_or_init(|| program_text(stage, hash)).clone();
++        let this_use = |b: &F720Bound| pure::F754Use { program: program(), slot, dword, kind: b.kind, declared, format: b.title };
++        if let (Some(t), Some(b)) = (texture, bound.as_ref()) {
++            let mut uses = USES.lock().unwrap_or_else(|e| e.into_inner());
++            let uses = uses.get_or_insert_with(Uses::default);
++            if uses.first((t, hash, slot, dword)) {
++                note_use(uses, t, this_use(b));
++            }
++        }
++        let judged = bound.and_then(|b| {
+             pure::f720_mismatch(declared, pure::f720_format_class(b.judged)).map(|m| (m, b))
+         });
+         let Some((mismatch, b)) = judged else {
+@@ -193,6 +296,17 @@ pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+         if SAID.fetch_add(1, Relaxed) < pure::F720_LINES {
+             tracing::info!("{}", pure::f720_line(stage.shader.stage, name.as_deref(), hash, slot, dword, declared, b));
+         }
++        // F7 (f7.54): the texture it names, in brief, and kept for the minute line.
++        if let Some(t) = texture {
++            if let Some(brief) = crate::resource::f754_brief(t) {
++                tracing::info!("{}", pure::f754_texture_line(&program(), slot, dword, &brief));
++            }
++            let mut uses = USES.lock().unwrap_or_else(|e| e.into_inner());
++            let uses = uses.get_or_insert_with(Uses::default);
++            if uses.mismatched.len() < pure::F720_PAIRS {
++                uses.mismatched.push((t, this_use(&b)));
++            }
++        }
+         let secs = BEGAN.get().map_or(0.0, |t| t.elapsed().as_secs_f64());
+         to_file(&pure::f740_tsv(stage.shader.stage, name.as_deref(), hash, slot, dword, declared, b, secs));
+     }
+diff --git a/crates/larp-gpu/src/f7viewclass/pure.rs b/crates/larp-gpu/src/f7viewclass/pure.rs
+index 6d291bd..f1af4ab 100644
+--- a/crates/larp-gpu/src/f7viewclass/pure.rs
++++ b/crates/larp-gpu/src/f7viewclass/pure.rs
+@@ -191,6 +191,65 @@ pub(crate) fn f720_line(stage: &str, name: Option<&str>, hash: u64, slot: u8, dw
+     )
+ }
+ 
++/// F7 (f7.54): textures followed for their users; past it no new texture is followed.
++pub(crate) const F754_TEXTURES: usize = 4096;
++/// F7 (f7.54): users kept a texture.
++pub(crate) const F754_USERS: usize = 12;
++/// F7 (f7.54): mismatched textures said on the minute line.
++pub(crate) const F754_SAID: usize = 8;
++
++/// F7 (f7.54): one program's use of a title texture: at a typed table place (its program, root
++/// slot, dword, the view's kind and the declared component type) or as a render target.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct F754Use {
++    pub(crate) program: String,
++    pub(crate) slot: u8,
++    pub(crate) dword: u32,
++    /// "SRV", "UAV" or "render target".
++    pub(crate) kind: &'static str,
++    /// The declared component type (0 for a render target).
++    pub(crate) declared: u8,
++    /// The view's DXGI format (the title view's).
++    pub(crate) format: u32,
++}
++
++impl F754Use {
++    fn text(&self) -> String {
++        if self.kind == "render target" {
++            format!("{} as render target (format {})", self.program, self.format)
++        } else {
++            format!(
++                "{} r{}+{} {} {} (format {})",
++                self.program,
++                self.slot,
++                self.dword,
++                self.kind,
++                f720_declared_text(self.declared & !F740_ADAPTS),
++                self.format
++            )
++        }
++    }
++}
++
++/// F7 (f7.54): the line said with a new mismatch pair that names a title texture.
++pub(crate) fn f754_texture_line(program: &str, slot: u8, dword: u32, brief: &str) -> String {
++    format!("view mismatch (LARP_F7_VIEW_MISMATCH, f7.54): {program} r{slot}+{dword} names the texture {brief}")
++}
++
++/// F7 (f7.54): the minute line for one mismatched texture: its brief (`None`: no longer a live
++/// texture) and every use recorded since the start, the mismatched one first.
++pub(crate) fn f754_users_line(first: &F754Use, brief: Option<&str>, users: &[F754Use], full: bool) -> String {
++    let others: Vec<String> = users.iter().filter(|u| *u != first).map(F754Use::text).collect();
++    format!(
++        "view mismatch (LARP_F7_VIEW_MISMATCH, f7.54, once a minute): {} names the texture {}; its uses since the \
++         start (typed table places and render targets; an address freed and used again mixes two textures): {}{}",
++        first.text(),
++        brief.unwrap_or("(no longer a live title texture)"),
++        if others.is_empty() { "no other".to_owned() } else { others.join("; ") },
++        if full { format!(" (the first {F754_USERS} kept)") } else { String::new() },
++    )
++}
++
+ /// The run's start line.
+ pub(crate) fn f720_start_line() -> String {
+     format!(
+@@ -364,6 +423,20 @@ mod tests {
+         assert!(f720_place_verdict(Some(F720_FLOAT)).starts_with("NOT APPLIED"));
+     }
+ 
++    #[test]
++    fn f754_users_line_names_the_texture_and_its_other_uses() {
++        let first = F754Use { program: "prepass".into(), slot: 0, dword: 7, kind: "UAV", declared: 2, format: 16 };
++        let rt = F754Use { program: "motion".into(), slot: 0, dword: 0, kind: "render target", declared: 0, format: 16 };
++        let line = f754_users_line(&first, Some("10x10x1 DXGI 16"), &[first.clone(), rt], false);
++        assert!(line.contains("prepass r0+7 UAV"), "{line}");
++        assert!(line.contains("names the texture 10x10x1 DXGI 16"), "{line}");
++        assert!(line.contains("motion as render target (format 16)"), "{line}");
++        assert!(!line.contains("first 12"), "{line}");
++        let alone = f754_users_line(&first, None, std::slice::from_ref(&first), true);
++        assert!(alone.contains("no other") && alone.contains("no longer a live") && alone.contains("first 12"), "{alone}");
++        assert!(f754_texture_line("p", 1, 2, "b").ends_with("p r1+2 names the texture b"));
++    }
++
+     #[test]
+     fn f720_lines_say_the_program_place_and_formats() {
+         let bound = F720Bound { kind: "UAV", buffer: true, title: 42, judged: 42 };
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index fbdec60..80b2a83 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -16479,6 +16479,8 @@ impl Meter {
+             crate::f7targets::report();
+             // F7 (f7.53): the format views' line, once a minute, in every build.
+             crate::formatviews::report();
++            // F7 (f7.54): the mismatched textures and their uses, once a minute (`LARP_F7_VIEW_MISMATCH`).
++            crate::f7viewclass::report();
+             if let Some(report) = ON_EVERY_REPORT.get() {
+                 report();
+             }
+diff --git a/crates/larp-gpu/src/resource.rs b/crates/larp-gpu/src/resource.rs
+index acbf044..1f9b901 100644
+--- a/crates/larp-gpu/src/resource.rs
++++ b/crates/larp-gpu/src/resource.rs
+@@ -2237,6 +2237,33 @@ pub(crate) fn host_copy_fed(this: This) -> Option<bool> {
+     resource(this).host.made.get().map(|(h, _)| h.fed())
+ }
+ 
++/// F7 (f7.54, `LARP_F7_VIEW_MISMATCH`): a live title texture in brief, for the view mismatch's
++/// lines: its size, format, mips, the title's flags, how it came to be and its host copy's
++/// castable formats (`None`: `address` is no live title texture). Asking makes no host copy.
++pub(crate) fn f754_brief(address: usize) -> Option<String> {
++    let all = textures();
++    if address == 0 || !all.contains(&address) {
++        return None;
++    }
++    let this = address as This;
++    let d = &resource(this).desc;
++    let made = match creation(this) {
++        Creation::Committed => "committed",
++        Creation::Heap => "placed in a heap",
++        Creation::PlacedView => "made for placed views",
++        Creation::Address => "the title's object at an address",
++    };
++    let casts = match host_copy_made(this) {
++        Some(h) if h.casts().is_empty() => "its host copy castable to nothing".to_owned(),
++        Some(h) => format!("its host copy castable to {:?}", h.casts()),
++        None => "no host copy yet".to_owned(),
++    };
++    Some(format!(
++        "{}x{}x{} DXGI {} mips {} flags {:#x} ({made}; {casts})",
++        d.width, d.height, d.depth_or_array_size, d.format, d.mip_levels, d.flags
++    ))
++}
++
+ /// A title texture's host copy if it is made, without making it.
+ pub(crate) fn host_copy_made(this: This) -> Option<std::sync::Arc<HostTexture>> {
+     if this.is_null() {
+-- 
+2.43.0
+
