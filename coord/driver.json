@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T17:00Z",
+ "updated": "2026-12-21T17:30Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1254,13 +1254,13 @@
   {
    "id": "speckle.fix4b-plainrefl",
    "kind": "run",
-   "status": "testing",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
-   "title": "Fix try 4b (plain reflections: screen-space hit resolve left out) handed over 21 Dec ~17:00 (MRD293); waiting for the owner's run",
+   "title": "Ran 21 Dec 17:15: drop took, picture not fixed; owner: briefly normal, then flashes again (MRD294). Next: fix try 5 (lighting history) on fix 3",
    "evidence": [
-    "MRD292",
-    "MRD293"
+    "MRD293",
+    "MRD294"
    ],
    "expect": "No reflections of the visible world; the purple cast weaker near walls and indoors; the dots fewer if they come through the hit resolve. If the dots stay, the integer resolve variant (needs the phone's replacement folder) is next"
   },
