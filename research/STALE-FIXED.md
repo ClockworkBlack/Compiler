@@ -2,6 +2,13 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+
+## Stale statements fixed on 21 December 2026 (runner f7.55)
+
+| File | Said | Now |
+|---|---|---|
+| `kit/xbox-series/runner/README.md`, patch 0024's paragraph | The stand-in's roles are "Resolve, Air, Radiance, Miss, Specular"; the 17 Dec run showed the stand-in is not the speckle's cause | The roles are Resolve, Radiance, Air, Alpha and Miss. The 17 Dec test was judged by eye on f7.6 before view class, twins and the guards; the census has never run with the stand-in on, and both variables stayed 0 in the container since |
+| Staged CHO11 (`chain-inbox/2026-12-19-runner-colour-hunt/`) | A guard on 32-bit image atomics costs one warm-up, shipped with the held per-program list | f7.55 (patches 0111 to 0113) needs no warm-up: the cache key stays f7.54's, the guard re-translates only the programs it names (CHD34) |
 ## Stale statements fixed on 15 December 2026 by report 21 (Gamescope's newer payload, wave32)
 
 | File | Said | Now |

@@ -172,7 +172,7 @@ Two independent readings, of what runs with nothing set and of each switch when 
 
 ## Patch 0024: the stand-in lighting passes, counted by role (f7.7)
 
-Always on, three figures on the minute line: how often the runner's stand-in for indirect light ran, was skipped while its passes were still being made, and was skipped with its passes made, each behind a role (Resolve, Air, Radiance, Miss, Specular). A run on the phone with `LARP_AMBIENT=0` and `LARP_AMBIENT_SPECULAR=0` still showed the coloured speckle (17 Dec 06:46 UTC [F7]), so the stand-in is not its cause; the counters stay for the record.
+Always on, three figures on the minute line: how often the runner's stand-in for indirect light ran, was skipped while its passes were still being made, and was skipped with its passes made, each behind a role (Resolve, Radiance, Air, Alpha, Miss; corrected 21 Dec: there is no Specular role). A run on the phone with `LARP_AMBIENT=0` and `LARP_AMBIENT_SPECULAR=0` still showed the coloured speckle (17 Dec 06:46 UTC [F7], on f7.6 at about 1 fps, judged by eye before view class, twins and the guards), so it was taken for not its cause; the census has never been run with the stand-in on. Both variables stayed at 0 in the container from then on. To turn it on again as the automatic start does, take both out (or set `LARP_AMBIENT=0.72` and `LARP_AMBIENT_SPECULAR=0.75`): one slower start, no re-translation. `LARP_AMBIENT=0` alone leaves the reflection part on and makes every role read "skipped ... (views not validated)".
 
 ## Patches 0025 to 0032: the fixes the evidence of 17 Dec calls for (f7.8)
 
