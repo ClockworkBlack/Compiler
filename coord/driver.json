@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T04:11Z",
+ "updated": "2026-12-21T04:16Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1414,11 +1414,12 @@
     "MRO60",
     "MRD212",
     "MRD213",
-    "MRL122"
+    "MRL122",
+    "MRD214"
    ],
    "expect": "The start line reports the three no-ray files and no other; the only \"shader replaced\" lines are the two ray programs'. In the second session the census points and pictures stay as in the marker run (the files in use are the exe's own sources by size); frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall: then one of the 21 carries the fault, first the one file the exe's tree lacks (0aa7934094794dbf). It also puts those 21 programs under the view-mismatch file for the first time, since a replaced program is never checked (MRD212)",
-   "next": "04:11 UTC 21 Dec: narrowed after reading the sources (MRL122): the half waves are no longer the reason for it, and an empty folder would also change the ray path (the two ray programs would run as host ray-query forms, whose sibling never finished building), so the folder keeps the no-ray files. The gpu session agrees to it as a control with two cautions, both taken: judge the second session, and read its census before any colour conclusion. Open, asked of the runner: how the folder's no-ray subfolder is found when LARP_SHADER_REPLACE names it, what an entry-only variable costs at the start, and whether the 21 translations are in the cache already; of the fps session: a small zip of that folder, handed to the owner privately.",
-   "updated": "2026-12-21T04:11Z"
+   "next": "04:11 UTC 21 Dec: narrowed after reading the sources (MRL122): the half waves are no longer the reason for it, and an empty folder would also change the ray path (the two ray programs would run as host ray-query forms, whose sibling never finished building), so the folder keeps the no-ray files. The gpu session agrees to it as a control with two cautions, both taken: judge the second session, and read its census before any colour conclusion. Open, asked of the runner: how the folder's no-ray subfolder is found when LARP_SHADER_REPLACE names it, what an entry-only variable costs at the start, and whether the 21 translations are in the cache already; of the fps session: a small zip of that folder, handed to the owner privately. 04:16 UTC: the folder should also keep the phone's one extra file, the animation-graph fix (MRD214), so that 20 rendering replacements are what changes; the fps session finds the control useful as it gives the translations' card times, and agrees to the order.",
+   "updated": "2026-12-21T04:16Z"
   },
   {
    "id": "pace.run-replacement-set",
@@ -1434,11 +1435,12 @@
     "MRD209",
     "MRL120",
     "MRL121",
-    "MRD212"
+    "MRD212",
+    "MRD214"
    ],
-   "expect": "The start line reads usable=94 and refused=0, and the three programs log \"shader replaced\". Their card times fall (the fps session expects up to 9.2 ms a frame back in the world). For colour, against the marker run phase for phase: no change expected, since the hand-written files do the translation's steps (MRL121); a change would point at the translations of the three or at the emulated half waves the replacements run in (MRL120)",
-   "next": "04:01 UTC 21 Dec: a speed session first (MRL121), after the no-replacement run. The marker, the census and the info lines bind to a replaced mask pass as before, by the fps session's reading of the code (MRD212); the fps session agrees to it running before its mesh arm if that arm and everything after stay on the same folder. The folder can be named with LARP_SHADER_REPLACE, so nothing on the phone has to be renamed: proposed to the fps session (a zip whose folder has its own name) and the run-sheet session (the variable in the entry), with the runner to confirm how the path is taken. Still open: whether the stand-in is on in it (decided when the stand-in run is read). The fps session's zip stays private and goes to the owner directly, never into this repository.",
-   "updated": "2026-12-21T04:01Z"
+   "expect": "The start line reads no refused file, and the three programs log \"shader replaced\". Their card times fall: the fps session, from its desk compile (46 to 57 % fewer instructions, 20 to 35 % fewer image reads), expects 2 to 4 ms off the 9.2 ms they cost in a world frame; wrong if less than 1 ms comes off or a gather's time rises (MRD214). For colour, against the marker run phase for phase: no change expected, since the hand-written files do the translation's steps (MRL121) and the half waves they run in read clean (MRD213)",
+   "next": "04:16 UTC 21 Dec: a speed session first (MRL121), after the control run. The fps session repacks its set under a folder name of its own once the runner says how LARP_SHADER_REPLACE takes the path, and that arm E and everything after run on the same folder. New: the set as built lacks the phone's one extra file, upstream's fix for an animation-graph program (0aa7934094794dbf, MRD214); asked of the fps session that the set and the control folder carry it, so the sessions do not also change animation. Still open: whether the stand-in is on in it (decided when the stand-in run is read). The zip stays private and goes to the owner directly, never into this repository.",
+   "updated": "2026-12-21T04:16Z"
   },
   {
    "id": "other.upstream-ahead",
@@ -1450,11 +1452,28 @@
     "MRD207",
     "MRL121",
     "MRO61",
-    "MRD8"
+    "MRD8",
+    "MRD215",
+    "MRD214"
    ],
    "expect": "\"Stable ambient sampling\" is one or more variables the v0.8.10 launcher sets; the open half is whether the v0.8.5 exe reads them. Single changes or none: a move of the base costs a full warm-up and an unmeasured amount of memory",
-   "next": "03:55 UTC 21 Dec: asked of the runner session; nothing changes for the owner's present runs.",
-   "updated": "2026-12-21T03:55Z"
+   "next": "04:16 UTC 21 Dec: asked of the runner session; nothing changes for the owner's present runs. Two concrete cases since: the mesh path's single-chunk limit, which upstream removed (other.mesh-chunk-cap), and upstream's fix for an animation-graph program, which the phone already has through its newer replacement folder (MRD214).",
+   "updated": "2026-12-21T04:16Z"
+  },
+  {
+   "id": "other.mesh-chunk-cap",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "The mesh path draws one chunk a draw: groups past a chunk's capacity (117 to 4,096 at the phone's 4 MB slot, median 630) are not drawn and nothing counts them. Upstream removed the limit in v0.8.9 and v0.8.10 as the cause of scenery disappearing. Does it bite on the phone?",
+   "evidence": [
+    "MRD215",
+    "MRD207",
+    "MRO62"
+   ],
+   "expect": "In dense views some draws pass the capacity; then the cure is upstream's chunk loop, carried over. Wrong if a counter of the dropped groups stays at 0 through a session at the usual spot",
+   "next": "04:16 UTC 21 Dec: found by the fps session in the runner's tree. A counter in the preparing shader answers it from the phone (runner code; the fps session offers a draft): the runner decides which build it joins. The no-build test, a session at LARP_MESH_EMU_MB=8, costs about 128 MB and is kept for the case that the owner sees scenery missing.",
+   "updated": "2026-12-21T04:16Z"
   }
  ]
 }
