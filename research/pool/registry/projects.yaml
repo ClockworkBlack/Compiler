@@ -151,6 +151,7 @@ projects:
     known: {release: v3.1, note: "3.1 holds the ARM64EC fix GTA V Enhanced needs; GameNative offers it but defaults to 2.14.1 (kit/wine/ENHANCED.md)."}
     learned:
       - "Memory, read at v3.2 on 16 Dec 2026 (staged MRD9, MRD11): residency calls act only with VK_EXT_pageable_device_local_memory, which Turnip lacks; VKD3D_CONFIG=log_memory_budget logs every allocation; the option is spelt host_import_fallback. PR 3522 (open) is the same change as F7 build 5, and issue 3431 (Mortal Shell 2, Adreno 840, Turnip) is why upstream lets a failed host import succeed quietly."
+      - "Images, read at v3.2 on 21 Dec 2026 (staged MRD186): a texture that is neither a render target nor a depth target is created any-format (MUTABLE with no list) and, with VK_EXT_image_compression_control, uncompressed: an AMD work-around applied to every driver but NVIDIA's. Issue 3586 (16 Dec 2026, by Turnip's maintainer, open) asks to leave both out on Turnip for Adreno 7xx and newer. VKD3D_CONFIG has disable_uav_compression, disable_depth_compression and disable_color_compression."
     keywords: [arm64ec, ARM64, aarch64, GTA, Rockstar, Adreno, Turnip, Qualcomm, tiled resources, sparse, mesh]
     why: "GTA V Enhanced is DirectX 12: ENHANCED.md step 4 names VKD3D 3.1. A newer release is a candidate once Enhanced starts."
 

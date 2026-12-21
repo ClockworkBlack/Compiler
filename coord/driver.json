@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T00:42Z",
+ "updated": "2026-12-21T01:03Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1048,11 +1048,13 @@
     "MRO50",
     "MRD179",
     "MRD180",
-    "MRL112"
+    "MRL112",
+    "MRD185",
+    "MRD186"
    ],
-   "expect": "The probe on the game's own path reads exact: compression is off for these images by the driver's rule (tested on the host build, MRD180), the formats share the texel, and the same cast draws clean on an Adreno 740 with Turnip once uncompressed (MRD179). The lead then closes for good. Wrong decode in any read, or patches that go in the copy session: the cause is found; the copy switch is the runner's fix and an untiled or unmarked image the driver's",
+   "expect": "The probe on the game's own path reads exact: the light texture is uncompressed on either path (by VKD3D-Proton's request if it is stored to only, by the driver's rule if it is also a render target: host test, MRD180, MRD186), the formats share the texel, and the same cast draws clean on an Adreno 740 with Turnip once uncompressed (MRD179). The lead then closes for good. Wrong decode in any read, or patches that go in the copy session: the cause is found; the copy switch is the runner's fix and an untiled or unmarked image the driver's",
    "next": "Only the read side is in question: every writer packs the word by hand and stores an integer, and the census decodes the raw words itself, so nothing before f7.50 measured what the GPU's cast view returns (MRL108). The marker run's three probe lines decide. If a read is wrong: the e5-copy run the same day, then a Turnip patch",
-   "updated": "2026-12-21T00:36Z"
+   "updated": "2026-12-21T01:03Z"
   },
   {
    "id": "speckle.e5-cast-probe",
@@ -1148,11 +1150,46 @@
     "MRD180",
     "MRD126",
     "MRD164",
-    "MRD183"
+    "MRD183",
+    "MRD186",
+    "MRD187",
+    "MRL114",
+    "MRO54",
+    "MRD157"
    ],
-   "expect": "The same counts of over-bright texels at the haze pass and the same patches, at a somewhat lower frame rate: the fault fits the title's own arithmetic (MRL111) and a compression fault comes as blocks. That closes both classes on this driver. If the patches or the counts go: one more session with noubwc alone splits them; flushall then points at a missed barrier, noubwc at the driver's compression",
-   "next": "Handed to the owner at 00:41 UTC 21 Dec as a pick in the new run list (Codebreakers 61f02890, f7-runs.json SHA-256 c1500a25…ff4c, checked here), offered as an optional second session of the same sitting. Read in its upload: the session record's TU_DEBUG line first, then the census counts of over-bright texels at the haze pass and the plain-phase pictures against the marker run's. No rate verdict from it",
-   "updated": "2026-12-21T00:42Z"
+   "expect": "Still most likely the same counts of over-bright texels at the haze pass and the same patches, at a somewhat lower frame rate: the over-bright values are already in the packed light textures, which are uncompressed on every path (MRD164, MRD186), and the fault fits the title's own arithmetic (MRL111). But no change is no longer a safe guess: on this stack only render and depth targets are compressed, and the scene colour, where the census found the bright texels, is one of them, drawn into and stored to by compute and never cleared whole (MRL114). If the patches or the counts go: the split is by VKD3D_CONFIG names, disable_uav_compression first (MRO54); flushall alone is the other half and points at a missed barrier",
+   "next": "With the owner since 00:41 UTC 21 Dec as a pick in the run list (Codebreakers 61f02890, f7-runs.json SHA-256 c1500a25…ff4c, checked here), a second session of the same sitting. What it reaches (host test, MRD186): noubwc changes the render and depth targets only, everything else being uncompressed already at VKD3D-Proton's request; flushall covers the barrier class only, not the layer's own copies (MRD187). Read in its upload: the session record's TU_DEBUG line first, then the census counts of over-bright texels at the haze pass and the plain-phase pictures against the marker run's. No rate verdict from it",
+   "updated": "2026-12-21T01:03Z"
+  },
+  {
+   "id": "speckle.layer-copy-counters",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "The counts for the layer's own writer-to-reader copies are in no run the owner has made: the depth-twin line is logged at debug level and the format-view report (alias copies a frame, commands that write a texture and read its cast view, the title's castable lists) is compiled only into a diagnostics build, while the F7 workflow builds a plain release whose log stops at info",
+   "evidence": [
+    "MRD187",
+    "MRD185",
+    "MRO53"
+   ],
+   "expect": "Once printed: planes not given back to a twin 0 or small and steady, few alias copies a frame, no program that both writes a texture and reads its cast view in one command, a handful of title castable lists. A steady count of planes not given back, or a program in the write-and-read list, would move the search to the layer's copies",
+   "next": "Asked of the runner at 01:04 UTC 21 Dec: the three counts on the info level or in the session watch line in its next build, and which of the light pair's texture and the float twins' integer textures are render targets (only those are compressed, MRD186)",
+   "updated": "2026-12-21T01:03Z"
+  },
+  {
+   "id": "gpu.vkd3d-compression-request",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "driver",
+   "title": "VKD3D-Proton 3.2 creates every texture that is neither a render target nor a depth target any-format and with compression asked off (an AMD work-around); on the Adreno 830 they stay tiled, so the cost here is small, and Turnip's maintainer has asked upstream to leave it out on Adreno 7xx and newer (issue 3586, open)",
+   "evidence": [
+    "MRD186",
+    "MRL115",
+    "MRD152"
+   ],
+   "expect": "No frame-rate gain worth a build on this phone: the frame is bound by compute and mesh stand-in time on a throttled GPU, not by memory traffic; leaving the request out would bring back the risk of garbage blocks in textures a replayed console title never initialises",
+   "next": "Watch issue 3586 in the pool. If upstream changes it, it enters with a later VKD3D-Proton base as an A/B behind a variable, judged with the census; no F7 VKD3D build for it now",
+   "updated": "2026-12-21T01:03Z"
   }
  ]
 }
