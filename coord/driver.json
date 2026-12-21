@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T01:30Z",
+ "updated": "2026-12-21T01:32Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1214,7 +1214,7 @@
    "status": "open",
    "owner": "owner",
    "order": 4,
-   "title": "The colour session on runner f7.54, that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all, LARP_F7_CAST_USES=1; cool start, unplugged, the same spot, 4 minutes",
+   "title": "The colour session on runner f7.54, that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all, LARP_F7_CAST_USES=1, LARP_F7_TEXTURE_AT=00ae3e9b98a0ae26:r1+0; cool start, unplugged, the same spot, 4 minutes",
    "evidence": [
     "MRD188",
     "MRD189",
@@ -1225,8 +1225,8 @@
     "MRD191"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "Waits for the marker run's reading and for f7.54 (workflow run 182) to be published and checked here; the mods session then writes the entry. f7.54 replaced f7.53 as the next exe at 01:22 UTC 21 Dec (MRD190): it holds all of f7.53 plus the view-mismatch lines that name the texture, the flag counts and the cast-use switch. f7.51 and f7.52 are checked and stay off the phone; f7.53, then f7.52, are the fallbacks. 01:27 UTC: f7.53 built but its prerelease was refused (MRD191); it is not re-run, so the fallback behind f7.54 is f7.52.",
-   "updated": "2026-12-21T01:30Z"
+   "next": "Waits for the marker run's reading and for f7.54 (workflow run 182) to be published and checked here; the mods session then writes the entry. f7.54 replaced f7.53 as the next exe at 01:22 UTC 21 Dec (MRD190): it holds all of f7.53 plus the view-mismatch lines that name the texture, the flag counts and the cast-use switch. f7.51 and f7.52 are checked and stay off the phone; f7.53, then f7.52, are the fallbacks. 01:27 UTC: f7.53 built but its prerelease was refused (MRD191); it is not re-run, so the fallback behind f7.54 is f7.52. 01:32 UTC: f7.54 is rebuilt as workflow run 184 (patches 0001 to 0110; run 182 cancelled by the runner, so no file of it is checked); patch 0110, log only, adds LARP_F7_TEXTURE_AT, which names the texture at a given place: the runner asks for the velocity pass's two-channel float input, 00ae3e9b98a0ae26 r1+0, where the fps session found integer-like values. Passed to the mods session for the entry's draft.",
+   "updated": "2026-12-21T01:32Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1254,8 +1254,8 @@
    "evidence": [
     "MRD191"
    ],
-   "next": "Told the runner at 01:29 UTC 21 Dec, while run 182 (f7.54) was building: no label bump until it has published, no re-run of run 177 (f7.53), then move the label out of the workflow file.",
-   "updated": "2026-12-21T01:30Z"
+   "next": "Told the runner at 01:29 UTC 21 Dec, while run 182 (f7.54) was building: no label bump until it has published, no re-run of run 177 (f7.53), then move the label out of the workflow file. 01:32 UTC: the runner agrees: nothing touching the workflow file until run 184 has published, run 177 is not re-run, f7.53 is dropped, and after run 184 the label moves to a one-line file under kit/xbox-series/runner/.",
+   "updated": "2026-12-21T01:32Z"
   }
  ]
 }
