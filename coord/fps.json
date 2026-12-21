@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T04:25Z",
+ "updated": "2026-12-21T04:40Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -329,8 +329,8 @@
     "PMD40"
    ],
    "expect": "The folder's start line reads no refusals and the three are replaced; 2 to 4 ms off the three's 9.2 ms of world time (desk: 46-57 % fewer instructions, 20-35 % fewer image reads). Wrong if under 1 ms comes off or a card time rises",
-   "updated": "2026-12-21T04:25Z",
-   "next": "driver's order after the present sitting is read: a control with only the three ray programs' no-ray replacements, run twice, then this set, then arm E; no rate is compared across a swap. Both are packed in the private workbench, each under a folder of its own name chosen by the run entry's folder variable (the phone's own folder is never renamed); the driver hands them over once the runner confirms the variable's path form. A folder the variable names must exist, or the start stops; the control's no-ray files load only beside their base files"
+   "updated": "2026-12-21T04:40Z",
+   "next": "driver's order after the present sitting is read: a control with only the three ray programs' no-ray replacements, run twice, then this set, then arm E; no rate is compared across a swap. Both are packed (with upstream's later animation-graph fix built from its public source, at the phone's size, in both) in the private workbench, each under a folder of its own name chosen by the run entry's folder variable (the phone's own folder is never renamed); the driver hands them over once the runner confirms the variable's path form. A folder the variable names must exist, or the start stops; the control's no-ray files load only beside their base files"
   },
   {
    "id": "pace.mesh-chunk-cap",
@@ -343,8 +343,8 @@
     "PMO15"
    ],
    "expect": "Some draws do: the smallest capacities at the phone's 4 MB slot are about 120 groups. Wrong if a counter of groups past the capacity stays at 0 in a dense city view",
-   "updated": "2026-12-21T04:10Z",
-   "next": "runner: say whether it wants the counter as fps draft 0153; driver and mods: whether an A/B with LARP_MESH_EMU_MB=8 goes on a sheet"
+   "updated": "2026-12-21T04:40Z",
+   "next": "the driver's board carries it (owner runner): no 8 MB session for now; fps drafts the counter as 0153 only if the runner says it will take it; the 8 MB session moves up if the owner reports missing or popping scenery"
   }
  ]
 }
