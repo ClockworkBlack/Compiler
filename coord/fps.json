@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T04:05Z",
+ "updated": "2026-12-21T04:10Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -271,7 +271,7 @@
   {
    "id": "pace.spill-form",
    "kind": "fix",
-   "status": "ready",
+   "status": "done",
    "owner": "runner",
    "title": "Spills: a per-program switch for a one-compare zero test in the exact console multiply, and the plain product for a finite non-zero constant factor (runner draft 0150, private workbench), rebased on f7.55 with no warm-up: only the named programs translate again",
    "switch": {
@@ -283,8 +283,8 @@
     "PMD38"
    ],
    "expect": "Desk (host F7 Turnip): the 16 spilling world programs' private-memory stores 4,174 -> 3,729 (-10.7 %). On the phone: the named programs' card ms fall on a cool A/B with the switch against without, the colour census unchanged; wrong if card ms do not move (then their spills are not what limits them)",
-   "updated": "2026-12-21T03:50Z",
-   "next": "runner: merge 0150-0152 onto f7.55 (no warm-up); driver: one cool session with the list against one without"
+   "updated": "2026-12-21T04:10Z",
+   "next": "merged by the runner into f7.56 (0114-0117, no warm-up, desk-proven over its saved programs in three arms); set LARP_F7_MUL_FORM to the 11-program list in a session of its own; judge private-memory stores and card times"
   },
   {
    "id": "pace.fast-maths-check",
@@ -301,7 +301,7 @@
   {
    "id": "pace.make-ahead",
    "kind": "fix",
-   "status": "ready",
+   "status": "done",
    "owner": "runner",
    "title": "First-use stalls: a switch that has the named programs' pipelines made when the title creates them, past the lazy compute and lazy graphics switches the runs set (runner draft 0152); held until f7.54's cache check",
    "switch": {
@@ -314,8 +314,8 @@
     "PMD38"
    ],
    "expect": "The start hold grows by a few seconds; the per-program first-use stall and drop lines vanish for the named programs, and the line for one still being made at its first use stays rare; memory rises by under 100 MB. Wrong if the stall lines stay (then the title creates them only just before their first use, and they need making from the cache's list instead)",
-   "updated": "2026-12-21T03:50Z",
-   "next": "after f7.54's colour session reads the cache check: merge, then one session with the value against the one before"
+   "updated": "2026-12-21T04:10Z",
+   "next": "merged by the runner into f7.56 (0114-0117, no warm-up, desk-proven over its saved programs in three arms); set LARP_F7_MAKE_AHEAD to the 64-program list once the cache check shows those keys known but made late"
   },
   {
    "id": "pace.replacement-set",
@@ -325,11 +325,26 @@
    "title": "The shader-replace folder rebuilt from the runner's own sources with the compiler version they name, for the three refused replacements (private workbench only, the owner's choice)",
    "evidence": [
     "PMD38",
-    "PMD39"
+    "PMD39",
+    "PMD40"
    ],
-   "expect": "The folder's start line reads no refusals and the three are replaced; about 9 ms of world time behind them. Wrong if any of the three is still refused (then the runner's binding differs from its sources)",
-   "updated": "2026-12-21T04:05Z",
-   "next": "owner: back up the phone's folder and swap in the private set. driver slots it as the first session of the next sitting, before arm E, with f7.50 and the marker entry otherwise unchanged; arm E and every later session run on the same folder, and no rate is compared across the swap. Read: the folder line (no refusals), a 'shader replaced' line for each of the three, no pipeline failure, the replaced programs' card times by program, the census formats and sizes at the material-mask pass against the marker run (the same, PMD39), and pictures of probe-lit and translucent surfaces"
+   "expect": "The folder's start line reads no refusals and the three are replaced; 2 to 4 ms off the three's 9.2 ms of world time (desk: 46-57 % fewer instructions, 20-35 % fewer image reads). Wrong if under 1 ms comes off or a card time rises",
+   "updated": "2026-12-21T04:10Z",
+   "next": "driver's order after the present sitting is read: a run with no replacements (an empty folder, a colour control), then this set, then arm E; no rate is compared across a swap. The zip is repacked with a folder of its own name once the runner says how the folder variable takes its path (new SHA-256 to the driver)"
+  },
+  {
+   "id": "pace.mesh-chunk-cap",
+   "kind": "learn",
+   "status": "open",
+   "owner": "fps",
+   "title": "Whether indirect mesh draws ask for more groups than one emulation chunk holds (the old single-chunk limit upstream has since fixed)",
+   "evidence": [
+    "PMD40",
+    "PMO15"
+   ],
+   "expect": "Some draws do: the smallest capacities at the phone's 4 MB slot are about 120 groups. Wrong if a counter of groups past the capacity stays at 0 in a dense city view",
+   "updated": "2026-12-21T04:10Z",
+   "next": "runner: say whether it wants the counter as fps draft 0153; driver and mods: whether an A/B with LARP_MESH_EMU_MB=8 goes on a sheet"
   }
  ]
 }
