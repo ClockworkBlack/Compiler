@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T04:10Z",
+ "updated": "2026-12-21T04:25Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -329,8 +329,8 @@
     "PMD40"
    ],
    "expect": "The folder's start line reads no refusals and the three are replaced; 2 to 4 ms off the three's 9.2 ms of world time (desk: 46-57 % fewer instructions, 20-35 % fewer image reads). Wrong if under 1 ms comes off or a card time rises",
-   "updated": "2026-12-21T04:10Z",
-   "next": "driver's order after the present sitting is read: a run with no replacements (an empty folder, a colour control), then this set, then arm E; no rate is compared across a swap. The zip is repacked with a folder of its own name once the runner says how the folder variable takes its path (new SHA-256 to the driver)"
+   "updated": "2026-12-21T04:25Z",
+   "next": "driver's order after the present sitting is read: a control with only the three ray programs' no-ray replacements, run twice, then this set, then arm E; no rate is compared across a swap. Both are packed in the private workbench, each under a folder of its own name chosen by the run entry's folder variable (the phone's own folder is never renamed); the driver hands them over once the runner confirms the variable's path form. A folder the variable names must exist, or the start stops; the control's no-ray files load only beside their base files"
   },
   {
    "id": "pace.mesh-chunk-cap",
