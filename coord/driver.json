@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T14:13Z",
+ "updated": "2026-12-21T14:14Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1999,15 +1999,16 @@
    "kind": "hypothesis",
    "status": "lead",
    "owner": "runner",
-   "title": "A lost GPU (a hang, no page fault) in the GPU work right after the world's first full frame on f7.50, 21 Dec 13:55. The runner reads none of f7.50's five world-start changes as the cause (MRD282). A second hang there brings a session with the reflection jobs guarded (MRL143)",
+   "title": "A lost GPU (a hang, no page fault) in the GPU work right after the world's first full frame on f7.50, 21 Dec 13:55. Nothing in the driver's or emulation's lines is new against f7.47; new are the cast path for the title's pair and one dropped job (MRD283). A second hang there: twin with LARP_F7_E5_COPY=1 alone, then the reflection guard",
    "evidence": [
     "MRD281",
     "MRD282",
+    "MRD283",
     "MRL142",
     "MRL143",
     "MRO77"
    ],
-   "updated": "2026-12-21T14:13Z"
+   "updated": "2026-12-21T14:14Z"
   }
  ]
 }
