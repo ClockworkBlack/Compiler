@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T04:46Z",
+ "updated": "2026-12-21T04:48Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1278,7 +1278,7 @@
    "status": "open",
    "owner": "owner",
    "order": 7,
-   "title": "The colour session on runner f7.55 once that is published and checked (f7.54 is the checked fallback), that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all, LARP_F7_CAST_USES=1, LARP_F7_TEXTURE_AT=00ae3e9b98a0ae26:r1+0; cool start, unplugged, the same spot, 4 minutes",
+   "title": "The colour session on runner f7.56, published and checked (f7.55 and f7.54 are checked fallbacks), that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all, LARP_F7_CAST_USES=1, LARP_F7_TEXTURE_AT=00ae3e9b98a0ae26:r1+0; cool start, unplugged, the same spot, 4 minutes",
    "evidence": [
     "MRD188",
     "MRD189",
@@ -1298,11 +1298,12 @@
     "MRD216",
     "MRD217",
     "MRL123",
-    "MRD220"
+    "MRD220",
+    "MRD222"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "04:43 UTC 21 Dec: runner f7.56 is being published (dispatch run 192 from 193895f3, MRD220); once its release is checked here it takes this session's slot in place of f7.55, so the owner swaps exes once for this sitting and the fps session's later arms (MRL123). Until then the draft entry stands on f7.55, which is checked (MRD211, MRD216). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read.",
-   "updated": "2026-12-21T04:43Z"
+   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50.",
+   "updated": "2026-12-21T04:48Z"
   },
   {
    "id": "pace.run-crowd",
