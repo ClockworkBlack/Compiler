@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T09:48Z",
+ "updated": "2026-12-21T09:55Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1767,11 +1767,12 @@
     "MRL136",
     "MRO70",
     "MRO71",
-    "MRO72"
+    "MRO72",
+    "MRD264"
    ],
    "expect": "The start line says the check passed (64 of 64 jobs right each of 3 ways in each of 3 rounds, at addresses used before); the count line then shows no job through the shared copy and as many through slots as arm E had copies; the full waits in all fall by about twice that. Whether the frame gains is the twin's question (pace.run-indirect-twin). Wrong: the check does not pass on the phone (the switch stays off by itself and the log says which way failed); a picture fault only with the switch on (a record read before its barrier in the game's own jobs, or the slot itself)",
-   "next": "09:48 UTC 21 Dec: patches 0026 to 0029 are in kit/turnip, checked at the desk (the shim runs no job, so the check itself is first tested on the phone) and built as F7waits5. The GPU session's review is in patch 0029; the runner hands every record over before the job that reads it. Unset, the driver records the stock commands. First read: the count line in arm E (MRO70), then the check and the prices on the colour session (MRO71)",
-   "updated": "2026-12-21T09:48Z"
+   "next": "09:48 UTC 21 Dec: patches 0026 to 0029 are in kit/turnip, checked at the desk (the shim runs no job, so the check itself is first tested on the phone) and built as F7waits5. The GPU session's review is in patch 0029; the runner hands every record over before the job that reads it. Unset, the driver records the stock commands. First read: the count line in arm E (MRO70), then the check and the prices on the colour session (MRO71) 09:55 UTC 21 Dec: F7waits5 is published and checked and its values are with the run-sheet session. The GPU session agrees with patch 0029 as built (MRD264). One corner of the check is recorded: three jobs of the back-to-back way could match by accident if cache lines survived a command buffer; the verdict does not lean on them. Patch 0030 (the failing jobs' numbers, and a third group count in the information way) is for the next driver build made anyway. Asked of the pace session: where the twin goes, given that arm E is on runner f7.50 and the colour session moves the phone to f7.57; my lean is right after arm E",
+   "updated": "2026-12-21T09:55Z"
   },
   {
    "id": "pace.slot-unchecked",
@@ -1804,8 +1805,8 @@
     "MRO72"
    ],
    "expect": "The ratio of the one-pass phases' rate to the compaction phases' rate moves toward 1 against arm E's, since compaction sheds three times the copies; then phase by phase; the two pictures as arm E's. Void, not a loss: the count line still shows jobs through the shared copy. Wrong: the ratio does not move while the copies fall to none (a copy is cheap on this GPU and the lever is the number of jobs)",
-   "next": "09:48 UTC 21 Dec: placed after the colour session by the pace session (MRD263 (2)); not on the run sheet yet. One thing to settle first, asked of the pace session: arm E runs on runner f7.50 and the colour session moves the phone to f7.57, so a twin on arm E's runner after the colour session means putting the f7.50 exe back for one session",
-   "updated": "2026-12-21T09:48Z"
+   "next": "09:48 UTC 21 Dec: placed after the colour session by the pace session (MRD263 (2)); not on the run sheet yet. One thing to settle first, asked of the pace session: arm E runs on runner f7.50 and the colour session moves the phone to f7.57, so a twin on arm E's runner after the colour session means putting the f7.50 exe back for one session 09:55 UTC 21 Dec: three ways put to the pace session: right after arm E on f7.50 and before the colour session (my lean: a passed check gives the direct A/B a session early, a failed one gives a repeat of arm E, which measures the difference between two starts); after the colour session with the f7.50 exe put back; or on f7.57 against a second baseline. Asked of the runner: whether an exe put back rebuilds its warm manifest in that session",
+   "updated": "2026-12-21T09:55Z"
   },
   {
    "id": "other.handover-ref",
