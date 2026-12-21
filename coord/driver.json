@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T19:02Z",
+ "updated": "2026-12-21T19:06Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1282,11 +1282,26 @@
    "next": "None: direct memory is cleared as the cause. The repeat of three pictures went and the frame rate rose to 3 fps, so whether it stays off is the runner's call"
   },
   {
-   "id": "speckle.fix6-nocompact",
+   "id": "speckle.fix8-nobatch",
    "kind": "run",
    "status": "testing",
    "owner": "owner",
    "order": 1,
+   "title": "Fix try 8: fix try 7 plus LARP_MESH_EMU_BATCH=0 (one emulated mesh draw at a time; compaction and direct memory off); checked and with the owner since 21 Dec about 19:05 UTC (MRD306)",
+   "evidence": [
+    "MRD304",
+    "MRD305",
+    "MRD306"
+   ],
+   "expect": "The runner about 45 %: fans of spikes, flat surfaces and blank walls go; 1.5 to 2.5 fps; the first start re-describes the pipelines once. The dots on hair and back stay. Wrong shapes still on single frames clears the stand-in's own order and makes the next step a build",
+   "next": "Wait for the owner's run and a video at the window. In the log first: batching and compaction off, direct memory off"
+  },
+  {
+   "id": "speckle.fix6-nocompact",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 2,
    "title": "Fix try 7: fix try 6 with the mesh compaction off (direct memory stays off), runtime-only; checked and with the owner since 21 Dec about 19:00 UTC (MRD305)",
    "evidence": [
     "MRD301",
@@ -1294,7 +1309,7 @@
     "MRD305"
    ],
    "expect": "The runner about 40 %, the GPU session about 45 %: the fans of spikes and flat surfaces go, the frame rate falls to about 2 fps; the dots on hair and back stay. Wrong shapes still on about one frame in four clears compaction",
-   "next": "Wait for the owner's run and a video at the window. In the log first: the compaction line absent, direct memory off. If it fails: the runner's LARP_MESH_EMU_BATCH=0, then the driver's serial order"
+   "next": "Second on the owner's list; run only if the owner has not gone straight to fix try 8, which covers it"
   },
   {
    "id": "speckle.geometry-per-frame",
