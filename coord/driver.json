@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T05:25Z",
+ "updated": "2026-12-21T05:29Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1562,11 +1562,12 @@
     "MRD225",
     "MRL126",
     "MRO65",
-    "MRD215"
+    "MRD215",
+    "MRD227"
    ],
    "expect": "With an F7 Turnip built on that branch the extension is offered on the phone, the runner logs that the host supports mesh shaders and drops its emulation, the scene is whole and the world frame gains a tenth to a quarter; the single-chunk cap is gone. Wrong if the extension is absent, the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "05:11 UTC 21 Dec: staged; the runner, fps and gpu sessions are asked whether the runner takes its native path by itself, what that path needs, how the arms E, F and B stand against it, and what is known of the helper core's firmware on this phone. No build yet: 8 of our 19 Turnip patches apply to the branch as they are, the rest need the Banners scripts replayed first. It waits behind the colour sittings and costs one warm-up session and one measured session.",
-   "updated": "2026-12-21T05:11Z"
+   "next": "05:11 UTC 21 Dec: staged; the runner, fps and gpu sessions are asked whether the runner takes its native path by itself, what that path needs, how the arms E, F and B stand against it, and what is known of the helper core's firmware on this phone. No build yet: 8 of our 19 Turnip patches apply to the branch as they are, the rest need the Banners scripts replayed first. It waits behind the colour sittings and costs one warm-up session and one measured session. 05:29 UTC: the three sessions are asked (runner: its native path and what it needs; fps: the emulation's share and the arms; gpu: the helper core on this phone). First step written: Turnip F7 patch 0020 prints the kernel's answer in the start log (MRD227); it rides in arm E's driver zip, built once the gpu session has said whether it wants more read in that line.",
+   "updated": "2026-12-21T05:29Z"
   }
  ]
 }

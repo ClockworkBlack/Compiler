@@ -1,0 +1,89 @@
+From e05e407ff9990843c449a00ea8aaaf52e4d42701 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 05:30:00 +0000
+Subject: [PATCH] tu/kgsl: say once what the kernel reports of the GPU's helper
+ core (F7 0020)
+
+F7 patch 0020. Upstream's mesh shaders for A8xx (Mesa !47485, in review
+since 15 Dec 2026) run through the GPU's helper core, the AQE, and are
+offered only where KGSL answers yes to KGSL_PROP_IS_AQE_ENABLED. Samsung's
+Galaxy S25 and S25+ kernel source answers it from the chip entry's feature
+list, which both Adreno 830 entries carry, and loads the core's firmware at
+the first start for such an entry; the Fold 7's own kernel is unread.
+
+Ask the property once a process when the device is loaded and write the
+answer to the session log (turnip-memory.log) with the chip ID, the
+on-chip memory and the ray-tracing property:
+
+  kernel says: chip 0x44050001, GMEM 12288 KiB, helper core (AQE,
+  property 0x30) on, ray tracing off (F7 0020: asked only, nothing
+  depends on the answers)
+
+"unknown to this kernel (errno N)" when the kernel refuses the property.
+Logging only: the driver reads two properties more at start and uses
+neither answer.
+---
+ src/freedreno/vulkan/tu_knl_kgsl.cc | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
+index 041d3fcbc30..49389ac2b1f 100644
+--- a/src/freedreno/vulkan/tu_knl_kgsl.cc
++++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
+@@ -2938,6 +2938,45 @@ tu_kgsl_get_malu(int fd)
+    return value;
+ }
+ 
++/* F7 (0020): a u32 property as the kernel answers it: 1 on, 0 off, -1 when the
++ * kernel does not know the property (errno kept for the caller).
++ */
++static int
++tu_f7_kgsl_prop_state(int fd, unsigned int type)
++{
++   uint32_t value = 0;
++   if (get_kgsl_prop(fd, type, &value, sizeof(value)))
++      return -1;
++   return value ? 1 : 0;
++}
++
++/* F7 (0020): once a process, what the kernel says of the GPU, in the session
++ * log: the chip, its on-chip memory and whether its helper core (the AQE) is
++ * on. Upstream's mesh shaders run through that core and are offered only where
++ * the kernel answers yes (Mesa !47485); a kernel of this family that answers
++ * yes has loaded the core's firmware at its first start. Asking is a plain
++ * property read and nothing in this driver depends on the answer.
++ */
++static void
++tu_f7_kgsl_say_device(int fd, const struct kgsl_devinfo *info)
++{
++   static int said;
++   if (p_atomic_xchg(&said, 1))
++      return;
++
++   static const char *const state[] = { "unknown to this kernel", "off", "on" };
++   int aqe = tu_f7_kgsl_prop_state(fd, KGSL_PROP_IS_AQE_ENABLED);
++   char aqe_errno[24] = "";
++   if (aqe < 0)
++      snprintf(aqe_errno, sizeof(aqe_errno), " (errno %d)", errno);
++   int rt = tu_f7_kgsl_prop_state(fd, KGSL_PROP_IS_RAYTRACING_ENABLED);
++   tu_f7_mem_log("kernel says: chip 0x%08x, GMEM %u KiB, helper core (AQE, property "
++                 "0x%x) %s%s, ray tracing %s (F7 0020: asked only, nothing depends "
++                 "on the answers)",
++                 info->chip_id, (unsigned) (info->gmem_sizebytes / 1024),
++                 KGSL_PROP_IS_AQE_ENABLED, state[aqe + 1], aqe_errno, state[rt + 1]);
++}
++
+ VkResult
+ tu_knl_kgsl_load(struct tu_instance *instance, int fd)
+ {
+@@ -3020,6 +3059,7 @@ tu_knl_kgsl_load(struct tu_instance *instance, int fd)
+ 
+    device->has_raytracing = tu_kgsl_get_raytracing(fd);
+    device->has_malu = tu_kgsl_get_malu(fd);
++   tu_f7_kgsl_say_device(fd, &info);
+ 
+    uint64_t ts;
+    device->has_gpu_timestamp = kgsl_read_calibrated_ts(fd, &ts) == 0;
+-- 
+2.43.0
+
