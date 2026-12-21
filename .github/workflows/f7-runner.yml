@@ -31,7 +31,6 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.54' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -52,6 +51,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: compiler
+
+      # The build's label: the dispatch's, else the one line of kit/xbox-series/runner/LABEL. It is not
+      # kept in this file: a release is refused when this file at the branch's tip differs from the one
+      # the build started from, so a version bump here during a build killed that build's release.
+      - name: Read the label
+        shell: bash
+        env:
+          ASKED: ${{ inputs.label }}
+        run: |
+          set -euo pipefail
+          LABEL="${ASKED:-$(tr -d ' \r\n' < compiler/kit/xbox-series/runner/LABEL)}"
+          [[ "$LABEL" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "label '$LABEL' is not a plain word"; exit 1; }
+          echo "LABEL=$LABEL" >> "$GITHUB_ENV"
+          echo "label: $LABEL"
 
       - name: Rebuild the fork's v0.8.5 source and apply the kit's patches
         shell: bash
@@ -305,10 +318,11 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: f7-runner-vodka-legacy-0.8.5-${{ inputs.label }}-run${{ github.run_number }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
+          TAG="f7-runner-vodka-legacy-0.8.5-$LABEL-run$RUN_NUMBER"
           { cat out/SOURCE.txt; echo; echo "Test build; not run on the phone."; echo; echo "SHA-256:"; cat out/SHA256SUMS; } > notes.txt
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "F7 runner: Vodka Legacy 0.8.5 ${{ inputs.label }} (test build)" \
+            --title "F7 runner: Vodka Legacy 0.8.5 $LABEL (test build)" \
             --notes-file notes.txt out/vodka-legacy.exe out/SHA256SUMS out/SOURCE.txt out/SOURCE-LEDGER.json out/*.patch
