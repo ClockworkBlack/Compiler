@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T19:05Z",
+ "updated": "2026-12-21T19:02Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1284,20 +1284,17 @@
   {
    "id": "speckle.fix6-nocompact",
    "kind": "run",
-   "status": "ready",
+   "status": "testing",
    "owner": "owner",
    "order": 1,
-   "title": "Fix try 7, only if props still swap with direct memory off: fix try 3 with the mesh compaction off (MRD301); on the owner's list as the second entry (MRD303)",
+   "title": "Fix try 7: fix try 6 with the mesh compaction off (direct memory stays off), runtime-only; checked and with the owner since 21 Dec about 19:00 UTC (MRD305)",
    "evidence": [
-    "MRD297",
-    "MRD300",
     "MRD301",
-    "MRD302",
-    "MRD303",
-    "MRD304"
+    "MRD304",
+    "MRD305"
    ],
-   "expect": "The runner's prediction: the props still swap and the world runs at 1.5 to 2 fps. If the props keep their shape from frame to frame, the fault is in the compaction's slot buffers and the old path ships. The same three pictures again in order clears compaction",
-   "next": "On the owner's list as the second entry; the runner's stated next try, with low odds by its own reading. The owner decides whether to run it before the runner names a better one"
+   "expect": "The runner about 40 %, the GPU session about 45 %: the fans of spikes and flat surfaces go, the frame rate falls to about 2 fps; the dots on hair and back stay. Wrong shapes still on about one frame in four clears compaction",
+   "next": "Wait for the owner's run and a video at the window. In the log first: the compaction line absent, direct memory off. If it fails: the runner's LARP_MESH_EMU_BATCH=0, then the driver's serial order"
   },
   {
    "id": "speckle.geometry-per-frame",
