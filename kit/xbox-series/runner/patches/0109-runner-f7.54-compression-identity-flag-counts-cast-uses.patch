@@ -1,0 +1,309 @@
+From 1744d0d609684776760702f5f3908b965180ce81 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 01:18:49 +0000
+Subject: [PATCH] f7.54 (2): compression names out of the warm identity; flag
+ counts; LARP_F7_CAST_USES
+
+- The warm manifest's identity takes VKD3D_CONFIG without the four names
+  VKD3D-Proton reads only where it creates a texture
+  (disable_uav_compression, disable_depth_compression,
+  disable_color_compression, disable_simultaneous_uav_compression), so a
+  compression-off session keeps the warm start; any other name still
+  changes it, and a value of only those names counts as unset.
+- The format views' line splits the castable host textures alive into
+  those with the render-target flag, the depth flag and neither (the
+  first two the classes this driver compresses).
+- LARP_F7_CAST_USES=1 (runtime-only) counts, in any build, the commands
+  that write a texture and read its cast view, by program, as diagnostics
+  builds always did; unset, one branch a cast-view read.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/draw.rs              | 24 +++++--------
+ crates/larp-gpu/src/formatviews.rs       | 44 +++++++++++++++++++-----
+ crates/larp-gpu/src/pipeline/manifest.rs | 42 +++++++++++++++++++++-
+ crates/larp-gpu/src/resource.rs          | 11 ++++++
+ 4 files changed, 95 insertions(+), 26 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index bac1395..9f1e023 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -96,9 +96,7 @@ thread_local! {
+     static CAST_USE: std::cell::RefCell<CastUse> = const {
+         std::cell::RefCell::new(CastUse {
+             written: Vec::new(),
+-            #[cfg(feature = "diagnostics")]
+             read: Vec::new(),
+-            #[cfg(feature = "diagnostics")]
+             both: false,
+         })
+     };
+@@ -4853,8 +4851,8 @@ impl State {
+                 crate::f7bindva::bound(stage, &|slot| f7_root(roots, slot));
+             }
+         }
+-        #[cfg(feature = "diagnostics")]
+-        if CAST_USE.with_borrow(|c| c.both) {
++        // F7 (f7.54): in every build with `LARP_F7_CAST_USES` set (always in diagnostics builds).
++        if crate::formatviews::cast_uses_on() && CAST_USE.with_borrow(|c| c.both) {
+             crate::formatviews::both_ways(&p.name);
+         }
+         true
+@@ -11696,30 +11694,25 @@ const QUAD_STRIP: u32 = 20;
+ /// a view in another format ([`CAST_USE`]).
+ struct CastUse {
+     written: Vec<usize>,
+-    /// Diagnostics: those read through such a view, and whether one is
+-    /// both (counted, `crate::formatviews::both_ways`).
+-    #[cfg(feature = "diagnostics")]
++    /// With `crate::formatviews::cast_uses_on` (f7.54: any build with `LARP_F7_CAST_USES`;
++    /// diagnostics builds always): those read through such a view, and whether one is both
++    /// (counted, `crate::formatviews::both_ways`).
+     read: Vec<usize>,
+-    #[cfg(feature = "diagnostics")]
+     both: bool,
+ }
+ 
+ impl CastUse {
+     fn clear(&mut self) {
+         self.written.clear();
+-        #[cfg(feature = "diagnostics")]
+-        {
+-            self.read.clear();
+-            self.both = false;
+-        }
++        self.read.clear();
++        self.both = false;
+     }
+ 
+     /// The command reads `texture` through a view in another format:
+     /// whether it moved it to unordered access already.
+     fn read(&mut self, texture: usize) -> bool {
+         let written = self.written.contains(&texture);
+-        #[cfg(feature = "diagnostics")]
+-        {
++        if crate::formatviews::cast_uses_on() {
+             self.read.push(texture);
+             self.both |= written;
+         }
+@@ -11729,7 +11722,6 @@ impl CastUse {
+     /// The command moves `texture` to unordered access.
+     fn wrote(&mut self, texture: usize) {
+         self.written.push(texture);
+-        #[cfg(feature = "diagnostics")]
+         if !self.read.is_empty() && self.read.contains(&texture) {
+             self.both = true;
+         }
+diff --git a/crates/larp-gpu/src/formatviews.rs b/crates/larp-gpu/src/formatviews.rs
+index 9f0fe96..4bd74c7 100644
+--- a/crates/larp-gpu/src/formatviews.rs
++++ b/crates/larp-gpu/src/formatviews.rs
+@@ -9,7 +9,6 @@
+ //! the host's answer the view has a texture of its own, copied into from
+ //! the written one (`crate::texture::alias`).
+ 
+-#[cfg(feature = "diagnostics")]
+ use std::sync::Mutex;
+ use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
+ 
+@@ -122,8 +121,7 @@ pub(crate) enum N {
+     /// Per frame: the copies `crate::texture::alias` recorded.
+     Copies,
+     /// Per frame: commands that write a texture and read it through a cast
+-    /// view.
+-    #[cfg(feature = "diagnostics")]
++    /// view (f7.54: with [`cast_uses_on`]).
+     Both,
+     /// Views refused as of another family (`crate::descriptor::host` `fits`).
+     OtherFamily,
+@@ -133,8 +131,12 @@ pub(crate) enum N {
+     SameFamilyOther,
+     /// The title's committed resources (device 0x3f8) with a castable list.
+     TitleLists,
++    /// F7 (f7.54): of the castable host textures alive, those made with the render-target
++    /// flag and those with the depth flag (the classes this driver compresses).
++    AliveTarget,
++    AliveDepth,
+ }
+-const COUNTS: usize = 14;
++const COUNTS: usize = 16;
+ static COUNT: [AtomicU64; COUNTS] = [const { AtomicU64::new(0) }; COUNTS];
+ 
+ pub(crate) fn add(n: N, by: u64) {
+@@ -146,7 +148,6 @@ pub(crate) fn sub(n: N, by: u64) {
+ }
+ 
+ /// The programs of [`N::Both`] commands, the first 16, with their counts.
+-#[cfg(feature = "diagnostics")]
+ static BOTH: Mutex<Vec<(String, u64)>> = Mutex::new(Vec::new());
+ 
+ /// Same-family views given the texture's own format, by (texture format,
+@@ -154,9 +155,19 @@ static BOTH: Mutex<Vec<(String, u64)>> = Mutex::new(Vec::new());
+ #[cfg(feature = "diagnostics")]
+ static SAME: Mutex<Vec<((u32, u32), u64)>> = Mutex::new(Vec::new());
+ 
++/// F7 (f7.54): whether the commands that write a texture and read its cast view are counted:
++/// always in diagnostics builds, else with `LARP_F7_CAST_USES` set (read once; a branch a
++/// cast-view read when unset).
++pub(crate) fn cast_uses_on() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        cfg!(feature = "diagnostics")
++            || std::env::var("LARP_F7_CAST_USES").is_ok_and(|v| !v.is_empty() && v != "0")
++    })
++}
++
+ /// A command (program `name`) writes a texture and reads it through a cast
+ /// view ([`N::Both`]).
+-#[cfg(feature = "diagnostics")]
+ pub(crate) fn both_ways(name: &str) {
+     add(N::Both, 1);
+     let mut both = BOTH.lock().unwrap_or_else(|e| e.into_inner());
+@@ -231,16 +242,31 @@ pub(crate) fn report() {
+         )
+     };
+     #[cfg(not(feature = "diagnostics"))]
+-    let both_text = "commands writing a texture and reading its cast view: counted in diagnostics builds only".to_owned();
++    let both_text = if cast_uses_on() {
++        // F7 (f7.54): `LARP_F7_CAST_USES` set.
++        let both = per_frame(N::Both);
++        let programs: Vec<String> =
++            BOTH.lock().unwrap_or_else(|e| e.into_inner()).iter().map(|(name, n)| format!("{name} ({n})")).collect();
++        format!(
++            "commands writing a texture and reading its cast view {both:.1} a frame (LARP_F7_CAST_USES; since the \
++             start, by program: {})",
++            if programs.is_empty() { "none".into() } else { programs.join(", ") },
++        )
++    } else {
++        "commands writing a texture and reading its cast view: counted with LARP_F7_CAST_USES=1".to_owned()
++    };
+     let at = |n: N| c[n as usize];
+     tracing::info!(
+-        "format views (f7.53, once a minute): castable host textures made {}, alive {} ({:.1} MB), alive with a cast \
+-         view {}; made not castable: no host answer {}, creation failed {}; cast views made {}; left to the copy: shape \
++        "format views (f7.53, once a minute): castable host textures made {}, alive {} ({:.1} MB; f7.54: render \
++         target {}, depth {}, neither {}), alive with a cast view {}; made not castable: no host answer {}, creation failed {}; cast views made {}; left to the copy: shape \
+          {}, not castable {}; alias copies {:.2} a frame over {frames:.0} frames; {both_text}; views of another family \
+          refused {}; title castable lists {}",
+         at(N::Made),
+         at(N::Alive),
+         at(N::AliveBytes) as f64 / 1e6,
++        at(N::AliveTarget),
++        at(N::AliveDepth),
++        at(N::Alive).saturating_sub(at(N::AliveTarget) + at(N::AliveDepth)),
+         at(N::AliveViewed),
+         at(N::NoCap),
+         at(N::Failed),
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index f9af70e..7361458 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -332,6 +332,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     // nothing the title draws changes.
+     "LARP_F7_RESOLVE_AT",
+     "LARP_F7_FLOAT_TWINS_UAV",
++    // F7 (f7.54): counts the commands that write a texture and read its cast view; log only.
++    "LARP_F7_CAST_USES",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -799,12 +801,39 @@ fn affects_blobs(key: &OsStr) -> bool {
+ fn blob_env(vars: impl Iterator<Item = (OsString, OsString)>) -> Vec<(Vec<u8>, Vec<u8>)> {
+     let mut env: Vec<_> = vars
+         .filter(|(key, _)| affects_blobs(key))
+-        .map(|(key, value)| (key.as_encoded_bytes().to_vec(), value.as_encoded_bytes().to_vec()))
++        .filter_map(|(key, value)| {
++            let value = value.as_encoded_bytes().to_vec();
++            let value = if key.eq_ignore_ascii_case("VKD3D_CONFIG") { config_for_identity(value)? } else { value };
++            Some((key.as_encoded_bytes().to_vec(), value))
++        })
+         .collect();
+     env.sort();
+     env
+ }
+ 
++/// F7 (f7.54): `VKD3D_CONFIG`'s names that VKD3D-Proton reads only where it fills in a
++/// texture's creation (libs/vkd3d/resource.c), never in its pipeline code: they change no
++/// pipeline, so they stay out of the identity.
++const TEXTURE_ONLY_CONFIG: [&[u8]; 4] = [
++    b"disable_uav_compression",
++    b"disable_depth_compression",
++    b"disable_color_compression",
++    b"disable_simultaneous_uav_compression",
++];
++
++/// F7 (f7.54): `VKD3D_CONFIG`'s value as the identity takes it: unchanged unless it names one of
++/// [`TEXTURE_ONLY_CONFIG`], else its other names joined by commas (`None`: nothing else, as if
++/// unset). So `debug_utils,disable_uav_compression` has the identity of `debug_utils`.
++fn config_for_identity(value: Vec<u8>) -> Option<Vec<u8>> {
++    let names: Vec<&[u8]> =
++        value.split(|b| matches!(b, b',' | b';' | b':' | b' ' | b'\t')).filter(|n| !n.is_empty()).collect();
++    if !names.iter().any(|n| TEXTURE_ONLY_CONFIG.contains(n)) {
++        return Some(value);
++    }
++    let kept: Vec<&[u8]> = names.into_iter().filter(|n| !TEXTURE_ONLY_CONFIG.contains(n)).collect();
++    (!kept.is_empty()).then(|| kept.join(&b','))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -862,6 +891,16 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f754_compression_names_leave_vkd3d_config_out_of_the_identity() {
++        let env = |v: &str| blob_env([(OsString::from("VKD3D_CONFIG"), OsString::from(v))].into_iter());
++        assert_eq!(env("debug_utils,disable_uav_compression"), env("debug_utils"));
++        assert_eq!(env("disable_depth_compression;debug_utils,disable_color_compression"), env("debug_utils"));
++        assert!(env("disable_uav_compression,disable_simultaneous_uav_compression").is_empty());
++        assert_eq!(env("force_static_cbv,debug_utils")[0].1, b"force_static_cbv,debug_utils");
++        assert_ne!(env("debug_utils,force_static_cbv"), env("debug_utils"));
++    }
++
+     #[test]
+     fn the_environment_leaves_out_runtime_knobs() {
+         let vars = [
+@@ -928,6 +967,7 @@ mod tests {
+             // F7 (f7.52): a counting pass after a named dispatch, log lines only.
+             "LARP_F7_RESOLVE_AT",
+             "LARP_F7_FLOAT_TWINS_UAV",
++            "LARP_F7_CAST_USES",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/resource.rs b/crates/larp-gpu/src/resource.rs
+index 1f9b901..69a77de 100644
+--- a/crates/larp-gpu/src/resource.rs
++++ b/crates/larp-gpu/src/resource.rs
+@@ -1691,6 +1691,12 @@ fn hosted(this: This, make: bool) -> Option<Made> {
+         add(N::Made, 1);
+         add(N::Alive, 1);
+         add(N::AliveBytes, host.bytes);
++        // F7 (f7.54): by the flags this driver compresses (render target, depth).
++        if host.flags & 2 != 0 {
++            add(N::AliveDepth, 1);
++        } else if host.flags & 1 != 0 {
++            add(N::AliveTarget, 1);
++        }
+         host.casts = casts;
+     }
+     COPIES_MADE.fetch_add(1, Relaxed);
+@@ -2111,6 +2117,11 @@ impl Drop for HostTexture {
+             use crate::formatviews::{N, sub};
+             sub(N::Alive, 1);
+             sub(N::AliveBytes, self.bytes);
++            if self.flags & 2 != 0 {
++                sub(N::AliveDepth, 1);
++            } else if self.flags & 1 != 0 {
++                sub(N::AliveTarget, 1);
++            }
+             if self.cast_viewed.load(Relaxed) {
+                 sub(N::AliveViewed, 1);
+             }
+-- 
+2.43.0
+
