@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T21:55Z",
+ "updated": "2026-12-21T21:57Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1287,17 +1287,18 @@
    "status": "lead",
    "owner": "runner",
    "order": 1,
-   "title": "Fix try 10 (being built): runner f7.59 = f7.58 plus LARP_F7_MESH_UNWRITTEN (on: every vertex position of a batch's output is marked before the batch runs, and the compaction's own check drops a triangle with an unwritten corner), LARP_F7_MESH_ORDER (on) and a count line; runtime-only, no warm-up, driver unchanged (MRD315, MRD316)",
+   "title": "Fix try 10 (being built): runner f7.59 = f7.58 plus LARP_F7_MESH_UNWRITTEN (on: a preset pass marks every vertex position of a batch's output before its emitters run, and a check pass culls and counts each live triangle that still has a marked corner, on every draw path), LARP_F7_MESH_ORDER (on) and a count line every 5 s; runtime-only, no warm-up, driver unchanged (MRD315, MRD316, MRD318)",
    "evidence": [
     "MRD305",
     "MRD307",
     "MRD314",
     "MRD315",
-    "MRD316"
+    "MRD316",
+    "MRD318"
    ],
    "expect": "The GPU session: the wrong shapes go at about 50 to 60 %. The runner: the streaks from the centre may go and the slabs stay, since whole objects replaced look like wrong input. The colour cast and the dots stay. The count line says whether unwritten vertices are drawn at all",
    "next": "Runner: push f7.59 and name the tag. Driver: check the release and the run list, then hand both to the owner (cool, unplugged, one minute in the world, then a 30 to 60 s video). Read the count line first, the video second",
-   "updated": "2026-12-21T21:55Z"
+   "updated": "2026-12-21T21:57Z"
   },
   {
    "id": "speckle.f758-piece-rest",
