@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T20:10Z",
+ "updated": "2026-12-21T20:32Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1284,19 +1284,20 @@
   {
    "id": "speckle.f758-piece-rest",
    "kind": "run",
-   "status": "ready",
-   "owner": "runner",
+   "status": "testing",
+   "owner": "owner",
    "order": 1,
-   "title": "Fix try 9: runner f7.58, released streamed-geometry space rests three frames before reuse and refills in place wait for the card (MRD308, MRD311); built (run 198), not yet published; run list checked (run sheet c2758ff9)",
+   "title": "Fix try 9: runner f7.58 (run 200, exe SHA-256 737f2dce…8ca5), released streamed-geometry space rests three frames before reuse and refills in place wait for the card; handed over 21 Dec 20:35 UTC with the run list c81ec208…9ae4 (MRD313)",
    "evidence": [
     "MRD297",
     "MRD304",
     "MRD307",
     "MRD308",
-    "MRD311"
+    "MRD311",
+    "MRD313"
    ],
    "expect": "The runner about 50 %: fans, flat surfaces and blank walls go, on fix try 6's profile with batching and compaction on, at about 3 fps. The build's count of releases reused within three frames reading 0 ends the lead without a picture",
-   "next": "Check the release (tag, SHA-256, size) and the run sheet's entry when the runner publishes; then hand over with a cool start and a video at the window"
+   "next": "Owner: one run from a cool start with a 30-second video at the window. Then read the proof line first, the video second"
   },
   {
    "id": "speckle.fix8-nobatch",
