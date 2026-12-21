@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T04:01Z",
+ "updated": "2026-12-21T04:11Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -41,11 +41,13 @@
     "MRL110",
     "MRD209",
     "MRL120",
-    "MRO60"
+    "MRO60",
+    "MRD213",
+    "MRL122"
    ],
    "expect": "Ranked low for the speckle as a whole (AMD cards with native 32-lane waves show a speckle too), but exact for the tile counts: they are right only if the fill pass's 64 threads run as one wave",
-   "next": "03:55 UTC 21 Dec: the translations are out of it at the desk: 2,730 of the 2,734 saved compute programs declare no wave size, the mask pass and the tile-record passes among them, so they run at 64 lanes (MRD209); the printed lines of runner f7.48 and later and of the driver with patch 0019 still confirm it on the phone. What is left of this lead are the eight hand-written replacements in use that declare 32 and run in the emulated half waves, four of them with real wave operations; the run with no replacements tests them in one step (speckle.run-replacements-off).",
-   "updated": "2026-12-21T03:55Z"
+   "next": "04:11 UTC 21 Dec: read at both ends, the driver's half-wave pass and the replacements' sources: none of the eight 32-lane replacements in use, nor the hand-written mask pass, has the one case the pass gets wrong, a reduction on both sides of a branch the two halves take differently, and they number their lanes as the driver does (MRD213). Translations run at 64 lanes (MRD209). So this lead is as low as a reading can put it; what is left is a compile at the desk, if the offline compiler comes back, and the printed wave-size lines of the marker run.",
+   "updated": "2026-12-21T04:11Z"
   },
   {
    "id": "gpu.symptom",
@@ -779,11 +781,13 @@
     "MRD199",
     "MRD201",
     "MRD202",
-    "MRL118"
+    "MRL118",
+    "MRD213",
+    "MRL122"
    ],
    "expect": "The census's green-starved count at the scene colour and at the haze pass's input falls to a small fraction and the indoor picture gets an even light, at about 3 to 4 ms a frame (MRD58, MRL116). Wrong if the count stays: then the texels are not probe light, and the marker run's first-writer reading decides. Flat or too-bright areas with the speckle gone mean the share needs tuning, not that the lead is wrong",
    "next": "02:37 UTC 21 Dec: the old drop phase (the last phase of the f7.41 phase entry) was never reached in any stored run and could not judge colour, as a dropped pass keeps last frame's misses (MRD198); it is no longer the test. Asked: the runner for the values that equal the automatic start, the start cost and the lines that show the stand-in ran; the mods session for a draft entry and whether an entry can override the two variables the container sets to 0; the gpu session for its reading; the fps session for the miss-shading programs, whose store maps and census names can ride in the colour session (MRO57). A second arm with LARP_PROBE_NEUTRAL only if coloured patches stay. 02:39 UTC: the gpu session agrees (first arm the plain stand-in, second with LARP_AMBIENT_CHROMA_SCRUB=1, the neutral level last; before both cap tests); the mods session will set the two variables to 0 at the run list's base, so that the stand-in entry alone turns them on (MRD199). 03:16 UTC: the runner's answers (MRD201): LARP_AMBIENT=0.72 and LARP_AMBIENT_SPECULAR=0.75 equal the automatic start; one slower start, no new translation; off since 17 Dec for no fault. Asked the mods session for a new owner's run list with one more pick on runner f7.50, the marker entry plus the two values (and two program-info names), so that a first stand-in session can run in the owner's present sitting: marker, stand-in on, compression off, each from a cool start. It is judged against the marker run by the channel maxima and counts at the fog-apply pass's target and the haze pass's inputs and by the plain-phase pictures; the session on the colour session's exe, with the green-starved count, follows as planned. 03:31 UTC: the first stand-in session is with the owner on runner f7.50 as a run of its own (speckle.run-standin, MRD202). This item stays for the session on the colour session's exe, with the green-starved count, and for the second arm (LARP_AMBIENT_CHROMA_SCRUB=1) if the first leaves green-poor light.",
-   "updated": "2026-12-21T03:31Z"
+   "updated": "2026-12-21T04:11Z"
   },
   {
    "id": "speckle.cube-maps-unlit",
@@ -1402,17 +1406,19 @@
    "status": "open",
    "owner": "owner",
    "order": 4,
-   "title": "One session with no replacement shaders at all: runner f7.50 and the marker entry with LARP_SHADER_REPLACE naming an empty folder, so the 23 hand-written replacements in use, eight of them under the driver's emulated 32-lane waves, go back to translations at 64 lanes",
+   "title": "Two sessions with only the ray programs' replacements left: runner f7.50 and the marker entry with LARP_SHADER_REPLACE naming a folder that holds the three ray programs' no-ray files and nothing else, so the other 21 hand-written replacements in use go back to translations. The first session builds their pipelines and is a warm-up; the second is the one read",
    "evidence": [
     "MRD208",
     "MRD209",
     "MRL120",
     "MRO60",
-    "MRD212"
+    "MRD212",
+    "MRD213",
+    "MRL122"
    ],
-   "expect": "The start line reports no usable replacement and no \"shader replaced\" line follows. Census points and pictures stay as in the marker run (the 23 files are the exe's own sources by size, and the temporal light pass among them uses no wave operation); frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall: then a replacement in use carries the fault, first suspects the four that use wave operations under the emulated half waves, then the one file the exe's tree lacks (0aa7934094794dbf). A second thing it gives: the view-mismatch file covers those 23 programs for the first time, since a replaced program is never checked (MRD212)",
-   "next": "03:55 UTC 21 Dec: proposed to the runner, fps, gpu and run-sheet sessions as the partner of the matching-folder session, after the present sitting is read. Open, asked of the runner: what the runner does when the named folder is empty or missing, whether a relative path is taken from the exe's folder, and what the first start costs (the replacements are in the warm list's identity). Not for the owner until those are answered and the run-sheet session has generated the entry.",
-   "updated": "2026-12-21T04:01Z"
+   "expect": "The start line reports the three no-ray files and no other; the only \"shader replaced\" lines are the two ray programs'. In the second session the census points and pictures stay as in the marker run (the files in use are the exe's own sources by size); frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall: then one of the 21 carries the fault, first the one file the exe's tree lacks (0aa7934094794dbf). It also puts those 21 programs under the view-mismatch file for the first time, since a replaced program is never checked (MRD212)",
+   "next": "04:11 UTC 21 Dec: narrowed after reading the sources (MRL122): the half waves are no longer the reason for it, and an empty folder would also change the ray path (the two ray programs would run as host ray-query forms, whose sibling never finished building), so the folder keeps the no-ray files. The gpu session agrees to it as a control with two cautions, both taken: judge the second session, and read its census before any colour conclusion. Open, asked of the runner: how the folder's no-ray subfolder is found when LARP_SHADER_REPLACE names it, what an entry-only variable costs at the start, and whether the 21 translations are in the cache already; of the fps session: a small zip of that folder, handed to the owner privately.",
+   "updated": "2026-12-21T04:11Z"
   },
   {
    "id": "pace.run-replacement-set",
