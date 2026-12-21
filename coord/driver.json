@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T03:10Z",
+ "updated": "2026-12-21T03:16Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -772,11 +772,12 @@
     "MRD194",
     "MRD57",
     "MRD58",
-    "MRD199"
+    "MRD199",
+    "MRD201"
    ],
    "expect": "The census's green-starved count at the scene colour and at the haze pass's input falls to a small fraction and the indoor picture gets an even light, at about 3 to 4 ms a frame (MRD58, MRL116). Wrong if the count stays: then the texels are not probe light, and the marker run's first-writer reading decides. Flat or too-bright areas with the speckle gone mean the share needs tuning, not that the lead is wrong",
-   "next": "02:37 UTC 21 Dec: the old drop phase (the last phase of the f7.41 phase entry) was never reached in any stored run and could not judge colour, as a dropped pass keeps last frame's misses (MRD198); it is no longer the test. Asked: the runner for the values that equal the automatic start, the start cost and the lines that show the stand-in ran; the mods session for a draft entry and whether an entry can override the two variables the container sets to 0; the gpu session for its reading; the fps session for the miss-shading programs, whose store maps and census names can ride in the colour session (MRO57). A second arm with LARP_PROBE_NEUTRAL only if coloured patches stay. 02:39 UTC: the gpu session agrees (first arm the plain stand-in, second with LARP_AMBIENT_CHROMA_SCRUB=1, the neutral level last; before both cap tests); the mods session will set the two variables to 0 at the run list's base, so that the stand-in entry alone turns them on (MRD199).",
-   "updated": "2026-12-21T03:10Z"
+   "next": "02:37 UTC 21 Dec: the old drop phase (the last phase of the f7.41 phase entry) was never reached in any stored run and could not judge colour, as a dropped pass keeps last frame's misses (MRD198); it is no longer the test. Asked: the runner for the values that equal the automatic start, the start cost and the lines that show the stand-in ran; the mods session for a draft entry and whether an entry can override the two variables the container sets to 0; the gpu session for its reading; the fps session for the miss-shading programs, whose store maps and census names can ride in the colour session (MRO57). A second arm with LARP_PROBE_NEUTRAL only if coloured patches stay. 02:39 UTC: the gpu session agrees (first arm the plain stand-in, second with LARP_AMBIENT_CHROMA_SCRUB=1, the neutral level last; before both cap tests); the mods session will set the two variables to 0 at the run list's base, so that the stand-in entry alone turns them on (MRD199). 03:16 UTC: the runner's answers (MRD201): LARP_AMBIENT=0.72 and LARP_AMBIENT_SPECULAR=0.75 equal the automatic start; one slower start, no new translation; off since 17 Dec for no fault. Asked the mods session for a new owner's run list with one more pick on runner f7.50, the marker entry plus the two values (and two program-info names), so that a first stand-in session can run in the owner's present sitting: marker, stand-in on, compression off, each from a cool start. It is judged against the marker run by the channel maxima and counts at the fog-apply pass's target and the haze pass's inputs and by the plain-phase pictures; the session on the colour session's exe, with the green-starved count, follows as planned.",
+   "updated": "2026-12-21T03:16Z"
   },
   {
    "id": "speckle.cube-maps-unlit",
@@ -787,11 +788,12 @@
    "evidence": [
     "MRD199",
     "MRD198",
-    "MRD145"
+    "MRD145",
+    "MRD201"
    ],
-   "expect": "The f7.54 colour session settles whether it runs: a program-info line for 67e181d3a101bd72 and its pipeline in the pipelines folder, or neither. If it never runs, the miss shading's output (06bb6e728c7c99bf, r1+104) holds over-bright, green-poor texels and the fix is the runner's (a clear of those cube maps to black or to the sky's average); with the stand-in on, its reflection fill replaces that light anyway. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
-   "next": "Asked 21 Dec: the runner whether anything of its own keeps the program from running and whether the census can read one face of a cube map; the fps session which programs write those cube maps; the mods session to add the program to LARP_F7_PROGRAM_INFO and the miss shading to the guard's map and the census in the colour-f754 draft, once the runner says these cost no slower start",
-   "updated": "2026-12-21T02:39Z"
+   "expect": "A program-info line for 67e181d3a101bd72, or none, settles whether the title ever dispatches it: its pipeline was made (its container is among the saved programs) and nothing in the runner stops it, so most likely the title never runs it with global illumination and reflections on low, or it is too cheap to show (MRD201). If it never runs, the reflection rays' miss shading (06bb6e728c7c99bf, output at r1+104) samples cube maps nothing relights; the stand-in's reflection fill replaces that light. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
+   "next": "03:16 UTC 21 Dec: the runner has answered (nothing of its own stops the program; the census cannot read a cube face before a later build). The program is named for a program-info line in the stand-in entry asked of the mods session for the owner's present sitting, and in the colour session's draft; the fps session was asked which programs write those cube maps.",
+   "updated": "2026-12-21T03:16Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -1251,11 +1253,12 @@
     "MRD198",
     "MRO57",
     "MRD200",
-    "MRL117"
+    "MRL117",
+    "MRD201"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "02:16 UTC 21 Dec: the mods session has the entry as a draft (colour-f754, on its branch, not the owner's file) against the checked f7.54 (MRD195), with the judge text sent from here. Read first in that session: the census's count of texels over luma 100 with almost no green, new from f7.52, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker run is read. f7.52 is the checked fallback. 02:37 UTC: its counts are also the baseline for the stand-in session that follows it (speckle.rays-blocked, MRO57); the miss-shading programs' store maps and census names may be added to the draft if the fps session names them. 03:10 UTC: it moves to runner f7.55 once that is published and checked, guard unset (MRL117): the translations are f7.54's, so nothing in its reading changes. It may also save the 11 pre-pass programs for the desk (MRO58).",
-   "updated": "2026-12-21T03:10Z"
+   "next": "02:16 UTC 21 Dec: the mods session has the entry as a draft (colour-f754, on its branch, not the owner's file) against the checked f7.54 (MRD195), with the judge text sent from here. Read first in that session: the census's count of texels over luma 100 with almost no green, new from f7.52, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker run is read. f7.52 is the checked fallback. 02:37 UTC: its counts are also the baseline for the stand-in session that follows it (speckle.rays-blocked, MRO57); the miss-shading programs' store maps and census names may be added to the draft if the fps session names them. 03:10 UTC: it moves to runner f7.55 once that is published and checked, guard unset (MRL117): the translations are f7.54's, so nothing in its reading changes. It may also save the 11 pre-pass programs for the desk (MRO58). 03:16 UTC: its draft gains two program-info names (67e181d3a101bd72, 06bb6e728c7c99bf) and one census name part for the miss shading, all read at run time; no guard map, as any change to the guard line costs a slower start (MRD201).",
+   "updated": "2026-12-21T03:16Z"
   },
   {
    "id": "pace.run-crowd",
