@@ -256,6 +256,24 @@ projects:
     keywords: [A830, a830, Adreno 830, 8 Elite, mesh, wave32, subgroup, ir3, spill, register]
     why: "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed."
 
+  - id: gamenative-turnip
+    name: GameNative mesa-turnip (GameNative's own Turnip tree and its CI)
+    forge: github
+    repo: GameNative/mesa-turnip
+    tier: b
+    known: {release: v27.0.0-gn1, date: 2026-12-19, note: "Read on 21 Dec 2026 (chain-inbox MRD276). No F7 build is made from it: the F7 Turnip stays on Banners-Turnip's recipe."}
+    learned:
+      - "Its default branch `turnip` is upstream Mesa main plus GameNative's own commits; `upstream-main` mirrors Mesa and comes in through a daily pull request. A `v*` tag builds an adrenotools zip and attaches it to a release. v27.0.0-gn1 (19 Dec 2026, commit 75e2426) sits on Mesa main as merged on 18 Dec, so it has Mesa's work-around for degenerate indexed primitives on the Adreno 830 (!47305)."
+      - "v27.0.0-gn1 offers mesh shaders only by opt-in and only on generation 8: a compute path (option tu_compute_mesh_shader or TU_DEBUG=computemesh, with full waits between its passes) and the native path through the GPU's helper core (tu_native_mesh_shader or TU_DEBUG=mesh). The native path asks for at least 18 MiB of on-chip memory, which leaves the Adreno 830 (12 MiB) out; upstream's own branch (!47485) has no such floor."
+      - "It carries Mesa's draft KGSL timeline sync (!39751) only behind TU_DEBUG=timelinesync, with the comment that it faulted games on A8XX; and a per-game option tu_sync_renderpass_cache that cleans the texture cache and waits for idle before every render pass on generation 8."
+      - "GameNative's app lists the zip as the optional driver 'Turnip v27.0.0-GN1' (GameNative #2637, merged 19 Dec 2026)."
+    keywords: [A830, Adreno 830, A8XX, a8xx, gen8, mesh, AQE, KGSL, timeline, UCHE, indexed, pipeline, memory, subgroup, wave32]
+    why: >-
+      GameNative's own driver line, and what its app may offer by default later. Read a new tag's commits
+      against the F7 Turnip patches (kit/turnip) when they touch the Adreno 830's entry, the KGSL waits, mesh
+      shaders or pipeline memory; never install it inside a test series (another build ID starts the saved
+      pipelines cold).
+
   - id: gamenative-drm
     name: gamenative-drm (GameNative's Gamescope payload, its daemon and its driver shim)
     forge: github
