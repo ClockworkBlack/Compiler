@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T04:57Z",
+ "updated": "2026-12-21T05:28Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -220,11 +220,13 @@
     "PMD30",
     "PMD31",
     "PML8",
-    "PMO8"
+    "PMO8",
+    "PMD42",
+    "PML15"
    ],
    "expect": "E (ONEPASS) cuts world compaction ms by half or more; F (ONEPASS+INDEXED) cuts drawing ms too, culled triangles still removed; wrong for E if compaction ms do not fall (each one-group dispatch then runs alone). B (SCANLESS) about a third; D (compaction off) loses on drawing (world live share 59.6 %)",
-   "updated": "2026-12-20T23:59Z",
-   "next": "20 Dec: the 22:33 run (f7.47) logged that the one-pass and two-pass programs could not be made, so ONEPASS and SCANLESS have never run and that run's 43.1 ms compaction is the old passes (PMD31). Patch 0101 fixes both, checked with Microsoft's fxc; merged by the runner; f7.49 was built but not published, so f7.50 (the marker build plus 0101) is the first exe with it. Its marker run holds one 10 s phase with the one-pass and shared-vertex switches on: a smoke test (programs made, one-pass items above 0, the picture whole), no rate reading. Then arm E's first real run: LARP_F7_MESH_ONEPASS=1 on f7.50 or later, the log must NOT say 'could not be made' and the per-frame one-pass line must show items > 0; then F (+INDEXED), judged on settled world windows."
+   "updated": "2026-12-21T05:28Z",
+   "next": "20 Dec: the 22:33 run (f7.47) logged that the one-pass and two-pass programs could not be made, so ONEPASS and SCANLESS have never run and that run's 43.1 ms compaction is the old passes (PMD31). Patch 0101 fixes both, checked with Microsoft's fxc; merged by the runner; f7.49 was built but not published, so f7.50 (the marker build plus 0101) is the first exe with it. Its marker run holds one 10 s phase with the one-pass and shared-vertex switches on: a smoke test (programs made, one-pass items above 0, the picture whole), no rate reading. Then arm E's first real run: LARP_F7_MESH_ONEPASS=1 on f7.50 or later, the log must NOT say 'could not be made' and the per-frame one-pass line must show items > 0; then F (+INDEXED), judged on settled world windows. 21 Dec 05:28 UTC, against the native mesh path in review upstream (driver's pace.native-mesh): the emulation is 37 % of the stamped world frame and the frame is the GPU's (PMD42); a native path's fair gain is a tenth to a fifth, most likely near an eighth (PML15). Arm E keeps its slot (runtime only, rides a planned session, the fallback if native fails); arm F waits for the native test; arm B leaves the plan, kept only as E's fallback"
   },
   {
    "id": "pace.knowledge-gaps",
