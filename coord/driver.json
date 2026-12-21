@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T19:40Z",
+ "updated": "2026-12-21T19:41Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2161,6 +2161,20 @@
     "MRD285"
    ],
    "updated": "2026-12-21T14:45Z"
+  },
+  {
+   "id": "speckle.cs-draw-wait",
+   "kind": "build",
+   "status": "ready",
+   "owner": "driver",
+   "title": "Driver patch 0033: a count of draws that follow a compute job with no GPU wait between, and TU_F7_CS_DRAW_WAIT=1, off by default, that writes the wait (MRD309); desk-checked, not run on the phone",
+   "evidence": [
+    "MRD304",
+    "MRD307",
+    "MRD309"
+   ],
+   "expect": "The stand-in's draws already wait (its state changes become barriers with a vertex stage): the count of draws with no wait reads near 0 and the lead dies. The GPU session puts the other outcome at about one in five",
+   "next": "Held: fix try 9 keeps F7passes1. Only if runner f7.58 fails, a build with 0033 is the next try's driver, the switch as its one lever"
   }
  ]
 }

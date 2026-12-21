@@ -1,0 +1,229 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 19:40:43 +0000
+Subject: [PATCH] tu: count the draws that follow a compute job with no full
+ wait between, and a switch that writes the wait (F7 0033)
+
+A compute job and a draw both run on the GPU's main pipe, and the command
+processor hands the draw over as soon as it has read it: nothing makes the
+draw's vertex stage wait for the job before it unless a full wait for idle
+lies between them. The driver writes that wait when a barrier asks for it
+(a compute stage as source, a vertex stage or the index input as
+destination). A layer above that writes vertices or indices in a compute
+job and draws from them without such a barrier gets no wait, and the draw
+may read the buffer before the job has finished with it, or read what the
+GPU's cache still holds of it.
+
+The count. A command buffer remembers that a compute job was recorded and
+that no flush with a full wait has been written since, and whether any
+barrier was recorded after the job. At the first draw after such a job the
+driver looks at the flushes still to be written before the draw: those a
+barrier outside the pass left, which go out at the pass's start, and those
+of the pass itself. A new line with the once-a-minute lines
+(TU_F7_LINE_SECONDS) says how many draws were the first after a compute job,
+how many of them had a full wait on its way, how many had none, and of
+those how many had no barrier at all between the job and the draw. A full
+wait the driver writes at a pass's start for its own reasons (a clear of an
+attachment, a change of where the attachments live) is not seen by the
+count, and the line says so. Two command buffers of one submission are not
+followed: each begins with two full waits.
+
+The switch, TU_F7_CS_DRAW_WAIT=1, on an A8XX only: such a draw with no wait
+on its way gets a full wait for idle and a cache invalidation written
+before it, once. Unset, 0 or any other value: no GPU command changes; any
+other value than 0 or 1 gets one line saying it changes nothing. The line
+counts the waits the switch wrote.
+
+No shader, pipeline or pipeline-cache key changes.
+---
+ src/freedreno/vulkan/tu_cmd_buffer.cc | 67 +++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_cmd_buffer.h  |  6 +++
+ src/freedreno/vulkan/tu_device.cc     | 18 +++++++
+ src/freedreno/vulkan/tu_device.h      | 15 ++++++
+ 4 files changed, 106 insertions(+)
+
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 6f7d7f9..93164e4 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -550,6 +550,10 @@ tu6_emit_flushes(struct tu_cmd_buffer *cmd_buffer,
+    if (f7_waited)
+       p_atomic_inc(&f7->wait_points[f7_site]);
+    cmd_buffer->state.f7_flush_waited = f7_waited; /* F7 patch 0023 */
++   if (f7_waited) { /* F7 patch 0033 */
++      cmd_buffer->state.f7_cs_pending = false;
++      cmd_buffer->state.f7_cs_barrier = false;
++   }
+ }
+ 
+ static void
+@@ -4493,6 +4497,28 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+                        ind_direct, ind_copies, ind_params, ind_align,
+                        ind_slot, ind_const, const_how, ind_noread);
+       }
++      /* F7 patch 0033 */
++      {
++         const uint32_t first = p_atomic_xchg(&mem->cs_draw_first, 0);
++         const uint32_t waited = p_atomic_xchg(&mem->cs_draw_waited, 0);
++         const uint32_t nowait = p_atomic_xchg(&mem->cs_draw_nowait, 0);
++         const uint32_t nobarrier = p_atomic_xchg(&mem->cs_draw_nobarrier, 0);
++         const uint32_t forced = p_atomic_xchg(&mem->cs_draw_forced, 0);
++         tu_f7_mem_log("Draws after a compute job recorded in the last "
++                       "%.0f s: %u draws were the first of their command "
++                       "buffer after a compute job with no full wait "
++                       "written since the job. %u of them had a full wait "
++                       "on its way, asked for by a barrier and written "
++                       "before the draw. %u had none, so nothing the driver "
++                       "wrote makes the draw wait for the job (a wait at "
++                       "the pass's start for a clear is not seen here); of "
++                       "these, %u had no barrier at all recorded between "
++                       "the job and the draw. Full waits with a cache "
++                       "invalidation written for such draws: %u "
++                       "(TU_F7_CS_DRAW_WAIT=%d)",
++                       (t - mem->rp_last_ns) / 1e9, first, waited, nowait,
++                       nobarrier, forced, dev->f7_cs_draw_wait ? 1 : 0);
++      }
+       mem->rp_buckets = 0;
+       mem->rp_dropped = 0;
+       mem->rp_last_ns = t;
+@@ -9203,6 +9229,39 @@ tu6_draw_common(struct tu_cmd_buffer *cmd,
+    if (cmd->state.dirty & TU_CMD_DIRTY_FS)
+       tu_flush_dynamic_input_attachments<CHIP>(cmd);
+ 
++   /* F7 patch 0033: the first draw after a compute job of this command
++    * buffer. A barrier's full wait recorded outside the pass is still in
++    * state.cache and is written at the pass's start, ahead of every draw of
++    * the pass; one recorded inside the pass is in renderpass_cache and is
++    * written just below. With neither, nothing makes this draw wait for the
++    * job: the draw is counted, and with TU_F7_CS_DRAW_WAIT=1 gets a full
++    * wait and a cache invalidation of its own. A wait the driver writes at
++    * a pass's start for other reasons (a clear, a change of where the
++    * attachments live) is not seen here.
++    */
++   if (cmd->state.f7_cs_pending) {
++      struct tu_f7_mem *f7 = &cmd->device->f7_mem;
++      const bool wait_coming =
++         ((cmd->state.cache.flush_bits |
++           cmd->state.renderpass_cache.flush_bits) &
++          TU_CMD_FLAG_WAIT_FOR_IDLE) != 0;
++      p_atomic_inc(&f7->cs_draw_first);
++      if (wait_coming) {
++         p_atomic_inc(&f7->cs_draw_waited);
++      } else {
++         p_atomic_inc(&f7->cs_draw_nowait);
++         if (!cmd->state.f7_cs_barrier)
++            p_atomic_inc(&f7->cs_draw_nobarrier);
++         if (cmd->device->f7_cs_draw_wait) {
++            cmd->state.renderpass_cache.flush_bits |=
++               TU_CMD_FLAG_WAIT_FOR_IDLE | TU_CMD_FLAG_CACHE_INVALIDATE;
++            p_atomic_inc(&f7->cs_draw_forced);
++         }
++      }
++      cmd->state.f7_cs_pending = false;
++      cmd->state.f7_cs_barrier = false;
++   }
++
+    cmd->state.f7_flush_site = 2;
+    tu_emit_cache_flush_renderpass<CHIP>(cmd);
+    cmd->state.f7_flush_site = 0;
+@@ -11024,6 +11083,11 @@ tu_dispatch(struct tu_cmd_buffer *cmd,
+    tu_emit_cache_flush<CHIP>(cmd);
+    cmd->state.f7_flush_site = 0;
+    uint8_t f7_waited_cs = cmd->state.f7_flush_waited ? 1 : 0; /* F7 patch 0023 */
++   /* F7 patch 0033: from here on a draw of this command buffer follows a
++    * compute job, until a full wait is written.
++    */
++   cmd->state.f7_cs_pending = true;
++   cmd->state.f7_cs_barrier = false;
+ 
+    /* note: no reason to have this in a separate IB */
+    tu_cs_emit_state_ib(cs, tu_emit_consts<CHIP>(cmd, true));
+@@ -11951,6 +12015,9 @@ tu_barrier(struct tu_cmd_buffer *cmd,
+    bool gmem = cmd->state.ccu_state == TU_CMD_CCU_GMEM &&
+       !cmd->state.pass;
+ 
++   if (cmd->state.f7_cs_pending) /* F7 patch 0033 */
++      cmd->state.f7_cs_barrier = true;
++
+    for (uint32_t dep_idx = 0; dep_idx < dep_count; dep_idx++) {
+       const VkDependencyInfo *dep_info = &dep_infos[dep_idx];
+ 
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.h b/src/freedreno/vulkan/tu_cmd_buffer.h
+index fd314bb..09d9c64 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.h
++++ b/src/freedreno/vulkan/tu_cmd_buffer.h
+@@ -642,6 +642,12 @@ struct tu_cmd_state
+    uint32_t f7_slot_count;
+    uint64_t f7_slot_first;
+    uint64_t f7_slot_sum;
++   /* F7 patch 0033: a compute job has been recorded in this command buffer
++    * and no flush with a full wait has been written since; and whether a
++    * barrier has been recorded since that job.
++    */
++   bool f7_cs_pending;
++   bool f7_cs_barrier;
+ 
+    bool predication_active;
+    bool msaa_disable;
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index af9d959..5574df6 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -3633,6 +3633,24 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+                        "its parameters as constants", const_val);
+    }
+ 
++   {
++      /* F7 patch 0033: only 1 turns it on, and only on an A8XX. */
++      const char *opt = os_get_option("TU_F7_CS_DRAW_WAIT");
++      const int val = opt ? atoi(opt) : 0;
++      device->f7_cs_draw_wait =
++         val == 1 && device->physical_device->info->chip >= 8;
++      if (device->f7_cs_draw_wait)
++         tu_f7_mem_log("draws after a compute job: the first draw after a "
++                       "compute job of the same command buffer gets a full "
++                       "wait for idle and a cache invalidation written "
++                       "before it when no full wait lies between them "
++                       "(TU_F7_CS_DRAW_WAIT=1)");
++      else if (val)
++         tu_f7_mem_log("draws after a compute job: TU_F7_CS_DRAW_WAIT=%d "
++                       "changes nothing here (only 1 does, and only on an "
++                       "A8XX)", val);
++   }
++
+    tu_f7_wait_probe(device); /* F7 patches 0024, 0028, 0031: only when asked for */
+ 
+    *pDevice = tu_device_to_handle(device);
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 8df782b..89157d1 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -431,6 +431,15 @@ struct tu_f7_mem {
+     * which only TU_F7_INDIRECT_CONST=3 to 6 ask for.
+     */
+    uint32_t cs_ind_const_waits;
++   /* F7 patch 0033: draws that were the first after a compute job of
++    * their command buffer: all of them; those with a full wait still to be
++    * written before their pass (a barrier asked for it); those with no full
++    * wait between the job and the draw, and of these the ones with no
++    * barrier recorded in between; and the waits TU_F7_CS_DRAW_WAIT=1 wrote
++    * for them. Atomics.
++    */
++   uint32_t cs_draw_first, cs_draw_waited, cs_draw_nowait;
++   uint32_t cs_draw_nobarrier, cs_draw_forced;
+    int64_t peak;
+    int64_t last_total;
+    uint64_t start_ns;
+@@ -674,6 +683,12 @@ struct tu_device
+     * wait, all the shared copy did but the copy. 0 nothing.
+     */
+    uint8_t f7_indirect_const_wait;
++   /* F7 patch 0033: TU_F7_CS_DRAW_WAIT=1, A8XX only. The first draw after
++    * a compute job of the same command buffer, when no full wait lies
++    * between them, gets a full wait for idle and a cache invalidation
++    * written before it.
++    */
++   bool f7_cs_draw_wait;
+ };
+ VK_DEFINE_HANDLE_CASTS(tu_device, vk.base, VkDevice, VK_OBJECT_TYPE_DEVICE)
+ 
