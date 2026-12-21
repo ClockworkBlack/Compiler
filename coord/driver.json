@@ -2179,7 +2179,7 @@
   },
   {
    "id": "speckle.title-waits-dropped",
-   "kind": "question",
+   "kind": "learn",
    "status": "open",
    "owner": "runner",
    "title": "Does the runner's translation drop or weaken any of the title's console barrier or wait forms, above all between the title's cull jobs and the stand-in's mesh compute that reads their lists? (MRD310; the GPU session puts it at about 30 %)",
