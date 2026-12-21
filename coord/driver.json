@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T03:16Z",
+ "updated": "2026-12-21T03:31Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -292,7 +292,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 10,
+   "order": 12,
    "title": "The fps session's adb Perfetto trace of a minute in the world (kit/tools/perfetto-pace.cfg, on the Chromebook), on any cool run after the mesh and generator runs; never commit the trace",
    "switch": {
     "name": "perfetto",
@@ -600,7 +600,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 9,
+   "order": 11,
    "title": "After the f7.21 speckle run and the VKD3D-dump run (order 5): one run with VISE (MIT script extender, built from source or hash-checked by the mods session, in its own folder) freezing clock, weather and time-cycle at one spot, through WINEDLLOVERRIDES=xinput1_4=n,b; nothing else changed from the run before it",
    "evidence": [
     "MRD118",
@@ -615,7 +615,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 8,
+   "order": 10,
    "title": "VISE loaded with no script, overlay and tracer off, on the run-5 settings (WINEDLLOVERRIDES=xinput1_4=n,b, LARP_CARD_TIMES=1, F7_RUNLOG=1); nothing else changed",
    "evidence": [
     "MRD118"
@@ -643,7 +643,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 11,
+   "order": 13,
    "title": "After the budget run: the same set-up plus FEX_VECTORTSOENABLED=1 and FEX_MEMCPYSETTSOENABLED=1 in Edit container › Environment (the Intermediate preset keeps scalar TSO on but vector and memcpy/memset ordering off); nothing else changed. Proof the variables reached the game: fex-runtime.log's vodka-legacy.exe line reads fex_vtso \"1\"",
    "evidence": [
     "MRD130",
@@ -727,16 +727,17 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 3,
+   "order": 5,
    "title": "Mesh emulation arms on a runner build carrying fps's SCANLESS, INDEXED and ONEPASS patches, after the frame-graph run: A today's settings, E A + LARP_F7_MESH_ONEPASS=1 (one one-workgroup dispatch per compacted draw instead of three), F A + ONEPASS=1 + INDEXED=1; in that order, each a cool start, unplugged, LARP_CARD_MESH_PIPELINES=1 on all; F needs one warm-up first (INDEXED adds pipelines and re-keys the warm manifest: runner 18:20). B (SCANLESS), C (INDEXED alone) and D (compaction off) only if E or F surprise",
    "evidence": [
     "MRD137",
     "MRD138",
-    "MRD184"
+    "MRD184",
+    "MRD205"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it.",
-   "updated": "2026-12-21T01:16Z"
+   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read.",
+   "updated": "2026-12-21T03:31Z"
   },
   {
    "id": "other.frame-graph-run",
@@ -760,7 +761,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 5,
+   "order": 7,
    "title": "Rays (MRL111's likeliest source of the over-bright texels): without rays the title's probe light is the sky's light, or what the probes' memory held, and the air is lit by the same probes. The runner's own stand-in for it (LARP_AMBIENT and LARP_AMBIENT_SPECULAR, with its scrub of green-poor probe light) has been off on the phone since 17 Dec. Test, no new build: one session on the colour session's exe (f7.55, or f7.54 as the fallback) with the stand-in on, right after the colour session, on its settings and at the same spot, 4 minutes, cool start, unplugged",
    "evidence": [
     "MRD139",
@@ -773,11 +774,13 @@
     "MRD57",
     "MRD58",
     "MRD199",
-    "MRD201"
+    "MRD201",
+    "MRD202",
+    "MRL118"
    ],
    "expect": "The census's green-starved count at the scene colour and at the haze pass's input falls to a small fraction and the indoor picture gets an even light, at about 3 to 4 ms a frame (MRD58, MRL116). Wrong if the count stays: then the texels are not probe light, and the marker run's first-writer reading decides. Flat or too-bright areas with the speckle gone mean the share needs tuning, not that the lead is wrong",
-   "next": "02:37 UTC 21 Dec: the old drop phase (the last phase of the f7.41 phase entry) was never reached in any stored run and could not judge colour, as a dropped pass keeps last frame's misses (MRD198); it is no longer the test. Asked: the runner for the values that equal the automatic start, the start cost and the lines that show the stand-in ran; the mods session for a draft entry and whether an entry can override the two variables the container sets to 0; the gpu session for its reading; the fps session for the miss-shading programs, whose store maps and census names can ride in the colour session (MRO57). A second arm with LARP_PROBE_NEUTRAL only if coloured patches stay. 02:39 UTC: the gpu session agrees (first arm the plain stand-in, second with LARP_AMBIENT_CHROMA_SCRUB=1, the neutral level last; before both cap tests); the mods session will set the two variables to 0 at the run list's base, so that the stand-in entry alone turns them on (MRD199). 03:16 UTC: the runner's answers (MRD201): LARP_AMBIENT=0.72 and LARP_AMBIENT_SPECULAR=0.75 equal the automatic start; one slower start, no new translation; off since 17 Dec for no fault. Asked the mods session for a new owner's run list with one more pick on runner f7.50, the marker entry plus the two values (and two program-info names), so that a first stand-in session can run in the owner's present sitting: marker, stand-in on, compression off, each from a cool start. It is judged against the marker run by the channel maxima and counts at the fog-apply pass's target and the haze pass's inputs and by the plain-phase pictures; the session on the colour session's exe, with the green-starved count, follows as planned.",
-   "updated": "2026-12-21T03:16Z"
+   "next": "02:37 UTC 21 Dec: the old drop phase (the last phase of the f7.41 phase entry) was never reached in any stored run and could not judge colour, as a dropped pass keeps last frame's misses (MRD198); it is no longer the test. Asked: the runner for the values that equal the automatic start, the start cost and the lines that show the stand-in ran; the mods session for a draft entry and whether an entry can override the two variables the container sets to 0; the gpu session for its reading; the fps session for the miss-shading programs, whose store maps and census names can ride in the colour session (MRO57). A second arm with LARP_PROBE_NEUTRAL only if coloured patches stay. 02:39 UTC: the gpu session agrees (first arm the plain stand-in, second with LARP_AMBIENT_CHROMA_SCRUB=1, the neutral level last; before both cap tests); the mods session will set the two variables to 0 at the run list's base, so that the stand-in entry alone turns them on (MRD199). 03:16 UTC: the runner's answers (MRD201): LARP_AMBIENT=0.72 and LARP_AMBIENT_SPECULAR=0.75 equal the automatic start; one slower start, no new translation; off since 17 Dec for no fault. Asked the mods session for a new owner's run list with one more pick on runner f7.50, the marker entry plus the two values (and two program-info names), so that a first stand-in session can run in the owner's present sitting: marker, stand-in on, compression off, each from a cool start. It is judged against the marker run by the channel maxima and counts at the fog-apply pass's target and the haze pass's inputs and by the plain-phase pictures; the session on the colour session's exe, with the green-starved count, follows as planned. 03:31 UTC: the first stand-in session is with the owner on runner f7.50 as a run of its own (speckle.run-standin, MRD202). This item stays for the session on the colour session's exe, with the green-starved count, and for the second arm (LARP_AMBIENT_CHROMA_SCRUB=1) if the first leaves green-poor light.",
+   "updated": "2026-12-21T03:31Z"
   },
   {
    "id": "speckle.cube-maps-unlit",
@@ -789,11 +792,14 @@
     "MRD199",
     "MRD198",
     "MRD145",
-    "MRD201"
+    "MRD201",
+    "MRD204",
+    "MRL118",
+    "MRO59"
    ],
    "expect": "A program-info line for 67e181d3a101bd72, or none, settles whether the title ever dispatches it: its pipeline was made (its container is among the saved programs) and nothing in the runner stops it, so most likely the title never runs it with global illumination and reflections on low, or it is too cheap to show (MRD201). If it never runs, the reflection rays' miss shading (06bb6e728c7c99bf, output at r1+104) samples cube maps nothing relights; the stand-in's reflection fill replaces that light. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
-   "next": "03:16 UTC 21 Dec: the runner has answered (nothing of its own stops the program; the census cannot read a cube face before a later build). The program is named for a program-info line in the stand-in entry asked of the mods session for the owner's present sitting, and in the colour session's draft; the fps session was asked which programs write those cube maps.",
-   "updated": "2026-12-21T03:16Z"
+   "next": "03:16 UTC 21 Dec: the runner has answered (nothing of its own stops the program; the census cannot read a cube face before a later build). The program is named for a program-info line in the stand-in entry asked of the mods session for the owner's present sitting, and in the colour session's draft; the fps session was asked which programs write those cube maps. 03:31 UTC: the fps session named the cube maps' writers (five gather programs, the prefilter programs, three relight programs); in the 11 stored runs none has a line but one call of the paraboloid relight program (MRD204). The stand-in run tests the consequence, not this cause; the writers are named for info lines only if that run leaves the reflection points high (MRO59).",
+   "updated": "2026-12-21T03:31Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -1168,18 +1174,39 @@
     "MRL111",
     "MRD177",
     "MRD183",
-    "MRD197"
+    "MRD197",
+    "MRD202"
    ],
    "expect": "The cast probe's three lines read exact on every read. Marker texels before the haze pass are 0 if every texel is redrawn each frame; texels left, magenta in the mark phases' pictures, are the part no pass writes. The temporal resolve's output is no brighter than its inputs unless that pass makes the spikes. Wrong reads at the probe would name the driver's decode of the cast view as the cause of the single-colour patches, and the e5-copy run follows",
-   "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177) The owner's run list was replaced at 00:41 UTC by the one at Codebreakers 61f02890 (SHA-256 c1500a25…ff4c): the marker entry is the same in effect (it now also sets TU_DEBUG to the value the container already had) 02:16 UTC 21 Dec: on this run's logs (f7.50) a census count over 256 takes alpha too, so colour is judged by the channel maxima; the combined deferred pass's name part matches both of its programs, so its written place is read before and after it; its two volume inputs are not read (MRD197).",
-   "updated": "2026-12-21T02:16Z"
+   "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177) The owner's run list was replaced at 00:41 UTC by the one at Codebreakers 61f02890 (SHA-256 c1500a25…ff4c): the marker entry is the same in effect (it now also sets TU_DEBUG to the value the container already had) 02:16 UTC 21 Dec: on this run's logs (f7.50) a census count over 256 takes alpha too, so colour is judged by the channel maxima; the combined deferred pass's name part matches both of its programs, so its written place is read before and after it; its two volume inputs are not read (MRD197). 03:31 UTC: the owner's run list was replaced again (SHA-256 eb93b3a6…5680, MRD202): the marker entry is the same in effect (it now also sets the two ambient names to 0, the values the container already had), and the stand-in run follows it in the same sitting. Its reflection census points are the baseline the stand-in run is read against (MRL118).",
+   "updated": "2026-12-21T03:31Z"
+  },
+  {
+   "id": "speckle.run-standin",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 2,
+   "title": "One session of the run list's entry \"Run: indoor-light stand-in on (after the marker run)\": the marker entry on runner f7.50 with LARP_AMBIENT=0.72 and LARP_AMBIENT_SPECULAR=0.75 (the runner's own stand-in for light without rays, off on the phone since 17 Dec) and one more program named for an info line; after the marker run, from a cool start, at the same spot",
+   "evidence": [
+    "MRD198",
+    "MRL116",
+    "MRO57",
+    "MRD201",
+    "MRD202",
+    "MRD204",
+    "MRL118"
+   ],
+   "expect": "The stand-in's own lines show it ran. Against the marker run, phase for phase, the reflection chain's census points fall by orders of magnitude (in the 22:33 UTC run of 20 Dec the miss shading's output had up to 3,159 texels over 256 with red up to 45,568, the spatial filter's output up to 64,422 with red up to 56,320 against green up to 6,848: MRD204), the channel maxima at the fog-apply pass's target and the haze pass's inputs fall with them, and the plain-phase pictures lose most of the magenta dots indoors, at about 3 to 4 ms a frame more. Wrong if those points and the pictures stay as they were with the stand-in's lines present: then the bright texels are not miss light the stand-in bounds, and the marker run's first-writer reading decides (MRL118)",
+   "next": "03:31 UTC 21 Dec: with the owner as a pick in the run list (SHA-256 eb93b3a6…5680, MRD202), second in the sitting: marker, stand-in on, compression off; the first two if there is time for only two. Its start is slower once, and so is the next start with the stand-in off again. Read first: the stand-in's lines (\"no stand-in for the indirect light\" means the run tested nothing); then the reflection chain's census points and the fog-apply and haze points against the marker run; then a program-info line for 67e181d3a101bd72, or none. No rate verdict from it.",
+   "updated": "2026-12-21T03:31Z"
   },
   {
    "id": "speckle.run-fault-switches",
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 2,
+   "order": 3,
    "title": "One session of the run sheet's entry \"Run: compression off, caches flushed (after the marker run)\": the marker entry with TU_DEBUG=noconform,nolrz,noubwc,flushall and nothing else changed (runner f7.50, Turnip F7passes1), after the marker run, from a cool start, at the same spot. The chain's ladder against a seen fault (S12.8) was never walked for the colour fault: every stored run had TU_DEBUG=noconform,nolrz. No build; the saved pipelines and the runner's warm start stay",
    "evidence": [
     "MRD181",
@@ -1195,11 +1222,12 @@
     "MRO54",
     "MRD157",
     "MRD189",
-    "MRD190"
+    "MRD190",
+    "MRD202"
    ],
    "expect": "Still most likely the same counts of over-bright texels at the haze pass and the same patches, at a somewhat lower frame rate: the over-bright values are already in the packed light textures, which are uncompressed on every path (MRD164, MRD186), and the fault fits the title's own arithmetic (MRL111). But no change is no longer a safe guess: on this stack only render and depth targets are compressed, and the scene colour, where the census found the bright texels, is one of them, drawn into and stored to by compute and never cleared whole (MRL114). If the patches or the counts go: the split is by VKD3D_CONFIG names, disable_uav_compression first (MRO54); flushall alone is the other half and points at a missed barrier",
-   "next": "With the owner since 00:41 UTC 21 Dec as a pick in the run list (Codebreakers 61f02890, f7-runs.json SHA-256 c1500a25…ff4c, checked here), a second session of the same sitting. What it reaches (host test, MRD186): noubwc changes the render and depth targets only, everything else being uncompressed already at VKD3D-Proton's request; flushall covers the barrier class only, not the layer's own copies (MRD187). Read in its upload: the session record's TU_DEBUG line first, then the census counts of over-bright texels at the haze pass and the plain-phase pictures against the marker run's. No rate verdict from it 01:08 UTC: by the runner, each changed VKD3D_CONFIG value is one slower start (MRD189); asked it to leave the four compression names out of the manifest identity in a later build. 01:19 UTC: done in f7.54 (MRD190), so a split by VKD3D_CONFIG names runs on that build and keeps the warm start.",
-   "updated": "2026-12-21T01:22Z"
+   "next": "With the owner since 00:41 UTC 21 Dec as a pick in the run list (Codebreakers 61f02890, f7-runs.json SHA-256 c1500a25…ff4c, checked here), a second session of the same sitting. What it reaches (host test, MRD186): noubwc changes the render and depth targets only, everything else being uncompressed already at VKD3D-Proton's request; flushall covers the barrier class only, not the layer's own copies (MRD187). Read in its upload: the session record's TU_DEBUG line first, then the census counts of over-bright texels at the haze pass and the plain-phase pictures against the marker run's. No rate verdict from it 01:08 UTC: by the runner, each changed VKD3D_CONFIG value is one slower start (MRD189); asked it to leave the four compression names out of the manifest identity in a later build. 01:19 UTC: done in f7.54 (MRD190), so a split by VKD3D_CONFIG names runs on that build and keeps the warm start. 03:31 UTC: now third in the sitting, after the stand-in run (MRD202); its start is slower once, because the stand-in is switched off again and the two ambient names are in the warm list's identity (MRD201).",
+   "updated": "2026-12-21T03:31Z"
   },
   {
    "id": "speckle.layer-copy-counters",
@@ -1238,7 +1266,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 4,
+   "order": 6,
    "title": "The colour session on runner f7.55 once that is published and checked (f7.54 is the checked fallback), that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all, LARP_F7_CAST_USES=1, LARP_F7_TEXTURE_AT=00ae3e9b98a0ae26:r1+0; cool start, unplugged, the same spot, 4 minutes",
    "evidence": [
     "MRD188",
@@ -1265,7 +1293,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 6,
+   "order": 8,
    "title": "The fps session's crowd-density arm, the second session on runner f7.54: arm E's profile with only the phase plan changed to compact+crowd=1:90;compact+crowd=0.5:90;compact+crowd=1:90;compact+crowd=0.25:90; cool start, unplugged, Turnip F7cs1 kept from arm E",
    "evidence": [
     "MRO55",
@@ -1296,7 +1324,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 7,
+   "order": 9,
    "title": "An optional colour A/B on the forward-lit draw's own cap (from the fps session's PMO14): the colour profile with that draw's entry (4eb407bd8e8d0223) at 2048 in place of 256, every other entry and setting unchanged, the census list too (the draw has no name to point the census at, MRD197); a session of its own, last in the queue, cool start, unplugged, the same spot with lit surfaces in view",
    "evidence": [
     "MRO56",
@@ -1326,11 +1354,12 @@
     "MRD190",
     "MRD200",
     "MRL117",
-    "MRO58"
+    "MRO58",
+    "MRD203"
    ],
    "expect": "With the guard unset f7.55 behaves as f7.54 (the runner's desk test: every saved program translates identically). With the pre-pass programs named, the guard's lines name the heap index and the view the atomics landed on, and the texture's values stop being integer-like; whether the picture changes depends on who reads that texture. Wrong if the pre-pass atomics take the 64-bit path, which the guard leaves alone: the 11 programs the phone's mismatch file names are not among the saved ones, so the desk has not shown the guard reaches them (MRD200)",
-   "next": "03:10 UTC 21 Dec: f7.55 takes f7.54's place as the owner's next exe once it is published and checked here, with the guard unset (MRL117); f7.54 stays the checked fallback. Asked the runner to publish when workflow run 186 is green, which hashes the guard line must name, whether the pre-pass atomics take the 32-bit path, and whether saving the 11 programs in the colour session costs a slower start; asked the fps session the same of its cards. The guard's own session comes only after the desk has translated those programs with it (MRO58); it costs a warm-list rebuild in and out.",
-   "updated": "2026-12-21T03:10Z"
+   "next": "03:10 UTC 21 Dec: f7.55 takes f7.54's place as the owner's next exe once it is published and checked here, with the guard unset (MRL117); f7.54 stays the checked fallback. Asked the runner to publish when workflow run 186 is green, which hashes the guard line must name, whether the pre-pass atomics take the 32-bit path, and whether saving the 11 programs in the colour session costs a slower start; asked the fps session the same of its cards. The guard's own session comes only after the desk has translated those programs with it (MRO58); it costs a warm-list rebuild in and out. 03:31 UTC: the fps session read three saved programs of the pre-pass family: two 32-bit atomics each (an unsigned minimum, an or), no 64-bit one, and f7.55's guard changes all three translations at the desk (MRD203). For the 11 the phone names this is inferred; saving them in the colour session stays the settling step, and what reads the two textures is still to be learned before skip is chosen over a fix.",
+   "updated": "2026-12-21T03:31Z"
   },
   {
    "id": "speckle.read-format",
@@ -1359,6 +1388,21 @@
    "expect": "Stands for runner builds up to f7.54. After a guarded pass the count over 256 at the scene colour is the alpha's. It would change with a runner build that counts colour apart from alpha, matches a program by its hash, or adds a volume pass",
    "next": "Use it when reading the marker run (f7.50: channel maxima) and the colour session (f7.54: the green-starved count). The workbench's reader pairs a pass's before and after samples by frame and shows that count in every table.",
    "updated": "2026-12-21T02:16Z"
+  },
+  {
+   "id": "pace.run-replacement-set",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 4,
+   "title": "One session with a replacement-shader folder that matches the runner: runner f7.50 and the marker entry unchanged, only the folder beside the exe swapped for the set the fps session built from the exe's own tree. Today three replacements are refused in every run (the material-mask pass and the two passes that sample the screen probes' light), so those three run as translations",
+   "evidence": [
+    "MRD206",
+    "MRL119"
+   ],
+   "expect": "The start line reads usable=94 and refused=0, and the three programs log \"shader replaced\". Their card times fall (the fps session expects up to 9.2 ms a frame back in the world). For colour, against the marker run phase for phase: no worse anywhere, and better at the scene colour if the translations of the probe-light passes carried the fault. Wrong as a colour lead if the pictures and census points do not move",
+   "next": "03:31 UTC 21 Dec: proposed to the fps and runner sessions as the first session of the next sitting, once the marker, stand-in and compression runs are read. Open: whether the marker, the census and the info lines still bind to a replaced program (asked of both); whether the stand-in is on or off in it (decided when the stand-in run is read); the hand-over of the folder (the fps session's zip is private and goes to the owner directly, never into this repository).",
+   "updated": "2026-12-21T03:31Z"
   }
  ]
 }
