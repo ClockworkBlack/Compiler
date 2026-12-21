@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T18:55Z",
+ "updated": "2026-12-21T18:22Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1269,18 +1269,19 @@
   {
    "id": "speckle.fix6-directoff",
    "kind": "run",
-   "status": "ready",
+   "status": "testing",
    "owner": "owner",
    "order": 1,
-   "title": "Fix try 6: fix try 3 with direct memory off (the three direct-memory settings at 0), runtime-only (MRD302); the run sheet's entry is being rebuilt, to be checked here before the owner gets it",
+   "title": "Fix try 6: fix try 3 with direct memory off (the three direct-memory settings at 0), runtime-only (MRD302); the list is checked and with the owner since 21 Dec about 18:20 UTC (MRD303)",
    "evidence": [
     "MRD297",
     "MRD299",
     "MRD300",
-    "MRD302"
+    "MRD302",
+    "MRD303"
    ],
    "expect": "The runner's prediction: props keep their shape from frame to frame and the three-picture replays stop; the dots may weaken. About 1.6 GB more memory on paper, so a lower rate or an end for lack of memory is possible. Props still swapping clears direct memory and makes compaction off the next try",
-   "next": "Check the sheet (base entry carries 2, 1, 1; the try's entry 0, 0, 0; nothing else changed against fix try 3), hand the list over, ask for a 10-second video at the same place; in the log, check that the in-place line is gone before reading the video"
+   "next": "Wait for the owner's run and its 10-second video at the same place. In the log first: the in-place line gone, the heap fed, the minute line's true bytes of copies against 687 and 706 MB; then prop identity from frame to frame and any three-picture repeat"
   },
   {
    "id": "speckle.fix6-nocompact",
@@ -1288,12 +1289,13 @@
    "status": "lead",
    "owner": "owner",
    "order": 2,
-   "title": "The try after fix try 6, only if props still swap with direct memory off: fix try 3 with the mesh compaction off (MRD301); its run entry is drafted and checked",
+   "title": "Fix try 7, only if props still swap with direct memory off: fix try 3 with the mesh compaction off (MRD301); on the owner's list as the second entry (MRD303)",
    "evidence": [
     "MRD297",
     "MRD300",
     "MRD301",
-    "MRD302"
+    "MRD302",
+    "MRD303"
    ],
    "expect": "The runner's prediction: the props still swap and the world runs at 1.5 to 2 fps. If the props keep their shape from frame to frame, the fault is in the compaction's slot buffers and the old path ships. The same three pictures again in order clears compaction",
    "next": "Held until fix try 6 (direct memory off) has run; not for the owner before that"
