@@ -5,6 +5,6 @@
  "sections": [
   {"file": "chain-inbox/2026-12-18-pace-monitors/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[F7]": 19, "[doc]": 15, "[inferred]": 10, "[other]": 1, "[report]": 1}, "level": 2, "line": 12, "lines_with_figures": 35, "links": [3, 13], "section": "Data", "sources": 0, "status": "ready", "words": 5577},
   {"file": "chain-inbox/2026-12-18-pace-monitors/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 7}, "level": 2, "line": 52, "lines_with_figures": 11, "links": [12, 3], "section": "Logic", "sources": 0, "status": "ready", "words": 886},
-  {"file": "chain-inbox/2026-12-18-pace-monitors/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 68, "lines_with_figures": 12, "links": [3, 13], "section": "Open items", "sources": 0, "status": "needs a label", "words": 1557}
+  {"file": "chain-inbox/2026-12-18-pace-monitors/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 68, "lines_with_figures": 12, "links": [3, 13], "section": "Open items", "sources": 0, "status": "needs a label", "words": 1565}
  ]
 }
