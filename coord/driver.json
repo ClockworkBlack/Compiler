@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T21:49Z",
+ "updated": "2026-12-21T21:53Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1282,11 +1282,28 @@
    "next": "None: direct memory is cleared as the cause. The repeat of three pictures went and the frame rate rose to 3 fps, so whether it stays off is the runner's call"
   },
   {
+   "id": "speckle.standin-unwritten-vertices",
+   "kind": "fix",
+   "status": "lead",
+   "owner": "runner",
+   "order": 1,
+   "title": "Fix try 10 (not built): the mesh stand-in leaves a group's vertex records as they were, so a triangle with a corner at an unwritten vertex draws the slot's old contents (the fan, the foreign shape); guard in runner f7.59: infinite positions pre-written and dropped by the position guard, the draw's group count tied to the shaded count, and a count line (MRD315)",
+   "evidence": [
+    "MRD305",
+    "MRD307",
+    "MRD314",
+    "MRD315"
+   ],
+   "expect": "The GPU session: the wrong shapes go at about 50 % with the pre-write alone, about 60 % with both parts. The colour cast and the dots stay. A high count with the shapes gone shows the cause in the same run",
+   "next": "Runner: confirm the reading in f7.58's source, say what LARP_MESH_EMU_CLEAR=1 writes, build f7.59 with the guard on by default. Then driver checks the release and the run list before the owner gets them. Driver stays F7passes1",
+   "updated": "2026-12-21T21:53Z"
+  },
+  {
    "id": "speckle.f758-piece-rest",
    "kind": "run",
    "status": "failed",
    "owner": "owner",
-   "order": 1,
+   "order": 2,
    "title": "Fix try 9: runner f7.58, released streamed-geometry space rests three frames before reuse. Ran 21 Dec 21:32 UTC as set; the picture is not fixed (wrong large shapes on about 4 of 15 pictures) and the build's count shows the rest held all 151,338 released spaces (MRD314)",
    "evidence": [
     "MRD297",
@@ -2176,10 +2193,12 @@
     "MRD304",
     "MRD307",
     "MRD309",
-    "MRD310"
+    "MRD310",
+    "MRD315"
    ],
    "expect": "About 10 % (the GPU session, after reading the translation layer: the stand-in's own buffers are ordered, MRD310). What it can still catch: a title compute job whose output a draw reads with no barrier",
-   "next": "Held: fix try 9 keeps F7passes1. Only if runner f7.58 fails, a build with 0033 is the next try's driver, the switch as its one lever"
+   "next": "Held, and not on fix try 10: in passes rendered straight to memory no vertex work runs on the binning thread (MRD315 (5)), so the try keeps F7passes1",
+   "updated": "2026-12-21T21:53Z"
   },
   {
    "id": "speckle.title-waits-dropped",
@@ -2193,7 +2212,8 @@
     "MRD312"
    ],
    "expect": "About 10 % (the runner, from its source, MRD312): indirect mesh draws are covered by the stand-in's own global barrier; the gap is direct-only batches and title barriers scoped to the console's mesh stage",
-   "next": "Held as runner f7.59 (the barrier widening), fix try 10 if fix try 9 fails"
+   "next": "Rides on runner f7.59 together with the stand-in guard (speckle.standin-unwritten-vertices), fix try 10",
+   "updated": "2026-12-21T21:53Z"
   }
  ]
 }
