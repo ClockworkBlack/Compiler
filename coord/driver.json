@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T14:45Z",
+ "updated": "2026-12-21T15:50Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1230,10 +1230,10 @@
   {
    "id": "speckle.run-standin",
    "kind": "run",
-   "status": "ready",
+   "status": "done",
    "owner": "owner",
    "order": 1,
-   "title": "FIRST of at most two fix tries (owner's word, 21 Dec): 'Fix try 1: indoor-light stand-in' on the list handed over 14:45 UTC (MRD285), set up as shipped with diagnostics off; judged by eye indoors where the dots show, two screenshots. If the dots go, it becomes the default; if not, 'Fix try 2: compression off'",
+   "title": "Done 21 Dec 15:28: Fix try 1 (stand-in) ran as set; owner: better but not fully fixed (MRD287, MRD288). Next: one more fix try built on it",
    "evidence": [
     "MRD198",
     "MRD201",
@@ -1241,13 +1241,15 @@
     "MRD204",
     "MRD281",
     "MRD285",
+    "MRD287",
+    "MRD288",
     "MRL116",
     "MRL118",
     "MRO57"
    ],
    "expect": "The stand-in's own lines show it ran. Against the marker run, phase for phase, the reflection chain's census points fall by orders of magnitude (in the 22:33 UTC run of 20 Dec the miss shading's output had up to 3,159 texels over 256 with red up to 45,568, the spatial filter's output up to 64,422 with red up to 56,320 against green up to 6,848: MRD204), the channel maxima at the fog-apply pass's target and the haze pass's inputs fall with them, and the plain-phase pictures lose most of the magenta dots indoors, at about 3 to 4 ms a frame more. Wrong if those points and the pictures stay as they were with the stand-in's lines present: then the bright texels are not miss light the stand-in bounds, and the marker run's first-writer reading decides (MRL118)",
    "next": "03:31 UTC 21 Dec: with the owner as a pick in the run list (SHA-256 eb93b3a6…5680, MRD202), second in the sitting: marker, stand-in on, compression off; the first two if there is time for only two. Its start is slower once, and so is the next start with the stand-in off again. Read first: the stand-in's lines (\"no stand-in for the indirect light\" means the run tested nothing); then the reflection chain's census points and the fog-apply and haze points against the marker run; then a program-info line for 67e181d3a101bd72, or none. No rate verdict from it.",
-   "updated": "2026-12-21T14:45Z"
+   "updated": "2026-12-21T15:50Z"
   },
   {
    "id": "speckle.run-fault-switches",
