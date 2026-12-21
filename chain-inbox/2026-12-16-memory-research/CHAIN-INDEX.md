@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 16 Dec: the memory research on GTA VI's world load (six tracks and one report)
-- **Labels used:** [F7] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

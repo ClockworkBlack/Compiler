@@ -48,6 +48,7 @@ projects:
       - "The new team's first release installs as a new app under a new signing key (STATE open item 9)."
       - "Copies on other hosts re-post releases; only this address is a release channel (kit/manifests/oot-switch2.json)."
       - "The android branch moves fast (696 commits ahead of v0.3.54 on 2 Dec 2026) and has no nightly builds."
+      - "When the home refuses a session's network, a commit can be read by its full hash from a public GitHub copy that holds the identical commit (github.com/sweard/BananaNative held 76159735295e on 21 Dec 2026): a git hash fixes the content. Good for reading one known commit, never as a release channel or for what is newest."
     moved_from:
       - git.eden-emu.dev/moceure/BananaNative
     not:

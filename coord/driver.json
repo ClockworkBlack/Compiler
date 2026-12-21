@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T00:15Z",
+ "updated": "2026-12-21T00:36Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1044,11 +1044,14 @@
     "MRD174",
     "MRD175",
     "MRL108",
-    "MRO50"
+    "MRO50",
+    "MRD179",
+    "MRD180",
+    "MRL112"
    ],
-   "expect": "The probe on the game's own path reads exact (compression is off for these images by the driver's rule and the formats share the texel), and the lead closes for good. Wrong decode in any read, or patches that go in the copy phases: the cause is found; the copy lever is the runner's fix and an untiled or unmarked image the driver's",
-   "next": "Only the read side is in question: every writer packs the word by hand and stores an integer, and the census decodes the raw words itself, so nothing before f7.50 measured what the GPU's cast view returns (MRL108). The marker run's three probe lines decide. If a read is wrong: the e5-copy run the same day, then a Turnip patch. Still to read: Banana Native #1002 (speckle.banana-1002)",
-   "updated": "2026-12-21T00:09Z"
+   "expect": "The probe on the game's own path reads exact: compression is off for these images by the driver's rule (tested on the host build, MRD180), the formats share the texel, and the same cast draws clean on an Adreno 740 with Turnip once uncompressed (MRD179). The lead then closes for good. Wrong decode in any read, or patches that go in the copy session: the cause is found; the copy switch is the runner's fix and an untiled or unmarked image the driver's",
+   "next": "Only the read side is in question: every writer packs the word by hand and stores an integer, and the census decodes the raw words itself, so nothing before f7.50 measured what the GPU's cast view returns (MRL108). The marker run's three probe lines decide. If a read is wrong: the e5-copy run the same day, then a Turnip patch",
+   "updated": "2026-12-21T00:36Z"
   },
   {
    "id": "speckle.e5-cast-probe",
@@ -1092,15 +1095,19 @@
   {
    "id": "speckle.banana-1002",
    "kind": "learn",
-   "status": "open",
+   "status": "done",
    "owner": "driver",
-   "title": "Read Banana Native #1002 (merged 17 Dec, RGB9E5 limits on mixed-format Turnip storage images, commit 76159735295e): which limit it honours and on which Turnip build and GPU. Its site is not on this session's network list and answers other readers with a browser check",
+   "title": "Banana Native #1002 read at its commit 76159735295e (from a public GitHub copy that holds the identical commit): on an AYN Thor (Adreno 740, Turnip 27.0.0 R3) a texture written through an R32_UINT view and read as shared-exponent was stored compressed, which gave flickering black and white blocks; the fix asks the driver for an uncompressed image (VK_EXT_image_compression_control). The limit it honours is compression only",
    "evidence": [
     "MRD163",
-    "MRO47"
+    "MRO47",
+    "MRD179",
+    "MRD180",
+    "MRL112"
    ],
-   "expect": "It names the rule that compression must be off, which this stack already meets (MRD161); wrong if it names the mutable mark, the tiling or a storage write",
-   "updated": "2026-12-20T23:23Z"
+   "expect": "As expected: compression, which this stack already keeps off for the game's cast pair by the driver's own rule. Tested on the host build of our driver (tu-e5): the cast texture is uncompressed, tiled and marked mutable, and the sister project's own texture comes out uncompressed without being asked, at its two byte counts",
+   "updated": "2026-12-21T00:36Z",
+   "next": "Nothing to port. Run tu-e5 again when the Mesa pin or the patch set moves (Codebreakers tools/tests/e5), and run the cast probe again on any driver not built from our pinned tree"
   },
   {
    "id": "speckle.run-marker",
@@ -1124,6 +1131,25 @@
    "expect": "The cast probe's three lines read exact on every read. Marker texels before the haze pass are 0 if every texel is redrawn each frame; texels left, magenta in the mark phases' pictures, are the part no pass writes. The temporal resolve's output is no brighter than its inputs unless that pass makes the spikes. Wrong reads at the probe would name the driver's decode of the cast view as the cause of the single-colour patches, and the e5-copy run follows",
    "next": "Handed to the owner at 00:12 UTC 21 Dec: the exe and the generated run list, both checked here. Read first in its log: the cast probe's three start lines; the marker count at each census point and in the first plain phase after a mark phase; the temporal resolve's inputs against its output; the two mesh phases for the fps session. The copy session (e5-copy) only if a probe read is wrong; it starts without the warm manifest, so only its pictures compare (MRD177)",
    "updated": "2026-12-21T00:12Z"
+  },
+  {
+   "id": "speckle.run-fault-switches",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 2,
+   "title": "One session of the marker entry with compression off and all caches flushed (TU_DEBUG noubwc and flushall added, nothing else changed: runner f7.50, Turnip F7passes1), after the marker run, from a cool start. The chain's ladder against a seen fault (S12.8) was never walked for the colour fault: every stored run had TU_DEBUG=noconform,nolrz. Both names are ticks in the app, need no build and leave the saved pipelines and the runner's warm start alone",
+   "evidence": [
+    "MRD181",
+    "MRL113",
+    "MRO52",
+    "MRD180",
+    "MRD126",
+    "MRD164"
+   ],
+   "expect": "The same counts of over-bright texels at the haze pass and the same patches, at a somewhat lower frame rate: the fault fits the title's own arithmetic (MRL111) and a compression fault comes as blocks. That closes both classes on this driver. If the patches or the counts go: one more session with noubwc alone splits them; flushall then points at a missed barrier, noubwc at the driver's compression",
+   "next": "Asked of the mods session: carry TU_DEBUG in every entry of the run sheet (noconform,nolrz) and add a draft entry that extends marker with TU_DEBUG=noconform,nolrz,noubwc,flushall, so a pick always sets it. Until that sheet exists the two names are ticked by hand in Edit container › Environment and unticked afterwards. Ready once the marker run is uploaded; no rate verdict from it",
+   "updated": "2026-12-21T00:36Z"
   }
  ]
 }
