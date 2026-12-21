@@ -237,6 +237,10 @@ jobs:
           # f7.41: the float twins (switch, formats, self-test verdict, lines) and the phases' twins lever.
           cargo test --locked -p larp-gpu --lib -- f741_ f7phases
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.57: the alias pool's own formats, the format probe's 8- and 16-bit cases and both
+          # its programs compiled, and the mesh groups past the cap.
+          cargo test --locked -p larp-gpu --lib -- f757_ f746_ f7meshcut::
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # The translator (f7.40's view class, and 0093's gathers): its whole suite.
           cargo test --locked -p larp-shader --lib
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

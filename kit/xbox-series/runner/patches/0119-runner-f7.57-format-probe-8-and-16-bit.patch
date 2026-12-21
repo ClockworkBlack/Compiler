@@ -1,0 +1,826 @@
+From ca0dd852ae1473130ca3a2b14d7bf9e490aec26a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 04:57:04 +0000
+Subject: [PATCH 119/123] f7.57: the format probe also gathers, loads and
+ stores 8- and 16-bit unsigned views through float declarations (safe): bits
+ or conversion, per value; start only, log only
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7formats.rs      | 228 +++++++++++-
+ crates/larp-gpu/src/f7formats/pure.rs | 488 ++++++++++++++++++++++++++
+ 2 files changed, 708 insertions(+), 8 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7formats.rs b/crates/larp-gpu/src/f7formats.rs
+index 69532a8..54402b6 100644
+--- a/crates/larp-gpu/src/f7formats.rs
++++ b/crates/larp-gpu/src/f7formats.rs
+@@ -15,6 +15,20 @@
+ //!   and alone (`1` or `all`, not `safe`), exchanged through an `R32_FLOAT` view declared
+ //!   `uint`, which the API leaves undefined: its line is said before it runs, so a run that ends
+ //!   there says why.
++//! - 8- and 16-bit unsigned views through float declarations (f7.57, with `safe` too), with the
++//!   words of [`pure::WORDS8`] and [`pure::WORDS16`] (denormal as floats): an `R8_UINT` view of
++//!   a 2x2 texture of the bytes read by `GatherRed` with a linear static sampler at its middle
++//!   (the four texels are the taps) and, the control, by a load; the words stored as
++//!   `asfloat(word).xxxx` into an `R8_UINT` and an `R16_UINT` view, and the control
++//!   ([`pure::CONTROL32`], 1.0) into an `R32_UINT` view, each read back by a copy, through a
++//!   view declared `uint` and through one declared float; and an `R16_UINT` view of the 16-bit
++//!   words read by a load. Every float declaration is `float4`, its reads kept as `asuint`.
++//!   One line a case, as the f7.46 lines: how many came back exact (as their bits), each that
++//!   did not with what it came back as ([`pure::came`]: converted, or other), and a verdict
++//!   ([`pure::verdict57`]: bits, converts, other, mixed, not run). A case the host's format
++//!   support does not cover (load, gather, typed store) is not run, and its line says so. The
++//!   programs keep no denormal mode of their own (`LARP_DENORMALS` sets the CPU's only), so
++//!   the cases run once, as each line says.
+ //!
+ //! Log only, runtime only: no translation, pipeline, cache or warm manifest changes.
+ 
+@@ -80,6 +94,25 @@ fn support(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device) -> Strin
+     format!("{host}; {targets}")
+ }
+ 
++/// The host's words on an f7.57 format (`R8_UINT`, `R16_UINT`): shader load, gather, typed
++/// unordered access with typed stores; `None` where the query fails.
++fn can(
++    device: &windows::Win32::Graphics::Direct3D12::ID3D12Device,
++    format: windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT,
++) -> Option<pure::Can> {
++    use windows::Win32::Graphics::Direct3D12::*;
++    let mut s = D3D12_FEATURE_DATA_FORMAT_SUPPORT { Format: format, ..Default::default() };
++    // SAFETY: a plain query into our own structure.
++    unsafe { device.CheckFeatureSupport(D3D12_FEATURE_FORMAT_SUPPORT, (&raw mut s).cast(), size_of_val(&s) as u32) }.ok()?;
++    let one = |flag: D3D12_FORMAT_SUPPORT1| s.Support1.0 & flag.0 != 0;
++    Some(pure::Can {
++        load: one(D3D12_FORMAT_SUPPORT1_SHADER_LOAD),
++        gather: one(D3D12_FORMAT_SUPPORT1_SHADER_GATHER),
++        store: one(D3D12_FORMAT_SUPPORT1_TYPED_UNORDERED_ACCESS_VIEW)
++            && s.Support2.0 & D3D12_FORMAT_SUPPORT2_UAV_TYPED_STORE.0 != 0,
++    })
++}
++
+ fn probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device, asked: pure::Asked) -> Result<(), String> {
+     use windows::Win32::Foundation::CloseHandle;
+     use windows::Win32::Graphics::Direct3D12::*;
+@@ -111,10 +144,10 @@ fn probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device, asked: pur
+         Flags: flags,
+         ..Default::default()
+     };
+-    let texture_desc = |format: DXGI_FORMAT, flags: D3D12_RESOURCE_FLAGS| D3D12_RESOURCE_DESC {
++    let texture_of = |format: DXGI_FORMAT, width: u64, height: u32, flags: D3D12_RESOURCE_FLAGS| D3D12_RESOURCE_DESC {
+         Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+-        Width: 8,
+-        Height: 1,
++        Width: width,
++        Height: height,
+         DepthOrArraySize: 1,
+         MipLevels: 1,
+         Format: format,
+@@ -123,17 +156,39 @@ fn probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device, asked: pur
+         Flags: flags,
+         ..Default::default()
+     };
++    let texture_desc = |format: DXGI_FORMAT, flags: D3D12_RESOURCE_FLAGS| texture_of(format, 8, 1, flags);
+     let uav = D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS;
+-    let upload = made(D3D12_HEAP_TYPE_UPLOAD, &buffer_desc(1024, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_GENERIC_READ)?;
++    let upload = made(D3D12_HEAP_TYPE_UPLOAD, &buffer_desc(2048, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_GENERIC_READ)?;
+     let raw = made(D3D12_HEAP_TYPE_DEFAULT, &buffer_desc(512, uav), D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
+-    let back = made(D3D12_HEAP_TYPE_READBACK, &buffer_desc(2048, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let back = made(D3D12_HEAP_TYPE_READBACK, &buffer_desc(4096, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
+     let e5 = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R9G9B9E5_SHAREDEXP, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
+     let read32 = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R32_TYPELESS, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
+     let stored = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R32_TYPELESS, uav), D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
+     let atomic_uint = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R32_TYPELESS, uav), D3D12_RESOURCE_STATE_COPY_DEST)?;
+     let atomic_float = made(D3D12_HEAP_TYPE_DEFAULT, &texture_desc(DXGI_FORMAT_R32_TYPELESS, uav), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    // f7.57: what the host says of the two formats, and which cases that lets run; a store
++    // texture takes unordered access only where its case runs (else it waits, unused, as a
++    // shader resource).
++    let (r8, r16) = (can(device, DXGI_FORMAT_R8_UINT), can(device, DXGI_FORMAT_R16_UINT));
++    let runs57 = pure::runs(r8, r16);
++    let ran57 = |case: u32| runs57 & case != 0;
++    let store_made = |format: DXGI_FORMAT, width: u64, case: u32| {
++        let (flags, state) = if ran57(case) {
++            (uav, D3D12_RESOURCE_STATE_UNORDERED_ACCESS)
++        } else {
++            (D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE)
++        };
++        made(D3D12_HEAP_TYPE_DEFAULT, &texture_of(format, width, 1, flags), state)
++    };
++    let raw57 = made(D3D12_HEAP_TYPE_DEFAULT, &buffer_desc(256, uav), D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
++    let bytes8 = made(D3D12_HEAP_TYPE_DEFAULT, &texture_of(DXGI_FORMAT_R8_UINT, 2, 2, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let halves16 = made(D3D12_HEAP_TYPE_DEFAULT, &texture_of(DXGI_FORMAT_R16_UINT, 2, 1, D3D12_RESOURCE_FLAG_NONE), D3D12_RESOURCE_STATE_COPY_DEST)?;
++    let store8 = store_made(DXGI_FORMAT_R8_UINT, 4, pure::RUN_STORE8)?;
++    let store16 = store_made(DXGI_FORMAT_R16_UINT, 2, pure::RUN_STORE16)?;
++    let store32 = made(D3D12_HEAP_TYPE_DEFAULT, &texture_of(DXGI_FORMAT_R32_UINT, 1, 1, uav), D3D12_RESOURCE_STATE_UNORDERED_ACCESS)?;
+     // SAFETY: the upload buffer is mapped whole and written inside: the shared-exponent words at
+-    // 0, the 32-bit words at 512.
++    // 0, the 32-bit words at 512, f7.57's bytes at 1024 (two rows 256 apart) and its 16-bit
++    // words at 1536.
+     unsafe {
+         let mut data = std::ptr::null_mut();
+         upload.Map(0, None, Some(&mut data)).map_err(e("its upload buffer"))?;
+@@ -143,6 +198,11 @@ fn probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device, asked: pur
+         let data = data.cast::<u8>();
+         std::ptr::copy_nonoverlapping(pure::E5_WORDS.as_ptr().cast::<u8>(), data, 32);
+         std::ptr::copy_nonoverlapping(pure::WORDS32.as_ptr().cast::<u8>(), data.add(512), 32);
++        let bytes = pure::WORDS8.map(|w| w as u8);
++        std::ptr::copy_nonoverlapping(bytes.as_ptr(), data.add(1024), 2);
++        std::ptr::copy_nonoverlapping(bytes[2..].as_ptr(), data.add(1280), 2);
++        let halves = pure::WORDS16.map(|w| w as u16);
++        std::ptr::copy_nonoverlapping(halves.as_ptr().cast::<u8>(), data.add(1536), 4);
+         upload.Unmap(0, None);
+     }
+     // SAFETY: standalone objects on the host device, used only here; every descriptor written
+@@ -228,16 +288,17 @@ fn probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device, asked: pur
+             Type: D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
+             Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { SubresourceIndex: 0 },
+         };
+-        let footprint = |buffer: &ID3D12Resource, offset: u64, format: DXGI_FORMAT| D3D12_TEXTURE_COPY_LOCATION {
++        let placed = |buffer: &ID3D12Resource, offset: u64, format: DXGI_FORMAT, width: u32, height: u32| D3D12_TEXTURE_COPY_LOCATION {
+             pResource: std::mem::transmute_copy(buffer),
+             Type: D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT,
+             Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 {
+                 PlacedFootprint: D3D12_PLACED_SUBRESOURCE_FOOTPRINT {
+                     Offset: offset,
+-                    Footprint: D3D12_SUBRESOURCE_FOOTPRINT { Format: format, Width: 8, Height: 1, Depth: 1, RowPitch: 256 },
++                    Footprint: D3D12_SUBRESOURCE_FOOTPRINT { Format: format, Width: width, Height: height, Depth: 1, RowPitch: 256 },
+                 },
+             },
+         };
++        let footprint = |buffer: &ID3D12Resource, offset: u64, format: DXGI_FORMAT| placed(buffer, offset, format, 8, 1);
+         let copy = |dst: D3D12_TEXTURE_COPY_LOCATION, src: D3D12_TEXTURE_COPY_LOCATION| {
+             list.CopyTextureRegion(&dst, 0, 0, 0, &src, None);
+             std::mem::forget((dst, src));
+@@ -281,6 +342,7 @@ fn probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device, asked: pur
+                 pipeline.clone(),
+                 [upload.clone(), raw.clone(), back.clone(), e5.clone(), read32.clone()],
+                 [stored.clone(), atomic_uint.clone(), atomic_float.clone()],
++                [raw57.clone(), bytes8.clone(), halves16.clone(), store8.clone(), store16.clone(), store32.clone()],
+             ));
+         };
+         let start = |part: u32| {
+@@ -320,6 +382,156 @@ fn probe(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device, asked: pur
+         let stored_words = read(512, 8)?;
+         let left_uint = read(1024, 8)?;
+         tracing::info!("{}", pure::line(&raw_words, &stored_words, &left_uint, &support));
++        // Part 2 (f7.57): 8- and 16-bit unsigned views through float declarations, a program of
++        // its own in two passes (the reads and the stores, then the stores read back). One that
++        // does not compile or is not made leaves the part out, with a line.
++        let made57 = || -> Result<(ID3D12RootSignature, ID3D12PipelineState, ID3D12DescriptorHeap), String> {
++            let code = crate::host::compile(pure::SOURCE57, s!("main"), s!("cs_5_1")).map_err(e("its program does not compile"))?;
++            let root: ID3D12RootSignature = device.CreateRootSignature(0, &code).map_err(e("its root signature"))?;
++            let pipeline: ID3D12PipelineState = device
++                .CreateComputePipelineState(&D3D12_COMPUTE_PIPELINE_STATE_DESC {
++                    pRootSignature: std::mem::transmute_copy(&root),
++                    CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++                    ..Default::default()
++                })
++                .map_err(e("its pipeline"))?;
++            let heap: ID3D12DescriptorHeap = device
++                .CreateDescriptorHeap(&D3D12_DESCRIPTOR_HEAP_DESC {
++                    Type: D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
++                    NumDescriptors: 11,
++                    Flags: D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
++                    NodeMask: 0,
++                })
++                .map_err(e("its view heap"))?;
++            let cpu = heap.GetCPUDescriptorHandleForHeapStart();
++            let at = |i: usize| D3D12_CPU_DESCRIPTOR_HANDLE { ptr: cpu.ptr + i * step };
++            // A case that does not run gets a null view of its format: t0 and t1 the textures
++            // read, t2 to t7 each store texture twice (declared uint, then float), u1 to u3 the
++            // store textures.
++            let both = pure::RUN_GATHER8 | pure::RUN_LOAD8;
++            for (i, (texture, format, case)) in [
++                (&bytes8, DXGI_FORMAT_R8_UINT, both),
++                (&halves16, DXGI_FORMAT_R16_UINT, pure::RUN_LOAD16),
++                (&store8, DXGI_FORMAT_R8_UINT, pure::RUN_STORE8),
++                (&store8, DXGI_FORMAT_R8_UINT, pure::RUN_STORE8),
++                (&store16, DXGI_FORMAT_R16_UINT, pure::RUN_STORE16),
++                (&store16, DXGI_FORMAT_R16_UINT, pure::RUN_STORE16),
++                (&store32, DXGI_FORMAT_R32_UINT, pure::RUN_CONTROL32),
++                (&store32, DXGI_FORMAT_R32_UINT, pure::RUN_CONTROL32),
++            ]
++            .into_iter()
++            .enumerate()
++            {
++                device.CreateShaderResourceView(
++                    ran57(case).then_some(texture),
++                    Some(&D3D12_SHADER_RESOURCE_VIEW_DESC {
++                        Format: format,
++                        ViewDimension: D3D12_SRV_DIMENSION_TEXTURE2D,
++                        Shader4ComponentMapping: D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING,
++                        Anonymous: D3D12_SHADER_RESOURCE_VIEW_DESC_0 {
++                            Texture2D: D3D12_TEX2D_SRV { MostDetailedMip: 0, MipLevels: 1, PlaneSlice: 0, ResourceMinLODClamp: 0.0 },
++                        },
++                    }),
++                    at(i),
++                );
++            }
++            for (i, (texture, format, case)) in [
++                (&store8, DXGI_FORMAT_R8_UINT, pure::RUN_STORE8),
++                (&store16, DXGI_FORMAT_R16_UINT, pure::RUN_STORE16),
++                (&store32, DXGI_FORMAT_R32_UINT, pure::RUN_CONTROL32),
++            ]
++            .into_iter()
++            .enumerate()
++            {
++                device.CreateUnorderedAccessView(
++                    ran57(case).then_some(texture),
++                    None,
++                    Some(&D3D12_UNORDERED_ACCESS_VIEW_DESC {
++                        Format: format,
++                        ViewDimension: D3D12_UAV_DIMENSION_TEXTURE2D,
++                        Anonymous: D3D12_UNORDERED_ACCESS_VIEW_DESC_0 { Texture2D: D3D12_TEX2D_UAV { MipSlice: 0, PlaneSlice: 0 } },
++                    }),
++                    at(8 + i),
++                );
++            }
++            Ok((root, pipeline, heap))
++        };
++        let why = |case: u32| pure::why_not(case, r8, r16).unwrap_or("its part was not run");
++        match made57() {
++            Err(why) => tracing::warn!("format probe (LARP_F7_FORMAT_PROBE, f7.57): its 8- and 16-bit cases did not run: {why}"),
++            Ok((root57, pipeline57, heap57)) => {
++                allocator.Reset().map_err(e("its allocator"))?;
++                list.Reset(&allocator, None).map_err(e("its list"))?;
++                copy(texture_at(&bytes8), placed(&upload, 1024, DXGI_FORMAT_R8_UINT, 2, 2));
++                copy(texture_at(&halves16), placed(&upload, 1536, DXGI_FORMAT_R16_UINT, 2, 1));
++                list.ResourceBarrier(&[
++                    transition(&bytes8, D3D12_RESOURCE_STATE_COPY_DEST, read_state),
++                    transition(&halves16, D3D12_RESOURCE_STATE_COPY_DEST, read_state),
++                ]);
++                list.SetDescriptorHeaps(&[Some(heap57.clone())]);
++                list.SetComputeRootSignature(&root57);
++                list.SetPipelineState(&pipeline57);
++                list.SetComputeRootDescriptorTable(1, heap57.GetGPUDescriptorHandleForHeapStart());
++                list.SetComputeRootUnorderedAccessView(2, raw57.GetGPUVirtualAddress());
++                let pass = |pass: u32| {
++                    let constants = pure::constants57(pass, runs57);
++                    list.SetComputeRoot32BitConstants(0, 12, constants.as_ptr().cast(), 0);
++                    list.Dispatch(1, 1, 1);
++                };
++                pass(0);
++                // The stores that ran, to be read through views, then copied.
++                let stores: Vec<&ID3D12Resource> = [(&store8, pure::RUN_STORE8), (&store16, pure::RUN_STORE16), (&store32, pure::RUN_CONTROL32)]
++                    .into_iter()
++                    .filter(|&(_, case)| ran57(case))
++                    .map(|(texture, _)| texture)
++                    .collect();
++                let barriers: Vec<_> = stores.iter().map(|t| transition(t, uav, read_state)).collect();
++                list.ResourceBarrier(&barriers);
++                pass(1);
++                let mut barriers: Vec<_> = stores.iter().map(|t| transition(t, read_state, source)).collect();
++                barriers.push(transition(&raw57, uav, source));
++                list.ResourceBarrier(&barriers);
++                list.CopyBufferRegion(&back, 2048, &raw57, 0, 4 * pure::RAW57_WORDS as u64);
++                if ran57(pure::RUN_STORE8) {
++                    copy(placed(&back, 2560, DXGI_FORMAT_R8_UINT, 4, 1), texture_at(&store8));
++                }
++                if ran57(pure::RUN_STORE16) {
++                    copy(placed(&back, 3072, DXGI_FORMAT_R16_UINT, 2, 1), texture_at(&store16));
++                }
++                copy(placed(&back, 3584, DXGI_FORMAT_R32_UINT, 1, 1), texture_at(&store32));
++                if let Err(why) = run("its 8- and 16-bit part") {
++                    keep();
++                    std::mem::forget((root57, pipeline57, heap57));
++                    return Err(why);
++                }
++                let raw = read(2048, pure::RAW57_WORDS)?;
++                let copied8 = pure::unpack(&read(2560, 1)?, 8, 4);
++                let copied16 = pure::unpack(&read(3072, 1)?, 16, 2);
++                let copied32 = read(3584, 1)?;
++                let got = |case: u32, words: &'_ [u32]| -> Result<Vec<u32>, &'static str> {
++                    if ran57(case) { Ok(words.to_vec()) } else { Err(why(case)) }
++                };
++                fn view<'a>(r: &'a Result<Vec<u32>, &'static str>) -> Result<&'a [u32], &'static str> {
++                    r.as_deref().map_err(|why| *why)
++                }
++                let gathered = got(pure::RUN_GATHER8, &raw[pure::AT57_GATHER..pure::AT57_LOAD8]);
++                let loaded8 = got(pure::RUN_LOAD8, &raw[pure::AT57_LOAD8..pure::AT57_LOAD16]);
++                let loaded16 = got(pure::RUN_LOAD16, &raw[pure::AT57_LOAD16..pure::AT57_S8_UINT]);
++                tracing::info!("{}", pure::gather_line(view(&gathered), view(&loaded8)));
++                for (bits, words, case, copied, as_uint, as_float) in [
++                    (8, &pure::WORDS8[..], pure::RUN_STORE8, &copied8[..], pure::AT57_S8_UINT, pure::AT57_S8_FLOAT),
++                    (16, &pure::WORDS16[..], pure::RUN_STORE16, &copied16[..], pure::AT57_S16_UINT, pure::AT57_S16_FLOAT),
++                    (32, &[pure::CONTROL32][..], pure::RUN_CONTROL32, &copied32[..], pure::AT57_S32_UINT, pure::AT57_S32_FLOAT),
++                ] {
++                    let n = words.len();
++                    let (copied, as_uint, as_float) =
++                        (got(case, copied), got(case, &raw[as_uint..as_uint + n]), got(case, &raw[as_float..as_float + n]));
++                    let left = pure::Left { copied: view(&copied), as_uint: view(&as_uint), as_float: view(&as_float) };
++                    tracing::info!("{}", pure::store_line(bits, words, &left));
++                }
++                tracing::info!("{}", pure::load16_line(view(&loaded16)));
++            }
++        }
+         if asked != pure::Asked::All {
+             return Ok(());
+         }
+diff --git a/crates/larp-gpu/src/f7formats/pure.rs b/crates/larp-gpu/src/f7formats/pure.rs
+index 4ce5fb6..4452696 100644
+--- a/crates/larp-gpu/src/f7formats/pure.rs
++++ b/crates/larp-gpu/src/f7formats/pure.rs
+@@ -174,6 +174,381 @@ pub(crate) fn float_atomic_line(raw: &[u32], left: &[u32]) -> String {
+     )
+ }
+ 
++// f7.57: 8- and 16-bit unsigned views through float declarations.
++
++/// The 8-bit words of the f7.57 cases: as floats zero and three denormals (1, 71, 255). The
++/// 2x2 `R8_UINT` texture the gather and its control read holds them as bytes, row 0 then row 1;
++/// the 4x1 `R8_UINT` texture the store writes takes them one a texel.
++pub(crate) const WORDS8: [u32; 4] = [0, 1, 0x47, 0xff];
++
++/// The 16-bit words of the f7.57 cases, both denormal as floats: the 2x1 `R16_UINT` texture
++/// the float-declared load reads holds them, and the 2x1 `R16_UINT` texture the store writes
++/// takes them.
++pub(crate) const WORDS16: [u32; 2] = [0x7fff, 0xffff];
++
++/// The control's word, 1.0 as a float, stored the same way through an `R32_UINT` view.
++pub(crate) const CONTROL32: u32 = 0x3f80_0000;
++
++/// Bits of the f7.57 program's root constant 1: the cases the host's answers let run. The
++/// control ([`RUN_CONTROL32`]) always runs (typed `R32_UINT` load and store are required of
++/// every D3D12 device).
++pub(crate) const RUN_GATHER8: u32 = 1;
++pub(crate) const RUN_LOAD8: u32 = 2;
++pub(crate) const RUN_STORE8: u32 = 4;
++pub(crate) const RUN_STORE16: u32 = 8;
++pub(crate) const RUN_LOAD16: u32 = 16;
++pub(crate) const RUN_CONTROL32: u32 = 32;
++
++/// Words of the f7.57 program's raw results: the gather's four taps (x, y, z, w), the four
++/// bytes by a load, the two 16-bit values by a load, then what each store left, read through a
++/// `uint` declaration and through a float one: the four bytes, the two 16-bit values, the
++/// control's word.
++pub(crate) const AT57_GATHER: usize = 0;
++pub(crate) const AT57_LOAD8: usize = 4;
++pub(crate) const AT57_LOAD16: usize = 8;
++pub(crate) const AT57_S8_UINT: usize = 10;
++pub(crate) const AT57_S8_FLOAT: usize = 14;
++pub(crate) const AT57_S16_UINT: usize = 18;
++pub(crate) const AT57_S16_FLOAT: usize = 20;
++pub(crate) const AT57_S32_UINT: usize = 22;
++pub(crate) const AT57_S32_FLOAT: usize = 23;
++pub(crate) const RAW57_WORDS: usize = 24;
++
++/// Whether the cases' programs follow `LARP_DENORMALS`: they do not. The variable sets only
++/// the CPU's mode for the title's threads (`larp_hle::modules::placement`); these programs
++/// are compiled by the system's compiler with no denormal mode, so the host's own rule
++/// applies and the cases run once.
++pub(crate) const DENORMALS57: &str =
++    "run once: LARP_DENORMALS sets only the CPU's mode for the title's threads, not these programs'";
++
++/// The f7.57 program: root constant 0 the pass (0: the reads and the stores; 1: the stores'
++/// textures read back), 1 the cases to run ([`RUN_GATHER8`] and the others), 2 and 3 unused, 4
++/// to 7 [`WORDS8`], 8 and 9 [`WORDS16`], 10 [`CONTROL32`], 11 unused ([`constants57`]). Four
++/// threads. t0 the 2x2 texture of [`WORDS8`] through an `R8_UINT` view and t1 the 2x1 texture
++/// of [`WORDS16`] through an `R16_UINT` view, both declared float; u1, u2 and u3 the store
++/// textures (4x1 `R8_UINT`, 2x1 `R16_UINT`, 1x1 `R32_UINT`) declared float; t2 to t7 the same
++/// three textures read back, each through a view declared `uint` and one declared float. The
++/// gather is at the texture's middle with a linear static sampler, so its taps are the four
++/// texels whatever the filter. What a float declaration reads is kept as `asuint`.
++pub(crate) const SOURCE57: &str = r#"
++#define RS "RootConstants(num32BitConstants=12, b0), DescriptorTable(SRV(t0, numDescriptors=8), UAV(u1, numDescriptors=3)), UAV(u0), StaticSampler(s0, filter=FILTER_MIN_MAG_MIP_LINEAR, addressU=TEXTURE_ADDRESS_CLAMP, addressV=TEXTURE_ADDRESS_CLAMP)"
++cbuffer C : register(b0) { uint4 g_head; uint4 g_words[2]; };
++Texture2D<float4> g_r8 : register(t0);
++Texture2D<float4> g_r16 : register(t1);
++Texture2D<uint> g_s8_uint : register(t2);
++Texture2D<float4> g_s8_float : register(t3);
++Texture2D<uint> g_s16_uint : register(t4);
++Texture2D<float4> g_s16_float : register(t5);
++Texture2D<uint> g_s32_uint : register(t6);
++Texture2D<float4> g_s32_float : register(t7);
++RWTexture2D<float4> g_store8 : register(u1);
++RWTexture2D<float4> g_store16 : register(u2);
++RWTexture2D<float4> g_store32 : register(u3);
++SamplerState g_linear : register(s0);
++RWByteAddressBuffer g_raw : register(u0);
++
++[RootSignature(RS)]
++[numthreads(4, 1, 1)]
++void main(uint i : SV_GroupThreadID) {
++    uint run = g_head.y;
++    if (g_head.x == 0) {
++        if ((run & 1) != 0 && i == 0) {
++            g_raw.Store4(0, asuint(g_r8.GatherRed(g_linear, float2(0.5, 0.5))));
++        }
++        if ((run & 2) != 0) {
++            g_raw.Store(16 + i * 4, asuint(g_r8.Load(int3(i % 2, i / 2, 0)).r));
++        }
++        if ((run & 16) != 0 && i < 2) {
++            g_raw.Store(32 + i * 4, asuint(g_r16.Load(int3(i, 0, 0)).r));
++        }
++        if ((run & 4) != 0) {
++            g_store8[uint2(i, 0)] = asfloat(g_words[0][i]).xxxx;
++        }
++        if ((run & 8) != 0 && i < 2) {
++            g_store16[uint2(i, 0)] = asfloat(g_words[1][i]).xxxx;
++        }
++        if ((run & 32) != 0 && i == 0) {
++            g_store32[uint2(0, 0)] = asfloat(g_words[1].z).xxxx;
++        }
++    } else {
++        if ((run & 4) != 0) {
++            g_raw.Store(40 + i * 4, g_s8_uint.Load(int3(i, 0, 0)));
++            g_raw.Store(56 + i * 4, asuint(g_s8_float.Load(int3(i, 0, 0)).r));
++        }
++        if ((run & 8) != 0 && i < 2) {
++            g_raw.Store(72 + i * 4, g_s16_uint.Load(int3(i, 0, 0)));
++            g_raw.Store(80 + i * 4, asuint(g_s16_float.Load(int3(i, 0, 0)).r));
++        }
++        if ((run & 32) != 0 && i == 0) {
++            g_raw.Store(88, g_s32_uint.Load(int3(0, 0, 0)));
++            g_raw.Store(92, asuint(g_s32_float.Load(int3(0, 0, 0)).r));
++        }
++    }
++}
++"#;
++
++/// The f7.57 program's twelve root constants for `pass` and the cases `run`.
++pub(crate) fn constants57(pass: u32, run: u32) -> [u32; 12] {
++    let mut c = [0; 12];
++    c[0] = pass;
++    c[1] = run;
++    c[4..8].copy_from_slice(&WORDS8);
++    c[8..10].copy_from_slice(&WORDS16);
++    c[10] = CONTROL32;
++    c
++}
++
++/// What the host says it does with one of the f7.57 formats (`R8_UINT`, `R16_UINT`).
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Can {
++    pub(crate) load: bool,
++    pub(crate) gather: bool,
++    /// Typed unordered access with typed stores.
++    pub(crate) store: bool,
++}
++
++/// Why the f7.57 case `case` ([`RUN_GATHER8`] and the others) does not run, from the host's
++/// answers for `R8_UINT` and `R16_UINT` (`None`: its query failed); `None` when it runs. A
++/// store needs a load too, as what it left is read back through views.
++pub(crate) fn why_not(case: u32, r8: Option<Can>, r16: Option<Can>) -> Option<&'static str> {
++    if case == RUN_CONTROL32 {
++        return None;
++    }
++    let eight = matches!(case, RUN_GATHER8 | RUN_LOAD8 | RUN_STORE8);
++    let Some(can) = (if eight { r8 } else { r16 }) else {
++        return Some(if eight { "the host's support for R8_UINT not read" } else { "the host's support for R16_UINT not read" });
++    };
++    match case {
++        RUN_GATHER8 | RUN_LOAD8 | RUN_STORE8 if !can.load => Some("the host reports no shader load of R8_UINT"),
++        RUN_STORE16 | RUN_LOAD16 if !can.load => Some("the host reports no shader load of R16_UINT"),
++        RUN_GATHER8 if !can.gather => Some("the host reports no gather of R8_UINT"),
++        RUN_STORE8 if !can.store => Some("the host reports no typed unordered-access store of R8_UINT"),
++        RUN_STORE16 if !can.store => Some("the host reports no typed unordered-access store of R16_UINT"),
++        _ => None,
++    }
++}
++
++/// The cases that run (root constant 1's bits), the control always.
++pub(crate) fn runs(r8: Option<Can>, r16: Option<Can>) -> u32 {
++    [RUN_GATHER8, RUN_LOAD8, RUN_STORE8, RUN_STORE16, RUN_LOAD16]
++        .into_iter()
++        .filter(|&case| why_not(case, r8, r16).is_none())
++        .fold(RUN_CONTROL32, |run, case| run | case)
++}
++
++/// How a value came back through a float declaration of an unsigned view: as its bits (the
++/// integer moved as it is, as the console does), as a conversion (the integer's value made a
++/// float, or a float's value made an integer), as either (the two are the same word: zero,
++/// say), or as something else.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Came {
++    Bits,
++    Converts,
++    Either,
++    Other,
++}
++
++impl Came {
++    fn word(self) -> &'static str {
++        match self {
++            Came::Bits => "bits",
++            Came::Converts => "converts",
++            Came::Either => "either",
++            Came::Other => "other",
++        }
++    }
++}
++
++/// Which of `bits` and `converted` the word `got` is.
++pub(crate) fn came(got: u32, bits: u32, converted: u32) -> Came {
++    match (got == bits, got == converted) {
++        (true, true) => Came::Either,
++        (true, false) => Came::Bits,
++        (false, true) => Came::Converts,
++        (false, false) => Came::Other,
++    }
++}
++
++/// A float-declared read's two readings of the unsigned value `value`: its bits (the value
++/// itself, as `asuint` gives it back) and the float's bits of the value (2 gives 0x40000000).
++pub(crate) fn read_wants(value: u32) -> (u32, u32) {
++    (value, (value as f32).to_bits())
++}
++
++/// A float-declared store's two readings of `word` stored as a float through a view of `bits`
++/// bits unsigned: the word's low `bits` bits, and the float's value made an integer (toward
++/// zero, NaN as 0, clamped to the format's range, as D3D's float-to-unsigned rule; a denormal
++/// is 0 either way).
++pub(crate) fn store_wants(word: u32, bits: u32) -> (u32, u32) {
++    let most = (1u64 << bits) - 1;
++    let low = (u64::from(word) & most) as u32;
++    let value = f32::from_bits(word);
++    // `as` truncates toward zero, takes NaN and negatives to 0 and saturates.
++    let converted = (value as u64).min(most) as u32;
++    (low, converted)
++}
++
++/// The verdict over a case's values: `bits` when every value came back as its bits (or as
++/// either), `converts` when every value came back converted (or as either), `other` when none
++/// came back as one and not the other and some as neither, `mixed` otherwise; `not run` for
++/// none. A set whose values all read the same either way counts as bits; the probe's never is.
++pub(crate) fn verdict57(kinds: &[Came]) -> &'static str {
++    if kinds.is_empty() {
++        return "not run";
++    }
++    let all = |ok: &[Came]| kinds.iter().all(|k| ok.contains(k));
++    if all(&[Came::Bits, Came::Either]) {
++        "bits"
++    } else if all(&[Came::Converts, Came::Either]) {
++        "converts"
++    } else if all(&[Came::Other, Came::Either]) {
++        "other"
++    } else {
++        "mixed"
++    }
++}
++
++/// One comparison as the f7.46 lines say it: how many of the values came back exact (as their
++/// bits), each that did not as `word as got (kind)`, then the verdict. `items` are (word, got,
++/// bits, converted); `Err` says why it did not run.
++fn exact(items: Result<Vec<(u32, u32, u32, u32)>, String>) -> String {
++    let items = match items {
++        Ok(items) => items,
++        Err(why) => return format!("not run ({why})"),
++    };
++    let kinds: Vec<Came> = items.iter().map(|&(_, got, bits, converted)| came(got, bits, converted)).collect();
++    let wrong: Vec<String> = items
++        .iter()
++        .zip(&kinds)
++        .filter(|((_, got, bits, _), _)| got != bits)
++        .map(|((word, got, _, _), kind)| format!("{word:#x} as {got:#x} ({})", kind.word()))
++        .collect();
++    let n = items.len();
++    let right = n - wrong.len();
++    if wrong.is_empty() {
++        format!("{right} of {n} exact: {}", verdict57(&kinds))
++    } else {
++        format!("{right} of {n} exact ({}): {}", wrong.join(", "), verdict57(&kinds))
++    }
++}
++
++/// The texel a gather tap reads: the gather is at the 2x2 texture's middle, and its taps x, y,
++/// z, w are the texels lower left, lower right, upper right, upper left (D3D's order).
++pub(crate) fn gather_texel(tap: usize) -> (usize, usize) {
++    [(0, 1), (1, 1), (1, 0), (0, 0)][tap]
++}
++
++/// The word of [`WORDS8`] at texel (x, y) of the 2x2 texture.
++fn byte_at((x, y): (usize, usize)) -> u32 {
++    WORDS8[y * 2 + x]
++}
++
++/// Values read through a float declaration: (word, got, its bits, the float's bits of it).
++fn reads(words: &[u32], got: Result<&[u32], &str>) -> Result<Vec<(u32, u32, u32, u32)>, String> {
++    let got = got.map_err(str::to_owned)?;
++    Ok(words
++        .iter()
++        .zip(got)
++        .map(|(&word, &got)| {
++            let (bits, converted) = read_wants(word);
++            (word, got, bits, converted)
++        })
++        .collect())
++}
++
++fn hexes(words: &[u32]) -> String {
++    words.iter().map(|w| format!("{w:#x}")).collect::<Vec<_>>().join(", ")
++}
++
++/// Case (1)'s line: `gathered` the gather's four taps (x, y, z, w), `loaded` the four bytes by a
++/// load (the control), each `Err` with why it did not run.
++pub(crate) fn gather_line(gathered: Result<&[u32], &str>, loaded: Result<&[u32], &str>) -> String {
++    let tapped: Vec<u32> = (0..4).map(|t| byte_at(gather_texel(t))).collect();
++    format!(
++        "format probe (LARP_F7_FORMAT_PROBE, f7.57): an R8_UINT view of a 2x2 texture of the bytes {} read through \
++         a float declaration (Texture2D<float4>, red by asuint; exact: the byte; converts: the float of its value, 2 \
++         as 0x40000000): GatherRed with a linear static sampler at the middle {}; a Load of the same view (the \
++         control) {}; {DENORMALS57}",
++        hexes(&WORDS8),
++        exact(reads(&tapped, gathered)),
++        exact(reads(&WORDS8, loaded)),
++    )
++}
++
++/// What a store left, read back three ways: by a copy, through a `uint` declaration, through a
++/// float one by `asuint`; each `Err` with why it did not run.
++pub(crate) struct Left<'a> {
++    pub(crate) copied: Result<&'a [u32], &'a str>,
++    pub(crate) as_uint: Result<&'a [u32], &'a str>,
++    pub(crate) as_float: Result<&'a [u32], &'a str>,
++}
++
++/// A store case's line: `words` stored as `asfloat(word).xxxx` through a float declaration of a
++/// `bits`-bit unsigned view (`R8_UINT` (2), `R16_UINT` (2) or the control's `R32_UINT`). A copy
++/// and a `uint` read are exact when they give the word's low bits, converted when they give the
++/// float's value made an integer; a float read by `asuint` is exact when it gives the low bits,
++/// converted when it gives the float of their value.
++pub(crate) fn store_line(bits: u32, words: &[u32], left: &Left<'_>) -> String {
++    let view = match bits {
++        8 => "an R8_UINT view",
++        16 => "an R16_UINT view",
++        _ => "an R32_UINT view (the control)",
++    };
++    let stored = |got: Result<&[u32], &str>| {
++        exact(got.map_err(str::to_owned).map(|got| {
++            words
++                .iter()
++                .zip(got)
++                .map(|(&word, &got)| {
++                    let (low, converted) = store_wants(word, bits);
++                    (word, got, low, converted)
++                })
++                .collect()
++        }))
++    };
++    let float_read = left.as_float.map_err(str::to_owned).map(|got| {
++        words
++            .iter()
++            .zip(got)
++            .map(|(&word, &got)| {
++                let (low, _) = store_wants(word, bits);
++                let (bits, converted) = read_wants(low);
++                (word, got, bits, converted)
++            })
++            .collect()
++    });
++    format!(
++        "format probe (LARP_F7_FORMAT_PROBE, f7.57): the words {} stored as asfloat(word).xxxx through a float \
++         declaration (RWTexture2D<float4>) into {view} (exact: word & {:#x}; converts: the float's value made an \
++         integer, or by the float read the float of the stored value), read back by a copy {}, through a uint \
++         declaration {}, through a float declaration by asuint {}; {DENORMALS57}",
++        hexes(words),
++        (1u64 << bits) - 1,
++        stored(left.copied),
++        stored(left.as_uint),
++        exact(float_read),
++    )
++}
++
++/// The little-endian `bits`-bit values packed in `words`, the first `n`.
++pub(crate) fn unpack(words: &[u32], bits: u32, n: usize) -> Vec<u32> {
++    let per = (32 / bits) as usize;
++    let mask = ((1u64 << bits) - 1) as u32;
++    (0..n).map(|i| (words[i / per] >> ((i % per) as u32 * bits)) & mask).collect()
++}
++
++/// Case (3)'s line: `loaded` the two 16-bit values of [`WORDS16`] read by a load through a float
++/// declaration of an `R16_UINT` view, or why it did not run.
++pub(crate) fn load16_line(loaded: Result<&[u32], &str>) -> String {
++    format!(
++        "format probe (LARP_F7_FORMAT_PROBE, f7.57): an R16_UINT view of a 2x1 texture of {} read by a Load through \
++         a float declaration (Texture2D<float4>, red by asuint; exact: the value; converts: the float of it) {}; \
++         {DENORMALS57}",
++        hexes(&WORDS16),
++        exact(reads(&WORDS16, loaded)),
++    )
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -220,4 +595,117 @@ mod tests {
+         let text = float_atomic_line(&raw, &[0; 8]);
+         assert!(text.contains("returned 0 of 8 exact"), "{text}");
+     }
++
++    #[test]
++    fn f757_classifies_bits_conversions_and_others() {
++        assert_eq!(read_wants(2), (2, 0x4000_0000));
++        assert_eq!(read_wants(0), (0, 0));
++        assert_eq!(came(2, 2, 0x4000_0000), Came::Bits);
++        assert_eq!(came(0x4000_0000, 2, 0x4000_0000), Came::Converts);
++        assert_eq!(came(0, 0, 0), Came::Either);
++        // 2 / 255 as a float: a normalized read is neither.
++        assert_eq!(came((2.0f32 / 255.0).to_bits(), 2, 0x4000_0000), Came::Other);
++        // Stores: the low bits, or the float's value made an integer within the format.
++        assert_eq!(store_wants(0x47, 8), (0x47, 0));
++        assert_eq!(store_wants(0x1ff, 8), (0xff, 0));
++        assert_eq!(store_wants(0x3f80_0000, 8), (0, 1));
++        assert_eq!(store_wants(0x4380_0001, 8), (1, 255));
++        assert_eq!(store_wants(0x7fc0_0001, 8), (1, 0));
++        assert_eq!(store_wants(0xffff, 16), (0xffff, 0));
++        assert_eq!(store_wants(0x4780_0001, 16), (1, 65535));
++        assert_eq!(store_wants(CONTROL32, 32), (CONTROL32, 1));
++        assert_eq!(verdict57(&[]), "not run");
++        assert_eq!(verdict57(&[Came::Either, Came::Bits]), "bits");
++        assert_eq!(verdict57(&[Came::Either, Came::Converts]), "converts");
++        assert_eq!(verdict57(&[Came::Bits, Came::Converts]), "mixed");
++        assert_eq!(verdict57(&[Came::Bits, Came::Other]), "mixed");
++        assert_eq!(verdict57(&[Came::Either, Came::Other]), "other");
++    }
++
++    #[test]
++    fn f757_words_tell_bits_from_conversion() {
++        // Past zero, every word reads and stores differently either way, so a verdict is never a
++        // tie; the 8- and 16-bit words are denormal as floats.
++        for &w in WORDS8[1..].iter().chain(&WORDS16).chain(&[CONTROL32]) {
++            let bits = if w > 0xffff { 32 } else if w > 0xff { 16 } else { 8 };
++            assert_ne!(read_wants(w).0, read_wants(w).1, "{w:#x}");
++            assert_ne!(store_wants(w, bits).0, store_wants(w, bits).1, "{w:#x}");
++            assert!(w == CONTROL32 || f32::from_bits(w).is_subnormal(), "{w:#x}");
++        }
++        let c = constants57(1, RUN_LOAD8);
++        assert_eq!((c[0], c[1]), (1, RUN_LOAD8));
++        assert_eq!(c[4..8], WORDS8);
++        assert_eq!(c[8..10], WORDS16);
++        assert_eq!(c[10], CONTROL32);
++        assert!(DENORMALS57.contains("LARP_DENORMALS"));
++    }
++
++    #[test]
++    fn f757_runs_what_the_host_supports() {
++        let all = Can { load: true, gather: true, store: true };
++        assert_eq!(runs(Some(all), Some(all)), RUN_GATHER8 | RUN_LOAD8 | RUN_STORE8 | RUN_STORE16 | RUN_LOAD16 | RUN_CONTROL32);
++        let no_gather = Can { gather: false, ..all };
++        assert_eq!(why_not(RUN_GATHER8, Some(no_gather), Some(all)), Some("the host reports no gather of R8_UINT"));
++        assert_eq!(why_not(RUN_LOAD8, Some(no_gather), Some(all)), None);
++        let no_store = Can { store: false, ..all };
++        assert_eq!(runs(Some(all), Some(no_store)), RUN_GATHER8 | RUN_LOAD8 | RUN_STORE8 | RUN_LOAD16 | RUN_CONTROL32);
++        let no_load = Can { load: false, ..all };
++        assert_eq!(runs(Some(all), Some(no_load)), RUN_GATHER8 | RUN_LOAD8 | RUN_STORE8 | RUN_CONTROL32);
++        assert_eq!(runs(None, Some(all)), RUN_STORE16 | RUN_LOAD16 | RUN_CONTROL32);
++        assert_eq!(runs(None, None), RUN_CONTROL32);
++        assert_eq!(why_not(RUN_CONTROL32, None, None), None);
++        assert_eq!(why_not(RUN_STORE8, None, None), Some("the host's support for R8_UINT not read"));
++    }
++
++    #[test]
++    fn f757_gather_taps_name_their_texels() {
++        assert_eq!(gather_texel(0), (0, 1));
++        assert_eq!(gather_texel(3), (0, 0));
++        let taps: Vec<u32> = (0..4).map(|t| byte_at(gather_texel(t))).collect();
++        assert_eq!(taps, [0x47, 0xff, 1, 0]);
++        assert_eq!(unpack(&[0x4433_2211, 0x88], 8, 5), vec![0x11, 0x22, 0x33, 0x44, 0x88]);
++        assert_eq!(unpack(&[0xbbbb_aaaa, 0xcccc], 16, 3), vec![0xaaaa, 0xbbbb, 0xcccc]);
++        assert_eq!(unpack(&[CONTROL32], 32, 1), vec![CONTROL32]);
++    }
++
++    #[test]
++    fn f757_lines_count_exact_values_and_name_the_others() {
++        let taps: Vec<u32> = (0..4).map(|t| byte_at(gather_texel(t))).collect();
++        let loads: Vec<u32> = WORDS8.iter().map(|&b| (b as f32).to_bits()).collect();
++        let text = gather_line(Ok(&taps), Ok(&loads));
++        assert!(text.starts_with("format probe (LARP_F7_FORMAT_PROBE, f7.57): an R8_UINT view"), "{text}");
++        assert!(text.contains("the bytes 0x0, 0x1, 0x47, 0xff read"), "{text}");
++        assert!(text.contains("at the middle 4 of 4 exact: bits; a Load"), "{text}");
++        assert!(
++            text.contains("(the control) 1 of 4 exact (0x1 as 0x3f800000 (converts), 0x47 as 0x428e0000 (converts), 0xff as 0x437f0000 (converts)): converts; run once"),
++            "{text}"
++        );
++        let text = gather_line(Err("the host reports no gather of R8_UINT"), Ok(&WORDS8));
++        assert!(text.contains("at the middle not run (the host reports no gather of R8_UINT); a Load"), "{text}");
++        assert!(text.contains("(the control) 4 of 4 exact: bits;"), "{text}");
++        // A store that keeps the bits, read back by the copy and the uint read as stored, and
++        // by the float read as the float of the byte.
++        let floats: Vec<u32> = WORDS8.iter().map(|&b| (b as f32).to_bits()).collect();
++        let left = Left { copied: Ok(&WORDS8), as_uint: Ok(&[0, 0, 0, 0]), as_float: Ok(&floats) };
++        let text = store_line(8, &WORDS8, &left);
++        assert!(text.contains("into an R8_UINT view (exact: word & 0xff; converts:"), "{text}");
++        assert!(text.contains("by a copy 4 of 4 exact: bits,"), "{text}");
++        assert!(
++            text.contains("through a uint declaration 1 of 4 exact (0x1 as 0x0 (converts), 0x47 as 0x0 (converts), 0xff as 0x0 (converts)): converts,"),
++            "{text}"
++        );
++        assert!(text.contains("by asuint 1 of 4 exact (0x1 as 0x3f800000 (converts)"), "{text}");
++        let left = Left { copied: Err("x"), as_uint: Ok(&[0xffff, 7]), as_float: Err("x") };
++        let text = store_line(16, &WORDS16, &left);
++        assert!(text.contains("into an R16_UINT view (exact: word & 0xffff;") && text.contains("read back by a copy not run (x)"), "{text}");
++        assert!(text.contains("uint declaration 0 of 2 exact (0x7fff as 0xffff (other), 0xffff as 0x7 (other)): other"), "{text}");
++        let left = Left { copied: Ok(&[CONTROL32]), as_uint: Ok(&[1]), as_float: Ok(&[CONTROL32]) };
++        let text = store_line(32, &[CONTROL32], &left);
++        assert!(text.contains("the words 0x3f800000 stored"), "{text}");
++        assert!(text.contains("an R32_UINT view (the control) (exact: word & 0xffffffff;") && text.contains("by a copy 1 of 1 exact: bits"), "{text}");
++        assert!(text.contains("uint declaration 0 of 1 exact (0x3f800000 as 0x1 (converts)): converts"), "{text}");
++        let text = load16_line(Ok(&[0x7fff, 0x477f_ff00]));
++        assert!(text.contains("of 0x7fff, 0xffff read by a Load"), "{text}");
++        assert!(text.contains("1 of 2 exact (0xffff as 0x477fff00 (converts)): mixed; run once"), "{text}");
++    }
+ }
+-- 
+2.43.0
+

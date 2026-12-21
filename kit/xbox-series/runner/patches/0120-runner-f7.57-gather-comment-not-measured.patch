@@ -1,0 +1,52 @@
+From 8e0fc69b995ff3747c7333b71ecce1817ca476f5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 04:57:04 +0000
+Subject: [PATCH 120/123] f7.57: lower.rs, the gather comment of f7.42 says it
+ was a reading, not a measurement (comment only; key unchanged)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-shader/src/emit/lower.rs | 12 ++++++++----
+ crates/larp-shader/tests/sources.rs  |  2 +-
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/crates/larp-shader/src/emit/lower.rs b/crates/larp-shader/src/emit/lower.rs
+index 8a7a665..0f047b4 100644
+--- a/crates/larp-shader/src/emit/lower.rs
++++ b/crates/larp-shader/src/emit/lower.rs
+@@ -16071,10 +16071,14 @@ impl<'a> Lower<'a> {
+             // F7 (f7.42, `LARP_F7_VIEW_CLASS`): a gather by the bound view's class, as a plain
+             // load above: through a float handle and its floats' bits for a float view, through an
+             // unsigned or signed handle for an integer one. D3D gathers integer views (a depth
+-            // buffer's stencil plane, `X32_TYPELESS_G8X24_UINT`, read as bits and masked); Turnip
+-            // types the gather by the declared components and converts, so a stencil of 2 read
+-            // through a float handle comes back as the bits of 2.0. Not with a sampler chosen by
+-            // control flow (one handle per sampler), nor d16.
++            // buffer's stencil plane, `X32_TYPELESS_G8X24_UINT`, read as bits and masked). That
++            // Turnip types the gather by the declared components and converts (a stencil of 2
++            // read through a float handle coming back as the bits of 2.0) was a reading of
++            // Turnip's code, not a measurement; the f7.44 probe (`LARP_F7_FLOAT_TWINS`) says
++            // float-declared loads of integer views return the bits (f7.57's format probe
++            // gathers too). The routing is right under either behaviour: an integer view is read
++            // through a handle of its own class. Not with a sampler chosen by control flow (one
++            // handle per sampler), nor d16.
+             if let Some(("textureGather.f32", 73)) = call
+                 && !*d16
+                 && shs.len() == 1
+diff --git a/crates/larp-shader/tests/sources.rs b/crates/larp-shader/tests/sources.rs
+index 88e9301..f1be9d4 100644
+--- a/crates/larp-shader/tests/sources.rs
++++ b/crates/larp-shader/tests/sources.rs
+@@ -25,7 +25,7 @@ const KEYED_AS_F754: &[(&str, &str)] = &[
+     ("emit/bitcode/opt.rs", "d1aa149a7d957efb"),
+     ("emit/by_hash.rs", "4ae3d9daf12b864f"),
+     ("emit/f16native.rs", "4639b02edf16d4dc"),
+-    ("emit/lower.rs", "620bcb0e88ec4230"),
++    ("emit/lower.rs", "8b82c33923f1a882"),
+     ("emit/mod.rs", "d067079dc5feb18a"),
+     ("emit/shader.rs", "2c4abf1bd1ac36a0"),
+     ("lib.rs", "58904ec4d1d8dc1b"),
+-- 
+2.43.0
+

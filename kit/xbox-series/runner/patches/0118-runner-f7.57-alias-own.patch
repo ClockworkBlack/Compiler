@@ -1,10 +1,10 @@
 From 7d84cc467442510b38044fd42f94534b3c745d15 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 21 Dec 2026 04:21:31 +0000
-Subject: [PATCH] f7.57: LARP_F7_ALIAS_OWN, alias-pool members in the listed
- DXGI formats (26: R11G11B10_FLOAT) share host memory with no other member,
- placed or in tiles, as upstream Vodka 0.7.1's AliasPolicy; one line a layout
- with the count and MB; runtime only
+Subject: [PATCH 118/123] f7.57: LARP_F7_ALIAS_OWN, alias-pool members in the
+ listed DXGI formats (26: R11G11B10_FLOAT) share host memory with no other
+ member, placed or in tiles, as upstream Vodka 0.7.1's AliasPolicy; one line a
+ layout with the count and MB; runtime only
 
 ---
  crates/larp-gpu/src/pipeline/manifest.rs |   4 +

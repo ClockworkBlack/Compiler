@@ -1,0 +1,64 @@
+From 803ffe2b0eb809dbff500de75321bd0bd2cfe6b9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 05:00:39 +0000
+Subject: [PATCH 123/123] f7.57: the mesh counter's readings keep their own 5 s
+ clock, so they are taken without LARP_F7_MESH_COMPACT too (its tick, reached
+ only through the compaction, was the only one); a review's finding
+
+---
+ crates/larp-gpu/src/f7meshcut.rs | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7meshcut.rs b/crates/larp-gpu/src/f7meshcut.rs
+index 33e8063..875bbd5 100644
+--- a/crates/larp-gpu/src/f7meshcut.rs
++++ b/crates/larp-gpu/src/f7meshcut.rs
+@@ -26,7 +26,7 @@
+ //! are compiled by FXC when the emulation's buffers are made, so neither the translator's key nor
+ //! the warm list sees them.
+ 
+-use std::sync::atomic::{AtomicBool, Ordering::{Acquire, Relaxed, Release}};
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::{Acquire, Relaxed, Release}};
+ use std::sync::{Mutex, OnceLock};
+ use std::time::Instant;
+ 
+@@ -77,16 +77,34 @@ pub(crate) fn start(split: bool) {
+     tracing::info!("{}", pure::start_line(split));
+ }
+ 
+-/// Every 5 s (`crate::mesh_emu::report`): a reading is due.
++/// Every 5 s (`crate::mesh_emu::report`, which runs only with `LARP_F7_MESH_COMPACT=1`): a
++/// reading is due. Without compaction [`due`] keeps its own clock.
+ pub(crate) fn tick() {
+     DUE.store(true, Relaxed);
+ }
+ 
++/// When the last reading was taken, in milliseconds since [`START`].
++static LAST_MS: AtomicU64 = AtomicU64::new(0);
++
++/// Whether a reading is due at a prep site: [`tick`] said so, or 5 s have passed since the last
++/// (`crate::mesh_emu::report` is reached only through the compaction's tick, which is off unless
++/// `LARP_F7_MESH_COMPACT=1`, so the counts are read on this clock whatever the switches).
++fn due() -> bool {
++    let now = START.get_or_init(Instant::now).elapsed().as_millis() as u64;
++    let last = LAST_MS.load(Relaxed);
++    let timed = now >= last + 5_000 && LAST_MS.compare_exchange(last, now, Relaxed, Relaxed).is_ok();
++    let ticked = DUE.load(Relaxed) && DUE.swap(false, Relaxed);
++    if ticked {
++        LAST_MS.store(now, Relaxed);
++    }
++    timed || ticked
++}
++
+ /// At a prep site, after its prep dispatches on `list` (the counts in UNORDERED_ACCESS there):
+ /// when a reading is due and none is in the air, the counts copied to the read-back buffer between
+ /// a barrier to COPY_SOURCE and one back, and read once the list has run.
+ pub(crate) fn read(list: &crate::host::HostList, counts: &ID3D12Resource) {
+-    if !DUE.load(Relaxed) || !DUE.swap(false, Relaxed) || BUSY.swap(true, Acquire) {
++    if !due() || BUSY.swap(true, Acquire) {
+         return;
+     }
+     let Some(back) = BACK.get_or_init(|| BackBuffer(crate::f7programs::back_buffer_of(pure::READ_BYTES))).0.clone() else {
+-- 
+2.43.0
+

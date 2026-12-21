@@ -1,0 +1,1163 @@
+From 1f6eb6c1ba89ddc32c897391ca0203efac50aea0 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 04:47:17 +0000
+Subject: [PATCH 122/123] F7: the groups of indirect mesh draws past one
+ chunk's cap counted by the three prep programs (an atomic add only for a draw
+ they cut; records over 65,535 groups apart; split chunks into a part never
+ read), read back once every 5 s at most after a prep dispatch, a minute line
+ ("groups past the cap N (draws cut M)", by how many caps were asked, the
+ run's totals) and session-watch figures; logging only, runtime only
+
+---
+ crates/larp-gpu/src/draw.rs           |  10 +
+ crates/larp-gpu/src/f7meshcut.rs      | 171 ++++++++++++++
+ crates/larp-gpu/src/f7meshcut/pure.rs | 317 ++++++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs           |  40 +++-
+ crates/larp-gpu/src/lib.rs            |   2 +
+ crates/larp-gpu/src/mesh_emu.rs       | 142 ++++++++++--
+ crates/larp-gpu/src/sessionwatch.rs   |   5 +
+ 7 files changed, 668 insertions(+), 19 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7meshcut.rs
+ create mode 100644 crates/larp-gpu/src/f7meshcut/pure.rs
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 9f1e023..6689122 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -7854,6 +7854,7 @@ impl State {
+             (&slot.indirect, ind_before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
+             (&slot.output, out_before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
+             (&slot.compact, ib_before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
++            (&bufs.cut, list.mesh_emu_take_cut(), D3D12_RESOURCE_STATE_UNORDERED_ACCESS), // F7 (f7.57 mesh cut)
+         ]);
+         let (base, map) = if single {
+             (0, bufs.dummy_srv_va)
+@@ -7870,6 +7871,7 @@ impl State {
+                 l.SetComputeRoot32BitConstants(0, 4, prep.as_ptr().cast(), 0);
+                 l.SetComputeRootShaderResourceView(1, args_base);
+                 l.SetComputeRootUnorderedAccessView(2, slot.indirect_va);
++                l.SetComputeRootUnorderedAccessView(3, bufs.cut_at(false));
+             } else {
+                 let prep = [safe_max, stride, cap, emu.info.max_primitives, args_off, count_off, has_count, 0];
+                 l.SetComputeRootSignature(&bufs.prep_root);
+@@ -7879,6 +7881,7 @@ impl State {
+                 l.SetComputeRootShaderResourceView(2, count_base);
+                 l.SetComputeRootUnorderedAccessView(3, slot.indirect_va);
+                 l.SetComputeRootUnorderedAccessView(4, slot.slot_map_va);
++                l.SetComputeRootUnorderedAccessView(5, bufs.cut_at(false));
+             }
+             crate::mesh_emu::note_dred(list, || format!("mesh fast indirect prep slot={} single={} {}", slot.index, single, p.name));
+             crate::cardzones::own(list, "mesh fast indirect prepare");
+@@ -7890,6 +7893,7 @@ impl State {
+         self.host_roots[1] = 0;
+         self.host_pipeline = 0;
+         crate::mesh_emu::transition(l, &slot.indirect, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT);
++        crate::f7meshcut::read(list, &bufs.cut); // F7 (f7.57 mesh cut): when a reading is due
+         if !self.bind_inner(list, p, &fast.cs_pso, &fast.cs_root, std::slice::from_ref(&emu.cs_stage), false, true) {
+             crate::mesh_emu::transitions(l, &[
+                 (&slot.output, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE),
+@@ -8117,6 +8121,7 @@ impl State {
+                     &[
+                         (&slot.indirect, ind_before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
+                         (&slot.output, out_before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
++                        (&bufs.cut, list.mesh_emu_take_cut(), D3D12_RESOURCE_STATE_UNORDERED_ACCESS), // F7 (f7.57 mesh cut)
+                     ],
+                 );
+                 let fast_consts: [u32; 4] = [cap, emu.info.max_primitives, args_off, first_group];
+@@ -8127,6 +8132,7 @@ impl State {
+                     l.SetComputeRoot32BitConstants(0, 4, fast_consts.as_ptr().cast(), 0);
+                     l.SetComputeRootShaderResourceView(1, args_base);
+                     l.SetComputeRootUnorderedAccessView(2, slot.indirect_va);
++                    l.SetComputeRootUnorderedAccessView(3, bufs.cut_at(split));
+                     crate::mesh_emu::note_dred(list, || format!(
+                         "mesh_emu prep immediate slot={} args={:#x}+{} cap={} {}",
+                         slot.index, args_base, args_off, cap, p.name
+@@ -8139,6 +8145,7 @@ impl State {
+                     D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+                     D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+                 );
++                crate::f7meshcut::read(list, &bufs.cut); // F7 (f7.57 mesh cut): when a reading is due
+             } else {
+                 let map_before = list.mesh_emu_take_slot_map(slot.index);
+                 crate::mesh_emu::transitions(
+@@ -8147,6 +8154,7 @@ impl State {
+                         (&slot.indirect, ind_before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
+                         (&slot.slot_map, map_before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
+                         (&slot.output, out_before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
++                        (&bufs.cut, list.mesh_emu_take_cut(), D3D12_RESOURCE_STATE_UNORDERED_ACCESS), // F7 (f7.57 mesh cut)
+                     ],
+                 );
+                 let prep_consts: [u32; 8] = [
+@@ -8168,6 +8176,7 @@ impl State {
+                     l.SetComputeRootShaderResourceView(2, count_base);
+                     l.SetComputeRootUnorderedAccessView(3, slot.indirect_va);
+                     l.SetComputeRootUnorderedAccessView(4, slot.slot_map_va);
++                    l.SetComputeRootUnorderedAccessView(5, bufs.cut_at(split));
+                     crate::mesh_emu::note_dred(list, || format!(
+                         "mesh_emu prep immediate slot={} args={:#x}+{} cap={} {}",
+                         slot.index, args_base, args_off, cap, p.name
+@@ -8181,6 +8190,7 @@ impl State {
+                         (&slot.slot_map, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE),
+                     ],
+                 );
++                crate::f7meshcut::read(list, &bufs.cut); // F7 (f7.57 mesh cut): when a reading is due
+             }
+             self.host_roots[1] = 0;
+             self.host_pipeline = 0;
+diff --git a/crates/larp-gpu/src/f7meshcut.rs b/crates/larp-gpu/src/f7meshcut.rs
+new file mode 100644
+index 0000000..33e8063
+--- /dev/null
++++ b/crates/larp-gpu/src/f7meshcut.rs
+@@ -0,0 +1,171 @@
++//! F7 (f7.57 mesh cut): the groups of indirect mesh draws past one chunk's cap, counted.
++//!
++//! An indirect `DispatchMesh` is emulated in one chunk: its prep program (`PREP_SOURCE`,
++//! `PREP_FAST_SOURCE`, `PREP_COMPACT_SOURCE` in `crate::mesh_emu`) dispatches
++//! `min(groups - first group, cap)` groups, the cap being what one slot's output buffer holds for
++//! the program (at most 4,096). The groups past it were dropped with no word: a mesh draw asking
++//! for more than its cap drew part of its objects. Each prep program now also adds, for a draw it
++//! cuts, what it dropped to a buffer of counts with atomics ([`pure::cut_hlsl`]); a draw that fits
++//! costs one compare, and nothing else in the programs changes. Records over 65,535 groups
++//! (unfilled slots, by `indirect.rs`) are counted apart: they were skipped whole and still are.
++//! Draws split by `LARP_MESH_INDIRECT_SPLIT=1` lose nothing, and their counts go to a part of the
++//! buffer that is never read ([`pure::SINK`]).
++//!
++//! The buffer's state is kept on each list as the ring slots' are (`HostList::mesh_emu_take_cut`):
++//! from COMMON to UNORDERED_ACCESS in the barrier a site already issues before its first prep
++//! dispatch on the list, left there, and back to COMMON with the slots at the list's close
++//! (`HostList::mesh_emu_common`); so no barrier of a batch gains a COMMON state, which vkd3d-proton
++//! turns into a wait for all earlier work and every cache. Once every 5 s at the most ([`tick`],
++//! from the 5 s summary), the first site after its prep dispatches copies the words to a
++//! read-back buffer between a barrier to COPY_SOURCE and one back ([`read`]); the copy is read once
++//! the list has run ([`landed`]), one in the air at a time. A line once a minute says the
++//! stretch's counts and the run's ([`pure::minute_line`]); the session watch has the run's totals
++//! ([`figures`]).
++//!
++//! Logging only, with no switch: what is drawn does not change. Runtime only: the prep programs
++//! are compiled by FXC when the emulation's buffers are made, so neither the translator's key nor
++//! the warm list sees them.
++
++use std::sync::atomic::{AtomicBool, Ordering::{Acquire, Relaxed, Release}};
++use std::sync::{Mutex, OnceLock};
++use std::time::Instant;
++
++use windows::Win32::Graphics::Direct3D12::*;
++
++pub(crate) mod pure;
++
++use pure::{Counts, Words};
++
++/// Set every 5 s: the next prep site copies the counts.
++static DUE: AtomicBool = AtomicBool::new(false);
++
++/// A copy recorded and not yet let go ([`Back`]).
++static BUSY: AtomicBool = AtomicBool::new(false);
++
++/// The read-back buffer, made at the first copy and kept for the run: a list that copied into it
++/// may run again after its copy was read.
++struct BackBuffer(Option<ID3D12Resource>);
++
++// SAFETY: copied into by one list at a time and mapped by one landing at a time ([`BUSY`]);
++// D3D12 resources are free-threaded.
++unsafe impl Send for BackBuffer {}
++unsafe impl Sync for BackBuffer {}
++
++static BACK: OnceLock<BackBuffer> = OnceLock::new();
++
++/// When the emulation's buffers were made: the first stretch begins there.
++static START: OnceLock<Instant> = OnceLock::new();
++
++struct State {
++    /// The words at the last reading.
++    last: Words,
++    /// Since the last minute line, and since the start.
++    stretch: Counts,
++    total: Counts,
++    /// When the stretch began (None: at [`START`]).
++    began: Option<Instant>,
++    /// Whether any reading has landed.
++    read: bool,
++}
++
++static STATE: Mutex<State> =
++    Mutex::new(State { last: Words::ZERO, stretch: Counts::ZERO, total: Counts::ZERO, began: None, read: false });
++
++/// Once, when the emulation's buffers are made.
++pub(crate) fn start(split: bool) {
++    START.get_or_init(Instant::now);
++    tracing::info!("{}", pure::start_line(split));
++}
++
++/// Every 5 s (`crate::mesh_emu::report`): a reading is due.
++pub(crate) fn tick() {
++    DUE.store(true, Relaxed);
++}
++
++/// At a prep site, after its prep dispatches on `list` (the counts in UNORDERED_ACCESS there):
++/// when a reading is due and none is in the air, the counts copied to the read-back buffer between
++/// a barrier to COPY_SOURCE and one back, and read once the list has run.
++pub(crate) fn read(list: &crate::host::HostList, counts: &ID3D12Resource) {
++    if !DUE.load(Relaxed) || !DUE.swap(false, Relaxed) || BUSY.swap(true, Acquire) {
++        return;
++    }
++    let Some(back) = BACK.get_or_init(|| BackBuffer(crate::f7programs::back_buffer_of(pure::READ_BYTES))).0.clone() else {
++        BUSY.store(false, Release);
++        static SAID: AtomicBool = AtomicBool::new(false);
++        if !SAID.swap(true, Relaxed) {
++            tracing::warn!("mesh emulation: no read-back buffer could be made for the groups past the cap; they are not said (said once)");
++        }
++        return;
++    };
++    let l = &list.list;
++    let (uav, source) = (D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE);
++    crate::mesh_emu::transition(l, counts, uav, source);
++    // SAFETY: an open list; our buffers, the range inside both.
++    unsafe { l.CopyBufferRegion(&back, 0, counts, 0, pure::READ_BYTES) };
++    crate::mesh_emu::transition(l, counts, source, uav);
++    list.defer_f7_mesh_cut(Back(()));
++}
++
++/// A copy recorded into a list, read once it has run ([`landed`]); the next copy can be recorded
++/// once this is let go, read or not (a list reset before it ran).
++pub(crate) struct Back(());
++
++impl Drop for Back {
++    fn drop(&mut self) {
++        BUSY.store(false, Release);
++    }
++}
++
++/// The copies of a list that has run (`crate::host` `read_backs`): the words read, what they
++/// gained since the last reading added up, and the minute line when it is due.
++pub(crate) fn landed(backs: Vec<Back>) {
++    let Some(back) = BACK.get().and_then(|b| b.0.as_ref()) else { return };
++    let mut words = [0u32; pure::WORDS];
++    let range = D3D12_RANGE { Begin: 0, End: pure::READ_BYTES as usize };
++    let mut data = std::ptr::null_mut();
++    // SAFETY: our read-back buffer, which the list's run wrote; the read stays inside the range
++    // mapped.
++    let read = unsafe {
++        if back.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
++            std::ptr::copy_nonoverlapping(data.cast::<u8>(), words.as_mut_ptr().cast::<u8>(), pure::READ_BYTES as usize);
++            back.Unmap(0, Some(&D3D12_RANGE::default()));
++            true
++        } else {
++            false
++        }
++    };
++    if !read {
++        static SAID: AtomicBool = AtomicBool::new(false);
++        if !SAID.swap(true, Relaxed) {
++            tracing::warn!("mesh emulation: the read-back buffer of the groups past the cap could not be mapped (said once)");
++        }
++        return;
++    }
++    let words = Words(words);
++    let now = Instant::now();
++    let mut state = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    let gained = Counts::between(&state.last, &words);
++    state.last = words;
++    state.stretch.add(&gained);
++    state.total.add(&gained);
++    state.read = true;
++    let began = *state.began.get_or_insert_with(|| *START.get_or_init(|| now));
++    let secs = now.duration_since(began).as_secs();
++    if secs >= pure::LINE_SECS {
++        tracing::info!("{}", pure::minute_line(&state.stretch, secs, &state.total, words.largest()));
++        state.stretch = Counts::ZERO;
++        state.began = Some(now);
++    }
++    drop(state);
++    // Lets the next copy be recorded.
++    drop(backs);
++}
++
++/// The session watch's figures: the run's totals, once a reading has landed (none before).
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    let state = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    if !state.read {
++        return Vec::new();
++    }
++    pure::figures(&state.total, state.last.largest()).to_vec()
++}
+diff --git a/crates/larp-gpu/src/f7meshcut/pure.rs b/crates/larp-gpu/src/f7meshcut/pure.rs
+new file mode 100644
+index 0000000..e52a0e8
+--- /dev/null
++++ b/crates/larp-gpu/src/f7meshcut/pure.rs
+@@ -0,0 +1,317 @@
++//! The mesh cut counter's pure parts (`crate::f7meshcut`): where the prep programs add their
++//! counts, the HLSL they share, what a reading adds to the one before, and the lines. No host in
++//! them, so they are tested on any host.
++
++/// Bytes of the counts buffer: the words read back ([`WORDS`]), then [`SINK`].
++pub(crate) const BYTES: u64 = 256;
++
++/// Where the chunks of `LARP_MESH_INDIRECT_SPLIT=1` add their counts, never read: a draw split
++/// there loses nothing, and each of its chunks would count the groups the later ones draw.
++pub(crate) const SINK: u64 = 128;
++
++/// The words read back: the groups past the cap (low word, then its carry), the draws cut, the
++/// most groups one cut draw asked for, the records over 65,535 groups, and the draws cut by how
++/// many times the cap they asked for (up to 2, 4, 8, more).
++pub(crate) const WORDS: usize = 9;
++
++/// The bytes read back.
++pub(crate) const READ_BYTES: u64 = WORDS as u64 * 4;
++
++/// Seconds from one minute line to the next, at the least.
++pub(crate) const LINE_SECS: u64 = 60;
++
++/// The HLSL the three prep programs share, placed after their declaration of `cut` (each has its
++/// own register): `f7_cut(asked, cap)` for a draw that asks for `asked` groups past its first, of
++/// which one chunk holds `cap`. A draw that fits adds nothing; one that is cut adds the groups past
++/// the cap (with a carry into the next word), one draw, the most asked (a maximum) and one to the
++/// bin of how many caps it asked for. Byte offsets as [`WORDS`] says, in its order.
++macro_rules! cut_hlsl {
++    () => {
++        r#"
++// F7 (f7.57 mesh cut, crate::f7meshcut): what one chunk could not hold.
++void f7_cut(uint asked, uint cap) {
++    if (asked <= cap) return;
++    uint lost = asked - cap;
++    uint before;
++    cut.InterlockedAdd(0, lost, before);
++    if (before + lost < before) cut.InterlockedAdd(4, 1u);
++    cut.InterlockedAdd(8, 1u);
++    cut.InterlockedMax(12, asked);
++    uint bin = asked <= cap * 2u ? 0u : (asked <= cap * 4u ? 1u : (asked <= cap * 8u ? 2u : 3u));
++    cut.InterlockedAdd(20u + bin * 4u, 1u);
++}
++"#
++    };
++}
++pub(crate) use cut_hlsl;
++
++/// The counts buffer's words as read back.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Words(pub(crate) [u32; WORDS]);
++
++impl Words {
++    pub(crate) const ZERO: Words = Words([0; WORDS]);
++
++    fn lost(&self) -> u64 {
++        u64::from(self.0[0]) | (u64::from(self.0[1]) << 32)
++    }
++
++    /// The most groups one cut draw asked for since the start (the buffer keeps the maximum).
++    pub(crate) fn largest(&self) -> u32 {
++        self.0[3]
++    }
++}
++
++/// Counts over a stretch of the run.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Counts {
++    /// Groups past the cap: asked for and not drawn.
++    pub(crate) lost: u64,
++    /// Draws cut.
++    pub(crate) draws: u64,
++    /// Records over 65,535 groups, skipped whole (as before this counter).
++    pub(crate) over: u64,
++    /// Draws cut that asked for up to 2, 4, 8 and more times the cap.
++    pub(crate) bins: [u64; 4],
++}
++
++impl Counts {
++    pub(crate) const ZERO: Counts = Counts { lost: 0, draws: 0, over: 0, bins: [0; 4] };
++
++    /// What the buffer gained from `before` to `now`: each 32-bit word wraps on its own; the
++    /// groups' two words are one 64-bit count.
++    pub(crate) fn between(before: &Words, now: &Words) -> Counts {
++        let word = |i: usize| u64::from(now.0[i].wrapping_sub(before.0[i]));
++        Counts {
++            lost: now.lost().wrapping_sub(before.lost()),
++            draws: word(2),
++            over: word(4),
++            bins: [word(5), word(6), word(7), word(8)],
++        }
++    }
++
++    pub(crate) fn add(&mut self, other: &Counts) {
++        self.lost += other.lost;
++        self.draws += other.draws;
++        self.over += other.over;
++        for (bin, more) in self.bins.iter_mut().zip(other.bins) {
++            *bin += more;
++        }
++    }
++}
++
++/// The line at the start, when the emulation's buffers are made.
++pub(crate) fn start_line(split: bool) -> String {
++    let mut line = String::from(
++        "mesh emulation: indirect draws' groups past one chunk's cap (not drawn) are counted by the prep programs \
++         and said once a minute (\"groups past the cap\"); records over 65,535 groups (skipped whole, as before) \
++         are counted apart; logging only",
++    );
++    if split {
++        line.push_str("; LARP_MESH_INDIRECT_SPLIT=1: the draws it splits lose nothing and are not counted");
++    }
++    line
++}
++
++/// The minute's line: the stretch since the last line (`secs` long), then the run's totals.
++pub(crate) fn minute_line(stretch: &Counts, secs: u64, total: &Counts, largest: u32) -> String {
++    let [two, four, eight, more] = stretch.bins;
++    format!(
++        "mesh emulation: groups past the cap {} (draws cut {}) in the last {secs} s; draws cut by groups asked \
++         over the cap: up to 2x {two}, up to 4x {four}, up to 8x {eight}, more {more}; records over 65,535 groups \
++         skipped {}; since the start: groups past the cap {} (draws cut {}), the most one draw asked {largest} groups",
++        stretch.lost, stretch.draws, stretch.over, total.lost, total.draws,
++    )
++}
++
++/// The session watch's figures: the run's totals.
++pub(crate) fn figures(total: &Counts, largest: u32) -> [(&'static str, u64); 4] {
++    [
++        ("mesh groups past a chunk's cap since the start (not drawn)", total.lost),
++        ("mesh draws cut at a chunk's cap since the start", total.draws),
++        ("most mesh groups one cut draw asked for", u64::from(largest)),
++        ("mesh records over 65,535 groups skipped since the start", total.over),
++    ]
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// What a prep program adds for one draw, as `f7_cut` does it, onto `words`.
++    fn cut(words: &mut Words, asked: u32, cap: u32) {
++        if asked <= cap {
++            return;
++        }
++        let lost = asked - cap;
++        let before = words.0[0];
++        words.0[0] = before.wrapping_add(lost);
++        if before.wrapping_add(lost) < before {
++            words.0[1] = words.0[1].wrapping_add(1);
++        }
++        words.0[2] = words.0[2].wrapping_add(1);
++        words.0[3] = words.0[3].max(asked);
++        let bin = if asked <= cap * 2 {
++            0
++        } else if asked <= cap * 4 {
++            1
++        } else if asked <= cap * 8 {
++            2
++        } else {
++            3
++        };
++        words.0[5 + bin] = words.0[5 + bin].wrapping_add(1);
++    }
++
++    /// The single-record prep (`PREP_SOURCE`'s fast path, `PREP_FAST_SOURCE`): what it draws, and
++    /// what it adds.
++    fn single(words: &mut Words, gx: u32, first_group: u32, cap: u32) -> u32 {
++        let emitted = if gx > first_group && gx <= 65535 { (gx - first_group).min(cap) } else { 0 };
++        if gx > 65535 {
++            words.0[4] = words.0[4].wrapping_add(1);
++        } else if gx > first_group {
++            cut(words, gx - first_group, cap);
++        }
++        emitted
++    }
++
++    /// The many-record prep (`PREP_SOURCE`'s loop): what it draws, and what it adds.
++    fn many(words: &mut Words, records: &[u32], first_group: u32, cap: u32) -> u32 {
++        let (mut emitted, mut skip, mut over) = (0u32, first_group, 0u32);
++        for &gx in records {
++            if emitted >= cap {
++                break;
++            }
++            if gx > 65535 {
++                over += 1;
++            }
++            if gx == 0 || gx > 65535 {
++                continue;
++            }
++            let start = skip.min(gx);
++            skip -= start;
++            emitted += (gx - start).min(cap - emitted);
++        }
++        if emitted >= cap {
++            let mut asked = 0u32;
++            over = 0;
++            for &gx in records {
++                if gx > 65535 {
++                    over += 1;
++                } else {
++                    asked += gx;
++                }
++            }
++            asked -= first_group.min(asked);
++            cut(words, asked, cap);
++        }
++        words.0[4] = words.0[4].wrapping_add(over);
++        emitted
++    }
++
++    #[test]
++    fn a_draw_that_fits_adds_nothing_and_one_cut_adds_what_was_not_drawn() {
++        for cap in [1u32, 117, 630, 4096] {
++            for gx in [0u32, 1, cap - 1, cap, cap + 1, 2 * cap, 2 * cap + 1, 9 * cap, 65535] {
++                let mut words = Words::ZERO;
++                let drawn = single(&mut words, gx, 0, cap);
++                let gained = Counts::between(&Words::ZERO, &words);
++                assert_eq!(u64::from(drawn) + gained.lost, u64::from(gx), "cap {cap}, gx {gx}");
++                assert_eq!(gained.draws, u64::from(gx > cap));
++                assert_eq!(gained.bins.iter().sum::<u64>(), gained.draws);
++                assert_eq!(gained.over, 0);
++            }
++        }
++    }
++
++    #[test]
++    fn the_bins_say_how_many_caps_a_draw_asked_for() {
++        let mut words = Words::ZERO;
++        for asked in [201u32, 400, 401, 800, 801, 1600, 1601, 65535] {
++            single(&mut words, asked, 0, 200);
++        }
++        let gained = Counts::between(&Words::ZERO, &words);
++        assert_eq!(gained.bins, [2, 2, 2, 2]);
++        assert_eq!(words.largest(), 65535);
++    }
++
++    #[test]
++    fn records_over_65535_are_counted_apart_and_never_as_cut() {
++        let mut words = Words::ZERO;
++        assert_eq!(single(&mut words, 65536, 0, 100), 0);
++        assert_eq!(single(&mut words, u32::MAX, 0, 100), 0);
++        let gained = Counts::between(&Words::ZERO, &words);
++        assert_eq!((gained.over, gained.draws, gained.lost), (2, 0, 0));
++    }
++
++    #[test]
++    fn many_records_count_every_group_past_the_cap_once() {
++        let cases: [(&[u32], u32); 6] = [
++            (&[10, 20, 30], 100),
++            (&[60, 60], 100),
++            (&[60, 70000, 60, 0, 30], 100),
++            (&[100], 100),
++            (&[100, 1], 100),
++            (&[4096, 4096, 4096, 65535], 4096),
++        ];
++        for (records, cap) in cases {
++            for first_group in [0u32, 5, 150] {
++                let mut words = Words::ZERO;
++                let drawn = many(&mut words, records, first_group, cap);
++                let gained = Counts::between(&Words::ZERO, &words);
++                let valid: u64 = records.iter().filter(|&&gx| gx <= 65535).map(|&gx| u64::from(gx)).sum();
++                let asked = valid.saturating_sub(u64::from(first_group));
++                assert_eq!(u64::from(drawn) + gained.lost, asked, "{records:?} cap {cap} first {first_group}");
++                assert_eq!(gained.over, records.iter().filter(|&&gx| gx > 65535).count() as u64);
++                assert_eq!(gained.draws, u64::from(asked > u64::from(cap)));
++            }
++        }
++    }
++
++    #[test]
++    fn the_groups_carry_past_32_bits_and_every_word_wraps_between_two_readings() {
++        let mut before = Words::ZERO;
++        before.0 = [u32::MAX - 10, 0, u32::MAX, 7, u32::MAX - 1, 0, 0, 0, u32::MAX];
++        let mut now = before;
++        cut(&mut now, 4096 + 50, 4096);
++        now.0[4] = now.0[4].wrapping_add(3);
++        let gained = Counts::between(&before, &now);
++        assert_eq!(now.0[1], 1, "the carry");
++        assert_eq!((gained.lost, gained.draws, gained.over), (50, 1, 3));
++        assert_eq!(gained.bins, [1, 0, 0, 0]);
++        let mut total = Counts::ZERO;
++        total.add(&gained);
++        total.add(&gained);
++        assert_eq!((total.lost, total.draws, total.over, total.bins), (100, 2, 6, [2, 0, 0, 0]));
++    }
++
++    #[test]
++    fn the_hlsl_uses_the_words_in_their_order() {
++        let hlsl = cut_hlsl!();
++        for (at, call) in [
++            (0, "InterlockedAdd(0, lost, before)"),
++            (4, "InterlockedAdd(4, 1u)"),
++            (8, "InterlockedAdd(8, 1u)"),
++            (12, "InterlockedMax(12, asked)"),
++            (20, "InterlockedAdd(20u + bin * 4u, 1u)"),
++        ] {
++            assert!(hlsl.contains(call), "byte {at}: {call}");
++        }
++        assert_eq!(READ_BYTES, 36);
++        assert!(READ_BYTES <= SINK && SINK + READ_BYTES <= BYTES);
++    }
++
++    #[test]
++    fn the_lines_say_the_stretch_and_the_run() {
++        let stretch = Counts { lost: 1234, draws: 5, over: 2, bins: [1, 2, 1, 1] };
++        let total = Counts { lost: 9999, draws: 40, over: 3, bins: [10, 20, 5, 5] };
++        let line = minute_line(&stretch, 61, &total, 8000);
++        assert!(line.contains("groups past the cap 1234 (draws cut 5) in the last 61 s"), "{line}");
++        assert!(line.contains("up to 2x 1, up to 4x 2, up to 8x 1, more 1"), "{line}");
++        assert!(line.contains("records over 65,535 groups skipped 2"), "{line}");
++        assert!(line.contains("since the start: groups past the cap 9999 (draws cut 40), the most one draw asked 8000 groups"), "{line}");
++        assert!(start_line(true).contains("LARP_MESH_INDIRECT_SPLIT=1"));
++        assert!(!start_line(false).contains("SPLIT"));
++        assert_eq!(figures(&total, 8000).map(|(_, v)| v), [9999, 40, 8000, 3]);
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 44cd3de..8a82ef2 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -4814,6 +4814,9 @@ struct Deferred {
+     /// F7 (f718e live, `LARP_F7_MESH_LIVE`): the compacted mesh items'
+     /// headers the list copied, landed once it has run.
+     f7_mesh_live: Vec<crate::mesh_emu::LiveBack>,
++    /// F7 (f7.57 mesh cut): the copy of the mesh prep programs' counts the list recorded,
++    /// read once it has run.
++    f7_mesh_cut: Vec<crate::f7meshcut::Back>,
+     /// Whether the indirect-work budget is zeroed for this recording (a
+     /// step on the CPU, or in the list for the card's copy).
+     budget_zeroed: bool,
+@@ -4848,6 +4851,9 @@ struct Deferred {
+     mesh_emu_ind_arg: u64,
+     mesh_emu_map_srv: u64,
+     mesh_emu_compact_read: u64,
++    /// F7 (f7.57 mesh cut): whether the prep programs' counts (`crate::f7meshcut`) are left in
++    /// `UNORDERED_ACCESS` on this command list; back to `COMMON` with the slots at its close.
++    mesh_emu_cut: bool,
+     mesh_emu_batch: Vec<crate::mesh_emu::PendingMeshDraw>,
+     mesh_emu_batch_mask: u64,
+     mesh_emu_om_tail: Vec<crate::mesh_emu::OmChange>,
+@@ -4934,6 +4940,7 @@ impl Deferred {
+             f7_fsr_guard,
+             f7_colour_census,
+             f7_mesh_live,
++            f7_mesh_cut,
+             budget_zeroed,
+             indirect_used,
+             open_uses,
+@@ -4947,6 +4954,7 @@ impl Deferred {
+             mesh_emu_ind_arg,
+             mesh_emu_map_srv,
+             mesh_emu_compact_read,
++            mesh_emu_cut,
+             mesh_emu_batch,
+             mesh_emu_batch_mask,
+             mesh_emu_om_tail,
+@@ -4973,6 +4981,7 @@ impl Deferred {
+         f7_fsr_guard.reuse();
+         f7_colour_census.reuse();
+         f7_mesh_live.reuse();
++        f7_mesh_cut.reuse();
+         *budget_zeroed = false;
+         *indirect_used = 0;
+         open_uses.reuse();
+@@ -4986,6 +4995,7 @@ impl Deferred {
+         *mesh_emu_ind_arg = 0;
+         *mesh_emu_map_srv = 0;
+         *mesh_emu_compact_read = 0;
++        *mesh_emu_cut = false;
+         mesh_emu_batch.clear();
+         *mesh_emu_batch_mask = 0;
+         mesh_emu_om_tail.clear();
+@@ -7853,6 +7863,11 @@ fn read_backs(list: &HostList) {
+     if !f7_mesh_live.is_empty() {
+         crate::mesh_emu::live_landed(f7_mesh_live);
+     }
++    // F7 (f7.57 mesh cut): the mesh prep programs' counts.
++    let f7_mesh_cut = std::mem::take(&mut list.deferred().f7_mesh_cut);
++    if !f7_mesh_cut.is_empty() {
++        crate::f7meshcut::landed(f7_mesh_cut);
++    }
+     for (buffer, at, [row, rows, pitch]) in &list.deferred().backs {
+         let mut data = std::ptr::null_mut();
+         // SAFETY: a read-back buffer of ours, written by the list that has
+@@ -13055,30 +13070,46 @@ impl HostList {
+         }
+     }
+ 
++    /// F7 (f7.57 mesh cut): the current D3D12 state of the prep programs' counts on this list
++    /// (`COMMON` on first use, else `UNORDERED_ACCESS`), marked `UNORDERED_ACCESS`.
++    pub(crate) fn mesh_emu_take_cut(&self) -> D3D12_RESOURCE_STATES {
++        let mut d = self.deferred();
++        if std::mem::replace(&mut d.mesh_emu_cut, true) {
++            D3D12_RESOURCE_STATE_UNORDERED_ACCESS
++        } else {
++            D3D12_RESOURCE_STATE_COMMON
++        }
++    }
++
+     /// Transitions all `mesh_emu` buffers touched by this recording back to
+     /// `COMMON` in a single batched `ResourceBarrier` call at list close.
+     fn mesh_emu_common(&self) {
+-        let (out_mask, ind_mask, map_mask, compact_mask) = {
++        let (out_mask, ind_mask, map_mask, compact_mask, cut) = {
+             let mut d = self.deferred();
+             let masks = (
+                 d.mesh_emu_out_srv,
+                 d.mesh_emu_ind_arg,
+                 d.mesh_emu_map_srv,
+                 d.mesh_emu_compact_read,
++                d.mesh_emu_cut,
+             );
+             d.mesh_emu_out_srv = 0;
+             d.mesh_emu_ind_arg = 0;
+             d.mesh_emu_map_srv = 0;
+             d.mesh_emu_compact_read = 0;
++            d.mesh_emu_cut = false;
+             masks
+         };
+-        if (out_mask | ind_mask | map_mask | compact_mask) == 0 {
++        if (out_mask | ind_mask | map_mask | compact_mask) == 0 && !cut {
+             return;
+         }
+         let Some(bufs) = crate::mesh_emu::buffers() else {
+             return;
+         };
+         let mut barriers = Vec::new();
++        if cut {
++            barriers.push((&bufs.cut, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COMMON));
++        }
+         for i in 0..bufs.slot_count() {
+             let bit = 1u64 << i;
+             let slot = bufs.slot(i);
+@@ -14234,6 +14265,11 @@ impl HostList {
+     pub(crate) fn defer_f7_mesh_live(&self, back: crate::mesh_emu::LiveBack) {
+         self.deferred().f7_mesh_live.push(back);
+     }
++    /// F7 (f7.57 mesh cut): the mesh prep programs' counts copied into the list, read once it
++    /// has run (`read_backs`); let go with the list's reset if it never ran.
++    pub(crate) fn defer_f7_mesh_cut(&self, back: crate::f7meshcut::Back) {
++        self.deferred().f7_mesh_cut.push(back);
++    }
+ 
+     #[cfg(test)]
+     pub(crate) fn land_readbacks_for_test(&self) {
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 7e71923..53c0fb1 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -108,6 +108,8 @@ mod f7digest;
+ mod f7who;
+ /// F7: emulated mesh draws with only their live triangles, in order, by variable.
+ mod f7mesh;
++/// F7: indirect mesh draws' groups past one chunk's cap, counted (logging only).
++mod f7meshcut;
+ /// F7: indirect dispatches whose records count threads, by variable.
+ mod f7threads;
+ /// F7 (f7.31 thread CPU): once a minute, the busiest threads' CPU time per frame.
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 7f97546..4ffbba9 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -31,6 +31,7 @@ static STAT_GLOBAL_BARRIERS: AtomicU64 = AtomicU64::new(0);
+ 
+ /// Logs per-frame mesh emulation breakdown alongside `host.rs`'s 5s FPS summary.
+ pub(crate) fn report(frames: f64) {
++    crate::f7meshcut::tick(); // F7 (f7.57 mesh cut): a reading is due
+     if frames <= 0.0 {
+         return;
+     }
+@@ -929,6 +930,11 @@ pub(crate) struct Buffers {
+     #[allow(dead_code)]
+     dummy_srv: ID3D12Resource,
+     pub(crate) dummy_srv_va: u64,
++    /// F7 (f7.57 mesh cut): the counts the prep programs add to (`crate::f7meshcut`), tracked on a
++    /// list as its ring slots are (`HostList::mesh_emu_take_cut`); [`Buffers::cut_at`] says where a
++    /// prep dispatch binds them.
++    pub(crate) cut: ID3D12Resource,
++    cut_va: u64,
+     pub(crate) dispatch_sig: ID3D12CommandSignature,
+     pub(crate) draw_sig: ID3D12CommandSignature,
+     pub(crate) draw_indexed_sig: ID3D12CommandSignature,
+@@ -946,6 +952,12 @@ impl Buffers {
+         &self.slots[i]
+     }
+ 
++    /// F7 (f7.57 mesh cut): where a prep dispatch binds the counts: the counts read back, or,
++    /// for a chunk of a draw `LARP_MESH_INDIRECT_SPLIT=1` splits (`split`), the part never read.
++    pub(crate) fn cut_at(&self, split: bool) -> u64 {
++        if split { self.cut_va + crate::f7meshcut::pure::SINK } else { self.cut_va }
++    }
++
+     pub(crate) fn slot_count(&self) -> usize {
+         self.slots.len()
+     }
+@@ -1499,12 +1511,16 @@ pub(crate) fn flush_batch(
+     let mut pre_cs_buf: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING * 2] =
+         [None; RING * 2];
+     let mut n_pre_cs = 0usize;
++    // F7 (f7.57 mesh cut): whether a prep program runs in this batch.
++    let mut preps = false;
+     crate::cardzones::own(list, "mesh emulation prepare");
+ 
+     if use_compact {
+-        let mut to_prep_uav: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING * 2] =
+-            [None; RING * 2];
++        let mut to_prep_uav: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING * 2 + 1] =
++            [None; RING * 2 + 1];
+         let mut n_prep_uav = 0usize;
++        let fast_prep = items.iter().any(|item| item.direct_groups == 0 && !indexed_draw(item));
++        preps = has_compact_prep || fast_prep;
+         for item in items.iter().filter(|item| needs_prep(item) || indexed_draw(item)) {
+             let slot = bufs.slot(item.slot_index);
+             if needs_prep(item) {
+@@ -1531,6 +1547,11 @@ pub(crate) fn flush_batch(
+                 n_prep_uav += 1;
+             }
+         }
++        if preps {
++            // F7 (f7.57 mesh cut): the counts, from COMMON at their first use on the list.
++            to_prep_uav[n_prep_uav] = Some((&bufs.cut, list.mesh_emu_take_cut(), D3D12_RESOURCE_STATE_UNORDERED_ACCESS));
++            n_prep_uav += 1;
++        }
+         transitions_opt(l, &to_prep_uav[..n_prep_uav]);
+         if has_indirect {
+             batch_args_barrier(l, items);
+@@ -1542,6 +1563,7 @@ pub(crate) fn flush_batch(
+                 let (root, pso) = bufs.prep_compact.as_ref().unwrap();
+                 l.SetComputeRootSignature(root);
+                 l.SetPipelineState(pso);
++                l.SetComputeRootUnorderedAccessView(4, bufs.cut_at(false));
+                 for item in items.iter().filter(|item| needs_compact_prep(item)) {
+                     let slot = bufs.slot(item.slot_index);
+                     let consts: [u32; 4] = [
+@@ -1567,10 +1589,11 @@ pub(crate) fn flush_batch(
+             }
+         }
+ 
+-        if items.iter().any(|item| item.direct_groups == 0 && !indexed_draw(item)) {
++        if fast_prep {
+             unsafe {
+                 l.SetComputeRootSignature(&bufs.prep_fast_root);
+                 l.SetPipelineState(&bufs.prep_fast_pso);
++                l.SetComputeRootUnorderedAccessView(3, bufs.cut_at(false));
+                 for item in items.iter().filter(|item| item.direct_groups == 0 && !indexed_draw(item)) {
+                     let slot = bufs.slot(item.slot_index);
+                     let consts = [item.cap, item.max_primitives, item.args_off, 0];
+@@ -1594,9 +1617,10 @@ pub(crate) fn flush_batch(
+             }
+         }
+     } else if has_indirect {
+-        let mut to_ind_uav: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING] =
+-            [None; RING];
++        let mut to_ind_uav: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING + 1] =
++            [None; RING + 1];
+         let mut n_ind_uav = 0usize;
++        preps = true;
+         for item in items {
+             if item.direct_groups != 0 {
+                 continue;
+@@ -1612,6 +1636,9 @@ pub(crate) fn flush_batch(
+                 n_ind_uav += 1;
+             }
+         }
++        // F7 (f7.57 mesh cut): the counts, from COMMON at their first use on the list.
++        to_ind_uav[n_ind_uav] = Some((&bufs.cut, list.mesh_emu_take_cut(), D3D12_RESOURCE_STATE_UNORDERED_ACCESS));
++        n_ind_uav += 1;
+         transitions_opt(l, &to_ind_uav[..n_ind_uav]);
+         // Flush any prior compute UAV writes into the title's indirect args buffer
+         // before PREP_FAST reads `item.args_base` via root SRV (critical on AMD RDNA 1).
+@@ -1620,6 +1647,7 @@ pub(crate) fn flush_batch(
+         unsafe {
+             l.SetComputeRootSignature(&bufs.prep_fast_root);
+             l.SetPipelineState(&bufs.prep_fast_pso);
++            l.SetComputeRootUnorderedAccessView(3, bufs.cut_at(false));
+             for item in items {
+                 if item.direct_groups != 0 {
+                     continue;
+@@ -1672,6 +1700,9 @@ pub(crate) fn flush_batch(
+         }
+     }
+     transitions_opt(l, &pre_cs_buf[..n_pre_cs]);
++    if preps {
++        crate::f7meshcut::read(list, &bufs.cut); // F7 (f7.57 mesh cut): when a reading is due
++    }
+ 
+     // Phase 2: All emulated mesh compute dispatches back-to-back.
+     crate::cardzones::own(list, "mesh emulation compute");
+@@ -2044,14 +2075,15 @@ fn transitions_opt(
+     if items.is_empty() {
+         return;
+     }
+-    let mut stack: [std::mem::MaybeUninit<D3D12_RESOURCE_BARRIER>; RING * 2] =
+-        [const { std::mem::MaybeUninit::uninit() }; RING * 2];
++    // F7 (f7.57 mesh cut): one more, for the counts of the prep programs (`to_prep_uav`).
++    let mut stack: [std::mem::MaybeUninit<D3D12_RESOURCE_BARRIER>; RING * 2 + 1] =
++        [const { std::mem::MaybeUninit::uninit() }; RING * 2 + 1];
+     let mut count = 0usize;
+     for entry in items {
+         let Some((res, before, after)) = *entry else {
+             continue;
+         };
+-        if before == after || count >= RING * 2 {
++        if before == after || count >= stack.len() {
+             continue;
+         }
+         stack[count].write(D3D12_RESOURCE_BARRIER {
+@@ -2202,7 +2234,7 @@ pub(crate) fn transition(
+ /// optional count buffer) into a single `Dispatch(emitted, 1, 1)` +
+ /// `DrawInstanced(emitted * max_primitives * 3, 1, 0, 0)` pair, while filling
+ /// `slot_map[slot]` with each group's original `SV_GroupID.x`.
+-const PREP_SOURCE: &str = r#"
++const PREP_SOURCE: &str = concat!(r#"
+ cbuffer PrepArgs : register(b0) {
+     uint max_cmds;
+     uint stride_bytes;
+@@ -2218,7 +2250,8 @@ ByteAddressBuffer args_buf  : register(t0);
+ ByteAddressBuffer count_buf : register(t1);
+ RWByteAddressBuffer out_ind : register(u0);
+ RWByteAddressBuffer slot_map: register(u1);
+-
++RWByteAddressBuffer cut     : register(u2);
++"#, crate::f7meshcut::pure::cut_hlsl!(), r#"
+ [numthreads(1, 1, 1)]
+ void main() {
+     // Fast path for single-record indirect mesh dispatches without a count
+@@ -2228,6 +2261,8 @@ void main() {
+         uint gx = 0;
+         if (has_count_buf == 0u || count_buf.Load(count_offset) != 0u) gx = args_buf.Load(args_offset);
+         uint emitted = (gx > first_group && gx <= 65535u) ? min(gx - first_group, group_cap) : 0u;
++        if (gx > 65535u) cut.InterlockedAdd(16, 1u);
++        else if (gx > first_group) f7_cut(gx - first_group, group_cap);
+         out_ind.Store3(0, uint3(emitted, 1, 1));
+         out_ind.Store4(16, uint4(emitted * max_primitives * 3, 1, 0, 0));
+         out_ind.Store(32, 0u);
+@@ -2240,11 +2275,13 @@ void main() {
+     }
+     uint emitted = 0;
+     uint skip = first_group;
++    uint over = 0;
+     for (uint i = 0; i < num_cmds && emitted < group_cap; ++i) {
+         uint base = args_offset + i * stride_bytes;
+         // The console supplies only X for indirect mesh dispatches; unfilled
+         // slots can hold X > 65535 (see indirect.rs).
+         uint gx = args_buf.Load(base);
++        if (gx > 65535u) over++;
+         if (gx == 0 || gx > 65535u) continue;
+         uint start = min(skip, gx);
+         skip -= start;
+@@ -2253,17 +2290,30 @@ void main() {
+             emitted++;
+         }
+     }
++    // F7 (f7.57 mesh cut): the loop stopped at the cap; what the records ask for in all.
++    if (emitted >= group_cap) {
++        uint asked = 0;
++        over = 0;
++        for (uint j = 0; j < num_cmds; ++j) {
++            uint rx = args_buf.Load(args_offset + j * stride_bytes);
++            if (rx > 65535u) over++;
++            else asked += rx;
++        }
++        asked -= min(first_group, asked);
++        f7_cut(asked, group_cap);
++    }
++    if (over != 0u) cut.InterlockedAdd(16, over);
+     out_ind.Store3(0, uint3(emitted, 1, 1));
+     out_ind.Store4(16, uint4(emitted * max_primitives * 3, 1, 0, 0));
+     out_ind.Store(32, 0u);
+ }
+-"#;
++"#);
+ 
+ /// Minimal compute shader for single-record indirect mesh dispatches without a
+ /// count buffer (`safe_max == 1 && counter.is_none()`). Does NOT bind
+ /// `count_buf` or `slot_map`, avoiding any implicit state promotion of
+ /// `slot.slot_map` and cutting root-binding overhead.
+-const PREP_FAST_SOURCE: &str = r#"
++const PREP_FAST_SOURCE: &str = concat!(r#"
+ cbuffer PrepFastArgs : register(b0) {
+     uint group_cap;
+     uint max_primitives;
+@@ -2273,20 +2323,23 @@ cbuffer PrepFastArgs : register(b0) {
+ 
+ ByteAddressBuffer args_buf  : register(t0);
+ RWByteAddressBuffer out_ind : register(u0);
+-
++RWByteAddressBuffer cut     : register(u1);
++"#, crate::f7meshcut::pure::cut_hlsl!(), r#"
+ [numthreads(1, 1, 1)]
+ void main() {
+     uint gx = args_buf.Load(args_offset);
+     uint emitted = (gx > first_group && gx <= 65535u) ? min(gx - first_group, group_cap) : 0u;
++    if (gx > 65535u) cut.InterlockedAdd(16, 1u);
++    else if (gx > first_group) f7_cut(gx - first_group, group_cap);
+     out_ind.Store3(0, uint3(emitted, 1, 1));
+     out_ind.Store4(16, uint4(emitted * max_primitives * 3, 1, 0, 0));
+     out_ind.Store(32, 0u);
+ }
+-"#;
++"#);
+ 
+ /// Phase-1 setup shader for compacted batched mesh draws (handles both indirect
+ /// and direct draws in a single PSO bind).
+-const PREP_COMPACT_SOURCE: &str = r#"
++const PREP_COMPACT_SOURCE: &str = concat!(r#"
+ cbuffer PrepCompactArgs : register(b0) {
+     uint group_cap;
+     uint max_primitives;
+@@ -2297,13 +2350,16 @@ cbuffer PrepCompactArgs : register(b0) {
+ ByteAddressBuffer args_buf   : register(t0);
+ RWByteAddressBuffer out_ind  : register(u0);
+ RWByteAddressBuffer out_comp : register(u1);
+-
++RWByteAddressBuffer cut      : register(u2);
++"#, crate::f7meshcut::pure::cut_hlsl!(), r#"
+ [numthreads(1, 1, 1)]
+ void main() {
+     uint emitted = direct_groups;
+     if (emitted == 0u) {
+         uint gx = args_buf.Load(args_offset);
+         emitted = (gx > 0u && gx <= 65535u) ? min(gx, group_cap) : 0u;
++        if (gx > 65535u) cut.InterlockedAdd(16, 1u);
++        else f7_cut(gx, group_cap);
+         uint total_prims = emitted * max_primitives;
+         uint compact_groups = (total_prims + 127u) >> 7;
+         out_ind.Store3(0, uint3(emitted, 1, 1));
+@@ -2317,7 +2373,7 @@ void main() {
+         out_comp.Store3(16, uint3(0, total_prims, 0));
+     }
+ }
+-"#;
++"#);
+ 
+ /// Phase-2.5 GPU stream compaction shader: scans `mesh_out` packed primitive
+ /// index words (bit 31 = culled), performs a 128-thread groupshared prefix sum
+@@ -2577,6 +2633,13 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+         pipeline
+     } else { None };
+     let (dummy_srv, dummy_srv_va) = create_dummy_srv(&h.device)?;
++    // F7 (f7.57 mesh cut): committed, so zeroed; COMMON.
++    let Some(cut) = h.uav_buffer_now(crate::f7meshcut::pure::BYTES) else {
++        tracing::warn!("mesh emulation: the buffer of the groups past the cap could not be made; mesh emulation is off");
++        return None;
++    };
++    // SAFETY: a live buffer.
++    let cut_va = unsafe { cut.GetGPUVirtualAddress() };
+     let dispatch_sig = create_command_signature(&h.device, D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH, 12)?;
+     let draw_sig = create_command_signature(&h.device, D3D12_INDIRECT_ARGUMENT_TYPE_DRAW, 16)?;
+     let draw_indexed_sig = create_command_signature(&h.device, D3D12_INDIRECT_ARGUMENT_TYPE_DRAW_INDEXED, 20)?;
+@@ -2602,6 +2665,7 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+         "mesh emulation runtime buffers ready"
+     );
+     f7_start_lines(f7.as_ref(), output_bytes, slots.len());
++    crate::f7meshcut::start(split_indirect_asked());
+ 
+     Some(Buffers {
+         slots,
+@@ -2618,6 +2682,8 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+         f7,
+         dummy_srv,
+         dummy_srv_va,
++        cut,
++        cut_va,
+         dispatch_sig,
+         draw_sig,
+         draw_indexed_sig,
+@@ -2703,6 +2769,17 @@ fn create_prep_fast_pipeline(
+             },
+             ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
+         },
++        // F7 (f7.57 mesh cut): the counts (`cut`, u1), parameter 3.
++        D3D12_ROOT_PARAMETER {
++            ParameterType: D3D12_ROOT_PARAMETER_TYPE_UAV,
++            Anonymous: D3D12_ROOT_PARAMETER_0 {
++                Descriptor: D3D12_ROOT_DESCRIPTOR {
++                    ShaderRegister: 1,
++                    RegisterSpace: 0,
++                },
++            },
++            ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
++        },
+     ];
+     let root_desc = D3D12_ROOT_SIGNATURE_DESC {
+         NumParameters: params.len() as u32,
+@@ -2805,6 +2882,17 @@ fn create_prep_compact_pipeline(
+             },
+             ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
+         },
++        // F7 (f7.57 mesh cut): the counts (`cut`, u2), parameter 4.
++        D3D12_ROOT_PARAMETER {
++            ParameterType: D3D12_ROOT_PARAMETER_TYPE_UAV,
++            Anonymous: D3D12_ROOT_PARAMETER_0 {
++                Descriptor: D3D12_ROOT_DESCRIPTOR {
++                    ShaderRegister: 2,
++                    RegisterSpace: 0,
++                },
++            },
++            ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
++        },
+     ];
+     let root_desc = D3D12_ROOT_SIGNATURE_DESC {
+         NumParameters: params.len() as u32,
+@@ -3027,6 +3115,17 @@ fn create_prep_pipeline(
+             },
+             ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
+         },
++        // F7 (f7.57 mesh cut): the counts (`cut`, u2), parameter 5.
++        D3D12_ROOT_PARAMETER {
++            ParameterType: D3D12_ROOT_PARAMETER_TYPE_UAV,
++            Anonymous: D3D12_ROOT_PARAMETER_0 {
++                Descriptor: D3D12_ROOT_DESCRIPTOR {
++                    ShaderRegister: 2,
++                    RegisterSpace: 0,
++                },
++            },
++            ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
++        },
+     ];
+ 
+     let root_desc = D3D12_ROOT_SIGNATURE_DESC {
+@@ -3546,7 +3645,10 @@ void main(uint3 group : SV_GroupID, uint3 lane : SV_GroupThreadID) {
+                         list.SetComputeRootShaderResourceView(1, args_va);
+                         list.SetComputeRootUnorderedAccessView(2, slot.indirect_va);
+                         list.SetComputeRootUnorderedAccessView(3, slot.compact_va);
++                        list.SetComputeRootUnorderedAccessView(4, bufs.cut_at(false));
++                        transition(&list, &bufs.cut, D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+                         list.Dispatch(1, 1, 1);
++                        transition(&list, &bufs.cut, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COMMON);
+                     }
+                     transition(&list, &slot.indirect, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT);
+                     if scoped_barriers_enabled() {
+@@ -3602,7 +3704,10 @@ void main(uint3 group : SV_GroupID, uint3 lane : SV_GroupThreadID) {
+                         list.SetComputeRootShaderResourceView(2, args_va);
+                         list.SetComputeRootUnorderedAccessView(3, slot.indirect_va);
+                         list.SetComputeRootUnorderedAccessView(4, slot.slot_map_va);
++                        list.SetComputeRootUnorderedAccessView(5, bufs.cut_at(false));
++                        transition(&list, &bufs.cut, D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+                         list.Dispatch(1, 1, 1);
++                        transition(&list, &bufs.cut, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COMMON);
+                         transition(&list, &slot.slot_map, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COMMON);
+                     } else {
+                         let c = [5u32, emu.max_primitives, 0, 0];
+@@ -3611,7 +3716,10 @@ void main(uint3 group : SV_GroupID, uint3 lane : SV_GroupThreadID) {
+                         list.SetComputeRoot32BitConstants(0, 4, c.as_ptr().cast(), 0);
+                         list.SetComputeRootShaderResourceView(1, args_va);
+                         list.SetComputeRootUnorderedAccessView(2, slot.indirect_va);
++                        list.SetComputeRootUnorderedAccessView(3, bufs.cut_at(false));
++                        transition(&list, &bufs.cut, D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+                         list.Dispatch(1, 1, 1);
++                        transition(&list, &bufs.cut, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COMMON);
+                     }
+                 }
+                 transition(&list, &slot.indirect, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT);
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 5599db4..3b889f5 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -551,6 +551,11 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::f7bindva::figures() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.57 mesh cut): indirect mesh draws cut at a chunk's cap, and the groups not drawn,
++    // since the start (none before the first reading).
++    for (name, count) in crate::f7meshcut::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
+     // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
+     // process's commit above), and the two figures of streamed memory that
+-- 
+2.43.0
+
