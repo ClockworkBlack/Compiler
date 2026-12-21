@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T01:34Z",
+ "updated": "2026-12-21T01:40Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1263,15 +1263,35 @@
    "status": "open",
    "owner": "owner",
    "order": 6,
-   "title": "A colour A/B on the store guard's cap (the fps session's PMO14): the colour profile with 65504 in place of 256 on the guard's entries for the sun or moon disc and the forward-lit draw (4eb407bd8e8d0223), nothing else changed; a session of its own after the crowd arm, cool start, unplugged, the same spot with the sun in view",
+   "title": "A colour A/B on the store guard's cap (the fps session's PMO14): the colour profile with the forward-lit draw's entry (4eb407bd8e8d0223) at 2048 in place of 256, every other entry and setting unchanged; a session of its own after the crowd arm, cool start, unplugged, the same spot with the sun or lit surfaces in view",
    "evidence": [
     "MRO56",
+    "MRD192",
     "MRO55",
     "MRL111"
    ],
-   "expect": "The disc and the forward-lit surfaces come out brighter and closer to what the exposure assumes; the over-bright texels may grow again (the caps were set to stop the speckle growing): a trade, not a fix. Wrong if the picture does not change. Moot if the marker run names the source of the bright texels and it is fixed there",
-   "next": "Accepted at 01:34 UTC 21 Dec, after the marker run's reading. Open: which entry of the sheet's guard is the disc's (asked of the fps session), and the gpu session's view, as it chose the programs and the cap. The mods session gets the entry once the value is settled.",
-   "updated": "2026-12-21T01:34Z"
+   "expect": "The forward-lit surfaces come out brighter and closer to what the exposure assumes, with the texels over 1,000 and the count at the haze pass's inputs flat from frame to frame: then 2,048 can stay. If the over-1,000 count grows frame on frame, the cap goes back to 256. Wrong if the draw's colour still stops at 256: then the clip comes from elsewhere (the runner's guard start line shows which stores are guarded). Moot if the marker run names the source of the bright texels and it is fixed there",
+   "next": "Settled with the fps and gpu sessions by 01:40 UTC 21 Dec (MRD192): one entry, 2,048; a944b2f732760372, the main lighting pass, keeps 256; the disc's program has no entry to raise. The mods session writes the entry as a draft now and clears the draft flag after the marker run is read; the runner is asked which of the draw's two stores its guard covers.",
+   "updated": "2026-12-21T01:40Z"
+  },
+  {
+   "id": "speckle.atomic-guard",
+   "kind": "build",
+   "status": "open",
+   "owner": "runner",
+   "title": "Runner f7.55, prepared and held, not pushed or built: LARP_F7_ATOMIC_GUARD, a run-time switch that makes a 32-bit image atomic do nothing where the view bound is not a 32-bit one-channel format, with a line naming the heap index used and what the heap held there; plus the held LARP_F7_MATH_LIST. One translator change, so one full warm-up",
+   "switch": {
+    "name": "LARP_F7_ATOMIC_GUARD",
+    "value": "record | skip",
+    "build": "f7.55 (held)"
+   },
+   "evidence": [
+    "MRD193",
+    "MRD190"
+   ],
+   "expect": "If the alpha pre-pass's atomics land on a two-channel float view, the guard's lines name the pair and the texture's values stop being integer-like; whether the picture changes depends on who reads that texture. With the switch unset the picture is as on f7.54; a difference there is a fault of the new translation, and f7.54 is the fallback",
+   "next": "Gets its slot only if f7.54's colour session (speckle.run-resolve-count) shows the mismatched texture is the velocity pass's input or feeds the temporal resolve or the haze. Until then nothing is pushed; its release no longer depends on timing once the label has left the workflow file (MRD191).",
+   "updated": "2026-12-21T01:40Z"
   }
  ]
 }
