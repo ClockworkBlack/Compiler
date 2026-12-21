@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T19:06Z",
+ "updated": "2026-12-21T19:35Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1284,22 +1284,22 @@
   {
    "id": "speckle.fix8-nobatch",
    "kind": "run",
-   "status": "testing",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
-   "title": "Fix try 8: fix try 7 plus LARP_MESH_EMU_BATCH=0 (one emulated mesh draw at a time; compaction and direct memory off); checked and with the owner since 21 Dec about 19:05 UTC (MRD306)",
+   "title": "Fix try 8: fix try 7 plus LARP_MESH_EMU_BATCH=0; ran 21 Dec 19:14 UTC as set: wrong shapes on 3 of 18 pictures, under 1 fps on a hot phone, ended on a 30 s GPU wait (MRD307)",
    "evidence": [
-    "MRD304",
     "MRD305",
-    "MRD306"
+    "MRD306",
+    "MRD307"
    ],
    "expect": "The runner about 45 %: fans of spikes, flat surfaces and blank walls go; 1.5 to 2.5 fps; the first start re-describes the pipelines once. The dots on hair and back stay. Wrong shapes still on single frames clears the stand-in's own order and makes the next step a build",
-   "next": "Wait for the owner's run and a video at the window. In the log first: batching and compaction off, direct memory off"
+   "next": "None as a setting: by the runner's rule the next step is a build"
   },
   {
    "id": "speckle.fix6-nocompact",
    "kind": "run",
-   "status": "ready",
+   "status": "out",
    "owner": "owner",
    "order": 2,
    "title": "Fix try 7: fix try 6 with the mesh compaction off (direct memory stays off), runtime-only; checked and with the owner since 21 Dec about 19:00 UTC (MRD305)",
@@ -1309,7 +1309,7 @@
     "MRD305"
    ],
    "expect": "The runner about 40 %, the GPU session about 45 %: the fans of spikes and flat surfaces go, the frame rate falls to about 2 fps; the dots on hair and back stay. Wrong shapes still on about one frame in four clears compaction",
-   "next": "Second on the owner's list; run only if the owner has not gone straight to fix try 8, which covers it"
+   "next": "Not run; fix try 8 covered it and failed"
   },
   {
    "id": "speckle.geometry-per-frame",
@@ -1320,16 +1320,16 @@
    "title": "The mesh drawn at one place changes from frame to frame (the owner's video of 21 Dec): which data is wrong, and which one lever cures it (MRO78)",
    "evidence": [
     "MRD297",
-    "MRD298",
-    "MRD299",
     "MRD300",
     "MRD302",
     "MRD304",
+    "MRD305",
+    "MRD307",
     "MRL144",
     "MRO78"
    ],
-   "expect": "Open again: with direct memory off (MRD304) wrong shapes still fill single frames, so late in-place reads are not the cause. Left: the mesh stand-in's compaction (on in every run), the culls' lists and indirect arguments on the card, or the order of the card's jobs",
-   "next": "The runner names the next single lever; fix try 7 (compaction off) is on the owner's list"
+   "expect": "Open: direct memory off, compaction off and one draw at a time all leave wrong shapes on single frames (MRD304, MRD307). Left: the title's cull lists and indirect arguments as the card sees them, or the driver's order between a compute write and the draw that reads it",
+   "next": "A build from the runner or a driver from this session, as one fix try; no owner run until one of them can ship"
   },
   {
    "id": "speckle.fix4b-plainrefl",
