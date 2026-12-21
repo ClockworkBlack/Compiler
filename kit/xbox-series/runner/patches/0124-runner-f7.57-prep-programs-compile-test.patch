@@ -1,0 +1,37 @@
+From 358fec6bdfd23f86189c001a909375d5a7ced4c7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 05:15:03 +0000
+Subject: [PATCH] f7.57: a test compiles the mesh emulation's three prep
+ programs on the build machine (D3DCompile, cs_5_1, no device), as they now
+ carry the counter's atomics
+
+---
+ crates/larp-gpu/src/mesh_emu.rs | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 4ffbba9..79950f2 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -3228,6 +3228,18 @@ mod tests {
+     use super::*;
+     use crate::host::host;
+ 
++    /// F7 (f7.57 mesh cut): the three prep programs, which f7.57 gives the counter's atomics,
++    /// compile as the emulation compiles them at the start (D3DCompile, `cs_5_1`, no device),
++    /// so a program the phone could not make is found on the build machine.
++    #[test]
++    fn f757_the_mesh_prep_programs_compile() {
++        for (name, source) in [("prep", PREP_SOURCE), ("prep_fast", PREP_FAST_SOURCE), ("prep_compact", PREP_COMPACT_SOURCE)] {
++            let code = crate::host::compile(source, s!("main"), s!("cs_5_1"))
++                .unwrap_or_else(|e| panic!("the mesh emulation's {name} program does not compile: {e}"));
++            assert!(!code.is_empty(), "the mesh emulation's {name} program compiled to nothing");
++        }
++    }
++
+     #[test]
+     fn mesh_root_binding_comparison_requires_exact_match() {
+         let mut a = ResolvedStage { user_data: Some((0, InlineList::with_zeros(2))), views: InlineList::new() };
+-- 
+2.43.0
+
