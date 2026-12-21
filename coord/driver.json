@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T21:53Z",
+ "updated": "2026-12-21T21:55Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1287,16 +1287,17 @@
    "status": "lead",
    "owner": "runner",
    "order": 1,
-   "title": "Fix try 10 (not built): the mesh stand-in leaves a group's vertex records as they were, so a triangle with a corner at an unwritten vertex draws the slot's old contents (the fan, the foreign shape); guard in runner f7.59: infinite positions pre-written and dropped by the position guard, the draw's group count tied to the shaded count, and a count line (MRD315)",
+   "title": "Fix try 10 (being built): runner f7.59 = f7.58 plus LARP_F7_MESH_UNWRITTEN (on: every vertex position of a batch's output is marked before the batch runs, and the compaction's own check drops a triangle with an unwritten corner), LARP_F7_MESH_ORDER (on) and a count line; runtime-only, no warm-up, driver unchanged (MRD315, MRD316)",
    "evidence": [
     "MRD305",
     "MRD307",
     "MRD314",
-    "MRD315"
+    "MRD315",
+    "MRD316"
    ],
-   "expect": "The GPU session: the wrong shapes go at about 50 % with the pre-write alone, about 60 % with both parts. The colour cast and the dots stay. A high count with the shapes gone shows the cause in the same run",
-   "next": "Runner: confirm the reading in f7.58's source, say what LARP_MESH_EMU_CLEAR=1 writes, build f7.59 with the guard on by default. Then driver checks the release and the run list before the owner gets them. Driver stays F7passes1",
-   "updated": "2026-12-21T21:53Z"
+   "expect": "The GPU session: the wrong shapes go at about 50 to 60 %. The runner: the streaks from the centre may go and the slabs stay, since whole objects replaced look like wrong input. The colour cast and the dots stay. The count line says whether unwritten vertices are drawn at all",
+   "next": "Runner: push f7.59 and name the tag. Driver: check the release and the run list, then hand both to the owner (cool, unplugged, one minute in the world, then a 30 to 60 s video). Read the count line first, the video second",
+   "updated": "2026-12-21T21:55Z"
   },
   {
    "id": "speckle.f758-piece-rest",
@@ -2209,7 +2210,8 @@
    "evidence": [
     "MRD307",
     "MRD310",
-    "MRD312"
+    "MRD312",
+    "MRD316"
    ],
    "expect": "About 10 % (the runner, from its source, MRD312): indirect mesh draws are covered by the stand-in's own global barrier; the gap is direct-only batches and title barriers scoped to the console's mesh stage",
    "next": "Rides on runner f7.59 together with the stand-in guard (speckle.standin-unwritten-vertices), fix try 10",
