@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T22:57Z",
+ "updated": "2026-12-21T23:05Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2269,6 +2269,19 @@
     "MRD324",
     "MRD325",
     "MRD326"
+   ]
+  },
+  {
+   "id": "speckle.wb-neutral-fallback",
+   "kind": "fix",
+   "status": "lead",
+   "owner": "driver",
+   "order": 4,
+   "title": "Fallback for the cast, built by the pace session and held: a replacement for the grading bake 052a2316a03b9ba1 with the title's white balance switched off (neutral 6,500 K, no tint). Ships only as a compromise: the art's warm and cool grade goes, and a changed replacement folder costs one full warm-manifest rebuild",
+   "next": "Only if the cast still moves after fix try 11. Runner to confirm its loader takes it and whether the store guard applies to a replaced program; then weigh it against the runner's fix try 12 build.",
+   "evidence": [
+    "MRD327",
+    "MRD323"
    ]
   }
  ]
