@@ -1,0 +1,635 @@
+From e13f45fd45d0802a8536fd4df7d56e5f7d034d25 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 08:04:30 +0000
+Subject: [PATCH] tu: a start-up test that prices a barrier's full waits on the
+ GPU at hand (F7 0024)
+
+With TU_F7_WAIT_PROBE=1 the first device a process creates runs a short
+test of its own before the application gets it, and writes the result
+to the memory log. Unset, nothing here runs.
+
+The test times blocks of compute jobs by the GPU's own clock, between
+timestamps that wait for idle: 200 jobs of one group with nothing
+between them, 200 each after a barrier from a compute write to a compute
+read (two full waits: one to invalidate the constant cache, one for the
+stages) and 200 each after a barrier from a compute write to a compute
+write (one); then large jobs (65,536 groups) with and without the read
+barrier. The differences are what a barrier costs a job, the overlap
+lost between jobs included. It runs three times over, after about
+100 ms of load that brings the GPU's clock up. One large job is timed
+first and sets how many large jobs a submit and a block get, so that no
+submit runs long, whatever clock the GPU is at.
+
+Each repetition also takes three stamps of the kind the timeline
+(u_trace) writes (RB_DONE_TS, no wait): before a long job, right after
+it, and after a timestamp that waits. Where the second one falls says
+whether a timeline stamp waits for a compute job in flight, which
+decides whether the gaps in a timeline can be read as a job's time.
+
+Everything goes through the driver's own entry points, as an
+application's calls would; only the three stamps are written to the
+command stream directly, the way tu_trace_record_ts does. The test's
+jobs, waits and command buffers are in the counts of the first "GPU
+waits" line (patch 0021), its program in the shader census, and its
+jobs in the timeline when that is on.
+
+Logs only, and only when asked for.
+---
+ src/freedreno/vulkan/meson.build      |  13 +
+ src/freedreno/vulkan/tu_device.cc     |   2 +
+ src/freedreno/vulkan/tu_device.h      |   6 +
+ src/freedreno/vulkan/tu_f7_probe.cc   | 492 ++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_f7_probe.comp |  21 ++
+ 5 files changed, 534 insertions(+)
+ create mode 100644 src/freedreno/vulkan/tu_f7_probe.cc
+ create mode 100644 src/freedreno/vulkan/tu_f7_probe.comp
+
+diff --git a/src/freedreno/vulkan/meson.build b/src/freedreno/vulkan/meson.build
+index cceb056bac7..39fe236c53b 100644
+--- a/src/freedreno/vulkan/meson.build
++++ b/src/freedreno/vulkan/meson.build
+@@ -58,6 +58,7 @@ libtu_files = files(
+   'tu_pipeline.cc',
+   'tu_sampler.cc',
+   'tu_query_pool.cc',
++  'tu_f7_probe.cc',
+   'tu_queue.cc',
+   'tu_rmv.cc',
+   'tu_shader.cc',
+@@ -93,6 +94,18 @@ libtu_files += custom_target(
+   depfile : 'float64_spv.h.d',
+ )
+ 
++# F7 patch 0024: the wait probe's compute job, compiled from its source here.
++libtu_files += custom_target(
++  'tu_f7_probe_spv.h',
++  input : 'tu_f7_probe.comp',
++  output : 'tu_f7_probe_spv.h',
++  command : [
++    prog_glslang, '-V', '-S', 'comp', '-x', '-o', '@OUTPUT@', '@INPUT@',
++    glslang_quiet, glslang_depfile,
++  ],
++  depfile : 'tu_f7_probe_spv.h.d',
++)
++
+ subdir('bvh')
+ 
+ libtu_includes = [
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 95851ea8b4b..e586ee1209b 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -3585,6 +3585,8 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+ 
+    device->vis_stream_count = 0;
+ 
++   tu_f7_wait_probe(device); /* F7 patch 0024: only when asked for */
++
+    *pDevice = tu_device_to_handle(device);
+    return VK_SUCCESS;
+ 
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 5e953d94eec..cee5e7ed93b 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -856,6 +856,12 @@ tu_f7_mem_report(struct tu_device *dev, bool now);
+ void
+ tu_f7_mem_log(const char *fmt, ...) PRINTFLIKE(1, 2);
+ 
++/* F7 patch 0024: with TU_F7_WAIT_PROBE=1, a short test at device creation of
++ * what the driver's full waits cost on this GPU (tu_f7_probe.cc).
++ */
++void
++tu_f7_wait_probe(struct tu_device *dev);
++
+ /* F7 patch 0019: after how many resets in a row with its kept BO under a
+  * quarter full a command stream gives that BO back (TU_F7_CS_TRIM; 0, the
+  * default, never: only a stream left unused since the reset before does).
+diff --git a/src/freedreno/vulkan/tu_f7_probe.cc b/src/freedreno/vulkan/tu_f7_probe.cc
+new file mode 100644
+index 00000000000..da46dc0f90d
+--- /dev/null
++++ b/src/freedreno/vulkan/tu_f7_probe.cc
+@@ -0,0 +1,492 @@
++/*
++ * F7 kit patch 0024: what one of the driver's full waits costs on the GPU at
++ * hand.
++ *
++ * With TU_F7_WAIT_PROBE=1 the first device a process creates runs a short
++ * test of its own before it is handed to the application: blocks of small and
++ * of large compute jobs, with no barrier between the jobs, with a barrier
++ * from a compute write to a compute read before each (two full waits, see
++ * tu6_emit_flushes) and with a barrier from a compute write to a compute
++ * write (one), each block between two timestamps that wait for idle. The
++ * differences are what a barrier costs a job, lost overlap included.
++ *
++ * It also answers a question about the timeline (u_trace): a stamp of the
++ * kind the timeline writes (RB_DONE_TS, no wait) is taken right after a long
++ * job and compared with the timestamps that wait.
++ *
++ * Everything goes through the driver's own entry points, as an application's
++ * calls would; only the timeline-style stamp is written to the command
++ * stream directly, the way tu_trace_record_ts does. The result is lines in
++ * the memory log. Unset, nothing here runs.
++ *
++ * SPDX-License-Identifier: MIT
++ */
++
++#include "tu_device.h"
++
++#include <inttypes.h>
++
++#include "util/os_misc.h"
++#include "util/os_time.h"
++#include "util/u_atomic.h"
++
++#include "tu_buffer.h"
++#include "tu_cmd_buffer.h"
++#include "tu_cs.h"
++#include "tu_queue.h"
++
++static const uint32_t tu_f7_probe_spv[] = {
++#include "tu_f7_probe_spv.h"
++};
++
++#define F7_PROBE_REPS        3
++#define F7_PROBE_TINY        200   /* jobs of one group in a block */
++#define F7_PROBE_BIG_MAX     16    /* large jobs in a block, at most */
++#define F7_PROBE_WARM_MAX    64    /* large jobs in a submit of the warm-up, at most */
++#define F7_PROBE_WARM_SUBMITS 32   /* submits of the warm-up, at most */
++#define F7_PROBE_BIG_X       1024  /* a large job: 1024 x 64 groups of 64 */
++#define F7_PROBE_BIG_Y       64
++#define F7_PROBE_LONG_Y      128   /* the long job: twice a large one */
++#define F7_PROBE_STAMPS      7     /* waiting timestamps a repetition */
++#define F7_PROBE_EVENTS      3     /* timeline-style stamps a repetition */
++#define F7_PROBE_QUERIES     (2 + F7_PROBE_REPS * F7_PROBE_STAMPS)
++#define F7_PROBE_DATA_SIZE   4096  /* what the shader writes */
++#define F7_PROBE_BUF_SIZE    8192  /* the stamps live behind it */
++
++/* A stamp as the timeline writes it on A7XX and later: no wait, the GPU
++ * writes its always-on counter when the event comes through.
++ */
++static void
++f7_probe_event_stamp(VkCommandBuffer commandBuffer, uint64_t iova)
++{
++   VK_FROM_HANDLE(tu_cmd_buffer, cmd, commandBuffer);
++   struct tu_cs *cs = &cmd->cs;
++
++   tu_cs_emit_pkt7(cs, CP_EVENT_WRITE7, 3);
++   tu_cs_emit(cs, CP_EVENT_WRITE7_0(.event = RB_DONE_TS,
++                                    .write_src = EV_WRITE_ALWAYSON,
++                                    .write_dst = EV_DST_RAM,
++                                    .write_enabled = true).value);
++   tu_cs_emit_qw(cs, iova);
++}
++
++static double
++f7_probe_us(struct tu_device *dev, uint64_t from, uint64_t to)
++{
++   /* The low 32 bits are enough for a test of a second, and all an event
++    * stamp is known to carry.
++    */
++   const uint32_t ticks = (uint32_t) to - (uint32_t) from;
++   return tu_device_ticks_to_ns(dev, ticks) / 1000.0;
++}
++
++void
++tu_f7_wait_probe(struct tu_device *dev)
++{
++   static int ran;
++   const char *opt = os_get_option("TU_F7_WAIT_PROBE");
++
++   if (!opt || atoi(opt) <= 0)
++      return;
++   if (p_atomic_xchg(&ran, 1))
++      return;
++   if (dev->physical_device->info->chip < 7 || dev->queue_count[0] < 1) {
++      tu_f7_mem_log("wait probe: not run (it needs an A7XX or later GPU and "
++                    "a queue of family 0)");
++      return;
++   }
++
++   const struct vk_device_dispatch_table *d = &dev->vk.dispatch_table;
++   VkDevice h = tu_device_to_handle(dev);
++   VkQueue queue = vk_queue_to_handle(&dev->queues[0][0].vk);
++   const int64_t t_start = os_time_get_nano();
++
++   VkBuffer buffer = VK_NULL_HANDLE;
++   VkDeviceMemory memory = VK_NULL_HANDLE;
++   VkDescriptorSetLayout set_layout = VK_NULL_HANDLE;
++   VkPipelineLayout layout = VK_NULL_HANDLE;
++   VkDescriptorPool desc_pool = VK_NULL_HANDLE;
++   VkDescriptorSet set = VK_NULL_HANDLE;
++   VkShaderModule module = VK_NULL_HANDLE;
++   VkPipeline pipeline = VK_NULL_HANDLE;
++   VkQueryPool queries = VK_NULL_HANDLE;
++   VkCommandPool cmd_pool = VK_NULL_HANDLE;
++   VkCommandBuffer cmd = VK_NULL_HANDLE;
++   void *map = NULL;
++   const char *step = "";
++   VkResult result = VK_SUCCESS;
++   /* Each timestamp with its availability word behind it. */
++   uint64_t raw[F7_PROBE_QUERIES * 2] = { 0 };
++   unsigned written = 0;
++   unsigned big = 8, warm = 32; /* used as they are if the first job reads 0 */
++   unsigned warm_jobs = 0, warm_submits = 0;
++   double first_us = 0;
++
++#define F7_STEP(name, call)                                                  \
++   do {                                                                      \
++      step = name;                                                           \
++      result = call;                                                         \
++      if (result != VK_SUCCESS)                                              \
++         goto out;                                                           \
++   } while (0)
++
++   {
++      VkBufferCreateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
++      info.size = F7_PROBE_BUF_SIZE;
++      info.usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
++      info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
++      F7_STEP("buffer", d->CreateBuffer(h, &info, NULL, &buffer));
++   }
++   {
++      VkMemoryRequirements reqs;
++      d->GetBufferMemoryRequirements(h, buffer, &reqs);
++
++      /* Type 0 is always host-visible and coherent in this driver. */
++      VkMemoryAllocateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
++      info.allocationSize = reqs.size;
++      info.memoryTypeIndex = 0;
++      F7_STEP("memory", d->AllocateMemory(h, &info, NULL, &memory));
++      F7_STEP("bind", d->BindBufferMemory(h, buffer, memory, 0));
++      F7_STEP("map", d->MapMemory(h, memory, 0, VK_WHOLE_SIZE, 0, &map));
++      memset(map, 0, F7_PROBE_BUF_SIZE);
++   }
++   {
++      VkDescriptorSetLayoutBinding binding = {};
++      binding.binding = 0;
++      binding.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
++      binding.descriptorCount = 1;
++      binding.stageFlags = VK_SHADER_STAGE_COMPUTE_BIT;
++
++      VkDescriptorSetLayoutCreateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO;
++      info.bindingCount = 1;
++      info.pBindings = &binding;
++      F7_STEP("set layout",
++              d->CreateDescriptorSetLayout(h, &info, NULL, &set_layout));
++   }
++   {
++      VkPipelineLayoutCreateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
++      info.setLayoutCount = 1;
++      info.pSetLayouts = &set_layout;
++      F7_STEP("pipeline layout",
++              d->CreatePipelineLayout(h, &info, NULL, &layout));
++   }
++   {
++      VkDescriptorPoolSize size = {};
++      size.type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
++      size.descriptorCount = 1;
++
++      VkDescriptorPoolCreateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
++      info.maxSets = 1;
++      info.poolSizeCount = 1;
++      info.pPoolSizes = &size;
++      F7_STEP("descriptor pool",
++              d->CreateDescriptorPool(h, &info, NULL, &desc_pool));
++
++      VkDescriptorSetAllocateInfo alloc = {};
++      alloc.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO;
++      alloc.descriptorPool = desc_pool;
++      alloc.descriptorSetCount = 1;
++      alloc.pSetLayouts = &set_layout;
++      F7_STEP("descriptor set", d->AllocateDescriptorSets(h, &alloc, &set));
++
++      VkDescriptorBufferInfo range = {};
++      range.buffer = buffer;
++      range.offset = 0;
++      range.range = F7_PROBE_DATA_SIZE;
++
++      VkWriteDescriptorSet write = {};
++      write.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
++      write.dstSet = set;
++      write.dstBinding = 0;
++      write.descriptorCount = 1;
++      write.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
++      write.pBufferInfo = &range;
++      d->UpdateDescriptorSets(h, 1, &write, 0, NULL);
++   }
++   {
++      VkShaderModuleCreateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
++      info.codeSize = sizeof(tu_f7_probe_spv);
++      info.pCode = tu_f7_probe_spv;
++      F7_STEP("shader module", d->CreateShaderModule(h, &info, NULL, &module));
++   }
++   {
++      VkComputePipelineCreateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO;
++      info.stage.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
++      info.stage.stage = VK_SHADER_STAGE_COMPUTE_BIT;
++      info.stage.module = module;
++      info.stage.pName = "main";
++      info.layout = layout;
++      F7_STEP("pipeline", d->CreateComputePipelines(h, VK_NULL_HANDLE, 1,
++                                                    &info, NULL, &pipeline));
++   }
++   {
++      VkQueryPoolCreateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO;
++      info.queryType = VK_QUERY_TYPE_TIMESTAMP;
++      info.queryCount = F7_PROBE_QUERIES;
++      F7_STEP("query pool", d->CreateQueryPool(h, &info, NULL, &queries));
++      d->ResetQueryPool(h, queries, 0, F7_PROBE_QUERIES);
++   }
++   {
++      VkCommandPoolCreateInfo info = {};
++      info.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
++      info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
++      info.queueFamilyIndex = 0;
++      F7_STEP("command pool", d->CreateCommandPool(h, &info, NULL, &cmd_pool));
++
++      VkCommandBufferAllocateInfo alloc = {};
++      alloc.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
++      alloc.commandPool = cmd_pool;
++      alloc.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
++      alloc.commandBufferCount = 1;
++      F7_STEP("command buffer", d->AllocateCommandBuffers(h, &alloc, &cmd));
++   }
++
++   {
++      VK_FROM_HANDLE(tu_buffer, buf, buffer);
++      const uint64_t events_iova = buf->vk.device_address + F7_PROBE_DATA_SIZE;
++      const VkPipelineStageFlags2 end = VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT;
++
++      VkMemoryBarrier2 to_read = {};
++      to_read.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2;
++      to_read.srcStageMask = VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT;
++      to_read.srcAccessMask = VK_ACCESS_2_SHADER_WRITE_BIT;
++      to_read.dstStageMask = VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT;
++      to_read.dstAccessMask = VK_ACCESS_2_SHADER_READ_BIT;
++
++      VkMemoryBarrier2 to_write = to_read;
++      to_write.dstAccessMask = VK_ACCESS_2_SHADER_WRITE_BIT;
++
++      VkDependencyInfo dep_read = {};
++      dep_read.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
++      dep_read.memoryBarrierCount = 1;
++      dep_read.pMemoryBarriers = &to_read;
++
++      VkDependencyInfo dep_write = dep_read;
++      dep_write.pMemoryBarriers = &to_write;
++
++      VkCommandBufferBeginInfo begin = {};
++      begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
++      begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
++
++      VkCommandBufferSubmitInfo cmd_info = {};
++      cmd_info.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO;
++      cmd_info.commandBuffer = cmd;
++
++      VkSubmitInfo2 submit = {};
++      submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO_2;
++      submit.commandBufferInfoCount = 1;
++      submit.pCommandBufferInfos = &cmd_info;
++
++      /* The work goes out in short submits, so that none comes near the
++       * kernel's timer for a submit that runs too long, whatever clock the
++       * GPU is at: the first holds one large job and sets how many the
++       * others get.
++       */
++#define F7_BEGIN()                                                           \
++   do {                                                                      \
++      F7_STEP("begin", d->BeginCommandBuffer(cmd, &begin));                  \
++      d->CmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline);     \
++      d->CmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, layout,  \
++                               0, 1, &set, 0, NULL);                         \
++   } while (0)
++#define F7_SUBMIT()                                                          \
++   do {                                                                      \
++      F7_STEP("end", d->EndCommandBuffer(cmd));                              \
++      F7_STEP("submit", d->QueueSubmit2(queue, 1, &submit, VK_NULL_HANDLE)); \
++      F7_STEP("wait", d->QueueWaitIdle(queue));                              \
++   } while (0)
++#define F7_RESULTS()                                                         \
++   do {                                                                      \
++      step = "results";                                                      \
++      result = d->GetQueryPoolResults(h, queries, 0, F7_PROBE_QUERIES,       \
++                                      sizeof(raw), raw, 2 * sizeof(raw[0]),  \
++                                      VK_QUERY_RESULT_64_BIT |               \
++                                      VK_QUERY_RESULT_WITH_AVAILABILITY_BIT);\
++      /* A timestamp not written yet is said in the log, and no failure. */  \
++      if (result == VK_NOT_READY)                                            \
++         result = VK_SUCCESS;                                                \
++      if (result != VK_SUCCESS)                                              \
++         goto out;                                                           \
++   } while (0)
++
++      F7_BEGIN();
++      d->CmdWriteTimestamp2(cmd, end, queries, 0);
++      d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
++      d->CmdWriteTimestamp2(cmd, end, queries, 1);
++      F7_SUBMIT();
++      /* The queue is idle, so the timestamps are written: no wait here, and
++       * what is missing is said in the log.
++       */
++      F7_RESULTS();
++      first_us = f7_probe_us(dev, raw[0], raw[2]);
++      const bool timed = raw[1] && raw[3] && first_us > 0;
++      if (timed) {
++         /* Submits of about 20 ms of load and blocks of about 40 ms; a GPU
++          * that needs over 200 ms for one job gets no more of them.
++          */
++         const bool slow = first_us > 200000.0;
++         warm = slow ? 0 :
++            CLAMP((unsigned) (20000.0 / first_us), 1, F7_PROBE_WARM_MAX);
++         big = slow ? 0 :
++            CLAMP((unsigned) (40000.0 / first_us), 2, F7_PROBE_BIG_MAX);
++      }
++
++      /* Load until about 100 ms have passed, so that the GPU's clock is up
++       * before the first block; with no clock to go by, one submit.
++       */
++      const int64_t warm_until = os_time_get_nano() + 100 * 1000 * 1000;
++      while (warm) {
++         F7_BEGIN();
++         for (unsigned i = 0; i < warm; i++)
++            d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
++         F7_SUBMIT();
++         warm_jobs += warm;
++         if (!timed || ++warm_submits >= F7_PROBE_WARM_SUBMITS ||
++             os_time_get_nano() >= warm_until)
++            break;
++      }
++      if (!timed && warm)
++         warm_submits = 1;
++
++      for (unsigned rep = 0; rep < F7_PROBE_REPS; rep++) {
++         uint32_t q = 2 + rep * F7_PROBE_STAMPS;
++         const uint64_t ev = events_iova + rep * F7_PROBE_EVENTS * 8;
++
++         F7_BEGIN();
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* Small jobs, nothing between them. */
++         for (unsigned i = 0; i < F7_PROBE_TINY; i++)
++            d->CmdDispatch(cmd, 1, 1, 1);
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* Small jobs, each after a barrier to a compute read. */
++         for (unsigned i = 0; i < F7_PROBE_TINY; i++) {
++            d->CmdPipelineBarrier2(cmd, &dep_read);
++            d->CmdDispatch(cmd, 1, 1, 1);
++         }
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* Small jobs, each after a barrier to a compute write. */
++         for (unsigned i = 0; i < F7_PROBE_TINY; i++) {
++            d->CmdPipelineBarrier2(cmd, &dep_write);
++            d->CmdDispatch(cmd, 1, 1, 1);
++         }
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* Large jobs, nothing between them. */
++         for (unsigned i = 0; i < big; i++)
++            d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* Large jobs, each after a barrier to a compute read. */
++         for (unsigned i = 0; i < big; i++) {
++            d->CmdPipelineBarrier2(cmd, &dep_read);
++            d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
++         }
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* One long job between timeline-style stamps: before it, right
++          * after it with no wait, and after the wait of a timestamp.
++          */
++         f7_probe_event_stamp(cmd, ev);
++         if (big)
++            d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_LONG_Y, 1);
++         f7_probe_event_stamp(cmd, ev + 8);
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         f7_probe_event_stamp(cmd, ev + 16);
++         F7_SUBMIT();
++      }
++      F7_RESULTS();
++      for (unsigned i = 0; i < F7_PROBE_QUERIES; i++)
++         written += raw[2 * i + 1] != 0;
++#undef F7_BEGIN
++#undef F7_SUBMIT
++#undef F7_RESULTS
++   }
++
++   tu_f7_mem_log("wait probe: one large job (%u groups of 64) took %.0f us, "
++                 "so %u of them in %u submit(s) to bring the GPU's clock up "
++                 "and %u a block; %u small jobs (one group) a block; %u "
++                 "times over; times by the GPU's own clock, between "
++                 "timestamps that wait for idle (%u of %u timestamps "
++                 "written)",
++                 F7_PROBE_BIG_X * F7_PROBE_BIG_Y, first_us, warm_jobs,
++                 warm_submits, big, F7_PROBE_TINY, F7_PROBE_REPS, written,
++                 F7_PROBE_QUERIES);
++   for (unsigned rep = 0; rep < F7_PROBE_REPS; rep++) {
++      uint64_t s[F7_PROBE_STAMPS];
++      for (unsigned i = 0; i < F7_PROBE_STAMPS; i++)
++         s[i] = raw[2 * (2 + rep * F7_PROBE_STAMPS + i)];
++      const uint64_t *ev = (const uint64_t *)
++         ((const char *) map + F7_PROBE_DATA_SIZE + rep * F7_PROBE_EVENTS * 8);
++      const double tiny_none = f7_probe_us(dev, s[0], s[1]);
++      const double tiny_read = f7_probe_us(dev, s[1], s[2]);
++      const double tiny_write = f7_probe_us(dev, s[2], s[3]);
++      const double big_none = f7_probe_us(dev, s[3], s[4]);
++      const double big_read = f7_probe_us(dev, s[4], s[5]);
++      const double long_job = f7_probe_us(dev, s[5], s[6]);
++      const double ev_before = f7_probe_us(dev, s[5], ev[0]);
++      const double ev_after = f7_probe_us(dev, s[5], ev[1]);
++      const double ev_waited = f7_probe_us(dev, s[5], ev[2]);
++
++      tu_f7_mem_log("wait probe %u of %u: small jobs: %.0f us with no "
++                    "barrier, %.0f us each after a barrier to a compute read "
++                    "(two full waits), %.0f us each after a barrier to a "
++                    "compute write (one): a barrier costs %.2f us and %.2f us "
++                    "a job. Large jobs: %.0f us with no barrier, %.0f us each "
++                    "after a barrier to a compute read: %.2f us a job",
++                    rep + 1, F7_PROBE_REPS, tiny_none, tiny_read, tiny_write,
++                    (tiny_read - tiny_none) / F7_PROBE_TINY,
++                    (tiny_write - tiny_none) / F7_PROBE_TINY, big_none,
++                    big_read, big ? (big_read - big_none) / big : 0.0);
++      tu_f7_mem_log("wait probe %u of %u: a job of %u groups took %.0f us "
++                    "between two timestamps that wait; stamps of the "
++                    "timeline's kind read %.0f us (before the job), %.0f us "
++                    "(right after it, no wait) and %.0f us (after the wait) "
++                    "from the first of the two: a timeline stamp %s",
++                    rep + 1, F7_PROBE_REPS,
++                    big ? F7_PROBE_BIG_X * F7_PROBE_LONG_Y : 0, long_job,
++                    ev_before, ev_after, ev_waited,
++                    !big || !ev[1] || long_job <= 0 ?
++                       "was not written or the job took no time" :
++                    ev_after >= 0.9 * long_job ?
++                       "waits for a compute job in flight" :
++                    ev_after <= 0.1 * long_job ?
++                       "does not wait for a compute job in flight" :
++                       "comes partway through a compute job in flight");
++   }
++
++out:
++   if (result != VK_SUCCESS)
++      tu_f7_mem_log("wait probe: stopped at the step \"%s\" (VkResult %d)",
++                    step, (int) result);
++#undef F7_STEP
++
++   if (cmd_pool)
++      d->DestroyCommandPool(h, cmd_pool, NULL);
++   if (queries)
++      d->DestroyQueryPool(h, queries, NULL);
++   if (pipeline)
++      d->DestroyPipeline(h, pipeline, NULL);
++   if (module)
++      d->DestroyShaderModule(h, module, NULL);
++   if (desc_pool)
++      d->DestroyDescriptorPool(h, desc_pool, NULL);
++   if (layout)
++      d->DestroyPipelineLayout(h, layout, NULL);
++   if (set_layout)
++      d->DestroyDescriptorSetLayout(h, set_layout, NULL);
++   if (map)
++      d->UnmapMemory(h, memory);
++   if (buffer)
++      d->DestroyBuffer(h, buffer, NULL);
++   if (memory)
++      d->FreeMemory(h, memory, NULL);
++
++   tu_f7_mem_log("wait probe: done in %.0f ms (TU_F7_WAIT_PROBE); its jobs "
++                 "and waits are in the first \"GPU waits\" line",
++                 (os_time_get_nano() - t_start) / 1e6);
++}
+diff --git a/src/freedreno/vulkan/tu_f7_probe.comp b/src/freedreno/vulkan/tu_f7_probe.comp
+new file mode 100644
+index 00000000000..3cb098888c7
+--- /dev/null
++++ b/src/freedreno/vulkan/tu_f7_probe.comp
+@@ -0,0 +1,21 @@
++/*
++ * F7 kit patch 0024: the compute job of the wait probe (tu_f7_probe.cc).
++ * Each invocation does a little arithmetic and one store; how long a job
++ * takes is set by its group count.
++ * SPDX-License-Identifier: MIT
++ */
++#version 450
++
++layout(local_size_x = 64) in;
++
++layout(set = 0, binding = 0) buffer F7ProbeData {
++   uint v[];
++} data;
++
++void main()
++{
++   uint x = gl_GlobalInvocationID.x;
++   for (int i = 0; i < 32; i++)
++      x = x * 1664525u + 1013904223u;
++   data.v[gl_GlobalInvocationID.x & 1023u] = x;
++}
+-- 
+2.43.0
+
