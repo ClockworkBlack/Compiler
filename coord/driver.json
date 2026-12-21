@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T18:15Z",
+ "updated": "2026-12-21T18:20Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1276,11 +1276,12 @@
    "evidence": [
     "MRD297",
     "MRD298",
+    "MRD299",
     "MRL144",
     "MRO78"
    ],
    "expect": "Host copies of the streamed geometry or of the tables lag the title while pieces churn at a full streaming pool; the by-address pages without a copy turn out to be the ray structures. Wrong if the copies are exact at draw time",
-   "next": "Five questions with the runner and four with the GPU session since 18:10 UTC 21 Dec; the run sheet is held; the next entry is one lever the runner names"
+   "next": "The runner is reading f7.50's source on five questions (since 18:03 UTC 21 Dec); the speed session answered one: every present is a frame, so look for something three deep read stale (MRD299). The run sheet is held; the next entry is one lever the runner names"
   },
   {
    "id": "speckle.fix4b-plainrefl",
