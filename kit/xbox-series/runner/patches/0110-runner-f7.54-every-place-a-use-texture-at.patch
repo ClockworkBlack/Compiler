@@ -1,0 +1,164 @@
+From eb1f1cdd7d1cc7750459c6f3cf84b9e8163aa910 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 01:30:40 +0000
+Subject: [PATCH] f7.54 (3): every typed place counts as a use;
+ LARP_F7_TEXTURE_AT
+
+- The view mismatch's record of a texture's uses now takes every typed
+  table place that names it, also those that adapt to the view's class at
+  run time and 16-bit places (before, those were passed over, so with the
+  view class on most reads were missing).
+- LARP_F7_TEXTURE_AT=program:r<slot>+<dword>[,...] (runtime-only, with
+  LARP_F7_VIEW_MISMATCH) names places whose texture is said like a
+  mismatched one, with its uses once a minute, matched or not.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7viewclass.rs       | 47 ++++++++++++++++++++----
+ crates/larp-gpu/src/f7viewclass/pure.rs  | 24 ++++++++++++
+ crates/larp-gpu/src/pipeline/manifest.rs |  3 ++
+ 3 files changed, 66 insertions(+), 8 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7viewclass.rs b/crates/larp-gpu/src/f7viewclass.rs
+index 462e26a..84a1b68 100644
+--- a/crates/larp-gpu/src/f7viewclass.rs
++++ b/crates/larp-gpu/src/f7viewclass.rs
+@@ -124,6 +124,23 @@ impl Uses {
+ }
+ static USES: Mutex<Option<Uses>> = Mutex::new(None);
+ 
++/// F7 (f7.54, `LARP_F7_TEXTURE_AT`, read once with `LARP_F7_VIEW_MISMATCH`): places whose
++/// texture is said like a mismatched one, matched or not.
++fn texture_at() -> &'static [(u64, u8, u32)] {
++    static AT: OnceLock<Vec<(u64, u8, u32)>> = OnceLock::new();
++    AT.get_or_init(|| {
++        let Ok(value) = std::env::var("LARP_F7_TEXTURE_AT") else { return Vec::new() };
++        let (ok, bad) = pure::f754_parse_at(&value);
++        tracing::info!(
++            "view mismatch (LARP_F7_TEXTURE_AT, f7.54): the textures at {} places said once a minute with their uses, \
++             like a mismatched one (with LARP_F7_VIEW_MISMATCH set){}",
++            ok.len(),
++            if bad.is_empty() { String::new() } else { format!("; left out, not program:r<slot>+<dword>: {}", bad.join(", ")) },
++        );
++        ok
++    })
++}
++
+ /// F7 (f7.54): the title texture a view names (none for a buffer or a view of memory).
+ fn texture_of(view: &View) -> Option<usize> {
+     match view {
+@@ -249,18 +266,14 @@ pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+     let mut any = false;
+     let mut adapts = false;
+     for &(slot, dword, declared) in &host.typed_views {
+-        if host.half_views.contains(&(slot, dword)) {
+-            continue;
+-        }
+         // F7 (f7.40, `LARP_F7_VIEW_CLASS`): its accesses read the view's class at run time.
+-        if declared & pure::F740_ADAPTS != 0 {
+-            adapts = true;
+-            continue;
+-        }
++        let adapting = declared & pure::F740_ADAPTS != 0;
++        adapts |= adapting;
+         let RootArg::Table(table) = root(slot) else { continue };
+         let Some(view) = crate::descriptor::view(table + u64::from(dword) * 4) else { continue };
+         let bound = bound_of(&view);
+-        // F7 (f7.54): each texture's uses, whether this place matches or not.
++        // F7 (f7.54): each texture's uses, whether this place matches, adapts or is a 16-bit
++        // place: every typed table place that names it.
+         let texture = texture_of(&view);
+         let program_once = std::cell::OnceCell::new();
+         let program = || program_once.get_or_init(|| program_text(stage, hash)).clone();
+@@ -272,6 +285,24 @@ pub(crate) fn bound(stage: &Stage, root: &dyn Fn(u8) -> RootArg) {
+                 note_use(uses, t, this_use(b));
+             }
+         }
++        // F7 (f7.54): a place `LARP_F7_TEXTURE_AT` names: its texture kept for the minute line.
++        if let (Some(t), Some(b)) = (texture, bound.as_ref())
++            && texture_at().contains(&(hash, slot, dword))
++        {
++            let mut uses = USES.lock().unwrap_or_else(|e| e.into_inner());
++            let uses = uses.get_or_insert_with(Uses::default);
++            let u = this_use(b);
++            if uses.mismatched.len() < pure::F720_PAIRS && !uses.mismatched.iter().any(|(m, x)| *m == t && *x == u) {
++                tracing::info!("{}", pure::f754_texture_line(&u.program, slot, dword, &crate::resource::f754_brief(t).unwrap_or_default()));
++                uses.mismatched.push((t, u));
++            }
++        }
++        if host.half_views.contains(&(slot, dword)) {
++            continue;
++        }
++        if adapting {
++            continue;
++        }
+         let judged = bound.and_then(|b| {
+             pure::f720_mismatch(declared, pure::f720_format_class(b.judged)).map(|m| (m, b))
+         });
+diff --git a/crates/larp-gpu/src/f7viewclass/pure.rs b/crates/larp-gpu/src/f7viewclass/pure.rs
+index f1af4ab..b427214 100644
+--- a/crates/larp-gpu/src/f7viewclass/pure.rs
++++ b/crates/larp-gpu/src/f7viewclass/pure.rs
+@@ -231,6 +231,23 @@ impl F754Use {
+     }
+ }
+ 
++/// F7 (f7.54): `LARP_F7_TEXTURE_AT`'s places, comma-separated `program:r<slot>+<dword>` with the
++/// program as 16 hexadecimal digits (`3f…:r1+0`); malformed entries are left out and said.
++pub(crate) fn f754_parse_at(value: &str) -> (Vec<(u64, u8, u32)>, Vec<String>) {
++    let (mut ok, mut bad) = (Vec::new(), Vec::new());
++    for entry in value.split(',').map(str::trim).filter(|e| !e.is_empty()) {
++        let parsed = entry.split_once(":r").and_then(|(h, place)| {
++            let (slot, dword) = place.split_once('+')?;
++            Some((u64::from_str_radix(h, 16).ok()?, slot.parse().ok()?, dword.parse().ok()?))
++        });
++        match parsed {
++            Some(p) => ok.push(p),
++            None => bad.push(entry.to_owned()),
++        }
++    }
++    (ok, bad)
++}
++
+ /// F7 (f7.54): the line said with a new mismatch pair that names a title texture.
+ pub(crate) fn f754_texture_line(program: &str, slot: u8, dword: u32, brief: &str) -> String {
+     format!("view mismatch (LARP_F7_VIEW_MISMATCH, f7.54): {program} r{slot}+{dword} names the texture {brief}")
+@@ -423,6 +440,13 @@ mod tests {
+         assert!(f720_place_verdict(Some(F720_FLOAT)).starts_with("NOT APPLIED"));
+     }
+ 
++    #[test]
++    fn f754_texture_at_parses_places() {
++        let (ok, bad) = f754_parse_at("00ff00ff00ff00ff:r1+0, abc:r0+12,nonsense,1:r2");
++        assert_eq!(ok, [(0x00ff_00ff_00ff_00ff, 1, 0), (0xabc, 0, 12)]);
++        assert_eq!(bad, ["nonsense", "1:r2"]);
++    }
++
+     #[test]
+     fn f754_users_line_names_the_texture_and_its_other_uses() {
+         let first = F754Use { program: "prepass".into(), slot: 0, dword: 7, kind: "UAV", declared: 2, format: 16 };
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 7361458..9f6b3fe 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -334,6 +334,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_FLOAT_TWINS_UAV",
+     // F7 (f7.54): counts the commands that write a texture and read its cast view; log only.
+     "LARP_F7_CAST_USES",
++    // F7 (f7.54): names places whose texture the view mismatch log describes; log only.
++    "LARP_F7_TEXTURE_AT",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -968,6 +970,7 @@ mod tests {
+             "LARP_F7_RESOLVE_AT",
+             "LARP_F7_FLOAT_TWINS_UAV",
+             "LARP_F7_CAST_USES",
++            "LARP_F7_TEXTURE_AT",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+
