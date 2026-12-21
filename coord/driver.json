@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T17:30Z",
+ "updated": "2026-12-21T18:15Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1254,15 +1254,33 @@
   {
    "id": "speckle.fix5-history",
    "kind": "run",
-   "status": "testing",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
-   "title": "Fix try 5 (integer lighting-history replacement, folder in Download/F7) handed over 21 Dec ~17:30 (MRD295); waiting for the owner's run",
+   "title": "Fix try 5 (integer lighting-history replacement) ran 21 Dec 17:44 UTC as set and did not fix the picture (MRD296)",
    "evidence": [
-    "MRD294",
-    "MRD295"
+    "MRD295",
+    "MRD296",
+    "MRD297"
    ],
-   "expect": "The log shows the variant loaded (15,448 bytes); by eye the picture stops drifting back into flashes and confetti after it settles"
+   "expect": "The log shows the variant loaded (15,448 bytes); by eye the picture stops drifting back into flashes and confetti after it settles",
+   "next": "None for this lever. The owner's video shows the mesh drawn at one place changes from frame to frame (MRD297): the fault sits before lighting (MRL144)"
+  },
+  {
+   "id": "speckle.geometry-per-frame",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "order": 1,
+   "title": "The mesh drawn at one place changes from frame to frame (the owner's video of 21 Dec): which data is wrong, and which one lever cures it (MRO78)",
+   "evidence": [
+    "MRD297",
+    "MRD298",
+    "MRL144",
+    "MRO78"
+   ],
+   "expect": "Host copies of the streamed geometry or of the tables lag the title while pieces churn at a full streaming pool; the by-address pages without a copy turn out to be the ray structures. Wrong if the copies are exact at draw time",
+   "next": "Five questions with the runner and four with the GPU session since 18:10 UTC 21 Dec; the run sheet is held; the next entry is one lever the runner names"
   },
   {
    "id": "speckle.fix4b-plainrefl",
