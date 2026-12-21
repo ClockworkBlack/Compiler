@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T07:53Z",
+ "updated": "2026-12-21T07:55Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -90,7 +90,7 @@
    "switch": {
     "name": "MESA_GPU_TRACES",
     "value": "print_csv",
-    "build": "Turnip F7waits1 (patches 0021-0023), with TU_F7_TIMELINE_WINDOW=1/30 and no file name (the driver writes turnip-timeline-<pid>.csv.gz into the session folder); no tracepoint switch; the runner's GPU-time and card-time stamps off"
+    "build": "Turnip F7waits1 (patches 0021-0023), with TU_F7_TIMELINE_WINDOW=1/30 and no file name (the driver writes turnip-timeline-<pid>.csv.gz into the session folder); no tracepoint switch; the runner's GPU-time and card-time stamps off; arm E's variables less LARP_F7_MESH_SCANLESS and LARP_F7_MESH_INDEXED, which no phase of this session names"
    },
    "evidence": [
     "PMD1",
@@ -100,8 +100,8 @@
     "PML16"
    ],
    "expect": "One-group jobs back to back near 1 µs each (PMD43 (5)); a full wait shows as a longer gap before a waited=1 job than before a waited=0 job of the same program, or not at all; the emulation's unstamped time a frame below its stamped 124-133 ms by about the stamps' 850 waits' worth. Wrong if one-group jobs cost tens of µs each with no wait before them: then the number of jobs, not the waits, is the price",
-   "updated": "2026-12-21T07:53Z",
-   "next": "21 Dec 07:53 UTC: answered by the driver (its MRD245-MRD249): the timeline is in our drivers, but unsafe with a .gz file on today's builds; F7waits1 mends it. Our first switch was wrong (TU_GPU_TRACEPOINT=-blit names nothing; TU_DEBUG=perf is not needed). fps's answer: one session of its own after arm E's verdict and the crowd arm, before the native test, not judged on its rate: arm E's variables less the runner's stamps, phases compact:60;compact+onepass:60 (each phase two windows), MESA_GPU_TRACES=print_csv, TU_F7_TIMELINE_WINDOW=1/30, TU_F7_LINE_SECONDS=5. 1 s, not 2: a world frame holds about 18,000 of the emulation's compute jobs (PMD43), some 5 MB raw a frame"
+   "updated": "2026-12-21T07:55Z",
+   "next": "21 Dec 07:53 UTC: answered by the driver (its MRD245-MRD249): the timeline is in our drivers, but unsafe with a .gz file on today's builds; F7waits1 mends it. Our first switch was wrong (TU_GPU_TRACEPOINT=-blit names nothing; TU_DEBUG=perf is not needed). fps's answer: one session of its own after arm E's verdict and the crowd arm, before the native test, not judged on its rate: arm E's variables less the runner's stamps, phases compact:60;compact+onepass:60 (each phase two windows), MESA_GPU_TRACES=print_csv, TU_F7_TIMELINE_WINDOW=1/30, TU_F7_LINE_SECONDS=5. 1 s, not 2: a world frame holds about 18,000 of the emulation's compute jobs (PMD43), some 5 MB raw a frame 07:55 UTC: the runner counts six barrier points a batch with compaction and four with one-pass (CHD41); the session drops LARP_F7_MESH_SCANLESS and LARP_F7_MESH_INDEXED, as a lever no phase names stays on in every phase"
   },
   {
    "id": "pace.thread-waits",
