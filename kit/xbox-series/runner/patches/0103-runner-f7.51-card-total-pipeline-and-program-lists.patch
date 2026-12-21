@@ -1,0 +1,951 @@
+From 665b84242d7e983cb4962ae81d90c6625d68c6a9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 00:04:25 +0000
+Subject: [PATCH] f7.51: the card-time total, a pipeline list, a program list,
+ and the f7.46-f7.50 switches kept out of the warm manifest's identity
+
+- The world's card-time line (f7.36) ends with every program's time a
+  frame, the listed ones' with their share, and the rest's, so it says
+  how much of the card's time the named thirty cover.
+- LARP_F7_PIPELINE_LIST=1 (or made; all adds the cache's index at
+  start), new module f7lists: one TSV line for each distinct host
+  pipeline the runner makes (HostPipeline::new): kind, the programs by
+  stage and hash, and for graphics and mesh the target formats, depth
+  format, samples, topology, each target's blend, depth and stencil,
+  cull and fill. Lines are formatted on the creating thread and written
+  by a thread of their own; at most 200,000; folder
+  LARP_F7_PIPELINE_LIST_DIR (default D:\F7\pipelines).
+- LARP_F7_PROGRAM_LIST=1: once, at the first pipeline creation, on a
+  thread of its own, every program container the cache keeps
+  (created-shaders.bin, read again a record at a time): its name if it
+  carries one, stage, hash and size in bytes. No code is written.
+  Folder LARP_F7_PROGRAM_LIST_DIR (default D:\F7\programs).
+- The warm manifest's runtime-only list gains the four new variables
+  and seven earlier ones that describe no pipeline:
+  LARP_F7_FORMAT_PROBE, LARP_F7_CLEAR_AT, LARP_F7_PROGRAM_RECORDS,
+  LARP_F7_MARK_AT, LARP_F7_RECORD_WRITERS, LARP_F7_E5_CAST_PROBE and
+  LARP_F7_E5_COPY. Before, setting or changing one of them made the
+  next start pass over the manifest (the blobs on disk were still
+  used), so an A/B of them on one exe lost the warm start.
+
+Log and files only, runtime only.
+---
+ crates/larp-gpu/src/cardzones.rs         |  12 +
+ crates/larp-gpu/src/f7lists.rs           | 271 ++++++++++++++++
+ crates/larp-gpu/src/f7lists/pure.rs      | 388 +++++++++++++++++++++++
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline.rs          |  15 +
+ crates/larp-gpu/src/pipeline/created.rs  |  25 +-
+ crates/larp-gpu/src/pipeline/host.rs     |  42 ++-
+ crates/larp-gpu/src/pipeline/make.rs     |   3 +
+ crates/larp-gpu/src/pipeline/manifest.rs |  21 ++
+ 9 files changed, 777 insertions(+), 2 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7lists.rs
+ create mode 100644 crates/larp-gpu/src/f7lists/pure.rs
+
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index a47e6f5..7a35cbc 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -1288,6 +1288,10 @@ fn f736_line(world: &F736World, top: usize) -> Option<String> {
+         .map(|(name, t)| format!("{name} {:.2} ms ({:.1} calls)", t.ms / frames, t.calls as f64 / frames))
+         .collect();
+     let stages: Vec<String> = world.stages.iter().map(|(s, ms)| format!("{s} {:.2}", ms / frames)).collect();
++    // F7 (f7.51): every program's time and the share the list leaves out, so the line says how
++    // much of the card's time the named ones cover (of the first F736_KEPT names of the minute).
++    let total: f64 = ranked.iter().map(|(_, t)| t.ms).sum::<f64>() / frames;
++    let listed: f64 = ranked.iter().take(top).map(|(_, t)| t.ms).sum::<f64>() / frames;
+     Some(format!(
+         "card time over the world's frames only (LARP_CARD_TIMES, f7.36), this minute: {} frames in {} report \
+          windows where the mesh stand-in ran; per world frame, the stand-in by stage in ms: {}; top {} of {} \
+@@ -1298,6 +1302,13 @@ fn f736_line(world: &F736World, top: usize) -> Option<String> {
+         programs.len(),
+         ranked.len(),
+         programs.join(", ")
++    ) + &format!(
++        "; all {} programs {total:.2} ms a frame, the {} listed {listed:.2} ({:.0} %), the {} not listed {:.2}",
++        ranked.len(),
++        programs.len(),
++        if total > 0.0 { 100.0 * listed / total } else { 0.0 },
++        ranked.len() - programs.len(),
++        total - listed
+     ))
+ }
+ 
+@@ -1406,6 +1417,7 @@ mod tests {
+         assert!(line.contains("compact 74.00, raster 48.00"), "{line}");
+         assert!(line.contains("top 1 of 2 programs"), "{line}");
+         assert!(line.contains("draws: vertex 1111111111111111 + pixel 2222222222222222 10.00 ms (30.0 calls)"), "{line}");
++        assert!(line.contains("; all 2 programs 12.00 ms a frame, the 1 listed 10.00 (83 %), the 1 not listed 2.00"), "{line}");
+         assert!(f736_is_world_kind("mesh raster: grass"));
+         assert!(!f736_is_world_kind("between lists"));
+     }
+diff --git a/crates/larp-gpu/src/f7lists.rs b/crates/larp-gpu/src/f7lists.rs
+new file mode 100644
+index 0000000..84a6842
+--- /dev/null
++++ b/crates/larp-gpu/src/f7lists.rs
+@@ -0,0 +1,271 @@
++//! F7 (f7.51 lists, `LARP_F7_PIPELINE_LIST`, `LARP_F7_PROGRAM_LIST`): the title's pipelines and
++//! programs written down as lines, without any code, to study the set away from the phone.
++//!
++//! - **Pipelines** (`LARP_F7_PIPELINE_LIST=1` or `made`): each distinct host pipeline the runner
++//!   makes for the title (`crate::pipeline::host::HostPipeline::new`: graphics, mesh and compute,
++//!   quad mask variants, those a warm start makes from the cache's list and those made only for
++//!   their blob), one line, told apart by the line itself: its kind, the title's programs by stage
++//!   and hash (`Shader::hash`, as the runner logs it), and for graphics and mesh the state as the
++//!   runner read it from the title (`GraphicsState`, its formats already the host's DXGI numbers,
++//!   before the host's own changes such as an integer target's blend turned off): render target
++//!   formats, depth format, sample count, topology type, each target's blend, depth and stencil,
++//!   cull and fill ([`pure::PIPELINE_HEAD`]). A pipeline the warm manifest or a blob on disk
++//!   passes over is not made, so not listed as made. The creating thread formats its line and
++//!   hands it to a thread of its own that writes it: no file work on the creating thread. At most
++//!   [`pure::MOST_PIPELINES`] lines; past them the list stops, said once.
++//!   `all`: also, at the start, on a thread of its own, every creation the pipeline cache's index
++//!   (`created-pipelines.bin`, `crate::pipeline` `created`) holds, as `cache`. The index holds each
++//!   creation's programs and state as the title passed them, so it is read again and nothing else:
++//!   no blob is loaded, nothing is translated. The blobs' own folder is not listed: its entries are
++//!   named by a hash of the host description and hold no state to list.
++//! - **Programs** (`LARP_F7_PROGRAM_LIST=1`): once, at the title's first pipeline creation, on a
++//!   thread of its own, every program container the cache keeps of the title's
++//!   (`created-shaders.bin`, read again a record at a time): the file's name (no folder), the name
++//!   the container carries if one (`crate::f7programs::program_name`), the stage the cache's
++//!   creations give it (else `unknown`), its hash as logged and its size in bytes
++//!   ([`pure::PROGRAM_HEAD`]). No code is written. A first start lists nothing: the cache keeps the
++//!   title's containers as the run goes, for the next start.
++//!
++//! Each file is `<folder>\<F7_SESSION_ID, else run-<unix seconds>>.tsv`, the folder
++//! `D:\F7\pipelines` and `D:\F7\programs` unless `LARP_F7_PIPELINE_LIST_DIR` or
++//! `LARP_F7_PROGRAM_LIST_DIR` names another.
++//!
++//! Log and files only, runtime only: no translation, pipeline, cache or warm manifest changes (the
++//! four variables are in the warm manifest's runtime-only list).
++
++use std::collections::HashMap;
++use std::io::{BufWriter, Write};
++use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
++use std::sync::mpsc::{Sender, channel};
++use std::sync::{Arc, Mutex, OnceLock};
++use std::time::Instant;
++
++use crate::pipeline::Shader;
++use crate::pipeline::host::GraphicsState;
++
++pub(crate) mod pure;
++
++/// `LARP_F7_PIPELINE_LIST` as read once; a value not understood is said and off.
++fn pipelines() -> pure::Pipelines {
++    static ASKED: OnceLock<pure::Pipelines> = OnceLock::new();
++    *ASKED.get_or_init(|| {
++        pure::parse_pipelines(std::env::var("LARP_F7_PIPELINE_LIST").ok().as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("pipeline list (LARP_F7_PIPELINE_LIST): {why}; off");
++            pure::Pipelines::Off
++        })
++    })
++}
++
++/// `LARP_F7_PROGRAM_LIST` as read once.
++fn programs() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        pure::parse_programs(std::env::var("LARP_F7_PROGRAM_LIST").ok().as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("program list (LARP_F7_PROGRAM_LIST): {why}; off");
++            false
++        })
++    })
++}
++
++/// A list's folder and file, from its folder variable, `default` and `F7_SESSION_ID`.
++fn place(folder_variable: &str, default: &str) -> (String, String) {
++    let folder = pure::folder(std::env::var(folder_variable).ok().as_deref(), default);
++    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
++    let path = pure::file_path(&folder, std::env::var("F7_SESSION_ID").ok().as_deref(), secs);
++    (folder, path)
++}
++
++/// The pipeline list has stopped: its bound reached, or its file or thread not made or not written.
++static STOPPED: AtomicBool = AtomicBool::new(false);
++/// The pipeline lines listed.
++static SEEN: Mutex<Option<pure::Seen>> = Mutex::new(None);
++
++/// The pipeline list's writer: its thread started at the first line, which makes the file and
++/// writes the head line (no file work on a creating thread); `None` when the thread could not be
++/// started. A file that cannot be made or written is said once, and the list stops.
++fn writer() -> Option<&'static Sender<String>> {
++    static WRITER: OnceLock<Option<Sender<String>>> = OnceLock::new();
++    WRITER
++        .get_or_init(|| {
++            let (send, lines) = channel::<String>();
++            let spawned = std::thread::Builder::new().name("larp-f7-pipeline-list".into()).spawn(move || {
++                let (folder, path) = place("LARP_F7_PIPELINE_LIST_DIR", pure::PIPELINE_DIR);
++                let file = match std::fs::create_dir_all(&folder).and_then(|()| std::fs::File::create(&path)) {
++                    Ok(file) => file,
++                    Err(e) => {
++                        STOPPED.store(true, Relaxed);
++                        tracing::warn!("pipeline list (LARP_F7_PIPELINE_LIST): {path} could not be made ({e}); nothing is listed");
++                        return;
++                    }
++                };
++                tracing::info!("{}", pure::pipeline_start_line(pipelines(), &path));
++                let mut out = BufWriter::with_capacity(1 << 20, file);
++                let mut ok = writeln!(out, "{}", pure::PIPELINE_HEAD).is_ok();
++                // A line at a time as they come, flushed whenever none waits, so a run cut short
++                // keeps what it listed.
++                while ok {
++                    let Ok(line) = lines.recv() else { break };
++                    ok = writeln!(out, "{line}").is_ok();
++                    while ok {
++                        let Ok(line) = lines.try_recv() else { break };
++                        ok = writeln!(out, "{line}").is_ok();
++                    }
++                    ok = ok && out.flush().is_ok();
++                }
++                if !ok {
++                    STOPPED.store(true, Relaxed);
++                    tracing::warn!("pipeline list (LARP_F7_PIPELINE_LIST): writing {path} failed; the list stops");
++                }
++            });
++            match spawned {
++                Ok(_) => Some(send),
++                Err(e) => {
++                    STOPPED.store(true, Relaxed);
++                    tracing::warn!("pipeline list (LARP_F7_PIPELINE_LIST): no thread to write it ({e}); nothing is listed");
++                    None
++                }
++            }
++        })
++        .as_ref()
++}
++
++/// One pipeline line to the list unless listed already; whether it was new.
++fn push(line: String) -> bool {
++    if STOPPED.load(Relaxed) {
++        return false;
++    }
++    let admit = {
++        let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        seen.get_or_insert_with(|| pure::Seen::new(pure::MOST_PIPELINES)).admit(&line)
++    };
++    match admit {
++        pure::Admit::Again => false,
++        pure::Admit::Full { first } => {
++            STOPPED.store(true, Relaxed);
++            if first {
++                tracing::info!("{}", pure::pipeline_full_line());
++            }
++            false
++        }
++        pure::Admit::New => match writer() {
++            Some(send) => {
++                if send.send(line).is_err() {
++                    STOPPED.store(true, Relaxed);
++                }
++                true
++            }
++            None => false,
++        },
++    }
++}
++
++/// At each host pipeline made for the title (`HostPipeline::new`, with what it was made of):
++/// its line, if the list is asked for and not stopped. Otherwise one read of a `OnceLock`.
++pub(crate) fn made(shaders: &[Arc<Shader>], g: Option<&GraphicsState>, quad: bool, compute: bool, mesh: bool) {
++    if pipelines() == pure::Pipelines::Off || STOPPED.load(Relaxed) {
++        return;
++    }
++    let stages: Vec<(&str, &str)> = shaders.iter().map(|s| (s.stage, s.hash.as_str())).collect();
++    let kind = if compute {
++        "compute"
++    } else if mesh {
++        "mesh"
++    } else {
++        "graphics"
++    };
++    let state = if compute { None } else { g.map(GraphicsState::f7_listed) };
++    push(pure::pipeline_line("made", kind, quad, &stages, state.as_ref()));
++}
++
++/// At the title's first pipeline creation (`crate::pipeline` `make::created`, lazy or not): with
++/// `LARP_F7_PIPELINE_LIST=all` or `LARP_F7_PROGRAM_LIST=1`, the cache's index and containers
++/// listed on a thread of their own; nothing here waits for it.
++pub(crate) fn at_start() {
++    let cache = pipelines() == pure::Pipelines::All;
++    let programs = programs();
++    if !cache && !programs {
++        return;
++    }
++    let spawned = std::thread::Builder::new().name("larp-f7-lists".into()).spawn(move || {
++        let began = Instant::now();
++        // One reading of the index: the cache's lines, and the stage each program is given.
++        let mut stages: HashMap<String, &'static str> = HashMap::new();
++        let [mut records, mut listed] = [0usize; 2];
++        let read = crate::pipeline::f7_each_listed(|shaders, g| {
++            records += 1;
++            if programs {
++                for (stage, hash) in shaders {
++                    stages.entry(hash.clone()).or_insert(stage);
++                }
++            }
++            if cache && !STOPPED.load(Relaxed) {
++                let pairs: Vec<(&str, &str)> = shaders.iter().map(|(s, h)| (*s, h.as_str())).collect();
++                let kind = pure::kind_of(pairs.iter().map(|&(s, _)| s));
++                let state = if kind == "compute" { None } else { g.map(GraphicsState::f7_listed) };
++                listed += usize::from(push(pure::pipeline_line("cache", kind, false, &pairs, state.as_ref())));
++            }
++        });
++        if cache {
++            tracing::info!("{}", pure::cache_line(records, listed, began.elapsed().as_millis() as u64, read.is_some()));
++        }
++        if programs {
++            list_programs(&stages);
++        }
++    });
++    if let Err(e) = spawned {
++        tracing::warn!("pipeline and program lists (f7.51): no thread to read the cache's index ({e}); not listed");
++    }
++}
++
++/// The program list: every container the cache keeps, a line each, no code.
++fn list_programs(stages: &HashMap<String, &'static str>) {
++    let began = Instant::now();
++    let (folder, path) = place("LARP_F7_PROGRAM_LIST_DIR", pure::PROGRAM_DIR);
++    let file_name = pure::file_name(crate::pipeline::F7_CONTAINERS_FILE);
++    let mut out = match std::fs::create_dir_all(&folder).and_then(|()| std::fs::File::create(&path)) {
++        Ok(file) => BufWriter::with_capacity(1 << 20, file),
++        Err(e) => {
++            tracing::warn!("program list (LARP_F7_PROGRAM_LIST): {path} could not be made ({e}); nothing is listed");
++            return;
++        }
++    };
++    let mut ok = writeln!(out, "{}", pure::PROGRAM_HEAD).is_ok();
++    let mut seen = pure::Seen::new(pure::MOST_PROGRAMS);
++    let [mut n, mut named] = [0usize; 2];
++    let mut bytes = 0u64;
++    let read = crate::pipeline::f7_each_container(|body| {
++        // (An empty record is no container.)
++        if body.is_empty() {
++            return ok;
++        }
++        let hash = blake3::hash(body).to_hex()[..16].to_owned();
++        match seen.admit(&hash) {
++            pure::Admit::Again => return ok,
++            pure::Admit::Full { .. } => return false,
++            pure::Admit::New => {}
++        }
++        let stage = stages.get(&hash).copied().unwrap_or("unknown");
++        let name = match stage {
++            "vertex" | "pixel" | "mesh" | "compute" => crate::f7programs::program_name(body, stage),
++            _ => ["compute", "pixel", "vertex", "mesh"].iter().find_map(|s| crate::f7programs::program_name(body, s)),
++        };
++        named += usize::from(name.is_some());
++        n += 1;
++        bytes += body.len() as u64;
++        ok = writeln!(out, "{}", pure::program_line(file_name, name.as_deref(), stage, &hash, body.len())).is_ok();
++        ok
++    });
++    ok = ok && out.flush().is_ok();
++    let unread = match &read {
++        None => Some("no pipeline cache folder".to_owned()),
++        Some(Err(e)) if e.kind() == std::io::ErrorKind::NotFound => Some("not there yet (a first start)".to_owned()),
++        Some(Err(e)) => Some(e.to_string()),
++        Some(Ok(_)) if !ok => Some(format!("writing {path} failed")),
++        Some(Ok(_)) if seen.len() >= pure::MOST_PROGRAMS => Some(format!("{} programs is the most listed", pure::MOST_PROGRAMS)),
++        Some(Ok(_)) => None,
++    };
++    tracing::info!(
++        "{}",
++        pure::programs_line(&path, n, named, bytes, began.elapsed().as_millis() as u64, unread.as_deref())
++    );
++}
+diff --git a/crates/larp-gpu/src/f7lists/pure.rs b/crates/larp-gpu/src/f7lists/pure.rs
+new file mode 100644
+index 0000000..652a366
+--- /dev/null
++++ b/crates/larp-gpu/src/f7lists/pure.rs
+@@ -0,0 +1,388 @@
++//! The lists' pure parts (`crate::f7lists`): the variables, the files' names and head lines, a
++//! pipeline's line and a program's line, the bound on what is remembered, and the log lines.
++
++use std::collections::HashSet;
++use std::hash::{Hash, Hasher};
++
++/// What `LARP_F7_PIPELINE_LIST` asks for.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Pipelines {
++    Off,
++    /// The host pipelines made this run (`1`, `made`).
++    Made,
++    /// Those, and at the start every creation the pipeline cache's index holds (`all`).
++    All,
++}
++
++/// Reads `LARP_F7_PIPELINE_LIST`: unset, empty or `0` is off; `1` or `made` the pipelines made;
++/// `all` those and the cache's index at the start.
++pub(crate) fn parse_pipelines(value: Option<&str>) -> Result<Pipelines, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(Pipelines::Off),
++        Some("1" | "made") => Ok(Pipelines::Made),
++        Some("all") => Ok(Pipelines::All),
++        Some(other) => Err(format!("{other:?} is not 0, 1, made or all")),
++    }
++}
++
++/// Reads `LARP_F7_PROGRAM_LIST`: unset, empty or `0` is off, `1` on.
++pub(crate) fn parse_programs(value: Option<&str>) -> Result<bool, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(false),
++        Some("1") => Ok(true),
++        Some(other) => Err(format!("{other:?} is not 0 or 1")),
++    }
++}
++
++/// The pipeline list's folder unless `LARP_F7_PIPELINE_LIST_DIR` names another.
++pub(crate) const PIPELINE_DIR: &str = r"D:\F7\pipelines";
++/// The program list's folder unless `LARP_F7_PROGRAM_LIST_DIR` names another.
++pub(crate) const PROGRAM_DIR: &str = r"D:\F7\programs";
++
++/// The most distinct pipelines listed in a run; past it the list stops, said once.
++pub(crate) const MOST_PIPELINES: usize = 200_000;
++/// The most distinct programs listed.
++pub(crate) const MOST_PROGRAMS: usize = 500_000;
++
++/// A folder: the variable's value where it is set and not blank, else `default`.
++pub(crate) fn folder(value: Option<&str>, default: &str) -> String {
++    value.map(str::trim).filter(|v| !v.is_empty()).unwrap_or(default).to_owned()
++}
++
++/// A list's file: `<folder>\<session>.tsv`, the session `F7_SESSION_ID` where it is set (a `\`,
++/// `/` or `:` in it made `_`), else `run-<unix seconds>`.
++pub(crate) fn file_path(folder: &str, session: Option<&str>, secs: u64) -> String {
++    let stem = match session.map(str::trim).filter(|s| !s.is_empty()) {
++        Some(s) => s.chars().map(|c| if matches!(c, '\\' | '/' | ':') { '_' } else { c }).collect(),
++        None => format!("run-{secs}"),
++    };
++    format!("{}\\{stem}.tsv", folder.trim_end_matches(['\\', '/']))
++}
++
++/// The pipeline list's head line.
++pub(crate) const PIPELINE_HEAD: &str = "from\tkind\tquad\tstages\ttargets\tdepth_format\tsamples\ttopology\t\
++                                        blend(on:src,dst,op,src_a,dst_a,op_a:mask)\tdepth(on,write,func,stencil)\t\
++                                        raster(cull,fill)";
++
++/// The program list's head line.
++pub(crate) const PROGRAM_HEAD: &str = "container\tname\tstage\thash\tbytes";
++
++/// One render target's blend, as D3D12 numbers it.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Blend {
++    pub(crate) on: bool,
++    /// Source, destination and operation of the colour (`D3D12_BLEND`, `D3D12_BLEND_OP`).
++    pub(crate) colour: [i32; 3],
++    /// The same of alpha.
++    pub(crate) alpha: [i32; 3],
++    /// `RenderTargetWriteMask`: red 1, green 2, blue 4, alpha 8.
++    pub(crate) mask: u8,
++}
++
++/// The depth and stencil state in short.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Depth {
++    pub(crate) on: bool,
++    /// `DepthWriteMask` is `ALL`.
++    pub(crate) write: bool,
++    /// `D3D12_COMPARISON_FUNC`.
++    pub(crate) func: i32,
++    pub(crate) stencil: bool,
++}
++
++/// What a graphics or mesh pipeline's line says of its state (`GraphicsState::f7_listed`).
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Graphics {
++    /// The render targets' formats, in order: DXGI numbers, as the host is given them.
++    pub(crate) targets: Vec<i32>,
++    /// The depth target's format (DXGI; 0 none).
++    pub(crate) depth_format: i32,
++    pub(crate) samples: u32,
++    /// `D3D12_PRIMITIVE_TOPOLOGY_TYPE` (0 undefined, 1 point, 2 line, 3 triangle, 4 patch).
++    pub(crate) topology: i32,
++    /// Each target's blend: its own, or the first's for every target where the state has no
++    /// blend per target (`IndependentBlendEnable` off), as D3D12 reads it.
++    pub(crate) blends: Vec<Blend>,
++    pub(crate) depth: Depth,
++    /// `D3D12_CULL_MODE` (1 none, 2 front, 3 back) and `D3D12_FILL_MODE` (2 wireframe, 3 solid).
++    pub(crate) cull: i32,
++    pub(crate) fill: i32,
++}
++
++/// A pipeline's kind from its programs' stages: `compute`, `mesh` (a mesh stage) or `graphics`.
++pub(crate) fn kind_of<'a>(stages: impl IntoIterator<Item = &'a str>) -> &'static str {
++    let mut kind = "graphics";
++    for stage in stages {
++        match stage {
++            "compute" => return "compute",
++            "mesh" => kind = "mesh",
++            _ => {}
++        }
++    }
++    kind
++}
++
++/// A field with no tab or line break in it; `-` for an empty one.
++fn clean(field: &str) -> String {
++    if field.is_empty() {
++        return "-".to_owned();
++    }
++    field.chars().map(|c| if matches!(c, '\t' | '\n' | '\r') { ' ' } else { c }).collect()
++}
++
++fn blend_short(b: &Blend) -> String {
++    if b.on {
++        let [s, d, o] = b.colour;
++        let [sa, da, oa] = b.alpha;
++        format!("1:{s},{d},{o},{sa},{da},{oa}:{:x}", b.mask)
++    } else {
++        format!("0:{:x}", b.mask)
++    }
++}
++
++fn join<T>(items: &[T], each: impl Fn(&T) -> String, by: &str) -> String {
++    if items.is_empty() {
++        return "-".to_owned();
++    }
++    items.iter().map(each).collect::<Vec<_>>().join(by)
++}
++
++/// One pipeline's line: where it was seen (`made` this run, or in the `cache`'s index), its kind,
++/// whether it is the quad mask variant, its programs as `stage:hash` (the hash as the runner logs
++/// it), and with a graphics state its targets, depth format, samples, topology, each target's
++/// blend, the depth state and cull and fill; `-` where there is none.
++pub(crate) fn pipeline_line(from: &str, kind: &str, quad: bool, stages: &[(&str, &str)], g: Option<&Graphics>) -> String {
++    let stages = join(stages, |(stage, hash)| format!("{}:{}", clean(stage), clean(hash)), " ");
++    let state = match g {
++        None => ["-"; 7].join("\t"),
++        Some(g) => {
++            let d = &g.depth;
++            [
++                join(&g.targets, i32::to_string, ","),
++                g.depth_format.to_string(),
++                g.samples.to_string(),
++                g.topology.to_string(),
++                join(&g.blends, blend_short, ";"),
++                format!("{},{},{},{}", u8::from(d.on), u8::from(d.write), d.func, u8::from(d.stencil)),
++                format!("{},{}", g.cull, g.fill),
++            ]
++            .join("\t")
++        }
++    };
++    format!("{}\t{}\t{}\t{stages}\t{state}", clean(from), clean(kind), u8::from(quad))
++}
++
++/// One program's line: the file of containers it was read from (its name only), the name its
++/// container carries if one, its stage, its hash as the runner logs it and its container's size
++/// in bytes. No code.
++pub(crate) fn program_line(file: &str, name: Option<&str>, stage: &str, hash: &str, bytes: usize) -> String {
++    format!("{}\t{}\t{}\t{}\t{bytes}", clean(file), clean(name.unwrap_or("")), clean(stage), clean(hash))
++}
++
++/// The file name of a path, without its folders (either separator).
++pub(crate) fn file_name(path: &str) -> &str {
++    path.rsplit(['\\', '/']).next().unwrap_or(path)
++}
++
++/// Whether a line is new.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Admit {
++    New,
++    Again,
++    /// Past the bound: not listed; `first` the first such.
++    Full { first: bool },
++}
++
++/// The lines listed, remembered by a 64-bit hash of each (a collision drops one line: about one
++/// in 10^9 at 200,000), at most `most` of them.
++pub(crate) struct Seen {
++    keys: HashSet<u64>,
++    most: usize,
++    full: bool,
++}
++
++impl Seen {
++    pub(crate) fn new(most: usize) -> Self {
++        Seen { keys: HashSet::new(), most, full: false }
++    }
++
++    pub(crate) fn admit(&mut self, line: &str) -> Admit {
++        let mut h = std::collections::hash_map::DefaultHasher::new();
++        line.hash(&mut h);
++        let key = h.finish();
++        if self.keys.contains(&key) {
++            return Admit::Again;
++        }
++        if self.keys.len() >= self.most {
++            let first = !self.full;
++            self.full = true;
++            return Admit::Full { first };
++        }
++        self.keys.insert(key);
++        Admit::New
++    }
++
++    pub(crate) fn len(&self) -> usize {
++        self.keys.len()
++    }
++}
++
++/// Said when the pipeline list's file is made.
++pub(crate) fn pipeline_start_line(asked: Pipelines, path: &str) -> String {
++    let cache = if asked == Pipelines::All {
++        "; at the start also every creation the pipeline cache's index (created-pipelines.bin) holds, \
++         as `cache` (no blob is loaded)"
++    } else {
++        ""
++    };
++    format!(
++        "pipeline list (LARP_F7_PIPELINE_LIST, f7.51): each distinct host pipeline made this run goes to {path} as \
++         `made`, a line each (kind, the title's programs by stage and hash, render target, depth and sample formats \
++         and counts, topology, blend, depth and stencil, cull and fill; the state as the runner read it, before the \
++         host's own changes), at most {MOST_PIPELINES}{cache}; file and log only"
++    )
++}
++
++/// Said once when the pipeline list reaches its bound.
++pub(crate) fn pipeline_full_line() -> String {
++    format!(
++        "pipeline list (LARP_F7_PIPELINE_LIST, f7.51): {MOST_PIPELINES} distinct pipelines listed; the list stops \
++         here, later ones are not written"
++    )
++}
++
++/// Said when the cache's index has been listed: `listed` new lines of its `records` creations, in
++/// `ms`; `folder`: whether the runner has a pipeline cache folder at all.
++pub(crate) fn cache_line(records: usize, listed: usize, ms: u64, folder: bool) -> String {
++    match folder {
++        false => "pipeline list (LARP_F7_PIPELINE_LIST=all, f7.51): no pipeline cache folder, so no index to list"
++            .to_owned(),
++        true if records == 0 => {
++            "pipeline list (LARP_F7_PIPELINE_LIST=all, f7.51): the pipeline cache's index (created-pipelines.bin) \
++             holds no creation yet; the made ones are listed"
++                .to_owned()
++        }
++        true => format!(
++            "pipeline list (LARP_F7_PIPELINE_LIST=all, f7.51): the pipeline cache's index (created-pipelines.bin) \
++             read in {ms} ms, no blob loaded: {records} creations, {listed} new lines as `cache` (the rest the same \
++             as one listed already)"
++        ),
++    }
++}
++
++/// Said when the program list is written: `n` programs, `named` with a name, `bytes` of
++/// containers (not written), in `ms`; `unread`: why the file stopped being read, if it did.
++pub(crate) fn programs_line(path: &str, n: usize, named: usize, bytes: u64, ms: u64, unread: Option<&str>) -> String {
++    let unread = unread.map(|why| format!("; the containers' file stopped being read: {why}")).unwrap_or_default();
++    format!(
++        "program list (LARP_F7_PROGRAM_LIST, f7.51): {n} programs of the title's containers kept by the cache \
++         (created-shaders.bin) listed to {path} in {ms} ms, {named} with a name; their {bytes} bytes of code are not \
++         written{unread}"
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn variables_read() {
++        assert_eq!(parse_pipelines(None), Ok(Pipelines::Off));
++        assert_eq!(parse_pipelines(Some(" 0 ")), Ok(Pipelines::Off));
++        assert_eq!(parse_pipelines(Some("1")), Ok(Pipelines::Made));
++        assert_eq!(parse_pipelines(Some("made")), Ok(Pipelines::Made));
++        assert_eq!(parse_pipelines(Some("all")), Ok(Pipelines::All));
++        assert!(parse_pipelines(Some("yes")).is_err());
++        assert_eq!(parse_programs(Some("")), Ok(false));
++        assert_eq!(parse_programs(Some("1")), Ok(true));
++        assert!(parse_programs(Some("all")).is_err());
++    }
++
++    #[test]
++    fn files_are_named_by_session_or_time() {
++        assert_eq!(folder(None, PIPELINE_DIR), PIPELINE_DIR);
++        assert_eq!(folder(Some("  "), PROGRAM_DIR), PROGRAM_DIR);
++        assert_eq!(folder(Some(r"E:\out\"), PROGRAM_DIR), r"E:\out\");
++        assert_eq!(file_path(r"E:\out\", None, 1700000000), r"E:\out\run-1700000000.tsv");
++        assert_eq!(file_path("E:/out/", Some("s-12"), 5), r"E:/out\s-12.tsv");
++        assert_eq!(file_path(r"D:\F7", Some(r"a/b\c:d"), 5), r"D:\F7\a_b_c_d.tsv");
++        assert_eq!(file_name(r"C:\x\y\created-shaders.bin"), "created-shaders.bin");
++        assert_eq!(file_name("a/b.bin"), "b.bin");
++        assert_eq!(file_name("b.bin"), "b.bin");
++    }
++
++    #[test]
++    fn kinds_follow_the_stages() {
++        assert_eq!(kind_of(["compute"]), "compute");
++        assert_eq!(kind_of(["mesh", "pixel"]), "mesh");
++        assert_eq!(kind_of(["vertex", "pixel"]), "graphics");
++        assert_eq!(kind_of([]), "graphics");
++    }
++
++    #[test]
++    fn a_compute_line_has_no_state() {
++        let line = pipeline_line("made", "compute", false, &[("compute", "00000000000000aa")], None);
++        assert_eq!(line, "made\tcompute\t0\tcompute:00000000000000aa\t-\t-\t-\t-\t-\t-\t-");
++        assert_eq!(line.split('\t').count(), PIPELINE_HEAD.split('\t').count());
++    }
++
++    #[test]
++    fn a_graphics_line_says_its_state_in_short() {
++        let g = Graphics {
++            targets: vec![10, 28],
++            depth_format: 40,
++            samples: 1,
++            topology: 3,
++            blends: vec![
++                Blend { on: true, colour: [5, 6, 1], alpha: [2, 1, 1], mask: 15 },
++                Blend { on: false, colour: [2, 1, 1], alpha: [2, 1, 1], mask: 7 },
++            ],
++            depth: Depth { on: true, write: false, func: 4, stencil: true },
++            cull: 3,
++            fill: 3,
++        };
++        let stages = [("vertex", "0000000000000001"), ("pixel", "0000000000000002")];
++        let line = pipeline_line("cache", "graphics", true, &stages, Some(&g));
++        assert_eq!(
++            line,
++            "cache\tgraphics\t1\tvertex:0000000000000001 pixel:0000000000000002\t10,28\t40\t1\t3\t\
++             1:5,6,1,2,1,1:f;0:7\t1,0,4,1\t3,3"
++        );
++        assert_eq!(line.split('\t').count(), PIPELINE_HEAD.split('\t').count());
++        let none = pipeline_line("made", "mesh", false, &[], Some(&Graphics::default()));
++        assert_eq!(none, "made\tmesh\t0\t-\t-\t0\t0\t0\t-\t0,0,0,0\t0,0");
++    }
++
++    #[test]
++    fn a_program_line_has_no_code_and_no_tabs_inside() {
++        let line = program_line("created-shaders.bin", Some("CS_Synthetic\tName"), "compute", "00000000000000ff", 4096);
++        assert_eq!(line, "created-shaders.bin\tCS_Synthetic Name\tcompute\t00000000000000ff\t4096");
++        assert_eq!(program_line("f.bin", None, "unknown", "0000000000000003", 0), "f.bin\t-\tunknown\t0000000000000003\t0");
++        assert_eq!(line.split('\t').count(), PROGRAM_HEAD.split('\t').count());
++    }
++
++    #[test]
++    fn seen_lists_each_line_once_up_to_its_bound() {
++        let mut seen = Seen::new(2);
++        assert_eq!(seen.admit("a"), Admit::New);
++        assert_eq!(seen.admit("a"), Admit::Again);
++        assert_eq!(seen.admit("b"), Admit::New);
++        assert_eq!(seen.admit("c"), Admit::Full { first: true });
++        assert_eq!(seen.admit("d"), Admit::Full { first: false });
++        assert_eq!(seen.admit("b"), Admit::Again);
++        assert_eq!(seen.len(), 2);
++        assert!(MOST_PROGRAMS >= MOST_PIPELINES);
++    }
++
++    #[test]
++    fn lines_name_their_variable() {
++        assert!(pipeline_start_line(Pipelines::Made, "x").contains("LARP_F7_PIPELINE_LIST"));
++        assert!(!pipeline_start_line(Pipelines::Made, "x").contains("cache's index"));
++        assert!(pipeline_start_line(Pipelines::All, "x").contains("cache's index"));
++        assert!(pipeline_full_line().contains("200000"));
++        assert!(cache_line(0, 0, 1, false).contains("no pipeline cache folder"));
++        assert!(cache_line(0, 0, 1, true).contains("no creation yet"));
++        assert!(cache_line(9, 7, 1, true).contains("9 creations, 7 new lines"));
++        assert!(programs_line("p", 3, 2, 10, 1, Some("torn")).contains("stopped being read: torn"));
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 93880a1..54965c2 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -130,6 +130,8 @@ mod f7twins;
+ /// F7 (f7.46 format probe): the shared-exponent format and 32-bit words through views of the other class, measured once, by variable.
+ mod f7formats;
+ mod f7castprobe;
++/// F7 (f7.51 lists): the host pipelines made and the programs the cache keeps, a line each without code, to files, by variable.
++mod f7lists;
+ /// F7 (f7.46 clear): a named program's outputs cleared before its first dispatch of each frame, a phase lever.
+ mod f7clear;
+ /// F7 (f7.21 bind VA): the host's GPU addresses of the named programs' views and indirect records, logged by variable.
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index 8d43ea6..45502bd 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -228,6 +228,21 @@ pub(crate) fn cache_counts() -> (u64, u64) {
+     make::cache_counts()
+ }
+ 
++/// F7 (f7.51 lists, `crate::f7lists`): each creation the cache's index holds, read again
++/// (`created::each_listed`).
++pub(crate) fn f7_each_listed(each: impl FnMut(&[(&'static str, String)], Option<&host::GraphicsState>)) -> Option<usize> {
++    created::each_listed(each)
++}
++
++/// F7 (f7.51 program list): every container the cache keeps, read again a record at a time
++/// (`created::each_container`).
++pub(crate) fn f7_each_container(each: impl FnMut(&[u8]) -> bool) -> Option<std::io::Result<u64>> {
++    created::each_container(each)
++}
++
++/// F7 (f7.51 program list): the name of the file of the containers the cache keeps.
++pub(crate) const F7_CONTAINERS_FILE: &str = created::SHADERS_FILE;
++
+ /// F7 (f7.6 counters), for the session watch: the host pipelines made and
+ /// held (`make::made_counts`).
+ pub(crate) fn made_counts(since: u64) -> [u64; 6] {
+diff --git a/crates/larp-gpu/src/pipeline/created.rs b/crates/larp-gpu/src/pipeline/created.rs
+index 382c757..b0212bd 100644
+--- a/crates/larp-gpu/src/pipeline/created.rs
++++ b/crates/larp-gpu/src/pipeline/created.rs
+@@ -56,7 +56,7 @@ use super::host::GraphicsState;
+ const FILE: &str = "created-pipelines.bin";
+ const TAG: &[u8; 8] = b"VICPSOS1";
+ /// The containers of the listed creations' shaders, each behind its length.
+-const SHADERS_FILE: &str = "created-shaders.bin";
++pub(super) const SHADERS_FILE: &str = "created-shaders.bin";
+ const SHADERS_TAG: &[u8; 8] = b"VICPSHD1";
+ /// The keys of the pipelines a draw asked a quad mask variant of, a line each.
+ const QUADS_FILE: &str = "quad-pipelines.txt";
+@@ -1051,6 +1051,29 @@ pub(crate) fn list() -> Vec<Listed> {
+     parse(&std::fs::read(dir.join(FILE)).unwrap_or_default()).0
+ }
+ 
++/// F7 (f7.51 lists, `crate::f7lists`): each creation [`FILE`] holds, read again here (the
++/// start's own reading is not touched): its programs by stage and hash, and its state if it has
++/// one. `None` with no cache folder; else the creations read.
++pub(crate) fn each_listed(mut each: impl FnMut(&[(&'static str, String)], Option<&GraphicsState>)) -> Option<usize> {
++    super::blobs::dir()?;
++    let list = list();
++    for listed in &list {
++        let graphics = listed.graphics();
++        each(&listed.shaders, graphics.as_deref());
++    }
++    Some(list.len())
++}
++
++/// F7 (f7.51 program list, `crate::f7lists`): every container [`SHADERS_FILE`] holds, read again
++/// a record at a time, given to `each` until it answers false. `None` with no cache folder; else
++/// how the reading ended.
++pub(crate) fn each_container(mut each: impl FnMut(&[u8]) -> bool) -> Option<io::Result<u64>> {
++    let dir = super::blobs::dir()?;
++    Some(std::fs::File::open(dir.join(SHADERS_FILE)).and_then(|file| {
++        read_records(BufReader::with_capacity(IO_BUFFER, file), SHADERS_TAG, |body| each(body))
++    }))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index a26e570..a40fc35 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -330,6 +330,41 @@ impl GraphicsState {
+         )
+     }
+ 
++    /// F7 (f7.51 pipeline list, `crate::f7lists`): what a pipeline's line says of the state:
++    /// the targets' formats, depth format, samples, topology, each target's blend as D3D12 reads
++    /// it, depth and stencil, cull and fill.
++    pub(crate) fn f7_listed(&self) -> crate::f7lists::pure::Graphics {
++        use crate::f7lists::pure::{Blend, Depth, Graphics};
++        let count = (self.targets.NumRenderTargets as usize).min(8);
++        let per_target = self.blend.IndependentBlendEnable.as_bool();
++        let blends = (0..count)
++            .map(|i| {
++                let b = &self.blend.RenderTarget[if per_target { i } else { 0 }];
++                Blend {
++                    on: b.BlendEnable.as_bool(),
++                    colour: [b.SrcBlend.0, b.DestBlend.0, b.BlendOp.0],
++                    alpha: [b.SrcBlendAlpha.0, b.DestBlendAlpha.0, b.BlendOpAlpha.0],
++                    mask: b.RenderTargetWriteMask,
++                }
++            })
++            .collect();
++        Graphics {
++            targets: self.targets.RTFormats[..count].iter().map(|f| f.0).collect(),
++            depth_format: self.depth_format.0,
++            samples: self.samples.Count,
++            topology: self.topology.0,
++            blends,
++            depth: Depth {
++                on: self.depth.DepthEnable.as_bool(),
++                write: self.depth.DepthWriteMask == D3D12_DEPTH_WRITE_MASK_ALL,
++                func: self.depth.DepthFunc.0,
++                stencil: self.depth.StencilEnable.as_bool(),
++            },
++            cull: self.rasterizer.CullMode.0,
++            fill: self.rasterizer.FillMode.0,
++        }
++    }
++
+     /// The targets it draws to, as text: their formats and the depth
+     /// format (`make::listed`'s choice of quad mask variants).
+     pub(crate) fn target_set(&self) -> String {
+@@ -1418,7 +1453,12 @@ impl HostPipeline {
+     /// state `g`, or for one compute shader. With `quad`, the quad mask
+     /// variant of the graphics one (`super::quad_pipeline`).
+     pub(crate) fn new(shaders: &[Arc<Shader>], g: Option<&GraphicsState>, quad: bool) -> Option<HostPipeline> {
+-        Self::build(shaders, g, quad, false)
++        let made = Self::build(shaders, g, quad, false);
++        // F7 (f7.51 pipeline list, `LARP_F7_PIPELINE_LIST`): its line; off, one read of a `OnceLock`.
++        if let Some(p) = &made {
++            crate::f7lists::made(shaders, g, quad, p.compute, p.mesh);
++        }
++        made
+     }
+ 
+     fn build(
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 66d1b1a..1943894 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -1709,6 +1709,9 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
+     static START: std::sync::Once = std::sync::Once::new();
+     let lazy = lazy_pipelines();
+     START.call_once(|| {
++        // F7 (f7.51 lists): the cache's index and containers listed, by variable, on a thread
++        // of their own.
++        crate::f7lists::at_start();
+         if lazy {
+             if !no_hold() { set_worker_phase(&HOLD, true); }
+             LISTED_QUEUED.store(true, Ordering::Relaxed);
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 3350994..f50ee20 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -311,6 +311,23 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_FLOAT_TWINS",
+     // F7 (f7.21 bind VA): log lines only; no translated pipeline is described by it.
+     "LARP_F7_BIND_VA",
++    // F7 (f7.51 lists): the pipelines made and the programs the cache keeps, a line each, to
++    // files (`crate::f7lists`); no pipeline is described by them.
++    "LARP_F7_PIPELINE_LIST",
++    "LARP_F7_PIPELINE_LIST_DIR",
++    "LARP_F7_PROGRAM_LIST",
++    "LARP_F7_PROGRAM_LIST_DIR",
++    // F7 (f7.46 to f7.50, listed in f7.51): a start probe on a queue of its own, clears and
++    // marker fills recorded before a named program, read-backs of its records, log lines, and
++    // which host textures are made castable; no translated pipeline is described by them, so an
++    // A/B of them keeps the warm start.
++    "LARP_F7_FORMAT_PROBE",
++    "LARP_F7_CLEAR_AT",
++    "LARP_F7_PROGRAM_RECORDS",
++    "LARP_F7_MARK_AT",
++    "LARP_F7_RECORD_WRITERS",
++    "LARP_F7_E5_CAST_PROBE",
++    "LARP_F7_E5_COPY",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -900,6 +917,10 @@ mod tests {
+             "LARP_F7_VIEW_MISMATCH_DIR", // F7 (f7.40): where the mismatch file goes.
+             "LARP_F7_FLOAT_TWINS", // F7 (f7.41): views and castable textures only.
+             "LARP_F7_BIND_VA", // F7 (f7.21 bind VA): log lines only.
++            // F7 (f7.51 lists): files and log lines only.
++            "LARP_F7_PIPELINE_LIST", "LARP_F7_PIPELINE_LIST_DIR", "LARP_F7_PROGRAM_LIST", "LARP_F7_PROGRAM_LIST_DIR",
++            // F7 (f7.46 to f7.50): probes, clears, marker fills, read-backs, castable textures.
++            "LARP_F7_FORMAT_PROBE", "LARP_F7_CLEAR_AT", "LARP_F7_PROGRAM_RECORDS", "LARP_F7_MARK_AT", "LARP_F7_RECORD_WRITERS", "LARP_F7_E5_CAST_PROBE", "LARP_F7_E5_COPY",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+
