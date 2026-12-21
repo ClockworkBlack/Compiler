@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T22:43Z",
+ "updated": "2026-12-21T22:46Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2228,11 +2228,12 @@
    "owner": "any",
    "order": 2,
    "title": "The cast changes colour every frame and the hair dots take its colour (fix try 9 video): one fault. The grading table's bake 052a2316a03b9ba1 holds a white balance (temperature and green-to-magenta tint, read each frame from a parameter texture whose writer no log names), and the casts lie on its two axes; a program also measures the scene's average colour. Second reading: the light stand-in, fed by the frame before, is tinted by wrong surfaces",
-   "next": "GPU session: does the measured average colour steer the white balance, and who writes its two texels. Runner: can f7.59 print them. Judge after the owner's fix try 10 whether the cast still moves.",
+   "next": "Runner: does a texture upload copy from the title's memory when the list runs (source rows reused), and can a line name the upload that fills the white balance's texture. Judge after the owner's fix try 10 whether the cast still moves.",
    "evidence": [
     "MRD321",
     "MRD314",
-    "MRD322"
+    "MRD322",
+    "MRD323"
    ]
   },
   {
@@ -2241,10 +2242,11 @@
    "status": "lead",
    "owner": "runner",
    "order": 3,
-   "title": "Every world run of 21 Dec dropped 72 to 350 compute jobs at the container's 500 ms wait bound, a memory move, character skinning and hair strand interpolation among them, and 30 to 174 draw program pairs; the base warns that dropped set-once work stays wrong for minutes",
-   "next": "Runner: which dropped programs carry state between frames, what an unbounded wait costs at world start with the blobs on disk, and why draws drop while every pipeline is said to be waited for.",
+   "title": "All 20 stored world runs since 19 Dec dropped compute jobs at the container's 500 ms wait bound (48 to 14,206 a run); the grading bake was the first job dropped in two of them, and its set-once feeder table, character skinning and hair strand jobs are at risk; the base warns that dropped set-once work stays wrong for minutes. The GPU session ranks removing the drops first among settings (about 40 % for tint and hair dots)",
+   "next": "Runner: which form is safe for the title's watchdog (bound unset, a long bound, or every compute program made at start) and what it costs at world start. Then it goes on fix try 11.",
    "evidence": [
-    "MRD321"
+    "MRD321",
+    "MRD323"
    ]
   },
   {
@@ -2253,12 +2255,13 @@
    "status": "lead",
    "owner": "driver",
    "order": 2,
-   "title": "Fix try 11 (being settled, after fix try 10's run): the same exe, plus one colour lever from: a guard on the grading bake's stores, a neutral white balance, a bound on the reflection filters' output, no dropped jobs, the stand-in's one-bounce switch; each goes in only if it changes nothing on a healthy frame",
+   "title": "Fix try 11 (being settled, after fix try 10's run): the same exe plus two settings: no dropped jobs (the wait bound removed) and a guard on the grading bake's store (non-finite to 0, cap 2); about 45 % for the moving tint by the GPU session. A runner build that snapshots upload sources (as upstream did for the hair colour tables) is the next lever if the cast stays",
    "next": "Wait for the runner's desk read (table format, the filter's factor, the wait bound, the hair tables) and the owner's fix try 10; then send mods one set of values and check the list by script.",
    "evidence": [
     "MRD321",
     "MRD320",
-    "MRD322"
+    "MRD322",
+    "MRD323"
    ]
   }
  ]
