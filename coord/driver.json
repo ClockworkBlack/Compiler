@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T02:16Z",
+ "updated": "2026-12-21T02:17Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1256,10 +1256,11 @@
    "owner": "any",
    "title": "Push no change to a workflow file while a build that should publish is still running: GitHub then refuses that build's prerelease with HTTP 403 (6 of 6 refusals in the runner workflow's last 33 finished builds, none of the 27 that published). A re-run is refused again while the branch's workflow file differs from the built commit's. Keep version labels out of workflow files",
    "evidence": [
-    "MRD191"
+    "MRD191",
+    "MRD197"
    ],
-   "next": "Told the runner at 01:29 UTC 21 Dec, while run 182 (f7.54) was building: no label bump until it has published, no re-run of run 177 (f7.53), then move the label out of the workflow file. 01:32 UTC: the runner agrees: nothing touching the workflow file until run 184 has published, run 177 is not re-run, f7.53 is dropped, and after run 184 the label moves to a one-line file under kit/xbox-series/runner/.",
-   "updated": "2026-12-21T01:32Z"
+   "next": "Told the runner at 01:29 UTC 21 Dec, while run 182 (f7.54) was building: no label bump until it has published, no re-run of run 177 (f7.53), then move the label out of the workflow file. 01:32 UTC: the runner agrees: nothing touching the workflow file until run 184 has published, run 177 is not re-run, f7.53 is dropped, and after run 184 the label moves to a one-line file under kit/xbox-series/runner/. 02:17 UTC: done. The runner's label is read from kit/xbox-series/runner/LABEL (its branch at ca1e69f7, MRD197), and by the runner its test build, run 185, read f7.54 from that file, found that build name in the exe and published nothing, as a push build should. So a label bump no longer touches the workflow file; the rule still holds for any other change to a workflow file while a publishing build runs.",
+   "updated": "2026-12-21T02:17Z"
   },
   {
    "id": "speckle.run-guard-cap",
