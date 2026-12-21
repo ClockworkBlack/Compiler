@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T01:03Z",
+ "updated": "2026-12-21T01:16Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -303,7 +303,8 @@
     "MRD97"
    ],
    "expect": "See the fps board's pace.perfetto-sched: what the title's threads do in the not-yet-sent gap",
-   "updated": "2026-12-18T02:15Z"
+   "updated": "2026-12-21T01:16Z",
+   "next": "21 Dec: open to any cool session with the Chromebook on adb; not in the queue (the fps board's pace.perfetto-sched)."
   },
   {
    "id": "speckle.run-vt-cut",
@@ -378,7 +379,7 @@
   {
    "id": "speckle.run-capture",
    "kind": "run",
-   "status": "ready",
+   "status": "out",
    "owner": "owner",
    "order": 6,
    "title": "A capture run on runner f7.18: VKD3D_SHADER_DUMP_PATH=D:\\F7\\vkd3d-dump (folder made first in Download/F7) plus LARP_SHADER_SAVE=D:\\F7\\shaders with no filter (manifest.tsv), LARP_CARD_TIMES=1, LARP_F7_TARGET_WRITERS=1 and LARP_F7_MESH_LIVE=1 (live of declared primitives, log only); load, a minute near lights, one menu, quit; zip both folders for the private workbench; then remove the four variables",
@@ -391,11 +392,12 @@
     "MRO33",
     "MRL68",
     "MRD103",
-    "MRD104"
+    "MRD104",
+    "MRD139"
    ],
    "expect": "Thousands of .dxil/.spv/.rs files; a longer load; the F7 Turnip cache lines say 'from memory' or 'from Mesa's disk cache', not 'compiled'. Its frame rates do not count. Wrong if the folder stays empty or the driver compiles again",
-   "updated": "2026-12-19T01:08Z",
-   "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download. Runner, 18 Dec 02:10: f7.18 is out and the capture can ride on any of the f7.18 arms; kept apart from the barycentrics run, whose cold start is heavy already. 18 Dec 17:40: moved up to straight after the leave-outs run (barycentrics and FSR are out, MRL75); no game program is in the private workbench yet, the eight ride on the leave-outs run 21:35: its program save rides on speckle.run-raw-views; this run keeps only VKD3D_SHADER_DUMP_PATH (VKD3D-Proton's SPIR-V of every program), after it. With TU_F7_SHADER_CENSUS=2 (every shader in the census; the fps session's ask, 21:50) and guest-stdout.log in the upload."
+   "updated": "2026-12-21T01:16Z",
+   "next": "On f7.18 only: before f7.18 every VKD3D_* variable entered the runner's warm-manifest identity, so VKD3D_SHADER_DUMP_PATH on f7.17 or older costs the warm start twice (on, then off); f7.18 makes it runtime-only. D: is Download. Runner, 18 Dec 02:10: f7.18 is out and the capture can ride on any of the f7.18 arms; kept apart from the barycentrics run, whose cold start is heavy already. 18 Dec 17:40: moved up to straight after the leave-outs run (barycentrics and FSR are out, MRL75); no game program is in the private workbench yet, the eight ride on the leave-outs run 21:35: its program save rides on speckle.run-raw-views; this run keeps only VKD3D_SHADER_DUMP_PATH (VKD3D-Proton's SPIR-V of every program), after it. With TU_F7_SHADER_CENSUS=2 (every shader in the census; the fps session's ask, 21:50) and guest-stdout.log in the upload. 21 Dec: out. The stock dump of everything was replaced by VKD3D-Proton build 9's named dump, first used in the 18:25 UTC run of 19 Dec (MRD139), and by the runner's own program save; the save of every program is a draft entry on the mods session's run sheet."
   },
   {
    "id": "speckle.run-fsr-off",
@@ -557,7 +559,7 @@
   {
    "id": "speckle.run-raw-views",
    "kind": "run",
-   "status": "ready",
+   "status": "out",
    "owner": "owner",
    "order": 4,
    "title": "runner f7.21 (prerelease f7-runner-vodka-legacy-0.8.5-f7.21-run83, vodka-legacy.exe SHA-256 72f5ff35…6138, downloaded and checked) on Turnip F7fault2 (F7fault1 plus patch 0014): the 17:25 run's settings (LARP_EMULATE_BARYCENTRICS=1, LARP_UPSCALER=off) plus LARP_F7_UINT_PLACES=ALLOC-A:1+8,ALLOC-B:1+8,ALLOC-C:1+8 (cold start once), LARP_F7_VIEW_MISMATCH=1, LARP_F7_COLOUR_CENSUS=1, LARP_F7_BIND_VA=1 with LARP_F7_PROGRAM_INFO on the eight, LARP_SHADER_SAVE=D:\\F7\\shaders with LARP_F7_SHADER_SAVE_ONLY removed (every program, about 190 MB from the cache at start), LARP_CARD_TIMES=1, LARP_F7_MESH_LIVE=1, LARP_F7_TARGET_WRITERS=1; LARP_F7_RT_RESOLVES and LARP_F7_SSR removed; charged above half, unplugged, cool; screenshots in the yard and near lights; upload guest-stdout.log, turnip-memory.log, the logcat and the shaders folder",
@@ -570,11 +572,13 @@
     "MRD122",
     "MRL78",
     "MRD118",
-    "MRD119"
+    "MRD119",
+    "MRD143",
+    "MRD144"
    ],
    "expect": "The allocator's record x reads (c + 31) / 32, well under the 2,048 cap, and the word after the count reads c; the mismatch log (up to 64 lines) names every other program and fixed place that declares float over an integer view, colour passes included or not, which decides whether the runner's general fix is needed; the census names the first point with bad texels. The picture may not change from fixing the three generators alone (the cap already bounded them). Wrong if the records still read 0x1C00000 + 256 c with the places declared uint",
-   "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point Driver: F7fault1 (gpu.turnip-fault, published and checked); it changes no picture and keeps the pipelines, and a GPU hang then leaves a fault report. The owner asked (18 Dec ~20:40) for a build that logs the GPU addresses of the counter and record buffers: asked of the runner as f7.21 (f7.20 plus a runtime-only bind-address log, matched against F7fault1's fault addresses); if it comes, the run uses f7.21 in place of f7.20. 21:35: the owner wants all programs saved: the run becomes f7.21 (runner building: f7.20 plus LARP_F7_BIND_VA and a start-up export of programs from the runner's cache of every program the game created) with LARP_F7_SHADER_SAVE_ONLY removed and LARP_SHADER_SAVE, LARP_CARD_TIMES=1 and LARP_F7_MESH_LIVE=1 kept, on F7fault1. Plain DXIL for every exported program is made offline with the runner's own translator (private workbench). VKD3D_SHADER_DUMP_PATH stays for speckle.run-capture. Upload guest-stdout.log (LARP_CARD_TIMES' minute lines are only there; 17:43's never reached anyone).",
-   "updated": "2026-12-18T22:04Z"
+   "next": "f7.20 published 18 Dec 19:10 (workflow run 50365558114, 18 f720_ tests pass). Read: the 'uint places' start and per-place 'applied' lines, the allocator's read-back, the mismatch list (send it to the runner), the census's first point Driver: F7fault1 (gpu.turnip-fault, published and checked); it changes no picture and keeps the pipelines, and a GPU hang then leaves a fault report. The owner asked (18 Dec ~20:40) for a build that logs the GPU addresses of the counter and record buffers: asked of the runner as f7.21 (f7.20 plus a runtime-only bind-address log, matched against F7fault1's fault addresses); if it comes, the run uses f7.21 in place of f7.20. 21:35: the owner wants all programs saved: the run becomes f7.21 (runner building: f7.20 plus LARP_F7_BIND_VA and a start-up export of programs from the runner's cache of every program the game created) with LARP_F7_SHADER_SAVE_ONLY removed and LARP_SHADER_SAVE, LARP_CARD_TIMES=1 and LARP_F7_MESH_LIVE=1 kept, on F7fault1. Plain DXIL for every exported program is made offline with the runner's own translator (private workbench). VKD3D_SHADER_DUMP_PATH stays for speckle.run-capture. Upload guest-stdout.log (LARP_CARD_TIMES' minute lines are only there; 17:43's never reached anyone). 21 Dec: out. No run on f7.21 is in the staged record; later builds carried its switches (the 00:56 UTC run of 19 Dec ran f7.24, MRD143), and view class and the float twins replaced the integer places from f7.41 (MRD144).",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "gpu.turnip-fault",
@@ -604,12 +608,12 @@
    ],
    "expect": "VISE loads under GameNative's Wine and FEX and costs a few ms a frame at most; two runs at the frozen scene differ much less than today's 2.7 to 4.1 fps swing, and the speckle screenshots and colour census become comparable run to run. Wrong if it will not load, or its own cost hides the difference",
    "next": "Owner's word on running a verified third-party DLL given 18 Dec (relayed by the runner session). Waits for the mods session's verified build and the two runs before it; kept out of the speckle runs, which test the count fix while a GPU hang is open. 22:06: run 6 is VISE's load-and-cost check (pace.run-vise-load); this freeze run follows only if the cost is within noise. The mods session builds VISE once the owner confirms in its own session.",
-   "updated": "2026-12-19T01:08Z"
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "pace.run-vise-load",
    "kind": "run",
-   "status": "ready",
+   "status": "open",
    "owner": "owner",
    "order": 7,
    "title": "VISE loaded with no script, overlay and tracer off, on the run-5 settings (WINEDLLOVERRIDES=xinput1_4=n,b, LARP_CARD_TIMES=1, F7_RUNLOG=1); nothing else changed",
@@ -617,8 +621,8 @@
     "MRD118"
    ],
    "expect": "vise.log shows the proxy loaded and the build matched; card ms a frame and per-thread waits within the run-to-run noise of run 5. Wrong if it will not load or costs more than a few ms a frame",
-   "next": "22:25: VISE v0.8.0 built and inspected by the mods session, never run, in the private Codebreakers repo (branch claude/jolly-einstein-iziuda, vise/dist): six files go beside vodka-legacy.exe, no subfolders; xinput1_4.dll 704,232 B sha256 38e36042…a090; vise_core.dll 6,275,220 B 4b42a539…e23c; vise-luau.asi 5,331,479 B 728166e4…c5f5; vise.ini 407 B a4586e2e…c731 (overlay, DevBridge and tracer off); two data files. The load is NOT to use a container-wide WINEDLLOVERRIDES (the runner: it may displace GameNative's own list; Wine skips a game-folder xinput1_4 by default): use f7.22's one-line 'VISE:' start line and LARP_F7_VISE_ORDER=1 (the rule for the runner exe only, then restart). Steps for the owner are written once f7.22 is published and after runs 4 and 5. 22:36: f7.22 published (run 86, vodka-legacy.exe 31,262,720 B, SHA-256 757f613a…e8bb, downloaded and checked): it is f7.21 plus the VISE line and LARP_F7_VISE_ORDER=1. Steps written for the owner in chat; this run still follows runs 4 and 5.",
-   "updated": "2026-12-19T01:08Z"
+   "next": "22:25: VISE v0.8.0 built and inspected by the mods session, never run, in the private Codebreakers repo (branch claude/jolly-einstein-iziuda, vise/dist): six files go beside vodka-legacy.exe, no subfolders; xinput1_4.dll 704,232 B sha256 38e36042…a090; vise_core.dll 6,275,220 B 4b42a539…e23c; vise-luau.asi 5,331,479 B 728166e4…c5f5; vise.ini 407 B a4586e2e…c731 (overlay, DevBridge and tracer off); two data files. The load is NOT to use a container-wide WINEDLLOVERRIDES (the runner: it may displace GameNative's own list; Wine skips a game-folder xinput1_4 by default): use f7.22's one-line 'VISE:' start line and LARP_F7_VISE_ORDER=1 (the rule for the runner exe only, then restart). Steps for the owner are written once f7.22 is published and after runs 4 and 5. 22:36: f7.22 published (run 86, vodka-legacy.exe 31,262,720 B, SHA-256 757f613a…e8bb, downloaded and checked): it is f7.21 plus the VISE line and LARP_F7_VISE_ORDER=1. Steps written for the owner in chat; this run still follows runs 4 and 5. 21 Dec: not in the owner's queue: a draft entry on the run sheet; it waits behind the colour and mesh sessions.",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "speckle.vkd3d-override",
@@ -639,32 +643,37 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 5,
+   "order": 10,
    "title": "After the budget run: the same set-up plus FEX_VECTORTSOENABLED=1 and FEX_MEMCPYSETTSOENABLED=1 in Edit container › Environment (the Intermediate preset keeps scalar TSO on but vector and memcpy/memset ordering off); nothing else changed. Proof the variables reached the game: fex-runtime.log's vodka-legacy.exe line reads fex_vtso \"1\"",
    "evidence": [
     "MRD130",
     "MRD131",
-    "MRD132"
+    "MRD132",
+    "MRD150",
+    "MRD152"
    ],
    "expect": "If the world-entry crash (a null first field read on the title thread, 1 of 3 loads, warm starts) is a store-ordering race under FEX, it stops; judged on 3 or more cool world entries per arm, with crash count and world-entry time (the slower vector code's cost). Wrong if it still crashes with fex_vtso 1 (then not ordering)",
-   "next": "Agreed with the runner session 19 Dec 05:10 UTC; the app passes container FEX_* variables to every process (BionicProgramLauncherComponent), so no build is needed",
-   "updated": "2026-12-19T05:52Z"
+   "next": "Agreed with the runner session 19 Dec 05:10 UTC; the app passes container FEX_* variables to every process (BionicProgramLauncherComponent), so no build is needed 21 Dec: held: a draft entry on the run sheet, offered only if the crash comes back; neither run of 20 Dec crashed (MRD150, MRD152).",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "gpu.run-clamp",
    "kind": "run",
-   "status": "ready",
+   "status": "done",
    "owner": "owner",
    "order": 1,
    "title": "The clamp run: app 1.4.31 (VKD3D build 10), runner f7.31, Turnip F7passes1, the 04:52 run's switches unchanged (MISS_WALKS=1, --card-budget 3500 --stream-budget 1800, TU_F7_FAULT_INFO=0 kept), plus VKD3D_F7_OVERRIDE_DIR=D:\\F7\\override holding the gpu session's 57764250488c0fd3.spv (SHA-256 86c11922…3140), LARP_F7_SHADER_SAVE_ONLY on the gpu session's ten programs, and the runner's log-only switches (LARP_CARD_TIMES=1, LARP_F7_GPU_TIMES=1, LARP_F7_TARGET_WRITERS=1, LARP_F7_MESH_LIVE=1, LARP_F7_VIEW_MISMATCH=1, LARP_F7_BIND_VA=1, LARP_F7_PROGRAM_INFO, LARP_F7_COLOUR_CENSUS=1; LARP_HITCH_MS is on by default), TU_F7_SHADER_CENSUS=2 and F7_RUNLOG=1; never VKD3D_SHADER_DUMP_PATH (stock, global); dump variables removed; battery over 50 %, cool start",
    "evidence": [
     "MRD131",
     "MRD132",
-    "MRD133"
+    "MRD133",
+    "MRD134",
+    "MRD135",
+    "MRD136"
    ],
    "expect": "'F7: override 57764250488c0fd3 (.spv, 53956 bytes)' once; hold near 7-8 s; the coloured dots fewer or gone if the reflection filter's bright output is their source; wrong if they look the same (then the source is upstream of that filter)",
-   "next": "The owner's sheet is the mods session's pace.full-capture (claude/jolly-einstein-iziuda e5e27238): its VKD3D and Turnip lines checked by the driver 19 Dec 05:58 UTC (override dir kept; no stock dump or override and no F7 dump; TU_F7_FAULT_INFO=0; TU_F7_SHADER_CENSUS=2; F7_RUNLOG=1). Then gpu.run-fault-info's two f7.32 starts",
-   "updated": "2026-12-19T05:58Z"
+   "next": "The owner's sheet is the mods session's pace.full-capture (claude/jolly-einstein-iziuda e5e27238): its VKD3D and Turnip lines checked by the driver 19 Dec 05:58 UTC (override dir kept; no stock dump or override and no F7 dump; TU_F7_FAULT_INFO=0; TU_F7_SHADER_CENSUS=2; F7_RUNLOG=1). Then gpu.run-fault-info's two f7.32 starts 21 Dec: closed. It ran on 19 Dec at 16:18 and 16:31 UTC (MRD134, MRD135) and, with the override translated, at 17:25 (MRD136); the store-guard runs followed (gpu.run-fault-info).",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "gpu.run-fault-info",
@@ -701,7 +710,7 @@
   {
    "id": "pace.mesh-compact-off",
    "kind": "run",
-   "status": "open",
+   "status": "out",
    "owner": "owner",
    "order": 2,
    "title": "After runs 2 and 3: the same runner, app, driver and every variable as run 3, with LARP_F7_MESH_COMPACT taken out; cool start, unplugged; no warm-up needed (the runner confirmed at 18:20 that COMPACT, CULL and LIVE are runtime-only in f7.36)",
@@ -710,8 +719,8 @@
     "MRD138"
    ],
    "expect": "Mesh emulation falls from about 220 ms a world frame by up to the 74 ms of compaction, less any rise in raster (48 ms now); judged on the per-minute world fps and frame interval, not card time alone (compaction may save memory). Wrong if the world gets slower: then compaction pays for itself",
-   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time",
-   "updated": "2026-12-19T19:35Z"
+   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time 21 Dec: out as a session of its own. Compaction on or off is a phase lever inside the phase plans; the fps session judges the mesh levers (its board: pace.mesh-emulation).",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "pace.mesh-arms",
@@ -722,41 +731,45 @@
    "title": "Mesh emulation arms on a runner build carrying fps's SCANLESS, INDEXED and ONEPASS patches, after the frame-graph run: A today's settings, E A + LARP_F7_MESH_ONEPASS=1 (one one-workgroup dispatch per compacted draw instead of three), F A + ONEPASS=1 + INDEXED=1; in that order, each a cool start, unplugged, LARP_CARD_MESH_PIPELINES=1 on all; F needs one warm-up first (INDEXED adds pipelines and re-keys the warm manifest: runner 18:20). B (SCANLESS), C (INDEXED alone) and D (compaction off) only if E or F surprise",
    "evidence": [
     "MRD137",
-    "MRD138"
+    "MRD138",
+    "MRD184"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan",
-   "updated": "2026-12-19T19:35Z"
+   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it.",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "other.frame-graph-run",
    "kind": "run",
-   "status": "open",
+   "status": "done",
    "owner": "owner",
    "order": 3,
    "title": "After run 3: one run on runner f7.38 (run 130, building: f7.37 plus fps's ONEPASS 0089; f7.37 is skipped, so one exe covers this run and the mesh arms) with run 2's variables plus LARP_F7_FRAME_GRAPH=2; it is also f7.37's warm-up (a new exe rebuilds the warm manifest once; translations stay cached). The owner uploads the logs and the .jsonl from Download/F7/framegraph",
    "evidence": [
     "MRD139",
-    "MRL89"
+    "MRL89",
+    "MRD148",
+    "MRD150"
    ],
    "expect": "A frame graph of two world frames (writers and readers of every target) about 30 s into the world, those two frames very slow by design; the census, now over 64 table views and with per-channel min and max, counts the spatial filter's colour input r1+64 at last. Wrong if the .jsonl is missing or the census still skips r1+64",
-   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time",
-   "updated": "2026-12-19T19:35Z"
+   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time 21 Dec: closed. The frame graph was written in the 23:34 UTC run of 19 Dec (frames 3046 and 3047, 22 passes) and in the 19:24 UTC run of 20 Dec (21 passes), by those runs' guest logs; the marker entry has a graph phase of its own.",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "speckle.rays-blocked",
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 4,
+   "order": 6,
    "title": "Rays (a lead from gpu, [inferred]): every traced ray misses on the phone, so the GI probes and gathers see open sky and sun everywhere. Test, no new build: after the frame-graph run, on the same runner (f7.38) and settings plus LARP_F7_DROP_PROGRAMS=f22a76fcb967ee59,6d7fe7745ab9c6d8,3592426e3e9142d8 (screen-probe ray trace, the V-buffer ray trace and the primary gather; the irradiance-cache gather is already skipped), screenshots at the same places. Arm B only if arm A's picture breaks badly: the same without 3592426e3e9142d8",
    "evidence": [
     "MRD139",
-    "MRL89"
+    "MRL89",
+    "MRL111"
    ],
    "expect": "Isolated bright dots gone or far fewer; GI stale or darker, so judge only the dots, not the overall colour. If the dots stay, the ray lead is closed",
-   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time",
-   "updated": "2026-12-19T19:35Z"
+   "next": "On f7.39 (run 132, building): one warm-up session with the same variables (the integer-places string included, 13+ min in the world, one full cycle so every arm's pipelines are made; its numbers are not results), then the phase session: LARP_F7_PHASES=graph+compact:60;compact:60;compact+onepass:60;compact:60;compact+onepass+indexed:60;compact:60;compact+scanless:60;compact:60;base:60;compact:60;compact+drop:90 and LARP_F7_PHASES_START=60 (runner 19:24, all runtime-only). Each arm is judged against its two neighbouring compact phases; cycle 2, if reached, is a heat check only and its phase 12 is discarded. Heat, clocks and memory per phase come from f7 bench on the Chromebook (package app.gamenative.f7), joined by time 21 Dec: not run as a test of its own. The lead stands (MRL111: light that counts on ray-traced occlusion is the likeliest source of the over-bright texels). The fps session has proposed a drop-phase test to the runner, after the marker run and arm E; the colour reading of that phase is the driver session's.",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -1155,11 +1168,12 @@
     "MRD187",
     "MRL114",
     "MRO54",
-    "MRD157"
+    "MRD157",
+    "MRD189"
    ],
    "expect": "Still most likely the same counts of over-bright texels at the haze pass and the same patches, at a somewhat lower frame rate: the over-bright values are already in the packed light textures, which are uncompressed on every path (MRD164, MRD186), and the fault fits the title's own arithmetic (MRL111). But no change is no longer a safe guess: on this stack only render and depth targets are compressed, and the scene colour, where the census found the bright texels, is one of them, drawn into and stored to by compute and never cleared whole (MRL114). If the patches or the counts go: the split is by VKD3D_CONFIG names, disable_uav_compression first (MRO54); flushall alone is the other half and points at a missed barrier",
-   "next": "With the owner since 00:41 UTC 21 Dec as a pick in the run list (Codebreakers 61f02890, f7-runs.json SHA-256 c1500a25…ff4c, checked here), a second session of the same sitting. What it reaches (host test, MRD186): noubwc changes the render and depth targets only, everything else being uncompressed already at VKD3D-Proton's request; flushall covers the barrier class only, not the layer's own copies (MRD187). Read in its upload: the session record's TU_DEBUG line first, then the census counts of over-bright texels at the haze pass and the plain-phase pictures against the marker run's. No rate verdict from it",
-   "updated": "2026-12-21T01:03Z"
+   "next": "With the owner since 00:41 UTC 21 Dec as a pick in the run list (Codebreakers 61f02890, f7-runs.json SHA-256 c1500a25…ff4c, checked here), a second session of the same sitting. What it reaches (host test, MRD186): noubwc changes the render and depth targets only, everything else being uncompressed already at VKD3D-Proton's request; flushall covers the barrier class only, not the layer's own copies (MRD187). Read in its upload: the session record's TU_DEBUG line first, then the census counts of over-bright texels at the haze pass and the plain-phase pictures against the marker run's. No rate verdict from it 01:08 UTC: by the runner, each changed VKD3D_CONFIG value is one slower start (MRD189); asked it to leave the four compression names out of the manifest identity in a later build.",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "speckle.layer-copy-counters",
@@ -1170,11 +1184,12 @@
    "evidence": [
     "MRD187",
     "MRD185",
-    "MRO53"
+    "MRO53",
+    "MRD189"
    ],
    "expect": "Once printed: planes not given back to a twin 0 or small and steady, few alias copies a frame, no program that both writes a texture and reads its cast view in one command, a handful of title castable lists. A steady count of planes not given back, or a program in the write-and-read list, would move the search to the layer's copies",
-   "next": "Asked of the runner at 01:04 UTC 21 Dec: the three counts on the info level or in the session watch line in its next build, and which of the light pair's texture and the float twins' integer textures are render targets (only those are compressed, MRD186)",
-   "updated": "2026-12-21T01:03Z"
+   "next": "Asked of the runner at 01:04 UTC 21 Dec: the three counts on the info level or in the session watch line in its next build, and which of the light pair's texture and the float twins' integer textures are render targets (only those are compressed, MRD186) Answered at 01:08 UTC 21 Dec (MRD189): the lines are on the info level from f7.53 (patch 0107, workflow run 177 in build), bar the by-program list; the runner adds the render-target flag nowhere. Next: check f7.53 here, then read the lines in its first session. Asked back: a count of the castable textures by flag class in the format-view line, and the by-program hook only behind a run-time switch.",
+   "updated": "2026-12-21T01:16Z"
   },
   {
    "id": "gpu.vkd3d-compression-request",
@@ -1190,6 +1205,40 @@
    "expect": "No frame-rate gain worth a build on this phone: the frame is bound by compute and mesh stand-in time on a throttled GPU, not by memory traffic; leaving the request out would bring back the risk of garbage blocks in textures a replayed console title never initialises",
    "next": "Watch issue 3586 in the pool. If upstream changes it, it enters with a later VKD3D-Proton base as an A/B behind a variable, judged with the census; no F7 VKD3D build for it now",
    "updated": "2026-12-21T01:03Z"
+  },
+  {
+   "id": "speckle.run-resolve-count",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 4,
+   "title": "The colour session on runner f7.53, that exe's first session on the phone (its start rebuilds the warm manifest, so its frame rate is not judged): the marker entry's base with the runner's advised settings: view class on, float twins on, LARP_F7_FLOAT_TWINS_UAV unset, the temporal resolve 22f4971293b8fdcc named in LARP_F7_PROGRAM_INFO and counted by LARP_F7_RESOLVE_AT, the census on, LARP_F7_PIPELINE_LIST=all; cool start, unplugged, the same spot, 4 minutes",
+   "evidence": [
+    "MRD188",
+    "MRD189",
+    "MRD182",
+    "MRL111",
+    "MRO53"
+   ],
+   "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53)",
+   "next": "Waits for the marker run's reading and for f7.53 to be published and checked here; the mods session then writes the entry. f7.51 and f7.52 are checked and stay off the phone; f7.52 is the fallback (MRD188).",
+   "updated": "2026-12-21T01:16Z"
+  },
+  {
+   "id": "pace.run-crowd",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 5,
+   "title": "The fps session's crowd-density arm, the second session on runner f7.53: arm E's profile with only the phase plan changed to compact+crowd=1:90;compact+crowd=0.5:90;compact+crowd=1:90;compact+crowd=0.25:90; cool start, unplugged, Turnip F7cs1 kept from arm E",
+   "evidence": [
+    "MRO55",
+    "MRD188",
+    "MRD184"
+   ],
+   "expect": "The character programs' time falls about in step with the characters on screen and the frame rate rises by less (the fps session's); each phase is judged on its last 60 s. It would surprise if the rate did not move at all between 1 and 0.25. Its census counts are not compared with other sessions'",
+   "next": "Agreed with the fps session at 01:14 UTC 21 Dec. Waits for arm E, for f7.53's check here and for that exe's first session; the mods session turns its crowd draft into the entry.",
+   "updated": "2026-12-21T01:16Z"
   }
  ]
 }
