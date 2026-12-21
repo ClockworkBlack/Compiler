@@ -1,0 +1,1288 @@
+From c161c97b646d8b6724210a1b0a170decb53d2420 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 22:13:50 +0000
+Subject: [PATCH] f7.59: the mesh stand-in's compute is ordered by the title's
+ mesh-stage barriers (LARP_F7_MESH_ORDER), a triangle that names a vertex its
+ mesh program did not write is not drawn (LARP_F7_MESH_UNWRITTEN), and a page
+ read by address whose copy is refused says why
+
+---
+ crates/larp-gpu/src/barriers.rs             |   7 +-
+ crates/larp-gpu/src/draw.rs                 |   5 +
+ crates/larp-gpu/src/f7meshunwritten.rs      | 219 +++++++++++++++
+ crates/larp-gpu/src/f7meshunwritten/pure.rs | 273 ++++++++++++++++++
+ crates/larp-gpu/src/host.rs                 |  41 ++-
+ crates/larp-gpu/src/lib.rs                  |   2 +
+ crates/larp-gpu/src/memory.rs               |  55 +++-
+ crates/larp-gpu/src/mesh_emu.rs             | 295 +++++++++++++++++++-
+ crates/larp-gpu/src/pipeline/host.rs        |   6 +
+ crates/larp-gpu/src/pipeline/manifest.rs    |   5 +
+ 10 files changed, 887 insertions(+), 21 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7meshunwritten.rs
+ create mode 100644 crates/larp-gpu/src/f7meshunwritten/pure.rs
+
+diff --git a/crates/larp-gpu/src/barriers.rs b/crates/larp-gpu/src/barriers.rs
+index 169b247..acf014d 100644
+--- a/crates/larp-gpu/src/barriers.rs
++++ b/crates/larp-gpu/src/barriers.rs
+@@ -1040,6 +1040,11 @@ impl Read {
+             if g.sync[1] & SYNC_EXECUTE_INDIRECT != 0 {
+                 g.sync[1] |= SYNC_COMPUTE_SHADING;
+             }
++            // F7 (f7.59 order): the console's mesh stage is the vertex stage here, and the mesh
++            // stand-in runs the title's mesh programs as compute (`crate::mesh_emu`).
++            if g.sync[1] & SYNC_VERTEX_SHADING != 0 && crate::mesh_emu::f7_mesh_order() {
++                g.sync[1] |= SYNC_COMPUTE_SHADING;
++            }
+             if g.access[1] & ACCESS_INDIRECT_ARGUMENT != 0 {
+                 g.access[1] |= ACCESS_SHADER_RESOURCE;
+             }
+@@ -1208,7 +1213,7 @@ pub(crate) fn describe(count: u32, groups: *const u8, read: &Read, recorded: &st
+         }
+     }
+     let widened = if read.widened > 0 {
+-        format!(" ({} given COMPUTE_SHADING / SHADER_RESOURCE for the clamp's read)", read.widened)
++        format!(" ({} given COMPUTE_SHADING / SHADER_RESOURCE for the clamp's read or the mesh stand-in's compute)", read.widened)
+     } else {
+         String::new()
+     };
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 6689122..66114c8 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -7606,6 +7606,7 @@ impl State {
+                     pre_om: Vec::new(),
+                     dred_label: HostList::close_trace_enabled().then(|| p.name.to_string()),
+                     profile_label: crate::mesh_emu::pipeline_profile_enabled().then(|| p.name.to_string()),
++                    unwritten: emu.f7_unwritten.item(), // F7 (f7.59 unwritten)
+                     f7,
+                 });
+             } else {
+@@ -7642,6 +7643,7 @@ impl State {
+                         pre_om: Vec::new(),
+                         dred_label: HostList::close_trace_enabled().then(|| p.name.to_string()),
+                         profile_label: crate::mesh_emu::pipeline_profile_enabled().then(|| p.name.to_string()),
++                        unwritten: emu.f7_unwritten.item(), // F7 (f7.59 unwritten)
+                         f7,
+                     });
+                     base += count;
+@@ -7662,6 +7664,7 @@ impl State {
+ 
+         // Immediate fallback (e.g. UAV-writing mesh/pixel shaders or batching disabled).
+         crate::mesh_emu::STAT_DIRECT_IMM.fetch_add(1, Ordering::Relaxed);
++        crate::f7meshunwritten::immediate(); // F7 (f7.59 unwritten): not guarded, counted
+         crate::mesh_emu::STAT_DIRECT_GROUPS.fetch_add(u64::from(total), Ordering::Relaxed);
+         crate::mesh_emu::STAT_DIRECT_VERTS
+             .fetch_add(u64::from(total) * u64::from(emu.info.max_primitives) * 3, Ordering::Relaxed);
+@@ -8091,6 +8094,7 @@ impl State {
+                 pre_om: Vec::new(),
+                 dred_label: HostList::close_trace_enabled().then(|| p.name.to_string()),
+                 profile_label: crate::mesh_emu::pipeline_profile_enabled().then(|| p.name.to_string()),
++                unwritten: emu.f7_unwritten.item(), // F7 (f7.59 unwritten)
+                 f7: crate::mesh_emu::f7_draw(p, emu), // F7 (f7.8 mesh)
+             });
+             if batching {
+@@ -8105,6 +8109,7 @@ impl State {
+ 
+         // Immediate fallback for multi-command / counted / UAV-writing indirect draws.
+         crate::mesh_emu::STAT_INDIRECT_IMM.fetch_add(1, Ordering::Relaxed);
++        crate::f7meshunwritten::immediate(); // F7 (f7.59 unwritten): not guarded, counted
+         list.flush_mesh_emu();
+         self.sync_mesh_emu_flush(list);
+ 
+diff --git a/crates/larp-gpu/src/f7meshunwritten.rs b/crates/larp-gpu/src/f7meshunwritten.rs
+new file mode 100644
+index 0000000..9f07c5c
+--- /dev/null
++++ b/crates/larp-gpu/src/f7meshunwritten.rs
+@@ -0,0 +1,219 @@
++//! F7 (f7.59 unwritten): a mesh stand-in vertex its program did not write no longer draws.
++//!
++//! The emulated mesh program (`crate::mesh_emu`) writes each group's vertex records and packed
++//! primitives into its ring slot's output buffer; the passes after it (the plain unpack draw, the
++//! compaction passes, the ordered index pass) do not know which vertex slots the program wrote in
++//! this batch. A live primitive naming a slot it did not write read what the slot held from before
++//! (zeros or an older vertex) and drew it: streaks fanning out from the picture's centre.
++//!
++//! With `LARP_F7_MESH_UNWRITTEN` (on unless `0`, `off`, `false` or `no`), each batched item whose
++//! records hold a position gets two runner passes in `crate::mesh_emu::flush_batch`: before its
++//! emitter, a preset writes [`pure::MARK`] into the x word of the position of every vertex slot of
++//! every group it will run; after the emitters (and a UAV barrier), a check culls (bit 31) each live
++//! primitive with a corner still holding the marker, before any pass reads the packed words. The
++//! counts go to a buffer of our own (never the mesh cut counter's), read back at most every 5 s
++//! ([`read_due`], [`landed`]) and said in one line with the three programs that dropped the most.
++//!
++//! Runtime only: both programs are compiled by FXC when the emulation's buffers are made and are
++//! made with `CreateComputePipelineState` directly, so neither the translator's key, the shader
++//! cache nor the warm manifest sees them; the variable is in the manifest's runtime-only list.
++
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::{Acquire, Relaxed, Release}};
++use std::sync::{Mutex, OnceLock};
++use std::time::Instant;
++
++use windows::Win32::Graphics::Direct3D12::*;
++
++pub(crate) mod pure;
++
++/// `LARP_F7_MESH_UNWRITTEN`: read once, said once.
++pub(crate) fn on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = pure::on_for(std::env::var("LARP_F7_MESH_UNWRITTEN").ok().as_deref());
++        tracing::info!(
++            "mesh emulation: LARP_F7_MESH_UNWRITTEN={} (f7.59): {}",
++            u8::from(on),
++            if on {
++                "before a batched mesh program runs, the x of every vertex slot's position is marked; after it, a \
++                 primitive naming a slot still marked (a vertex the program did not write) is dropped before it is \
++                 drawn or compacted; counted every 5 s"
++            } else {
++                "a primitive naming a vertex its program did not write draws what the slot held before (as before f7.59)"
++            }
++        );
++        on
++    })
++}
++
++/// What a batched item carries for the guard: where its position is (record stride, byte offset of
++/// the position in a group; none: nothing to guard) and its program's slot in the count table.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Item {
++    pub(crate) position: Option<(u32, u32)>,
++    pub(crate) program: u16,
++}
++
++/// An emulated mesh pipeline's part: its position layout and its program's hash, the count slot
++/// taken at the first draw.
++pub(crate) struct Program {
++    position: Option<(u32, u32)>,
++    hash: Box<str>,
++    slot: OnceLock<u16>,
++}
++
++impl Program {
++    pub(crate) fn new(position: Option<(u32, u32)>, hash: &str) -> Self {
++        Self { position, hash: hash.into(), slot: OnceLock::new() }
++    }
++
++    /// The item's part, at a batched draw: nothing to guard while the switch is off.
++    pub(crate) fn item(&self) -> Item {
++        if !on() {
++            return Item::default();
++        }
++        Item { position: self.position, program: *self.slot.get_or_init(|| program_slot(&self.hash)) }
++    }
++}
++
++/// The programs by count slot (slot 0: every program past the table's end).
++static PROGRAMS: Mutex<Vec<Box<str>>> = Mutex::new(Vec::new());
++
++fn program_slot(hash: &str) -> u16 {
++    let mut programs = PROGRAMS.lock().unwrap_or_else(|e| e.into_inner());
++    if programs.is_empty() {
++        programs.push("other".into());
++    }
++    if let Some(at) = programs.iter().skip(1).position(|h| &**h == hash) {
++        return (at + 1) as u16;
++    }
++    if programs.len() < pure::SLOTS {
++        programs.push(hash.into());
++        (programs.len() - 1) as u16
++    } else {
++        0
++    }
++}
++
++/// CPU counts of batched items since the last line ([`pure::Items`]).
++pub(crate) static GUARDED: AtomicU64 = AtomicU64::new(0);
++pub(crate) static NO_POSITION: AtomicU64 = AtomicU64::new(0);
++pub(crate) static FUSED: AtomicU64 = AtomicU64::new(0);
++/// Draws of an emulated mesh program on an immediate (unbatched) path, which the guard does not
++/// cover; counted only while the switch is on.
++pub(crate) static IMMEDIATE: AtomicU64 = AtomicU64::new(0);
++
++/// An immediate (unbatched) emulated mesh draw: not guarded, counted.
++pub(crate) fn immediate() {
++    if on() {
++        IMMEDIATE.fetch_add(1, Relaxed);
++    }
++}
++
++/// A copy recorded and not yet let go ([`Back`]).
++static BUSY: AtomicBool = AtomicBool::new(false);
++
++/// The read-back buffer, made at the first copy and kept for the run.
++struct BackBuffer(Option<ID3D12Resource>);
++
++// SAFETY: copied into by one list at a time and mapped by one landing at a time ([`BUSY`]);
++// D3D12 resources are free-threaded.
++unsafe impl Send for BackBuffer {}
++unsafe impl Sync for BackBuffer {}
++
++static BACK: OnceLock<BackBuffer> = OnceLock::new();
++
++/// The clock of the readings.
++static START: OnceLock<Instant> = OnceLock::new();
++
++/// When the last reading was taken, in milliseconds since [`START`] plus one (0: none yet, so
++/// the first is due at once).
++static LAST_MS: AtomicU64 = AtomicU64::new(0);
++
++fn due() -> bool {
++    let now = START.get_or_init(Instant::now).elapsed().as_millis() as u64 + 1;
++    let last = LAST_MS.load(Relaxed);
++    (last == 0 || now >= last + pure::READ_SECS * 1000)
++        && LAST_MS.compare_exchange(last, now, Relaxed, Relaxed).is_ok()
++}
++
++/// At a batch with guarded items, after its check dispatches: the read-back buffer when a reading
++/// is due and none is in the air (then the caller records the copy and [`Back`]).
++pub(crate) fn read_due() -> Option<ID3D12Resource> {
++    if BUSY.load(Relaxed) || !due() || BUSY.swap(true, Acquire) {
++        return None;
++    }
++    let back = BACK.get_or_init(|| BackBuffer(crate::f7programs::back_buffer_of(pure::BYTES))).0.clone();
++    if back.is_none() {
++        BUSY.store(false, Release);
++        static SAID: AtomicBool = AtomicBool::new(false);
++        if !SAID.swap(true, Relaxed) {
++            tracing::warn!("mesh emulation: no read-back buffer could be made for the unwritten-vertex counts; they are not said (said once)");
++        }
++    }
++    back
++}
++
++/// A copy recorded into a list, read once it has run ([`landed`]); the next copy can be recorded
++/// once this is let go, read or not (a list reset before it ran).
++pub(crate) struct Back(());
++
++impl Back {
++    pub(crate) fn new() -> Self {
++        Back(())
++    }
++}
++
++impl Drop for Back {
++    fn drop(&mut self) {
++        BUSY.store(false, Release);
++    }
++}
++
++/// The words at the last reading.
++static LAST: Mutex<Option<pure::Words>> = Mutex::new(None);
++
++/// The copies of a list that has run (`crate::host` `read_backs`): what they gained since the last
++/// reading, said in one line.
++pub(crate) fn landed(backs: Vec<Back>) {
++    let Some(back) = BACK.get().and_then(|b| b.0.as_ref()) else { return };
++    let mut words = pure::Words::zero();
++    let range = D3D12_RANGE { Begin: 0, End: pure::BYTES as usize };
++    let mut data = std::ptr::null_mut();
++    // SAFETY: our read-back buffer, which the list's run wrote; the read stays inside the range
++    // mapped.
++    let read = unsafe {
++        if back.Map(0, Some(&range), Some(&mut data)).is_ok() && !data.is_null() {
++            std::ptr::copy_nonoverlapping(data.cast::<u8>(), words.0.as_mut_ptr().cast::<u8>(), pure::BYTES as usize);
++            back.Unmap(0, Some(&D3D12_RANGE::default()));
++            true
++        } else {
++            false
++        }
++    };
++    if !read {
++        static SAID: AtomicBool = AtomicBool::new(false);
++        if !SAID.swap(true, Relaxed) {
++            tracing::warn!("mesh emulation: the read-back buffer of the unwritten-vertex counts could not be mapped (said once)");
++        }
++        return;
++    }
++    let gained = {
++        let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
++        let gained = pure::gained(last.as_ref().unwrap_or(&pure::Words::zero()), &words);
++        *last = Some(words);
++        gained
++    };
++    let items = pure::Items {
++        guarded: GUARDED.swap(0, Relaxed),
++        no_position: NO_POSITION.swap(0, Relaxed),
++        fused: FUSED.swap(0, Relaxed),
++        immediate: IMMEDIATE.swap(0, Relaxed),
++    };
++    let programs = PROGRAMS.lock().unwrap_or_else(|e| e.into_inner());
++    let name = |slot: usize| programs.get(slot).map_or_else(|| "other".to_owned(), |h| h.to_string());
++    tracing::info!("{}", pure::line(&gained, &items, name));
++    drop(programs);
++    // Lets the next copy be recorded.
++    drop(backs);
++}
+diff --git a/crates/larp-gpu/src/f7meshunwritten/pure.rs b/crates/larp-gpu/src/f7meshunwritten/pure.rs
+new file mode 100644
+index 0000000..05304ae
+--- /dev/null
++++ b/crates/larp-gpu/src/f7meshunwritten/pure.rs
+@@ -0,0 +1,273 @@
++//! The unwritten-vertex guard's pure parts (`crate::f7meshunwritten`): the marker, the switch,
++//! the counts' layout, the two programs' HLSL, the check's decision as the program makes it, what a
++//! reading adds to the one before, and the line. No host in them, so they are tested on any host
++//! (and alone, with `rustc --test`).
++
++/// The marker the preset pass writes into the x word of each vertex slot's position before the
++/// emitter runs: a quiet NaN with a payload, which no position the program writes is expected to
++/// hold bit for bit. The check compares the word exactly, not as "any NaN". The two programs spell
++/// it as a literal (`0x7FC0F7F7u`); a test holds them to this value.
++#[cfg(test)]
++pub(crate) const MARK: u32 = 0x7FC0_F7F7;
++
++/// Program slots: slot 0 holds every program past the table's end ("other").
++pub(crate) const SLOTS: usize = 2048;
++
++/// The first word of the per-program dropped counts.
++pub(crate) const PROGRAM_WORD: usize = 16;
++
++/// The counts buffer's words: 0 the primitives dropped for the marker, 1 the live primitives
++/// checked and kept, 2..16 unused, then one word per program slot (dropped for the marker).
++pub(crate) const WORDS: usize = PROGRAM_WORD + SLOTS;
++
++/// The counts buffer's bytes, all read back.
++pub(crate) const BYTES: u64 = WORDS as u64 * 4;
++
++/// Seconds between readings (and lines), at the least.
++pub(crate) const READ_SECS: u64 = 5;
++
++/// Off only for `0`, `off`, `false` or `no` (any case, spaces trimmed); on without the variable.
++pub(crate) fn on_for(value: Option<&str>) -> bool {
++    !matches!(value.map(|v| v.trim().to_ascii_lowercase()).as_deref(), Some("0" | "off" | "false" | "no"))
++}
++
++/// The preset pass: one thread group per group the emitter runs (the same dispatch), each writing
++/// [`MARK`] into the x word of the position of every vertex slot below `max_vertices` of its group.
++/// Nothing else in the record is written; per-primitive records are not touched.
++pub(crate) const PRESET_SOURCE: &str = r#"
++cbuffer PresetArgs : register(b0) {
++    uint group_bytes;
++    uint position_offset;
++    uint vertex_stride;
++    uint max_vertices;
++};
++
++RWByteAddressBuffer mesh_out : register(u0);
++
++[numthreads(64, 1, 1)]
++void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
++    uint base = gid.x * group_bytes + position_offset;
++    for (uint v = tid; v < max_vertices; v += 64u) {
++        mesh_out.Store(base + v * vertex_stride, 0x7FC0F7F7u);
++    }
++}
++"#;
++
++/// The check pass: one thread group per group the emitter ran (the same dispatch), its threads
++/// taking the group's declared primitives in turn. A live primitive (bit 31 clear, its three 9-bit
++/// indices below `max_vertices`, as the unpack vertex program and every compaction pass read it)
++/// with a corner whose position x word is [`MARK`] bit for bit gets bit 31 set (culled) and is
++/// counted dropped (word 0 and its program's word); any other live primitive is counted kept
++/// (word 1). The group sums its counts in groupshared memory and adds each to the buffer once
++/// (none when it is zero).
++pub(crate) const CHECK_SOURCE: &str = r#"
++cbuffer CheckArgs : register(b0) {
++    uint group_bytes;
++    uint position_offset;
++    uint vertex_stride;
++    uint max_vertices;
++    uint max_primitives;
++    uint program;
++};
++
++RWByteAddressBuffer mesh_out : register(u0);
++RWByteAddressBuffer counts   : register(u1);
++
++groupshared uint sh_dropped;
++groupshared uint sh_kept;
++
++[numthreads(64, 1, 1)]
++void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
++    if (tid == 0u) {
++        sh_dropped = 0u;
++        sh_kept = 0u;
++    }
++    GroupMemoryBarrierWithGroupSync();
++    uint base = gid.x * group_bytes;
++    uint dropped = 0u;
++    uint kept = 0u;
++    for (uint p = tid; p < max_primitives; p += 64u) {
++        uint packed = mesh_out.Load(base + p * 4u);
++        uint i0 = packed & 511u;
++        uint i1 = (packed >> 10u) & 511u;
++        uint i2 = (packed >> 20u) & 511u;
++        if ((packed & 0x80000000u) == 0u && i0 < max_vertices && i1 < max_vertices && i2 < max_vertices) {
++            uint x0 = mesh_out.Load(base + position_offset + i0 * vertex_stride);
++            uint x1 = mesh_out.Load(base + position_offset + i1 * vertex_stride);
++            uint x2 = mesh_out.Load(base + position_offset + i2 * vertex_stride);
++            if (x0 == 0x7FC0F7F7u || x1 == 0x7FC0F7F7u || x2 == 0x7FC0F7F7u) {
++                mesh_out.Store(base + p * 4u, packed | 0x80000000u);
++                dropped += 1u;
++            } else {
++                kept += 1u;
++            }
++        }
++    }
++    uint ignored;
++    if (dropped != 0u) InterlockedAdd(sh_dropped, dropped, ignored);
++    if (kept != 0u) InterlockedAdd(sh_kept, kept, ignored);
++    GroupMemoryBarrierWithGroupSync();
++    if (tid == 0u) {
++        if (sh_dropped != 0u) {
++            counts.InterlockedAdd(0, sh_dropped, ignored);
++            counts.InterlockedAdd((16u + program) * 4u, sh_dropped, ignored);
++        }
++        if (sh_kept != 0u) counts.InterlockedAdd(4, sh_kept, ignored);
++    }
++}
++"#;
++
++/// What the check does with one primitive word.
++#[cfg(test)]
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Check {
++    /// Culled already, or an index past `max_vertices`: left alone and not counted.
++    NotLive,
++    /// A corner holds the marker: the word written back culled, counted dropped.
++    Dropped(u32),
++    /// Every corner was written: left alone, counted kept.
++    Kept,
++}
++
++/// The check's decision, as [`CHECK_SOURCE`] makes it: `position_x(v)` is the x word of vertex
++/// `v`'s position in the group.
++#[cfg(test)]
++pub(crate) fn check(packed: u32, max_vertices: u32, position_x: impl Fn(u32) -> u32) -> Check {
++    let idx = [packed & 511, (packed >> 10) & 511, (packed >> 20) & 511];
++    if packed & 0x8000_0000 != 0 || idx.iter().any(|&i| i >= max_vertices) {
++        return Check::NotLive;
++    }
++    if idx.iter().any(|&i| position_x(i) == MARK) { Check::Dropped(packed | 0x8000_0000) } else { Check::Kept }
++}
++
++/// The counts buffer's words as read back.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct Words(pub(crate) Vec<u32>);
++
++impl Words {
++    pub(crate) fn zero() -> Self {
++        Words(vec![0; WORDS])
++    }
++}
++
++/// What one reading adds to the one before (the words only grow, with wrapping).
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Gained {
++    pub(crate) dropped: u64,
++    pub(crate) kept: u64,
++    /// The program slots with the most dropped, at most three, most first (ties: lower slot).
++    pub(crate) top: Vec<(usize, u64)>,
++}
++
++pub(crate) fn gained(before: &Words, now: &Words) -> Gained {
++    let diff = |i: usize| u64::from(now.0[i].wrapping_sub(before.0[i]));
++    let mut top: Vec<(usize, u64)> =
++        (0..SLOTS).map(|s| (s, diff(PROGRAM_WORD + s))).filter(|&(_, n)| n != 0).collect();
++    top.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
++    top.truncate(3);
++    Gained { dropped: diff(0), kept: diff(1), top }
++}
++
++/// The CPU's counts of batched items since the last line.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Items {
++    /// Guarded: preset and checked.
++    pub(crate) guarded: u64,
++    /// Skipped: the program's records hold no position (`position_guard_layout` none).
++    pub(crate) no_position: u64,
++    /// Skipped: drawn from the index buffer its own emitter writes (fused index), which the
++    /// check's cull does not reach.
++    pub(crate) fused: u64,
++    /// Not guarded: drawn on an immediate (unbatched) path.
++    pub(crate) immediate: u64,
++}
++
++/// The line, said at most every [`READ_SECS`]: `name(slot)` gives a program slot's hash.
++pub(crate) fn line(g: &Gained, items: &Items, name: impl Fn(usize) -> String) -> String {
++    let top = if g.top.is_empty() {
++        "none".to_owned()
++    } else {
++        g.top.iter().map(|&(s, n)| format!("{} {}", name(s), n)).collect::<Vec<_>>().join(", ")
++    };
++    format!(
++        "mesh stand-in: unwritten vertices (LARP_F7_MESH_UNWRITTEN): {} primitives named a vertex their program did \
++         not write and were dropped, of {} live primitives checked; most dropped by program: {}; {} items guarded; \
++         skipped: no position {}, fused index {}; immediate draws not guarded: {} (since the last line)",
++        g.dropped,
++        g.dropped + g.kept,
++        top,
++        items.guarded,
++        items.no_position,
++        items.fused,
++        items.immediate,
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f759_mesh_unwritten_is_on_unless_off() {
++        assert!(on_for(None));
++        assert!(on_for(Some("1")));
++        assert!(on_for(Some("yes")));
++        assert!(!on_for(Some("0")));
++        assert!(!on_for(Some(" Off ")));
++        assert!(!on_for(Some("FALSE")));
++        assert!(!on_for(Some("no")));
++    }
++
++    #[test]
++    fn f759_unwritten_check_culls_only_marked_corners() {
++        let pack = |a: u32, b: u32, c: u32| a | (b << 10) | (c << 20);
++        // Vertex 5 was never written: it still holds the marker; the others hold positions.
++        let x = |v: u32| if v == 5 { MARK } else { 1.5f32.to_bits() };
++        // Culled already: stays culled, not counted, even naming the marked vertex.
++        assert_eq!(check(pack(0, 1, 5) | 0x8000_0000, 64, x), Check::NotLive);
++        // An index at or past max_vertices: not counted (the unpack program culls it itself).
++        assert_eq!(check(pack(0, 1, 64), 64, x), Check::NotLive);
++        // A corner holding the marker: culled and counted.
++        assert_eq!(check(pack(0, 5, 2), 64, x), Check::Dropped(pack(0, 5, 2) | 0x8000_0000));
++        assert_eq!(check(pack(5, 5, 5), 64, x), Check::Dropped(pack(5, 5, 5) | 0x8000_0000));
++        // Finite positions: kept and counted as checked.
++        assert_eq!(check(pack(0, 1, 2), 64, x), Check::Kept);
++        // Only the exact marker counts, not any NaN, nor zeros of a cleared slot.
++        let nan = |v: u32| if v == 3 { 0x7FC0_0000 } else if v == 4 { 0 } else { 0x7FC0_F7F6 };
++        assert_eq!(check(pack(3, 4, 6), 64, nan), Check::Kept);
++        // The 9-bit index field: bit 9 of each field is not part of the index.
++        assert_eq!(check(pack(0, 1, 2) | (1 << 9), 64, x), Check::Kept);
++    }
++
++    #[test]
++    fn f759_unwritten_programs_carry_the_marker() {
++        let hex = format!("0x{MARK:08X}u");
++        assert!(PRESET_SOURCE.contains(&hex));
++        assert_eq!(CHECK_SOURCE.matches(&hex).count(), 3);
++        assert!(CHECK_SOURCE.contains(&format!("({PROGRAM_WORD}u + program) * 4u")));
++    }
++
++    #[test]
++    fn f759_unwritten_readings_diff_and_rank() {
++        let mut before = Words::zero();
++        before.0[0] = u32::MAX;
++        before.0[1] = 10;
++        let mut now = before.clone();
++        now.0[0] = 4; // wrapped: 5 more
++        now.0[1] = 30;
++        now.0[PROGRAM_WORD + 7] = 2;
++        now.0[PROGRAM_WORD + 3] = 2;
++        now.0[PROGRAM_WORD] = 1;
++        now.0[PROGRAM_WORD + 9] = 9;
++        let g = gained(&before, &now);
++        assert_eq!(g.dropped, 5);
++        assert_eq!(g.kept, 20);
++        assert_eq!(g.top, vec![(9, 9), (3, 2), (7, 2)]);
++        let text = line(&g, &Items { guarded: 4, no_position: 1, fused: 0, immediate: 2 }, |s| format!("p{s}"));
++        assert!(text.contains("5 primitives named a vertex"));
++        assert!(text.contains("of 25 live primitives checked"));
++        assert!(text.contains("p9 9, p3 2, p7 2"));
++        assert!(text.contains("no position 1, fused index 0"));
++        assert_eq!(BYTES, (16 + 2048) * 4);
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 563f170..f6eef21 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -4817,6 +4817,9 @@ struct Deferred {
+     /// F7 (f7.57 mesh cut): the copy of the mesh prep programs' counts the list recorded,
+     /// read once it has run.
+     f7_mesh_cut: Vec<crate::f7meshcut::Back>,
++    /// F7 (f7.59 unwritten): the copy of the unwritten-vertex counts the list recorded, read once
++    /// it has run.
++    f7_mesh_unwritten: Vec<crate::f7meshunwritten::Back>,
+     /// Whether the indirect-work budget is zeroed for this recording (a
+     /// step on the CPU, or in the list for the card's copy).
+     budget_zeroed: bool,
+@@ -4854,6 +4857,9 @@ struct Deferred {
+     /// F7 (f7.57 mesh cut): whether the prep programs' counts (`crate::f7meshcut`) are left in
+     /// `UNORDERED_ACCESS` on this command list; back to `COMMON` with the slots at its close.
+     mesh_emu_cut: bool,
++    /// F7 (f7.59 unwritten): whether the unwritten-vertex counts (`crate::f7meshunwritten`) are
++    /// left in `UNORDERED_ACCESS` on this command list; back to `COMMON` with the slots at its close.
++    mesh_emu_unwritten: bool,
+     mesh_emu_batch: Vec<crate::mesh_emu::PendingMeshDraw>,
+     mesh_emu_batch_mask: u64,
+     mesh_emu_om_tail: Vec<crate::mesh_emu::OmChange>,
+@@ -4941,6 +4947,7 @@ impl Deferred {
+             f7_colour_census,
+             f7_mesh_live,
+             f7_mesh_cut,
++            f7_mesh_unwritten,
+             budget_zeroed,
+             indirect_used,
+             open_uses,
+@@ -4955,6 +4962,7 @@ impl Deferred {
+             mesh_emu_map_srv,
+             mesh_emu_compact_read,
+             mesh_emu_cut,
++            mesh_emu_unwritten,
+             mesh_emu_batch,
+             mesh_emu_batch_mask,
+             mesh_emu_om_tail,
+@@ -4982,6 +4990,7 @@ impl Deferred {
+         f7_colour_census.reuse();
+         f7_mesh_live.reuse();
+         f7_mesh_cut.reuse();
++        f7_mesh_unwritten.reuse();
+         *budget_zeroed = false;
+         *indirect_used = 0;
+         open_uses.reuse();
+@@ -4996,6 +5005,7 @@ impl Deferred {
+         *mesh_emu_map_srv = 0;
+         *mesh_emu_compact_read = 0;
+         *mesh_emu_cut = false;
++        *mesh_emu_unwritten = false;
+         mesh_emu_batch.clear();
+         *mesh_emu_batch_mask = 0;
+         mesh_emu_om_tail.clear();
+@@ -7868,6 +7878,11 @@ fn read_backs(list: &HostList) {
+     if !f7_mesh_cut.is_empty() {
+         crate::f7meshcut::landed(f7_mesh_cut);
+     }
++    // F7 (f7.59 unwritten): the unwritten-vertex counts.
++    let f7_mesh_unwritten = std::mem::take(&mut list.deferred().f7_mesh_unwritten);
++    if !f7_mesh_unwritten.is_empty() {
++        crate::f7meshunwritten::landed(f7_mesh_unwritten);
++    }
+     for (buffer, at, [row, rows, pitch]) in &list.deferred().backs {
+         let mut data = std::ptr::null_mut();
+         // SAFETY: a read-back buffer of ours, written by the list that has
+@@ -13114,10 +13129,21 @@ impl HostList {
+         }
+     }
+ 
++    /// F7 (f7.59 unwritten): the current D3D12 state of the unwritten-vertex counts on this list
++    /// (`COMMON` on first use, else `UNORDERED_ACCESS`), marked `UNORDERED_ACCESS`.
++    pub(crate) fn mesh_emu_take_unwritten(&self) -> D3D12_RESOURCE_STATES {
++        let mut d = self.deferred();
++        if std::mem::replace(&mut d.mesh_emu_unwritten, true) {
++            D3D12_RESOURCE_STATE_UNORDERED_ACCESS
++        } else {
++            D3D12_RESOURCE_STATE_COMMON
++        }
++    }
++
+     /// Transitions all `mesh_emu` buffers touched by this recording back to
+     /// `COMMON` in a single batched `ResourceBarrier` call at list close.
+     fn mesh_emu_common(&self) {
+-        let (out_mask, ind_mask, map_mask, compact_mask, cut) = {
++        let (out_mask, ind_mask, map_mask, compact_mask, cut, unwritten) = {
+             let mut d = self.deferred();
+             let masks = (
+                 d.mesh_emu_out_srv,
+@@ -13125,15 +13151,17 @@ impl HostList {
+                 d.mesh_emu_map_srv,
+                 d.mesh_emu_compact_read,
+                 d.mesh_emu_cut,
++                d.mesh_emu_unwritten,
+             );
+             d.mesh_emu_out_srv = 0;
+             d.mesh_emu_ind_arg = 0;
+             d.mesh_emu_map_srv = 0;
+             d.mesh_emu_compact_read = 0;
+             d.mesh_emu_cut = false;
++            d.mesh_emu_unwritten = false;
+             masks
+         };
+-        if (out_mask | ind_mask | map_mask | compact_mask) == 0 && !cut {
++        if (out_mask | ind_mask | map_mask | compact_mask) == 0 && !cut && !unwritten {
+             return;
+         }
+         let Some(bufs) = crate::mesh_emu::buffers() else {
+@@ -13143,6 +13171,10 @@ impl HostList {
+         if cut {
+             barriers.push((&bufs.cut, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COMMON));
+         }
++        // F7 (f7.59 unwritten): set only where the counts exist.
++        if unwritten && let Some(u) = bufs.unwritten.as_ref() {
++            barriers.push((&u.counts, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COMMON));
++        }
+         for i in 0..bufs.slot_count() {
+             let bit = 1u64 << i;
+             let slot = bufs.slot(i);
+@@ -14303,6 +14335,11 @@ impl HostList {
+     pub(crate) fn defer_f7_mesh_cut(&self, back: crate::f7meshcut::Back) {
+         self.deferred().f7_mesh_cut.push(back);
+     }
++    /// F7 (f7.59 unwritten): the unwritten-vertex counts copied into the list, read once it has
++    /// run (`read_backs`); let go with the list's reset if it never ran.
++    pub(crate) fn defer_f7_mesh_unwritten(&self, back: crate::f7meshunwritten::Back) {
++        self.deferred().f7_mesh_unwritten.push(back);
++    }
+ 
+     #[cfg(test)]
+     pub(crate) fn land_readbacks_for_test(&self) {
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 53c0fb1..bb9b012 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -110,6 +110,8 @@ mod f7who;
+ mod f7mesh;
+ /// F7: indirect mesh draws' groups past one chunk's cap, counted (logging only).
+ mod f7meshcut;
++/// F7 (f7.59): a mesh stand-in vertex its program did not write no longer draws, counted.
++mod f7meshunwritten;
+ /// F7: indirect dispatches whose records count threads, by variable.
+ mod f7threads;
+ /// F7 (f7.31 thread CPU): once a minute, the busiest threads' CPU time per frame.
+diff --git a/crates/larp-gpu/src/memory.rs b/crates/larp-gpu/src/memory.rs
+index 994e20c..781c0f9 100644
+--- a/crates/larp-gpu/src/memory.rs
++++ b/crates/larp-gpu/src/memory.rs
+@@ -422,20 +422,41 @@ impl Memory {
+                 unsafe { at.write_volatile(0) };
+             }
+         }
+-        if !pages.is_empty() {
+-            // Each is an access that read 0 or was dropped.
+-            static SAID: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+-            if SAID.fetch_add(1, std::sync::atomic::Ordering::Relaxed) < 50 {
+-                tracing::warn!(
++        if pages.is_empty() {
++            return;
++        }
++        // Each is an access that read 0 or was dropped. F7 (f7.59): the copy is asked for now, and
++        // the line says whether it was made, and why not where it was refused (the reason was
++        // dropped before, and the line said "the copies are made now" when they were not).
++        let mut refused: Option<(u64, &'static str)> = None;
++        let mut not_made = 0usize;
++        for &page in &pages {
++            if let Err(why) = self.map(u64::from(page) * PAGE) {
++                not_made += 1;
++                refused.get_or_insert((u64::from(page) * PAGE, why));
++                note_refusal(u64::from(page) * PAGE, why);
++            }
++        }
++        static SAID: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
++        if SAID.fetch_add(1, std::sync::atomic::Ordering::Relaxed) < 50 {
++            match refused {
++                None => tracing::warn!(
+                     pages = pages.len(),
+                     first = format_args!("{:#x}", u64::from(pages[0]) * PAGE),
+                     "title memory by address: shaders touched pages that had no copy (those accesses read 0 or were dropped); the copies are made now"
+-                );
++                ),
++                Some((at, why)) => tracing::warn!(
++                    pages = pages.len(),
++                    first = format_args!("{:#x}", u64::from(pages[0]) * PAGE),
++                    not_made,
++                    first_refused = format_args!("{at:#x}"),
++                    why,
++                    "title memory by address: shaders touched pages that had no copy (those accesses read 0 or were dropped); \
++                     copies made now for all but {not_made}, which were refused (first refused page and why given): those keep \
++                     reading 0"
++                ),
+             }
+         }
+-        for page in pages {
+-            let _ = self.map(u64::from(page) * PAGE);
+-        }
+     }
+ 
+     /// What a dispatch names: the copy around `address` and the 4 MiB
+@@ -446,6 +467,22 @@ impl Memory {
+     }
+ }
+ 
++/// F7 (f7.59): a page whose copy was refused, said once for each page and reason (at most 32
++/// lines), so a page that reads 0 frame after frame names why.
++fn note_refusal(at: u64, why: &'static str) {
++    static SEEN: std::sync::Mutex<Vec<(u64, &'static str)>> = std::sync::Mutex::new(Vec::new());
++    let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++    if seen.len() >= 32 || seen.iter().any(|&(a, w)| a == at && w == why) {
++        return;
++    }
++    seen.push((at, why));
++    tracing::warn!(
++        page = format_args!("{at:#x}"),
++        why,
++        "title memory by address: a page shaders read has no copy and none was made (said once for this page and reason)"
++    );
++}
++
+ fn mark_named(used: &std::cell::Cell<u64>, now: u64) -> bool {
+     let before = used.get();
+     used.set(before.max(now));
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 79950f2..a6aac5f 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -938,8 +938,26 @@ pub(crate) struct Buffers {
+     pub(crate) dispatch_sig: ID3D12CommandSignature,
+     pub(crate) draw_sig: ID3D12CommandSignature,
+     pub(crate) draw_indexed_sig: ID3D12CommandSignature,
++    /// F7 (f7.59 unwritten): the guard's programs and counts, when `LARP_F7_MESH_UNWRITTEN` is on
++    /// and they were made (`crate::f7meshunwritten`).
++    pub(crate) unwritten: Option<Unwritten>,
+ }
+ 
++/// F7 (f7.59 unwritten): the preset and check programs (root: constants at `b0`, then UAVs from
++/// `u0`) and the counts they add to, tracked on a list as the mesh cut's counts are
++/// (`HostList::mesh_emu_take_unwritten`).
++pub(crate) struct Unwritten {
++    preset: (ID3D12RootSignature, ID3D12PipelineState),
++    check: (ID3D12RootSignature, ID3D12PipelineState),
++    pub(crate) counts: ID3D12Resource,
++    counts_va: u64,
++}
++
++/// F7 (f7.59 unwritten): root constants of the preset and check programs
++/// (`crate::f7meshunwritten::pure::PRESET_SOURCE`, `CHECK_SOURCE`).
++const UNWRITTEN_PRESET_CONSTANTS: u32 = 4;
++const UNWRITTEN_CHECK_CONSTANTS: u32 = 6;
++
+ // SAFETY: D3D12 resources, root signatures, PSOs and command signatures are
+ // free-threaded; `next` is atomic.
+ unsafe impl Send for Buffers {}
+@@ -1176,6 +1194,8 @@ pub(crate) struct PendingMeshDraw {
+     pub(crate) profile_label: Option<String>,
+     /// F7 (f7.8 mesh): what `LARP_F7_MESH_COMPACT` may do with it ([`f7_draw`]).
+     pub(crate) f7: F7Draw,
++    /// F7 (f7.59 unwritten): where its position is, and its program's count slot.
++    pub(crate) unwritten: crate::f7meshunwritten::Item,
+ }
+ 
+ #[inline]
+@@ -1489,6 +1509,28 @@ pub(crate) fn flush_batch(
+         f7_tick();
+     }
+     let use_compact = items.iter().any(indexed_draw);
++    // F7 (f7.59 unwritten): the items whose vertex slots are marked before their emitter and whose
++    // live primitives naming a still-marked slot are culled after it. Not an item without a
++    // position in its records (nothing to compare), nor one drawn from the index buffer its own
++    // emitter writes (fused index: the check's cull in the packed words would not reach it).
++    let unwritten = bufs.unwritten.as_ref();
++    let guarded = |item: &PendingMeshDraw| {
++        unwritten.is_some()
++            && item.fused_index_param.is_none()
++            && item.unwritten.position.is_some()
++            && item.max_vertices != 0
++            && item.max_primitives != 0
++    };
++    let n_guarded = if unwritten.is_some() {
++        let n = items.iter().filter(|item| guarded(item)).count();
++        let fused = items.iter().filter(|item| item.fused_index_param.is_some()).count();
++        crate::f7meshunwritten::GUARDED.fetch_add(n as u64, Ordering::Relaxed);
++        crate::f7meshunwritten::FUSED.fetch_add(fused as u64, Ordering::Relaxed);
++        crate::f7meshunwritten::NO_POSITION.fetch_add((items.len() - n - fused) as u64, Ordering::Relaxed);
++        n
++    } else {
++        0
++    };
+     let needs_prep = |item: &PendingMeshDraw| item.direct_groups == 0 || (indexed_draw(item) && !ordered(item) && !onepass_direct(item));
+     let needs_compact_prep = |item: &PendingMeshDraw| indexed_draw(item) && needs_prep(item);
+     let has_compact_prep = items.iter().any(|item| needs_compact_prep(item));
+@@ -1508,8 +1550,8 @@ pub(crate) fn flush_batch(
+ 
+     // Phase 0 + 1: Transition `indirect` (and `compact` when enabled) to UAV so Phase 1
+     // overlaps with the previous batch's graphics draws draining from `output`.
+-    let mut pre_cs_buf: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING * 2] =
+-        [None; RING * 2];
++    let mut pre_cs_buf: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING * 2 + 1] =
++        [None; RING * 2 + 1];
+     let mut n_pre_cs = 0usize;
+     // F7 (f7.57 mesh cut): whether a prep program runs in this batch.
+     let mut preps = false;
+@@ -1699,7 +1741,58 @@ pub(crate) fn flush_batch(
+             n_pre_cs += 1;
+         }
+     }
++    // F7 (f7.59 unwritten): the counts to UNORDERED_ACCESS (from COMMON at their first use on the
++    // list) in the same call; the check pass adds to them.
++    if let Some(u) = unwritten && n_guarded > 0 {
++        let before = list.mesh_emu_take_unwritten();
++        if before != D3D12_RESOURCE_STATE_UNORDERED_ACCESS {
++            pre_cs_buf[n_pre_cs] = Some((&u.counts, before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS));
++            n_pre_cs += 1;
++        }
++    }
+     transitions_opt(l, &pre_cs_buf[..n_pre_cs]);
++    // F7 (f7.59 unwritten): preset. After the transitions just above, which take every item's
++    // output to UNORDERED_ACCESS (each was COMMON or NON_PIXEL_SHADER_RESOURCE, never left in
++    // UNORDERED_ACCESS: `batch_before`) and every indirect item's arguments, written by its prep
++    // program, to INDIRECT_ARGUMENT, a dispatch per guarded item of as many groups as its emitter
++    // runs (the same arguments) writes the marker into the x of each vertex slot's position. A
++    // global UAV barrier follows, before any emitter writes the same words.
++    if let Some(u) = unwritten && n_guarded > 0 {
++        // SAFETY: an open list; our programs, and every view in `bufs`.
++        unsafe {
++            l.SetComputeRootSignature(&u.preset.0);
++            l.SetPipelineState(&u.preset.1);
++            for item in items.iter().filter(|item| guarded(item)) {
++                let slot = bufs.slot(item.slot_index);
++                let (stride, offset) = item.unwritten.position.unwrap_or((0, 0));
++                let consts: [u32; UNWRITTEN_PRESET_CONSTANTS as usize] =
++                    [item.group_bytes, offset, stride, item.max_vertices];
++                l.SetComputeRoot32BitConstants(0, UNWRITTEN_PRESET_CONSTANTS, consts.as_ptr().cast(), 0);
++                l.SetComputeRootUnorderedAccessView(1, slot.output_va);
++                note_dred(list, || format!(
++                    "mesh_emu unwritten preset slot={} out={:#x} {}",
++                    slot.index, slot.output_va, item.dred_label.as_deref().unwrap_or("")
++                ));
++                if item.direct_groups != 0 {
++                    l.Dispatch(item.direct_groups, 1, 1);
++                } else {
++                    l.ExecuteIndirect(&bufs.dispatch_sig, 1, &slot.indirect, INDIRECT_DISPATCH_OFFSET, None, 0);
++                }
++            }
++        }
++    }
++    // F7 (f7.59 order): a batch of direct items only had no barrier on the title's buffers before
++    // its mesh compute reads them, only the title's own, which the console scopes to its mesh stage
++    // and so does not cover this compute pass. With `LARP_F7_MESH_ORDER` (on without it) it opens
++    // with the global UAV barrier an indirect batch already has.
++    if !has_indirect && f7_mesh_order() {
++        // F7 (f7.59 unwritten): after the presets, so it also orders them before the emitters.
++        uav_barrier_all(l);
++        F7_ORDER_DIRECT.fetch_add(1, Ordering::Relaxed);
++    } else if n_guarded > 0 {
++        // F7 (f7.59 unwritten): the presets' marks before the emitters' writes to the same words.
++        uav_barrier_all(l);
++    }
+     if preps {
+         crate::f7meshcut::read(list, &bufs.cut); // F7 (f7.57 mesh cut): when a reading is due
+     }
+@@ -1792,9 +1885,50 @@ pub(crate) fn flush_batch(
+         }
+     }
+ 
++    // F7 (f7.59 unwritten): check. After a global UAV barrier (the emitters' writes before its
++    // reads) and before the transition just below (the outputs' only way to a read state, which
++    // every pass that reads the packed words comes after: the plain unpack draw, `COMPACT`, the
++    // ordered index pass and `crate::f7mesh`'s passes), a dispatch per guarded item of as many
++    // groups as its emitter ran culls (bit 31) each live primitive with a corner still marked.
++    let mut reading = None;
++    if let Some(u) = unwritten && n_guarded > 0 {
++        uav_barrier_all(l);
++        // SAFETY: an open list; our programs, every view in `bufs`, each output and the counts in
++        // UNORDERED_ACCESS (the transitions before the emitters).
++        unsafe {
++            l.SetComputeRootSignature(&u.check.0);
++            l.SetPipelineState(&u.check.1);
++            l.SetComputeRootUnorderedAccessView(2, u.counts_va);
++            for item in items.iter().filter(|item| guarded(item)) {
++                let slot = bufs.slot(item.slot_index);
++                let (stride, offset) = item.unwritten.position.unwrap_or((0, 0));
++                let consts: [u32; UNWRITTEN_CHECK_CONSTANTS as usize] = [
++                    item.group_bytes,
++                    offset,
++                    stride,
++                    item.max_vertices,
++                    item.max_primitives,
++                    u32::from(item.unwritten.program),
++                ];
++                l.SetComputeRoot32BitConstants(0, UNWRITTEN_CHECK_CONSTANTS, consts.as_ptr().cast(), 0);
++                l.SetComputeRootUnorderedAccessView(1, slot.output_va);
++                note_dred(list, || format!(
++                    "mesh_emu unwritten check slot={} out={:#x} {}",
++                    slot.index, slot.output_va, item.dred_label.as_deref().unwrap_or("")
++                ));
++                if item.direct_groups != 0 {
++                    l.Dispatch(item.direct_groups, 1, 1);
++                } else {
++                    l.ExecuteIndirect(&bufs.dispatch_sig, 1, &slot.indirect, INDIRECT_DISPATCH_OFFSET, None, 0);
++                }
++            }
++        }
++        reading = crate::f7meshunwritten::read_due().map(|back| (u, back));
++    }
++
+     // Transition all batch slots' `output` from UAV -> NON_PIXEL_SHADER_RESOURCE in ONE call.
+-    let mut to_srv_buf: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING] =
+-        [None; RING];
++    let mut to_srv_buf: [Option<(&ID3D12Resource, D3D12_RESOURCE_STATES, D3D12_RESOURCE_STATES)>; RING + 1] =
++        [None; RING + 1];
+     let mut n_srv = 0usize;
+     for item in items {
+         let slot = bufs.slot(item.slot_index);
+@@ -1807,7 +1941,20 @@ pub(crate) fn flush_batch(
+             n_srv += 1;
+         }
+     }
++    // F7 (f7.59 unwritten): when a reading is due, the counts to COPY_SOURCE in the same call
++    // (after the check's atomics), copied, and back.
++    if let Some((u, _)) = reading.as_ref() {
++        to_srv_buf[n_srv] = Some((&u.counts, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE));
++        n_srv += 1;
++    }
+     transitions_opt(l, &to_srv_buf[..n_srv]);
++    if let Some((u, back)) = reading {
++        // SAFETY: an open list; our buffers, the range inside both, the counts in COPY_SOURCE and
++        // the read-back buffer in COPY_DEST (its state for the run).
++        unsafe { l.CopyBufferRegion(&back, 0, &u.counts, 0, crate::f7meshunwritten::pure::BYTES) };
++        transition(l, &u.counts, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
++        list.defer_f7_mesh_unwritten(crate::f7meshunwritten::Back::new());
++    }
+ 
+     // Phase 2.5: Compact non-culled primitive indices into `slot.compact` (`IndexBuffer`
+     // + `D3D12_DRAW_INDEXED_ARGUMENTS`) so 60-80% culled triangles never enter IA/VS.
+@@ -2133,6 +2280,43 @@ fn scoped_uav_barriers<'a>(list: &ID3D12GraphicsCommandList, resources: impl Ite
+     }
+ }
+ 
++/// F7 (f7.59 order): `LARP_F7_MESH_ORDER`, on unless `0`: the title's barriers that wait in its
++/// mesh stage also order the mesh stand-in's compute (`crate::barriers`), and a batch of direct
++/// items opens with a global UAV barrier ([`flush_batch`]).
++pub(crate) fn f7_mesh_order() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = f7_mesh_order_for(std::env::var("LARP_F7_MESH_ORDER").ok().as_deref());
++        tracing::info!(
++            "mesh emulation: LARP_F7_MESH_ORDER={} (f7.59): {}",
++            u8::from(on),
++            if on {
++                "the title's barriers that wait in its mesh stage also wait for the stand-in's compute, and a batch \
++                 of direct mesh draws opens with a global UAV barrier"
++            } else {
++                "the title's mesh-stage barriers stay in the vertex stage, and a batch of direct mesh draws opens \
++                 with no barrier of its own (as before f7.59)"
++            }
++        );
++        on
++    })
++}
++
++fn f7_mesh_order_for(value: Option<&str>) -> bool {
++    !matches!(value.map(|v| v.trim().to_ascii_lowercase()).as_deref(), Some("0" | "off" | "false" | "no"))
++}
++
++/// F7 (f7.59 order): batches of direct items opened with a global UAV barrier.
++pub(crate) static F7_ORDER_DIRECT: AtomicU64 = AtomicU64::new(0);
++
++#[test]
++fn f759_mesh_order_is_on_unless_off() {
++    assert!(f7_mesh_order_for(None));
++    assert!(!f7_mesh_order_for(Some("0")));
++    assert!(!f7_mesh_order_for(Some(" off ")));
++    assert!(f7_mesh_order_for(Some("1")));
++}
++
+ /// Emits a global UAV barrier (`pResource = null`) to flush all prior UAV
+ /// writes on the command list. Valid regardless of individual buffer heap types.
+ pub(crate) fn uav_barrier_all(list: &ID3D12GraphicsCommandList) {
+@@ -2643,6 +2827,7 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+     let dispatch_sig = create_command_signature(&h.device, D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH, 12)?;
+     let draw_sig = create_command_signature(&h.device, D3D12_INDIRECT_ARGUMENT_TYPE_DRAW, 16)?;
+     let draw_indexed_sig = create_command_signature(&h.device, D3D12_INDIRECT_ARGUMENT_TYPE_DRAW_INDEXED, 20)?;
++    let unwritten = if crate::f7meshunwritten::on() { create_unwritten(h) } else { None };
+ 
+     let out_va_min = slots.iter().map(|s| s.output_va).min().unwrap_or(0);
+     let out_va_max = slots
+@@ -2687,9 +2872,26 @@ fn create_buffers(h: &Host) -> Option<Buffers> {
+         dispatch_sig,
+         draw_sig,
+         draw_indexed_sig,
++        unwritten,
+     })
+ }
+ 
++/// F7 (f7.59 unwritten): the guard's two programs and its counts (committed, so zeroed; COMMON).
++/// None, with a warning, when one cannot be made: the guard is then off.
++fn create_unwritten(h: &Host) -> Option<Unwritten> {
++    use crate::f7meshunwritten::pure;
++    let preset = create_runner_pipeline(&h.device, "mesh_emu_unwritten_preset", pure::PRESET_SOURCE, UNWRITTEN_PRESET_CONSTANTS, 1);
++    let check = create_runner_pipeline(&h.device, "mesh_emu_unwritten_check", pure::CHECK_SOURCE, UNWRITTEN_CHECK_CONSTANTS, 2);
++    let counts = h.uav_buffer_now(pure::BYTES);
++    let (Some(preset), Some(check), Some(counts)) = (preset, check, counts) else {
++        tracing::warn!("mesh emulation: LARP_F7_MESH_UNWRITTEN: its programs or counts could not be made; unwritten vertices are not guarded");
++        return None;
++    };
++    // SAFETY: a live buffer.
++    let counts_va = unsafe { counts.GetGPUVirtualAddress() };
++    Some(Unwritten { preset, check, counts, counts_va })
++}
++
+ fn create_dummy_srv(device: &ID3D12Device) -> Option<(ID3D12Resource, u64)> {
+     let heap = D3D12_HEAP_PROPERTIES {
+         Type: D3D12_HEAP_TYPE_UPLOAD,
+@@ -3012,6 +3214,23 @@ fn create_compact_pipeline(
+         )
+     };
+     let root: ID3D12RootSignature = unsafe { device.CreateRootSignature(0, sig_slice) }.ok()?;
++    let code = compile_runner_cs(source, s!("mesh_emu_compact"), "a compaction program")?;
++    let pso_desc = D3D12_COMPUTE_PIPELINE_STATE_DESC {
++        pRootSignature: std::mem::ManuallyDrop::new(Some(root.clone())),
++        CS: D3D12_SHADER_BYTECODE {
++            pShaderBytecode: unsafe { code.GetBufferPointer() },
++            BytecodeLength: unsafe { code.GetBufferSize() },
++        },
++        ..Default::default()
++    };
++    let pso: ID3D12PipelineState = unsafe { device.CreateComputePipelineState(&pso_desc) }.ok()?;
++    let _ = std::mem::ManuallyDrop::into_inner(pso_desc.pRootSignature);
++    Some((root, pso))
++}
++
++/// A runner compute program compiled as the emulation compiles its own (FXC, `cs_5_1`, entry
++/// `main`); a refused one is said with the compiler's words (`what` names it).
++fn compile_runner_cs(source: &str, name: windows::core::PCSTR, what: &str) -> Option<ID3DBlob> {
+     let mut code = None;
+     let mut compile_err: Option<ID3DBlob> = None;
+     // SAFETY: the source and names live through the call; out pointers ours.
+@@ -3019,7 +3238,7 @@ fn create_compact_pipeline(
+         D3DCompile(
+             source.as_ptr().cast(),
+             source.len(),
+-            s!("mesh_emu_compact"),
++            name,
+             None,
+             None,
+             s!("main"),
+@@ -3041,23 +3260,69 @@ fn create_compact_pipeline(
+             String::from_utf8_lossy(bytes).trim_end_matches('\0').trim().to_owned()
+         });
+         tracing::warn!(
+-            "mesh emulation: a compaction program did not compile: {}",
++            "mesh emulation: {what} did not compile: {}",
+             text.as_deref().unwrap_or("(the compiler gave no message)")
+         );
+         return None;
+     }
+-    let code = code?;
++    code
++}
++
++/// F7 (f7.59 unwritten): a runner compute program whose root is `constant_count` constants at
++/// `b0` then `uavs` root UAVs at `u0`, `u1`, ... (parameters 0, 1, 2, ...). Made with
++/// `CreateComputePipelineState` directly: no shader cache or warm list sees it.
++fn create_runner_pipeline(
++    device: &ID3D12Device,
++    name: &'static str,
++    source: &str,
++    constant_count: u32,
++    uavs: u32,
++) -> Option<(ID3D12RootSignature, ID3D12PipelineState)> {
++    let mut params = vec![D3D12_ROOT_PARAMETER {
++        ParameterType: D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS,
++        Anonymous: D3D12_ROOT_PARAMETER_0 {
++            Constants: D3D12_ROOT_CONSTANTS { ShaderRegister: 0, RegisterSpace: 0, Num32BitValues: constant_count },
++        },
++        ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
++    }];
++    for register in 0..uavs {
++        params.push(D3D12_ROOT_PARAMETER {
++            ParameterType: D3D12_ROOT_PARAMETER_TYPE_UAV,
++            Anonymous: D3D12_ROOT_PARAMETER_0 {
++                Descriptor: D3D12_ROOT_DESCRIPTOR { ShaderRegister: register, RegisterSpace: 0 },
++            },
++            ShaderVisibility: D3D12_SHADER_VISIBILITY_ALL,
++        });
++    }
++    let root_desc = D3D12_ROOT_SIGNATURE_DESC {
++        NumParameters: params.len() as u32,
++        pParameters: params.as_ptr(),
++        ..Default::default()
++    };
++    let mut sig_blob = None;
++    // SAFETY: the description and its parameters live through the call.
++    unsafe { D3D12SerializeRootSignature(&root_desc, D3D_ROOT_SIGNATURE_VERSION_1_0, &mut sig_blob, None) }.ok()?;
++    let sig_blob = sig_blob?;
++    // SAFETY: the blob's own bytes.
++    let sig_slice =
++        unsafe { std::slice::from_raw_parts(sig_blob.GetBufferPointer().cast::<u8>(), sig_blob.GetBufferSize()) };
++    // SAFETY: a serialized root signature.
++    let root: ID3D12RootSignature = unsafe { device.CreateRootSignature(0, sig_slice) }.ok()?;
++    let cname = std::ffi::CString::new(name).ok()?;
++    let code = compile_runner_cs(source, windows::core::PCSTR(cname.as_ptr().cast()), name)?;
+     let pso_desc = D3D12_COMPUTE_PIPELINE_STATE_DESC {
+         pRootSignature: std::mem::ManuallyDrop::new(Some(root.clone())),
+         CS: D3D12_SHADER_BYTECODE {
++            // SAFETY: the blob lives through the call.
+             pShaderBytecode: unsafe { code.GetBufferPointer() },
+             BytecodeLength: unsafe { code.GetBufferSize() },
+         },
+         ..Default::default()
+     };
+-    let pso: ID3D12PipelineState = unsafe { device.CreateComputePipelineState(&pso_desc) }.ok()?;
++    // SAFETY: a complete description.
++    let pso: Option<ID3D12PipelineState> = unsafe { device.CreateComputePipelineState(&pso_desc) }.ok();
+     let _ = std::mem::ManuallyDrop::into_inner(pso_desc.pRootSignature);
+-    Some((root, pso))
++    Some((root, pso?))
+ }
+ 
+ fn create_prep_pipeline(
+@@ -3240,6 +3505,18 @@ mod tests {
+         }
+     }
+ 
++    /// F7 (f7.59 unwritten): the preset and check programs compile as the emulation compiles them
++    /// at the start (D3DCompile, `cs_5_1`, no device).
++    #[test]
++    fn f759_the_unwritten_programs_compile() {
++        use crate::f7meshunwritten::pure;
++        for (name, source) in [("unwritten preset", pure::PRESET_SOURCE), ("unwritten check", pure::CHECK_SOURCE)] {
++            let code = crate::host::compile(source, s!("main"), s!("cs_5_1"))
++                .unwrap_or_else(|e| panic!("the mesh emulation's {name} program does not compile: {e}"));
++            assert!(!code.is_empty(), "the mesh emulation's {name} program compiled to nothing");
++        }
++    }
++
+     #[test]
+     fn mesh_root_binding_comparison_requires_exact_match() {
+         let mut a = ResolvedStage { user_data: Some((0, InlineList::with_zeros(2))), views: InlineList::new() };
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index e24a8b2..bdc966b 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -859,6 +859,9 @@ pub(crate) struct EmulatedMeshPipeline {
+     pub(crate) indexed_pso: Option<ID3D12PipelineState>,
+     pub(crate) indexed_guard: Option<(u32, u32)>,
+     pub(crate) fused_direct: Option<FusedMeshPipeline>,
++    /// F7 (f7.59 unwritten): where the guard finds a vertex's position in the final layout
++    /// (`info`), and the program's hash for the count line (`crate::f7meshunwritten`).
++    pub(crate) f7_unwritten: crate::f7meshunwritten::Program,
+ }
+ 
+ 
+@@ -2043,6 +2046,8 @@ impl HostPipeline {
+             })();
+             let batch_safe = cs_stage.mesh_batch_safe() && gfx_bound.iter().all(Stage::mesh_batch_safe);
+             let fast_indirect_safe = batch_safe && fast.as_ref().is_some_and(|f| f.gfx_stages.iter().all(Stage::mesh_batch_safe));
++            // F7 (f7.59 unwritten): from the layout the emitter and the unpack program use.
++            let f7_unwritten = crate::f7meshunwritten::Program::new(emu_meta.position_guard_layout(), &ms_shader.hash);
+             return Some(HostPipeline {
+                 compute: false,
+                 mesh: true,
+@@ -2079,6 +2084,7 @@ impl HostPipeline {
+                     indexed_pso,
+                     indexed_guard,
+                     fused_direct,
++                    f7_unwritten,
+                 }),
+             });
+         }
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index de40901..c5c0399 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -244,6 +244,11 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_PIECE_REST",
+     "LARP_F7_FILL_WAIT",
+     "LARP_F7_MESH_CUT",
++    // F7 (f7.59): the title's mesh-stage barriers also order the mesh stand-in's compute.
++    "LARP_F7_MESH_ORDER",
++    // F7 (f7.59 unwritten): runner-side preset and check passes, compiled at run time and named
++    // nowhere (`crate::f7meshunwritten`).
++    "LARP_F7_MESH_UNWRITTEN",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+-- 
+2.43.0
+
