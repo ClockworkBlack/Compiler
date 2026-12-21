@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T05:11Z",
+ "updated": "2026-12-21T05:25Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1300,11 +1300,12 @@
     "MRL123",
     "MRD220",
     "MRD222",
-    "MRD223"
+    "MRD223",
+    "MRD226"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once. 04:56 UTC: the run-sheet session's draft now carries this entry on f7.56 with the checked tag, size and hash (draft list SHA-256 b2d89954…3b09, checked here: no variable changed, the owner's list untouched); it sits after arm E in the draft's order.",
-   "updated": "2026-12-21T04:56Z"
+   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once. 04:56 UTC: the run-sheet session's draft now carries this entry on f7.56 with the checked tag, size and hash (draft list SHA-256 b2d89954…3b09, checked here: no variable changed, the owner's list untouched); it sits after arm E in the draft's order. 05:25 UTC: the runner is publishing f7.57 (reviewed as pushed, MRD226: nothing drawn differently, no warm-up); once its release is checked here the colour entry moves to it, with the format probe switched on.",
+   "updated": "2026-12-21T05:25Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1431,11 +1432,12 @@
     "MRL123",
     "MRD219",
     "MRL124",
-    "MRD220"
+    "MRD220",
+    "MRD226"
    ],
    "expect": "The start line reads usable=4 with three no-ray files and nothing refused; \"shader replaced\" lines only for the two ray programs and the animation-graph one. In the second session the census points and pictures most likely stay as in the marker run; frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall or the dots calm: the first suspect is then the pass that accumulates the indirect light, which as a replacement reads its history word by a gather through a float declaration, a kind of access no probe has covered, and as a translation gets the view-class rule (MRD219, MRL124). The run also puts the 20 programs under the view-mismatch file for the first time (MRD212, MRD217)",
-   "next": "04:43 UTC 21 Dec: the run-sheet session's draft entry is written and checked here: against the marker entry it differs only by the folder variable, and its builds line carries the control zip's hash (draft list SHA-256 5fbacead…1a94, not with the owner). The runner confirms the lookup rule and the cost: the first start compiles the pipelines of the 20 programs that go back, once, with no re-translation (MRD220). The run has a mechanism behind it (MRL124) and keeps its place right after the three runs the owner holds. 04:56 UTC: the run-sheet session's newer draft (SHA-256 b2d89954…3b09) is checked too: no variable differs from the draft before it, this entry sits fourth in its run order, and the owner's list is unchanged. Its note on why the folder is not empty is being corrected: an empty folder would be safe (MRD217); the ray files stay so that only the 20 rendering replacements change.",
-   "updated": "2026-12-21T04:56Z"
+   "next": "04:43 UTC 21 Dec: the run-sheet session's draft entry is written and checked here: against the marker entry it differs only by the folder variable, and its builds line carries the control zip's hash (draft list SHA-256 5fbacead…1a94, not with the owner). The runner confirms the lookup rule and the cost: the first start compiles the pipelines of the 20 programs that go back, once, with no re-translation (MRD220). The run has a mechanism behind it (MRL124) and keeps its place right after the three runs the owner holds. 04:56 UTC: the run-sheet session's newer draft (SHA-256 b2d89954…3b09) is checked too: no variable differs from the draft before it, this entry sits fourth in its run order, and the owner's list is unchanged. Its note on why the folder is not empty is being corrected: an empty folder would be safe (MRD217); the ray files stay so that only the 20 rendering replacements change. 05:25 UTC: the run sheet's text fixes are in (private commit be5c8431; the draft list's hash is unchanged); the history pass's hash goes into the info names of this entry and the matching-set one, as the runner confirmed room and that a replaced program's info line still prints the bound formats (MRD226 (7)).",
+   "updated": "2026-12-21T05:25Z"
   },
   {
    "id": "pace.run-replacement-set",
@@ -1499,11 +1501,12 @@
     "MRD220",
     "MRD223",
     "MRD224",
-    "MRL126"
+    "MRL126",
+    "MRD226"
    ],
    "expect": "In dense views some draws pass the capacity; then the cure is upstream's chunk loop, carried over. Wrong if a counter of the dropped groups stays at 0 through a session at the usual spot",
-   "next": "04:50 UTC 21 Dec: the counter is drafted by the fps session and goes into the runner's next build (MRD223): no switch, no warm-up, one line a minute with the groups past the cap, the draws cut and whether an 8 MB slot or four chunks would hold them. Expected: some draws cut in dense city views; wrong if the count stays 0 there. The 8 MB session waits for that line; LARP_MESH_INDIRECT_SPLIT=1 stays the free test if the owner sees scenery missing. 05:11 UTC: a driver with real mesh shaders would end the cap altogether, as the helper core splits the work by itself (pace.native-mesh, MRL126); the counter stays the first step.",
-   "updated": "2026-12-21T05:11Z"
+   "next": "04:50 UTC 21 Dec: the counter is drafted by the fps session and goes into the runner's next build (MRD223): no switch, no warm-up, one line a minute with the groups past the cap, the draws cut and whether an 8 MB slot or four chunks would hold them. Expected: some draws cut in dense city views; wrong if the count stays 0 there. The 8 MB session waits for that line; LARP_MESH_INDIRECT_SPLIT=1 stays the free test if the owner sees scenery missing. 05:11 UTC: a driver with real mesh shaders would end the cap altogether, as the helper core splits the work by itself (pace.native-mesh, MRL126); the counter stays the first step. 05:25 UTC: the counter is in f7.57 as pushed and reviewed (MRD226 (2)): always on, log only, one line a minute.",
+   "updated": "2026-12-21T05:25Z"
   },
   {
    "id": "memory.alias-own",
@@ -1518,11 +1521,12 @@
     "MRD70",
     "MRD88",
     "MRO63",
-    "MRD220"
+    "MRD220",
+    "MRD226"
    ],
    "expect": "For colour: nothing, since no member shares memory today. For memory: most of the 0.5 to 0.8 GB the off switch costs comes back with the pool on; wrong if the pool on brings back a fault the off switch hid, which the 17 Dec runs did not show",
-   "next": "04:43 UTC 21 Dec: the runner session confirms from its code that the off switch leaves no sharing (MRD220), so the idea is out for colour. It stays a memory lever: after the colour sittings, a two-run A/B, pool on with the runner's switch against today's pool off.",
-   "updated": "2026-12-21T04:43Z"
+   "next": "04:43 UTC 21 Dec: the runner session confirms from its code that the off switch leaves no sharing (MRD220), so the idea is out for colour. It stays a memory lever: after the colour sittings, a two-run A/B, pool on with the runner's switch against today's pool off. 05:25 UTC: the switch is in f7.57 as pushed (the held patch unchanged, MRD226 (1)); still only after the colour sittings.",
+   "updated": "2026-12-21T05:25Z"
   },
   {
    "id": "speckle.replacement-bit-casts",
@@ -1539,11 +1543,13 @@
     "MRD145",
     "MRD221",
     "MRL125",
-    "MRD223"
+    "MRD223",
+    "MRD226",
+    "MRL127"
    ],
    "expect": "Yes: the probe's new cases come back exact, as the load, the point sample and the 32-bit store do (that store kept 5 and 256). Wrong if the gather or a narrow store loses a small integer: then the indirect light has had no history on this phone, which would be the speckle",
-   "next": "04:50 UTC 21 Dec: the runner session is writing the probe cases into its next build (f7.56 plus the alias switch, the probe and the mesh counter, MRD223); the gpu session agrees the compiler side is clear (MRD221) and that only the hardware's gather and narrow store are open. That exe's first start prints the answer, and it should be read before the matching-set session's colour is judged. The control run (speckle.run-replacements-off) tests the same on the phone on f7.50; the fps session prepares a one-file variant of the phone's folder, not handed out.",
-   "updated": "2026-12-21T04:50Z"
+   "next": "04:50 UTC 21 Dec: the runner session is writing the probe cases into its next build (f7.56 plus the alias switch, the probe and the mesh counter, MRD223); the gpu session agrees the compiler side is clear (MRD221) and that only the hardware's gather and narrow store are open. That exe's first start prints the answer, and it should be read before the matching-set session's colour is judged. The control run (speckle.run-replacements-off) tests the same on the phone on f7.50; the fps session prepares a one-file variant of the phone's folder, not handed out. 05:25 UTC: f7.57 as pushed carries the probe's 8- and 16-bit cases and is reviewed (MRD226): on this stack every case runs; it rides in the colour sitting once the run sheet adds LARP_F7_FORMAT_PROBE=safe to that entry. The fps session's integer variant is verified and held; it runs only if the matching-set session or the probe asks for it (MRL127).",
+   "updated": "2026-12-21T05:25Z"
   },
   {
    "id": "pace.native-mesh",
