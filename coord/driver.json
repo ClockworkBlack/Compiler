@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T04:16Z",
+ "updated": "2026-12-21T04:19Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -43,11 +43,12 @@
     "MRL120",
     "MRO60",
     "MRD213",
-    "MRL122"
+    "MRL122",
+    "MRD216"
    ],
    "expect": "Ranked low for the speckle as a whole (AMD cards with native 32-lane waves show a speckle too), but exact for the tile counts: they are right only if the fill pass's 64 threads run as one wave",
-   "next": "04:11 UTC 21 Dec: read at both ends, the driver's half-wave pass and the replacements' sources: none of the eight 32-lane replacements in use, nor the hand-written mask pass, has the one case the pass gets wrong, a reduction on both sides of a branch the two halves take differently, and they number their lanes as the driver does (MRD213). Translations run at 64 lanes (MRD209). So this lead is as low as a reading can put it; what is left is a compile at the desk, if the offline compiler comes back, and the printed wave-size lines of the marker run.",
-   "updated": "2026-12-21T04:11Z"
+   "next": "04:11 UTC 21 Dec: read at both ends, the driver's half-wave pass and the replacements' sources: none of the eight 32-lane replacements in use, nor the hand-written mask pass, has the one case the pass gets wrong, a reduction on both sides of a branch the two halves take differently, and they number their lanes as the driver does (MRD213). Translations run at 64 lanes (MRD209). So this lead is as low as a reading can put it; what is left is a compile at the desk, if the offline compiler comes back, and the printed wave-size lines of the marker run. 04:19 UTC: the gpu session cross-checked the reading in the driver's tree and rates the half waves clean for all the replacements in use (MRD216).",
+   "updated": "2026-12-21T04:19Z"
   },
   {
    "id": "gpu.symptom",
@@ -1291,11 +1292,12 @@
     "MRD200",
     "MRL117",
     "MRD201",
-    "MRD211"
+    "MRD211",
+    "MRD216"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "04:01 UTC 21 Dec: runner f7.55 is published and checked here (prerelease f7-runner-vodka-legacy-0.8.5-f7.55-run188, vodka-legacy.exe 32,109,056 bytes, SHA-256 fcc230a9f49d605b3d7261934aaeebc77f0b2f675d6eaebab731e1f576b46e86, MRD211), so the run-sheet session's draft entry moves from f7.54 to it; f7.54 stays the checked fallback. The entry saves the 11 alpha pre-pass programs and names the cube maps' writers for info lines. Read first in that session: the census's count of texels over luma 100 with almost no green, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read. A runner f7.56 is in build; it takes this slot only if it is published and checked before then.",
-   "updated": "2026-12-21T04:01Z"
+   "next": "04:01 UTC 21 Dec: runner f7.55 is published and checked here (prerelease f7-runner-vodka-legacy-0.8.5-f7.55-run188, vodka-legacy.exe 32,109,056 bytes, SHA-256 fcc230a9f49d605b3d7261934aaeebc77f0b2f675d6eaebab731e1f576b46e86, MRD211), so the run-sheet session's draft entry moves from f7.54 to it; f7.54 stays the checked fallback. The entry saves the 11 alpha pre-pass programs and names the cube maps' writers for info lines. Read first in that session: the census's count of texels over luma 100 with almost no green, which is colour only (the older count over 256 takes alpha too, MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read. A runner f7.56 is in build; it takes this slot only if it is published and checked before then. 04:19 UTC: the run-sheet session's draft entry is on f7.55 and checked here: only its exe line and name changed (MRD216).",
+   "updated": "2026-12-21T04:19Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1415,11 +1417,12 @@
     "MRD212",
     "MRD213",
     "MRL122",
-    "MRD214"
+    "MRD214",
+    "MRD216"
    ],
-   "expect": "The start line reports the three no-ray files and no other; the only \"shader replaced\" lines are the two ray programs'. In the second session the census points and pictures stay as in the marker run (the files in use are the exe's own sources by size); frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall: then one of the 21 carries the fault, first the one file the exe's tree lacks (0aa7934094794dbf). It also puts those 21 programs under the view-mismatch file for the first time, since a replaced program is never checked (MRD212)",
-   "next": "04:11 UTC 21 Dec: narrowed after reading the sources (MRL122): the half waves are no longer the reason for it, and an empty folder would also change the ray path (the two ray programs would run as host ray-query forms, whose sibling never finished building), so the folder keeps the no-ray files. The gpu session agrees to it as a control with two cautions, both taken: judge the second session, and read its census before any colour conclusion. Open, asked of the runner: how the folder's no-ray subfolder is found when LARP_SHADER_REPLACE names it, what an entry-only variable costs at the start, and whether the 21 translations are in the cache already; of the fps session: a small zip of that folder, handed to the owner privately. 04:16 UTC: the folder should also keep the phone's one extra file, the animation-graph fix (MRD214), so that 20 rendering replacements are what changes; the fps session finds the control useful as it gives the translations' card times, and agrees to the order.",
-   "updated": "2026-12-21T04:16Z"
+   "expect": "The start line reads usable=3 with three no-ray files and nothing refused; the only \"shader replaced\" lines are the ray programs'. In the second session the census points and pictures stay as in the marker run (the files in use are the exe's own sources by size); frames are slower, so no rate is read. Wrong, and a find, if the bright or magenta counts fall: then one of the rendering replacements carries the fault. It also puts those programs under the view-mismatch file for the first time, since a replaced program is never checked (MRD212)",
+   "next": "04:19 UTC 21 Dec: the folder is built by the fps session as a private zip and checked here file by file (15 files, SHA-256 fc1b3d95…37bc, MRD216); how the runner takes the variable is read in its code: the full path, a base file at the top for each no-ray file, one warm-list rebuild in and one out. Waiting on three things before the owner gets it: the runner's confirmation of that reading, the fps session's answer on adding the animation-graph file (MRD214; the zip's hash changes if it does), and the run-sheet session's draft entry, which is checked here. It runs after the three runs the owner holds are read.",
+   "updated": "2026-12-21T04:19Z"
   },
   {
    "id": "pace.run-replacement-set",
@@ -1436,11 +1439,12 @@
     "MRL120",
     "MRL121",
     "MRD212",
-    "MRD214"
+    "MRD214",
+    "MRD216"
    ],
    "expect": "The start line reads no refused file, and the three programs log \"shader replaced\". Their card times fall: the fps session, from its desk compile (46 to 57 % fewer instructions, 20 to 35 % fewer image reads), expects 2 to 4 ms off the 9.2 ms they cost in a world frame; wrong if less than 1 ms comes off or a gather's time rises (MRD214). For colour, against the marker run phase for phase: no change expected, since the hand-written files do the translation's steps (MRL121) and the half waves they run in read clean (MRD213)",
-   "next": "04:16 UTC 21 Dec: a speed session first (MRL121), after the control run. The fps session repacks its set under a folder name of its own once the runner says how LARP_SHADER_REPLACE takes the path, and that arm E and everything after run on the same folder. New: the set as built lacks the phone's one extra file, upstream's fix for an animation-graph program (0aa7934094794dbf, MRD214); asked of the fps session that the set and the control folder carry it, so the sessions do not also change animation. Still open: whether the stand-in is on in it (decided when the stand-in run is read). The zip stays private and goes to the owner directly, never into this repository.",
-   "updated": "2026-12-21T04:16Z"
+   "next": "04:19 UTC 21 Dec: a speed session first (MRL121), after the control run. The fps session's set is repacked under a folder name of its own and checked here file by file (275 files, SHA-256 6b6f9de1…b2c4, MRD216); the entry names it by its full path, and arm E and everything after run on the same folder. Waiting on: the runner's confirmation of the path reading, the fps session's answer on adding the animation-graph file (MRD214), and the run-sheet session's draft. Still open: whether the stand-in is on in it (decided when the stand-in run is read). The zip stays private and goes to the owner directly, never into this repository.",
+   "updated": "2026-12-21T04:19Z"
   },
   {
    "id": "other.upstream-ahead",
