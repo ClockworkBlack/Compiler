@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T01:48Z",
+ "updated": "2026-12-21T01:59Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1222,11 +1222,12 @@
     "MRL111",
     "MRO53",
     "MRD190",
-    "MRD191"
+    "MRD191",
+    "MRD195"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "Waits for the marker run's reading and for f7.54 (workflow run 182) to be published and checked here; the mods session then writes the entry. f7.54 replaced f7.53 as the next exe at 01:22 UTC 21 Dec (MRD190): it holds all of f7.53 plus the view-mismatch lines that name the texture, the flag counts and the cast-use switch. f7.51 and f7.52 are checked and stay off the phone; f7.53, then f7.52, are the fallbacks. 01:27 UTC: f7.53 built but its prerelease was refused (MRD191); it is not re-run, so the fallback behind f7.54 is f7.52. 01:32 UTC: f7.54 is rebuilt as workflow run 184 (patches 0001 to 0110; run 182 cancelled by the runner, so no file of it is checked); patch 0110, log only, adds LARP_F7_TEXTURE_AT, which names the texture at a given place: the runner asks for the velocity pass's two-channel float input, 00ae3e9b98a0ae26 r1+0, where the fps session found integer-like values. Passed to the mods session for the entry's draft.",
-   "updated": "2026-12-21T01:32Z"
+   "next": "01:59 UTC 21 Dec: f7.54 is published and checked here (MRD195): prerelease f7-runner-vodka-legacy-0.8.5-f7.54-run184, 32,037,376 bytes, SHA-256 a74875db...1d35, every name of the run list in it. It goes to the owner after the marker run is read; the mods session writes the entry (draft until then), with LARP_F7_PIPELINE_LIST as the fps session sent it once the runner confirms the form. f7.52 is the checked fallback. The combined deferred pass is already a census point of the marker entry, so the marker run reads its scene-colour place before and after it (the gpu session's ask).",
+   "updated": "2026-12-21T01:59Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1239,11 +1240,12 @@
     "MRO55",
     "MRD188",
     "MRD184",
-    "MRD190"
+    "MRD190",
+    "MRD195"
    ],
    "expect": "The character programs' time falls about in step with the characters on screen and the frame rate rises by less (the fps session's); each phase is judged on its last 60 s. It would surprise if the rate did not move at all between 1 and 0.25. Its census counts are not compared with other sessions'",
-   "next": "Agreed with the fps session at 01:14 UTC 21 Dec. Waits for arm E, for f7.54's check here (MRD190) and for that exe's first session; the mods session turns its crowd draft into the entry.",
-   "updated": "2026-12-21T01:22Z"
+   "next": "Agreed with the fps session at 01:14 UTC 21 Dec. f7.54 is checked (MRD195, 01:59 UTC). Waits for arm E and for that exe's first session (the colour session); the mods session turns its crowd draft into the entry.",
+   "updated": "2026-12-21T01:59Z"
   },
   {
    "id": "other.release-refused",
@@ -1291,8 +1293,22 @@
     "MRD190"
    ],
    "expect": "If the alpha pre-pass's atomics land on a two-channel float view, the guard's lines name the pair and the texture's values stop being integer-like; whether the picture changes depends on who reads that texture. With the switch unset the picture is as on f7.54; a difference there is a fault of the new translation, and f7.54 is the fallback",
-   "next": "Gets its slot only if f7.54's colour session (speckle.run-resolve-count) shows the mismatched texture is the velocity pass's input or feeds the temporal resolve or the haze. Until then nothing is pushed; its release no longer depends on timing once the label has left the workflow file (MRD191).",
-   "updated": "2026-12-21T01:40Z"
+   "next": "Gets its slot only if f7.54's colour session (speckle.run-resolve-count) shows the mismatched texture is the velocity pass's input or feeds the temporal resolve or the haze. Until then nothing is pushed; its release no longer depends on timing once the label has left the workflow file (MRD191). 01:59 UTC 21 Dec: f7.54 has published, so the runner may move the label out of the workflow file; f7.55 still waits for the colour session.",
+   "updated": "2026-12-21T01:59Z"
+  },
+  {
+   "id": "speckle.read-format",
+   "kind": "rule",
+   "status": "confirmed",
+   "owner": "any",
+   "title": "On this stack a texture a program reads and writes is declared to the driver without a format; only a texture it does atomics on keeps a fixed one-channel 32-bit format, and none of the 1,821 saved translated programs loads or stores the plain way through such a declaration",
+   "evidence": [
+    "MRD196",
+    "MRD190"
+   ],
+   "expect": "Stands while VKD3D-Proton passes the read-without-format option, which needs Turnip to report it for all 18 formats asked about. Wrong if a program turns up that both does an atomic on a texture and stores colour to it: its store would write one channel",
+   "next": "Offline readings made before 21 Dec show such textures as one-channel 32-bit float: the workbench's viewer left the option out. It is fixed; run it again before reading an image format off an old file. The atomic-only textures stay MRD190's case.",
+   "updated": "2026-12-21T01:59Z"
   }
  ]
 }
