@@ -1,0 +1,361 @@
+From 165193f898515f6b7cdbf1a68dfa77f0d8599c27 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 00:44:12 +0000
+Subject: [PATCH] f7.53: a crowd density lever for the phase plan
+
+- LARP_F7_PHASES takes crowd=<0..1.5> as a phase token
+  (compact+crowd=0.5:90;compact+crowd=1:90): while the phase lasts, the
+  live pedestrian and scenario crowd density is that value; a phase
+  with no crowd token gives back the value the game's setting last
+  asked. A plan without crowd changes nothing. A value outside 0..1.5,
+  a bare crowd, a non-number or two in one phase turn the plan off, as
+  any bad token does.
+- larp-gpu exposes the phase's value (f7phases_crowd); larp-hle polls
+  it after each present (one atomic compare when nothing changes) and
+  applies it through population's live setter; the game setting's own
+  calls are recorded and yield to the phase while it holds.
+- Lines: "phases (LARP_F7_PHASES): crowd density V from this phase
+  (f7.53)" and "... restored to the game's setting (f7.53)".
+- Runtime only; the translator's sources are untouched, so no warm-up.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/f7phases.rs               | 63 +++++++++++++++--
+ crates/larp-gpu/src/f7phases/pure.rs          | 70 +++++++++++++++++++
+ crates/larp-gpu/src/lib.rs                    |  7 ++
+ .../larp-hle/src/modules/gameinput/stats.rs   |  2 +
+ crates/larp-hle/src/population.rs             | 43 +++++++++++-
+ 5 files changed, 177 insertions(+), 8 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7phases/pure.rs
+
+diff --git a/crates/larp-gpu/src/f7phases.rs b/crates/larp-gpu/src/f7phases.rs
+index 9525a99..f5474ab 100644
+--- a/crates/larp-gpu/src/f7phases.rs
++++ b/crates/larp-gpu/src/f7phases.rs
+@@ -19,7 +19,11 @@
+ //! - `clear` (f7.46): `LARP_F7_CLEAR_AT`'s clears of a named program's outputs before its first
+ //!   dispatch of each frame (`crate::f7clear`);
+ //! - `mark` (f7.48): `LARP_F7_MARK_AT`'s marker fills of a named program's outputs right before
+-//!   its first dispatch of each frame (`crate::f7clear`).
++//!   its first dispatch of each frame (`crate::f7clear`);
++//! - `crowd=<0..1.5>` (f7.53): the pedestrian crowd density the phase sets, `larp-hle`'s live
++//!   `population::set_crowd` (read through [`crowd`]); a phase with no crowd token leaves the
++//!   density as the game's setting last asked for (`compact+crowd=0.5:90;compact+crowd=1:90`).
++//!   A value outside 0 to 1.5 is a mistake in the plan, said as one, and the plan is off.
+ //!
+ //! A lever no phase names stays as its variable says; a lever some phase names is on only in the
+ //! phases that name it (and its variable must be set for it to do anything). Before the first
+@@ -33,6 +37,8 @@ use std::sync::atomic::{AtomicU32, AtomicU64};
+ use std::sync::{Mutex, OnceLock};
+ use std::time::{Duration, Instant};
+ 
++mod pure;
++
+ /// A lever's bit.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ #[repr(u32)]
+@@ -51,9 +57,11 @@ pub(crate) enum Lever {
+     Clear = 256,
+     /// F7 (f7.48): `LARP_F7_MARK_AT`'s marker fills (`crate::f7clear`).
+     Mark = 512,
++    /// F7 (f7.53): a phase's `crowd=<0..1.5>` (the density itself is [`crowd`]; no variable).
++    Crowd = 1024,
+ }
+ 
+-const LEVERS: [(&str, Lever, &str); 10] = [
++const LEVERS: [(&str, Lever, &str); 11] = [
+     ("compact", Lever::Compact, "LARP_F7_MESH_COMPACT"),
+     ("onepass", Lever::Onepass, "LARP_F7_MESH_ONEPASS"),
+     ("scanless", Lever::Scanless, "LARP_F7_MESH_SCANLESS"),
+@@ -64,18 +72,21 @@ const LEVERS: [(&str, Lever, &str); 10] = [
+     ("narrow", Lever::Narrow, "LARP_F7_FLOAT_TWINS"),
+     ("clear", Lever::Clear, "LARP_F7_CLEAR_AT"),
+     ("mark", Lever::Mark, "LARP_F7_MARK_AT"),
++    ("crowd", Lever::Crowd, ""),
+ ];
+ 
+ /// One phase of the plan.
+-#[derive(Clone, Debug, PartialEq, Eq)]
++#[derive(Clone, Debug, PartialEq)]
+ pub(crate) struct Phase {
+     pub(crate) levers: u32,
+     pub(crate) label: String,
+     pub(crate) secs: u64,
++    /// F7 (f7.53): the crowd density the phase sets, if it names one.
++    pub(crate) crowd: Option<f32>,
+ }
+ 
+ /// The plan: its phases and the levers any of them names.
+-#[derive(Clone, Debug, PartialEq, Eq)]
++#[derive(Clone, Debug, PartialEq)]
+ pub(crate) struct Plan {
+     pub(crate) phases: Vec<Phase>,
+     pub(crate) named: u32,
+@@ -118,20 +129,31 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Option<Plan>, String> {
+         }
+         let mut levers = 0;
+         let mut names = Vec::new();
++        let mut crowd = None;
+         for word in levers_text.split('+').map(|w| w.trim().to_ascii_lowercase()).filter(|w| !w.is_empty()) {
+             if word == "base" {
+                 continue;
+             }
++            // F7 (f7.53): `crowd=<0..1.5>` is a token with a value, not a lever of the table.
++            if let Some(value) = pure::parse_crowd(&word) {
++                let value = value.map_err(|why| format!("{part:?}: {why}"))?;
++                if crowd.replace(value).is_some() {
++                    return Err(format!("{part:?}: crowd is named twice in one phase"));
++                }
++                levers |= Lever::Crowd as u32;
++                names.push(word);
++                continue;
++            }
+             let (_, lever, _) = LEVERS
+                 .iter()
+                 .find(|(n, _, _)| *n == word)
+-                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins, narrow, clear, mark)"))?;
++                .ok_or_else(|| format!("{part:?}: {word:?} is not a lever (base, compact, onepass, scanless, indexed, drop, graph, twins, narrow, clear, mark, crowd=<0..1.5>)"))?;
+             levers |= *lever as u32;
+             names.push(word);
+         }
+         named |= levers;
+         let label = if names.is_empty() { "base".to_owned() } else { names.join("+") };
+-        phases.push(Phase { levers, label, secs });
++        phases.push(Phase { levers, label, secs, crowd });
+     }
+     if phases.is_empty() {
+         return Err(format!("{said:?} names no phase"));
+@@ -153,11 +175,17 @@ fn plan() -> Option<&'static Plan> {
+                 dir()
+             );
+             for (name, lever, var) in LEVERS {
+-                if plan.named & lever as u32 != 0 && std::env::var(var).map_or(true, |v| v.trim().is_empty() || v.trim() == "0") {
++                if !var.is_empty() && plan.named & lever as u32 != 0 && std::env::var(var).map_or(true, |v| v.trim().is_empty() || v.trim() == "0") {
+                     tracing::warn!("phases (LARP_F7_PHASES): the lever {name} does nothing: {var} is not set for the run");
+                 }
+             }
+             MASK.store(plan.phases[0].levers, Relaxed);
++            CROWD.store(pure::crowd_bits(plan.phases[0].crowd), Relaxed);
++            if plan.named & Lever::Crowd as u32 != 0 {
++                tracing::info!(
++                    "phases (LARP_F7_PHASES): crowd density (crowd=<0..1.5>) set by the phases that name it, applied by larp-hle's population poll (f7.53)"
++                );
++            }
+             Some(plan)
+         }
+         Ok(None) => None,
+@@ -179,6 +207,8 @@ fn dir() -> String {
+ 
+ /// The levers on now (of those the plan names).
+ static MASK: AtomicU32 = AtomicU32::new(0);
++/// F7 (f7.53): the crowd density of the phase now (`pure::NO_CROWD`: it names none).
++static CROWD: AtomicU32 = AtomicU32::new(pure::NO_CROWD);
+ /// When the world was first drawn.
+ static WORLD_AT: OnceLock<Instant> = OnceLock::new();
+ /// The frame whose picture is taken, `u64::MAX` for none.
+@@ -199,6 +229,14 @@ pub(crate) fn names(lever: Lever) -> bool {
+     plan().is_some_and(|p| p.named & lever as u32 != 0)
+ }
+ 
++/// F7 (f7.53): the crowd density the phase now asks for, `None` where it names none (or no plan,
++/// or a plan that names no crowd): then the density stays as the game's setting says.
++#[inline]
++pub(crate) fn crowd() -> Option<f32> {
++    plan()?;
++    pure::crowd_from_bits(CROWD.load(Relaxed))
++}
++
+ /// Each time the mesh stand-in records its work: the world is seen (the first time counts).
+ #[inline]
+ pub(crate) fn world() {
+@@ -271,6 +309,7 @@ pub(crate) fn frame() {
+             crate::f7clear::phase_ended();
+         }
+         MASK.store(phase.levers, Relaxed);
++        CROWD.store(pure::crowd_bits(phase.crowd), Relaxed);
+         let left = (phase.secs as f64 - into).max(0.0);
+         let half = Duration::from_secs_f64((phase.secs as f64 / 2.0 - into).max(0.0));
+         tracing::info!(
+@@ -369,6 +408,16 @@ mod tests {
+         assert_eq!(mark.phases[0].levers, Lever::Compact as u32 | Lever::Mark as u32);
+         assert_eq!(mark.named, 513);
+         assert!(parse(Some("compact:5")).is_err());
++        let crowd = parse(Some("compact+crowd=0.5:90;compact+crowd=1:90;compact:60")).unwrap().unwrap();
++        assert_eq!(crowd.phases[0].crowd, Some(0.5));
++        assert_eq!(crowd.phases[0].label, "compact+crowd=0.5");
++        assert_eq!(crowd.phases[1].crowd, Some(1.0));
++        assert_eq!(crowd.phases[2].crowd, None);
++        assert_eq!(crowd.phases[2].levers & Lever::Crowd as u32, 0);
++        assert_eq!(crowd.named, Lever::Compact as u32 | Lever::Crowd as u32);
++        assert!(parse(Some("crowd=2:40")).is_err());
++        assert!(parse(Some("crowd:40")).is_err());
++        assert!(parse(Some("crowd=0.2+crowd=0.3:40")).is_err());
+         assert!(parse(Some(";")).is_err());
+     }
+ 
+diff --git a/crates/larp-gpu/src/f7phases/pure.rs b/crates/larp-gpu/src/f7phases/pure.rs
+new file mode 100644
+index 0000000..4dc62de
+--- /dev/null
++++ b/crates/larp-gpu/src/f7phases/pure.rs
+@@ -0,0 +1,70 @@
++//! The phase plan's crowd token (`crate::f7phases`): `crowd=<0..1.5>`, and the way the phase's
++//! value is held in one atomic word.
++
++/// The most a phase may ask for (the game setting's own bound, `larp-hle` `population`).
++pub(crate) const MOST_CROWD: f32 = 1.5;
++
++/// A phase's crowd token, as `crowd=<0..1.5>` (already lower case, trimmed). `None`: the word is
++/// not a crowd token at all (`crowd` alone is one, and wrong). `Some(Err(why))`: a crowd token
++/// whose value is missing, not a number, not finite or outside 0 to 1.5.
++pub(crate) fn parse_crowd(word: &str) -> Option<Result<f32, String>> {
++    let rest = word.strip_prefix("crowd")?;
++    let Some(value) = rest.trim_start().strip_prefix('=') else {
++        return if rest.trim().is_empty() || rest.starts_with(char::is_whitespace) {
++            Some(Err("crowd needs a value: crowd=<0 to 1.5>".to_owned()))
++        } else {
++            None
++        };
++    };
++    let value = value.trim();
++    Some(match value.parse::<f32>() {
++        Ok(v) if v.is_finite() && (0.0..=MOST_CROWD).contains(&v) => Ok(v),
++        Ok(_) => Err(format!("crowd={value}: the density is 0 to {MOST_CROWD}")),
++        Err(_) => Err(format!("crowd={value}: {value:?} is not a number (0 to {MOST_CROWD})")),
++    })
++}
++
++/// The word that means "no crowd value in this phase": a NaN pattern no density has.
++pub(crate) const NO_CROWD: u32 = u32::MAX;
++
++/// A phase's crowd value as the atomic word holds it.
++pub(crate) fn crowd_bits(crowd: Option<f32>) -> u32 {
++    crowd.map_or(NO_CROWD, f32::to_bits)
++}
++
++/// The phase's crowd value from the atomic word.
++pub(crate) fn crowd_from_bits(bits: u32) -> Option<f32> {
++    if bits == NO_CROWD { None } else { Some(f32::from_bits(bits)) }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f753_crowd_token_valid_out_of_range_and_absent() {
++        assert_eq!(parse_crowd("crowd=0.5"), Some(Ok(0.5)));
++        assert_eq!(parse_crowd("crowd=0"), Some(Ok(0.0)));
++        assert_eq!(parse_crowd("crowd=1.5"), Some(Ok(1.5)));
++        assert_eq!(parse_crowd("crowd= 1"), Some(Ok(1.0)));
++        assert!(matches!(parse_crowd("crowd=1.6"), Some(Err(_))));
++        assert!(matches!(parse_crowd("crowd=-0.1"), Some(Err(_))));
++        assert!(matches!(parse_crowd("crowd=nan"), Some(Err(_))));
++        assert!(matches!(parse_crowd("crowd=inf"), Some(Err(_))));
++        assert!(matches!(parse_crowd("crowd=many"), Some(Err(_))));
++        assert!(matches!(parse_crowd("crowd="), Some(Err(_))));
++        assert!(matches!(parse_crowd("crowd"), Some(Err(_))));
++        // Not crowd tokens: left to the lever table.
++        assert_eq!(parse_crowd("compact"), None);
++        assert_eq!(parse_crowd("crowded"), None);
++        assert_eq!(parse_crowd("base"), None);
++    }
++
++    #[test]
++    fn f753_crowd_word_round_trips() {
++        assert_eq!(crowd_from_bits(crowd_bits(None)), None);
++        assert_eq!(crowd_from_bits(crowd_bits(Some(0.0))), Some(0.0));
++        assert_eq!(crowd_from_bits(crowd_bits(Some(1.5))), Some(1.5));
++        assert_eq!(crowd_from_bits(crowd_bits(Some(0.25))), Some(0.25));
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 54965c2..4e586b6 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -126,6 +126,13 @@ mod f7census;
+ mod f7graph;
+ /// F7 (f7.39 phases): runtime levers switched by time in one session, each phase summed and pictured, by variable.
+ mod f7phases;
++
++/// F7 (f7.53 phases): the pedestrian crowd density (`0..=1.5`) the `LARP_F7_PHASES` phase now asks
++/// for with `crowd=<value>`, `None` where the phase names none or no plan runs. `larp-hle` polls
++/// it and applies it with `population::set_crowd`.
++pub fn f7phases_crowd() -> Option<f32> {
++    f7phases::crowd()
++}
+ mod f7twins;
+ /// F7 (f7.46 format probe): the shared-exponent format and 32-bit words through views of the other class, measured once, by variable.
+ mod f7formats;
+diff --git a/crates/larp-hle/src/modules/gameinput/stats.rs b/crates/larp-hle/src/modules/gameinput/stats.rs
+index b05e1d3..57a7a90 100644
+--- a/crates/larp-hle/src/modules/gameinput/stats.rs
++++ b/crates/larp-hle/src/modules/gameinput/stats.rs
+@@ -367,6 +367,8 @@ pub(super) fn changed(device: usize, sequence: u64, at: u64) {
+ 
+ /// After each present (`larp_gpu::queue::on_present`).
+ pub(super) fn presented() {
++    // F7 (f7.53): the phase plan's crowd density, applied when its phase changes.
++    crate::population::phase_poll();
+     let at = now();
+     let frame = frame();
+     let mut s = stats();
+diff --git a/crates/larp-hle/src/population.rs b/crates/larp-hle/src/population.rs
+index 73244fe..2d3d72b 100644
+--- a/crates/larp-hle/src/population.rs
++++ b/crates/larp-hle/src/population.rs
+@@ -170,8 +170,49 @@ pub fn mark_hooked(crowd: bool, traffic: bool) {
+ 
+ /// Sets the live ambient pedestrian & scenario crowd density multiplier (`0.0..=1.5`, `None` -> `1.0`).
+ /// Desired active-pool cap scale is clamped to `<= 1.0` so pool capacity is never exceeded.
++///
++/// F7 (f7.53): what is asked here is recorded as the game's setting, which a `LARP_F7_PHASES`
++/// phase's `crowd=` value yields to while it lasts and gives back when it ends ([`phase_poll`]).
+ pub fn set_crowd(scale: Option<f32>) {
+-    STATE.set_crowd(scale);
++    ASKED.store(scale.map_or(NONE, f32::to_bits), Ordering::Release);
++    if PHASE_APPLIED.load(Ordering::Acquire) == NONE {
++        STATE.set_crowd(scale);
++    }
++}
++
++/// No value: the word of [`ASKED`] before the setting asked, and of [`PHASE_APPLIED`] while no
++/// phase's crowd value holds (a NaN pattern no density has).
++const NONE: u32 = u32::MAX;
++/// F7 (f7.53): the crowd density the game's setting last asked of [`set_crowd`] (`NONE`: never).
++static ASKED: AtomicU32 = AtomicU32::new(NONE);
++/// F7 (f7.53): the crowd density a `LARP_F7_PHASES` phase's `crowd=` value holds now (`NONE`: none).
++static PHASE_APPLIED: AtomicU32 = AtomicU32::new(NONE);
++
++/// F7 (f7.53): at each present (`gameinput::stats::presented`), the phase plan's crowd density
++/// (`larp_gpu::f7phases_crowd`, `LARP_F7_PHASES`' `crowd=<0..1.5>`) applied when it changes from
++/// the one applied last; when the phase names none, the game setting's last value is given back.
++/// One atomic read and a compare where nothing changes; no plan, no effect.
++pub fn phase_poll() {
++    let want = larp_gpu::f7phases_crowd();
++    let bits = want.map_or(NONE, f32::to_bits);
++    if PHASE_APPLIED.swap(bits, Ordering::AcqRel) == bits {
++        return;
++    }
++    match want {
++        Some(v) => {
++            STATE.set_crowd(Some(v));
++            tracing::info!("phases (LARP_F7_PHASES): crowd density {v} from this phase (f7.53)");
++        }
++        None => {
++            let asked = ASKED.load(Ordering::Acquire);
++            let asked = (asked != NONE).then(|| f32::from_bits(asked));
++            STATE.set_crowd(asked);
++            tracing::info!(
++                "phases (LARP_F7_PHASES): crowd density {} restored to the game's setting (f7.53)",
++                STATE.crowd()
++            );
++        }
++    }
+ }
+ 
+ /// Current requested pedestrian crowd density multiplier.
+-- 
+2.43.0
+
