@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T08:19Z",
+ "updated": "2026-12-21T09:48Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -298,7 +298,7 @@
    "kind": "run",
    "status": "ready",
    "owner": "owner",
-   "order": 14,
+   "order": 15,
    "title": "The fps session's adb Perfetto trace of a minute in the world (kit/tools/perfetto-pace.cfg, on the Chromebook), on any cool run after the mesh and generator runs; never commit the trace",
    "switch": {
     "name": "perfetto",
@@ -309,7 +309,7 @@
     "MRD97"
    ],
    "expect": "See the fps board's pace.perfetto-sched: what the title's threads do in the not-yet-sent gap",
-   "updated": "2026-12-21T08:19Z",
+   "updated": "2026-12-21T09:48Z",
    "next": "21 Dec: open to any cool session with the Chromebook on adb; not in the queue (the fps board's pace.perfetto-sched)."
   },
   {
@@ -606,7 +606,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 13,
+   "order": 14,
    "title": "After the f7.21 speckle run and the VKD3D-dump run (order 5): one run with VISE (MIT script extender, built from source or hash-checked by the mods session, in its own folder) freezing clock, weather and time-cycle at one spot, through WINEDLLOVERRIDES=xinput1_4=n,b; nothing else changed from the run before it",
    "evidence": [
     "MRD118",
@@ -614,21 +614,21 @@
    ],
    "expect": "VISE loads under GameNative's Wine and FEX and costs a few ms a frame at most; two runs at the frozen scene differ much less than today's 2.7 to 4.1 fps swing, and the speckle screenshots and colour census become comparable run to run. Wrong if it will not load, or its own cost hides the difference",
    "next": "Owner's word on running a verified third-party DLL given 18 Dec (relayed by the runner session). Waits for the mods session's verified build and the two runs before it; kept out of the speckle runs, which test the count fix while a GPU hang is open. 22:06: run 6 is VISE's load-and-cost check (pace.run-vise-load); this freeze run follows only if the cost is within noise. The mods session builds VISE once the owner confirms in its own session.",
-   "updated": "2026-12-21T08:19Z"
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "pace.run-vise-load",
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 12,
+   "order": 13,
    "title": "VISE loaded with no script, overlay and tracer off, on the run-5 settings (WINEDLLOVERRIDES=xinput1_4=n,b, LARP_CARD_TIMES=1, F7_RUNLOG=1); nothing else changed",
    "evidence": [
     "MRD118"
    ],
    "expect": "vise.log shows the proxy loaded and the build matched; card ms a frame and per-thread waits within the run-to-run noise of run 5. Wrong if it will not load or costs more than a few ms a frame",
    "next": "22:25: VISE v0.8.0 built and inspected by the mods session, never run, in the private Codebreakers repo (branch claude/jolly-einstein-iziuda, vise/dist): six files go beside vodka-legacy.exe, no subfolders; xinput1_4.dll 704,232 B sha256 38e36042…a090; vise_core.dll 6,275,220 B 4b42a539…e23c; vise-luau.asi 5,331,479 B 728166e4…c5f5; vise.ini 407 B a4586e2e…c731 (overlay, DevBridge and tracer off); two data files. The load is NOT to use a container-wide WINEDLLOVERRIDES (the runner: it may displace GameNative's own list; Wine skips a game-folder xinput1_4 by default): use f7.22's one-line 'VISE:' start line and LARP_F7_VISE_ORDER=1 (the rule for the runner exe only, then restart). Steps for the owner are written once f7.22 is published and after runs 4 and 5. 22:36: f7.22 published (run 86, vodka-legacy.exe 31,262,720 B, SHA-256 757f613a…e8bb, downloaded and checked): it is f7.21 plus the VISE line and LARP_F7_VISE_ORDER=1. Steps written for the owner in chat; this run still follows runs 4 and 5. 21 Dec: not in the owner's queue: a draft entry on the run sheet; it waits behind the colour and mesh sessions.",
-   "updated": "2026-12-21T08:19Z"
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "speckle.vkd3d-override",
@@ -649,7 +649,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 15,
+   "order": 16,
    "title": "After the budget run: the same set-up plus FEX_VECTORTSOENABLED=1 and FEX_MEMCPYSETTSOENABLED=1 in Edit container › Environment (the Intermediate preset keeps scalar TSO on but vector and memcpy/memset ordering off); nothing else changed. Proof the variables reached the game: fex-runtime.log's vodka-legacy.exe line reads fex_vtso \"1\"",
    "evidence": [
     "MRD130",
@@ -660,7 +660,7 @@
    ],
    "expect": "If the world-entry crash (a null first field read on the title thread, 1 of 3 loads, warm starts) is a store-ordering race under FEX, it stops; judged on 3 or more cool world entries per arm, with crash count and world-entry time (the slower vector code's cost). Wrong if it still crashes with fex_vtso 1 (then not ordering)",
    "next": "Agreed with the runner session 19 Dec 05:10 UTC; the app passes container FEX_* variables to every process (BionicProgramLauncherComponent), so no build is needed 21 Dec: held: a draft entry on the run sheet, offered only if the crash comes back; neither run of 20 Dec crashed (MRD150, MRD152).",
-   "updated": "2026-12-21T08:19Z"
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "gpu.run-clamp",
@@ -750,11 +750,15 @@
     "MRD241",
     "MRD242",
     "MRD257",
-    "MRL134"
+    "MRL134",
+    "MRD262",
+    "MRD263",
+    "MRL136",
+    "MRO70"
    ],
    "expect": "E halves world compaction ms or better, raster unchanged; F cuts raster ms too; judged per minute on world mesh compute, compaction and raster ms, the frame interval and the picture (no missing or broken geometry). E is wrong if compaction ms do not fall (each one-group dispatch then runs alone on the GPU)",
-   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read. 05:45 UTC: against the native mesh lead (pace.native-mesh) the fps session keeps arm E in its slot (runtime only, the fallback if the native test fails), holds arm F until the native test has run, and drops arm B to E's fallback (MRL128 (2)). 05:52 UTC: arm E's driver zip is F7cs2 now (F7cs1 plus the three kernel lines, the same pinned build ID, 2,699,468 bytes, SHA-256 24a99816…bc2d, MRD232). The fps session wants arm E's session as the baseline of the native mesh test, so its entry keeps the GPU-time stamps and drops the colour census (MRL129 (2)); asked of the run-sheet session. 06:12 UTC: arm E's entry in the draft now names F7cs2 and has no colour census, the stamps and phases kept (MRD237); fps judges phase 1 only if its mesh figures are within a tenth of phase 3's (MRD238 (4)). 06:14 UTC: fps re-planned without a native test in sight (MRD239 (7)): E first; F returns after E's verdict as a phase session of its own (one-pass against one-pass with indexed drawing); B only as E's fallback. fps has asked the runner when the indexed path's pipelines are made. 06:25 UTC 21 Dec: arm E's play time on the draft was half a minute short for its fourth phase (the plan starts 30 s after the world is first drawn): 7 minutes asked of the mods session (MRD240 (5)). The indexed draws' pipelines are made at start when the variable is set (patch 0090's header); the runner is asked to confirm. 06:31 UTC 21 Dec: the indexed lever's dead triangles are the draw kind Mesa !47305 works around on this chip; our F7 drivers carry the work-around (MRD241, rule pace.indexed-driver), so the 10 s indexed phases and arm F are covered, on F7 drivers only. 06:33 UTC 21 Dec: the draft now asks for 7 minutes (MRD242). The runner confirmed through the fps session that the indexed pipeline is made when the title's mesh pipeline is created, with the variable set from the start, so arm F can be judged from its first phase. 08:19 UTC 21 Dec: the pace session agreed to the driver with the wait line for arm E: F7waits3 in place of F7cs2 (same pin and pipeline cache, MRD257), with TU_F7_LINE_SECONDS=5. At its first start: the runner's count of programs made without a saved copy near the 22:33 run's 87, the wait line present, no device loss before phase 4; else the same entry again on F7cs2 (MRL134 (3)). Asked of the pace session: whether the driver's own test (TU_F7_WAIT_PROBE=1, pace.wait-price) rides on this entry",
-   "updated": "2026-12-21T08:19Z"
+   "next": "Back in (19:56): the owner accepted one warm-up, so LARP_F7_MESH_INDEXED rides f7.41's warm-up and its pipelines are on disk for the phase session. Held (19:50): the owner wants no pipeline rebuild in the next run. INDEXED adds pipelines (runner, 18:20), so F is out of it unless the runner confirms its pipelines are on disk; gpu has asked the runner the same of SCANLESS and ONEPASS. Arms that need no new pipeline stay in the phase plan 21 Dec: held by the fps session until it has read the marker run's two mesh phases; arm E then runs on runner f7.50 with Turnip F7cs1 (MRD184), its entry without noubwc or flushall; arms F and B only after it. 03:31 UTC: arm E's entry is with the mods session for its draft sheet in the fps session's corrected form: four judged 90 s phases, compact against compact+onepass twice, and the 10 s trailing phase; F7cs1 adds no variable to it (MRD205). Still held by the fps session until the marker run's two mesh phases are read. 05:45 UTC: against the native mesh lead (pace.native-mesh) the fps session keeps arm E in its slot (runtime only, the fallback if the native test fails), holds arm F until the native test has run, and drops arm B to E's fallback (MRL128 (2)). 05:52 UTC: arm E's driver zip is F7cs2 now (F7cs1 plus the three kernel lines, the same pinned build ID, 2,699,468 bytes, SHA-256 24a99816…bc2d, MRD232). The fps session wants arm E's session as the baseline of the native mesh test, so its entry keeps the GPU-time stamps and drops the colour census (MRL129 (2)); asked of the run-sheet session. 06:12 UTC: arm E's entry in the draft now names F7cs2 and has no colour census, the stamps and phases kept (MRD237); fps judges phase 1 only if its mesh figures are within a tenth of phase 3's (MRD238 (4)). 06:14 UTC: fps re-planned without a native test in sight (MRD239 (7)): E first; F returns after E's verdict as a phase session of its own (one-pass against one-pass with indexed drawing); B only as E's fallback. fps has asked the runner when the indexed path's pipelines are made. 06:25 UTC 21 Dec: arm E's play time on the draft was half a minute short for its fourth phase (the plan starts 30 s after the world is first drawn): 7 minutes asked of the mods session (MRD240 (5)). The indexed draws' pipelines are made at start when the variable is set (patch 0090's header); the runner is asked to confirm. 06:31 UTC 21 Dec: the indexed lever's dead triangles are the draw kind Mesa !47305 works around on this chip; our F7 drivers carry the work-around (MRD241, rule pace.indexed-driver), so the 10 s indexed phases and arm F are covered, on F7 drivers only. 06:33 UTC 21 Dec: the draft now asks for 7 minutes (MRD242). The runner confirmed through the fps session that the indexed pipeline is made when the title's mesh pipeline is created, with the variable set from the start, so arm F can be judged from its first phase. 08:19 UTC 21 Dec: the pace session agreed to the driver with the wait line for arm E: F7waits3 in place of F7cs2 (same pin and pipeline cache, MRD257), with TU_F7_LINE_SECONDS=5. At its first start: the runner's count of programs made without a saved copy near the 22:33 run's 87, the wait line present, no device loss before phase 4; else the same entry again on F7cs2 (MRL134 (3)). Asked of the pace session: whether the driver's own test (TU_F7_WAIT_PROBE=1, pace.wait-price) rides on this entry 09:48 UTC 21 Dec: arm E's driver is F7waits5 (2,712,074 bytes, SHA-256 0fca1888…3f74, MRD262) with TU_F7_LINE_SECONDS=5 and neither TU_F7_WAIT_PROBE nor TU_F7_INDIRECT_SLOT: the entry is otherwise unchanged, and the driver records the same commands as the one it was planned on (MRD260 (7)). Read beside the rate: the indirect line per phase (MRO70), since compaction and one-pass also differ by three in the driver's parameter copies (MRL135 (3)); a twin of this entry with the slot switch is pace.run-indirect-twin",
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "other.frame-graph-run",
@@ -778,7 +782,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 8,
+   "order": 9,
    "title": "Rays (MRL111's likeliest source of the over-bright texels): without rays the title's probe light is the sky's light, or what the probes' memory held, and the air is lit by the same probes. The runner's own stand-in for it (LARP_AMBIENT and LARP_AMBIENT_SPECULAR, with its scrub of green-poor probe light) has been off on the phone since 17 Dec. Test, no new build: one session on the colour session's exe (f7.55, or f7.54 as the fallback) with the stand-in on, right after the colour session, on its settings and at the same spot, 4 minutes, cool start, unplugged",
    "evidence": [
     "MRD139",
@@ -801,7 +805,7 @@
    ],
    "expect": "The census's green-starved count at the scene colour and at the haze pass's input falls to a small fraction and the indoor picture gets an even light, at about 3 to 4 ms a frame (MRD58, MRL116). Wrong if the count stays: then the texels are not probe light, and the marker run's first-writer reading decides. Flat or too-bright areas with the speckle gone mean the share needs tuning, not that the lead is wrong",
    "next": "02:37 UTC 21 Dec: the old drop phase (the last phase of the f7.41 phase entry) was never reached in any stored run and could not judge colour, as a dropped pass keeps last frame's misses (MRD198); it is no longer the test. Asked: the runner for the values that equal the automatic start, the start cost and the lines that show the stand-in ran; the mods session for a draft entry and whether an entry can override the two variables the container sets to 0; the gpu session for its reading; the fps session for the miss-shading programs, whose store maps and census names can ride in the colour session (MRO57). A second arm with LARP_PROBE_NEUTRAL only if coloured patches stay. 02:39 UTC: the gpu session agrees (first arm the plain stand-in, second with LARP_AMBIENT_CHROMA_SCRUB=1, the neutral level last; before both cap tests); the mods session will set the two variables to 0 at the run list's base, so that the stand-in entry alone turns them on (MRD199). 03:16 UTC: the runner's answers (MRD201): LARP_AMBIENT=0.72 and LARP_AMBIENT_SPECULAR=0.75 equal the automatic start; one slower start, no new translation; off since 17 Dec for no fault. Asked the mods session for a new owner's run list with one more pick on runner f7.50, the marker entry plus the two values (and two program-info names), so that a first stand-in session can run in the owner's present sitting: marker, stand-in on, compression off, each from a cool start. It is judged against the marker run by the channel maxima and counts at the fog-apply pass's target and the haze pass's inputs and by the plain-phase pictures; the session on the colour session's exe, with the green-starved count, follows as planned. 03:31 UTC: the first stand-in session is with the owner on runner f7.50 as a run of its own (speckle.run-standin, MRD202). This item stays for the session on the colour session's exe, with the green-starved count, and for the second arm (LARP_AMBIENT_CHROMA_SCRUB=1) if the first leaves green-poor light. 04:24 UTC 21 Dec: with the stand-in on, the census at the miss shading reads after the stand-in's fill, so it shows the cure's values, as the later passes see them (MRD217). The v0.8.10 launcher's two ambient refinements are not in the F7 tree; carrying them is decided once the stand-in run is read.",
-   "updated": "2026-12-21T04:24Z"
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "speckle.cube-maps-unlit",
@@ -1318,19 +1322,22 @@
     "MRD226",
     "MRD231",
     "MRD237",
-    "MRD240"
+    "MRD240",
+    "MRD262",
+    "MRD263",
+    "MRO71"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once. 04:56 UTC: the run-sheet session's draft now carries this entry on f7.56 with the checked tag, size and hash (draft list SHA-256 b2d89954…3b09, checked here: no variable changed, the owner's list untouched); it sits after arm E in the draft's order. 05:25 UTC: the runner is publishing f7.57 (reviewed as pushed, MRD226: nothing drawn differently, no warm-up); once its release is checked here the colour entry moves to it, with the format probe switched on. 05:52 UTC: runner f7.57 is published and checked here (tag f7-runner-vodka-legacy-0.8.5-f7.57-run195, 32,158,208 bytes, SHA-256 4b3a1d7c…8010, MRD231): the colour entry moves from f7.56 to it, with LARP_F7_FORMAT_PROBE=safe beside the cast probe (both can run in one session; the first frame may stall for a few 5 s waits). The run-sheet session is asked for the draft; f7.56 stays a checked fallback. 06:12 UTC: the run sheet's draft with this entry on f7.57 and the format probe at safe is checked (draft fa453c8f…f7ad, MRD237). Open in it: the entry names F7passes1 as its driver although it comes after arm E, which leaves the phone on F7cs2; asked of the run-sheet session. 06:25 UTC 21 Dec: the draft's Turnip line for this entry now follows arm E: F7cs2 if arm E's session has run, F7passes1 only if not (MRD240 (2)).",
-   "updated": "2026-12-21T06:25Z"
+   "next": "04:48 UTC 21 Dec: runner f7.56 is published and passes the release check here (32,125,440 bytes, SHA-256 7fad2de0…637f, MRD222); the run-sheet session is asked to move the draft entry to it. One exe swap then serves this sitting and the fps session's later arms (MRL123). Read first in the session: the census's count of texels over luma 100 with almost no green, which is colour only (MRD197); then the temporal resolve check, the view-mismatch and texture lines, the format views' line with the cast uses. It goes to the owner after the marker, stand-in and compression-off runs on f7.50 are uploaded and read, and after the control and matching-set sessions, which stay on f7.50. 04:50 UTC: the runner's next build is f7.56 plus a probe, a counter and an unset switch (MRD223); once it is published and checked here it replaces f7.56 for this sitting, so that the owner still swaps exes once. 04:56 UTC: the run-sheet session's draft now carries this entry on f7.56 with the checked tag, size and hash (draft list SHA-256 b2d89954…3b09, checked here: no variable changed, the owner's list untouched); it sits after arm E in the draft's order. 05:25 UTC: the runner is publishing f7.57 (reviewed as pushed, MRD226: nothing drawn differently, no warm-up); once its release is checked here the colour entry moves to it, with the format probe switched on. 05:52 UTC: runner f7.57 is published and checked here (tag f7-runner-vodka-legacy-0.8.5-f7.57-run195, 32,158,208 bytes, SHA-256 4b3a1d7c…8010, MRD231): the colour entry moves from f7.56 to it, with LARP_F7_FORMAT_PROBE=safe beside the cast probe (both can run in one session; the first frame may stall for a few 5 s waits). The run-sheet session is asked for the draft; f7.56 stays a checked fallback. 06:12 UTC: the run sheet's draft with this entry on f7.57 and the format probe at safe is checked (draft fa453c8f…f7ad, MRD237). Open in it: the entry names F7passes1 as its driver although it comes after arm E, which leaves the phone on F7cs2; asked of the run-sheet session. 06:25 UTC 21 Dec: the draft's Turnip line for this entry now follows arm E: F7cs2 if arm E's session has run, F7passes1 only if not (MRD240 (2)). 09:48 UTC 21 Dec: this session carries the driver's start-up test, TU_F7_WAIT_PROBE=1, on Turnip F7waits5 (the pace session's placement, MRD263 (1)); it runs before the game loads and the session's frame rate is not judged anyway. Read at the top of the memory log: 15 'wait probe' lines, 44 of 44 timestamps, the check's line (MRO71); they go to the pace session. If the session stops at a step or loses the device at start, the same entry without the variable runs again",
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "pace.run-crowd",
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 9,
-   "title": "The fps session's crowd-density arm on runner f7.57 (the colour session's exe) and Turnip F7waits3 (F7cs2 until the run list is regenerated): arm E's profile with only the phase plan changed to compact+crowd=1:90;compact+crowd=0.5:90;compact+crowd=1:90;compact+crowd=0.25:90;compact+onepass+scanless+indexed:10 (the 10 s phase keeps one-pass, scanless and indexed off in the crowd phases); cool start, unplugged, one spot on a busy street for 7 minutes after the world appears",
+   "order": 10,
+   "title": "The fps session's crowd-density arm on runner f7.57 (the colour session's exe) and Turnip F7waits5: arm E's profile with only the phase plan changed to compact+crowd=1:90;compact+crowd=0.5:90;compact+crowd=1:90;compact+crowd=0.25:90;compact+onepass+scanless+indexed:10 (the 10 s phase keeps one-pass, scanless and indexed off in the crowd phases); cool start, unplugged, one spot on a busy street for 7 minutes after the world appears",
    "evidence": [
     "MRO55",
     "MRD188",
@@ -1343,19 +1350,20 @@
     "MRD232",
     "MRD242",
     "MRD257",
-    "MRL134"
+    "MRL134",
+    "MRD262"
    ],
    "expect": "The character programs' time falls about in step with the characters on screen and the frame rate rises by less (the fps session's); each phase is judged on its last 60 s. It would surprise if the rate did not move at all between 1 and 0.25. Its census counts are not compared with other sessions'",
-   "next": "Agreed with the fps session at 01:14 UTC 21 Dec; f7.54 is checked (MRD195). 02:16 UTC: the mods session cannot write the entry from 'arm E's profile' alone, as arm E is not on its sheet: the fps session is asked to send mods arm E's exact list and to say whether the old fixed-density crowd draft can go. Waits for arm E and for that exe's first session (the colour session). 02:37 UTC 21 Dec: moved to sixth; the stand-in session (speckle.rays-blocked) takes the slot right after the colour session. 06:12 UTC: the draft's crowd entry is still the old fixed-density one on an older runner (MRD237); it waits for the fps session's list. 06:25 UTC 21 Dec: the mods session wrote the entry as crowd-arm on its draft (MRD240): arm E's 29 variables with only the plan changed, checked here; the plan parses on f7.57 and the crowd hooks are placed on the owner's build (3 of 3 in the 22:33 run of 20 Dec). Runner moved from f7.54 to f7.57 as the fps session chose, driver F7cs2. Two text fixes asked of mods: 7 minutes, not 6; the trailing phase gives the density back to the game's setting. Phases 2 and 4 are judged against phase 3; phase 1 counts only within about 10 % of phase 3. The old fixed-density entry leaves with the next owner's file. 06:33 UTC 21 Dec: the draft at the mods session's commit 34c54f23 carries both text fixes and the slot (MRD242); the entry waits for arm E to be read. 08:19 UTC 21 Dec: moves to Turnip F7waits3 with TU_F7_LINE_SECONDS=5, like arm E (MRL134); asked of the run-sheet session.",
-   "updated": "2026-12-21T08:19Z"
+   "next": "Agreed with the fps session at 01:14 UTC 21 Dec; f7.54 is checked (MRD195). 02:16 UTC: the mods session cannot write the entry from 'arm E's profile' alone, as arm E is not on its sheet: the fps session is asked to send mods arm E's exact list and to say whether the old fixed-density crowd draft can go. Waits for arm E and for that exe's first session (the colour session). 02:37 UTC 21 Dec: moved to sixth; the stand-in session (speckle.rays-blocked) takes the slot right after the colour session. 06:12 UTC: the draft's crowd entry is still the old fixed-density one on an older runner (MRD237); it waits for the fps session's list. 06:25 UTC 21 Dec: the mods session wrote the entry as crowd-arm on its draft (MRD240): arm E's 29 variables with only the plan changed, checked here; the plan parses on f7.57 and the crowd hooks are placed on the owner's build (3 of 3 in the 22:33 run of 20 Dec). Runner moved from f7.54 to f7.57 as the fps session chose, driver F7cs2. Two text fixes asked of mods: 7 minutes, not 6; the trailing phase gives the density back to the game's setting. Phases 2 and 4 are judged against phase 3; phase 1 counts only within about 10 % of phase 3. The old fixed-density entry leaves with the next owner's file. 06:33 UTC 21 Dec: the draft at the mods session's commit 34c54f23 carries both text fixes and the slot (MRD242); the entry waits for arm E to be read. 08:19 UTC 21 Dec: moves to Turnip F7waits3 with TU_F7_LINE_SECONDS=5, like arm E (MRL134); asked of the run-sheet session. 09:48 UTC 21 Dec: the driver is F7waits5, like arm E (MRD262), with TU_F7_LINE_SECONDS=5 and without the start-up test or the slot switch",
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "pace.run-timeline",
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 10,
-   "title": "The timeline session (the pace session's plan): after arm E's verdict and the crowd arm, not judged on its rate. Arm E's variables less the runner's GPU times, card times, scanless and indexed; 60 s phases, compaction against one-pass only if arm E has passed, else compaction alone; MESA_GPU_TRACES=print_csv, TU_F7_TIMELINE_WINDOW=1/30, TU_F7_LINE_SECONDS=5, no file name and no tracepoint switch; Turnip F7waits3; cool start, unplugged, the same spot. The timeline file will be 5 to 8 MB compressed, far larger than any file uploaded so far",
+   "order": 11,
+   "title": "The timeline session (the pace session's plan): after arm E's verdict and the crowd arm, not judged on its rate. Arm E's variables less the runner's GPU times, card times, scanless and indexed; 60 s phases, compaction against one-pass only if arm E has passed, else compaction alone; MESA_GPU_TRACES=print_csv, TU_F7_TIMELINE_WINDOW=1/30, TU_F7_LINE_SECONDS=5, no file name and no tracepoint switch; Turnip F7waits5; cool start, unplugged, the same spot. The timeline file will be 5 to 8 MB compressed, far larger than any file uploaded so far",
    "evidence": [
     "MRD245",
     "MRD248",
@@ -1363,11 +1371,13 @@
     "MRD257",
     "MRL134",
     "MRO67",
-    "MRO69"
+    "MRO69",
+    "MRD262",
+    "MRD263"
    ],
    "expect": "For each program the time from a job's start line to its end line, and for jobs of one program the gap before a job with a full wait against without: a fixed difference is the price of a wait in a real frame. If the driver's own test has shown that a timeline stamp waits for a compute job, the session is recast before it runs: its per-program times stand, the comparison does not, and the frame times inside a window against outside price the stamps. Wrong if the file is cut short before the last window or the frames inside a window are several times slower than outside",
-   "next": "08:19 UTC 21 Dec: slotted after the crowd arm at the pace session's word; its entry is the pace session's to send to the run-sheet session once arm E is read. Desk figures for the window: about 1 MB compressed and 0.2 s of one core a window-second at 57,000 jobs a second (MRD256)",
-   "updated": "2026-12-21T08:19Z"
+   "next": "08:19 UTC 21 Dec: slotted after the crowd arm at the pace session's word; its entry is the pace session's to send to the run-sheet session once arm E is read. Desk figures for the window: about 1 MB compressed and 0.2 s of one core a window-second at 57,000 jobs a second (MRD256) 09:48 UTC 21 Dec: the driver is F7waits5 (MRD262); the window stays 1/30 and the entry is written by the pace session only after arm E and the test's lines are read (MRD263 (1))",
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "other.release-refused",
@@ -1387,7 +1397,7 @@
    "kind": "run",
    "status": "open",
    "owner": "owner",
-   "order": 11,
+   "order": 12,
    "title": "An optional colour A/B on the forward-lit draw's own cap (from the fps session's PMO14): the colour profile with that draw's entry (4eb407bd8e8d0223) at 2048 in place of 256, every other entry and setting unchanged, the census list too (the draw has no name to point the census at, MRD197); a session of its own, last in the queue, cool start, unplugged, the same spot with lit surfaces in view",
    "evidence": [
     "MRO56",
@@ -1396,11 +1406,12 @@
     "MRO55",
     "MRL111",
     "MRD197",
-    "MRD240"
+    "MRD240",
+    "MRD262"
    ],
    "expect": "The census rows whose last writer is that draw (at the luminance downsample's input and at the haze pass's place before it) show what it leaves above 256: with almost no green (the speckle's kind) the cap stays at 256; all channels rising together on lit surfaces means light that was meant to be bright, and 2,048 can stay. The picture at large should not change: the cut seen at the luminance downsample is most likely the haze pass's guard, and the 1,607 is the target's alpha (MRD194). If the texels over 1,000 grow from frame to frame, the cap goes back. Moot if the marker run names the source of the bright texels and it is fixed there",
-   "next": "02:16 UTC 21 Dec: the draw cannot be a census point (MRD197), so the entry is the guard change alone; told the mods, fps and runner sessions. The fps session checked its cards and agrees that the cut at 256 contains the speckle (its PMD37, PML13). The entry stays a draft; the haze pass's entry is not raised while the speckle's source is unfixed. If the A/B ever gets its slot and the rows prove too few, a census part that matches a program's hash is a runner change for the held f7.55, not asked now. 06:25 UTC 21 Dec: the draft's Turnip line follows the colour entry's: F7cs2 after arm E (MRD240 (2)); the crowd arm comes before this one.",
-   "updated": "2026-12-21T08:19Z"
+   "next": "02:16 UTC 21 Dec: the draw cannot be a census point (MRD197), so the entry is the guard change alone; told the mods, fps and runner sessions. The fps session checked its cards and agrees that the cut at 256 contains the speckle (its PMD37, PML13). The entry stays a draft; the haze pass's entry is not raised while the speckle's source is unfixed. If the A/B ever gets its slot and the rows prove too few, a census part that matches a program's hash is a runner change for the held f7.55, not asked now. 06:25 UTC 21 Dec: the draft's Turnip line follows the colour entry's: F7cs2 after arm E (MRD240 (2)); the crowd arm comes before this one. 09:48 UTC 21 Dec: its driver line follows the colour entry's to F7waits5 (MRD262), but it must not inherit the colour entry's start-up test: no TU_F7_WAIT_PROBE here",
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "speckle.atomic-guard",
@@ -1666,11 +1677,11 @@
    "kind": "learn",
    "status": "ready",
    "owner": "driver",
-   "title": "How often the driver makes the GPU wait in full between jobs. The driver puts a full wait for idle before the job that follows most barriers, two where a compute job's write is read by a shader (read in its source; 50 barriers gave 100 full waits at the desk), and one before every timestamp the runner takes. By that rule a stamped world frame of the 22:33 UTC run carries about 2,800 full waits: about 900 barriers at two each, at least 850 time marks, two a command buffer (the pace session's count). Turnip F7 patch 0021 counts them in the memory log, read per batch of the runner's mesh emulation; patches 0022 and 0023 make the driver's own timeline safe, small and tied to programs",
+   "title": "How often the driver makes the GPU wait in full between jobs. The driver puts a full wait for idle before the job that follows most barriers, two where a compute job's write is read by a shader (read in its source; 50 barriers gave 100 full waits at the desk), and one before every timestamp the runner takes. By that rule a stamped world frame of the 22:33 UTC run carries about 2,800 full waits from barriers, marks and command buffers, and by the driver's source two more for every indirect compute job whose program reads its group or thread number (pace.indirect-slot): about 9,500 to 23,000 in all: about 900 barriers at two each, at least 850 time marks, two a command buffer (the pace session's count). Turnip F7 patch 0021 counts them in the memory log, read per batch of the runner's mesh emulation; patches 0022 and 0023 make the driver's own timeline safe, small and tied to programs",
    "switch": {
     "name": "TU_F7_LINE_SECONDS",
     "value": "5",
-    "build": "Turnip F7waits3 (patches 0001-0025; prerelease f7-turnip-v27.0.0-20261215-r2-F7waits3-run74, zip 2,706,745 bytes, SHA-256 0b50333d15b3b4ec645cba418b07a7f517bd292ab3b352a705a313a0754f3656, checked, not run on the phone). The timeline session adds MESA_GPU_TRACES=print_csv and TU_F7_TIMELINE_WINDOW=1/30, with no file name"
+    "build": "Turnip F7waits5 (patches 0001-0029; prerelease f7-turnip-v27.0.0-20261215-r2-F7waits5-run78, zip 2,712,074 bytes, SHA-256 0fca1888487785f1817e8da2e5227ff32cdb52cb1bc3e0ab970f38adaa553f74, checked, not run on the phone). The timeline session adds MESA_GPU_TRACES=print_csv and TU_F7_TIMELINE_WINDOW=1/30, with no file name"
    },
    "evidence": [
     "MRD245",
@@ -1691,22 +1702,29 @@
     "MRD257",
     "MRL133",
     "MRL134",
-    "MRO68"
+    "MRO68",
+    "MRD258",
+    "MRD259",
+    "MRD260",
+    "MRD262",
+    "MRL135",
+    "MRL136",
+    "MRO70"
    ],
-   "expect": "Per batch, in each 5 s line: about 6 jobs after a full wait and about 10 full waits with compaction in three passes, about 4 and 6 with one-pass; at least 4 waiting timestamps a batch with the time marks on. Wrong if the jobs after a wait grow with the batch size, or a phase's figure is more than twice the runner's (then the title's own chain or the immediate path carries the waits). What a wait costs: pace.wait-price",
-   "next": "07:41 UTC 21 Dec: the three patches are in kit/turnip and checked at the desk; the labelled build F7waits1 is running. Proposed to the fps and mods sessions: arm E and the sessions after it on this driver in place of F7cs2 (same pin, same pipeline cache), with TU_F7_LINE_SECONDS=10, and one late timeline session not judged on its rate. Nothing changes for the three sessions on runner f7.50. Early depth rejection and the render mode get no session now: all drawing is about a fifth of the stamped frame (MRL131) 07:44 UTC 21 Dec: F7waits1 is published and checked (MRD250); the fps, gpu, runner and mods sessions have the findings and my questions; it goes to the owner only with a run list that names it, which waits for the fps session's yes 08:19 UTC 21 Dec: the pace session agreed: arm E, the crowd arm and every later session on the new driver, with a line every 5 s (not 10: only a 5 s line always lies whole inside the 10 s indexed phase); its checks at the first start and the fallback to F7cs2 are in MRL134 (3). The runner's and the pace session's counts recast the reading per batch (MRL133, MRO68). The driver named is F7waits3 (MRD257); F7waits1 and F7waits2 were never on a list. The timeline session is the pace session's: its own slot after the crowd arm (pace.run-timeline)",
-   "updated": "2026-12-21T08:19Z"
+   "expect": "Per batch, in each 5 s line: about 6 jobs after a full wait and about 10 full waits with compaction in three passes, about 4 and 6 with one-pass; at least 4 waiting timestamps a batch with the time marks on. Wrong if the jobs after a wait grow with the batch size, or a phase's figure is more than twice the runner's (then the title's own chain or the immediate path carries the waits). What a wait costs: pace.wait-price From patch 0026 on a second line beside it counts the indirect compute jobs by how their parameters reached the program: expected about 10,000 a frame through the driver's shared copy in a three-pass compaction phase and about 3,300 in a one-pass phase, nearly all for the parameters the program reads (MRO70)",
+   "next": "07:41 UTC 21 Dec: the three patches are in kit/turnip and checked at the desk; the labelled build F7waits1 is running. Proposed to the fps and mods sessions: arm E and the sessions after it on this driver in place of F7cs2 (same pin, same pipeline cache), with TU_F7_LINE_SECONDS=10, and one late timeline session not judged on its rate. Nothing changes for the three sessions on runner f7.50. Early depth rejection and the render mode get no session now: all drawing is about a fifth of the stamped frame (MRL131) 07:44 UTC 21 Dec: F7waits1 is published and checked (MRD250); the fps, gpu, runner and mods sessions have the findings and my questions; it goes to the owner only with a run list that names it, which waits for the fps session's yes 08:19 UTC 21 Dec: the pace session agreed: arm E, the crowd arm and every later session on the new driver, with a line every 5 s (not 10: only a 5 s line always lies whole inside the 10 s indexed phase); its checks at the first start and the fallback to F7cs2 are in MRL134 (3). The runner's and the pace session's counts recast the reading per batch (MRL133, MRO68). The driver named is F7waits3 (MRD257); F7waits1 and F7waits2 were never on a list. The timeline session is the pace session's: its own slot after the crowd arm (pace.run-timeline) 09:48 UTC 21 Dec: the build for arm E and every session after it is F7waits5 (MRD262): F7waits3 and F7waits4 never reached a list the owner holds. With both new variables unset it records the commands F7waits3 would, shown by a byte-identical command dump (MRD260 (7)). Read in arm E: the wait line and the indirect line per 5 s, by phase; the indirect line per phase goes to the pace session",
+   "updated": "2026-12-21T09:48Z"
   },
   {
    "id": "pace.wait-price",
    "kind": "learn",
    "status": "ready",
    "owner": "driver",
-   "title": "What a barrier's full waits, one of the runner's time marks and one of the timeline's stamps cost a small job on the phone's GPU, and whether a timeline stamp waits for a compute job in flight. The driver measures it itself at start (Turnip F7 patches 0024 and 0025): blocks of 200 one-group compute jobs with nothing between them, after a two-wait barrier, after a one-wait barrier, with a waiting timestamp after each and between two timeline stamps, by the GPU's own clock, three times over; eleven 'wait probe' lines in the memory log. Checked at the desk, where no job runs: the timing is first tested on the phone",
+   "title": "What a barrier's full waits, one of the runner's time marks and one of the timeline's stamps cost a small job on the phone's GPU, and whether a timeline stamp waits for a compute job in flight. The driver measures it itself at start (Turnip F7 patches 0024, 0025, 0028 and 0029): blocks of 200 one-group compute jobs with nothing between them, after a two-wait barrier, after a one-wait barrier, with a waiting timestamp after each and between two timeline stamps, and from patch 0028 on 200 indirect jobs through the driver's shared copy, 200 through slots of their own and 200 direct jobs each after a barrier to an indirect read, by the GPU's own clock, three times over; before them the check of pace.indirect-slot; 15 'wait probe' lines and 44 timestamps. Checked at the desk, where no job runs: the timing is first tested on the phone",
    "switch": {
     "name": "TU_F7_WAIT_PROBE",
     "value": "1",
-    "build": "Turnip F7waits3 (patches 0001-0025; prerelease f7-turnip-v27.0.0-20261215-r2-F7waits3-run74, zip 2,706,745 bytes, SHA-256 0b50333d15b3b4ec645cba418b07a7f517bd292ab3b352a705a313a0754f3656, checked, not run on the phone)"
+    "build": "Turnip F7waits5 (patches 0001-0029; prerelease f7-turnip-v27.0.0-20261215-r2-F7waits5-run78, zip 2,712,074 bytes, SHA-256 0fca1888487785f1817e8da2e5227ff32cdb52cb1bc3e0ab970f38adaa553f74, checked, not run on the phone)"
    },
    "evidence": [
     "MRD251",
@@ -1716,11 +1734,90 @@
     "MRD257",
     "MRL133",
     "MRL134",
-    "MRO69"
+    "MRO69",
+    "MRD260",
+    "MRD262",
+    "MRD263",
+    "MRL136",
+    "MRO71"
    ],
-   "expect": "Not predicted: the price of a barrier and of a time mark. The rule, said before any run: the two-wait price times the jobs after a wait in a frame, plus the mark's price times the marks in a frame, over a tenth of the frame's time: fewer barriers and fewer marks are levers and stamped and unstamped rates are not compared; under a hundredth: the waits are not where the frame goes. Expected: a few tenths of a second, 29 of 29 timestamps, a mark priced like the one-wait barrier, repetitions within a factor of two. Leaning, without evidence from this chip: a timeline stamp waits for a compute job in flight; the timeline session is then recast. Wrong in a way that costs a session: a 'stopped at the step' line, a device loss at start or fewer than 29 timestamps: the variable comes out and the session runs again without it",
-   "next": "08:19 UTC 21 Dec: built and checked (F7waits3). Asked the pace session whether it rides on arm E's entry (it runs before the game loads, minutes before the first phase) or on the colour session after it; the run-sheet session adds the variable only on that word",
-   "updated": "2026-12-21T08:19Z"
+   "expect": "Not predicted: the price of a barrier and of a time mark. The rule, said before any run: the two-wait price times the jobs after a wait in a frame, plus the mark's price times the marks in a frame, over a tenth of the frame's time: fewer barriers and fewer marks are levers and stamped and unstamped rates are not compared; under a hundredth: the waits are not where the frame goes. Expected: a few tenths of a second, 44 of 44 timestamps and 15 lines (29 and eleven before patch 0028), a mark priced like the one-wait barrier, repetitions within a factor of two. Leaning, without evidence from this chip: a timeline stamp waits for a compute job in flight; the timeline session is then recast. Wrong in a way that costs a session: a 'stopped at the step' line, a device loss at start or fewer than 44 timestamps: the variable comes out and the session runs again without it. The check's line: 64, 64 and 64 jobs right each of the three judged ways and 6 of 6 recordings; a slot saves about the two-wait barrier's price a job or more (MRO71)",
+   "next": "08:19 UTC 21 Dec: built and checked (F7waits3). Asked the pace session whether it rides on arm E's entry (it runs before the game loads, minutes before the first phase) or on the colour session after it; the run-sheet session adds the variable only on that word 09:48 UTC 21 Dec: the pace session's word: the test rides on the colour session only (speckle.run-resolve-count), never on arm E, which keeps to one new thing; if that session stops at a step or loses the device at start, the same entry runs again without the variable (MRD263 (1)). The build is F7waits5 (MRD262). The test's 15 lines go to the pace session when the session is read",
+   "updated": "2026-12-21T09:48Z"
+  },
+  {
+   "id": "pace.indirect-slot",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "A block of its own for the parameters of each indirect compute job. On this chip the driver sends every compute job that is started from an argument record, and whose program reads its work-group or thread number, through one shared parameter copy: two full waits for idle and a cache invalidation a job (the GPU session's lead, checked at the pinned source). The runner's mesh emulation starts about 3,300 such jobs a world frame with one-pass and about 10,000 with three-pass compaction (its reading of its code, not run). With the switch the job gets 256 bytes of its own, the command processor copies the three group counts in, and nothing waits; the driver turns it on only after a check has passed on the device at start",
+   "switch": {
+    "name": "TU_F7_INDIRECT_SLOT",
+    "value": "1",
+    "build": "Turnip F7waits5 (patches 0001-0029; prerelease f7-turnip-v27.0.0-20261215-r2-F7waits5-run78, zip 2,712,074 bytes, SHA-256 0fca1888487785f1817e8da2e5227ff32cdb52cb1bc3e0ab970f38adaa553f74, checked, not run on the phone)"
+   },
+   "evidence": [
+    "MRD258",
+    "MRD259",
+    "MRD260",
+    "MRD261",
+    "MRD262",
+    "MRD263",
+    "MRL135",
+    "MRL136",
+    "MRO70",
+    "MRO71",
+    "MRO72"
+   ],
+   "expect": "The start line says the check passed (64 of 64 jobs right each of 3 ways in each of 3 rounds, at addresses used before); the count line then shows no job through the shared copy and as many through slots as arm E had copies; the full waits in all fall by about twice that. Whether the frame gains is the twin's question (pace.run-indirect-twin). Wrong: the check does not pass on the phone (the switch stays off by itself and the log says which way failed); a picture fault only with the switch on (a record read before its barrier in the game's own jobs, or the slot itself)",
+   "next": "09:48 UTC 21 Dec: patches 0026 to 0029 are in kit/turnip, checked at the desk (the shim runs no job, so the check itself is first tested on the phone) and built as F7waits5. The GPU session's review is in patch 0029; the runner hands every record over before the job that reads it. Unset, the driver records the stock commands. First read: the count line in arm E (MRO70), then the check and the prices on the colour session (MRO71)",
+   "updated": "2026-12-21T09:48Z"
+  },
+  {
+   "id": "pace.slot-unchecked",
+   "kind": "rule",
+   "status": "open",
+   "owner": "any",
+   "title": "TU_F7_INDIRECT_SLOT is only ever 1 on a run list: the value 2 turns the slot on without the check on the device and is for the desk alone. No entry carries the switch at all until the pace session calls for the twin of arm E",
+   "evidence": [
+    "MRD260",
+    "MRL136"
+   ],
+   "next": "09:48 UTC 21 Dec: asked of the run-sheet session: refuse the value 2 in the sheet's check, as it refuses a timeline entry on a driver without the fix",
+   "updated": "2026-12-21T09:48Z"
+  },
+  {
+   "id": "pace.run-indirect-twin",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 8,
+   "title": "A twin of arm E with the driver's slot switch, only if the price says so (the pace session's rule): arm E's exact phase string, app, driver (Turnip F7waits5) and replacement folder, the one difference TU_F7_INDIRECT_SLOT=1, no start-up test; cool start, unplugged, the same spot. It runs only if the colour session's check passed and the test's saving a job times arm E's copies a frame is about 5 % of a compaction phase's frame or more",
+   "evidence": [
+    "MRD260",
+    "MRD262",
+    "MRD263",
+    "MRL135",
+    "MRL136",
+    "MRO70",
+    "MRO71",
+    "MRO72"
+   ],
+   "expect": "The ratio of the one-pass phases' rate to the compaction phases' rate moves toward 1 against arm E's, since compaction sheds three times the copies; then phase by phase; the two pictures as arm E's. Void, not a loss: the count line still shows jobs through the shared copy. Wrong: the ratio does not move while the copies fall to none (a copy is cheap on this GPU and the lever is the number of jobs)",
+   "next": "09:48 UTC 21 Dec: placed after the colour session by the pace session (MRD263 (2)); not on the run sheet yet. One thing to settle first, asked of the pace session: arm E runs on runner f7.50 and the colour session moves the phone to f7.57, so a twin on arm E's runner after the colour session means putting the f7.50 exe back for one session",
+   "updated": "2026-12-21T09:48Z"
+  },
+  {
+   "id": "other.handover-ref",
+   "kind": "rule",
+   "status": "done",
+   "owner": "any",
+   "title": "The Turnip build workflow writes refs/builds/f7-turnip only from a build started by hand. Before, every run wrote it, and an unpinned push build (run 75) overwrote a published build's hand-over (run 76). The driver is taken from the prerelease all the same",
+   "evidence": [
+    "MRD262"
+   ],
+   "next": "09:48 UTC 21 Dec: fixed in commit 0293b49c and seen to work: run 77, the push build of that commit, has no hand-over step in its log, and run 78 wrote the ref with F7waits5's zip",
+   "updated": "2026-12-21T09:48Z"
   }
  ]
 }
