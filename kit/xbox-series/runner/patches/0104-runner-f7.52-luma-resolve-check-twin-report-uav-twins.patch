@@ -1,0 +1,1599 @@
+From 4c16378df16f788fbd523d571a31b962779224e8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 00:32:06 +0000
+Subject: [PATCH] f7.52: brightest luma and green-starved texels in the census,
+ a temporal resolve check, a per-place twin report, and twins for unordered
+ texture views
+
+- The colour census (f7.19) adds two words per program: the brightest
+  texel's luma (0.25, 0.5, 0.25, the Y of Y/Co/Cg) and the texels over
+  luma 100 whose green is under a tenth of their red or blue. Its line
+  ends "; brightest L (luma 0.25 0.5 0.25), n texels over 100 with green
+  under a tenth of red or blue".
+- LARP_F7_RESOLVE_AT=<program>:<out>:<current>:<history>[:<history>]
+  [:e=<place>][:r=<0..4>], new module f7census::resolve: after the named
+  compute program's dispatch, at most once a frame and once in two
+  seconds, a counting pass reads the given places (r<slot>+<dword>, the
+  title's own views) and says, for the output, the current picture and
+  the history, how many texels are bright, over 100 or not finite, their
+  box, the largest output-to-input ratio and luma, and the raw exposure
+  word. Read back without a wait; lines at most every 10 s. Nothing the
+  title draws changes. It turns on the census's hook, not its sampling.
+- At the first bind of a program LARP_F7_PROGRAM_INFO names, once per
+  table: each place it reads there, read or write, the class its typed
+  accesses declare, the view and format bound, and whether a float twin
+  (f7.41) was shown or why not.
+- LARP_F7_FLOAT_TWINS_UAV=1 (with LARP_F7_FLOAT_TWINS=1 or all): a
+  texture's unordered view at a place declared float is shown its float
+  twin too, made in the castable float format the texture already has,
+  so a float store writes the 32 bits as they are. Before, such a view
+  kept the texture's own integer format and the store converted.
+- LARP_F7_RESOLVE_AT and LARP_F7_FLOAT_TWINS_UAV are runtime only: kept
+  out of the warm manifest's identity.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SzSEKx2mjBwLSBcqpb3kbM
+---
+ crates/larp-gpu/src/descriptor/host.rs       |   8 +-
+ crates/larp-gpu/src/draw.rs                  |  47 +-
+ crates/larp-gpu/src/f7census.rs              |  61 ++-
+ crates/larp-gpu/src/f7census/pure.rs         |  35 ++
+ crates/larp-gpu/src/f7census/resolve.rs      | 539 +++++++++++++++++++
+ crates/larp-gpu/src/f7census/resolve/pure.rs | 373 +++++++++++++
+ crates/larp-gpu/src/f7twins.rs               | 106 +++-
+ crates/larp-gpu/src/f7twins/pure.rs          | 135 +++++
+ crates/larp-gpu/src/pipeline/manifest.rs     |   7 +
+ 9 files changed, 1300 insertions(+), 11 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7census/resolve.rs
+ create mode 100644 crates/larp-gpu/src/f7census/resolve/pure.rs
+
+diff --git a/crates/larp-gpu/src/descriptor/host.rs b/crates/larp-gpu/src/descriptor/host.rs
+index 52c2193..d9aadd0 100644
+--- a/crates/larp-gpu/src/descriptor/host.rs
++++ b/crates/larp-gpu/src/descriptor/host.rs
+@@ -3698,6 +3698,12 @@ fn make_inner(
+                     let twin = crate::resource::twin_plane_resource(resource)?;
+                     Some((twin, twin_uav(twin, desc.as_ref())?))
+                 });
++            // F7 (f7.52, `LARP_F7_FLOAT_TWINS_UAV`): an integer texture's unordered view in a
++            // format it was made castable to (its float twin, `crate::f7twins`), not its own.
++            let copy = (twin.is_none() && crate::f7twins::unordered_on())
++                .then(|| crate::resource::host_copy(resource))
++                .flatten();
++            let casts: &[u32] = copy.as_ref().map_or(&[], |c| c.casts());
+             let texture = match twin {
+                 Some((twin, view)) => {
+                     desc = Some(view);
+@@ -3707,7 +3713,7 @@ fn make_inner(
+             };
+             // SAFETY: the selected texture or its twin is live.
+             let shape = unsafe { texture.GetDesc() };
+-            if !fits(&shape, desc.as_mut().map(|d| &mut d.Format), true, &[]) {
++            if !fits(&shape, desc.as_mut().map(|d| &mut d.Format), true, casts) {
+                 return None;
+             }
+             if let Some(d) = &desc
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 0080a9f..dc1e8c0 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -2042,8 +2042,7 @@ fn table_constants(
+     Some(Constants::At(buffer.to_owned(), offset))
+ }
+ 
+-/// Diagnostics: the hash of the program of `pipeline` translated as `t`.
+-#[cfg(feature = "diagnostics")]
++/// The hash of the program of `pipeline` translated as `t` (diagnostics, and f7.52's bind report).
+ fn program_of(pipeline: usize, t: &crate::pipeline::Translated) -> String {
+     crate::pipeline::host_pipeline(pipeline as This)
+         .and_then(|p| p.stages.iter().find(|s| std::ptr::eq(s.translated(), t)))
+@@ -5681,6 +5680,13 @@ impl State {
+         if let Some(point) = point {
+             sampled |= crate::f7census::sample(list, point, stage, true, &images);
+         }
++        // F7 (f7.52, `LARP_F7_RESOLVE_AT`): after the named program's dispatch, at most once a frame
++        // and once every 2 s, its output against its current and history inputs.
++        if crate::f7census::resolve::due(stage) {
++            let uavs = self.f7_census_views(stage, true, ResourceType::Uav, true).2;
++            let srvs = self.f7_census_views(stage, true, ResourceType::Srv, true).2;
++            sampled |= crate::f7census::resolve::record(list, stage, &uavs, &srvs);
++        }
+         if sampled {
+             list.bump_indirect_epoch();
+             self.host_roots[1] = 0;
+@@ -8797,6 +8803,28 @@ impl State {
+                 // Not looked at in this build: no bind may take it as twin-free.
+                 built.floated = (0, false);
+             }
++            // F7 (f7.52): for `LARP_F7_PROGRAM_INFO`'s programs, once per table, each place and its twin.
++            if stood.is_some() && crate::f7programs::info_on() {
++                let places: Vec<(u32, larp_shader::ResourceType, u8)> = table_plan
++                    .used
++                    .iter()
++                    .map(|u| {
++                        let class = t.host.typed_views.iter().filter(|v| v.0 == slot && v.1 / 8 == u.table_offset_dwords / 8).fold(0, |c, v| c | v.2);
++                        (u.table_offset_dwords, u.kind, class)
++                    })
++                    .collect();
++                let twinned: Vec<u32> = twins[half_count..].iter().map(|w| w.0).collect();
++                let pipeline = self.pipeline;
++                let live = &self.live;
++                crate::f7twins::bind_report(
++                    || program_of(pipeline, t),
++                    (std::ptr::from_ref(t) as usize, slot),
++                    &places,
++                    &table_plan.floats,
++                    &twinned,
++                    |k| place_view(heap, live, table, k),
++                );
++            }
+             viewed.clear();
+             // Plan::of grows slot_bits only when it sets a bit.
+             let takes_slots = stood.is_some()
+@@ -11194,6 +11222,21 @@ fn float_twins(
+     }
+ }
+ 
++/// F7 (f7.52 bind report): the view of the table entry `k` at `table` as it is now (none past
++/// the heap's end or without a record).
++fn place_view(heap: &crate::descriptor::Heap, live: &crate::descriptor::stage::Live, table: u64, k: u32) -> Option<View> {
++    let handle = table + u64::from(k) * 32;
++    heap.index(handle)?;
++    let decoded = crate::descriptor::record_from_words(crate::descriptor::record_words(handle));
++    if let Some(DecodedRecord::Staged(r)) = decoded
++        && let Some(taken) = crate::descriptor::stage::find(&r, live)
++    {
++        Some(taken.view().clone())
++    } else {
++        decoded_view(decoded)
++    }
++}
++
+ /// The kind a list's entry is made readable as: its class in the table's
+ /// layout ([`Built::entries`]).
+ fn entry_kind(entry: u32) -> ResourceType {
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 835d345..9f80e41 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -106,6 +106,9 @@ use crate::host::HostList;
+ 
+ pub(crate) mod pure;
+ pub(crate) use pure::F719Point;
++/// F7 (f7.52, `LARP_F7_RESOLVE_AT`): a counting pass after a named temporal resolve's dispatch, on
++/// the census's places and read-back.
++pub(crate) mod resolve;
+ use pure::{F719Budget, F719Counts, F719Minute, F719Read, F719Row};
+ use crate::f7graph;
+ 
+@@ -142,8 +145,9 @@ fn asked() -> &'static Asked {
+     ASKED.get_or_init(|| {
+         let var = |name: &str| std::env::var(name).ok();
+         // F7 (f7.37): the frame graph counts with the census's pass, so it turns the census on too.
++        // F7 (f7.52): so does the temporal resolve check, which reads back through its places.
+         let census = pure::f719_parse_on(var("LARP_F7_COLOUR_CENSUS").as_deref());
+-        let on = census || f7graph::asked_on();
++        let on = census || f7graph::asked_on() || resolve::asked_on();
+         if !on {
+             return Asked { on, census, bright: pure::F719_BRIGHT_DEFAULT, at: None };
+         }
+@@ -155,7 +159,10 @@ fn asked() -> &'static Asked {
+             tracing::warn!("colour census (LARP_F7_COLOUR_CENSUS_AT): {why}");
+             None
+         });
+-        tracing::info!("{}", pure::f719_start_line(bright, at.as_deref()));
++        // F7 (f7.52): not for the temporal resolve check alone, which says its own start line.
++        if census || f7graph::asked_on() {
++            tracing::info!("{}", pure::f719_start_line(bright, at.as_deref()));
++        }
+         Asked { on, census, bright, at }
+     })
+ }
+@@ -269,6 +276,8 @@ pub(crate) fn prepare(device: &ID3D12Device) {
+         for kind in [Kind::Float, Kind::Packed, Kind::Srv] {
+             pass.pipeline(device, kind);
+         }
++        // F7 (f7.52): the temporal resolve check's passes, where asked.
++        resolve::prepare(device);
+     }
+ }
+ 
+@@ -334,7 +343,7 @@ const SLOTS: u32 = 256;
+ /// greatest finite value ([`pure::f737_range`]), rounded up).
+ const SLOT_BYTES: u64 = 128;
+ /// Words a place's read-back copies.
+-const WORDS_READ: usize = pure::F748_WORDS;
++const WORDS_READ: usize = pure::F752_WORDS;
+ /// F7 (f7.37 frame graph): the frame graph's own places, many, as it counts every pass's
+ /// textures in a few frames and a place is free again only once its list has run.
+ const GRAPH_SLOTS: u32 = 16384;
+@@ -411,6 +420,11 @@ groupshared uint s_box[4];
+ // complement), as order keys: a float's bits with the sign flipped, or all of them when negative.
+ groupshared uint s_hi[4];
+ groupshared uint s_lo[4];
++// F7 (f7.52): the greatest finite brightness (an order key), and the texels bright and starved of
++// green (brightness over STARVED_LUMA, green under a tenth of red or of blue).
++groupshared uint s_luma;
++groupshared uint s_starved;
++#define LUMA float3(LUMA_R, LUMA_G, LUMA_B)
+ 
+ uint order_key(float x) {
+     uint u = asuint(x);
+@@ -454,6 +468,12 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+     if (gi >= 8u && gi < 12u) {
+         s_box[gi - 8u] = 0u;
+     }
++    if (gi == 12u) {
++        s_luma = 0u;
++    }
++    if (gi == 13u) {
++        s_starved = 0u;
++    }
+     if (gi < 4u) {
+         s_hi[gi] = 0u;
+         s_lo[gi] = 0u;
+@@ -485,6 +505,13 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+             InterlockedMax(s_box[2], tid.x + 1u, was);
+             InterlockedMax(s_box[3], tid.y + 1u, was);
+         }
++        float luma = dot(v.rgb, LUMA);
++        if ((asuint(luma) & 0x7f800000u) != 0x7f800000u) {
++            InterlockedMax(s_luma, order_key(luma), was);
++            if (luma > STARVED_LUMA && v.g < 0.1 * max(v.r, v.b)) {
++                InterlockedAdd(s_starved, 1u, was);
++            }
++        }
+         [unroll] for (uint k = 0u; k < 4u; ++k) {
+             uint u = asuint(v[k]);
+             if ((u & 0x7f800000u) != 0x7f800000u) {
+@@ -507,6 +534,14 @@ void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
+         uint was;
+         g_counts.InterlockedMax(g_at + 72u + (gi - 8u) * 4u, s_box[gi - 8u], was);
+     }
++    if (gi == 12u && s_luma != 0u) {
++        uint was;
++        g_counts.InterlockedMax(g_at + 88u, s_luma, was);
++    }
++    if (gi == 13u && s_starved != 0u) {
++        uint was;
++        g_counts.InterlockedAdd(g_at + 92u, s_starved, was);
++    }
+     if (gi < 4u) {
+         uint was;
+         if (s_hi[gi] != 0u) { g_counts.InterlockedMax(g_at + 36u + gi * 4u, s_hi[gi], was); }
+@@ -548,9 +583,14 @@ impl Kind {
+ /// The HLSL source of a kind.
+ fn source(kind: Kind) -> String {
+     format!(
+-        "#define CENSUS_SRV {}\n#define CENSUS_PACKED {}\n{SHADER_BODY}",
++        "#define CENSUS_SRV {}\n#define CENSUS_PACKED {}\n#define LUMA_R {:?}\n#define LUMA_G {:?}\n#define LUMA_B {:?}\n\
++         #define STARVED_LUMA {:?}\n{SHADER_BODY}",
+         u8::from(kind == Kind::Srv),
+-        u8::from(kind == Kind::Packed)
++        u8::from(kind == Kind::Packed),
++        pure::F752_LUMA[0],
++        pure::F752_LUMA[1],
++        pure::F752_LUMA[2],
++        pure::F752_STARVED_LUMA
+     )
+ }
+ 
+@@ -772,6 +812,9 @@ pub(crate) struct Back {
+     row: F719Row,
+     /// F7 (f7.37): a frame graph's count (its pass and when, and the texture), in its own places.
+     graph: Option<(f7graph::Tag, f7graph::Bound)>,
++    /// F7 (f7.52): a temporal resolve check's counts ([`resolve`]), in the census's places, said
++    /// as its own line instead of a census line.
++    resolve: Option<resolve::pure::Tag>,
+ }
+ 
+ impl Drop for Back {
+@@ -998,6 +1041,7 @@ fn sample_with(
+                 phase: crate::f7phases::tag(),
+             },
+             graph: graph.map(|tag| (tag, graph_bound(image, Some(format)))),
++            resolve: None,
+         };
+         let base = u64::from(slot) * SLOT_BYTES;
+         if !recorded {
+@@ -1126,6 +1170,11 @@ pub(crate) fn landed(backs: Vec<Back>) {
+             }
+             continue;
+         }
++        // F7 (f7.52): a temporal resolve check's words have a line of their own.
++        if let Some(tag) = &back.resolve {
++            resolve::landed(tag, back.frame, &words);
++            continue;
++        }
+         let counts = F719Counts::from_words(&words);
+         // F7 (f7.37): each channel's least and greatest finite value.
+         let range = pure::f737_range(&words);
+@@ -1156,7 +1205,7 @@ pub(crate) fn landed(backs: Vec<Back>) {
+                 "{}{}{}",
+                 pure::f719_sample_line(&row, back.frame, &counts, bright),
+                 pure::f737_range_text(range),
+-                pure::f748_mark_text(&words, crate::f7clear::marking())
++                pure::f748_mark_text(&words, crate::f7clear::marking()) + &pure::f752_luma_text(&words)
+             );
+         }
+         said.minute.get_or_insert_with(F719Minute::default).add(&row, back.frame, &counts);
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index b9fbf8a..42a8cb0 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -452,6 +452,33 @@ pub(crate) fn f748_mark_text(words: &[u32], marking: bool) -> String {
+     )
+ }
+ 
++/// F7 (f7.52): a place's words with the greatest brightness (an order key) and the count of bright
++/// texels starved of green after [`F748_WORDS`].
++pub(crate) const F752_WORDS: usize = F748_WORDS + 2;
++/// F7 (f7.52): the brightness weights of red, green and blue: the Y of Y/Co/Cg, as the title's
++/// temporal resolve computes it.
++pub(crate) const F752_LUMA: [f32; 3] = [0.25, 0.5, 0.25];
++/// F7 (f7.52): the brightness over which a texel with green under a tenth of red or of blue is
++/// counted.
++pub(crate) const F752_STARVED_LUMA: f32 = 100.0;
++
++/// F7 (f7.52): the place's greatest finite brightness and its bright texels starved of green.
++pub(crate) fn f752_luma_text(words: &[u32]) -> String {
++    let at = |i: usize| words.get(F748_WORDS + i).copied().unwrap_or(0);
++    let luma = match at(0) {
++        0 => "none".to_owned(),
++        key => format!("{}", f737_key_value(key)),
++    };
++    format!(
++        "; brightest {luma} (luma {} {} {}), {} texels over {} with green under a tenth of red or blue",
++        F752_LUMA[0],
++        F752_LUMA[1],
++        F752_LUMA[2],
++        at(1),
++        F752_STARVED_LUMA
++    )
++}
++
+ /// F7 (f7.37): the float of an order key the census's pass keeps (a float's bits with the sign
+ /// flipped, or all of them flipped when it is negative).
+ pub(crate) fn f737_key_value(key: u32) -> f32 {
+@@ -974,6 +1001,14 @@ mod tests {
+         assert!(f719_read_of(28, F719Point::Composite, false).unwrap_err().contains("format 28"));
+         assert_eq!(f719_format_name(10), "R16G16B16A16_FLOAT (10)");
+         // f7.48: the marker's count, the word after the ranges.
++        let mut luma = vec![0u32; F752_WORDS];
++        luma[F748_WORDS] = 250.5f32.to_bits() | 0x8000_0000;
++        luma[F748_WORDS + 1] = 7;
++        assert_eq!(
++            f752_luma_text(&luma),
++            "; brightest 250.5 (luma 0.25 0.5 0.25), 7 texels over 100 with green under a tenth of red or blue"
++        );
++        assert!(f752_luma_text(&vec![0u32; F752_WORDS]).starts_with("; brightest none"));
+         let mut words = vec![0u32; F748_WORDS];
+         words[F737_WORDS] = 12;
+         assert_eq!(f748_mark_text(&words, true), "; 12 texels hold the marker (64, 0, 64, 0.3125)");
+diff --git a/crates/larp-gpu/src/f7census/resolve.rs b/crates/larp-gpu/src/f7census/resolve.rs
+new file mode 100644
+index 0000000..a953352
+--- /dev/null
++++ b/crates/larp-gpu/src/f7census/resolve.rs
+@@ -0,0 +1,539 @@
++//! F7 (f7.52 temporal resolve check, `LARP_F7_RESOLVE_AT`): after a named compute program's
++//! dispatch, at most once a frame and once every [`pure::RECORD_EVERY_SECS`] s, one counting pass
++//! of ours recorded into the same list that reads the program's output (an unordered-access
++//! view: R32_UINT holding R9G9B9E5 packed by hand, decoded as the census's `unpack`, or a float
++//! view loaded through a typed unordered-access view), its current input and one or two history
++//! inputs (shader-resource views, `Texture2D<float4>` loads) and, optionally, an exposure texture
++//! (texel 0,0, its first channel, as loaded). For each output texel it compares the output's
++//! brightness (the census's [`super::pure::F752_LUMA`]) with the greatest brightness of the
++//! current input's 3x3 and of each history input's (2r+1)x(2r+1) around it, each input's texel
++//! found by scaling the output texel's centre to the input's size ([`pure::map_to`]); it counts the
++//! output texels brighter than both by over [`pure::OVER`] and over [`pure::FLOOR`], those of them
++//! over [`pure::HOT`], and the non-finite ones, with the bright ones' box, their greatest ratio and
++//! the brightest output. One line, at most every 10 s but for the first with a bright texel.
++//!
++//! Log only and runtime only: nothing the title draws changes; no translation, pipeline, cache or
++//! warm manifest input. The variable turns the colour census's hooks and objects on (its read-back
++//! places, `Back` deferral and read-back), not its own counts. The title's descriptor heaps must be
++//! the ones set on the list (the dispatch's own); the caller sets the title's compute state again
++//! after (as after the census's pass).
++
++use std::collections::HashMap;
++use std::sync::{Mutex, OnceLock};
++use std::time::Instant;
++
++use windows::Win32::Graphics::Direct3D12::*;
++
++use super::pure::{F719Point, F719Read, F719Row};
++use super::{Back, Image, SLOT_BYTES, uav_barrier, transition};
++use crate::host::HostList;
++
++pub(crate) mod pure;
++
++fn asked() -> Option<&'static pure::Asked> {
++    static ASKED: OnceLock<Option<pure::Asked>> = OnceLock::new();
++    ASKED
++        .get_or_init(|| {
++            let asked = pure::parse(std::env::var("LARP_F7_RESOLVE_AT").ok().as_deref()).unwrap_or_else(|why| {
++                tracing::warn!("temporal resolve check (LARP_F7_RESOLVE_AT): {why}; off");
++                None
++            });
++            if let Some(a) = &asked {
++                tracing::info!("{}", pure::start_line(a, super::pure::F752_LUMA));
++            }
++            asked
++        })
++        .as_ref()
++}
++
++/// Whether the variable names a program (it then turns the census's hooks and objects on).
++pub(crate) fn asked_on() -> bool {
++    asked().is_some()
++}
++
++/// The pass's HLSL. One thread an output texel; group-shared counts, then one atomic a count a
++/// group into the place's words ([`pure::word`]).
++const SHADER_BODY: &str = r#"
++#define RS "RootConstants(num32BitConstants=6, b0), DescriptorTable(UAV(u0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), DescriptorTable(SRV(t0, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), DescriptorTable(SRV(t1, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), DescriptorTable(SRV(t2, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), DescriptorTable(SRV(t3, flags=DESCRIPTORS_VOLATILE | DATA_VOLATILE)), UAV(u1)"
++#if RESOLVE_PACKED
++RWTexture2D<uint> g_out : register(u0);
++#else
++RWTexture2D<float4> g_out : register(u0);
++#endif
++Texture2D<float4> g_cur : register(t0);
++Texture2D<float4> g_hist0 : register(t1);
++Texture2D<float4> g_hist1 : register(t2);
++#if EXPOSURE_UINT
++Texture2D<uint4> g_exposure : register(t3);
++#else
++Texture2D<float4> g_exposure : register(t3);
++#endif
++RWByteAddressBuffer g_counts : register(u1);
++cbuffer C : register(b0) {
++    uint g_at;
++    uint g_width;
++    uint g_height;
++    uint g_histories;
++    uint g_radius;
++    uint g_exposed;
++};
++
++#define LUMA float3(LUMA_R, LUMA_G, LUMA_B)
++#define NONE -3.0e38
++
++// Counts: texels read, brighter than their inputs, of those over HOT, not finite.
++groupshared uint s_n[4];
++// The bright texels' box: least x and y as the greatest complement, greatest x and y plus one.
++groupshared uint s_box[4];
++groupshared uint s_ratio;
++groupshared uint s_luma;
++
++uint order_key(float x) {
++    uint u = asuint(x);
++    return ((u & 0x80000000u) != 0u) ? ~u : (u | 0x80000000u);
++}
++
++bool finite_bits(float x) {
++    return (asuint(x) & 0x7f800000u) != 0x7f800000u;
++}
++
++// R9G9B9E5 kept in a uint: nine bits a channel, a shared exponent (bias 15), as the census.
++float3 unpack(uint v) {
++    float scale = exp2(float(int(v >> 27) - 24));
++    return float3(float(v & 511u), float((v >> 9) & 511u), float((v >> 18) & 511u)) * scale;
++}
++
++// The input texel of output texel p: its centre scaled to the input's size, clamped.
++uint2 map_to(uint2 p, uint2 out_size, uint2 in_size) {
++    return min(((2u * p + 1u) * in_size) / (2u * out_size), in_size - 1u);
++}
++
++// The greatest finite brightness of t within r texels of the texel p maps to (m if none).
++float greatest(Texture2D<float4> t, uint2 p, uint2 out_size, int r, float m) {
++    uint tw;
++    uint th;
++    t.GetDimensions(tw, th);
++    float best = m;
++    if (tw != 0u && th != 0u) {
++        int2 c = int2(map_to(p, out_size, uint2(tw, th)));
++        int2 hi = int2(int(tw) - 1, int(th) - 1);
++        [loop] for (int dy = -r; dy <= r; ++dy) {
++            [loop] for (int dx = -r; dx <= r; ++dx) {
++                int2 q = clamp(c + int2(dx, dy), int2(0, 0), hi);
++                float l = dot(t.Load(int3(q, 0)).rgb, LUMA);
++                if (finite_bits(l)) {
++                    best = max(best, l);
++                }
++            }
++        }
++    }
++    return best;
++}
++
++[RootSignature(RS)]
++[numthreads(8, 8, 1)]
++void main(uint3 tid : SV_DispatchThreadID, uint gi : SV_GroupIndex) {
++    if (gi < 4u) {
++        s_n[gi] = 0u;
++        s_box[gi] = 0u;
++    }
++    if (gi == 4u) {
++        s_ratio = 0u;
++    }
++    if (gi == 5u) {
++        s_luma = 0u;
++    }
++    GroupMemoryBarrierWithGroupSync();
++    uint ow;
++    uint oh;
++    g_out.GetDimensions(ow, oh);
++    uint2 out_size = uint2(ow, oh);
++    if (tid.x < min(ow, g_width) && tid.y < min(oh, g_height)) {
++#if RESOLVE_PACKED
++        float3 rgb = unpack(g_out[tid.xy]);
++#else
++        float3 rgb = g_out[tid.xy].rgb;
++#endif
++        float lo = dot(rgb, LUMA);
++        uint was;
++        if (!finite_bits(lo)) {
++            InterlockedAdd(s_n[3], 1u, was);
++        } else {
++            InterlockedAdd(s_n[0], 1u, was);
++            InterlockedMax(s_luma, order_key(lo), was);
++            if (lo > FLOOR) {
++                float m = greatest(g_cur, tid.xy, out_size, 1, NONE);
++                m = greatest(g_hist0, tid.xy, out_size, int(g_radius), m);
++                if (g_histories > 1u) {
++                    m = greatest(g_hist1, tid.xy, out_size, int(g_radius), m);
++                }
++                if (lo > OVER * m) {
++                    InterlockedAdd(s_n[1], 1u, was);
++                    if (lo > HOT) {
++                        InterlockedAdd(s_n[2], 1u, was);
++                    }
++                    InterlockedMax(s_box[0], ~tid.x, was);
++                    InterlockedMax(s_box[1], ~tid.y, was);
++                    InterlockedMax(s_box[2], tid.x + 1u, was);
++                    InterlockedMax(s_box[3], tid.y + 1u, was);
++                    InterlockedMax(s_ratio, order_key(lo / max(m, RATIO_FLOOR)), was);
++                }
++            }
++        }
++    }
++    GroupMemoryBarrierWithGroupSync();
++    if (gi < 4u && s_n[gi] != 0u) {
++        uint was;
++        g_counts.InterlockedAdd(g_at + gi * 4u, s_n[gi], was);
++    }
++    if (gi >= 4u && gi < 8u && s_box[gi - 4u] != 0u) {
++        uint was;
++        g_counts.InterlockedMax(g_at + 16u + (gi - 4u) * 4u, s_box[gi - 4u], was);
++    }
++    if (gi == 8u && s_ratio != 0u) {
++        uint was;
++        g_counts.InterlockedMax(g_at + 32u, s_ratio, was);
++    }
++    if (gi == 9u && s_luma != 0u) {
++        uint was;
++        g_counts.InterlockedMax(g_at + 36u, s_luma, was);
++    }
++    if (tid.x == 0u && tid.y == 0u) {
++        if (g_exposed != 0u) {
++#if EXPOSURE_UINT
++            g_counts.Store(g_at + 40u, g_exposure.Load(int3(0, 0, 0)).x);
++#else
++            g_counts.Store(g_at + 40u, asuint(g_exposure.Load(int3(0, 0, 0)).x));
++#endif
++        }
++        g_counts.Store2(g_at + 44u, uint2(ow, oh));
++    }
++}
++"#;
++
++const _: () = {
++    assert!(pure::word::RATIO * 4 == 32 && pure::word::LUMA * 4 == 36 && pure::word::EXPOSURE * 4 == 40);
++    assert!(pure::word::SIZE * 4 == 44 && pure::word::BOX * 4 == 16);
++    assert!(pure::word::COUNT <= super::WORDS_READ && (pure::word::COUNT as u64) * 4 <= SLOT_BYTES);
++};
++
++/// The pipelines by `packed * 2 + exposure_uint`.
++fn index(packed: bool, exposure_uint: bool) -> usize {
++    usize::from(packed) * 2 + usize::from(exposure_uint)
++}
++
++fn source(packed: bool, exposure_uint: bool) -> String {
++    let l = super::pure::F752_LUMA;
++    format!(
++        "#define RESOLVE_PACKED {}\n#define EXPOSURE_UINT {}\n#define LUMA_R {:?}\n#define LUMA_G {:?}\n#define LUMA_B {:?}\n\
++         #define OVER {:?}\n#define FLOOR {:?}\n#define HOT {:?}\n#define RATIO_FLOOR {:?}\n{SHADER_BODY}",
++        u8::from(packed),
++        u8::from(exposure_uint),
++        l[0],
++        l[1],
++        l[2],
++        pure::OVER,
++        pure::FLOOR,
++        pure::HOT,
++        pure::RATIO_FLOOR
++    )
++}
++
++static PIPELINES: [OnceLock<Option<(ID3D12RootSignature, ID3D12PipelineState)>>; 4] =
++    [const { OnceLock::new() }; 4];
++
++fn make(device: &ID3D12Device, packed: bool, exposure_uint: bool) -> windows::core::Result<(ID3D12RootSignature, ID3D12PipelineState)> {
++    use windows::core::s;
++    let code = crate::host::compile(&source(packed, exposure_uint), s!("main"), s!("cs_5_1"))?;
++    // SAFETY: the shader holds its root signature; the code lives through the creation.
++    unsafe {
++        let root: ID3D12RootSignature = device.CreateRootSignature(0, &code)?;
++        let desc = D3D12_COMPUTE_PIPELINE_STATE_DESC {
++            pRootSignature: std::mem::transmute_copy(&root),
++            CS: D3D12_SHADER_BYTECODE { pShaderBytecode: code.as_ptr().cast(), BytecodeLength: code.len() },
++            ..Default::default()
++        };
++        let pipeline = device.CreateComputePipelineState(&desc)?;
++        Ok((root, pipeline))
++    }
++}
++
++/// The pipeline of a kind, made at its first ask; one that cannot be made is said once and that
++/// kind is off for the run.
++fn pipeline(device: &ID3D12Device, packed: bool, exposure_uint: bool) -> Option<&'static (ID3D12RootSignature, ID3D12PipelineState)> {
++    PIPELINES[index(packed, exposure_uint)]
++        .get_or_init(|| {
++            make(device, packed, exposure_uint)
++                .map_err(|e| {
++                    tracing::warn!(
++                        "temporal resolve check (LARP_F7_RESOLVE_AT): its pass for {} output{} could not be made ({e}); \
++                         not checked where it is needed, for the run",
++                        if packed { "a packed R32_UINT" } else { "a float" },
++                        if exposure_uint { " and an R32_UINT exposure" } else { "" }
++                    )
++                })
++                .ok()
++        })
++        .as_ref()
++}
++
++/// Makes the passes at the host device's creation (from the census's `prepare`), so that no
++/// compile falls in a frame.
++pub(crate) fn prepare(device: &ID3D12Device) {
++    if asked().is_none() {
++        return;
++    }
++    for packed in [false, true] {
++        for exposure_uint in [false, true] {
++            pipeline(device, packed, exposure_uint);
++        }
++    }
++}
++
++/// Whether each program seen is the one named, by hash (where it is named by a part of its name).
++static NAMED: Mutex<Option<HashMap<u64, bool>>> = Mutex::new(None);
++/// The frame and time of the last pass recorded.
++static LAST: Mutex<Option<(u64, Instant)>> = Mutex::new(None);
++
++/// Whether a pass is due after this dispatch of the program of `stage`: it is the one named, and
++/// none was recorded this frame or in the last [`pure::RECORD_EVERY_SECS`] s. A due pass is taken
++/// as recorded, whether or not its places can be read, so that a missing place is looked for at
++/// the same pace.
++pub(crate) fn due(stage: &crate::pipeline::host::Stage) -> bool {
++    let Some(a) = asked() else { return false };
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return false };
++    let named = match a.hash {
++        Some(h) => h == hash,
++        None => {
++            let mut all = NAMED.lock().unwrap_or_else(|e| e.into_inner());
++            *all.get_or_insert_with(HashMap::new)
++                .entry(hash)
++                .or_insert_with(|| pure::names(a, hash, super::program_name(stage).as_deref()))
++        }
++    };
++    if !named {
++        return false;
++    }
++    let frame = crate::queue::presented();
++    let now = Instant::now();
++    let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
++    if !pure::record_due(last.map(|(f, t)| (f, now.duration_since(t).as_secs_f64())), frame) {
++        return false;
++    }
++    *last = Some((frame, now));
++    true
++}
++
++/// Says once for each place and reason why it is not read.
++fn skipped(binding: &str, why: &str) {
++    static SAID: Mutex<Vec<(String, String)>> = Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if said.len() >= 32 || said.iter().any(|(b, w)| b == binding && w == why) {
++        return;
++    }
++    said.push((binding.to_owned(), why.to_owned()));
++    tracing::info!("temporal resolve check (LARP_F7_RESOLVE_AT): {binding} is not read: {why} (said once for each place and reason)");
++}
++
++const NO_VIEW: &str = "no view of a 2D one-sample texture bound there that the host heap holds (or not a view of that kind)";
++
++/// A shader-resource input at `place`, if the pass can read it as floats.
++fn input<'a>(srvs: &'a [Image], place: (u8, u32)) -> Option<&'a Image> {
++    let binding = pure::srv_binding(place);
++    let Some(image) = srvs.iter().find(|i| i.binding == binding) else {
++        skipped(&binding, NO_VIEW);
++        return None;
++    };
++    let Some(format) = image.format else {
++        skipped(&binding, "the format of the host view bound there is not known");
++        return None;
++    };
++    if let Err(why) = super::pure::f719_read_of(format, F719Point::Named, false) {
++        skipped(&binding, &format!("{why} as a float shader-resource view"));
++        return None;
++    }
++    Some(image)
++}
++
++/// After the dispatch of the program of `stage` (just recorded into `list`, the title's heaps
++/// set on it), where [`due`]: the pass, its counts read back into one of the census's places and
++/// said once the list has run ([`landed`]). `uavs` and `srvs` are the program's bound images
++/// (`crate::draw` `f7_census_views`). True if anything was recorded: the caller then sets its
++/// compute root signature, pipeline and root arguments again.
++pub(crate) fn record(list: &HostList, stage: &crate::pipeline::host::Stage, uavs: &[Image], srvs: &[Image]) -> bool {
++    let Some(a) = asked() else { return false };
++    if !super::on() {
++        return false;
++    }
++    let Some(host) = crate::host::host() else { return false };
++    let device = &host.device;
++    let Some(pass) = super::pass(device) else { return false };
++    let Some((_, program)) = super::known(stage, true) else { return false };
++    // The output.
++    let out_binding = pure::uav_binding(a.out);
++    let Some(out) = uavs.iter().find(|i| i.binding == out_binding) else {
++        skipped(&out_binding, NO_VIEW);
++        return false;
++    };
++    let Some(format) = out.format else {
++        skipped(&out_binding, "the format of the host view bound there is not known");
++        return false;
++    };
++    let packed = match super::pure::f719_read_of(format, F719Point::Temporal, true) {
++        Ok(F719Read::Packed) => true,
++        Ok(F719Read::Float) => false,
++        Err(why) => {
++            skipped(&out_binding, &format!("{why} as an unordered-access view (R32_UINT as packed R9G9B9E5, or a float format)"));
++            return false;
++        }
++    };
++    if !packed && !pass.loads(device, format) {
++        skipped(&out_binding, "this host cannot load its format through a typed unordered access view");
++        return false;
++    }
++    let w = (out.desc.Width >> out.mip).max(1) as u32;
++    let h = (out.desc.Height >> out.mip).max(1);
++    if u64::from(w) * u64::from(h) > super::pure::F719_MOST_TEXELS {
++        skipped(&out_binding, "it is larger than 4096x4096");
++        return false;
++    }
++    // The inputs.
++    let Some(current) = input(srvs, a.current) else { return false };
++    let history: Vec<&Image> = a.history.iter().filter_map(|&p| input(srvs, p)).collect();
++    let Some(&first) = history.first() else { return false };
++    let second = history.get(1).copied();
++    let (exposure, exposure_read) = match a.exposure {
++        None => (None, pure::Exposure::None),
++        Some(place) => {
++            let binding = pure::srv_binding(place);
++            match srvs.iter().find(|i| i.binding == binding) {
++                None => {
++                    skipped(&binding, NO_VIEW);
++                    (None, pure::Exposure::None)
++                }
++                Some(image) => match image.format {
++                    None => {
++                        skipped(&binding, "the format of the host view bound there is not known");
++                        (None, pure::Exposure::None)
++                    }
++                    Some(super::pure::fmt::R32_UINT) => (Some(image), pure::Exposure::Uint),
++                    Some(f) if super::pure::f719_read_of(f, F719Point::Named, false).is_ok() => {
++                        (Some(image), pure::Exposure::Float)
++                    }
++                    Some(f) => {
++                        let why = format!("{} is neither a float format nor R32_UINT", super::pure::f719_format_name(f));
++                        skipped(&binding, &why);
++                        (None, pure::Exposure::None)
++                    }
++                },
++            }
++        }
++    };
++    let exposure_uint = exposure_read == pure::Exposure::Uint;
++    let Some((root, pipeline)) = pipeline(device, packed, exposure_uint) else { return false };
++    let Some(slot) = super::take_slot() else {
++        skipped(&out_binding, "no free read-back place this time (the census's places are all in the air)");
++        return false;
++    };
++    let frame = crate::queue::presented();
++    let phase = crate::f7phases::tag();
++    let back = Back {
++        slot,
++        frame,
++        row: F719Row {
++            point: F719Point::Named,
++            binding: out_binding,
++            format,
++            size: [w, h],
++            program: program.label.clone(),
++            writer: None,
++            phase: phase.clone(),
++        },
++        graph: None,
++        resolve: Some(pure::Tag { label: program.label, phase, radius: a.radius, exposure: exposure_read }),
++    };
++    let base = u64::from(slot) * SLOT_BYTES;
++    crate::f7gputime::pass(list, "layer: temporal resolve check (LARP_F7_RESOLVE_AT)");
++    let l = &list.list;
++    let common = D3D12_RESOURCE_STATE_COMMON;
++    let dest = D3D12_RESOURCE_STATE_COPY_DEST;
++    let uav = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
++    let source = D3D12_RESOURCE_STATE_COPY_SOURCE;
++    let constants = [base as u32, w, h, history.len() as u32, a.radius, u32::from(exposure.is_some())];
++    // Where only one history or no exposure is read, its table names a view already bound (the
++    // shader does not read it then).
++    let second = second.unwrap_or(first);
++    let exposure_handle = exposure.map_or(current.handle, |e| e.handle);
++    transition(l, &pass.counts, common, dest);
++    // SAFETY: an open list with the title's heap set (the caller's); our buffers, the ranges
++    // inside them; our root signature and pipeline live for the process; the views are the
++    // title's, of live textures its dispatch just used. The first barrier for unordered access
++    // (no resource) also orders the title's writes to its output before our reads.
++    unsafe {
++        l.CopyBufferRegion(&pass.counts, base, &pass.zeros, 0, SLOT_BYTES);
++        transition(l, &pass.counts, dest, uav);
++        uav_barrier(l);
++        l.SetComputeRootSignature(root);
++        l.SetPipelineState(pipeline);
++        l.SetComputeRoot32BitConstants(0, constants.len() as u32, constants.as_ptr().cast(), 0);
++        l.SetComputeRootDescriptorTable(1, out.handle);
++        l.SetComputeRootDescriptorTable(2, current.handle);
++        l.SetComputeRootDescriptorTable(3, first.handle);
++        l.SetComputeRootDescriptorTable(4, second.handle);
++        l.SetComputeRootDescriptorTable(5, exposure_handle);
++        l.SetComputeRootUnorderedAccessView(6, pass.counts.GetGPUVirtualAddress());
++        l.Dispatch(w.div_ceil(super::GROUP_DIM), h.div_ceil(super::GROUP_DIM), 1);
++        uav_barrier(l);
++        transition(l, &pass.counts, uav, source);
++        l.CopyBufferRegion(&pass.back, base, &pass.counts, base, SLOT_BYTES);
++        transition(l, &pass.counts, source, common);
++    }
++    list.keep(&pass.counts);
++    list.defer_f7_colour_census(back);
++    list.note_gpu_work();
++    true
++}
++
++/// When the last line was said, and whether one with a bright texel was.
++static LINES: Mutex<(Option<Instant>, bool)> = Mutex::new((None, false));
++
++/// A landed pass's words (from the census's `landed`): its line, as [`pure::line_due`] asks.
++pub(crate) fn landed(tag: &pure::Tag, frame: u64, words: &[u32]) {
++    let bright = words.get(pure::word::BRIGHT).is_some_and(|&n| n != 0);
++    let now = Instant::now();
++    let mut said = LINES.lock().unwrap_or_else(|e| e.into_inner());
++    if !pure::line_due(said.0.map(|t| now.duration_since(t).as_secs_f64()), bright, said.1) {
++        return;
++    }
++    *said = (Some(now), said.1 || bright);
++    drop(said);
++    tracing::info!("{}", pure::line(tag, frame, words, super::pure::f737_key_value));
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f752_resolve_kinds_compile() {
++        use windows::core::s;
++        for packed in [false, true] {
++            for exposure_uint in [false, true] {
++                let code = crate::host::compile(&source(packed, exposure_uint), s!("main"), s!("cs_5_1"))
++                    .unwrap_or_else(|e| panic!("packed {packed}, exposure uint {exposure_uint}: {e}"));
++                assert!(code.len() > 64);
++            }
++        }
++    }
++
++    #[test]
++    fn f752_every_kind_has_its_own_pipeline_place() {
++        let mut seen = [false; 4];
++        for packed in [false, true] {
++            for exposure_uint in [false, true] {
++                seen[index(packed, exposure_uint)] = true;
++            }
++        }
++        assert!(seen.iter().all(|&s| s));
++    }
++}
+diff --git a/crates/larp-gpu/src/f7census/resolve/pure.rs b/crates/larp-gpu/src/f7census/resolve/pure.rs
+new file mode 100644
+index 0000000..237ce8b
+--- /dev/null
++++ b/crates/larp-gpu/src/f7census/resolve/pure.rs
+@@ -0,0 +1,373 @@
++//! F7 (f7.52 temporal resolve check, `crate::f7census::resolve`): the parts that read no device,
++//! no environment and no clock: the variable, the read-back's words, the mapping of an output
++//! texel to an input's, when a pass is recorded and a line said, and the lines' text. Kept apart,
++//! with std alone, so that its tests run on a machine without Windows
++//! (`rustc --edition 2024 --test src/f7census/resolve/pure.rs`).
++
++use std::fmt::Write;
++
++/// What `LARP_F7_RESOLVE_AT` names: one program, the place of its output, of its current input,
++/// of one or two history inputs, optionally of an exposure texture, and the history window's
++/// radius. A place is `(slot, dword)` as the colour census and `LARP_F7_MARK_AT` write it:
++/// `r1+96` is the table at root slot 1, its entry at dword 96.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct Asked {
++    /// 16 hex digits (lower case), or a part of the program's name (lower case).
++    pub(crate) program: String,
++    pub(crate) hash: Option<u64>,
++    /// An unordered-access view the program writes.
++    pub(crate) out: (u8, u32),
++    /// Shader-resource views it reads.
++    pub(crate) current: (u8, u32),
++    pub(crate) history: Vec<(u8, u32)>,
++    pub(crate) exposure: Option<(u8, u32)>,
++    pub(crate) radius: u32,
++}
++
++/// History inputs the pass binds at most (one table each).
++pub(crate) const MOST_HISTORY: usize = 2;
++/// The history window's radius when `r=` is not given: a 5x5 window.
++pub(crate) const RADIUS_DEFAULT: u32 = 2;
++/// The greatest radius taken (a 9x9 window): the pass loads (2r+1)^2 texels of each history for
++/// each output texel over [`FLOOR`].
++pub(crate) const MOST_RADIUS: u32 = 4;
++/// An output texel counts as brighter than its inputs when its brightness is over this times the
++/// greatest brightness of the inputs nearby ...
++pub(crate) const OVER: f32 = 1.01;
++/// ... and over this.
++pub(crate) const FLOOR: f32 = 1.0;
++/// Of those, the ones over this are counted again.
++pub(crate) const HOT: f32 = 100.0;
++/// The least the inputs' greatest brightness is taken as in the ratio (where none is finite or
++/// it is not over 0).
++pub(crate) const RATIO_FLOOR: f32 = 1e-6;
++/// Seconds between two recorded passes, at least (and one frame).
++pub(crate) const RECORD_EVERY_SECS: f64 = 2.0;
++/// Seconds between two lines, at least, but for the first with a texel brighter than its inputs.
++pub(crate) const LINE_EVERY_SECS: f64 = 10.0;
++
++/// A place as the census writes it: `r<slot>+<dword>`, a leading `UAV ` or `SRV ` allowed.
++pub(crate) fn place(text: &str) -> Option<(u8, u32)> {
++    let t = text.trim();
++    let t = ["UAV ", "uav ", "SRV ", "srv "].iter().find_map(|p| t.strip_prefix(p)).unwrap_or(t).trim();
++    let t = t.strip_prefix('r').or_else(|| t.strip_prefix('R'))?;
++    let (slot, dword) = t.split_once('+')?;
++    Some((slot.trim().parse().ok()?, dword.trim().parse().ok()?))
++}
++
++/// Reads `LARP_F7_RESOLVE_AT`:
++/// `<program>:<out place>:<current place>:<history place>[:<history place>][:e=<exposure place>][:r=<radius>]`.
++/// A program is 16 hex digits or at least three letters, digits or underscores of its name.
++/// `Ok(None)`: off (unset, empty or `0`).
++pub(crate) fn parse(value: Option<&str>) -> Result<Option<Asked>, String> {
++    let Some(said) = value.map(str::trim).filter(|s| !s.is_empty() && *s != "0") else { return Ok(None) };
++    let mut parts = said.split(':').map(str::trim);
++    let program = parts.next().unwrap_or("").to_ascii_lowercase();
++    if program.len() < 3 || !program.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
++        return Err(format!("{program:?} is not a program (16 hex digits, or 3 or more of its name)"));
++    }
++    let hash = (program.len() == 16).then(|| u64::from_str_radix(&program, 16).ok()).flatten();
++    let mut places = Vec::new();
++    let mut exposure = None;
++    let mut radius = None;
++    for p in parts {
++        if let Some(e) = p.strip_prefix("e=").or_else(|| p.strip_prefix("E=")) {
++            if exposure.is_some() {
++                return Err("e= is given twice".to_owned());
++            }
++            exposure = Some(place(e).ok_or_else(|| format!("e={e:?} is not a place such as r1+96"))?);
++        } else if let Some(r) = p.strip_prefix("r=").or_else(|| p.strip_prefix("R=")) {
++            if radius.is_some() {
++                return Err("r= is given twice".to_owned());
++            }
++            let n: u32 = r.trim().parse().map_err(|_| format!("r={r:?} is not a whole number"))?;
++            if n > MOST_RADIUS {
++                return Err(format!("r={n}: at most {MOST_RADIUS}"));
++            }
++            radius = Some(n);
++        } else {
++            places.push(place(p).ok_or_else(|| format!("{p:?} is not a place such as r1+96"))?);
++        }
++    }
++    if places.len() < 3 {
++        return Err("it needs the output's, the current input's and at least one history input's place".to_owned());
++    }
++    let out = places[0];
++    let current = places[1];
++    let history: Vec<(u8, u32)> = places[2..].to_vec();
++    if history.len() > MOST_HISTORY {
++        return Err(format!("at most {MOST_HISTORY} history places"));
++    }
++    Ok(Some(Asked { program, hash, out, current, history, exposure, radius: radius.unwrap_or(RADIUS_DEFAULT) }))
++}
++
++/// Whether `asked` names the program of hash `hash` named `name`.
++pub(crate) fn names(asked: &Asked, hash: u64, name: Option<&str>) -> bool {
++    match asked.hash {
++        Some(h) => h == hash,
++        None => name.is_some_and(|n| n.to_ascii_lowercase().contains(&asked.program)),
++    }
++}
++
++fn at((slot, dword): (u8, u32)) -> String {
++    format!("r{slot}+{dword}")
++}
++
++/// The binding text of an unordered-access place, as the census's lines and `crate::draw` write it.
++pub(crate) fn uav_binding(p: (u8, u32)) -> String {
++    format!("UAV {}", at(p))
++}
++
++/// The binding text of a shader-resource place.
++pub(crate) fn srv_binding(p: (u8, u32)) -> String {
++    format!("SRV {}", at(p))
++}
++
++/// The start line; `luma` the brightness weights (the census's `F752_LUMA`).
++pub(crate) fn start_line(a: &Asked, luma: [f32; 3]) -> String {
++    let history: Vec<String> = a.history.iter().map(|&p| at(p)).collect();
++    let exposure = match a.exposure {
++        Some(p) => format!("; the exposure at {} (texel 0,0, its first channel, as loaded)", srv_binding(p)),
++        None => String::new(),
++    };
++    format!(
++        "temporal resolve check (LARP_F7_RESOLVE_AT, f7.52): after a dispatch of {} (at most one a frame and one \
++         every {RECORD_EVERY_SECS} s), a counting pass reads its output at {} (R32_UINT as packed R9G9B9E5, or a float \
++         view), its current input at {} and its history at {}{exposure}; brightness is {} r + {} g + {} b; an output \
++         texel is counted as brighter than its inputs when it is over {OVER} times the greatest brightness of the \
++         current input's 3x3 and the history's {}x{} around it (each input's texel found by scaling to its size), and \
++         over {FLOOR}; nothing the title draws changes",
++        a.program,
++        uav_binding(a.out),
++        srv_binding(a.current),
++        history.join(" and "),
++        luma[0],
++        luma[1],
++        luma[2],
++        2 * a.radius + 1,
++        2 * a.radius + 1,
++    )
++}
++
++/// The words of a read-back place (byte offset = word * 4), within the census's 128 bytes.
++pub(crate) mod word {
++    /// Output texels with a finite brightness.
++    pub(crate) const READ: usize = 0;
++    /// Those brighter than their inputs nearby and over the floor.
++    pub(crate) const BRIGHT: usize = 1;
++    /// Of those, the ones over [`super::HOT`].
++    pub(crate) const HOT: usize = 2;
++    /// Output texels whose brightness is not finite.
++    pub(crate) const NOT_FINITE: usize = 3;
++    /// The bright texels' box: least x and y as the greatest complement, greatest x and y plus one.
++    pub(crate) const BOX: usize = 4;
++    /// The greatest ratio of a bright texel to its inputs' greatest (an order key).
++    pub(crate) const RATIO: usize = 8;
++    /// The greatest finite output brightness (an order key).
++    pub(crate) const LUMA: usize = 9;
++    /// The exposure's word, as loaded.
++    pub(crate) const EXPOSURE: usize = 10;
++    /// The output's width and height, as the pass found them.
++    pub(crate) const SIZE: usize = 11;
++    /// Words read.
++    pub(crate) const COUNT: usize = 13;
++}
++
++/// The input texel an output texel `p` reads, by scaling its centre to the input's size `input`
++/// from the output's `output`, clamped (what the pass's `map_to` computes, in whole numbers; kept
++/// for its tests and the lines' readers).
++#[allow(dead_code)]
++pub(crate) fn map_to(p: u32, output: u32, input: u32) -> u32 {
++    if output == 0 || input == 0 {
++        return 0;
++    }
++    (((2 * u64::from(p) + 1) * u64::from(input)) / (2 * u64::from(output))).min(u64::from(input) - 1) as u32
++}
++
++/// How the exposure was read.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Exposure {
++    /// Not asked, or skipped.
++    None,
++    /// A float view: the word is the 32-bit float as loaded.
++    Float,
++    /// An R32_UINT view: the word as stored.
++    Uint,
++}
++
++/// What a recorded pass's line says besides its words: the program, the phase it was recorded in,
++/// the window's radius and how the exposure was read.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct Tag {
++    pub(crate) label: String,
++    pub(crate) phase: String,
++    pub(crate) radius: u32,
++    pub(crate) exposure: Exposure,
++}
++
++/// Whether a pass is recorded now: in another frame than the last one and at least
++/// [`RECORD_EVERY_SECS`] after it (`last`: its frame and seconds since; None: none yet).
++pub(crate) fn record_due(last: Option<(u64, f64)>, frame: u64) -> bool {
++    last.is_none_or(|(f, secs)| f != frame && secs >= RECORD_EVERY_SECS)
++}
++
++/// Whether a line is said: the first with a bright texel, and else at most every
++/// [`LINE_EVERY_SECS`].
++pub(crate) fn line_due(since_last_secs: Option<f64>, bright: bool, first_bright_said: bool) -> bool {
++    (bright && !first_bright_said) || since_last_secs.is_none_or(|s| s >= LINE_EVERY_SECS)
++}
++
++/// The line of a landed pass; `key_value` decodes an order key (the census's `f737_key_value`).
++pub(crate) fn line(tag: &Tag, frame: u64, words: &[u32], key_value: fn(u32) -> f32) -> String {
++    let w = |i: usize| words.get(i).copied().unwrap_or(0);
++    let bright = w(word::BRIGHT);
++    let mut s = format!(
++        "temporal resolve check (LARP_F7_RESOLVE_AT, f7.52) at {}{}, frame {frame}: output {}x{}, {} texels read, {} not \
++         finite; {bright} brighter than both inputs nearby (current 3x3, history within {} texels) and over {FLOOR}",
++        tag.label,
++        tag.phase,
++        w(word::SIZE),
++        w(word::SIZE + 1),
++        w(word::READ),
++        w(word::NOT_FINITE),
++        tag.radius
++    );
++    if bright != 0 {
++        let _ = write!(s, ", {} of them over {HOT}", w(word::HOT));
++        let (x0, y0, x1, y1) = (w(word::BOX), w(word::BOX + 1), w(word::BOX + 2), w(word::BOX + 3));
++        if x1 != 0 && y1 != 0 {
++            let _ = write!(s, ", all within x {} to {}, y {} to {}", !x0, x1 - 1, !y0, y1 - 1);
++        }
++        match w(word::RATIO) {
++            0 => {}
++            key => {
++                let _ = write!(s, "; the greatest ratio {}", key_value(key));
++            }
++        }
++    }
++    match w(word::LUMA) {
++        0 => s.push_str("; the brightest output none finite"),
++        key => {
++            let _ = write!(s, "; the brightest output {}", key_value(key));
++        }
++    }
++    let raw = w(word::EXPOSURE);
++    match tag.exposure {
++        Exposure::None => s.push_str("; exposure not read"),
++        Exposure::Float => {
++            let _ = write!(s, "; exposure {} (raw 0x{raw:08x})", f32::from_bits(raw));
++        }
++        Exposure::Uint => {
++            let _ = write!(s, "; exposure {raw} (raw 0x{raw:08x}, an R32_UINT view)");
++        }
++    }
++    s
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn key_value(key: u32) -> f32 {
++        if key & 0x8000_0000 != 0 { f32::from_bits(key ^ 0x8000_0000) } else { f32::from_bits(!key) }
++    }
++
++    fn key(x: f32) -> u32 {
++        let u = x.to_bits();
++        if u & 0x8000_0000 != 0 { !u } else { u | 0x8000_0000 }
++    }
++
++    #[test]
++    fn f752_parse_reads_places_exposure_and_radius() {
++        assert_eq!(parse(None), Ok(None));
++        assert_eq!(parse(Some(" 0 ")), Ok(None));
++        let a = parse(Some("0123456789ABCDEF:r1+96:SRV r2+8:r2+16")).unwrap().unwrap();
++        assert_eq!(a.hash, Some(0x0123_4567_89ab_cdef));
++        assert_eq!((a.out, a.current, a.history.clone()), ((1, 96), (2, 8), vec![(2, 16)]));
++        assert_eq!((a.exposure, a.radius), (None, RADIUS_DEFAULT));
++        let a = parse(Some("PassTemporal:UAV r1+0:r2+0:r2+8:r2+24:e=r3+0:r=3")).unwrap().unwrap();
++        assert_eq!(a.hash, None);
++        assert_eq!(a.program, "passtemporal");
++        assert_eq!(a.history, vec![(2, 8), (2, 24)]);
++        assert_eq!((a.exposure, a.radius), (Some((3, 0)), 3));
++        assert!(names(&a, 7, Some("CS_PassTemporalResolve")));
++        assert!(!names(&a, 7, None));
++        assert!(parse(Some("0123456789abcdef:r1+96:r2+8")).is_err());
++        assert!(parse(Some("0123456789abcdef:r1+96:r2+8:r2+16:r2+24:r2+32")).is_err());
++        assert!(parse(Some("0123456789abcdef:r1+96:r2+8:r2+16:r=5")).is_err());
++        assert!(parse(Some("0123456789abcdef:r1+96:t2+8:r2+16")).is_err());
++        assert!(parse(Some("ab:r1+96:r2+8:r2+16")).is_err());
++        assert!(parse(Some("0123456789abcdef:r1+96:r2+8:r2+16:e=r3+0:e=r3+8")).is_err());
++        let line = start_line(&parse(Some("0123456789abcdef:r1+96:r2+8:r2+16:e=r3+4")).unwrap().unwrap(), [0.25, 0.5, 0.25]);
++        assert!(line.contains("dispatch of 0123456789abcdef"), "{line}");
++        assert!(line.contains("output at UAV r1+96"), "{line}");
++        assert!(line.contains("current input at SRV r2+8 and its history at r2+16; the exposure at SRV r3+4"), "{line}");
++        assert!(line.contains("the history's 5x5"), "{line}");
++        assert!(line.contains("brightness is 0.25 r + 0.5 g + 0.25 b"), "{line}");
++        assert_eq!(uav_binding((1, 96)), "UAV r1+96");
++        assert_eq!(srv_binding((2, 8)), "SRV r2+8");
++    }
++
++    #[test]
++    fn f752_map_scales_centres_and_clamps() {
++        // Half-size input: output texels 0 and 1 read input 0, 2 and 3 read 1.
++        assert_eq!([0, 1, 2, 3].map(|p| map_to(p, 4, 2)), [0, 0, 1, 1]);
++        // Same size: itself.
++        assert_eq!([0, 5, 9].map(|p| map_to(p, 10, 10)), [0, 5, 9]);
++        // 1920 from 2560 (a 0.75 scale): the centre of 2559 is 1919.
++        assert_eq!(map_to(2559, 2560, 1920), 1919);
++        assert_eq!(map_to(0, 2560, 1920), 0);
++        // Out of range clamps; empty sizes read 0.
++        assert_eq!(map_to(10, 4, 2), 1);
++        assert_eq!(map_to(3, 0, 2), 0);
++    }
++
++    #[test]
++    fn f752_record_and_line_rates() {
++        assert!(record_due(None, 5));
++        assert!(!record_due(Some((5, 3.0)), 5));
++        assert!(!record_due(Some((4, 1.9)), 5));
++        assert!(record_due(Some((4, 2.0)), 5));
++        assert!(line_due(None, false, false));
++        assert!(!line_due(Some(3.0), false, false));
++        assert!(line_due(Some(3.0), true, false));
++        assert!(!line_due(Some(3.0), true, true));
++        assert!(line_due(Some(10.0), false, true));
++    }
++
++    #[test]
++    fn f752_line_says_counts_box_ratio_and_exposure() {
++        let mut w = vec![0u32; word::COUNT];
++        w[word::READ] = 3_686_400;
++        w[word::BRIGHT] = 12;
++        w[word::HOT] = 2;
++        w[word::NOT_FINITE] = 1;
++        w[word::BOX] = !100;
++        w[word::BOX + 1] = !40;
++        w[word::BOX + 2] = 201;
++        w[word::BOX + 3] = 51;
++        w[word::RATIO] = key(37.5);
++        w[word::LUMA] = key(4096.0);
++        w[word::EXPOSURE] = 1.5f32.to_bits();
++        w[word::SIZE] = 2560;
++        w[word::SIZE + 1] = 1440;
++        let tag = Tag { label: "CS_Example 0123456789abcdef".to_owned(), phase: " [phase 1 a]".to_owned(), radius: 2, exposure: Exposure::Float };
++        assert_eq!(
++            line(&tag, 77, &w, key_value),
++            "temporal resolve check (LARP_F7_RESOLVE_AT, f7.52) at CS_Example 0123456789abcdef [phase 1 a], frame 77: \
++             output 2560x1440, 3686400 texels read, 1 not finite; 12 brighter than both inputs nearby (current 3x3, \
++             history within 2 texels) and over 1, 2 of them over 100, all within x 100 to 200, y 40 to 50; the \
++             greatest ratio 37.5; the brightest output 4096; exposure 1.5 (raw 0x3fc00000)"
++        );
++        let none = Tag { exposure: Exposure::None, phase: String::new(), ..tag.clone() };
++        let mut quiet = vec![0u32; word::COUNT];
++        quiet[word::LUMA] = key(-0.5);
++        let line = line(&none, 3, &quiet, key_value);
++        assert!(line.contains("0 brighter than both inputs nearby (current 3x3, history within 2 texels) and over 1; the brightest output -0.5; exposure not read"), "{line}");
++        let uint = Tag { exposure: Exposure::Uint, ..tag };
++        let mut e = vec![0u32; word::COUNT];
++        e[word::EXPOSURE] = 7;
++        assert!(super::line(&uint, 1, &e, key_value).ends_with("; the brightest output none finite; exposure 7 (raw 0x00000007, an R32_UINT view)"));
++        assert!(word::COUNT * 4 <= 128);
++    }
++}
+diff --git a/crates/larp-gpu/src/f7twins.rs b/crates/larp-gpu/src/f7twins.rs
+index 014ade3..e8690e4 100644
+--- a/crates/larp-gpu/src/f7twins.rs
++++ b/crates/larp-gpu/src/f7twins.rs
+@@ -64,6 +64,107 @@ pub(crate) fn textures_on() -> bool {
+     matches!(MODE.get(), Some(Mode::All | Mode::Narrow))
+ }
+ 
++/// F7 (f7.52, `LARP_F7_FLOAT_TWINS_UAV=1`): whether a texture's unordered view at a place
++/// declared float is shown its float twin too, made in the castable float format
++/// (`descriptor::host`'s unordered path takes the texture's casts then), so a float store
++/// writes the 32 bits as they are. Needs the textures' twins on ([`textures_on`]). Read once
++/// and said; runtime only.
++pub(crate) fn unordered_on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    textures_on()
++        && *ON.get_or_init(|| {
++            let on = pure::parse_unordered(std::env::var("LARP_F7_FLOAT_TWINS_UAV").ok().as_deref()).unwrap_or_else(|why| {
++                tracing::warn!("float twins (LARP_F7_FLOAT_TWINS_UAV): {why}; off");
++                false
++            });
++            if on {
++                tracing::info!("{}", pure::UNORDERED_LINE);
++            }
++            on
++        })
++}
++
++/// F7 (f7.52, `LARP_F7_PROGRAM_INFO`'s programs): once per program and table, each place
++/// the program reads there: its kind, the class its typed accesses declare, the format bound
++/// and whether a float twin was shown (and why not). `place` gives a place's view by its
++/// entry; `twinned`, the entries shown a float twin in this bind.
++pub(crate) fn bind_report(
++    program: impl FnOnce() -> String,
++    key: (usize, u8),
++    places: &[(u32, larp_shader::ResourceType, u8)],
++    floats: &[u32],
++    twinned: &[u32],
++    mut place: impl FnMut(u32) -> Option<View>,
++) {
++    static NAMED: OnceLock<Vec<String>> = OnceLock::new();
++    let named = NAMED.get_or_init(|| crate::f7programs::bind_va_named().0.iter().map(|h| format!("{h:016x}")).collect());
++    if named.is_empty() {
++        return;
++    }
++    static SEEN: std::sync::Mutex<Vec<(usize, u8)>> = std::sync::Mutex::new(Vec::new());
++    {
++        let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        if seen.contains(&key) || seen.len() >= 4096 {
++            return;
++        }
++        seen.push(key);
++    }
++    let program = program();
++    if !named.contains(&program) {
++        return;
++    }
++    let mode = mode();
++    let lever = crate::f7phases::on(crate::f7phases::Lever::Twins);
++    let texts: Vec<String> = places
++        .iter()
++        .map(|&(dword, kind, class)| {
++            let k = dword / 8;
++            let view = place(k);
++            let (format, buffer, unordered, typed) = match &view {
++                Some(View::Shader(_, Some(d))) => (d[0], d[1] == 1, false, true),
++                Some(View::Unordered(_, _, Some(d))) => (d[0], d[1] == 1, true, true),
++                Some(View::Placed(u, r, d)) => (if d[0] != 0 { d[0] } else { r[8] }, r[0] == 1 && d[1] == 1, *u, true),
++                _ => (0, false, matches!(kind, larp_shader::ResourceType::Uav), false),
++            };
++            let shown = twinned.contains(&k);
++            let state = pure::PlaceState {
++                float_place: floats.iter().any(|d| d / 8 == k),
++                mode,
++                lever,
++                typed,
++                buffer,
++                unordered,
++                format,
++                textures: textures_on(),
++                unordered_twins: unordered_on(),
++            };
++            pure::place_text(dword, kind_text(kind), class, view.as_ref().map(view_kind), &state, shown)
++        })
++        .collect();
++    tracing::info!("{}", pure::bind_report_line(&program, key.1, &texts));
++}
++
++fn kind_text(kind: larp_shader::ResourceType) -> &'static str {
++    match kind {
++        larp_shader::ResourceType::Srv => "read",
++        larp_shader::ResourceType::Uav => "write",
++        larp_shader::ResourceType::Cbv => "constants",
++        larp_shader::ResourceType::Sampler => "sampler",
++        larp_shader::ResourceType::Other(_) => "other",
++    }
++}
++
++fn view_kind(view: &View) -> &'static str {
++    match view {
++        View::Shader(..) => "shader view",
++        View::Unordered(..) => "unordered view",
++        View::Placed(false, ..) => "placed shader view",
++        View::Placed(true, ..) => "placed unordered view",
++        View::Constant(..) => "constant view",
++        _ => "other view",
++    }
++}
++
+ /// A float twin found no single slot free: the title's entry was kept.
+ pub(crate) fn no_slot() {
+     COUNTS[NO_SLOT].fetch_add(1, Relaxed);
+@@ -130,8 +231,9 @@ pub(crate) fn looked(view: Option<&View>, held: &mut bool) -> Option<View> {
+     let format = desc[0];
+     let twin = if buffer { twin_format(format)? } else { texture_twin(format).or_else(|| twin_format(format))? };
+     // A texture's unordered view is made in the texture's own format
+-    // (`descriptor::host`'s unordered path takes no casts): no twin there.
+-    if !buffer && (!textures_on() || unordered) {
++    // (`descriptor::host`'s unordered path takes no casts): no twin there,
++    // unless `LARP_F7_FLOAT_TWINS_UAV=1` (f7.52, [`unordered_on`]).
++    if !buffer && (!textures_on() || unordered && !unordered_on()) {
+         COUNTS[UNTWINNED].fetch_add(1, Relaxed);
+         return None;
+     }
+diff --git a/crates/larp-gpu/src/f7twins/pure.rs b/crates/larp-gpu/src/f7twins/pure.rs
+index d3d5c95..735c453 100644
+--- a/crates/larp-gpu/src/f7twins/pure.rs
++++ b/crates/larp-gpu/src/f7twins/pure.rs
+@@ -222,6 +222,105 @@ pub(crate) fn minute_line(counts: [u64; 5], lever_on: bool) -> String {
+     )
+ }
+ 
++/// F7 (f7.52): reads `LARP_F7_FLOAT_TWINS_UAV`: unset, empty or `0` off, `1` on.
++pub(crate) fn parse_unordered(value: Option<&str>) -> Result<bool, String> {
++    match value.map(str::trim) {
++        None | Some("" | "0") => Ok(false),
++        Some("1") => Ok(true),
++        Some(other) => Err(format!("{other:?} is not 0 or 1")),
++    }
++}
++
++/// F7 (f7.52): said once when the unordered twins are on.
++pub(crate) const UNORDERED_LINE: &str = "float twins (LARP_F7_FLOAT_TWINS_UAV=1, f7.52): a texture's unordered view at a \
++     place declared float is shown its float twin too, made in the castable float format, so a float store writes the 32 \
++     bits as they are (before: the view in the texture's own integer format, and the store converted)";
++
++/// F7 (f7.52 bind report): what decides a place's twin.
++#[derive(Clone, Copy, Debug)]
++pub(crate) struct PlaceState {
++    /// The program declares float at the place (the table plan's float places).
++    pub(crate) float_place: bool,
++    pub(crate) mode: Mode,
++    /// The phase's `twins` lever.
++    pub(crate) lever: bool,
++    /// The view is a typed one with a description (not raw, structured, null or the resource's own).
++    pub(crate) typed: bool,
++    pub(crate) buffer: bool,
++    pub(crate) unordered: bool,
++    /// The bound view's format (DXGI number; 0: the resource's own).
++    pub(crate) format: u32,
++    pub(crate) textures: bool,
++    pub(crate) unordered_twins: bool,
++}
++
++/// Why a place was shown no twin, or `None` when nothing in `s` refuses one (then the
++/// narrow lever held it back, or no single slot was free).
++pub(crate) fn no_twin_why(s: &PlaceState) -> Option<&'static str> {
++    Some(if !s.float_place {
++        "not a float place"
++    } else if s.mode == Mode::Off {
++        "twins off"
++    } else if !s.lever {
++        "the phase's twins lever is off"
++    } else if !s.typed {
++        "no typed description"
++    } else if twin_format(s.format).is_none() && (s.buffer || texture_twin(s.format, s.mode).is_none()) {
++        "its format has no twin"
++    } else if !s.buffer && !s.textures {
++        "textures not twinned"
++    } else if !s.buffer && s.unordered && !s.unordered_twins {
++        "an unordered texture view keeps its own format: the store converts (LARP_F7_FLOAT_TWINS_UAV=1 twins it)"
++    } else {
++        return None;
++    })
++}
++
++/// One place of the bind report: `r<slot>+<dword>` is left to the line; here the dword, the
++/// kind, the declared class bits, the bound view and the twin.
++pub(crate) fn place_text(dword: u32, kind: &str, class: u8, view: Option<&str>, s: &PlaceState, shown: bool) -> String {
++    let declared = match class & 7 {
++        0 => "no typed access".to_owned(),
++        c => {
++            let mut parts = Vec::new();
++            if c & 1 != 0 {
++                parts.push("float");
++            }
++            if c & 2 != 0 {
++                parts.push("uint");
++            }
++            if c & 4 != 0 {
++                parts.push("sint");
++            }
++            format!("declared {}", parts.join("+"))
++        }
++    };
++    let bound = match view {
++        None => "nothing bound".to_owned(),
++        Some(v) if s.format == 0 => format!("{v}, its resource's format"),
++        Some(v) => format!("{v}, format {}", s.format),
++    };
++    let twin = if shown {
++        let to = if s.buffer { twin_format(s.format) } else { texture_twin(s.format, s.mode).or_else(|| twin_format(s.format)) };
++        format!("twin {} shown", to.unwrap_or(0))
++    } else {
++        match no_twin_why(s) {
++            Some(why) => format!("no twin: {why}"),
++            None => "no twin: held back (narrow lever or no free slot)".to_owned(),
++        }
++    };
++    format!("+{dword} {kind}, {declared}, {bound}, {twin}")
++}
++
++/// The bind report's line for one program's table at root slot `slot`.
++pub(crate) fn bind_report_line(program: &str, slot: u8, places: &[String]) -> String {
++    format!(
++        "float twins at {program} (LARP_F7_PROGRAM_INFO, f7.52): table r{slot}, {} places: {}",
++        places.len(),
++        if places.is_empty() { "none".to_owned() } else { places.join("; ") }
++    )
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -307,4 +406,40 @@ mod tests {
+         assert!(failed_line("read 3").contains("OFF for this run"));
+         assert!(minute_line([5, 2, 1, 1, 0], false).ends_with("off (this phase)"));
+     }
++    #[test]
++    fn f752_bind_report_says_each_place() {
++        assert_eq!(parse_unordered(None), Ok(false));
++        assert_eq!(parse_unordered(Some("1")), Ok(true));
++        assert!(parse_unordered(Some("yes")).is_err());
++        let on = PlaceState {
++            float_place: true,
++            mode: Mode::All,
++            lever: true,
++            typed: true,
++            buffer: false,
++            unordered: true,
++            format: 42,
++            textures: true,
++            unordered_twins: false,
++        };
++        assert!(no_twin_why(&on).unwrap().starts_with("an unordered texture view keeps its own format"));
++        assert_eq!(no_twin_why(&PlaceState { unordered_twins: true, ..on }), None);
++        assert_eq!(no_twin_why(&PlaceState { unordered: false, ..on }), None);
++        assert_eq!(no_twin_why(&PlaceState { float_place: false, ..on }), Some("not a float place"));
++        assert_eq!(no_twin_why(&PlaceState { mode: Mode::Off, ..on }), Some("twins off"));
++        assert_eq!(no_twin_why(&PlaceState { format: 10, unordered: false, ..on }), Some("its format has no twin"));
++        assert_eq!(
++            place_text(128, "write", 1, Some("unordered view"), &on, false),
++            "+128 write, declared float, unordered view, format 42, no twin: an unordered texture view keeps its own \
++             format: the store converts (LARP_F7_FLOAT_TWINS_UAV=1 twins it)"
++        );
++        assert_eq!(
++            place_text(48, "read", 1, Some("shader view"), &PlaceState { unordered: false, ..on }, true),
++            "+48 read, declared float, shader view, format 42, twin 41 shown"
++        );
++        assert_eq!(
++            bind_report_line("0000000000000001", 1, &["a".into(), "b".into()]),
++            "float twins at 0000000000000001 (LARP_F7_PROGRAM_INFO, f7.52): table r1, 2 places: a; b"
++        );
++    }
+ }
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index f50ee20..f9af70e 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -328,6 +328,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_RECORD_WRITERS",
+     "LARP_F7_E5_CAST_PROBE",
+     "LARP_F7_E5_COPY",
++    // F7 (f7.52): a counting pass recorded after a named program's dispatch, read back and said;
++    // nothing the title draws changes.
++    "LARP_F7_RESOLVE_AT",
++    "LARP_F7_FLOAT_TWINS_UAV",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -921,6 +925,9 @@ mod tests {
+             "LARP_F7_PIPELINE_LIST", "LARP_F7_PIPELINE_LIST_DIR", "LARP_F7_PROGRAM_LIST", "LARP_F7_PROGRAM_LIST_DIR",
+             // F7 (f7.46 to f7.50): probes, clears, marker fills, read-backs, castable textures.
+             "LARP_F7_FORMAT_PROBE", "LARP_F7_CLEAR_AT", "LARP_F7_PROGRAM_RECORDS", "LARP_F7_MARK_AT", "LARP_F7_RECORD_WRITERS", "LARP_F7_E5_CAST_PROBE", "LARP_F7_E5_COPY",
++            // F7 (f7.52): a counting pass after a named dispatch, log lines only.
++            "LARP_F7_RESOLVE_AT",
++            "LARP_F7_FLOAT_TWINS_UAV",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+
