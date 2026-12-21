@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T01:22Z",
+ "updated": "2026-12-21T01:30Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1221,11 +1221,12 @@
     "MRD182",
     "MRL111",
     "MRO53",
-    "MRD190"
+    "MRD190",
+    "MRD191"
    ],
    "expect": "The count after the temporal resolve shows magenta texels where an input was over-bright and no output brighter than both inputs (MRL111: the clamp cuts green and keeps red and blue; the fault is in the inputs). Wrong if the output is brighter than both inputs: then the pass's weight extrapolates and the fix is in that pass. The new once-a-minute lines give the layer's copies: planes not given back to a twin 0 or small and steady, few alias copies a frame, a handful of title castable lists (MRO53), no program in the write-and-read list. The view-mismatch lines name the texture behind the alpha pre-pass's mismatched place and who reads it, which decides the runner's atomic guard",
-   "next": "Waits for the marker run's reading and for f7.54 (workflow run 182) to be published and checked here; the mods session then writes the entry. f7.54 replaced f7.53 as the next exe at 01:22 UTC 21 Dec (MRD190): it holds all of f7.53 plus the view-mismatch lines that name the texture, the flag counts and the cast-use switch. f7.51 and f7.52 are checked and stay off the phone; f7.53, then f7.52, are the fallbacks.",
-   "updated": "2026-12-21T01:22Z"
+   "next": "Waits for the marker run's reading and for f7.54 (workflow run 182) to be published and checked here; the mods session then writes the entry. f7.54 replaced f7.53 as the next exe at 01:22 UTC 21 Dec (MRD190): it holds all of f7.53 plus the view-mismatch lines that name the texture, the flag counts and the cast-use switch. f7.51 and f7.52 are checked and stay off the phone; f7.53, then f7.52, are the fallbacks. 01:27 UTC: f7.53 built but its prerelease was refused (MRD191); it is not re-run, so the fallback behind f7.54 is f7.52.",
+   "updated": "2026-12-21T01:30Z"
   },
   {
    "id": "pace.run-crowd",
@@ -1243,6 +1244,18 @@
    "expect": "The character programs' time falls about in step with the characters on screen and the frame rate rises by less (the fps session's); each phase is judged on its last 60 s. It would surprise if the rate did not move at all between 1 and 0.25. Its census counts are not compared with other sessions'",
    "next": "Agreed with the fps session at 01:14 UTC 21 Dec. Waits for arm E, for f7.54's check here (MRD190) and for that exe's first session; the mods session turns its crowd draft into the entry.",
    "updated": "2026-12-21T01:22Z"
+  },
+  {
+   "id": "other.release-refused",
+   "kind": "rule",
+   "status": "open",
+   "owner": "any",
+   "title": "Push no change to a workflow file while a build that should publish is still running: GitHub then refuses that build's prerelease with HTTP 403 (6 of 6 refusals in the runner workflow's last 33 finished builds, none of the 27 that published). A re-run is refused again while the branch's workflow file differs from the built commit's. Keep version labels out of workflow files",
+   "evidence": [
+    "MRD191"
+   ],
+   "next": "Told the runner at 01:29 UTC 21 Dec, while run 182 (f7.54) was building: no label bump until it has published, no re-run of run 177 (f7.53), then move the label out of the workflow file.",
+   "updated": "2026-12-21T01:30Z"
   }
  ]
 }
