@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T10:29Z",
+ "updated": "2026-12-22T10:52Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2424,11 +2424,11 @@
   {
    "id": "speckle.fix-try-13",
    "kind": "run",
-   "status": "ready",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
    "title": "Fix try 13: fix try 12 plus present mode mailbox and the reflection filters weighted by largest channel, on runner f7.64 and Turnip F7pvt2",
-   "next": "Run once more with the four filter files in the shader-replace folder: the run of 10:18 UTC had mailbox on but not the files (usable=95, 97 expected). Same list, runner and driver",
+   "next": "Ran with the four files on 22 Dec, 10:39 UTC: both filters replaced, dots stay, the filters' output picture as bad as before. Next try waits for MRO85",
    "evidence": [
     "MRD343",
     "MRD344",
@@ -2441,10 +2441,28 @@
     "MRL151",
     "MRD350",
     "MRD351",
-    "MRD352"
+    "MRD352",
+    "MRD355",
+    "MRL154"
    ],
    "expect": "No old pictures, about three in five; fewer or paler dots, about one in three; wrong shapes as before",
-   "updated": "2026-12-22T10:29Z"
+   "updated": "2026-12-22T10:52Z"
+  },
+  {
+   "id": "speckle.refl-unwritten",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "order": 1,
+   "title": "The runaway red and blue sit in parts of the reflection filters' output picture that the two filters do not write in that frame: a third writer, or places left from before and read as valid",
+   "next": "Runner: list every program that writes that picture and whether anything clears it. Pace: does the 0.2 hold act before or after the first scale word",
+   "evidence": [
+    "MRD355",
+    "MRL154",
+    "MRO85"
+   ],
+   "expect": "A third writer for mirror-smooth tiles, about one in two; never-written places read anyway, about one in three",
+   "updated": "2026-12-22T10:52Z"
   }
  ]
 }
