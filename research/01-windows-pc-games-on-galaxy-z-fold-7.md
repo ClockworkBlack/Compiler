@@ -73,7 +73,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
   - Take-Two called the "bring your own files" disclaimer "intentionally misleading," because installed Xbox games stay encrypted and only the leaked files could be used.
   - Don't touch these projects. They depend entirely on stolen files.
 - **Cloud and remote options:**
-  - **Xbox Cloud Gaming** carries GTA VI from launch (the stream uses Xbox Series S graphics settings), but Rockstar and Xbox limit it to **Xbox One and Xbox Series X|S consoles**. Phones and PC browsers are excluded.
+  - **Xbox Cloud Gaming** carries GTA VI from launch (the stream uses Xbox Series S graphics settings), at launch only on **Xbox One and Xbox Series X|S consoles**. By 8 Dec Samsung TVs from after 2021 were added; phones are not confirmed either way (read 22 Dec).
   - Rockstar confirmed **Remote Play on both PlayStation and Xbox**. That's the legitimate way to play on a Fold 7, from a console you own on your home network.
   - One secondary guide (cloudloadout.com) says PS Plus Premium streaming works for GTA VI on PS5 and PlayStation Portal only. This could not be confirmed with Sony, and either way it doesn't include Android phones.
 
