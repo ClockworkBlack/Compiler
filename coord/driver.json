@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T18:35Z",
+ "updated": "2026-12-22T19:44Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -834,11 +834,14 @@
     "MRO59",
     "MRD210",
     "MRD376",
-    "MRD377"
+    "MRD377",
+    "MRD383",
+    "MRL162",
+    "MRD386"
    ],
    "expect": "A program-info line for 67e181d3a101bd72, or none, settles whether the title ever dispatches it: its pipeline was made (its container is among the saved programs) and nothing in the runner stops it, so most likely the title never runs it with global illumination and reflections on low, or it is too cheap to show (MRD201). If it never runs, the reflection rays' miss shading (06bb6e728c7c99bf, output at r1+104) samples cube maps nothing relights; the stand-in's reflection fill replaces that light. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
-   "next": "22 Dec, 18:24 UTC: the owner asked, through the pace session, for the value ranges and last writer of the three cube maps the probes' miss shading samples. The census on f7.68 reads only plain 2D views, so fix try 18 gives their kind, size, format and flags by the info line of b48d48f8304e5bd3, and their light after the inject pass by the atlas's level 0; the runner confirms f7.68 skips every view that is not plain 2D and plans cube-face looks at named places in f7.70, each face counted as one texture. Behind speckle.atlas-levels",
-   "updated": "2026-12-22T18:25Z"
+   "next": "22 Dec, 19:27 UTC: weaker. Old bytes in a cube of the packed colour format would spoil green as often as red and blue, and green is spared at 21 of 22 looks (MRL162 (c)). None of the 39 capture programs is named in the last two logs, which is weak evidence. Kept as a lead for a wrong but bounded light, behind speckle.fix-try-20",
+   "updated": "2026-12-22T19:44Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -2577,73 +2580,115 @@
   {
    "id": "speckle.final-gather",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "confirmed",
    "owner": "any",
    "order": 1,
    "title": "The runaway colours are the final gathers' specular light: it comes from the probe light atlas, is already wrong at the first world frame, and nothing bounds it on its way into the lighting history",
-   "next": "Narrowed to the atlas's upper levels: speckle.atlas-levels. Fix try 18's log shows the views of 17e736204a05a105 and the atlas's level 0",
+   "next": "The atlas's level 0 is bad at 20 of 22 looks from the first world frame on, and the gather only passes it on (MRD382). The source is one step earlier: speckle.fix-try-20",
    "evidence": [
     "MRD375",
     "MRD376",
     "MRL159",
     "MRO89",
     "MRD380",
-    "MRL161"
+    "MRD382",
+    "MRL162"
    ],
    "expect": "The atlas holds the red-only light: either the title's own bytes where a skipped pass never wrote, or tiles and mips no pass writes on the phone. Wrong if the atlas is clean and the gather's output is not: then the gather's translation makes it, and the builds from the exe's own tree replace it",
-   "updated": "2026-12-22T18:20Z"
+   "updated": "2026-12-22T19:44Z"
   },
   {
    "id": "speckle.irradiance-gather",
    "kind": "fix",
-   "status": "lead",
+   "status": "out",
    "owner": "owner",
    "order": 1,
    "title": "Take out the leftover skip of the irradiance cache's gather b58eb3ca6ee46427 (LARP_SKIP_PIPELINES, set on 19 Dec): while it is skipped its readers get the title's own bytes at that address, not zeros. Settings only; it runs in its no-ray form today",
-   "next": "Weakened by the atlas lead (MRL161). It is fix try 19, only after the gate alone has run; LARP_F7_COMPUTE_WAIT_MS=60000 is its guard",
+   "next": "Out for the dots: the skipped gather belongs to a probe family the reflection rays do not read (MRD383 (2), MRL162). Fix try 19 is not worth a run. Taking the skip out is clean-up for later",
    "evidence": [
     "MRD141",
     "MRD142",
     "MRD375",
     "MRD376",
     "MRL160",
-    "MRL161"
+    "MRD383",
+    "MRL162"
    ],
    "expect": "The gather's specular output r1+88 comes clean at the first world frame, about one chance in three; a stop of a few seconds when the world starts. Wrong if r1+88 stays as bad: then the skip is not the source and stays out only if nothing else gets worse",
-   "updated": "2026-12-22T18:20Z"
+   "updated": "2026-12-22T19:27Z"
   },
   {
    "id": "speckle.fix-try-18",
    "kind": "run",
-   "status": "ready",
+   "status": "confirmed",
    "owner": "owner",
    "order": 1,
    "title": "Fix try 18: the lighting-history program refuses out-of-range specular and translucent light where it comes in (two files in Download/F7/shader-replace, 16 times white or 256 raw), on runner f7.68, no new build. Fix try 19 is the same with the irradiance cache's gather running again",
-   "next": "Handed to the owner on 22 Dec, 18:21 UTC: the list of 39 runs (SHA-256 153b5818) and the shader zip (MRD381). Waits for the run; fix try 19 only after it",
+   "next": "Ran 22 Dec, 18:34 UTC: no texel over the limit in the reflections or, after the first world frame, in the lit scene (try 17: 14 of 15 looks); the best picture so far. The gate stays in every later try. Left: small coloured patches and a faint tint, followed in speckle.fix-try-20",
    "evidence": [
     "MRL159",
     "MRD379",
     "MRD381",
-    "MRO88"
+    "MRO88",
+    "MRD382"
    ],
    "expect": "The resolve's output r1+192 and the material passes' input r0+456 hold nothing over 256 from the first world frame; dots and blotches gone from reflections, hair gloss and shiny metal. Wrong if dots stay while those are clean, or reflections go dark broadly",
-   "updated": "2026-12-22T18:21Z"
+   "updated": "2026-12-22T19:44Z"
+  },
+  {
+   "id": "speckle.fix-try-20",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 1,
+   "title": "Fix try 20: every probe ray's colour is checked before it enters the light atlas (6bb493a39685ddcc puts green's value in place of a red or blue that ran away or was wiped out); the glass stage of the probes' miss shading (b48d48f8304e5bd3) is off; the gate of fix try 18 stays. Runner f7.68, no new build",
+   "next": "With the owner since 22 Dec, 19:42 UTC: shader-replace-try20.zip (SHA-256 2e8b1330…) for Download/F7 and the run list 7c68c69c…, entry `fix20-rays` first (MRD387). Then read: the atlas and the light sums, the first probe family's four pictures (the first suspect for the source), the video",
+   "evidence": [
+    "MRL162",
+    "MRD382",
+    "MRD383",
+    "MRD384",
+    "MRO91",
+    "MRD385",
+    "MRD386",
+    "MRD387"
+   ],
+   "expect": "The light atlas and the diffuse light sums hold plausible colours at every look; no coloured patches on the window frame, no dots in the hair, about three in four. Wrong if the atlas is clean and the patches stay, or if the spatial filter's input still runs away",
+   "updated": "2026-12-22T19:44Z"
+  },
+  {
+   "id": "speckle.sea-below",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "any",
+   "title": "With every ray missing, the lower half of each light probe is lit as the sea, indoors too, which would tint hair, skin and walls from below by bounded values no limit catches",
+   "next": "The gpu session's design came 22 Dec, 19:22 UTC: rays of probes above water leave out the sea's own colour, one line in the miss shading, format check passed, not run (MRL163). Kept for fix try 21; a run only if a tint stays after fix try 20",
+   "evidence": [
+    "MRD383",
+    "MRL163",
+    "MRO92",
+    "MRD384"
+   ],
+   "expect": "With a neutral ground the light sums from below lose their blue and green share indoors, with no change over open water. Wrong if the tint left after fix try 20 is even in all directions",
+   "updated": "2026-12-22T19:44Z"
   },
   {
    "id": "speckle.atlas-levels",
    "kind": "fix",
-   "status": "open",
+   "status": "out",
    "owner": "runner",
    "order": 1,
    "title": "The probe light atlas's mip levels 1 to 3 never reach the gathers' view on the phone: a writer placed at a level's own address is not copied, and the level keeps the bytes of the texture that had its memory before. Runner f7.70: LARP_F7_ALIAS_LEVELS=placed fills each level from the texture placed there, LARP_F7_PLACED_CLEAR=1 clears a placed piece when it is taken",
-   "next": "22 Dec, 18:35 UTC: f7.70 is written (runner patch 0137; the setting is LARP_F7_ALIAS_LEVELS=placed,zero, and a log line per multi-level view is always on), but its build failed before compiling: the recipe fetches two commits of the upstream Vodka repository, which no longer answers (the runner session's report, not checked here). No runner can be built until that base is hosted again; the runner session asks the owner where. Fix try 18 on f7.68 is not affected. Census looks at levels and cube faces move to f7.71",
+   "next": "Out: the atlas is one texture with four levels and its level 0 is itself bad at the first world frame (MRD382 (4)). Runner f7.70 keeps its patch, but the hosting of its base is not urgent for the colours",
    "evidence": [
     "MRD380",
     "MRL161",
-    "MRO90"
+    "MRO90",
+    "MRD382",
+    "MRL162"
    ],
    "expect": "The gather's specular output r1+88 clean from the first world frame, about two chances in three. Wrong if the atlas's level 0 is itself bad, or if r1+88 stays bad with every level filled and cleared",
-   "updated": "2026-12-22T18:35Z"
+   "updated": "2026-12-22T19:27Z"
   }
  ]
 }
