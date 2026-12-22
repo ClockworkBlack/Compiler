@@ -735,6 +735,8 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **What it does (runner only, no translation change, so no warm-up).**
 - **`LARP_F7_MESH_CLEAR_REST`** (on by default; 0 as in f7.60; it rides on `LARP_F7_MESH_UNWRITTEN`): f7.59's preset pass also sets every vertex word other than the position marker to 0, and marks every per-primitive word. After the program, f7.59's check pass sets the still-marked record words of each drawn primitive to 0. So a word the program does not write reads 0, a neutral default, and nothing more is culled. The translator's own clear of the same records (`LARP_MESH_EMU_CLEAR`) is part of the translation and needs a warm-up; this one does not.
 - The f7.59 count line gains: how many drawn primitives with a per-primitive record held a word their program did not write, of how many, and the three programs with the most.
+- The count line's skipped items (no position, fused index, immediate draws) now say that their records are not cleared either.
+- At info level, once per frame-rate line, the two lines that split the relay's waits for the card by what they settled for (a synchronous submission or present, a memory value, title memory changed or read, a step of ours, lists in the air, a fence wait), until now at debug only: they show what the serial world frame waits on.
 
 **Cost.** The preset now writes the whole slice instead of one word per vertex, so the stand-in's writes about double. Expect a few percent to perhaps 15 % more stand-in GPU time; the frame times will show it.
 

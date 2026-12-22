@@ -1,16 +1,17 @@
-From 44c222b8d4a1b348002cea08a9196b3dfcf5482e Mon Sep 17 00:00:00 2001
+From c5446ebe9eda35021ad53c0db2b6cb5ee6faf49e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Tue, 22 Dec 2026 08:21:26 +0000
+Date: Tue, 22 Dec 2026 08:23:55 +0000
 Subject: [PATCH] f7.61: the mesh stand-in's words its program does not write
  read 0, not an earlier draw's (LARP_F7_MESH_CLEAR_REST)
 
 ---
  crates/larp-gpu/src/f7meshunwritten.rs      |  32 +++-
- crates/larp-gpu/src/f7meshunwritten/pure.rs | 168 +++++++++++++++++---
+ crates/larp-gpu/src/f7meshunwritten/pure.rs | 169 +++++++++++++++++---
+ crates/larp-gpu/src/host.rs                 |   6 +-
  crates/larp-gpu/src/mesh_emu.rs             |  23 ++-
  crates/larp-gpu/src/pipeline/host.rs        |  12 +-
  crates/larp-gpu/src/pipeline/manifest.rs    |   2 +
- 5 files changed, 211 insertions(+), 26 deletions(-)
+ 6 files changed, 216 insertions(+), 28 deletions(-)
 
 diff --git a/crates/larp-gpu/src/f7meshunwritten.rs b/crates/larp-gpu/src/f7meshunwritten.rs
 index 9f07c5c..ba4a14a 100644
@@ -84,7 +85,7 @@ index 9f07c5c..ba4a14a 100644
  }
  
 diff --git a/crates/larp-gpu/src/f7meshunwritten/pure.rs b/crates/larp-gpu/src/f7meshunwritten/pure.rs
-index 05304ae..a8e4e45 100644
+index 05304ae..8dd3787 100644
 --- a/crates/larp-gpu/src/f7meshunwritten/pure.rs
 +++ b/crates/larp-gpu/src/f7meshunwritten/pure.rs
 @@ -16,9 +16,15 @@ pub(crate) const SLOTS: usize = 2048;
@@ -302,7 +303,7 @@ index 05304ae..a8e4e45 100644
  }
  
  /// The CPU's counts of batched items since the last line.
-@@ -184,15 +271,29 @@ pub(crate) struct Items {
+@@ -184,15 +271,30 @@ pub(crate) struct Items {
  
  /// The line, said at most every [`READ_SECS`]: `name(slot)` gives a program slot's hash.
  pub(crate) fn line(g: &Gained, items: &Items, name: impl Fn(usize) -> String) -> String {
@@ -332,11 +333,12 @@ index 05304ae..a8e4e45 100644
          "mesh stand-in: unwritten vertices (LARP_F7_MESH_UNWRITTEN): {} primitives named a vertex their program did \
           not write and were dropped, of {} live primitives checked; most dropped by program: {}; {} items guarded; \
 -         skipped: no position {}, fused index {}; immediate draws not guarded: {} (since the last line)",
-+         skipped: no position {}, fused index {}; immediate draws not guarded: {}{} (since the last line)",
++         skipped (neither guarded nor their records cleared): no position {}, fused index {}; immediate draws not guarded \
++         or cleared: {}{} (since the last line)",
          g.dropped,
          g.dropped + g.kept,
          top,
-@@ -200,9 +301,16 @@ pub(crate) fn line(g: &Gained, items: &Items, name: impl Fn(usize) -> String) ->
+@@ -200,9 +302,16 @@ pub(crate) fn line(g: &Gained, items: &Items, name: impl Fn(usize) -> String) ->
          items.no_position,
          items.fused,
          items.immediate,
@@ -353,7 +355,7 @@ index 05304ae..a8e4e45 100644
  #[cfg(test)]
  mod tests {
      use super::*;
-@@ -243,7 +351,9 @@ mod tests {
+@@ -243,7 +352,9 @@ mod tests {
      fn f759_unwritten_programs_carry_the_marker() {
          let hex = format!("0x{MARK:08X}u");
          assert!(PRESET_SOURCE.contains(&hex));
@@ -364,7 +366,7 @@ index 05304ae..a8e4e45 100644
          assert!(CHECK_SOURCE.contains(&format!("({PROGRAM_WORD}u + program) * 4u")));
      }
  
-@@ -268,6 +378,28 @@ mod tests {
+@@ -268,6 +379,28 @@ mod tests {
          assert!(text.contains("of 25 live primitives checked"));
          assert!(text.contains("p9 9, p3 2, p7 2"));
          assert!(text.contains("no position 1, fused index 0"));
@@ -394,6 +396,30 @@ index 05304ae..a8e4e45 100644
 +        assert!(g.top.is_empty());
      }
  }
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index f6eef21..9cae6bc 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -7509,7 +7509,9 @@ fn late_line(frames: f64) {
+         return;
+     }
+     let s: Vec<f64> = LATE_STATS.iter().map(|s| s.swap(0, Ordering::Relaxed) as f64 / frames).collect();
+-    tracing::debug!(
++    // F7 (f7.61): at info, once per frame-rate line, as is the split of the wait below: what the
++    // relay's waits for the card are for, in a run logged at info.
++    tracing::info!(
+         "submissions sent ahead per frame: {:.1} in {:.1} settles, {:.1} ms waiting for the card in them; \
+          settled for: a synchronous submission or present {:.1}, a wait for a memory value {:.1}, \
+          title memory changed under shader writes {:.1}, title memory read {:.1} (by a buffer copy {:.1}, a fill of upload memory {:.1}, \
+@@ -7549,7 +7551,7 @@ fn late_line(frames: f64) {
+     }
+     {
+         let w: Vec<f64> = LATE_WAITED.iter().map(|w| w.swap(0, Ordering::Relaxed) as f64 / 1000.0 / frames).collect();
+-        tracing::debug!(
++        tracing::info!(
+             "of the waiting for the card in settles, per frame, by what settled: a synchronous submission or present {:.1} ms, \
+              a wait for a memory value {:.1}, title memory changed under shader writes {:.1}, \
+              title memory read {:.1}, a step of ours {:.1}, lists in the air {:.1}, a blocking fence wait {:.1}",
 diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
 index a6aac5f..493e72a 100644
 --- a/crates/larp-gpu/src/mesh_emu.rs
