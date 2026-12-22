@@ -1,4 +1,4 @@
-From df161079bf3df6aaa4259ffdd78abc0a19c313a9 Mon Sep 17 00:00:00 2001
+From 5b35e673f82520ea3299a8605582b8bb0a4130a1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 22 Dec 2026 17:53:00 +0000
 Subject: [PATCH] runner f7.69: LARP_F7_COMPUTE_KEEP, dropped compute programs
@@ -22,9 +22,8 @@ Subject: [PATCH] runner f7.69: LARP_F7_COMPUTE_KEEP, dropped compute programs
  crates/larp-gpu/src/mesh_emu.rs          | 16 ++++-
  crates/larp-gpu/src/pipeline/make.rs     | 85 ++++++++++++++++++++++++
  crates/larp-gpu/src/pipeline/manifest.rs |  1 +
- crates/larp-gpu/src/texture.rs           | 15 +++--
  crates/larp-loader/src/console_insn.rs   | 33 +++++++++
- 8 files changed, 166 insertions(+), 8 deletions(-)
+ 7 files changed, 157 insertions(+), 2 deletions(-)
 
 diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
 index 7f8975f..ef573ec 100644
@@ -267,57 +266,6 @@ index a651667..c526266 100644
      "LARP_F7_DISCARD_ZERO",
      // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
      "LARP_F7_MESH_LIVE",
-diff --git a/crates/larp-gpu/src/texture.rs b/crates/larp-gpu/src/texture.rs
-index 774b727..1204984 100644
---- a/crates/larp-gpu/src/texture.rs
-+++ b/crates/larp-gpu/src/texture.rs
-@@ -170,13 +170,15 @@ unsafe impl Sync for Through {}
- /// F7 (f7.68): each placed view's last source, and the changes said (the first 64 of the run).
- static SOURCES: Mutex<Option<(HashMap<usize, usize>, u32)>> = Mutex::new(None);
- 
--/// F7 (f7.68): says the source of placed view `placed` when it is not the one it had.
--fn source_said(placed: This, source: This) {
-+/// F7 (f7.68): says the source of placed view `placed` when it is not the one it had; whether
-+/// it changed (a first source is no change).
-+fn source_said(placed: This, source: This) -> bool {
-     let mut all = SOURCES.lock().unwrap_or_else(|e| e.into_inner());
-     let (all, said) = all.get_or_insert_with(|| (HashMap::new(), 0));
-     let before = all.insert(placed as usize, source as usize);
-+    let changed = before.is_some_and(|b| b != source as usize);
-     if before == Some(source as usize) || *said >= 64 {
--        return;
-+        return changed;
-     }
-     *said += 1;
-     let n = *said;
-@@ -198,6 +200,7 @@ fn source_said(placed: This, source: This) {
-         there.join(", "),
-         if crate::resource::alias_by_written() { "the one written last (LARP_F7_ALIAS_SOURCE=written)" } else { "the one made there last" }
-     );
-+    changed
- }
- 
- /// The copy plans of [`alias`], by the placed view's texture.
-@@ -328,8 +331,8 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
-             }
-         }
-     };
--    // F7 (f7.68): a change of a view's source said.
--    source_said(placed, source);
-+    // F7 (f7.68): a change of a view's source said, and copied anew from the new one.
-+    let changed = source_said(placed, source);
-     let first = list.first_use(placed as usize);
-     // Copied at the list's first use of the view and again after a write
-     // of the source in the list (its last use is then another than this
-@@ -338,7 +341,7 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
-     // (`crate::barriers`); the view's own texture is one the title does
-     // not track, in the common layout, which holds the copy's write.
-     let written = crate::resource::host_side(source).is_some_and(|(copy, _)| list.uses(source, &copy, COPY_SOURCE));
--    if !first && !written && !rebuilt {
-+    if !first && !written && !rebuilt && !changed {
-         return true;
-     }
-     crate::list::uses(list, placed, COPY_DEST);
 diff --git a/crates/larp-loader/src/console_insn.rs b/crates/larp-loader/src/console_insn.rs
 index 8de26df..ff3bbf1 100644
 --- a/crates/larp-loader/src/console_insn.rs
