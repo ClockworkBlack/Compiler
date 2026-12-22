@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T10:57Z",
+ "updated": "2026-12-22T10:59Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -433,8 +433,8 @@
     "PMD49"
    ],
    "expect": "With the resolve named as a colour-census point, its half-size scene input and its output (the filters' colour) both show red and blue far above green in the bad frames, the output at or above the input: a loop across frames. Wrong if the input is clean and the output red-blue (then the gain is inside the resolve: its record word or its per-channel scale), or if both are clean (then the colour enters after the filters)",
-   "updated": "2026-12-22T10:45Z",
-   "next": "Desk read done (PMD49). A census entry for the resolve can ride on the next run with the 0.2 filters (the driver's call; no picture change). A largest-channel hold at the resolve's single store is the source-side fix; built only if the driver asks, after the 0.2 filters have run, and first a desk read of which record word is the exposure"
+   "updated": "2026-12-22T10:59Z",
+   "next": "Desk read done (PMD49). The driver read the resolve further (its MRD354, MRL153): the colour multiplier is 1/1/1 in all six blocks of the 15:12 run, and the per-channel factors on the haze path are a decay, so the gain I suggested is unlikely. The candidate seed is the haze light the resolve adds, uncapped and outside the store guard. The driver decided: no source-side build now, the 0.2 filters first (PMD50: every colour sample they write passes the hold). A census entry for the resolve stays an option for a later run (the driver's call)"
   }
  ]
 }
