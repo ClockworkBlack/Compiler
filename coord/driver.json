@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T11:07Z",
+ "updated": "2026-12-22T11:34Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2455,51 +2455,57 @@
    "owner": "runner",
    "order": 1,
    "title": "The runaway red and blue sit in parts of the reflection filters' output picture that the two filters do not write in that frame: a third writer, or places left from before and read as valid",
-   "next": "Fix try 14 tests the shared-memory reading; if dots stay, the clear of the picture before its first writer is the next try",
+   "next": "Runner: did the clear act every frame, did ALIAS_OWN act, when does the census read. Pace session: can the filters store infinite or not-a-number results; a pack with finite-only stores",
    "evidence": [
     "MRD355",
     "MRL154",
     "MRO85",
-    "MRD357"
+    "MRD357",
+    "MRD364",
+    "MRL155"
    ],
    "expect": "A third writer for mirror-smooth tiles, about one in two; never-written places read anyway, about one in three",
-   "updated": "2026-12-22T10:55Z"
+   "updated": "2026-12-22T11:34Z"
   },
   {
    "id": "speckle.fix-try-14",
    "kind": "run",
-   "status": "ready",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
    "title": "Fix try 14: fix try 13 plus memory of its own for every reflection-format picture (LARP_F7_ALIAS_OWN=26), on runner f7.64 and Turnip F7pvt2 as installed",
-   "next": "Owner: put the new list in Download/F7, pick Fix try 14, Apply, save, run cool and unplugged; send a video of about 30 s and the session folder",
+   "next": "Not a test: the log shows no sign the setting acted (asked of the runner)",
    "evidence": [
     "MRD355",
     "MRD356",
     "MRD357",
     "MRL154",
     "MRO85",
-    "MRD358"
+    "MRD358",
+    "MRD364",
+    "MRL155"
    ],
    "expect": "The coloured dots and streaks on hair, shirt and glossy metal go or thin out clearly: about two in five",
-   "updated": "2026-12-22T10:56Z"
+   "updated": "2026-12-22T11:34Z"
   },
   {
    "id": "speckle.fix-try-15",
    "kind": "run",
-   "status": "ready",
+   "status": "failed",
    "owner": "owner",
    "order": 2,
    "title": "Fix try 15: fix try 14 plus the reflection filters' output set to zero at the start of each frame (LARP_F7_CLEAR_AT), as the console's discard reads",
-   "next": "Owner: only if fix try 14 leaves dots or stale reflections, pick Fix try 15 from the same list",
+   "next": "The owner saw it look better, the census shows the same bad values; whether the clear acted every frame is asked of the runner",
    "evidence": [
     "MRD357",
     "MRD359",
     "MRD360",
-    "MRD361"
+    "MRD361",
+    "MRD364",
+    "MRL155"
    ],
    "expect": "If dots or stale reflections remain after fix try 14, they go here: about one in two; dark patches where a reflection is missing: about one in five",
-   "updated": "2026-12-22T11:02Z"
+   "updated": "2026-12-22T11:34Z"
   },
   {
    "id": "speckle.discard-zero",
