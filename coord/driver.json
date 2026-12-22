@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T21:50Z",
+ "updated": "2026-12-22T22:17Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2720,16 +2720,17 @@
    "owner": "driver",
    "order": 1,
    "title": "Runner f7.71: every slot of the runner's own view heap says whether its view holds decimals or whole numbers, so the title's fixed table places are read right (LARP_F7_SLOT_CLASS, on with the view class). It reaches the ray list, the light-cache counts, sun-shadow tiles, culling, instance packing and decals",
-   "next": "Patches 0138 and 0139 are written and type-checked; f7.71 is being built in the private repository. One replacement program is corrected beside it, as a runner fix cannot reach it (MRD393)",
+   "next": "Built and checked (MRD394): vodka-legacy.exe 32,352,256 bytes, SHA-256 2acee6d9…9236abb0. With the owner as fix try 21; its log shows whether the labels reach the ray list and the job sizes",
    "evidence": [
     "MRD388",
     "MRD389",
     "MRD391",
     "MRD393",
-    "MRL164"
+    "MRL164",
+    "MRD394"
    ],
    "expect": "Job sizes of 0 or 1 group at 5ff1c28eb25904c0, no ray word with its 13 lowest bits at 0, the count of labelled slots over 0",
-   "updated": "2026-12-22T21:50Z"
+   "updated": "2026-12-22T22:17Z"
   },
   {
    "id": "speckle.fix-try-21",
@@ -2738,15 +2739,16 @@
    "owner": "owner",
    "order": 1,
    "title": "Fix try 21: runner f7.71 with shader-replace-21 (the corrected tile sorter and fix try 18's gate), fix try 20's settings, neither of its colour guards",
-   "next": "Waits for the build and its check; the entry fix21-labels is drafted by the run-sheet session. The owner runs nothing until then",
+   "next": "With the owner since 22 Dec, 22:17 UTC: the program, shader-replace-21.zip for Download/F7 and the run list e9cfaa19…, entry fix21-labels first (MRD394). Then read: section G of the reader, the light atlas, the job sizes, the video",
    "evidence": [
     "MRL164",
     "MRO93",
     "MRO94",
-    "MRD393"
+    "MRD393",
+    "MRD394"
    ],
    "expect": "No coloured patches or dots, a steady sky tint, no flashing light; steadier sun shadows, decals and small objects. About three in four for the colours",
-   "updated": "2026-12-22T21:50Z"
+   "updated": "2026-12-22T22:17Z"
   }
  ]
 }
