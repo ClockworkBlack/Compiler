@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T11:02Z",
+ "updated": "2026-12-22T11:07Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2500,6 +2500,20 @@
    ],
    "expect": "If dots or stale reflections remain after fix try 14, they go here: about one in two; dark patches where a reflection is missing: about one in five",
    "updated": "2026-12-22T11:02Z"
+  },
+  {
+   "id": "speckle.discard-zero",
+   "kind": "build",
+   "status": "lead",
+   "owner": "runner",
+   "title": "Runner f7.66 (held, unpublished): zero a shared-memory picture the title discards into a written state, before its first writer (LARP_F7_DISCARD_ZERO=1)",
+   "next": "Publish and check only after a run shows fix try 15's clear removes the dots; then measure its clears a minute",
+   "evidence": [
+    "MRD362",
+    "MRD363"
+   ],
+   "expect": "Its per-picture lines list the filters' 853x480 picture; if not, the narrow clear stays the answer",
+   "updated": "2026-12-22T11:07Z"
   }
  ]
 }
