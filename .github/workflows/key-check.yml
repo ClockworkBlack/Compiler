@@ -1,0 +1,29 @@
+name: Key check
+
+# Temporary: says whether the read-only key for the private source is saved here, under which name, and whether it
+# opens the file the runner build reads. It prints yes, no and an HTTP status, never the key.
+
+on:
+  push:
+    branches: ["claude/jolly-einstein-iziuda"]
+    paths: [".github/workflows/key-check.yml"]
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - shell: bash
+        env:
+          KEY_TOKEN: ${{ secrets.CODEBREAKERS_TOKEN }}
+          KEY_READ: ${{ secrets.CODEBREAKERS_READ }}
+          FILE: https://api.github.com/repos/ClockworkBlack/Codebreakers/contents/source/vodka?ref=39226b65bffdce3d31312436027b0041986c31ce
+        run: |
+          for name in KEY_TOKEN KEY_READ; do
+            key="${!name}"
+            if [ -z "$key" ]; then echo "RESULT $name: not saved"; continue; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $key" "$FILE")
+            echo "RESULT $name: saved, reading the source gives HTTP $code"
+          done
