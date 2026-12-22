@@ -818,3 +818,5 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 
 **Checked here.** It type-checks for Windows; the value's form has a test.
 
+
+**Build.** Workflow run 221 published `f7-runner-vodka-legacy-0.8.5-f7.67-run221` (patches 0001–0134, from commit `2b4c3e5df3`): `vodka-legacy.exe` 32,315,904 bytes, SHA-256 `bcf27168e68c2cb465a347a39c2858b936b5bd1d9d899a327b4cd22a78e1711a`, matching `SHA256SUMS` and GitHub's digest; runtime only, no warm-up.
