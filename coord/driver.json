@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T11:01Z",
+ "updated": "2026-12-22T11:02Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2487,18 +2487,19 @@
   {
    "id": "speckle.fix-try-15",
    "kind": "run",
-   "status": "open",
+   "status": "ready",
    "owner": "owner",
    "order": 2,
    "title": "Fix try 15: fix try 14 plus the reflection filters' output set to zero at the start of each frame (LARP_F7_CLEAR_AT), as the console's discard reads",
-   "next": "The run sheet writes the entry; held until the Fix try 14 run is read",
+   "next": "Owner: only if fix try 14 leaves dots or stale reflections, pick Fix try 15 from the same list",
    "evidence": [
     "MRD357",
     "MRD359",
-    "MRD360"
+    "MRD360",
+    "MRD361"
    ],
    "expect": "If dots or stale reflections remain after fix try 14, they go here: about one in two; dark patches where a reflection is missing: about one in five",
-   "updated": "2026-12-22T11:01Z"
+   "updated": "2026-12-22T11:02Z"
   }
  ]
 }
