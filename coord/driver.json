@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T19:44Z",
+ "updated": "2026-12-22T21:50Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -256,20 +256,23 @@
   {
    "id": "speckle.vt-generators",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "confirmed",
    "owner": "runner",
-   "title": "The Primary allocator generator writes about 28 MiB (0x1C00000) plus 256 per entry of a small counter (31-1,955) into a type-2 dispatch record: an offset where the console yields a count, or a base the translation gets wrong. Its code shows which",
+   "title": "The allocators' job sizes (28 MiB plus 256 per entry on 17 and 18 Dec, 27.8 to 28.3 million groups since 19 Dec) are small counts read as 16-bit decimals from a view the program also writes",
    "evidence": [
     "MRD101",
     "MRD102",
     "MRD98",
     "MRL64",
     "MRL66",
-    "MRL67"
+    "MRL67",
+    "MRD388",
+    "MRD389",
+    "MRD391"
    ],
    "expect": "The translated code adds a base (root constant, buffer address or size) of 0x1C00000 and multiplies the counter by 256; wrong if x is computed from the counter alone (then the counter's own meaning)",
-   "updated": "2026-12-18T01:18Z",
-   "next": "Not the picture fault (WLD156); still a GPU-time cost: the 28 MiB offsets ran as 65,535 groups under the guard. f7.17's whole views and the console code (f7_sp3) show where the base comes from"
+   "updated": "2026-12-22T21:50Z",
+   "next": "Cured on 19 Dec by naming three places by hand, back the same evening when the names went out (MRD389). The lasting cure is speckle.slot-labels"
   },
   {
    "id": "speckle.run-generators",
@@ -840,8 +843,8 @@
     "MRD386"
    ],
    "expect": "A program-info line for 67e181d3a101bd72, or none, settles whether the title ever dispatches it: its pipeline was made (its container is among the saved programs) and nothing in the runner stops it, so most likely the title never runs it with global illumination and reflections on low, or it is too cheap to show (MRD201). If it never runs, the reflection rays' miss shading (06bb6e728c7c99bf, output at r1+104) samples cube maps nothing relights; the stand-in's reflection fill replaces that light. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
-   "next": "22 Dec, 19:27 UTC: weaker. Old bytes in a cube of the packed colour format would spoil green as often as red and blue, and green is spared at 21 of 22 looks (MRL162 (c)). None of the 39 capture programs is named in the last two logs, which is weak evidence. Kept as a lead for a wrong but bounded light, behind speckle.fix-try-20",
-   "updated": "2026-12-22T19:44Z"
+   "next": "22 Dec, 19:27 UTC: weaker. Old bytes in a cube of the packed colour format would spoil green as often as red and blue, and green is spared at 21 of 22 looks (MRL162 (c)). None of the 39 capture programs is named in the last two logs, which is weak evidence. Kept as a lead for a wrong but bounded light, behind speckle.fix-try-21",
+   "updated": "2026-12-22T21:50Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -2584,7 +2587,7 @@
    "owner": "any",
    "order": 1,
    "title": "The runaway colours are the final gathers' specular light: it comes from the probe light atlas, is already wrong at the first world frame, and nothing bounds it on its way into the lighting history",
-   "next": "The atlas's level 0 is bad at 20 of 22 looks from the first world frame on, and the gather only passes it on (MRD382). The source is one step earlier: speckle.fix-try-20",
+   "next": "The atlas is bad because the probes' ray list is damaged before the miss shading reads it (MRD390, MRL164): speckle.ray-list, cured by speckle.slot-labels",
    "evidence": [
     "MRD375",
     "MRD376",
@@ -2592,10 +2595,12 @@
     "MRO89",
     "MRD380",
     "MRD382",
-    "MRL162"
+    "MRL162",
+    "MRD390",
+    "MRL164"
    ],
    "expect": "The atlas holds the red-only light: either the title's own bytes where a skipped pass never wrote, or tiles and mips no pass writes on the phone. Wrong if the atlas is clean and the gather's output is not: then the gather's translation makes it, and the builds from the exe's own tree replace it",
-   "updated": "2026-12-22T19:44Z"
+   "updated": "2026-12-22T21:50Z"
   },
   {
    "id": "speckle.irradiance-gather",
@@ -2624,7 +2629,7 @@
    "owner": "owner",
    "order": 1,
    "title": "Fix try 18: the lighting-history program refuses out-of-range specular and translucent light where it comes in (two files in Download/F7/shader-replace, 16 times white or 256 raw), on runner f7.68, no new build. Fix try 19 is the same with the irradiance cache's gather running again",
-   "next": "Ran 22 Dec, 18:34 UTC: no texel over the limit in the reflections or, after the first world frame, in the lit scene (try 17: 14 of 15 looks); the best picture so far. The gate stays in every later try. Left: small coloured patches and a faint tint, followed in speckle.fix-try-20",
+   "next": "Ran 22 Dec, 18:34 UTC: no texel over the limit in the reflections or, after the first world frame, in the lit scene (try 17: 14 of 15 looks); the best picture so far. The gate stays in every later try. Left: small coloured patches and a faint tint, their cause is speckle.ray-list; the gate stays in fix try 21",
    "evidence": [
     "MRL159",
     "MRD379",
@@ -2633,16 +2638,16 @@
     "MRD382"
    ],
    "expect": "The resolve's output r1+192 and the material passes' input r0+456 hold nothing over 256 from the first world frame; dots and blotches gone from reflections, hair gloss and shiny metal. Wrong if dots stay while those are clean, or reflections go dark broadly",
-   "updated": "2026-12-22T19:44Z"
+   "updated": "2026-12-22T21:50Z"
   },
   {
    "id": "speckle.fix-try-20",
    "kind": "run",
-   "status": "ready",
+   "status": "out",
    "owner": "owner",
    "order": 1,
    "title": "Fix try 20: every probe ray's colour is checked before it enters the light atlas (6bb493a39685ddcc puts green's value in place of a red or blue that ran away or was wiped out); the glass stage of the probes' miss shading (b48d48f8304e5bd3) is off; the gate of fix try 18 stays. Runner f7.68, no new build",
-   "next": "With the owner since 22 Dec, 19:42 UTC: shader-replace-try20.zip (SHA-256 2e8b1330…) for Download/F7 and the run list 7c68c69c…, entry `fix20-rays` first (MRD387). Then read: the atlas and the light sums, the first probe family's four pictures (the first suspect for the source), the video",
+   "next": "Not needed: it rests on MRL162, which MRL164 replaces. Its two colour guards turn strongly coloured lights grey and would leave the damaged lists as they are. The owner can skip it; speckle.fix-try-21 comes instead",
    "evidence": [
     "MRL162",
     "MRD382",
@@ -2651,10 +2656,11 @@
     "MRO91",
     "MRD385",
     "MRD386",
-    "MRD387"
+    "MRD387",
+    "MRL164"
    ],
    "expect": "The light atlas and the diffuse light sums hold plausible colours at every look; no coloured patches on the window frame, no dots in the hair, about three in four. Wrong if the atlas is clean and the patches stay, or if the spatial filter's input still runs away",
-   "updated": "2026-12-22T19:44Z"
+   "updated": "2026-12-22T21:50Z"
   },
   {
    "id": "speckle.sea-below",
@@ -2662,7 +2668,7 @@
    "status": "lead",
    "owner": "any",
    "title": "With every ray missing, the lower half of each light probe is lit as the sea, indoors too, which would tint hair, skin and walls from below by bounded values no limit catches",
-   "next": "The gpu session's design came 22 Dec, 19:22 UTC: rays of probes above water leave out the sea's own colour, one line in the miss shading, format check passed, not run (MRL163). Kept for fix try 21; a run only if a tint stays after fix try 20",
+   "next": "The gpu session's design came 22 Dec, 19:22 UTC: rays of probes above water leave out the sea's own colour, one line in the miss shading, format check passed, not run (MRL163). A run only if a tint stays after fix try 21",
    "evidence": [
     "MRD383",
     "MRL163",
@@ -2670,7 +2676,7 @@
     "MRD384"
    ],
    "expect": "With a neutral ground the light sums from below lose their blue and green share indoors, with no change over open water. Wrong if the tint left after fix try 20 is even in all directions",
-   "updated": "2026-12-22T19:44Z"
+   "updated": "2026-12-22T21:50Z"
   },
   {
    "id": "speckle.atlas-levels",
@@ -2689,6 +2695,58 @@
    ],
    "expect": "The gather's specular output r1+88 clean from the first world frame, about two chances in three. Wrong if the atlas's level 0 is itself bad, or if r1+88 stays bad with every level filled and cleared",
    "updated": "2026-12-22T19:27Z"
+  },
+  {
+   "id": "speckle.ray-list",
+   "kind": "hypothesis",
+   "status": "confirmed",
+   "owner": "any",
+   "order": 1,
+   "title": "The light probes' ray list is damaged: about half its rays lose their direction and others are dropped, so probes take left-over memory as light. That is the source of the wild red and blue",
+   "next": "Proven from the 18:34 UTC run of 22 Dec: 2,954 of 2,954 damaged words are a 16-bit decimal widened, 2,422 of 2,422 whole words are those the misread would skip. That this alone makes the colours is the desk's reading; speckle.fix-try-21 shows it",
+   "evidence": [
+    "MRD388",
+    "MRD390",
+    "MRD392",
+    "MRL164"
+   ],
+   "expect": "With whole ray words the light atlas and the light sums hold plausible colours. Wrong if the words are whole and the patches stay",
+   "updated": "2026-12-22T21:50Z"
+  },
+  {
+   "id": "speckle.slot-labels",
+   "kind": "fix",
+   "status": "testing",
+   "owner": "driver",
+   "order": 1,
+   "title": "Runner f7.71: every slot of the runner's own view heap says whether its view holds decimals or whole numbers, so the title's fixed table places are read right (LARP_F7_SLOT_CLASS, on with the view class). It reaches the ray list, the light-cache counts, sun-shadow tiles, culling, instance packing and decals",
+   "next": "Patches 0138 and 0139 are written and type-checked; f7.71 is being built in the private repository. One replacement program is corrected beside it, as a runner fix cannot reach it (MRD393)",
+   "evidence": [
+    "MRD388",
+    "MRD389",
+    "MRD391",
+    "MRD393",
+    "MRL164"
+   ],
+   "expect": "Job sizes of 0 or 1 group at 5ff1c28eb25904c0, no ray word with its 13 lowest bits at 0, the count of labelled slots over 0",
+   "updated": "2026-12-22T21:50Z"
+  },
+  {
+   "id": "speckle.fix-try-21",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 1,
+   "title": "Fix try 21: runner f7.71 with shader-replace-21 (the corrected tile sorter and fix try 18's gate), fix try 20's settings, neither of its colour guards",
+   "next": "Waits for the build and its check; the entry fix21-labels is drafted by the run-sheet session. The owner runs nothing until then",
+   "evidence": [
+    "MRL164",
+    "MRO93",
+    "MRO94",
+    "MRD393"
+   ],
+   "expect": "No coloured patches or dots, a steady sky tint, no flashing light; steadier sun shadows, decals and small objects. About three in four for the colours",
+   "updated": "2026-12-22T21:50Z"
   }
  ]
 }
