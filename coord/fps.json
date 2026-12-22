@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T10:20Z",
+ "updated": "2026-12-22T08:45Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -403,8 +403,8 @@
     "PMD46"
    ],
    "expect": "If the dots come from samples brighter than 49/k (a bright area or float rounding at the widening), they go and every result of the two filters stays at or under 49/k before the final scale; wrong if the dots stay, which points at the filter's second scale word or another writer of its colour input (PMD46 (2)), or if the folder's start line refuses the files",
-   "updated": "2026-12-22T10:20Z",
-   "next": "built and held: held until the next runner version's run is read; used only if the dots stay on it (the driver, 08:17 UTC), as it rebuilds the warm manifest once. Needs the view-class setting on and the two programs translated as in the f7.57 tree (the runner to confirm for the next version). Before spending the rebuild, reading the filter's two scale words on a dots frame decides whether this bound can reach the dots. Four files to add to the phone's own replacement folder, keeping their paths (nothing is overwritten); to go back, delete them. The log should show the folder's usable and wide counts two higher and a replaced line for each filter"
+   "updated": "2026-12-22T08:45Z",
+   "next": "built and held: held until the next runner version's run is read; used only if the dots stay on it (the driver, 08:17 UTC), as it rebuilds the warm manifest once. Needs the view-class setting on and the two programs translated as in the f7.57 tree (the runner to confirm for the next version). The GPU session places the runaway colour in the lit scene, before the filters, which fits a runaway sample that this hold catches; the next runner build (f7.61) tries to stop it at its source first. Before spending the rebuild, reading the filter's two scale words on a dots frame decides whether this bound can reach the dots. Four files to add to the phone's own replacement folder, keeping their paths (nothing is overwritten); to go back, delete them. The log should show the folder's usable and wide counts two higher and a replaced line for each filter"
   }
  ]
 }
