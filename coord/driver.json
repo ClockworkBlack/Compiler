@@ -2301,11 +2301,11 @@
   {
    "id": "speckle.standin-limit-by-channel",
    "kind": "fix",
-   "status": "lead",
+   "status": "testing",
    "owner": "runner",
    "order": 1,
    "title": "The light stand-in holds each sample of the picture by its largest channel instead of its eye-weighted brightness, so a coloured dot counts no more than a white one (MRD331): the fix for the tint, on by default if it works",
-   "next": "In runner f7.62 (run 209), on by default; the owner runs it with Turnip F7pvt1 once both releases are checked",
+   "next": "In runner f7.62 (published, checked: MRD339); goes to the owner with Turnip F7pvt1 as fix try 12",
    "evidence": [
     "MRD331",
     "MRD332",
@@ -2315,38 +2315,38 @@
     "MRD334"
    ],
    "expect": "The violet and blue tint on papers, shirt and window frame goes or turns faint. If it stays, the stand-in is not what carries it",
-   "updated": "2026-12-22T08:36:27Z"
+   "updated": "2026-12-22T08:56:09Z"
   },
   {
    "id": "speckle.unwritten-primitives",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "testing",
    "owner": "runner",
    "order": 2,
    "title": "The mesh stand-in's per-triangle records (material, tint, identifiers) or other vertex outputs are left unwritten for some triangles, so the deferred resolve lights random values: wrong shapes and random colours from one cause (the GPU session's lead)",
-   "next": "In runner f7.62 (run 209), on by default; the owner runs it with Turnip F7pvt1 once both releases are checked",
+   "next": "In runner f7.62 (published, checked: MRD339); goes to the owner with Turnip F7pvt1 as fix try 12",
    "evidence": [
     "MRD335",
     "MRD319",
     "MRL145"
    ],
    "expect": "If it holds, f7.60 alone leaves part of the colours, and a build that also guards those records clears shapes and colours together",
-   "updated": "2026-12-22T08:36:27Z"
+   "updated": "2026-12-22T08:56:09Z"
   },
   {
    "id": "speckle.wrong-plate-program",
    "kind": "learn",
-   "status": "lead",
+   "status": "testing",
    "owner": "runner",
    "order": 2,
    "title": "Which mesh program draws the surfaces that come and go",
-   "next": "In runner f7.62 (run 209): control count, screen-wide primitives by program, draws outside a batch by name and now guarded too. With the owner once checked",
+   "next": "In runner f7.62 (published, checked: MRD339); goes to the owner with Turnip F7pvt1 as fix try 12",
    "evidence": [
     "MRD336",
     "MRL146"
    ],
    "expect": "One to three programs whose count jumps between lines while the floor and walls stay level",
-   "updated": "2026-12-22T08:36:27Z"
+   "updated": "2026-12-22T08:56:09Z"
   },
   {
    "id": "speckle.private-memory",
