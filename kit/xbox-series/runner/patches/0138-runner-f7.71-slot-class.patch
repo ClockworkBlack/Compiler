@@ -1,0 +1,855 @@
+From 2da70a5730ea481a149201313b894ab7b4caf318 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 21:15:42 +0000
+Subject: [PATCH 138/139] runner f7.71: the class of every view at a slot of
+ the layer's own, so a program's fixed table places read whole numbers as
+ whole numbers (LARP_F7_SLOT_CLASS, on with LARP_F7_VIEW_CLASS)
+
+- With LARP_F7_VIEW_CLASS (f7.40) a program's typed loads and stores take the
+  class (float, unsigned, signed) of the view at their slot from the host's
+  table by slot. The host wrote it only where the title writes a view into its
+  heap. The slots of the layer's own (staged views, a list's single slots),
+  which every fixed table place reads through, stayed 0: always the float
+  access, for the places too that were declared unsigned before f7.40.
+- On the Adreno 830 (Turnip) a float load through an unordered view of an
+  integer format takes the low 16 bits as a half and widens it. From the stored
+  logs of 19 Dec: the job size one light-cache program writes was 0 or 1 group
+  while LARP_F7_UINT_PLACES named the three allocator places, and 27,787,264 to
+  28,278,784 groups after (counts of 8 to 30 read as halves), with the view
+  class on and the places no longer named.
+- Now each such slot is labelled with the class of the format its view is
+  really made in, with its descriptor and its raw view shift, by the slot's one
+  maker, and the label is taken off where the slot is made null. Raw,
+  structured, constant and null views and samplers have none. The title's slots
+  are written as before.
+- No translation, cache key, pipeline or replacement file changes: the arms are
+  in every program since f7.40. LARP_F7_SLOT_CLASS=0 turns the labels off
+  (runtime only, out of the warm manifest's identity).
+- One start line; three figures on the minute line (labels unsigned, signed,
+  taken off).
+---
+ crates/larp-gpu/src/descriptor/host.rs   | 131 ++++++++++----
+ crates/larp-gpu/src/descriptor/stage.rs  |  32 +++-
+ crates/larp-gpu/src/f7slotclass.rs       |  78 +++++++++
+ crates/larp-gpu/src/f7slotclass/pure.rs  | 213 +++++++++++++++++++++++
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ crates/larp-gpu/src/sessionwatch.rs      |   5 +
+ 7 files changed, 420 insertions(+), 45 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7slotclass.rs
+ create mode 100644 crates/larp-gpu/src/f7slotclass/pure.rs
+
+diff --git a/crates/larp-gpu/src/descriptor/host.rs b/crates/larp-gpu/src/descriptor/host.rs
+index 9275ee2..59e1818 100644
+--- a/crates/larp-gpu/src/descriptor/host.rs
++++ b/crates/larp-gpu/src/descriptor/host.rs
+@@ -14,6 +14,7 @@ use windows::Win32::Graphics::Direct3D12::*;
+ use windows::Win32::Graphics::Dxgi::Common::*;
+ 
+ use super::{VIEW_TAG, View, view_at};
++use crate::f7slotclass::{Class, Labels, write_label};
+ use crate::host::host;
+ 
+ pub(crate) struct HostHeap {
+@@ -82,6 +83,10 @@ pub(crate) struct HostHeap {
+     /// `stage::REGION` never outlive its mapping; larp #5488). Every slot of
+     /// the heap lies below that count.
+     shifts: Option<(u64, std::sync::Arc<Shifts>)>,
++    /// F7 (f7.71, `crate::f7slotclass`): view heaps, unless it is off: the
++    /// class of the view at each slot past the title's, in the stride table
++    /// ([`HostHeap::set_slot`]; the title's slots: [`HostHeap::note_buffer`]).
++    labels: Option<std::sync::Arc<Labels<ID3D12Resource>>>,
+     /// Title slots holding buffer views. Such a view gets its host slot
+     /// (and its memory a host copy) only when something reads it: a draw
+     /// through a table, or [`HostHeap::buffer_slots`] for shaders that pick
+@@ -525,6 +530,11 @@ impl HostHeap {
+         };
+         #[cfg(feature = "diagnostics")]
+         let slots_end = if sampler { count } else { dynamic_base + SINGLES + STAGED };
++        // F7 (f7.71): the single slots' labels and the staged views'.
++        let labels = strides.as_ref().filter(|_| crate::f7slotclass::on()).map(|(buffer, _, data)| {
++            let dwords = larp_shader::emit::SLOT_STRIDES_COUNT;
++            std::sync::Arc::new(Labels::new(buffer.clone(), *data as *mut u32, dwords, dynamic_base, SINGLES + STAGED))
++        });
+         // `kept` covers title slots, `title_null`, and dynamic `SINGLES`; the
+         // `STAGED` region holds its own resources in `super::stage::Staged`
+         // and never touches `HostHeap::kept`.
+@@ -570,6 +580,7 @@ impl HostHeap {
+             too_long: std::sync::atomic::AtomicU32::new(u32::MAX),
+             strides,
+             shifts,
++            labels,
+             buffers: Mutex::default(),
+             changed: Mutex::default(),
+             #[cfg(feature = "diagnostics")]
+@@ -588,7 +599,7 @@ impl HostHeap {
+         tracing::debug!(ms = started.elapsed().as_millis(), "host descriptor heap: its slots made null");
+         if !sampler {
+             let shifts = h.shifts.as_ref().map(|s| s.1.clone());
+-            super::stage::use_region(&h.heap, h.cpu, h.step, dynamic_base + SINGLES, STAGED, shifts);
++            super::stage::use_region(&h.heap, h.cpu, h.step, dynamic_base + SINGLES, STAGED, shifts, h.labels.clone());
+             #[cfg(feature = "diagnostics")]
+             crate::shows::heap(h.cpu, h.step, [dynamic_base, dynamic_base + SINGLES, slots_end]);
+             #[cfg(feature = "diagnostics")]
+@@ -1353,7 +1364,14 @@ impl HostHeap {
+     /// view made so; see the field). Written with the slot's descriptor,
+     /// before any list that reads it is submitted.
+     pub(crate) fn set_shift(&self, index: u32, shift: u32) {
++        self.set_slot(index, shift, Class::NONE);
++    }
++
++    /// [`HostHeap::set_shift`], and F7 (f7.71, `crate::f7slotclass`) the
++    /// class of the view the slot now holds, for a slot past the title's.
++    fn set_slot(&self, index: u32, shift: u32, class: Class) {
+         write_shift(self.shifts.as_ref().map(|s| &*s.1), index, shift);
++        write_label(self.labels.as_deref(), index, class);
+     }
+ 
+     /// The table's buffer, for a list to hold.
+@@ -1672,7 +1690,9 @@ impl HostHeap {
+         }
+         let kept = make(view, self.cpu(index));
+         let stand_in = if kept.is_none() { neutral_for(view, self.cpu(index)) } else { None };
+-        self.set_shift(index, kept.as_ref().map_or(0, |k| k.1));
++        // (The stand-in is a float view, or a null one.)
++        let (shift, class) = kept.as_ref().map_or((0, Class::NONE), |k| (k.1, k.2));
++        self.set_slot(index, shift, class);
+         let kept = kept.map(|k| k.0);
+         #[cfg(feature = "diagnostics")]
+         self.set_null_why(index, crate::nullviews::last());
+@@ -2187,7 +2207,7 @@ impl HostHeap {
+                 // (`crate::rt`, programs that pick it from the heap), its
+                 // shift the mark those programs trace only a slot with.
+                 crate::rt::show(handle, title, self.cpu(index))
+-                    .map(|k| (Some(k), larp_shader::emit::SHIFT_STRUCTURE))
++                    .map(|k| (Some(k), larp_shader::emit::SHIFT_STRUCTURE, Class::NONE))
+             } else if let Some(found) = judged {
+                 // A placed texture of the registry (every such record was
+                 // judged above): the texture `crate::texevents::hold` found
+@@ -2208,7 +2228,7 @@ impl HostHeap {
+                     (Some(_), Some(m)) => crate::texevents::slot_made(m),
+                     (Some(_), None) => {}
+                 }
+-                event.map(|(kept, _)| (kept, 0))
++                event.map(|(kept, class, _)| (kept, 0, class))
+             } else {
+                 make(&view, self.cpu(index))
+             };
+@@ -2599,6 +2619,12 @@ fn unordered_range(base: u64, words: &[u32; 10]) -> Option<(u64, u64)> {
+ /// The host resource a slot made by [`make`] views, if any.
+ pub(super) type Kept = Option<ID3D12Resource>;
+ 
++/// What [`make_inner`] made at a slot: the resource it views, the bytes by
++/// which a raw buffer view begins before the title's, F7 (f7.71) the class of
++/// the format it is made in, and of a buffer view its host copy, address and
++/// length.
++type Made = (Kept, u32, Class, Option<(crate::shadow::Found, u64, u64)>);
++
+ /// An untyped buffer view (`first`, `count` elements of `element` bytes,
+ /// `offset` bytes into its host copy: a structured view and its stride, or
+ /// the title's raw view and 4) as a raw view: its first dword, its dwords,
+@@ -2933,14 +2959,14 @@ fn buffer_srv(
+     len: u64,
+     desc: D3D12_SHADER_RESOURCE_VIEW_DESC,
+     at: D3D12_CPU_DESCRIPTOR_HANDLE,
+-) -> Option<(Kept, u32, Option<(crate::shadow::Found, u64, u64)>)> {
++) -> Option<Made> {
+     let Some(shadow) = crate::shadow::found(address, len) else {
+         null_buffer(buffer_null::NO_COPY);
+         return None;
+     };
+-    let (on_grid, shift) = buffer_srv_on(&shadow, address, len, desc, at)?;
++    let (on_grid, shift, class) = buffer_srv_on(&shadow, address, len, desc, at)?;
+     let kept = on_grid.unwrap_or_else(|| shadow.buffer.clone());
+-    Some((Some(kept), shift, Some((shadow, address, len))))
++    Some((Some(kept), shift, class, Some((shadow, address, len))))
+ }
+ 
+ /// F7 (f7.21 bind VA): the bytes a placed shader view reads in the fed heap
+@@ -3023,7 +3049,7 @@ fn buffer_srv_on(
+     len: u64,
+     mut desc: D3D12_SHADER_RESOURCE_VIEW_DESC,
+     at: D3D12_CPU_DESCRIPTOR_HANDLE,
+-) -> Option<(Option<ID3D12Resource>, u32)> {
++) -> Option<(Option<ID3D12Resource>, u32, Class)> {
+     use buffer_null as w;
+     let offset = shadow.offset(address);
+     #[cfg(feature = "diagnostics")]
+@@ -3160,7 +3186,9 @@ fn buffer_srv_on(
+         window.map(|w| w.2),
+         offset,
+     );
+-    Some((on_grid, shift))
++    // (None of a view the runtime refused by byte offset.)
++    let class = if made { Class::of(desc.Format.0) } else { Class::NONE };
++    Some((on_grid, shift, class))
+ }
+ 
+ /// An unordered access view of title buffer memory at `address` (`len`
+@@ -3173,7 +3201,7 @@ fn buffer_uav(
+     len: u64,
+     mut desc: D3D12_UNORDERED_ACCESS_VIEW_DESC,
+     at: D3D12_CPU_DESCRIPTOR_HANDLE,
+-) -> Option<(Kept, u32, Option<(crate::shadow::Found, u64, u64)>)> {
++) -> Option<Made> {
+     use buffer_null as w;
+     let Some(shadow) = crate::shadow::found(address, len) else {
+         null_buffer(w::NO_COPY);
+@@ -3276,7 +3304,7 @@ fn buffer_uav(
+         offset,
+     );
+     let kept = shadow.buffer.clone();
+-    Some((Some(kept), shift, Some((shadow, address, len))))
++    Some((Some(kept), shift, Class::of(desc.Format.0), Some((shadow, address, len))))
+ }
+ 
+ /// Whether the mips and slices a view names are ones `texture` has.
+@@ -3545,16 +3573,17 @@ fn constant_bytes(size: u32) -> u32 {
+ /// Makes the host descriptor for `view` at `at`: the host resource it
+ /// views, and for a raw buffer view the bytes by which it begins before
+ /// the title's view (`raw_window`; 0 for any other view), which the slot's
+-/// entry in its heap's table of shifts must say ([`HostHeap::set_shift`]);
+-/// or `None` if it cannot.
+-pub(super) fn make(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) -> Option<(Kept, u32)> {
+-    let (kept, shift, _) = make_bindva(view, at)?;
+-    Some((kept, shift))
++/// entry in its heap's table of shifts must say ([`HostHeap::set_shift`]),
++/// and F7 (f7.71) the view's class, which the slot's label must say where it
++/// is past the title's ([`HostHeap::set_slot`]); or `None` if it cannot.
++pub(super) fn make(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) -> Option<(Kept, u32, Class)> {
++    let (kept, shift, class, _) = make_bindva(view, at)?;
++    Some((kept, shift, class))
+ }
+ 
+ /// [`make_inner`]; with `LARP_F7_BIND_VA` on (`crate::f7bindva`), what the
+ /// host made of a buffer view kept under the title's view.
+-fn make_bindva(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) -> Option<(Kept, u32, Option<(crate::shadow::Found, u64, u64)>)> {
++fn make_bindva(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) -> Option<Made> {
+     if !crate::f7bindva::on() {
+         return make_inner(view, at);
+     }
+@@ -3571,8 +3600,8 @@ pub(super) fn make_resolved(
+     view: &View,
+     at: D3D12_CPU_DESCRIPTOR_HANDLE,
+     range: Option<(u64, u64)>,
+-) -> Option<(Kept, u32, Option<super::stage::Resolved>)> {
+-    let (kept, shift, found) = make_bindva(view, at)?;
++) -> Option<(Kept, u32, Class, Option<super::stage::Resolved>)> {
++    let (kept, shift, class, found) = make_bindva(view, at)?;
+     let resolved = match (range, found) {
+         (Some((start, end)), Some((shadow, base, width))) => buffer_range(view).and_then(|(address, len)| {
+             if len == 0 {
+@@ -3589,13 +3618,16 @@ pub(super) fn make_resolved(
+         }),
+         _ => None,
+     };
+-    Some((kept, shift, resolved))
++    Some((kept, shift, class, resolved))
+ }
+ 
+-fn make_inner(
+-    view: &View,
+-    at: D3D12_CPU_DESCRIPTOR_HANDLE,
+-) -> Option<(Kept, u32, Option<(crate::shadow::Found, u64, u64)>)> {
++/// F7 (f7.71): the class of a texture view made with description format
++/// `format` (none, or no description: the texture's own, `own`).
++fn texture_class(format: Option<DXGI_FORMAT>, own: DXGI_FORMAT) -> Class {
++    Class::of(format.filter(|f| f.0 != 0).unwrap_or(own).0)
++}
++
++fn make_inner(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) -> Option<Made> {
+     let host = host()?;
+     let device = &host.device;
+     match view {
+@@ -3616,7 +3648,7 @@ fn make_inner(
+             // SAFETY: a slot of our heap; the range lies in the host copy.
+             unsafe { device.CreateConstantBufferView(Some(&desc), at) };
+             crate::shows::wrote(at, Some(&shadow.buffer), "as a constant view");
+-            Some((Some(shadow.buffer.clone()), 0, None))
++            Some((Some(shadow.buffer.clone()), 0, Class::NONE, None))
+         }
+         View::Shader(resource, desc) => {
+             let resource = *resource as crate::object::This;
+@@ -3669,7 +3701,8 @@ fn make_inner(
+                     )
+                 };
+                 crate::shows::wrote(at, Some(texture), "as a shader view of an object");
+-                Some((Some(texture.clone()), 0, None))
++                let class = texture_class(desc.as_ref().map(|d| d.Format), shape.Format);
++                Some((Some(texture.clone()), 0, class, None))
+             } else if let (Some((data, len)), Some(desc)) =
+                 (crate::resource::buffer_bytes(resource), desc)
+             {
+@@ -3746,7 +3779,8 @@ fn make_inner(
+                 )
+             };
+             crate::shows::wrote(at, Some(texture), "as an unordered view of an object");
+-            Some((Some(texture.clone()), 0, None))
++            let class = texture_class(desc.as_ref().map(|d| d.Format), shape.Format);
++            Some((Some(texture.clone()), 0, class, None))
+         }
+         View::Sampler(words) => {
+             // SAFETY: 13 words in the host's layout.
+@@ -3757,17 +3791,17 @@ fn make_inner(
+             });
+             // SAFETY: a slot of our sampler heap.
+             unsafe { device.CreateSampler(&desc, at) };
+-            Some((None, 0, None))
++            Some((None, 0, Class::NONE, None))
+         }
+         View::ConsoleSampler(words) => {
+             let desc = crate::mip_bias::adjust_console(words);
+             // SAFETY: a slot of our sampler heap.
+             unsafe { device.CreateSampler(&desc, at) };
+-            Some((None, 0, None))
++            Some((None, 0, Class::NONE, None))
+         }
+         View::Placed(unordered, resource, desc) => {
+             if crate::texevents::takes(view) {
+-                return make_event(view, at).map(|(kept, _)| (kept, 0, None));
++                return make_event(view, at).map(|(kept, class, _)| (kept, 0, class, None));
+             }
+             if let Some(view) = placed_texture_with(view, true) {
+                 let made = make_inner(&view, at);
+@@ -3809,13 +3843,13 @@ fn make_inner(
+ }
+ 
+ /// The host view of a placed texture of `crate::texevents`: of its entry's
+-/// texture, with the view's levels moved to those it holds; with the entry's
+-/// texture. `None` (a null view): no entry of the view's description at its
+-/// address, or a view the host refuses.
++/// texture, with the view's levels moved to those it holds; with its class
++/// and the entry's texture. `None` (a null view): no entry of the view's
++/// description at its address, or a view the host refuses.
+ fn make_event(
+     view: &View,
+     at: D3D12_CPU_DESCRIPTOR_HANDLE,
+-) -> Option<(Kept, std::sync::Arc<crate::texevents::Hosted>)> {
++) -> Option<(Kept, Class, std::sync::Arc<crate::texevents::Hosted>)> {
+     make_event_found(at, crate::texevents::lookup(view))
+ }
+ 
+@@ -3825,7 +3859,7 @@ fn make_event(
+ fn make_event_found(
+     at: D3D12_CPU_DESCRIPTOR_HANDLE,
+     found: Result<(std::sync::Arc<crate::texevents::Hosted>, [u32; 10]), crate::texevents::Miss>,
+-) -> Option<(Kept, std::sync::Arc<crate::texevents::Hosted>)> {
++) -> Option<(Kept, Class, std::sync::Arc<crate::texevents::Hosted>)> {
+     let host = host()?;
+     let (hosted, words) = match found {
+         Ok(found) => found,
+@@ -3861,7 +3895,8 @@ fn make_event_found(
+     // SAFETY: a live texture and a slot of our heap.
+     unsafe { host.device.CreateShaderResourceView(texture, Some(&desc), at) };
+     crate::shows::wrote(at, Some(texture), "as a view of a placed texture");
+-    Some((Some(texture.clone()), hosted))
++    let class = texture_class(Some(desc.Format), shape.Format);
++    Some((Some(texture.clone()), class, hosted))
+ }
+ 
+ /// A shader view of a texture the title placed in memory itself, as a view
+@@ -4413,6 +4448,30 @@ mod tests {
+         assert!(slots.take_kept(63, 66, 1, &bits, &kept).is_empty());
+     }
+ 
++    #[test]
++    fn f771_a_slot_of_ours_is_labelled_as_a_title_slot_of_that_view() {
++        // By the format the view is made in, and by the title's: the same bits.
++        let ours = |made: DXGI_FORMAT| texture_class(Some(made), DXGI_FORMAT_UNKNOWN).bits();
++        for format in 0..=130 {
++            for dimension in [1, 4] {
++                let mut words = [0; 10];
++                words[..2].copy_from_slice(&[format, dimension]);
++                let (written, read) = (uav_desc(&words).Format, srv_desc(&words).Format);
++                // (No buffer has a stencil read's format: the title's slots do not know it.)
++                if dimension == 1 && matches!(written.0, 22 | 47) {
++                    continue;
++                }
++                let title = [View::Unordered(0, 0, Some(words)), View::Shader(0, Some(words))].map(|v| view_kind(&v));
++                assert_eq!([ours(written), ours(read)], title, "{format}, dimension {dimension}");
++            }
++        }
++        // A texture's own format where the view names none.
++        let own = DXGI_FORMAT_R32_UINT;
++        assert_eq!(texture_class(None, own), Class::of(own.0));
++        assert_eq!(texture_class(Some(DXGI_FORMAT_UNKNOWN), own), Class::of(own.0));
++        assert_eq!(texture_class(Some(DXGI_FORMAT_R32_FLOAT), own), Class::NONE);
++    }
++
+     #[test]
+     fn typed_buffer_views_require_device_format_support() {
+         if host().is_none() {
+diff --git a/crates/larp-gpu/src/descriptor/stage.rs b/crates/larp-gpu/src/descriptor/stage.rs
+index 28a1fb6..a879b7e 100644
+--- a/crates/larp-gpu/src/descriptor/stage.rs
++++ b/crates/larp-gpu/src/descriptor/stage.rs
+@@ -131,6 +131,7 @@ use std::sync::{Arc, Mutex, OnceLock, RwLock, Weak};
+ use windows::Win32::Graphics::Direct3D12::*;
+ 
+ use super::{KIND_SHIFT, MIP, PLACED, Record, View, view_at};
++use crate::f7slotclass::{Class, Labels, write_label};
+ use crate::object::This;
+ 
+ /// Slots a thread takes from the region at a time.
+@@ -177,6 +178,9 @@ struct Heap {
+     next: Apart<AtomicU32>,
+     /// The heap's table of raw view shifts (`super::host::write_shift`).
+     shifts: Option<Arc<super::host::Shifts>>,
++    /// F7 (f7.71): the labels of the heap's slots past the title's
++    /// (`crate::f7slotclass`; none while they are off).
++    labels: Option<Arc<Labels<ID3D12Resource>>>,
+     /// Slots given back.
+     free: Apart<Mutex<Vec<u32>>>,
+     /// Of each staging slot, the serial of the set of views of per-frame
+@@ -201,8 +205,8 @@ static REGION: Apart<OnceLock<Heap>> = Apart(OnceLock::new());
+ /// Staging slots `base..base + slots` of the
+ /// shader-visible view heap `heap` (its slot 0 at `cpu`, `step` bytes
+ /// apart) hold the staged views; its table of raw view shifts is
+-/// `shifts`. The first view heap made gives them; a later one is told
+-/// nothing.
++/// `shifts`, the labels of its slots `labels`. The first view heap made
++/// gives them; a later one is told nothing.
+ pub(crate) fn use_region(
+     heap: &ID3D12DescriptorHeap,
+     cpu: usize,
+@@ -210,6 +214,7 @@ pub(crate) fn use_region(
+     base: u32,
+     slots: u32,
+     shifts: Option<Arc<super::host::Shifts>>,
++    labels: Option<Arc<Labels<ID3D12Resource>>>,
+ ) {
+     let made = REGION.set(Heap {
+         _heap: heap.clone(),
+@@ -217,6 +222,7 @@ pub(crate) fn use_region(
+         step: step as usize,
+         next: Apart(AtomicU32::new(0)),
+         shifts,
++        labels,
+         free: Apart(Mutex::new(Vec::new())),
+         base,
+         slots,
+@@ -250,6 +256,14 @@ fn cpu(heap: &Heap, slot: u32) -> D3D12_CPU_DESCRIPTOR_HANDLE {
+     D3D12_CPU_DESCRIPTOR_HANDLE { ptr: heap.cpu + slot as usize * heap.step }
+ }
+ 
++/// What the heap's tables by slot say of staging slot `slot`, written with
++/// its descriptor: the bytes its raw view begins early by, and F7 (f7.71) the
++/// class of its view (`crate::f7slotclass`).
++fn shown(heap: &Heap, slot: u32, shift: u32, class: Class) {
++    super::host::write_shift(heap.shifts.as_deref(), heap.base + slot, shift);
++    write_label(heap.labels.as_deref(), heap.base + slot, class);
++}
++
+ /// A host view in a staging slot, with the host resource it shows. Its
+ /// slot is made null by [`Kept::drop`], then given back and its resource
+ /// let go when its kept view is dropped, which only the order of lists
+@@ -558,7 +572,7 @@ impl Drop for Ended {
+             for f in &framed {
+                 // Per-frame views describe placed memory inline. Their title object is never needed.
+                 super::host::null_for(&f.view, cpu(heap, f.slot));
+-                super::host::write_shift(heap.shifts.as_deref(), f.index, 0);
++                shown(heap, f.slot, 0, Class::NONE);
+                 heap.framed[f.slot as usize].store(std::ptr::null_mut(), Relaxed);
+             }
+             heap.free.lock().unwrap_or_else(|e| e.into_inner()).extend(slots);
+@@ -982,7 +996,7 @@ impl Drop for Kept {
+             // Staged::drop publishes the slot to other threads and retires the resource.
+             // Replace the descriptor while we still own both.
+             super::host::null_for_retired(&self.view, cpu(heap, self.staged.slot), resource);
+-            super::host::write_shift(heap.shifts.as_deref(), heap.base + self.staged.slot, 0);
++            shown(heap, self.staged.slot, 0, Class::NONE);
+         }
+     }
+ }
+@@ -2020,8 +2034,8 @@ fn make_kept(view: View, key: u64) -> Result<(Arc<Kept>, u64), Got> {
+     // the heap's table of shifts, and for buffer views the already-resolved
+     // host copy (avoids a duplicate `shadow::found` table lookup).
+     let (resource, resolved) = match super::host::make_resolved(&view, at, if buffer { range } else { None }) {
+-        Some((resource, shift, resolved)) => {
+-            super::host::write_shift(heap.shifts.as_deref(), heap.base + slot, shift);
++        Some((resource, shift, class, resolved)) => {
++            shown(heap, slot, shift, class);
+             #[cfg(feature = "diagnostics")]
+             if let Some(resource) = &resource {
+                 crate::host::shown_after_let_go(resource, heap.base + slot, "a staged view");
+@@ -2032,7 +2046,7 @@ fn make_kept(view: View, key: u64) -> Result<(Arc<Kept>, u64), Got> {
+         // staged like any other.
+         None if null => {
+             super::host::null_for(&view, at);
+-            super::host::write_shift(heap.shifts.as_deref(), heap.base + slot, 0);
++            shown(heap, slot, 0, Class::NONE);
+             (None, None)
+         }
+         None => {
+@@ -2253,12 +2267,12 @@ impl Mine {
+             crate::nullviews::clear();
+             crate::nullviews::path(crate::nullviews::PATH_LIST);
+         }
+-        let Some((resource, shift, resolved)) = super::host::make_resolved(&view, cpu(heap, slot), Some(range)) else {
++        let Some((resource, shift, class, resolved)) = super::host::make_resolved(&view, cpu(heap, slot), Some(range)) else {
+             self.slots.push(slot);
+             count(N::Refused + refused_kind(&view));
+             return Err(Got::Refused(view));
+         };
+-        super::host::write_shift(heap.shifts.as_deref(), heap.base + slot, shift);
++        shown(heap, slot, shift, class);
+         #[cfg(feature = "diagnostics")]
+         if let Some(resource) = &resource {
+             crate::host::shown_after_let_go(resource, heap.base + slot, "a staged view");
+diff --git a/crates/larp-gpu/src/f7slotclass.rs b/crates/larp-gpu/src/f7slotclass.rs
+new file mode 100644
+index 0000000..1901cfe
+--- /dev/null
++++ b/crates/larp-gpu/src/f7slotclass.rs
+@@ -0,0 +1,78 @@
++//! F7 (f7.71, `LARP_F7_SLOT_CLASS`, on with `LARP_F7_VIEW_CLASS`): the class
++//! (float, unsigned or signed integer) of the view at each slot of the
++//! layer's own, in the table by host slot that programs read it from.
++//!
++//! Why: with `LARP_F7_VIEW_CLASS` a program's typed loads and stores take
++//! the class of the view bound at their slot from the host's table by slot
++//! (`larp_shader::emit::SLOT_STRIDES`, bits `VIEW_INTEGER` and
++//! `VIEW_SIGNED`) and go through a handle of that class. The host wrote
++//! those bits only where the title writes a view into its heap
++//! (`descriptor::host` `HostHeap::note_buffer`): the views a program picks
++//! from the heap by an index. A program's fixed table places read through
++//! slots of the layer's own (a staged view, `descriptor::stage`, or a single
++//! slot of a list), whose dwords stayed 0: float. So every such access was a
++//! float one whatever the view, those too that the translation had declared
++//! unsigned by their use before `LARP_F7_VIEW_CLASS`.
++//!
++//! On a Galaxy Z Fold 7 (Adreno 830, Turnip) a float load through an
++//! unordered view of an integer format takes the low 16 bits as a half and
++//! widens it (shader views and float stores move the bits as they are): a
++//! count of 8 came back as 0x35000000, and the ray list's words lost their
++//! directions. The loads through a slot with its label are the integer
++//! ones, which move the bits.
++//!
++//! **What it writes:** the class of the format the view is really made in
++//! (after the host's stand-ins, twins and typeless forms), with the slot's
++//! descriptor and its raw view shift, by the slot's one maker; taken off
++//! where the slot is made null. Raw, structured, constant and null views
++//! and samplers have none. The title's slots are left as they were.
++//!
++//! **What it changes:** the arm of a branch each program has since f7.40 (a
++//! program translated before, or without `LARP_F7_VIEW_CLASS`, reads no
++//! label). No translation, pipeline, replacement file or warm start
++//! changes. `LARP_F7_SLOT_CLASS=0` turns it off; without
++//! `LARP_F7_VIEW_CLASS` it is off, as nothing reads it.
++
++use std::sync::OnceLock;
++use std::sync::atomic::Ordering::Relaxed;
++
++mod pure;
++
++pub(crate) use pure::{Class, Labels, write_label};
++
++const _: () = assert!(pure::INTEGER == larp_shader::emit::VIEW_INTEGER && pure::SIGNED == larp_shader::emit::VIEW_SIGNED);
++
++/// Whether the layer's own slots get their labels (read once; its start
++/// line said then, if programs read them).
++pub(crate) fn on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        if !larp_shader::emit::view_class_on() {
++            return false;
++        }
++        let on = pure::parse_on(std::env::var("LARP_F7_SLOT_CLASS").ok().as_deref());
++        tracing::info!("{}", pure::start_line(on));
++        on
++    })
++}
++
++/// The minute line's figures, since the start (none while it is off).
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    if !on() {
++        return Vec::new();
++    }
++    let names = [
++        "labels taken off a slot of the layer's own (LARP_F7_SLOT_CLASS)",
++        "slots of the layer's own labelled unsigned (LARP_F7_SLOT_CLASS)",
++        "slots of the layer's own labelled signed (LARP_F7_SLOT_CLASS)",
++    ];
++    names.into_iter().zip(&pure::WRITTEN).map(|(name, n)| (name, n.load(Relaxed))).collect()
++}
++
++#[cfg(test)]
++mod tests {
++    #[test]
++    fn f771_the_switch_is_runtime_only_and_out_of_the_translation_key() {
++        assert!(!larp_shader::SWITCHES.contains(&"LARP_F7_SLOT_CLASS"));
++    }
++}
+diff --git a/crates/larp-gpu/src/f7slotclass/pure.rs b/crates/larp-gpu/src/f7slotclass/pure.rs
+new file mode 100644
+index 0000000..1a6364d
+--- /dev/null
++++ b/crates/larp-gpu/src/f7slotclass/pure.rs
+@@ -0,0 +1,213 @@
++//! F7 (f7.71 slot labels): the parts of `crate::f7slotclass` that read no
++//! device, no environment and no clock: how its variable is read, the class
++//! of the DXGI format a view is made in, the labels of the slots past the
++//! title's and how one is written, and the text of its start line. With std
++//! alone, so that its tests also run on a machine without Windows.
++
++use std::sync::atomic::{AtomicU8, AtomicU64, Ordering::Relaxed};
++
++/// `larp_shader::emit::VIEW_INTEGER` (tied to it in `super`).
++pub(crate) const INTEGER: u32 = 1 << 31;
++/// `larp_shader::emit::VIEW_SIGNED` (tied to it in `super`).
++pub(crate) const SIGNED: u32 = 1 << 30;
++
++/// `LARP_F7_SLOT_CLASS`: on unless it is `0` or `off` (any case, spaces
++/// around ignored).
++pub(crate) fn parse_on(value: Option<&str>) -> bool {
++    !value.map(str::trim).is_some_and(|v| v == "0" || v.eq_ignore_ascii_case("off"))
++}
++
++/// The class of a typed view the host made, as the bits a program reads of
++/// it in the table by host slot. (Of a type of its own: the byte shift of
++/// a raw view travels next to it.)
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Class(u32);
++
++impl Class {
++    /// Of a float view, a raw or structured one, a null view, a constant
++    /// view, a sampler: the slot's dword is 0, as before f7.71.
++    pub(crate) const NONE: Class = Class(0);
++
++    /// Of a view made in DXGI format `format`, the host's: unsigned and
++    /// signed integers as `descriptor::host` `view_kind` lists them for the
++    /// title's slots, the stencil reads (22, 47) with the unsigned.
++    pub(crate) const fn of(format: i32) -> Class {
++        match format {
++            3 | 7 | 12 | 17 | 22 | 25 | 30 | 36 | 42 | 47 | 50 | 57 | 62 => Class(INTEGER),
++            4 | 8 | 14 | 18 | 32 | 38 | 43 | 52 | 59 | 64 => Class(INTEGER | SIGNED),
++            _ => Class::NONE,
++        }
++    }
++
++    /// As the slot's dword.
++    pub(crate) const fn bits(self) -> u32 {
++        self.0
++    }
++
++    /// As [`Labels`] keeps it: 0 none, 1 unsigned, 2 signed.
++    const fn held(self) -> u8 {
++        match self.0 {
++            0 => 0,
++            INTEGER => 1,
++            _ => 2,
++        }
++    }
++}
++
++/// Labels written since the start: taken off, unsigned, signed.
++pub(crate) static WRITTEN: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++
++/// The labels of a view heap's slots past the title's (a list's single
++/// slots, the staged views) in its table by host slot, whose first slots
++/// are the title's and written elsewhere (`HostHeap::note_buffer`).
++///
++/// The table is mapped write-combined, as that of the raw view shifts
++/// (`descriptor::host` `Shifts`): a dword is stored only when its slot's
++/// label changes, and is never read back.
++pub(crate) struct Labels<B> {
++    /// Owns the mapping at `card`, for as long as any clone of the labels
++    /// lives (`descriptor::stage`'s region).
++    _buffer: B,
++    card: *mut u32,
++    /// The first slot labelled here.
++    first: u32,
++    /// What each slot's dword holds ([`Class::held`]), from `first` on.
++    held: Box<[AtomicU8]>,
++}
++
++// SAFETY: `_buffer` owns the mapping for as long as the labels live; a slot's
++// dword has one writer at a time ([`write_label`]).
++unsafe impl<B: Send> Send for Labels<B> {}
++// SAFETY: as above.
++unsafe impl<B: Sync> Sync for Labels<B> {}
++
++impl<B> Labels<B> {
++    /// Of `count` slots from `first` on, in the table of `dwords` dwords
++    /// mapped at `card`, which `buffer` owns and whose dwords of these slots
++    /// are 0; the slots past the table's end have none.
++    pub(crate) fn new(buffer: B, card: *mut u32, dwords: u32, first: u32, count: u32) -> Self {
++        let count = count.min(dwords.saturating_sub(first));
++        Self { _buffer: buffer, card, first, held: (0..count).map(|_| AtomicU8::new(0)).collect() }
++    }
++}
++
++/// Host slot `index` of the heap whose labels are `labels` (none: the
++/// variable is off, or the heap has no table) now shows a view of `class`.
++/// Written with the slot's descriptor by the slot's one maker at a time, as
++/// its raw view shift, before any list that names the slot is submitted.
++/// Nothing for a title slot, whose dword holds its stride too.
++pub(crate) fn write_label<B>(labels: Option<&Labels<B>>, index: u32, class: Class) {
++    let Some(labels) = labels else { return };
++    let Some(held) = index.checked_sub(labels.first).and_then(|at| labels.held.get(at as usize)) else { return };
++    let now = class.held();
++    if held.load(Relaxed) == now {
++        return;
++    }
++    held.store(now, Relaxed);
++    WRITTEN[usize::from(now)].fetch_add(1, Relaxed);
++    // SAFETY: inside the mapping (`Labels::new`); shaders read it while we
++    // write (a dword, written with the slot's descriptor, which they read at
++    // the same time likewise).
++    unsafe { labels.card.add(index as usize).write_volatile(class.bits()) };
++}
++
++/// The start line, once a run with `LARP_F7_VIEW_CLASS` on.
++pub(crate) fn start_line(on: bool) -> &'static str {
++    if on {
++        "slot labels (LARP_F7_SLOT_CLASS, f7.71, on with LARP_F7_VIEW_CLASS): each view made at a slot of the layer's \
++         own (a staged view, a list's single slot: what a program's fixed table places read through) has its class, by \
++         the format it is made in, in the table by slot that every program reads with LARP_F7_VIEW_CLASS. Before f7.71 \
++         only the title's slots had one, so a fixed place always took the float access, and a whole number read \
++         through a write view came back as its low 16 bits taken as a half. LARP_F7_SLOT_CLASS=0 turns the labels off"
++    } else {
++        "slot labels (LARP_F7_SLOT_CLASS=0, f7.71): off: a program's fixed table places take the float access whatever \
++         view is there, as before f7.71"
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f771_the_labels_are_on_unless_turned_off() {
++        for on in [None, Some(""), Some("1"), Some("on"), Some("yes"), Some(" 1 ")] {
++            assert!(parse_on(on), "{on:?}");
++        }
++        for off in [Some("0"), Some("off"), Some(" OFF "), Some(" 0")] {
++            assert!(!parse_on(off), "{off:?}");
++        }
++        assert!(start_line(true).contains("LARP_F7_SLOT_CLASS"));
++        assert!(start_line(false).contains("off"));
++    }
++
++    #[test]
++    fn f771_a_formats_class() {
++        // R32_UINT, R16_UINT, R8_UINT, R32G32_UINT, R32G32B32A32_UINT, the stencil reads.
++        for f in [42, 57, 62, 17, 3, 22, 47] {
++            assert_eq!(Class::of(f).bits(), INTEGER, "{f}");
++        }
++        // R32_SINT, R16_SINT, R8_SINT.
++        for f in [43, 59, 64] {
++            assert_eq!(Class::of(f).bits(), INTEGER | SIGNED, "{f}");
++        }
++        // None given, R32 typeless (a raw view), R32_FLOAT, R16_FLOAT, R8G8B8A8_UNORM, R9G9B9E5,
++        // R24_UNORM_X8, R32_FLOAT_X8X24, and no format at all.
++        for f in [0, 39, 41, 54, 28, 67, 46, 21, -1, 1000] {
++            assert_eq!(Class::of(f), Class::NONE, "{f}");
++        }
++        assert_eq!(Class::default(), Class::NONE);
++        assert_eq!([Class::NONE, Class::of(42), Class::of(43)].map(Class::held), [0, 1, 2]);
++    }
++
++    #[test]
++    fn f771_a_label_is_written_in_its_range_when_it_changes() {
++        let mut table = vec![0u32; 12];
++        // Slots 0 to 3 are the title's, 4 to 9 ours, 10 the null slot at the end.
++        table[1] = 16;
++        table[2] = INTEGER | 4;
++        let labels = Labels::new((), table.as_mut_ptr(), 12, 4, 6);
++        let write = |index, class| write_label(Some(&labels), index, class);
++        // SAFETY: inside `table`, which lives and is not moved.
++        let read = |i: usize| unsafe { labels.card.add(i).read_volatile() };
++        let [uint, sint] = [42, 43].map(Class::of);
++        write(4, uint);
++        write(5, sint);
++        write(9, uint);
++        write(6, Class::NONE);
++        assert_eq!([4, 5, 6, 9].map(read), [INTEGER, INTEGER | SIGNED, 0, INTEGER]);
++        // The slot shows another view, then nothing.
++        write(4, sint);
++        write(5, Class::NONE);
++        assert_eq!([4, 5].map(read), [INTEGER | SIGNED, 0]);
++        // Not a title slot, not the null slot, not a slot past the heap or no slot at all.
++        for index in [0, 1, 2, 3, 10, 11, 12, u32::MAX] {
++            write(index, uint);
++        }
++        assert_eq!([0, 1, 2, 3, 10, 11].map(read), [0, 16, INTEGER | 4, 0, 0, 0]);
++        // A label the slot has is not stored again: what another wrote there stays.
++        // SAFETY: as `read`.
++        unsafe { labels.card.add(9).write_volatile(7) };
++        write(9, uint);
++        assert_eq!(read(9), 7);
++        write(9, Class::NONE);
++        assert_eq!(read(9), 0);
++        // No labels: nothing.
++        write_label::<()>(None, 4, uint);
++        assert_eq!(read(4), INTEGER | SIGNED);
++    }
++
++    #[test]
++    fn f771_no_label_lies_past_the_table() {
++        let mut table = vec![0u32; 6];
++        let labels = Labels::new((), table.as_mut_ptr(), 6, 4, 8);
++        assert_eq!(labels.held.len(), 2);
++        for index in 0..20 {
++            write_label(Some(&labels), index, Class::of(42));
++        }
++        // SAFETY: inside `table`.
++        let now: Vec<u32> = (0..6).map(|i| unsafe { labels.card.add(i).read_volatile() }).collect();
++        assert_eq!(now, [0, 0, 0, 0, INTEGER, INTEGER]);
++        assert_eq!(Labels::new((), table.as_mut_ptr(), 6, 9, 8).held.len(), 0);
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 51c9053..f496cd2 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -157,6 +157,8 @@ mod f7clear;
+ mod f7bindva;
+ /// F7 (f7.20 view mismatch): typed places whose declared component type is not the bound view's class, logged by variable.
+ mod f7viewclass;
++/// F7 (f7.71 slot labels): the class of the view at each slot of the layer's own, where programs read it (`LARP_F7_VIEW_CLASS`).
++mod f7slotclass;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index c526266..2506ab2 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -332,6 +332,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // (`HostShader::typed_views`); no translated pipeline is described by it.
+     "LARP_F7_VIEW_MISMATCH",
+     "LARP_F7_VIEW_MISMATCH_DIR",
++    // F7 (f7.71 slot labels): what the host's table by slot says of the layer's own slots, read
++    // by programs translated as before; no translated pipeline is described by it.
++    "LARP_F7_SLOT_CLASS",
+     // F7 (f7.41 float twins): views of the same memory in another format, made at a bind, and
+     // host textures made castable to them; no translated pipeline is described by it.
+     "LARP_F7_FLOAT_TWINS",
+@@ -991,6 +994,7 @@ mod tests {
+             "LARP_F7_COLOUR_CENSUS", "LARP_F7_COLOUR_CENSUS_BRIGHT", "LARP_F7_COLOUR_CENSUS_AT",
+             "LARP_F7_VIEW_MISMATCH", // F7 (f7.20 view mismatch): log lines only.
+             "LARP_F7_VIEW_MISMATCH_DIR", // F7 (f7.40): where the mismatch file goes.
++            "LARP_F7_SLOT_CLASS", // F7 (f7.71): what the table by slot says of the layer's slots.
+             "LARP_F7_FLOAT_TWINS", // F7 (f7.41): views and castable textures only.
+             "LARP_F7_BIND_VA", // F7 (f7.21 bind VA): log lines only.
+             // F7 (f7.51 lists): files and log lines only.
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 3b889f5..8052bc4 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -541,6 +541,11 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::f7viewclass::figures() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.71 slot labels): `LARP_F7_SLOT_CLASS`, the labels written since the start (none
++    // while `LARP_F7_VIEW_CLASS` is off).
++    for (name, count) in crate::f7slotclass::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7 (f7.55 atomic guard): `LARP_F7_ATOMIC_GUARD`, the slots marked and the skips recorded
+     // since the start (none while it is not set).
+     for (name, count) in crate::f7atomicguard::figures() {
+-- 
+2.43.0
+

@@ -1,0 +1,33 @@
+From 23e48fe422eb51fba62a5a11e66e378fdfc17d2b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 21:20:14 +0000
+Subject: [PATCH 139/139] runner f7.71: f7.70's look-up of each level's writer
+ only where it is used (LARP_F7_ALIAS_LEVELS on, or the view's line is due)
+
+- 0137 looked up the writer of every level of a placed view at each of its
+  reads, with the switch off too: two locks and a list for each level, for
+  nothing. Off, it now stops once the view's line is said. With the switch on
+  nothing changes.
+---
+ crates/larp-gpu/src/texture.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/crates/larp-gpu/src/texture.rs b/crates/larp-gpu/src/texture.rs
+index 097385b..46b1159 100644
+--- a/crates/larp-gpu/src/texture.rs
++++ b/crates/larp-gpu/src/texture.rs
+@@ -264,6 +264,11 @@ fn level_writers(placed: This, source: This, plan: &AliasPlan) -> Vec<Option<Thi
+         return Vec::new();
+     }
+     let on = crate::resource::alias_levels();
++    // F7 (f7.71): with the switch off, nothing is asked once the view's line is said (this runs
++    // at every read of a placed view, and each level's writer takes two locks and a list).
++    if !on && !say {
++        return Vec::new();
++    }
+     let mut out = vec![None; addresses.len()];
+     let mut text = Vec::new();
+     for (level, &at) in addresses.iter().enumerate().skip(1) {
+-- 
+2.43.0
+

@@ -864,3 +864,15 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 
 **Checked here.** It type-checks for Windows; the switch's parse has a test.
 
+
+## Patches 0138 and 0139: slot labels for the runner's own slots (f7.71)
+
+Written by the driver session; reviewed here. Built and published privately in Codebreakers (its own runner workflow, run 1 of 22 Dec 2026); this folder keeps the same patches so the two recipes stay level.
+
+**Why.** With `LARP_F7_VIEW_CLASS` (f7.40) a translated program's typed loads and stores take the class (float, unsigned, signed) of the view bound at their slot from the host's table by slot. The host wrote that class only where the title writes a view into its heap. The slots the runner fills itself (staged views, a list's single slots), which every fixed table place reads through, stayed unmarked, so those reads always took the float access [doc]. On the Adreno 830 with Turnip, a float load through a view that one program both reads and writes, of a 32-bit whole-number format, returns the low 16 bits taken as a half and widened [F7, from the stored logs and the dumped programs]: job sizes of 8 to 30 groups came back as about 28 million, and the ray list's words lost their directions. A view a program only reads is loaded exactly. Since the fault sits in the runner, not in any one program, it is fixed for every program at once.
+
+**What it does (runner only, no translation, cache key or warm-up change).**
+- 0138: each slot of the runner's own gets the class of the format its view is really made in, written with its descriptor and its raw view shift by the slot's one maker, and taken off where the slot is made null. Raw, structured, constant and null views and samplers have none. On whenever `LARP_F7_VIEW_CLASS` is; `LARP_F7_SLOT_CLASS=0` turns it off. One start line, and three figures on the minute line (labels unsigned, signed, taken off).
+- 0139: f7.70's look-up of each level's writer runs only where it is used (`LARP_F7_ALIAS_LEVELS` on, or the view's line still due), not at every read of a placed view.
+
+**Checked here.** Read against the f7.40 code: the label shares the slot's dword in the table only with bits that the runner's own slots never had (the stride and the f7.55 atomic guard bits are written for the title's slots only), and the table's 2,097,152 dwords cover every slot of the heap, including the runner's. A test compares each format's class with the title-slot class for all formats 0 to 130.
