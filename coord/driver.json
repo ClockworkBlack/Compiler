@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T08:18Z",
+ "updated": "2026-12-22T09:28Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2301,37 +2301,40 @@
   {
    "id": "speckle.standin-limit-by-channel",
    "kind": "fix",
-   "status": "testing",
+   "status": "confirmed",
    "owner": "runner",
    "order": 1,
    "title": "The light stand-in holds each sample of the picture by its largest channel instead of its eye-weighted brightness, so a coloured dot counts no more than a white one (MRD331): the fix for the tint, on by default if it works",
-   "next": "In runner f7.62 (published, checked: MRD339); goes to the owner with Turnip F7pvt1 as fix try 12",
+   "next": "The matte tint is gone in fix try 12 (F7pvt1 went in at the same time, so the two are not separated); stays on",
    "evidence": [
     "MRD331",
     "MRD332",
     "MRD333",
     "MRL145",
     "MRO79",
-    "MRD334"
+    "MRD334",
+    "MRD343"
    ],
    "expect": "The violet and blue tint on papers, shirt and window frame goes or turns faint. If it stays, the stand-in is not what carries it",
-   "updated": "2026-12-22T08:56:09Z"
+   "updated": "2026-12-22T09:28:52Z"
   },
   {
    "id": "speckle.unwritten-primitives",
    "kind": "hypothesis",
-   "status": "testing",
+   "status": "out",
    "owner": "runner",
    "order": 2,
    "title": "The mesh stand-in's per-triangle records (material, tint, identifiers) or other vertex outputs are left unwritten for some triangles, so the deferred resolve lights random values: wrong shapes and random colours from one cause (the GPU session's lead)",
-   "next": "In runner f7.62 (published, checked: MRD339); goes to the owner with Turnip F7pvt1 as fix try 12",
+   "next": "The guard dropped nothing with its control working, and the wrong shapes stay",
    "evidence": [
     "MRD335",
     "MRD319",
-    "MRL145"
+    "MRL145",
+    "MRD340",
+    "MRD343"
    ],
    "expect": "If it holds, f7.60 alone leaves part of the colours, and a build that also guards those records clears shapes and colours together",
-   "updated": "2026-12-22T08:56:09Z"
+   "updated": "2026-12-22T09:28:52Z"
   },
   {
    "id": "speckle.wrong-plate-program",
@@ -2351,33 +2354,37 @@
   {
    "id": "speckle.private-memory",
    "kind": "hypothesis",
-   "status": "testing",
+   "status": "confirmed",
    "owner": "driver",
    "order": 2,
    "title": "A value spilled to private memory comes back as another pixel's",
-   "next": "Proven on the phone: pixel programs use places up to 6,143 of a stock 4,096 (MRD340). The picture still needs the owner's eye or video",
+   "next": "The fault is proven and the cure stays in every later driver; its share in the gone tint is not separated from the light limit's",
    "evidence": [
     "MRD337",
-    "MRD338"
+    "MRD338",
+    "MRD340",
+    "MRD343"
    ],
    "expect": "The graphics line shows no block from thread 4,096 on: about eleven in twelve (MRD338)",
-   "updated": "2026-12-22T09:16:57Z"
+   "updated": "2026-12-22T09:28:52Z"
   },
   {
    "id": "speckle.fix-try-12",
    "kind": "run",
-   "status": "testing",
+   "status": "done",
    "owner": "owner",
    "order": 2,
    "title": "Fix try 12: runner f7.62 with Turnip F7pvt1",
-   "next": "Ran 22 Dec, 09:07 UTC; the device was lost at 260 s (MRD341). Waiting for the video or the owner's word on the picture",
+   "next": "Judged from the video: matte tint gone, dots and wrong shapes left. Its settings, runner and driver are the base of fix try 13",
    "evidence": [
     "MRD336",
     "MRD338",
-    "MRD339"
+    "MRD339",
+    "MRD340",
+    "MRD343"
    ],
    "expect": "The tint goes: about one in four, by either fix. If the wrong surfaces stay, the large-triangle count names one to three programs",
-   "updated": "2026-12-22T09:16:57Z"
+   "updated": "2026-12-22T09:28:52Z"
   },
   {
    "id": "gpu.bad-address",
@@ -2392,6 +2399,38 @@
    ],
    "expect": "A read by address through an empty or stale page entry",
    "updated": "2026-12-22T09:16:57Z"
+  },
+  {
+   "id": "speckle.old-pictures",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "order": 1,
+   "title": "A frame's last list misses its present: 7 of 63 pictures shown are ones from exactly three presents back; the same slip earlier in a frame would give the wrong shapes",
+   "next": "The runner says whether a present can go out ahead of its frame's last list, and whether LARP_SEND_AS_PREPARED=0 is safe on f7.62",
+   "evidence": [
+    "MRD344",
+    "MRD297",
+    "MRL148"
+   ],
+   "expect": "With the setting off no old picture comes back; if they still do, the list is lost, not late",
+   "updated": "2026-12-22T09:28:52Z"
+  },
+  {
+   "id": "speckle.fix-try-13",
+   "kind": "run",
+   "status": "open",
+   "owner": "any",
+   "order": 1,
+   "title": "Fix try 13: fix try 12 plus the reflection filters weighted by largest channel and LARP_SEND_AS_PREPARED=0",
+   "next": "Waits for the runner's and the pace session's answers; then checked here before it goes to the owner",
+   "evidence": [
+    "MRD343",
+    "MRD344",
+    "MRO83"
+   ],
+   "expect": "Fewer or paler dots, about one in three; no old pictures, about one in three",
+   "updated": "2026-12-22T09:28:52Z"
   }
  ]
 }
