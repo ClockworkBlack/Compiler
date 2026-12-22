@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T10:59Z",
+ "updated": "2026-12-22T11:02Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -409,10 +409,11 @@
   {
    "id": "pace.refl-maxw",
    "kind": "fix",
-   "status": "ready",
+   "status": "testing",
    "owner": "driver",
    "title": "The reflections' spatial filter and its sibling weighted by each sample's largest colour channel and held at 4 times one over the exposure, so a pure-colour sample counts no more than a white one, for the saturated dots; private workbench only",
    "evidence": [
+    "PMD51",
     "PMD50",
     "PMD49",
     "PMD48",
@@ -420,21 +421,35 @@
     "PMD46"
    ],
    "expect": "If the dots reach the two filters as runaway samples, a lone one dims to about one and a half times the brightest honest pixel and a patch of them to a held patch of its colour, from up to hundreds of times now; nothing honest that a log has shown changes (PMD48 (2)), and the matte surfaces look as on fix try 12. Wrong if the dots stay unchanged, which puts the runaway colour after the filters or in a colour input they do not read, or if the folder's start line refuses the files",
-   "updated": "2026-12-22T10:57Z",
-   "next": "built and ready for the next fix try, beside one runner setting if the runner says that is safe (the driver's plan). Use the build held at 0.2 (the driver, 09:34 UTC), which supersedes the hold at 49 of 09:39. Four files for the phone's own replacement folder, keeping their paths; not together with pace.refl-bound. Needs the view-class setting on, as in the 09:07 run; the runner's f7.62 translates both programs as the desk does. The reflections' temporal step stays out (PMD48 (4)); naming it as a colour-census point can ride on the same fix try. The start line should show the folder's usable and wide counts two higher than the 09:07 run's and one replaced line for each filter, with the size and digest given to the driver session. The first start rebuilds the warm manifest once: not a run to judge pace on. To go back, delete the four files. A hold four times lower is a few minutes to build if the dots dim but stay"
+   "updated": "2026-12-22T11:02Z",
+   "next": "Ran on the phone at 10:39 UTC with both files replaced; the dots stayed, as their pixels are not written by the filters (PMD51). The hold's units checked: four times white at every record word, honest reflections untouched (PMD51 (5)). Keep or drop it is the driver's call; it is harmless and holds what the filters do write"
   },
   {
    "id": "pace.refl-source",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "out",
    "owner": "fps",
    "title": "Where the reflections' runaway colour starts: the screen-space resolve that feeds the spatial filters, which reads the previous frame's lit scene, not the ray tracer (desk)",
    "evidence": [
+    "PMD51",
     "PMD49"
    ],
    "expect": "With the resolve named as a colour-census point, its half-size scene input and its output (the filters' colour) both show red and blue far above green in the bad frames, the output at or above the input: a loop across frames. Wrong if the input is clean and the output red-blue (then the gain is inside the resolve: its record word or its per-channel scale), or if both are clean (then the colour enters after the filters)",
-   "updated": "2026-12-22T10:59Z",
-   "next": "Desk read done (PMD49). The driver read the resolve further (its MRD354, MRL153): the colour multiplier is 1/1/1 in all six blocks of the 15:12 run, and the per-channel factors on the haze path are a decay, so the gain I suggested is unlikely. The candidate seed is the haze light the resolve adds, uncapped and outside the store guard. The driver decided: no source-side build now, the 0.2 filters first (PMD50: every colour sample they write passes the hold). A census entry for the resolve stays an option for a later run (the driver's call)"
+   "updated": "2026-12-22T11:02Z",
+   "next": "Out as the source of the dots: in the 10:39 run the held filters ran and the bad pixels of their output were still there, so they are not filter-written, and the resolve reaches that picture only through the filters. The bad pixels are most likely ones the filters never write, which the history step reads (PMD51)"
+  },
+  {
+   "id": "pace.refl-unwritten",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "title": "The red-blue dots come from pixels of the reflection filters' output that no pass writes in that frame, read by the history step; the console reads them as black, the phone as another texture's last bytes",
+   "evidence": [
+    "PMD51"
+   ],
+   "expect": "With that picture zeroed where the title discards it (or before the two filters each frame), the census of the filters' output loses its red-blue pixels over 100 and the dots on hair gloss and glossy metal go; reflections elsewhere look as now. Wrong if they stay, which puts a render pass writing that picture, or a stale copy, in the frame",
+   "updated": "2026-12-22T11:02Z",
+   "next": "Runner side, the driver's call: read whether the picture's copy is in the shared pool and how the title first takes it each frame; the alias clear's writable-target extension is not in the build. Desk side done (PMD51)"
   }
  ]
 }
