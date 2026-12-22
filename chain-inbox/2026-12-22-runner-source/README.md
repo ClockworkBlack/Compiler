@@ -12,4 +12,4 @@ Staged 22 December. Not yet part of the chain.
 
 | ID | Open | Needs | Expect |
 |---|---|---|---|
-| MCO11 | The owner chooses: turn the 56 runner releases into drafts (hidden from others, nothing deleted, reversible) and publish later ones the same way; or keep them public and find a complete public source | The owner's word | Drafts: the owner still downloads them signed in; the app fetches no runner by itself, so nothing on the phone changes |
+| MCO11 | **Answered 22 Dec 22:38 UTC: drafts** (Compiler run 51188410926; all 56 hidden, nothing deleted; the old build copies stay). It asked: the owner chooses: turn the 56 runner releases into drafts (hidden from others, nothing deleted, reversible) and publish later ones the same way; or keep them public and find a complete public source | The owner's word | Drafts: the owner still downloads them signed in; the app fetches no runner by itself, so nothing on the phone changes |
