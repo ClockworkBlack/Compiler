@@ -1,0 +1,143 @@
+From faf16d120302f3bb36ac76b0a14cf3173f315857 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 08:15:09 +0000
+Subject: [PATCH] f7.60: the light stand-in holds each sample of the screen's
+ light by its largest channel, not its luminance
+ (LARP_F7_AMBIENT_CHANNEL_LIMIT)
+
+---
+ crates/larp-gpu/src/ambient.rs           | 74 +++++++++++++++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |  1 +
+ 2 files changed, 74 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-gpu/src/ambient.rs b/crates/larp-gpu/src/ambient.rs
+index 08ce1cb..a457d81 100644
+--- a/crates/larp-gpu/src/ambient.rs
++++ b/crates/larp-gpu/src/ambient.rs
+@@ -1026,7 +1026,14 @@ void keep(uint3 at : SV_DispatchThreadID) {
+         float3 c = max(radiance[p], 0.0);
+         c = any(isnan(c)) || any(isinf(c)) ? 0.0 : c;
+         // Lamps and glints count, but not for everything.
++#ifdef LIMIT_BY_CHANNEL
++        // F7 (f7.60): held by its largest channel, not its luminance, so a saturated glint
++        // (a pure blue sample passed at 13.9 times white's limit, red at 4.7) counts no more
++        // than a white one and cannot tint the cell; white is held as before.
++        c /= max(1.0, max(c.r, max(c.g, c.b)) / 20.0);
++#else
+         c /= max(1.0, dot(c, LUMA) / 20.0);
++#endif
+         // Not the stand-in's own light, reflected (`once`).
+         float4 share = cells[SHARES + (at.y * CX + at.x) * 25 + y * 5 + x];
+         sum += once > 0.0 && share.y > 0.0 ? c * saturate(share.x) : c;
+@@ -1693,6 +1700,26 @@ unsafe impl Send for Pass {}
+ // SAFETY: as above.
+ unsafe impl Sync for Pass {}
+ 
++/// F7 (f7.60): `LARP_F7_AMBIENT_CHANNEL_LIMIT`, on unless `0`, `off`, `false` or `no`: the
++/// keep pass holds each sample of the screen's light by its largest channel instead of by its
++/// luminance (`KEEP`, `LIMIT_BY_CHANNEL`). Read once, said once.
++fn f7_channel_limit() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = channel_limit_on(std::env::var("LARP_F7_AMBIENT_CHANNEL_LIMIT").ok().as_deref());
++        tracing::info!(
++            on,
++            "ambient: the screen's light is held per sample by its largest channel, so a saturated glint counts no \
++             more than a white one (LARP_F7_AMBIENT_CHANNEL_LIMIT; 0: by luminance, as before)"
++        );
++        on
++    })
++}
++
++fn channel_limit_on(v: Option<&str>) -> bool {
++    !v.is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "0" | "off" | "false" | "no"))
++}
++
+ fn turn_hold_enabled() -> bool {
+     static ON: OnceLock<bool> = OnceLock::new();
+     *ON.get_or_init(|| {
+@@ -1704,9 +1731,14 @@ fn turn_hold_enabled() -> bool {
+ fn make(device: &ID3D12Device, buffer: impl Fn(u64) -> Option<ID3D12Resource>) -> windows::core::Result<Pass> {
+     let mut root: Option<ID3D12RootSignature> = None;
+     let turn_hold_def = if turn_hold_enabled() { "#define TURN_HOLD\n" } else { "" };
++    let channel_def = if f7_channel_limit() { "#define LIMIT_BY_CHANNEL\n" } else { "" };
+     let mut pipeline = |part: &str, entry| -> windows::core::Result<ID3D12PipelineState> {
+         let code = crate::host::compile(
+-            &format!("#define {part}\n{turn_hold_def}#define HOLD {:?}\n#define FLOOR {:?}\n{SOURCE}", hold(), floor_level()),
++            &format!(
++                "#define {part}\n{turn_hold_def}{channel_def}#define HOLD {:?}\n#define FLOOR {:?}\n{SOURCE}",
++                hold(),
++                floor_level()
++            ),
+             entry,
+             s!("cs_5_1"),
+         )?;
+@@ -2473,6 +2505,9 @@ mod tests {
+             ("RAISE\n#define PROBE_Z_CACHE\n#define FAST_RESOLVE\n#define AO_TAPS 6", s!("raise")),
+             ("RAISE\n#define PROBE_Z_CACHE\n#define FAST_RESOLVE\n#define AO_TAPS 8", s!("raise")),
+             ("KEEP\n#define WORLD_CACHE", s!("keep")),
++            ("KEEP\n#define LIMIT_BY_CHANNEL", s!("keep")),
++            ("KEEP\n#define LIMIT_BY_CHANNEL", s!("mean")),
++            ("KEEP\n#define WORLD_CACHE\n#define LIMIT_BY_CHANNEL", s!("keep")),
+             ("PLACE\n#define WORLD_CACHE\n#define COHERENT_GATHER", s!("place")),
+             ("WORLD_UPDATE", s!("world_update")),
+             ("WORLD_REFLECT", s!("world_reflect")),
+@@ -2493,6 +2528,43 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f760_channel_limit_is_on_unless_off() {
++        for v in [None, Some("1"), Some("on"), Some(""), Some("yes")] {
++            assert!(channel_limit_on(v), "{v:?}");
++        }
++        for v in [Some("0"), Some("off"), Some(" OFF "), Some("false"), Some("no")] {
++            assert!(!channel_limit_on(v), "{v:?}");
++        }
++    }
++
++    /// The keep pass's two limits, as the HLSL makes them: white is held alike, and a saturated
++    /// glint by its largest channel is held to white's top.
++    #[test]
++    fn f760_channel_limit_holds_white_alike_and_glints_to_whites_top() {
++        let luma = [0.2126f32, 0.7152, 0.0722];
++        let by_luma = |c: [f32; 3]| {
++            let l = c[0] * luma[0] + c[1] * luma[1] + c[2] * luma[2];
++            c.map(|v| v / (l / 20.0).max(1.0))
++        };
++        let by_channel = |c: [f32; 3]| {
++            let m = c[0].max(c[1]).max(c[2]);
++            c.map(|v| v / (m / 20.0).max(1.0))
++        };
++        let white = [100.0f32; 3];
++        let (a, b) = (by_luma(white), by_channel(white));
++        for k in 0..3 {
++            assert!((a[k] - b[k]).abs() < 1e-3 && (b[k] - 20.0).abs() < 1e-3);
++        }
++        let blue = [0.0f32, 0.0, 1000.0];
++        assert!((by_luma(blue)[2] - 20.0 / 0.0722).abs() < 0.1);
++        assert!((by_channel(blue)[2] - 20.0).abs() < 1e-3);
++        let glint = [8192.0f32, 41.5, 16896.0];
++        assert!(by_channel(glint).iter().all(|&v| v <= 20.0 + 1e-3));
++        let dim = [0.5f32, 0.2, 0.9];
++        assert_eq!(by_channel(dim), dim);
++    }
++
+     #[test]
+     fn history_camera_words_reject_bad_views_and_keep_frame_tags() {
+         let camera = crate::dlssfg::Camera {
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index c5c0399..4b96fef 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -249,6 +249,7 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7 (f7.59 unwritten): runner-side preset and check passes, compiled at run time and named
+     // nowhere (`crate::f7meshunwritten`).
+     "LARP_F7_MESH_UNWRITTEN",
++    "LARP_F7_AMBIENT_CHANNEL_LIMIT",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+-- 
+2.43.0
+

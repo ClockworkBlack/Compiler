@@ -713,3 +713,17 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **Checked here.** It type-checks for Windows with and without the diagnostics feature; the check's decision and the count line's ranking pass in a stand-alone copy, and both programs compile to SPIR-V and validate. The workflow runs the tests on the Windows machine, the programs' own compile among them.
 
 **What we expect.** If unwritten vertices cause the fans and the foreign shapes, both are gone and the dropped count is above 0, mostly in a few programs. If the shapes stay and the dropped count is 0, the fault is upstream of the stand-in: the programs' inputs.
+
+## Patch 0127: the light stand-in's samples held by their largest channel (f7.60)
+
+**Why.** Fix try 11 (22 Dec, 07:59 UTC; its settings ran on f7.58, so f7.59's guard was not in it) left coloured dots, tinted surfaces and wrong shapes. In the video the sky kept its colour while white paper moved, so the tint is in the scene's light, not in the grading. The runner's light stand-in (`ambient.rs`) averages the light the visible surfaces sent out the frame before into cells, and its keep pass holds each sample by its luminance over a limit of 20. Luminance weighs green heavily and blue lightly, so against white a pure blue sample passes at 13.9 times the limit, red at 4.7 and green at 1.4. A few runaway reflection texels (the census had red 8,192, green 41.5 and blue 16,896) then tint every matte surface violet-blue [inferred from the code and the census].
+
+**What it does (runner only, no translation change, so no warm-up).**
+- **`LARP_F7_AMBIENT_CHANNEL_LIMIT`** (on by default; 0 as before): the keep pass holds each sample by its largest channel instead. White and grey are held exactly as before; a saturated glint counts no more than a white one. The stand-in's passes are the runner's own and are compiled at start.
+- One line at start says which limit is in use.
+
+**Cost.** None measurable: the same pass, one different line.
+
+**Checked here.** It type-checks for Windows; the switch and the arithmetic have tests (white held alike, a pure blue sample held to white's top, the census glint inside the limit, a dim sample untouched), and every ambient pass is compiled with and without the new limit on the Windows machine.
+
+**What we expect.** If runaway glints feed the tint, the scene's colour cast steadies and the light on matte surfaces turns neutral. The dots on glossy spots come from the reflections themselves and are not changed by this.
