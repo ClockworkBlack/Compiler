@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T11:34Z",
+ "updated": "2026-12-22T11:38Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2454,18 +2454,21 @@
    "status": "lead",
    "owner": "runner",
    "order": 1,
-   "title": "The runaway red and blue sit in parts of the reflection filters' output picture that the two filters do not write in that frame: a third writer, or places left from before and read as valid",
-   "next": "Runner: did the clear act every frame, did ALIAS_OWN act, when does the census read. Pace session: can the filters store infinite or not-a-number results; a pack with finite-only stores",
+   "title": "A pass before the reflection filters writes runaway red and blue into the filters' output picture each frame; the filters do not overwrite those texels",
+   "next": "Runner f7.67 names the writer and can place the clear right before the filter (fix try 16)",
    "evidence": [
     "MRD355",
     "MRL154",
     "MRO85",
     "MRD357",
     "MRD364",
-    "MRL155"
+    "MRL155",
+    "MRD365",
+    "MRL156",
+    "MRO86"
    ],
    "expect": "A third writer for mirror-smooth tiles, about one in two; never-written places read anyway, about one in three",
-   "updated": "2026-12-22T11:34Z"
+   "updated": "2026-12-22T11:38Z"
   },
   {
    "id": "speckle.fix-try-14",
@@ -2474,7 +2477,7 @@
    "owner": "owner",
    "order": 1,
    "title": "Fix try 14: fix try 13 plus memory of its own for every reflection-format picture (LARP_F7_ALIAS_OWN=26), on runner f7.64 and Turnip F7pvt2 as installed",
-   "next": "Not a test: the log shows no sign the setting acted (asked of the runner)",
+   "next": "No test: no shared layout exists in these runs, so the setting could not act (MRD365)",
    "evidence": [
     "MRD355",
     "MRD356",
@@ -2483,10 +2486,11 @@
     "MRO85",
     "MRD358",
     "MRD364",
-    "MRL155"
+    "MRL155",
+    "MRD365"
    ],
    "expect": "The coloured dots and streaks on hair, shirt and glossy metal go or thin out clearly: about two in five",
-   "updated": "2026-12-22T11:34Z"
+   "updated": "2026-12-22T11:38Z"
   },
   {
    "id": "speckle.fix-try-15",
@@ -2495,17 +2499,18 @@
    "owner": "owner",
    "order": 2,
    "title": "Fix try 15: fix try 14 plus the reflection filters' output set to zero at the start of each frame (LARP_F7_CLEAR_AT), as the console's discard reads",
-   "next": "The owner saw it look better, the census shows the same bad values; whether the clear acted every frame is asked of the runner",
+   "next": "The clear acted, but before an earlier writer of each frame; the one frame with the clear right before the filter was clean (MRD365)",
    "evidence": [
     "MRD357",
     "MRD359",
     "MRD360",
     "MRD361",
     "MRD364",
-    "MRL155"
+    "MRL155",
+    "MRD365"
    ],
    "expect": "If dots or stale reflections remain after fix try 14, they go here: about one in two; dark patches where a reflection is missing: about one in five",
-   "updated": "2026-12-22T11:34Z"
+   "updated": "2026-12-22T11:38Z"
   },
   {
    "id": "speckle.discard-zero",
@@ -2513,13 +2518,31 @@
    "status": "lead",
    "owner": "runner",
    "title": "Runner f7.66 (held, unpublished): zero a shared-memory picture the title discards into a written state, before its first writer (LARP_F7_DISCARD_ZERO=1)",
-   "next": "Publish and check only after a run shows fix try 15's clear removes the dots; then measure its clears a minute",
+   "next": "Held: no shared layout exists in these runs, so a rule for shared-memory pictures would not have caught this one; revisit after the writer is named",
    "evidence": [
     "MRD362",
-    "MRD363"
+    "MRD363",
+    "MRD365"
    ],
    "expect": "Its per-picture lines list the filters' 853x480 picture; if not, the narrow clear stays the answer",
-   "updated": "2026-12-22T11:07Z"
+   "updated": "2026-12-22T11:38Z"
+  },
+  {
+   "id": "speckle.fix-try-16",
+   "kind": "run",
+   "status": "open",
+   "owner": "runner",
+   "order": 1,
+   "title": "Fix try 16: the reflection filters' picture cleared right before the first filter each frame, on runner f7.67; the log names the earlier writer",
+   "next": "Runner builds and publishes f7.67; the driver checks it; the run sheet writes the entry",
+   "evidence": [
+    "MRD364",
+    "MRD365",
+    "MRL156",
+    "MRO86"
+   ],
+   "expect": "The coloured dots and streaks go, as in the one clean frame of fix try 15: about two in three. Some reflections may go missing if the earlier pass's output was meant to stay",
+   "updated": "2026-12-22T11:38Z"
   }
  ]
 }
