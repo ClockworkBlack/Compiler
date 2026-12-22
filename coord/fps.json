@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T22:47Z",
+ "updated": "2026-12-22T22:52Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -554,11 +554,12 @@
    "owner": "fps",
    "title": "Title compute time may fall at the runner build that fixes the misread, because two light-cache jobs stop running at the 2,048-group cap; that fall is not credited to any other arm",
    "evidence": [
+    "PMD64",
     "PMD62"
    ],
    "expect": "Those two jobs drop to about one group a frame, and title compute time falls with no pace change. Wrong if their group counts stay at the cap",
-   "next": "Read the two jobs' group counts and the title compute time in the first run on the new build, against the last run before it",
-   "updated": "2026-12-22T21:58Z"
+   "next": "One of the two jobs read back one group at f7.71 (27.8 million, cut to 2,048, before); the other was not read back; the time saved needs the GPU time per program of speed try 1",
+   "updated": "2026-12-22T22:52Z"
   },
   {
    "id": "pace.view-readying",
@@ -580,11 +581,26 @@
    "owner": "fps",
    "title": "Where the world's GPU time goes after fix try 21: GPU time by program and by game feature, from a clean, cool baseline with every colour-hunt diagnostic off",
    "evidence": [
+    "PMD64",
     "PMD63"
    ],
    "expect": "The world above 2 fps with the diagnostics off and a cool start; GPU time still most of each frame, people and probe lighting on top as on 18 Dec. Wrong if the programs' GPU time adds up to far less than the frame time",
-   "next": "The driver session sets the run (fix try 21's set-up, diagnostics off, GPU time per program on, run log on, cool start); fps ranks it and hands the GPU side to the gpu session",
-   "updated": "2026-12-22T22:47Z"
+   "next": "Rides on speed try 1 (GPU time per program on, colour-hunt logging off); fps ranks it and hands the GPU side to the gpu session",
+   "updated": "2026-12-22T22:52Z"
+  },
+  {
+   "id": "pace.speed-try-1",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "Speed try 1: fix try 21 with crowd density at 25 %, the colour-hunt logging off and GPU time per program on",
+   "evidence": [
+    "PMD64",
+    "PMD63"
+   ],
+   "expect": "At thermal status 2 or less, world fps above the 22:35 run's 1.7 and GPU time a frame below its 361 ms, with fewer draws and about half the people's GPU calls; the picture as fix try 21's with fewer people. Wrong if draws and people's calls stay the same, or the frame stays near 600 ms",
+   "next": "The driver session checks it and hands it to the owner; fps reads the run and ranks its GPU time by program",
+   "updated": "2026-12-22T22:52Z"
   }
  ]
 }
