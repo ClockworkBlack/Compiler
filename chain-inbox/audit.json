@@ -8301,6 +8301,15 @@
    "notes": []
   },
   {
+   "id": "MCD37",
+   "where": "chain-inbox/2026-12-22-owner-verdicts/README.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
    "id": "MCD36",
    "where": "chain-inbox/2026-12-22-runner-source/README.md:7",
    "ok": true,
@@ -13948,6 +13957,11 @@
   "chain-inbox/2026-12-22-iphone-madeira": {
    "ready": 2,
    "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-22-owner-verdicts": {
+   "ready": 0,
+   "needs a label": 0,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-22-runner-source": {

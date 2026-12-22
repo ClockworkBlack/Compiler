@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1876; pass: 1876; fail: 0.
+- Staged lines: 1877; pass: 1877; fail: 0.
 - Lines that touch an existing chain line (compare them first): 43.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -123,6 +123,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-18-mod-community | 2 | 1 | 0 |
 | chain-inbox/2026-12-18-pace-monitors | 2 | 1 | 0 |
 | chain-inbox/2026-12-22-iphone-madeira | 2 | 1 | 0 |
+| chain-inbox/2026-12-22-owner-verdicts | 0 | 0 | 0 |
 | chain-inbox/2026-12-22-runner-source | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
 | all | 1737 | 1041 | 248 |
