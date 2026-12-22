@@ -2619,7 +2619,7 @@
    "owner": "owner",
    "order": 1,
    "title": "Fix try 18: the lighting-history program refuses out-of-range specular and translucent light where it comes in (two files in Download/F7/shader-replace, 16 times white or 256 raw), on runner f7.68, no new build. Fix try 19 is the same with the irradiance cache's gather running again",
-   "next": "Handed to the owner on 22 Dec, 18:22 UTC: the list of 39 runs (SHA-256 153b5818) and the shader zip (MRD381). Waits for the run; fix try 19 only after it",
+   "next": "Handed to the owner on 22 Dec, 18:21 UTC: the list of 39 runs (SHA-256 153b5818) and the shader zip (MRD381). Waits for the run; fix try 19 only after it",
    "evidence": [
     "MRL159",
     "MRD379",
