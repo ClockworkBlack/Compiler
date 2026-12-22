@@ -112,7 +112,7 @@
    ],
    "expect": "No new title addresses, function names or program names on any branch from now on; wrong if a staged line or report quotes one again (the chain-prep audit does not check for it)",
    "updated": "2026-12-22T18:45Z",
-   "next": "The owner's word of 22 Dec: runner builds go on from this public repository for now, so nothing here is deleted; a private copy of the 56 runner releases is being made in Codebreakers (52 there and checked, 4 to go). Remaining: the old text in history and on the other branches. Only a history rewrite and force-push, or GitHub Support, removes it: the owner's call, as with the 2 December rewrite"
+   "next": "The owner's word of 22 Dec: runner builds go on from this public repository for now, so nothing here is deleted; a private copy of all 56 runner releases up to f7.68 is in Codebreakers, each with its program's SHA-256 the same as here. Remaining: the old text in history and on the other branches. Only a history rewrite and force-push, or GitHub Support, removes it: the owner's call, as with the 2 December rewrite"
   },
   {
    "id": "pace.run-switcher-app",
