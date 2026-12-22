@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-21T23:06Z",
+ "updated": "2026-12-22T08:12Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1298,11 +1298,12 @@
     "MRD318",
     "MRD319",
     "MRD320",
-    "MRD326"
+    "MRD326",
+    "MRD329"
    ],
    "expect": "The GPU session: the wrong shapes go at about 50 to 60 %. The runner: the streaks from the centre may go and the slabs stay, since whole objects replaced look like wrong input. The colour cast and the dots stay. The count line says whether unwritten vertices are drawn at all",
-   "next": "The owner runs Fix try 11, which holds fix try 10 whole (or Fix try 10 itself if 11 does not reach the world). Read the count line first (drops, checked, guarded), then the video.",
-   "updated": "2026-12-21T21:57Z"
+   "next": "Still untested: the 22 Dec 07:59 UTC run used f7.58. The owner puts the f7.59 exe in place and picks Fix try 11 again; first check the build line, then the count line's guarded and skipped figures before its drops",
+   "updated": "2026-12-22T08:12Z"
   },
   {
    "id": "speckle.f758-piece-rest",
@@ -2228,61 +2229,90 @@
    "status": "lead",
    "owner": "any",
    "order": 2,
-   "title": "The cast changes colour every frame and the hair dots take its colour (fix try 9 video): one fault. The grading table's bake 052a2316a03b9ba1 holds a white balance (temperature and green-to-magenta tint, read each frame from a parameter texture whose writer no log names), and the casts lie on its two axes; a program also measures the scene's average colour. Second reading: the light stand-in, fed by the frame before, is tinted by wrong surfaces",
-   "next": "Fix try 11 closes the late read of persistent tables (LARP_DEFER_LISTS=0) and prints the bake's views. If the cast still moves: the runner's build that copies constant and parameter buffers at recording (fix try 12).",
+   "title": "The tint sits in the scene's light, not in the grading: the sky holds its colour while papers, hair and shirt change; the white balance is steady (MRD330). Lead: the light stand-in, fed by the picture before, limits each sample by eye-weighted brightness, so a pure blue dot counts about 14 times a white one (MRD331)",
+   "next": "speckle.standin-limit-by-channel",
    "evidence": [
-    "MRD321",
     "MRD314",
+    "MRD321",
     "MRD322",
     "MRD323",
-    "MRD324"
-   ]
+    "MRD324",
+    "MRD330",
+    "MRD331",
+    "MRL145"
+   ],
+   "updated": "2026-12-22T08:12Z"
   },
   {
    "id": "speckle.jobs-dropped-at-bound",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "out",
    "owner": "runner",
    "order": 3,
    "title": "All 20 stored world runs since 19 Dec dropped compute jobs at the container's 500 ms wait bound (48 to 14,206 a run); the grading bake was the first job dropped in two of them, and its set-once feeder table, character skinning and hair strand jobs are at risk; the base warns that dropped set-once work stays wrong for minutes. The GPU session ranks removing the drops first among settings (about 40 % for tint and hair dots)",
-   "next": "On fix try 11 as LARP_F7_COMPUTE_WAIT_MS=0 (taken as unset): the warning line should appear and the drop line should not; expect 60 to 80 s of standstill at world start, as on f7.24.",
+   "next": "Ruled out as the tint's and dots' cause: 0 drops on 22 Dec and both remain (MRD329, MRD330). Keep the wait bound unset if the start pause (13.7 s and 11.8 s) is acceptable",
    "evidence": [
     "MRD321",
     "MRD323",
     "MRD324",
-    "MRD325"
-   ]
+    "MRD325",
+    "MRD329",
+    "MRD330"
+   ],
+   "updated": "2026-12-22T08:12Z"
   },
   {
    "id": "speckle.fix11-colour",
    "kind": "fix",
-   "status": "testing",
+   "status": "failed",
    "owner": "owner",
    "order": 2,
-   "title": "Fix try 11 (with the owner since 21 Dec 22:57 UTC, not run yet): fix try 10's settings on runner f7.59 plus no dropped jobs (the wait bound unset, written as 0), lists translated when recorded (LARP_DEFER_LISTS=0; never run on the phone), a guard on the grading bake's store, and program-info lines for the bake, its made-once table and the statistics program",
-   "next": "The owner runs Fix try 11 (Fix try 10 if it does not reach the world): cool, unplugged, a minute in the world after any standstill, a 30 to 60 s video with the camera still. Read in this order: the taken-as-unset line and no drop line; the deferred-lists start line; the count line, its guarded and skipped figures before its drops (a drop count of 0 proves nothing if few items were guarded); any line that a page shaders read has no copy; the info lines for the bake; frame times and the 5 s GPU line against fix try 9 (0.9 fps, 339 ms), which prices the guard and the list switch; then the video for the cast, the hair dots and the shapes.",
+   "title": "Fix try 11's settings ran 22 Dec 07:59 UTC on runner f7.58 (the f7.59 exe was not in place): no dropped jobs, lists translated when recorded, the bake's guard took; the tint and the dots remain (MRD329, MRD330)",
+   "next": "The colour settings are answered. The entry runs once more on f7.59, for the shape guard (speckle.standin-unwritten-vertices)",
    "evidence": [
-    "MRD321",
     "MRD320",
+    "MRD321",
     "MRD322",
     "MRD323",
     "MRD324",
     "MRD325",
-    "MRD326"
-   ]
+    "MRD326",
+    "MRD329",
+    "MRD330"
+   ],
+   "updated": "2026-12-22T08:12Z"
   },
   {
    "id": "speckle.wb-neutral-fallback",
    "kind": "fix",
-   "status": "lead",
+   "status": "out",
    "owner": "driver",
    "order": 4,
    "title": "Fallback for the cast, built by the pace session and held: a replacement for the grading bake 052a2316a03b9ba1 with the title's white balance switched off (neutral 6,500 K, no tint). Ships only as a compromise: the art's warm and cool grade goes, and a changed replacement folder costs one full warm-manifest rebuild",
-   "next": "Only if the cast still moves after fix try 11. The runner confirmed its loader takes it and that a replacement wins over the store guard on the same program; weigh it against the runner's fix try 12 build.",
+   "next": "Not needed: the white balance is steady and the tint is not in the grading (MRD330)",
    "evidence": [
+    "MRD323",
     "MRD327",
-    "MRD323"
-   ]
+    "MRD330"
+   ],
+   "updated": "2026-12-22T08:12Z"
+  },
+  {
+   "id": "speckle.standin-limit-by-channel",
+   "kind": "fix",
+   "status": "lead",
+   "owner": "runner",
+   "order": 1,
+   "title": "The light stand-in holds each sample of the picture by its largest channel instead of its eye-weighted brightness, so a coloured dot counts no more than a white one (MRD331): the fix for the tint, on by default if it works",
+   "next": "The runner confirms the limit in its f7.59 tree and builds it; in the same build, if cheap, the reflection filters' output held to their brightest scaled input (MRD324 (5), MRD328 (2)) for the dots. Then one entry: fix try 11's settings on that build",
+   "evidence": [
+    "MRD331",
+    "MRD332",
+    "MRL145",
+    "MRO79"
+   ],
+   "expect": "The violet and blue tint on papers, shirt and window frame goes or turns faint. If it stays, the stand-in is not what carries it",
+   "updated": "2026-12-22T08:12Z"
   }
  ]
 }
