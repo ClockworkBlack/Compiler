@@ -191,7 +191,7 @@
     "MCL15"
    ],
    "expect": "1,000 to 2,000 MB cold at minute 4; moved, 0.5 to 1.1 GB more RAM available. Wrong if under 500 MB is cold, or it is read back and the patch stops by itself",
-   "next": "22 Dec 23:30 UTC: the driver asked for 7042 to be released (the owner wants the game to fit 16 GB, the driver says): run 213 (id 51198448980) builds and releases it. Draft Memory try 1 (speed try 1 plus WINE_F7_COLD_MB=2048) is with the driver, who chose 2048 with no count-only run (the owner runs only fix tries) and reads patch 0038 before it is handed over. Not run on a phone",
+   "next": "22 Dec 23:30 UTC: the driver asked for 7042 to be released (the owner wants the game to fit 16 GB, the driver says): run 213 (id 51198448980) released it as f7-proton-11.0-2-arm64ec-7042-run213 (.wcp 118,632,731 bytes, SHA-256 f303ec53...6e49f, checked). Draft Memory try 1 (speed try 1 plus WINE_F7_COLD_MB=2048) is with the driver, who chose 2048 with no count-only run (the owner runs only fix tries) and reads patch 0038 before it is handed over. Not run on a phone",
    "updated": "2026-12-22T18:43Z"
   }
  ]
