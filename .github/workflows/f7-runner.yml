@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.18"
+        default: "f7.41"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,6 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.18' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -39,6 +38,14 @@ env:
   VODKA_TARGET: ad61e45734ef790fe2de3f16e425eb566e48fc2d
   # the tree the prepare script printed for these three commits on 16 Dec 2026 (Linux); a different one stops the build
   EXPECTED_TREE: 42ed93a2b931f5e41ec46aef68fb39baa9b0512d
+  # skuza-oss/vodka is no longer on GitHub (22 Dec 2026). The two commits above come from the owner's private copy
+  # instead: a git bundle in the private repository ClockworkBlack/Codebreakers (source/vodka/), read with the
+  # repository secret CODEBREAKERS_READ (a fine-grained token, that repository only, Contents: read-only) at a
+  # fixed commit, and checked by its SHA-256. Nothing of it is published here.
+  SOURCE_REPO: ClockworkBlack/Codebreakers
+  SOURCE_COMMIT: 39226b65bffdce3d31312436027b0041986c31ce
+  SOURCE_BUNDLE: source/vodka/skuza-vodka-8c65543e-ad61e457.bundle
+  SOURCE_BUNDLE_SHA256: f7acbfaea03ceb57925ef8f6d9073be19b0d93f0e99fd68683f03e32e827bb14
 
 jobs:
   build:
@@ -53,8 +60,24 @@ jobs:
         with:
           path: compiler
 
+      # The build's label: the dispatch's, else the one line of kit/xbox-series/runner/LABEL. It is not
+      # kept in this file: a release is refused when this file at the branch's tip differs from the one
+      # the build started from, so a version bump here during a build killed that build's release.
+      - name: Read the label
+        shell: bash
+        env:
+          ASKED: ${{ inputs.label }}
+        run: |
+          set -euo pipefail
+          LABEL="${ASKED:-$(tr -d ' \r\n' < compiler/kit/xbox-series/runner/LABEL)}"
+          [[ "$LABEL" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "label '$LABEL' is not a plain word"; exit 1; }
+          echo "LABEL=$LABEL" >> "$GITHUB_ENV"
+          echo "label: $LABEL"
+
       - name: Rebuild the fork's v0.8.5 source and apply the kit's patches
         shell: bash
+        env:
+          CODEBREAKERS_TOKEN: ${{ secrets.CODEBREAKERS_READ || secrets.CODEBREAKERS_TOKEN }}
         run: |
           set -euo pipefail
           git init -q vl
@@ -62,9 +85,19 @@ jobs:
           git fetch -q --no-tags https://github.com/cgz12345/vodka-legacy.git "$LEGACY_COMMIT"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$LEGACY_COMMIT"
+          # skuza-oss/vodka's two commits, from the owner's private copy (see SOURCE_REPO above)
+          if [ -z "${CODEBREAKERS_TOKEN:-}" ]; then
+            echo "::error::The repository secret CODEBREAKERS_READ is not set: the base source (skuza-oss/vodka, gone from GitHub) is read from $SOURCE_REPO with it"
+            exit 1
+          fi
+          curl -fsSL --retry 4 -H "Authorization: Bearer $CODEBREAKERS_TOKEN" -H "Accept: application/vnd.github.raw" \
+            -o ../vodka.bundle "https://api.github.com/repos/$SOURCE_REPO/contents/$SOURCE_BUNDLE?ref=$SOURCE_COMMIT"
+          echo "$SOURCE_BUNDLE_SHA256  ../vodka.bundle" | sha256sum -c -
           git init -q vodka-base
-          git -C vodka-base fetch -q --no-tags https://github.com/skuza-oss/vodka.git \
-            "$VODKA_SCAFFOLD:refs/heads/replay-base" "$VODKA_TARGET:refs/heads/vodka070"
+          git -C vodka-base fetch -q ../../vodka.bundle \
+            "refs/heads/scaffold-v0.5.5:refs/heads/replay-base" "refs/heads/target-v0.7.0:refs/heads/vodka070"
+          test "$(git -C vodka-base rev-parse refs/heads/replay-base)" = "$VODKA_SCAFFOLD"
+          test "$(git -C vodka-base rev-parse refs/heads/vodka070)" = "$VODKA_TARGET"
           git -C vodka-base checkout -q --detach refs/heads/replay-base
           python tools/prepare-vodka070-full.py --vodka vodka-base --out vodka-integration --ledger full070.json | tee prepare.log
           grep -q "development tree: $EXPECTED_TREE" prepare.log
@@ -161,6 +194,91 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --locked -p larp-loader --lib -- f718_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0055 and after (f7.19): the colour census (its shaders compile with FXC here).
+          cargo test --locked -p larp-gpu --lib -- f719_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0060 and after (f7.20): typed buffer views' declared type against the bound view's, and the uint places.
+          cargo test --locked -p larp-gpu --lib -- f720_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p larp-shader --lib -- f720_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0065 and after (f7.21): the bound buffers' GPU addresses, and the named programs' containers from the cache.
+          cargo test --locked -p larp-gpu --lib -- f721_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0070 and 0071 (f7.22): the warm manifest's runtime-only list, and VISE's xinput1_4 verdict.
+          cargo test --locked -p larp-gpu --lib -- pipeline::manifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p larp --bin vodka -- f722_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.23: the title's names and hashes are compared as digests (f7digest); behaviour as f7.22.
+          cargo test --locked -p larp-gpu --lib -- f7digest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.25: the bound on a dispatch's wait for its compute pipeline.
+          cargo test --locked -p larp-gpu --lib -- f725_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.26: the title's first pressed pad reading.
+          cargo test --locked -p larp-hle --lib -- f726_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.27: the stall report's stacks under Wine.
+          cargo test --locked -p larp-gpu --lib -- f726_stall
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.29: the shader save's root signature files.
+          cargo test --locked -p larp-gpu --lib -- f729_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.30: the shader save's host root signatures.
+          cargo test --locked -p larp-gpu --lib -- f730_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.31: the busiest threads' CPU line.
+          cargo test --locked -p larp-gpu --lib -- f731_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.32: the store guard of named programs.
+          cargo test --locked -p larp-shader --lib -- f732_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p larp-gpu --lib -- f732_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.33: the census point before the reflections' spatial filter.
+          cargo test --locked -p larp-gpu --lib -- f733_ f719_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.34: the shader cache's minute line.
+          cargo test --locked -p larp-gpu --lib -- f734_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.35 and f7.36: the census's kinds; the world's card time line.
+          cargo test --locked -p larp-gpu --lib -- f735_ f719_ f736_ f718_ f732_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.37: the frame graph, the census's value ranges, the two-pass compaction and the mesh switches.
+          cargo test --locked -p larp-gpu --lib -- f737_ f78_mesh f736_mesh f718_mesh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.39: the phase plan; the GPU time line keeps its text without a plan.
+          cargo test --locked -p larp-gpu --lib -- f7phases f7gputime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.40: the mismatch file (its translator part is held back by 0092).
+          cargo test --locked -p larp-gpu --lib -- f740_ f720_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.41: the float twins (switch, formats, self-test verdict, lines) and the phases' twins lever.
+          cargo test --locked -p larp-gpu --lib -- f741_ f7phases
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.57: the alias pool's own formats, the format probe's 8- and 16-bit cases and both
+          # its programs compiled, and the mesh groups past the cap.
+          cargo test --locked -p larp-gpu --lib -- f757_ f746_ f7meshcut::
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.58: the streamed pieces' rest and the refills' wait (both switches), and the warm manifest's run-time list.
+          cargo test --locked -p larp-gpu --lib -- pieces::piece_rest_ pieces::fill_wait_ f758_ runtime_changes_reuse_entries_but_description_inputs_do_not
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.59: the mesh order and unwritten-vertex switches, the check's decision, the count line's ranking and both programs compiled.
+          cargo test --locked -p larp-gpu --lib -- f759_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.60: the light stand-in's channel limit (switch and arithmetic) and every ambient pass compiled with it.
+          cargo test --locked -p larp-gpu --lib -- f760_ ambient::tests::the_passes_compile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.61: the rest's clear and counts, and both guard programs compiled again with it.
+          cargo test --locked -p larp-gpu --lib -- f762_ f761_ f759_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # f7.63: the memory hold's switch, the depth-only count, the census by hash.
+          cargo test --locked -p larp-gpu --lib -- f763_ f764_ f765_ f766_ f767_ f768_ f769_ f770_ f771_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # The translator (f7.40's view class, and 0093's gathers): its whole suite.
+          cargo test --locked -p larp-shader --lib
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
         shell: bash
@@ -174,6 +292,38 @@ jobs:
           grep -a -c "LARP_F7_MOST_DROP" out/vodka-legacy.exe
           grep -a -c "LARP_F7_ALIAS_TILED_WINE" out/vodka-legacy.exe
           grep -a -c "LARP_STREAM_TOTAL_CAP" out/vodka-legacy.exe
+          # 0125 (f7.58): the pieces' rest and the refills' wait
+          grep -a -c "LARP_F7_PIECE_REST" out/vodka-legacy.exe
+          grep -a -c "LARP_F7_FILL_WAIT" out/vodka-legacy.exe
+          grep -a -c "LARP_F7_MESH_CUT" out/vodka-legacy.exe
+          # 0126 (f7.59): the mesh stand-in's order and its unwritten-vertex guard
+          grep -a -c "LARP_F7_MESH_ORDER" out/vodka-legacy.exe
+          grep -a -c "LARP_F7_MESH_UNWRITTEN" out/vodka-legacy.exe
+          # 0127 (f7.60): the light stand-in's channel limit
+          grep -a -c "LARP_F7_AMBIENT_CHANNEL_LIMIT" out/vodka-legacy.exe
+          # 0128 (f7.61): the mesh stand-in's rest cleared
+          grep -a -c "LARP_F7_MESH_CLEAR_REST" out/vodka-legacy.exe
+          # 0129 (f7.62): the guard's control, large primitives and immediate draws
+          grep -a -c "immediate draws (f7.62)" out/vodka-legacy.exe
+          # 0130 (f7.63): view heap slots hold their copies; shadow maps counted apart
+          grep -a -c "LARP_F7_MEMORY_HOLD" out/vodka-legacy.exe
+          grep -a -c "in depth-only passes (shadow maps)" out/vodka-legacy.exe
+          # 0131 (f7.64): the presents' line
+          grep -a -c "presents (f7.64)" out/vodka-legacy.exe
+          # 0132 (f7.65): the second replacement folder
+          grep -a -c "LARP_F7_SHADER_REPLACE_2" out/vodka-legacy.exe
+          # 0133 (f7.66): discarded pooled textures cleared to zero
+          grep -a -c "LARP_F7_DISCARD_ZERO" out/vodka-legacy.exe
+          # 0134 (f7.67): the clear's named placement and first-writer line
+          grep -a -c "f7.67 named" out/vodka-legacy.exe
+          # 0135 (f7.68): the alias copy's source by the host's last write
+          grep -a -c "LARP_F7_ALIAS_SOURCE" out/vodka-legacy.exe
+          # 0136 (f7.69): a dispatch waits on for its compute pipeline instead of being dropped
+          grep -a -c "LARP_F7_COMPUTE_KEEP" out/vodka-legacy.exe
+          # 0137 (f7.70): a placed view's levels from their own writers
+          grep -a -c "LARP_F7_ALIAS_LEVELS" out/vodka-legacy.exe
+          # 0138 (f7.71): each slot of the runner's own labelled with its view's class
+          grep -a -c "LARP_F7_SLOT_CLASS" out/vodka-legacy.exe
           # 0005 (memory in place), 0006 (smaller heaps and windows), 0007 (back-pressure), 0008 (the fed heap), 0009 (geometry), 0011 (the remap override)
           for name in LARP_F7_DIRECT LARP_F7_DIRECT_HEAP LARP_F7_DIRECT_PIECES LARP_F7_DIRECT_MAX_MB \
                       LARP_CARD_HEAP_MB LARP_F7_WINDOW_KB LARP_F7_BACKPRESSURE LARP_F7_PRESSURE_FILE \
@@ -204,6 +354,13 @@ jobs:
             grep -a -c "$name" out/vodka-legacy.exe
           done
           grep -a -c "dispatch guard: by default (f7.8)" out/vodka-legacy.exe
+          # f7.18: the colour fix's switches and the diagnosis run's
+          for name in LARP_F7_FSR_GUARD LARP_F7_FSR_VERSION LARP_F7_RT_RESOLVES LARP_F7_SSR LARP_F7_MESH_LIVE \
+                      LARP_F7_TARGET_WRITERS LARP_F7_SHADER_SAVE_ONLY \
+                      LARP_F7_COLOUR_CENSUS LARP_F7_COLOUR_CENSUS_BRIGHT LARP_F7_COLOUR_CENSUS_AT \
+                      LARP_F7_UINT_PLACES LARP_F7_VIEW_MISMATCH LARP_F7_BIND_VA LARP_F7_VISE_ORDER LARP_F7_COMPUTE_WAIT_MS LARP_STALL_STACKS; do
+            grep -a -c "$name" out/vodka-legacy.exe
+          done
           cp compiler/kit/xbox-series/runner/patches/*.patch out/
           cp vl/full070.json out/SOURCE-LEDGER.json
           {
@@ -214,6 +371,8 @@ jobs:
             echo "  tools/prepare-vodka070-full.py merges https://github.com/skuza-oss/vodka at"
             echo "  $VODKA_SCAFFOLD (scaffold) and $VODKA_TARGET (v0.7.0)"
             echo "  into source tree $EXPECTED_TREE;"
+            echo "  (skuza-oss/vodka is no longer on GitHub; this build read those two commits from the owner's"
+            echo "  copy, a git bundle with SHA-256 $SOURCE_BUNDLE_SHA256)"
             echo "  then the .patch files beside this file, applied with git am;"
             echo "  built by .github/workflows/f7-runner.yml of $GITHUB_REPOSITORY at $GITHUB_SHA"
             echo "  (cargo build --locked --release -p larp, Rust as rust-toolchain.toml pins it)."
@@ -221,10 +380,16 @@ jobs:
           (cd out && sha256sum vodka-legacy.exe | tee SHA256SUMS)
           ls -l out
 
+      # The owner's ruling of 22 Dec 2026: the runner does not go out publicly, as a release or as an
+      # artifact of this public repository. The artifact keeps the build's record (sums, source, ledger)
+      # without the exe; the exe goes only to a draft release, and only when publish_release is set.
       - uses: actions/upload-artifact@v4
         with:
-          name: f7-runner
-          path: out/
+          name: f7-runner-record
+          path: |
+            out/SHA256SUMS
+            out/SOURCE.txt
+            out/SOURCE-LEDGER.json
           if-no-files-found: error
 
       - name: Create the prerelease
@@ -232,10 +397,11 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: f7-runner-vodka-legacy-0.8.5-${{ inputs.label }}-run${{ github.run_number }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
+          TAG="f7-runner-vodka-legacy-0.8.5-$LABEL-run$RUN_NUMBER"
           { cat out/SOURCE.txt; echo; echo "Test build; not run on the phone."; echo; echo "SHA-256:"; cat out/SHA256SUMS; } > notes.txt
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "F7 runner: Vodka Legacy 0.8.5 ${{ inputs.label }} (test build)" \
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --draft \
+            --title "F7 runner: Vodka Legacy 0.8.5 $LABEL (test build)" \
             --notes-file notes.txt out/vodka-legacy.exe out/SHA256SUMS out/SOURCE.txt out/SOURCE-LEDGER.json out/*.patch
