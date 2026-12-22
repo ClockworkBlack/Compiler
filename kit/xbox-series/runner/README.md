@@ -6,6 +6,9 @@
 
 **Why:** on 16 Dec the title's process on the Fold 7 grew from 4 GB to 15 GB in about 16 s, right after its first frames, with 3.3 GB of GPU memory beside it, on a phone with 15.1 GB [F7]. Four of five runs ended during or soon after that burst (Android's memory killer three times, exit code 3 once, the process gone without a record once). Of the 15 GB, 8.5 GB was the process's own memory in compressed swap, and by the phone's memory figures that swap can have cost little real memory [inferred: the compressed store's own count is not readable], which is what pages holding one repeated value cost. The runner's source says the title "zeroes memory with a `clzero` loop all through a frame". So most of the burst is most likely the title writing zeros into memory it was just given and then never uses [inferred].
 
+
+> **Base source (22 Dec 2026).** skuza-oss/vodka, whose two commits the recipe merges, is no longer on GitHub. The workflow now reads them from the owner's private copy: a git bundle in the private repository, read with the repository secret `CODEBREAKERS_TOKEN` (a fine-grained token for that repository only, Contents: read-only) at a fixed commit and checked by SHA-256. The source isn't copied here: besides the replacement shaders, it holds words of the title's machine code and title program hashes. Without the secret the build stops at its first step and says why.
+
 ## Patch 0001: leave pages that are zero already unwritten
 
 - Fresh memory from Windows is zero. Writing zeros to it makes every page real; only reading it does not (an untouched page that is read stays the system's one shared zero page).

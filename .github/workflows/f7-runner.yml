@@ -38,6 +38,14 @@ env:
   VODKA_TARGET: ad61e45734ef790fe2de3f16e425eb566e48fc2d
   # the tree the prepare script printed for these three commits on 16 Dec 2026 (Linux); a different one stops the build
   EXPECTED_TREE: 42ed93a2b931f5e41ec46aef68fb39baa9b0512d
+  # skuza-oss/vodka is no longer on GitHub (22 Dec 2026). The two commits above come from the owner's private copy
+  # instead: a git bundle in the private repository ClockworkBlack/Codebreakers (source/vodka/), read with the
+  # repository secret CODEBREAKERS_TOKEN (a fine-grained token, that repository only, Contents: read-only) at a
+  # fixed commit, and checked by its SHA-256. Nothing of it is published here.
+  SOURCE_REPO: ClockworkBlack/Codebreakers
+  SOURCE_COMMIT: 39226b65bffdce3d31312436027b0041986c31ce
+  SOURCE_BUNDLE: source/vodka/skuza-vodka-8c65543e-ad61e457.bundle
+  SOURCE_BUNDLE_SHA256: f7acbfaea03ceb57925ef8f6d9073be19b0d93f0e99fd68683f03e32e827bb14
 
 jobs:
   build:
@@ -68,6 +76,8 @@ jobs:
 
       - name: Rebuild the fork's v0.8.5 source and apply the kit's patches
         shell: bash
+        env:
+          CODEBREAKERS_TOKEN: ${{ secrets.CODEBREAKERS_TOKEN }}
         run: |
           set -euo pipefail
           git init -q vl
@@ -75,9 +85,19 @@ jobs:
           git fetch -q --no-tags https://github.com/cgz12345/vodka-legacy.git "$LEGACY_COMMIT"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$LEGACY_COMMIT"
+          # skuza-oss/vodka's two commits, from the owner's private copy (see SOURCE_REPO above)
+          if [ -z "${CODEBREAKERS_TOKEN:-}" ]; then
+            echo "::error::The repository secret CODEBREAKERS_TOKEN is not set: the base source (skuza-oss/vodka, gone from GitHub) is read from $SOURCE_REPO with it"
+            exit 1
+          fi
+          curl -fsSL --retry 4 -H "Authorization: Bearer $CODEBREAKERS_TOKEN" -H "Accept: application/vnd.github.raw" \
+            -o ../vodka.bundle "https://api.github.com/repos/$SOURCE_REPO/contents/$SOURCE_BUNDLE?ref=$SOURCE_COMMIT"
+          echo "$SOURCE_BUNDLE_SHA256  ../vodka.bundle" | sha256sum -c -
           git init -q vodka-base
-          git -C vodka-base fetch -q --no-tags https://github.com/skuza-oss/vodka.git \
-            "$VODKA_SCAFFOLD:refs/heads/replay-base" "$VODKA_TARGET:refs/heads/vodka070"
+          git -C vodka-base fetch -q ../../vodka.bundle \
+            "refs/heads/scaffold-v0.5.5:refs/heads/replay-base" "refs/heads/target-v0.7.0:refs/heads/vodka070"
+          test "$(git -C vodka-base rev-parse refs/heads/replay-base)" = "$VODKA_SCAFFOLD"
+          test "$(git -C vodka-base rev-parse refs/heads/vodka070)" = "$VODKA_TARGET"
           git -C vodka-base checkout -q --detach refs/heads/replay-base
           python tools/prepare-vodka070-full.py --vodka vodka-base --out vodka-integration --ledger full070.json | tee prepare.log
           grep -q "development tree: $EXPECTED_TREE" prepare.log
@@ -349,6 +369,8 @@ jobs:
             echo "  tools/prepare-vodka070-full.py merges https://github.com/skuza-oss/vodka at"
             echo "  $VODKA_SCAFFOLD (scaffold) and $VODKA_TARGET (v0.7.0)"
             echo "  into source tree $EXPECTED_TREE;"
+            echo "  (skuza-oss/vodka is no longer on GitHub; this build read those two commits from the owner's"
+            echo "  copy, a git bundle with SHA-256 $SOURCE_BUNDLE_SHA256)"
             echo "  then the .patch files beside this file, applied with git am;"
             echo "  built by .github/workflows/f7-runner.yml of $GITHUB_REPOSITORY at $GITHUB_SHA"
             echo "  (cargo build --locked --release -p larp, Rust as rust-toolchain.toml pins it)."
