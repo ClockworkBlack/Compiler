@@ -796,3 +796,5 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 - Like any change of replacements, it changes the warm manifest's identity, so the first start after it describes every pipeline again (its blob found on disk); only the replaced programs' pipelines are compiled anew [doc].
 
 **Checked here.** It type-checks for Windows; the phase gate and the merge of the two folders have tests.
+
+**Build.** Workflow run 218 published `f7-runner-vodka-legacy-0.8.5-f7.65-run218` (patches 0001–0132): `vodka-legacy.exe` 32,285,184 bytes, SHA-256 `0e621b82e94f91443d6a6d1f9779ab0838bb4808962ec172bcbe46aec3d5b95a`, matching `SHA256SUMS` and GitHub's digest; runtime only, no warm-up.
