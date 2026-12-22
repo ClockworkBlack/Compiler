@@ -191,7 +191,7 @@
     "MCL15"
    ],
    "expect": "1,000 to 2,000 MB cold at minute 4; moved, 0.5 to 1.1 GB more RAM available. Wrong if under 500 MB is cold, or it is read back and the patch stops by itself",
-   "next": "A 7042 build for Android, then a count-only run (WINE_F7_COLD_MB=0) riding on another run (MCO9), then one with 2048 (MCO10). After the picture fix tries",
+   "next": "7042 is built for Android (run 211, unpublished; the driver session agrees to keep it so and takes 0038 into its next Wine hand-over). Then a count-only run (WINE_F7_COLD_MB=0) riding on another run (MCO9), then one with 2048 (MCO10). After the picture fix tries",
    "updated": "2026-12-22T18:43Z"
   }
  ]

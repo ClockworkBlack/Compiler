@@ -23,6 +23,7 @@ Facts from Will Faust's Madeira, which runs x86-64 Windows programs, and a GTA V
 | MCD32 | The runner already gives a texture's source bytes back once the GPU has its copy: 227 MB by minute 2 and 244 MB by minute 4 | [F7] | the runner and app logs of the run of 22 Dec, 17:19 UTC (fix try 17, runner f7.68) | MCL8 |
 | MCD33 | In the same run, with 939 MB available, the process held 2,962 MB in RAM and 4,317 MB in swap; 5,431 MB of it was unnamed private memory (3,785 MB in swap), memfd mappings held 177 MB, and it had 17,812 mappings | [F7] | the runner and app logs of the run of 22 Dec, 17:19 UTC (fix try 17, runner f7.68) | MRL1, MRL4 |
 | MCD34 | F7 Wine patch 0038 moves such memory to storage (`WINE_F7_COLD_MB`, off by default). At the desk, in an x86-64 Wine under real swap: no lost write, short read or wrong byte, also with the race held open for 5 ms; two parts of the patch taken out on purpose were each caught, and the test found one real fault first (given-back memory showed old bytes), now fixed | [other] | kit/wine/README.md, row 0038; kit/wine/tests/cold | link 13 |
+| MCD35 | In the run of 22 Dec, 18:34 UTC the game process held 3,877 MB in RAM and 3,657 MB in swap with about 986 MB available, on battery, at thermal status 2 from 32 s and 3 from 183 s. Read by the driver session, not checked again here | [F7] | the driver session's message of 22 Dec, 19:18 UTC | MCD33 |
 
 ## Logic
 
