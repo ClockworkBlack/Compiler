@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T11:02Z",
+ "updated": "2026-12-22T11:48Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -413,6 +413,7 @@
    "owner": "driver",
    "title": "The reflections' spatial filter and its sibling weighted by each sample's largest colour channel and held at 4 times one over the exposure, so a pure-colour sample counts no more than a white one, for the saturated dots; private workbench only",
    "evidence": [
+    "PMD52",
     "PMD51",
     "PMD50",
     "PMD49",
@@ -421,8 +422,8 @@
     "PMD46"
    ],
    "expect": "If the dots reach the two filters as runaway samples, a lone one dims to about one and a half times the brightest honest pixel and a patch of them to a held patch of its colour, from up to hundreds of times now; nothing honest that a log has shown changes (PMD48 (2)), and the matte surfaces look as on fix try 12. Wrong if the dots stay unchanged, which puts the runaway colour after the filters or in a colour input they do not read, or if the folder's start line refuses the files",
-   "updated": "2026-12-22T11:02Z",
-   "next": "Ran on the phone at 10:39 UTC with both files replaced; the dots stayed, as their pixels are not written by the filters (PMD51). The hold's units checked: four times white at every record word, honest reflections untouched (PMD51 (5)). Keep or drop it is the driver's call; it is harmless and holds what the filters do write"
+   "updated": "2026-12-22T11:48Z",
+   "next": "Fix try 16 is built (PMD52 (5)): the same filters with every colour store clamped to 0-256 on its bits, kept together with the runner's clear. With it in, a pixel over 256 at the filters' output right after a filter was not stored by that filter. The driver runs it; keep or drop is the driver's call"
   },
   {
    "id": "pace.refl-source",
@@ -445,11 +446,12 @@
    "owner": "runner",
    "title": "The red-blue dots come from pixels of the reflection filters' output that no pass writes in that frame, read by the history step; the console reads them as black, the phone as another texture's last bytes",
    "evidence": [
+    "PMD52",
     "PMD51"
    ],
    "expect": "With that picture zeroed where the title discards it (or before the two filters each frame), the census of the filters' output loses its red-blue pixels over 100 and the dots on hair gloss and glossy metal go; reflections elsewhere look as now. Wrong if they stay, which puts a render pass writing that picture, or a stale copy, in the frame",
-   "updated": "2026-12-22T11:02Z",
-   "next": "Runner side, the driver's call: read whether the picture's copy is in the shared pool and how the title first takes it each frame; the alias clear's writable-target extension is not in the build. Desk side done (PMD51)"
+   "updated": "2026-12-22T11:48Z",
+   "next": "Fix try 15 (the runner's clear) left the bad pixels in every look but one, and the log cannot show whether frames after the first were cleared (PMD52 (1)); the driver has asked the runner. Fix try 16 tells the filters' stores apart from everything else. Wanted from the runner: the raw values and positions of a few bad pixels, as a log line on fix try 16"
   }
  ]
 }
