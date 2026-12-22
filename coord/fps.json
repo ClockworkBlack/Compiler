@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T19:29Z",
+ "updated": "2026-12-22T19:33Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -508,15 +508,16 @@
    "kind": "fix",
    "status": "ready",
    "owner": "driver",
-   "title": "Fix try 20: the miss shading's glass-tint step off, a per-ray colour guard at the probe light injection, fix try 18's gate unchanged",
+   "title": "Fix try 20: the miss shading's glass-tint step off, a per-ray colour guard (version 2: too high or too low against green) at the probe light injection, fix try 18's gate unchanged",
    "evidence": [
+    "PMD60",
     "PMD59",
     "PMD58",
     "PMD56"
    ],
-   "expect": "Nothing over 256 at the probe light texture's full-size level or the reflection inputs from the first look; the saturated patches on edges and the hair speckle gone. Wrong if runaway red or blue remains there, or night scenes lose coloured reflections",
-   "next": "Pack built and checked (sizes and checksums sent to the driver session); the driver checks it, mods writes the entry, then the owner runs it and judges by eye. If neon or coloured lamps look grey, rebuild with a floor of 4",
-   "updated": "2026-12-22T19:29Z"
+   "expect": "Nothing over 256 at the probe light texture's full-size level or the reflection inputs from the first look; the diffuse light sums plausible at every look; the saturated patches on edges and the hair tint gone. Wrong if red or blue still run away or sit at 0 under normal green there, or if neon, yellow lamps or a deep sunset lose their colour",
+   "next": "Rebuilt with guard version 2 (sizes and checksums sent to the driver session); the driver checks it, mods writes the entry, then the owner runs it and judges by eye",
+   "updated": "2026-12-22T19:33Z"
   }
  ]
 }
