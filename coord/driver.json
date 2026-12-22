@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T12:24Z",
+ "updated": "2026-12-22T14:46Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2454,8 +2454,8 @@
    "status": "lead",
    "owner": "runner",
    "order": 1,
-   "title": "A pass before the reflection filters writes runaway red and blue into the filters' output picture each frame; the filters do not overwrite those texels",
-   "next": "Runner: does a copy between views at one address land in the reflection picture, before or after the clear in its new place; f7.67 names the writer",
+   "title": "Runaway values reach the reflection history step by a way other than the filters; 34fb51b8a0312e82 writes them into the reflection picture before the filters",
+   "next": "Runner and pace: what fills the history the step reads back, which texels it writes, what 34fb51b8a0312e82 stores; then one fix try at the source or at the history step",
    "evidence": [
     "MRD355",
     "MRL154",
@@ -2466,10 +2466,12 @@
     "MRD365",
     "MRL156",
     "MRO86",
-    "MRD367"
+    "MRD367",
+    "MRD371",
+    "MRL157"
    ],
    "expect": "A third writer for mirror-smooth tiles, about one in two; never-written places read anyway, about one in three",
-   "updated": "2026-12-22T11:55Z"
+   "updated": "2026-12-22T14:46Z"
   },
   {
    "id": "speckle.fix-try-14",
@@ -2531,21 +2533,22 @@
   {
    "id": "speckle.fix-try-16",
    "kind": "run",
-   "status": "ready",
-   "owner": "owner",
+   "status": "failed",
+   "owner": "driver",
    "order": 1,
    "title": "Fix try 16: the reflection filters' picture cleared right before the first filter each frame, on runner f7.67; the log names the earlier writer",
-   "next": "Owner: install runner f7.67, put the new list in Download/F7, pick Fix try 16, Apply, save; run charged, unplugged and cool; send about 30 s of video and the session folder",
+   "next": "None: the clear cleans the reflection picture (25 of 25 looks) but the history step output and the screen stay bad; see speckle.refl-unwritten",
    "evidence": [
     "MRD364",
     "MRD365",
     "MRL156",
     "MRO86",
     "MRD367",
-    "MRD369"
+    "MRD369",
+    "MRD371"
    ],
    "expect": "The coloured dots and streaks go, as in the one clean frame of fix try 15: about two in three. Some reflections may go missing if the earlier pass's output was meant to stay",
-   "updated": "2026-12-22T12:24Z"
+   "updated": "2026-12-22T14:46Z"
   }
  ]
 }
