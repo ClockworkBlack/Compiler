@@ -1,6 +1,6 @@
-From 96525f1648b1e1c54e78b135b8d2c24fa1e30ed4 Mon Sep 17 00:00:00 2001
+From 1fbd51e2b642cd120032612aa68ea41ef0ae0638 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Tue, 22 Dec 2026 14:53:15 +0000
+Date: Tue, 22 Dec 2026 14:55:38 +0000
 Subject: [PATCH] runner f7.68: a placed view's alias copy may come from the
  texture the host wrote last (LARP_F7_ALIAS_SOURCE=written); its source said
  on a change; census places; CLEAR_AT watch
@@ -15,8 +15,8 @@ A view the title placed in another format copied from the one texture the host w
  crates/larp-gpu/src/host.rs              |  4 +
  crates/larp-gpu/src/pipeline/manifest.rs |  1 +
  crates/larp-gpu/src/resource.rs          | 93 ++++++++++++++++++++++++
- crates/larp-gpu/src/texture.rs           | 35 +++++++++
- 9 files changed, 275 insertions(+), 10 deletions(-)
+ crates/larp-gpu/src/texture.rs           | 40 +++++++++-
+ 9 files changed, 279 insertions(+), 11 deletions(-)
 
 diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
 index 696da7a..7f8975f 100644
@@ -491,23 +491,25 @@ index 69a77de..e049e0b 100644
                  let at = self.data() as u64;
                  if targets.get(&at) == Some(&(std::ptr::from_ref::<Resource>(self) as usize)) {
 diff --git a/crates/larp-gpu/src/texture.rs b/crates/larp-gpu/src/texture.rs
-index 9a44534..774b727 100644
+index 9a44534..1204984 100644
 --- a/crates/larp-gpu/src/texture.rs
 +++ b/crates/larp-gpu/src/texture.rs
-@@ -167,6 +167,39 @@ unsafe impl Send for Through {}
+@@ -167,6 +167,42 @@ unsafe impl Send for Through {}
  // SAFETY: as above.
  unsafe impl Sync for Through {}
  
 +/// F7 (f7.68): each placed view's last source, and the changes said (the first 64 of the run).
 +static SOURCES: Mutex<Option<(HashMap<usize, usize>, u32)>> = Mutex::new(None);
 +
-+/// F7 (f7.68): says the source of placed view `placed` when it is not the one it had.
-+fn source_said(placed: This, source: This) {
++/// F7 (f7.68): says the source of placed view `placed` when it is not the one it had; whether
++/// it changed (a first source is no change).
++fn source_said(placed: This, source: This) -> bool {
 +    let mut all = SOURCES.lock().unwrap_or_else(|e| e.into_inner());
 +    let (all, said) = all.get_or_insert_with(|| (HashMap::new(), 0));
 +    let before = all.insert(placed as usize, source as usize);
++    let changed = before.is_some_and(|b| b != source as usize);
 +    if before == Some(source as usize) || *said >= 64 {
-+        return;
++        return changed;
 +    }
 +    *said += 1;
 +    let n = *said;
@@ -529,20 +531,30 @@ index 9a44534..774b727 100644
 +        there.join(", "),
 +        if crate::resource::alias_by_written() { "the one written last (LARP_F7_ALIAS_SOURCE=written)" } else { "the one made there last" }
 +    );
++    changed
 +}
 +
  /// The copy plans of [`alias`], by the placed view's texture.
  static THROUGH: Mutex<Option<HashMap<usize, Arc<AliasPlan>>>> = Mutex::new(None);
  
-@@ -295,6 +328,8 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
+@@ -295,6 +331,8 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
              }
          }
      };
-+    // F7 (f7.68): a change of a view's source said.
-+    source_said(placed, source);
++    // F7 (f7.68): a change of a view's source said, and copied anew from the new one.
++    let changed = source_said(placed, source);
      let first = list.first_use(placed as usize);
      // Copied at the list's first use of the view and again after a write
      // of the source in the list (its last use is then another than this
+@@ -303,7 +341,7 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
+     // (`crate::barriers`); the view's own texture is one the title does
+     // not track, in the common layout, which holds the copy's write.
+     let written = crate::resource::host_side(source).is_some_and(|(copy, _)| list.uses(source, &copy, COPY_SOURCE));
+-    if !first && !written && !rebuilt {
++    if !first && !written && !rebuilt && !changed {
+         return true;
+     }
+     crate::list::uses(list, placed, COPY_DEST);
 -- 
 2.43.0
 

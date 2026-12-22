@@ -827,7 +827,7 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 
 **What it does (runner only, no warm-up).**
 - `LARP_F7_ALIAS_SOURCE=written` (off unless set): of the textures the host writes at a placed view's address, of the view's shape, the copy comes from the one the host's lists bound for writing last (unordered access, render target, depth, a copy's destination); with none written yet, as before. A start line says so.
-- Each time a placed view's copy source changes (the first 64 of a run), a line gives the view's address, format and size, the source's format, flags and last writer, and the formats of every texture the host writes at that address.
+- When a placed view's copy source changes, the view is copied into anew from the new one; for the first 64 changes of a run a line gives the view's address, format and size, the source's format, flags and last writer, and the formats of every texture the host writes at that address.
 - `LARP_F7_COLOUR_CENSUS_AT` takes places after a name (`<program>:r1+64:r0+528`): at its own points the program counts only those bindings, which lifts the four-a-call limit off the one wanted.
 - `LARP_F7_CLEAR_AT` takes `watch` among a program's places: its texture is followed and its first writer of each frame named, never cleared. The first-writer line gives the view's format.
 
