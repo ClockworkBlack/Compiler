@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T18:25Z",
+ "updated": "2026-12-22T18:35Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2636,14 +2636,14 @@
    "owner": "runner",
    "order": 1,
    "title": "The probe light atlas's mip levels 1 to 3 never reach the gathers' view on the phone: a writer placed at a level's own address is not copied, and the level keeps the bytes of the texture that had its memory before. Runner f7.70: LARP_F7_ALIAS_LEVELS=placed fills each level from the texture placed there, LARP_F7_PLACED_CLEAR=1 clears a placed piece when it is taken",
-   "next": "The runner is writing f7.70 and builds it once the owner gives it the word (the owner stopped f7.69). Fix try 18's log tells which half acts; then f7.70 is checked here and goes to the owner as the next fix try, with the gate left in. Planned in the same build, log only: census looks at a level of a view (a place with @N) and at cube faces, each line naming its source",
+   "next": "22 Dec, 18:35 UTC: f7.70 is written (runner patch 0137; the setting is LARP_F7_ALIAS_LEVELS=placed,zero, and a log line per multi-level view is always on), but its build failed before compiling: the recipe fetches two commits of the upstream Vodka repository, which no longer answers (the runner session's report, not checked here). No runner can be built until that base is hosted again; the runner session asks the owner where. Fix try 18 on f7.68 is not affected. Census looks at levels and cube faces move to f7.71",
    "evidence": [
     "MRD380",
     "MRL161",
     "MRO90"
    ],
    "expect": "The gather's specular output r1+88 clean from the first world frame, about two chances in three. Wrong if the atlas's level 0 is itself bad, or if r1+88 stays bad with every level filled and cleared",
-   "updated": "2026-12-22T18:25Z"
+   "updated": "2026-12-22T18:35Z"
   }
  ]
 }
