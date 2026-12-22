@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T08:12Z",
+ "updated": "2026-12-22T08:16Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2304,15 +2304,16 @@
    "owner": "runner",
    "order": 1,
    "title": "The light stand-in holds each sample of the picture by its largest channel instead of its eye-weighted brightness, so a coloured dot counts no more than a white one (MRD331): the fix for the tint, on by default if it works",
-   "next": "The runner confirms the limit in its f7.59 tree and builds it; in the same build, if cheap, the reflection filters' output held to their brightest scaled input (MRD324 (5), MRD328 (2)) for the dots. Then one entry: fix try 11's settings on that build",
+   "next": "The runner confirms the limit in its f7.59 tree and builds it; in the same build, if cheap, the reflection filters bounded by a limit that follows the exposure (MRD333 (4)). LARP_AMBIENT_ONCE=1 is a setting that could ride (the GPU session: about 35 % for the tint). Then one entry: fix try 11's settings on that build",
    "evidence": [
     "MRD331",
     "MRD332",
+    "MRD333",
     "MRL145",
     "MRO79"
    ],
    "expect": "The violet and blue tint on papers, shirt and window frame goes or turns faint. If it stays, the stand-in is not what carries it",
-   "updated": "2026-12-22T08:12Z"
+   "updated": "2026-12-22T08:16Z"
   }
  ]
 }
