@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T18:20Z",
+ "updated": "2026-12-22T18:21Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2615,18 +2615,19 @@
   {
    "id": "speckle.fix-try-18",
    "kind": "run",
-   "status": "open",
+   "status": "ready",
    "owner": "owner",
    "order": 1,
    "title": "Fix try 18: the lighting-history program refuses out-of-range specular and translucent light where it comes in (two files in Download/F7/shader-replace, 16 times white or 256 raw), on runner f7.68, no new build. Fix try 19 is the same with the irradiance cache's gather running again",
-   "next": "The pack is checked (MRD379). The mods session swaps the two entries so the gate alone comes first; then both go to the owner",
+   "next": "Handed to the owner on 22 Dec, 18:22 UTC: the list of 39 runs (SHA-256 153b5818) and the shader zip (MRD381). Waits for the run; fix try 19 only after it",
    "evidence": [
     "MRL159",
     "MRD379",
+    "MRD381",
     "MRO88"
    ],
    "expect": "The resolve's output r1+192 and the material passes' input r0+456 hold nothing over 256 from the first world frame; dots and blotches gone from reflections, hair gloss and shiny metal. Wrong if dots stay while those are clean, or reflections go dark broadly",
-   "updated": "2026-12-22T18:20Z"
+   "updated": "2026-12-22T18:21Z"
   },
   {
    "id": "speckle.atlas-levels",
