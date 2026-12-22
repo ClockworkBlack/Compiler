@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T19:33Z",
+ "updated": "2026-12-22T19:52Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -518,6 +518,19 @@
    "expect": "Nothing over 256 at the probe light texture's full-size level or the reflection inputs from the first look; the diffuse light sums plausible at every look; the saturated patches on edges and the hair tint gone. Wrong if red or blue still run away or sit at 0 under normal green there, or if neon, yellow lamps or a deep sunset lose their colour",
    "next": "Rebuilt with guard version 2 (sizes and checksums sent to the driver session); the driver checks it, mods writes the entry, then the owner runs it and judges by eye",
    "updated": "2026-12-22T19:33Z"
+  },
+  {
+   "id": "pace.light-record",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "driver",
+   "title": "The first probe family's light record keeps green only in upper halves, red and blue mostly in lower halves: a record holding foreign data would give the runaway red and blue with sane green",
+   "evidence": [
+    "PMD61"
+   ],
+   "expect": "If the record is the source, a count of that buffer per colour finds green clean and red and blue over 256, infinite or not a number; then the fix is which buffer is bound there. Wrong if all three are clean: the guard then belongs in the family's copy pass",
+   "next": "The driver session decides whether the next run counts the record buffer per colour; nothing to build until then",
+   "updated": "2026-12-22T19:52Z"
   }
  ]
 }
