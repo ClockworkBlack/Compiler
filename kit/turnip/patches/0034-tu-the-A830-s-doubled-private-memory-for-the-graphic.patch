@@ -1,0 +1,214 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 08:35:29 +0000
+Subject: [PATCH] tu: the A830's doubled private memory for the graphics stages
+ too, and a reading of what the threads use
+
+QCTDD10982019 (on in a8xx_gen1, the Adreno 830's) says the hardware works
+out a thread's place in private memory as if every wave had 128 threads,
+so each core's share must be twice fibers_per_sp. tu_setup_pvtmem()
+doubles the per-wave layout only, and ir3 picks that layout only for
+compute. Vertex and pixel programs that spill use the per-fiber layout,
+which keeps the single size. Whether the hardware numbers their threads
+the same way is not written down anywhere we know of. If it does, a
+thread past fibers_per_sp keeps its values in the next core's share, and
+two pixels read back each other's: a plausible but wrong value, another
+one each frame.
+
+- Double the per-fiber layout on the same GPUs (TU_F7_PVTMEM_X2=0: the
+  stock size). It changes the allocation and the registers that name its
+  size, never a program's binary. At the 2,048 B a fiber of patch 0004 it
+  takes 96 MB in place of 48.
+- With the pipeline caches' line, at most every 30 s and 20 times, a
+  "pvtmem use" line for each layout: how many blocks of 128 threads have
+  been used below thread fibers_per_sp and from there on, and the highest
+  thread number seen. A place counts as used when its first 8 bytes are
+  not 0; the buffer is read once when it is made, and if it is not all 0
+  then, its use is not read.
+
+Checked on a host build (the Adreno 830 on Mesa's GPU shim) with a pixel
+program that needs 1,536 B a fiber: 96 MB, 48 with the switch off, 48 on
+an Adreno 740 with the switch on; three places written by a debugger are
+reported as those three. Not run on a device.
+---
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -305,6 +305,10 @@
+       mtx_t mtx;
+       struct tu_bo *bo;
+       uint32_t per_fiber_size, per_sp_size;
++      /* F7 patch 0034: the readings of what the threads used of it. */
++      uint64_t f7_last_ns;
++      uint32_t f7_reads;
++      bool f7_void;
+ };
+ 
+ /* F7 (kit/turnip patch 0003): every BO the kernel backs, counted by kind at
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -3569,6 +3569,120 @@
+                          embedded_sampler_iova);
+ }
+ 
++/* F7 (kit/turnip patch 0034): QCTDD10982019 says the hardware works out a
++ * thread's place in private memory as if every wave had 128 threads, so on the
++ * GPUs that have it a core's share must be twice fibers_per_sp. The driver
++ * doubles the per-wave layout only, which is compute's; the graphics stages
++ * spill through the per-fiber layout and get the single size. If the hardware
++ * numbers their threads the same way, a thread past fibers_per_sp lands in the
++ * next core's share: two pixels keep their values in one place, and each may
++ * read back the other's. The last core's go past the buffer's end.
++ *
++ * So double the per-fiber layout too, on the same GPUs. It costs memory only.
++ * TU_F7_PVTMEM_X2=0 gives the stock size.
++ */
++static bool
++tu_f7_pvtmem_x2(void)
++{
++   static int on = -1;
++   if (p_atomic_read(&on) < 0) {
++      const char *e = getenv("TU_F7_PVTMEM_X2");
++      p_atomic_set(&on, !(e && !strcmp(e, "0")));
++   }
++   return p_atomic_read(&on) > 0;
++}
++
++#define TU_F7_PVT_BLOCK 128u
++
++struct tu_f7_pvt_use {
++   /* Threads whose first 8 bytes are not 0, and blocks of 128 threads that
++    * hold one; [0] below fibers_per_sp, [1] from there on.
++    */
++   uint32_t threads[2], blocks[2], all_blocks[2];
++   /* Below and from the middle of a block of 128. */
++   uint32_t lanes[2];
++   /* The highest thread number seen in use on any core. */
++   int32_t highest;
++};
++
++/* Memory fresh from the kernel reads 0, and nothing but private-memory stores
++ * writes here, so a thread's place that is not 0 has been used. A value of 0
++ * that a program stored is missed; a place is never counted wrongly.
++ */
++static void
++tu_f7_pvtmem_read(const struct tu_device *dev, const char *map,
++                  uint32_t per_fiber, uint32_t per_sp,
++                  struct tu_f7_pvt_use *u)
++{
++   const struct fd_dev_info *info = dev->physical_device->info;
++   const uint32_t threads = per_sp / per_fiber;
++
++   memset(u, 0, sizeof(*u));
++   u->highest = -1;
++   for (uint32_t sp = 0; sp < info->num_sp_cores; sp++) {
++      for (uint32_t b = 0; b < threads; b += TU_F7_PVT_BLOCK) {
++         const unsigned half = b >= info->fibers_per_sp;
++         bool used = false;
++         for (uint32_t t = b; t < MIN2(b + TU_F7_PVT_BLOCK, threads); t++) {
++            const volatile uint64_t *place = (const volatile uint64_t *)
++               (map + (uint64_t) sp * per_sp + (uint64_t) t * per_fiber);
++            if (!*place)
++               continue;
++            used = true;
++            u->threads[half]++;
++            u->lanes[(t % TU_F7_PVT_BLOCK) >= TU_F7_PVT_BLOCK / 2]++;
++            u->highest = MAX2(u->highest, (int32_t) t);
++         }
++         u->all_blocks[half]++;
++         u->blocks[half] += used;
++      }
++   }
++}
++
++/* With the pipeline caches' line: what the threads have used of each layout so
++ * far. At most every 30 s and 20 times a layout.
++ */
++static void
++tu_f7_pvtmem_use(struct tu_device *dev, struct tu_pvtmem_bo *pvtmem_bo,
++                 bool per_wave)
++{
++   const uint64_t start = os_time_get_nano();
++
++   /* The report also runs inside tu_setup_pvtmem, which holds this lock. */
++   if (mtx_trylock(&pvtmem_bo->mtx) != thrd_success)
++      return;
++   if (!pvtmem_bo->bo || pvtmem_bo->f7_void || pvtmem_bo->f7_reads >= 20 ||
++       (pvtmem_bo->f7_last_ns &&
++        start - pvtmem_bo->f7_last_ns < 30ull * 1000000000ull) ||
++       tu_bo_map(dev, pvtmem_bo->bo, NULL) != VK_SUCCESS) {
++      mtx_unlock(&pvtmem_bo->mtx);
++      return;
++   }
++   pvtmem_bo->f7_last_ns = start;
++   pvtmem_bo->f7_reads++;
++   struct tu_bo *bo = tu_bo_get_ref(pvtmem_bo->bo);
++   const uint32_t per_fiber = pvtmem_bo->per_fiber_size;
++   const uint32_t per_sp = pvtmem_bo->per_sp_size;
++   mtx_unlock(&pvtmem_bo->mtx);
++
++   struct tu_f7_pvt_use u;
++   tu_f7_pvtmem_read(dev, (const char *) bo->map, per_fiber, per_sp, &u);
++   tu_bo_finish(dev, bo);
++
++   const uint32_t stock = dev->physical_device->info->fibers_per_sp;
++   tu_f7_mem_log("pvtmem use: the %s layout, room for %u threads a core: "
++                 "below thread %u, %u of %u blocks of 128 threads used "
++                 "(%u threads); from thread %u on, %u of %u blocks (%u "
++                 "threads); highest thread seen %d; in the first 64 of a "
++                 "block %u, in the last 64 %u (read in %.1f ms; "
++                 "TU_F7_PVTMEM_X2=%d)",
++                 per_wave ? "per-wave (compute)" : "per-fiber (graphics)",
++                 per_sp / per_fiber, stock, u.blocks[0], u.all_blocks[0],
++                 u.threads[0], stock, u.blocks[1], u.all_blocks[1],
++                 u.threads[1], u.highest, u.lanes[0], u.lanes[1],
++                 (os_time_get_nano() - start) / 1e6, tu_f7_pvtmem_x2());
++}
++
+ static VkResult
+ tu_setup_pvtmem(struct tu_device *dev,
+                 struct tu_shader *shader,
+@@ -3627,7 +3741,8 @@
+          align(pvtmem_bo->per_fiber_size *
+                   dev->physical_device->info->fibers_per_sp,
+                1 << 12);
+-      if (per_wave && FD_QUIRK(dev->physical_device->info, QCTDD10982019_double_pvtmem_size))
++      if (FD_QUIRK(dev->physical_device->info, QCTDD10982019_double_pvtmem_size) &&
++          (per_wave || tu_f7_pvtmem_x2()))
+          pvtmem_bo->per_sp_size *= 2;
+       uint32_t total_size =
+          dev->physical_device->info->num_sp_cores * pvtmem_bo->per_sp_size;
+@@ -3649,6 +3764,21 @@
+          mtx_unlock(&pvtmem_bo->mtx);
+          return result;
+       }
++      /* F7 patch 0034: the readings of its use rest on it starting as 0. */
++      pvtmem_bo->f7_last_ns = 0;
++      pvtmem_bo->f7_reads = 0;
++      if (tu_bo_map(dev, pvtmem_bo->bo, NULL) == VK_SUCCESS) {
++         struct tu_f7_pvt_use u;
++         tu_f7_pvtmem_read(dev, (const char *) pvtmem_bo->bo->map,
++                           pvtmem_bo->per_fiber_size, pvtmem_bo->per_sp_size,
++                           &u);
++         pvtmem_bo->f7_void = u.threads[0] + u.threads[1] != 0;
++         if (pvtmem_bo->f7_void)
++            tu_f7_mem_log("pvtmem use: the %s layout did not start as 0 (%u "
++                          "places), so its use is not read",
++                          per_wave ? "per-wave" : "per-fiber",
++                          u.threads[0] + u.threads[1]);
++      }
+       tu_f7_mem_report(dev, true);
+    }
+ 
+@@ -5775,6 +5905,10 @@
+ void
+ tu_f7_cache_report(struct tu_device *dev)
+ {
++   /* F7 patch 0034: with it, what the threads used of private memory. */
++   tu_f7_pvtmem_use(dev, &dev->fiber_pvtmem_bo, false);
++   tu_f7_pvtmem_use(dev, &dev->wave_pvtmem_bo, true);
++
+    struct tu_f7_cache_count c = {};
+    c.own = dev->mem_cache;
+    unsigned unread = 0, app_made = 0;

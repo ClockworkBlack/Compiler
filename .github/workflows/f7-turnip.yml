@@ -26,6 +26,9 @@ on:
       tu_build_id:
         description: "Pin the driver's build ID (hex, e.g. an earlier build's GNU build ID) so its pipeline cache UUID, and the pipelines saved with it, carry over. Only when the compiler is unchanged"
         default: ""
+      patches:
+        description: "Only these F7 patches: numbers and ranges, e.g. 0001-0017,0034 (empty: all of them)"
+        default: ""
       publish_release:
         description: "Also attach the zip to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -39,6 +42,7 @@ env:
   MESA_COMMIT: ${{ inputs.mesa_commit || '3ce7068f30f24cf3989fcd353d4b8dd5ebc1a369' }}
   LABEL: ${{ inputs.label || 'F7mem1' }}
   TU_BUILD_ID: ${{ inputs.tu_build_id || '' }}
+  F7_PATCHES: ${{ inputs.patches || '' }}
 
 jobs:
   build:
@@ -61,6 +65,28 @@ jobs:
           sudo apt-get update || { sleep 15; sudo apt-get update; }
           sudo apt-get install -y ninja-build patchelf unzip flex bison git perl python3-pip glslang-tools curl zip patch ccache
           pip3 install --break-system-packages meson mako
+
+      # Leave out the patches a build does not want in this job's checkout, so that the build, meta.json's list and
+      # the source folder beside the driver all name the same ones.
+      - name: Keep only the chosen F7 patches
+        if: env.F7_PATCHES != ''
+        run: |
+          python3 - "$F7_PATCHES" compiler/kit/turnip/patches <<'PY'
+          import pathlib, re, sys
+          want = set()
+          for part in sys.argv[1].split(","):
+              m = re.fullmatch(r"\s*(\d{4})(?:-(\d{4}))?\s*", part)
+              if not m:
+                  sys.exit("patches: not a number or a range: " + repr(part))
+              want.update(range(int(m[1]), int(m[2] or m[1]) + 1))
+          have = {int(p.name[:4]): p for p in pathlib.Path(sys.argv[2]).glob("*.patch")}
+          if want - set(have):
+              sys.exit("patches: no such patch: " + str(sorted(want - set(have))))
+          for n, p in have.items():
+              if n not in want:
+                  p.unlink()
+          print("kept", sorted(want))
+          PY
 
       - name: Add the F7 patches to the AIO leg
         run: |
