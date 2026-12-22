@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T18:02Z",
+ "updated": "2026-12-22T18:20Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2581,50 +2581,68 @@
    "owner": "any",
    "order": 1,
    "title": "The runaway colours are the final gathers' specular light: it comes from the probe light atlas, is already wrong at the first world frame, and nothing bounds it on its way into the lighting history",
-   "next": "The atlas view's kind and format ride on fix try 18 (the info line of 940c2635dc1312f4); the pace session reads the atlas's writers and mips; the first cause tested is the skipped irradiance cache gather (speckle.irradiance-gather)",
+   "next": "Narrowed to the atlas's upper levels: speckle.atlas-levels. Fix try 18's log shows the views of 17e736204a05a105 and the atlas's level 0",
    "evidence": [
     "MRD375",
     "MRD376",
     "MRL159",
-    "MRO89"
+    "MRO89",
+    "MRD380",
+    "MRL161"
    ],
    "expect": "The atlas holds the red-only light: either the title's own bytes where a skipped pass never wrote, or tiles and mips no pass writes on the phone. Wrong if the atlas is clean and the gather's output is not: then the gather's translation makes it, and the builds from the exe's own tree replace it",
-   "updated": "2026-12-22T18:02Z"
+   "updated": "2026-12-22T18:20Z"
   },
   {
    "id": "speckle.irradiance-gather",
    "kind": "fix",
-   "status": "ready",
+   "status": "lead",
    "owner": "owner",
    "order": 1,
    "title": "Take out the leftover skip of the irradiance cache's gather b58eb3ca6ee46427 (LARP_SKIP_PIPELINES, set on 19 Dec): while it is skipped its readers get the title's own bytes at that address, not zeros. Settings only; it runs in its no-ray form today",
-   "next": "Part of fix try 18, with LARP_F7_COMPUTE_WAIT_MS=60000 as the guard against a pipeline that never finishes",
+   "next": "Weakened by the atlas lead (MRL161). It is fix try 19, only after the gate alone has run; LARP_F7_COMPUTE_WAIT_MS=60000 is its guard",
    "evidence": [
     "MRD141",
     "MRD142",
     "MRD375",
     "MRD376",
-    "MRL160"
+    "MRL160",
+    "MRL161"
    ],
    "expect": "The gather's specular output r1+88 comes clean at the first world frame, about one chance in three; a stop of a few seconds when the world starts. Wrong if r1+88 stays as bad: then the skip is not the source and stays out only if nothing else gets worse",
-   "updated": "2026-12-22T18:02Z"
+   "updated": "2026-12-22T18:20Z"
   },
   {
    "id": "speckle.fix-try-18",
    "kind": "run",
    "status": "open",
-   "owner": "fps",
+   "owner": "owner",
    "order": 1,
-   "title": "Fix try 18: the lighting-history program refuses out-of-range specular and translucent light where it comes in (two files in Download/F7/shader-replace), and the irradiance cache's gather runs again; fix try 19 is the same with the skip kept. Runner f7.68 or f7.69, no new build",
-   "next": "The pace session rebuilds the gate at 16 times white or 256 raw; the mods session drafts both entries; both are checked here, then handed to the owner",
+   "title": "Fix try 18: the lighting-history program refuses out-of-range specular and translucent light where it comes in (two files in Download/F7/shader-replace, 16 times white or 256 raw), on runner f7.68, no new build. Fix try 19 is the same with the irradiance cache's gather running again",
+   "next": "The pack is checked (MRD379). The mods session swaps the two entries so the gate alone comes first; then both go to the owner",
    "evidence": [
     "MRL159",
-    "MRL160",
-    "MRD377",
+    "MRD379",
     "MRO88"
    ],
    "expect": "The resolve's output r1+192 and the material passes' input r0+456 hold nothing over 256 from the first world frame; dots and blotches gone from reflections, hair gloss and shiny metal. Wrong if dots stay while those are clean, or reflections go dark broadly",
-   "updated": "2026-12-22T18:02Z"
+   "updated": "2026-12-22T18:20Z"
+  },
+  {
+   "id": "speckle.atlas-levels",
+   "kind": "fix",
+   "status": "open",
+   "owner": "runner",
+   "order": 1,
+   "title": "The probe light atlas's mip levels 1 to 3 never reach the gathers' view on the phone: a writer placed at a level's own address is not copied, and the level keeps the bytes of the texture that had its memory before. Runner f7.70: LARP_F7_ALIAS_LEVELS=placed fills each level from the texture placed there, LARP_F7_PLACED_CLEAR=1 clears a placed piece when it is taken",
+   "next": "The runner builds f7.70 (about 2 to 3 hours and a build). Fix try 18's log tells which half acts; then f7.70 is checked here and goes to the owner as the next fix try, with the gate left in",
+   "evidence": [
+    "MRD380",
+    "MRL161",
+    "MRO90"
+   ],
+   "expect": "The gather's specular output r1+88 clean from the first world frame, about two chances in three. Wrong if the atlas's level 0 is itself bad, or if r1+88 stays bad with every level filled and cleared",
+   "updated": "2026-12-22T18:20Z"
   }
  ]
 }
