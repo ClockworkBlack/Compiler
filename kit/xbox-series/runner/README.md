@@ -835,3 +835,17 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 
 
 **Build.** Workflow run 225 published `f7-runner-vodka-legacy-0.8.5-f7.68-run225` (patches 0001–0135, from commit `c093d450c4`): `vodka-legacy.exe` 32,313,344 bytes, SHA-256 `9ca26810a80e8b6746cdcaf00494a7e8f8889d17690e65460751f35209c229a6`, matching `SHA256SUMS` and GitHub's digest; runtime only, no warm-up.
+
+## Patch 0136: a dispatch waits for its compute pipeline instead of being dropped (f7.69)
+
+**Why.** The runs set `LARP_F7_COMPUTE_WAIT_MS=500`: a dispatch whose compute pipeline a worker has not made within half a second is dropped and the frame goes on. In the 21 Dec 15:12 UTC session 139 dispatches were dropped that way by frame 3,061, and the line that says so names only the latest program, at most every 10 s, so 6 of them were named [F7]. A program the title dispatches only on a change (such as a relight of the reflection cube maps) loses its one dispatch there, and what it writes stays stale until the next change [inferred]. Two programs the runs asked to describe never printed a line, the cube-map relight among them [F7].
+
+**What it does (runner only, no warm-up).**
+- `LARP_F7_COMPUTE_KEEP=1` (off unless set; with `LARP_F7_COMPUTE_WAIT_MS`): past the budget the dispatch goes on waiting for the worker, at most 120 s, instead of being dropped. The title's watchdog is fed while a pipeline is queued. Each program that waited past the budget is named once, with how long it waited. Its price is a hitch the first time a slow program is used.
+- Every compute program a dispatch of was dropped while its pipeline was made is named once, with the frame.
+- The colour census decodes a named program's packed R9G9B9E5 history images (R32_UINT) at its own points; in f7.68 a history named by its hash had no look of its output.
+- `mesh_emu/frame` lines say why the mesh stand-in's batches ended: the next draw's ring slot was already in the batch, the batch was full, the render targets changed, or other.
+- The console instructions the runner emulates by exception are counted by kind at info, every 30 s while they rise.
+
+**Checked here.** It type-checks for Windows; the switch's parse and the census rule have tests.
+

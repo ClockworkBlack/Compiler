@@ -1,0 +1,374 @@
+From df161079bf3df6aaa4259ffdd78abc0a19c313a9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 17:53:00 +0000
+Subject: [PATCH] runner f7.69: LARP_F7_COMPUTE_KEEP, dropped compute programs
+ named, census of named packed outputs, mesh batch ends, console traps by kind
+ (F7)
+
+- LARP_F7_COMPUTE_KEEP=1 (with LARP_F7_COMPUTE_WAIT_MS): a dispatch whose compute
+  pipeline is not made within the budget waits on for the worker (at most 120 s)
+  instead of being dropped; each program that waited past the budget said once.
+  Runtime only.
+- Every compute program a dispatch of was dropped while its pipeline was made,
+  said once with the frame (the f7.25 line names only the latest).
+- The colour census decodes a named program's unordered-access R32_UINT (packed
+  R9G9B9E5) images at its own points.
+- mesh_emu/frame: why batches ended (slot, full, targets, other).
+- Console instructions trapped and emulated, by kind, at info every 30 s.
+---
+ crates/larp-gpu/src/draw.rs              |  3 +
+ crates/larp-gpu/src/f7census/pure.rs     | 12 +++-
+ crates/larp-gpu/src/host.rs              |  9 +++
+ crates/larp-gpu/src/mesh_emu.rs          | 16 ++++-
+ crates/larp-gpu/src/pipeline/make.rs     | 85 ++++++++++++++++++++++++
+ crates/larp-gpu/src/pipeline/manifest.rs |  1 +
+ crates/larp-gpu/src/texture.rs           | 15 +++--
+ crates/larp-loader/src/console_insn.rs   | 33 +++++++++
+ 8 files changed, 166 insertions(+), 8 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 7f8975f..ef573ec 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -3657,6 +3657,9 @@ impl State {
+             return;
+         }
+         // Deferred draws still reference the old render targets.
++        if list.mesh_emu_open() {
++            crate::mesh_emu::STAT_END_TARGETS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++        }
+         list.flush_mesh_emu();
+         self.target_views.clear();
+         for &h in handles {
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index 284df93..bf932e2 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -106,8 +106,10 @@ impl F719Point {
+ 
+     /// Whether a packed R32_UINT image (R9G9B9E5, as the reflections'
+     /// temporal resolve keeps its colour) is decoded and counted here.
++    /// F7 (f7.69): and at a named program's own points, its unordered-access R32_UINT images
++    /// (an E5 history named by hash had no look of its output at all in f7.68).
+     pub(crate) const fn packed(self) -> bool {
+-        matches!(self, F719Point::Temporal)
++        matches!(self, F719Point::Temporal | F719Point::Named | F719Point::NamedBefore)
+     }
+ }
+ 
+@@ -214,6 +216,14 @@ pub(crate) fn f768_binding_in(binding: &str, places: &[(u8, u32)]) -> bool {
+     places.iter().any(|(s, d)| at == format!("r{s}+{d}"))
+ }
+ 
++#[cfg(test)]
++#[test]
++fn f769_named_points_decode_packed_outputs() {
++    assert_eq!(f719_read_of(42, F719Point::Named, true), Ok(F719Read::Packed));
++    assert_eq!(f719_read_of(42, F719Point::NamedBefore, true), Ok(F719Read::Packed));
++    assert!(f719_read_of(42, F719Point::NamedIn, false).is_err());
++}
++
+ #[cfg(test)]
+ #[test]
+ fn f768_census_places() {
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 6bce2d5..527874a 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -12963,6 +12963,11 @@ impl HostList {
+     /// Defers a rasterizer/OM state change into the open emulated mesh batch so
+     /// viewport/scissor/stencil/blend/depth-bounds changes never force a flush.
+     /// Returns `false` if no mesh batch is open (caller should emit immediately).
++    /// F7 (f7.69): whether an emulated mesh batch is open.
++    pub(crate) fn mesh_emu_open(&self) -> bool {
++        self.mesh_emu_holding.load(Ordering::Relaxed)
++    }
++
+     pub(crate) fn mesh_emu_defer_om(&self, change: crate::mesh_emu::OmChange) -> bool {
+         if !self.mesh_emu_holding.load(Ordering::Relaxed) {
+             return false;
+@@ -12982,6 +12987,10 @@ impl HostList {
+         let bit = 1u64 << item.slot_index;
+         let mut d = self.deferred();
+         if (d.mesh_emu_batch_mask & bit) != 0 || d.mesh_emu_batch.len() >= crate::mesh_emu::batch_limit() {
++            if !d.mesh_emu_batch.is_empty() {
++                let end = if (d.mesh_emu_batch_mask & bit) != 0 { &crate::mesh_emu::STAT_END_SLOT } else { &crate::mesh_emu::STAT_END_FULL };
++                end.fetch_add(1, Ordering::Relaxed);
++            }
+             let mut items = std::mem::take(&mut d.mesh_emu_batch);
+             let mut tail = std::mem::take(&mut d.mesh_emu_om_tail);
+             d.mesh_emu_batch_mask = 0;
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 9ccf99a..d2b698a 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -28,6 +28,11 @@ static STAT_INDEXED_UNPACK: AtomicU64 = AtomicU64::new(0);
+ static STAT_PREP_SKIPPED: AtomicU64 = AtomicU64::new(0);
+ static STAT_SCOPED_BARRIERS: AtomicU64 = AtomicU64::new(0);
+ static STAT_GLOBAL_BARRIERS: AtomicU64 = AtomicU64::new(0);
++/// F7 (f7.69): why a batch was flushed: its next draw's ring slot was already in it (the ring is
++/// shared by every list recording at once), it was full, or the render targets changed.
++pub(crate) static STAT_END_SLOT: AtomicU64 = AtomicU64::new(0);
++pub(crate) static STAT_END_FULL: AtomicU64 = AtomicU64::new(0);
++pub(crate) static STAT_END_TARGETS: AtomicU64 = AtomicU64::new(0);
+ 
+ /// Logs per-frame mesh emulation breakdown alongside `host.rs`'s 5s FPS summary.
+ pub(crate) fn report(frames: f64) {
+@@ -50,12 +55,17 @@ pub(crate) fn report(frames: f64) {
+     let prep_skipped = STAT_PREP_SKIPPED.swap(0, Ordering::Relaxed);
+     let scoped = STAT_SCOPED_BARRIERS.swap(0, Ordering::Relaxed);
+     let global = STAT_GLOBAL_BARRIERS.swap(0, Ordering::Relaxed);
++    let (end_slot, end_full, end_targets) = (
++        STAT_END_SLOT.swap(0, Ordering::Relaxed),
++        STAT_END_FULL.swap(0, Ordering::Relaxed),
++        STAT_END_TARGETS.swap(0, Ordering::Relaxed),
++    );
+     if db + di + ib + ii + sk + fl == 0 {
+         return;
+     }
+     let avg_batch = if fl > 0 { fi as f64 / fl as f64 } else { 0.0 };
+     tracing::info!(
+-        "mesh_emu/frame: direct={:.0} (batch {:.0}, imm {:.0}), indirect={:.0} (batch {:.0}, imm {:.0}), flushes={:.0} (avg_batch={:.1}), shadow_skip={:.0}, direct_groups={:.0}, direct_Mverts={:.2}, fast_direct={:.0}, fast_indirect={:.0}, indexed_unpack={:.0}, prep_skipped={:.0}, scoped_barriers={:.0}, global_barriers={:.0}",
++        "mesh_emu/frame: direct={:.0} (batch {:.0}, imm {:.0}), indirect={:.0} (batch {:.0}, imm {:.0}), flushes={:.0} (avg_batch={:.1}), shadow_skip={:.0}, direct_groups={:.0}, direct_Mverts={:.2}, fast_direct={:.0}, fast_indirect={:.0}, indexed_unpack={:.0}, prep_skipped={:.0}, scoped_barriers={:.0}, global_barriers={:.0}, ends (f7.69): slot={:.0} full={:.0} targets={:.0} other={:.0}",
+         (db + di) as f64 / frames,
+         db as f64 / frames,
+         di as f64 / frames,
+@@ -73,6 +83,10 @@ pub(crate) fn report(frames: f64) {
+         prep_skipped as f64 / frames,
+         scoped as f64 / frames,
+         global as f64 / frames,
++        end_slot as f64 / frames,
++        end_full as f64 / frames,
++        end_targets as f64 / frames,
++        fl.saturating_sub(end_slot + end_full + end_targets) as f64 / frames,
+     );
+ }
+ 
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 82d3d36..6ad54d6 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -925,6 +925,14 @@ fn ready_at(p: &Arc<Pending>, frame: u64) -> Option<&HostPipeline> {
+             if p.made.get().is_none() {
+                 bump(p);
+                 until_made(p, budget);
++                // F7 (f7.69, `LARP_F7_COMPUTE_KEEP=1`): past the budget the dispatch goes on
++                // waiting for the worker, not dropped: a program the title dispatches once (a
++                // relight on a change) would lose its only dispatch there.
++                if p.made.get().is_none() && f7_compute_keep() {
++                    let began = Instant::now();
++                    until_made(p, F7_KEEP_MOST);
++                    f7_compute_kept(p, frame, budget + began.elapsed());
++                }
+                 if p.made.get().is_none() {
+                     f7_compute_dropped(p, frame);
+                     return None;
+@@ -981,6 +989,63 @@ fn f7_compute_wait() -> Option<Duration> {
+     .map(Duration::from_millis)
+ }
+ 
++/// F7 (f7.69): the longest a kept dispatch waits past [`f7_compute_wait`]'s budget before it is
++/// dropped after all (the title's watchdog is fed while a pipeline is queued, `WAITING`).
++const F7_KEEP_MOST: Duration = Duration::from_secs(120);
++
++/// F7 (f7.69): `LARP_F7_COMPUTE_KEEP=1` (with `LARP_F7_COMPUTE_WAIT_MS`): a dispatch whose compute
++/// pipeline is not made within the budget waits on for it (at most 120 s), never dropped. Off by
++/// default; runtime only.
++fn f7_compute_keep() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = f7_compute_keep_parse(std::env::var("LARP_F7_COMPUTE_KEEP").ok().as_deref());
++        if on {
++            tracing::info!(
++                "pipelines (LARP_F7_COMPUTE_KEEP=1, f7.69): a dispatch whose compute pipeline is not made within \
++                 LARP_F7_COMPUTE_WAIT_MS waits on for the worker (at most 120 s) instead of being dropped; each \
++                 program that waited past the budget is said once, with how long"
++            );
++        }
++        on
++    })
++}
++
++fn f7_compute_keep_parse(raw: Option<&str>) -> bool {
++    matches!(raw.map(str::trim), Some("1" | "on" | "true"))
++}
++
++/// Dispatches kept past the budget, and the programs said.
++static F7_COMPUTE_KEPT: AtomicU64 = AtomicU64::new(0);
++static F7_COMPUTE_KEPT_SAID: Mutex<Vec<String>> = Mutex::new(Vec::new());
++
++fn f7_compute_kept(p: &Pending, frame: u64, waited: Duration) {
++    let kept = F7_COMPUTE_KEPT.fetch_add(1, Ordering::Relaxed) + 1;
++    let name = crate::f7programs::stall_text(p.shaders.iter().map(|s| (s.stage, s.hash.as_str(), s.container())));
++    let mut said = F7_COMPUTE_KEPT_SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if !said.contains(&name) {
++        said.push(name.clone());
++        tracing::info!(
++            frame,
++            waited_ms = waited.as_millis() as u64,
++            made = p.made.get().is_some_and(|m| m.is_some()),
++            kept,
++            program = %name,
++            "pipeline (f7.69 keep): a dispatch waited past LARP_F7_COMPUTE_WAIT_MS for its compute pipeline \
++             instead of being dropped (each program once; kept: dispatches so far)"
++        );
++    }
++}
++
++#[cfg(test)]
++#[test]
++fn f769_compute_keep_parses() {
++    assert!(f7_compute_keep_parse(Some("1")));
++    assert!(f7_compute_keep_parse(Some(" on ")));
++    assert!(!f7_compute_keep_parse(Some("0")));
++    assert!(!f7_compute_keep_parse(None));
++}
++
+ fn f7_compute_wait_parse(raw: &str) -> Option<u64> {
+     raw.trim().parse::<u64>().ok().filter(|ms| (50..=60_000).contains(ms))
+ }
+@@ -990,7 +1055,27 @@ fn f7_compute_wait_parse(raw: &str) -> Option<u64> {
+ static F7_COMPUTE_DROPS: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
+ static F7_COMPUTE_TOLD: Mutex<Option<Instant>> = Mutex::new(None);
+ 
++/// F7 (f7.69): every program a dispatch of was dropped while its pipeline was made, with its
++/// count: the line above names only the latest, so a program dispatched once (a relight on a
++/// change) could be lost there unseen.
++static F7_COMPUTE_DROPPED_BY: Mutex<Vec<(String, u64, u64)>> = Mutex::new(Vec::new());
++
+ fn f7_compute_dropped(p: &Pending, frame: u64) {
++    {
++        let name = crate::f7programs::stall_text(p.shaders.iter().map(|s| (s.stage, s.hash.as_str(), s.container())));
++        let mut by = F7_COMPUTE_DROPPED_BY.lock().unwrap_or_else(|e| e.into_inner());
++        match by.iter_mut().find(|(n, ..)| *n == name) {
++            Some((_, count, _)) => *count += 1,
++            None => {
++                by.push((name.clone(), 1, frame));
++                tracing::info!(
++                    frame,
++                    program = %name,
++                    "pipeline (f7.69): a program's first dispatch dropped while its compute pipeline was made                      (LARP_F7_COMPUTE_WAIT_MS); every program once, with the frame"
++                );
++            }
++        }
++    }
+     let drops = F7_COMPUTE_DROPS[0].fetch_add(1, Ordering::Relaxed) + 1;
+     if p.asked.load(Ordering::Relaxed) == frame {
+         F7_COMPUTE_DROPS[1].fetch_add(1, Ordering::Relaxed);
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index a651667..c526266 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -258,6 +258,7 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_SHADER_REPLACE_2",
+     // F7 (f7.66): discarded pooled textures cleared before their first writer; runtime clears.
+     "LARP_F7_ALIAS_SOURCE",
++    "LARP_F7_COMPUTE_KEEP",
+     "LARP_F7_DISCARD_ZERO",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+diff --git a/crates/larp-gpu/src/texture.rs b/crates/larp-gpu/src/texture.rs
+index 774b727..1204984 100644
+--- a/crates/larp-gpu/src/texture.rs
++++ b/crates/larp-gpu/src/texture.rs
+@@ -170,13 +170,15 @@ unsafe impl Sync for Through {}
+ /// F7 (f7.68): each placed view's last source, and the changes said (the first 64 of the run).
+ static SOURCES: Mutex<Option<(HashMap<usize, usize>, u32)>> = Mutex::new(None);
+ 
+-/// F7 (f7.68): says the source of placed view `placed` when it is not the one it had.
+-fn source_said(placed: This, source: This) {
++/// F7 (f7.68): says the source of placed view `placed` when it is not the one it had; whether
++/// it changed (a first source is no change).
++fn source_said(placed: This, source: This) -> bool {
+     let mut all = SOURCES.lock().unwrap_or_else(|e| e.into_inner());
+     let (all, said) = all.get_or_insert_with(|| (HashMap::new(), 0));
+     let before = all.insert(placed as usize, source as usize);
++    let changed = before.is_some_and(|b| b != source as usize);
+     if before == Some(source as usize) || *said >= 64 {
+-        return;
++        return changed;
+     }
+     *said += 1;
+     let n = *said;
+@@ -198,6 +200,7 @@ fn source_said(placed: This, source: This) {
+         there.join(", "),
+         if crate::resource::alias_by_written() { "the one written last (LARP_F7_ALIAS_SOURCE=written)" } else { "the one made there last" }
+     );
++    changed
+ }
+ 
+ /// The copy plans of [`alias`], by the placed view's texture.
+@@ -328,8 +331,8 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
+             }
+         }
+     };
+-    // F7 (f7.68): a change of a view's source said.
+-    source_said(placed, source);
++    // F7 (f7.68): a change of a view's source said, and copied anew from the new one.
++    let changed = source_said(placed, source);
+     let first = list.first_use(placed as usize);
+     // Copied at the list's first use of the view and again after a write
+     // of the source in the list (its last use is then another than this
+@@ -338,7 +341,7 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
+     // (`crate::barriers`); the view's own texture is one the title does
+     // not track, in the common layout, which holds the copy's write.
+     let written = crate::resource::host_side(source).is_some_and(|(copy, _)| list.uses(source, &copy, COPY_SOURCE));
+-    if !first && !written && !rebuilt {
++    if !first && !written && !rebuilt && !changed {
+         return true;
+     }
+     crate::list::uses(list, placed, COPY_DEST);
+diff --git a/crates/larp-loader/src/console_insn.rs b/crates/larp-loader/src/console_insn.rs
+index 8de26df..ff3bbf1 100644
+--- a/crates/larp-loader/src/console_insn.rs
++++ b/crates/larp-loader/src/console_insn.rs
+@@ -490,6 +490,38 @@ static ZEROED: AtomicU64 = AtomicU64::new(0);
+ /// The kinds of [`Op`] logged once, by [`Op::kind`]'s bits.
+ #[cfg(windows)]
+ static LOGGED: AtomicU32 = AtomicU32::new(0);
++
++/// F7 (f7.69): traps emulated, by kind (the bit's place in [`Op::kind`]), said at info at most
++/// every 30 s while they rise: a release build caps its log at info, so the debug lines above
++/// never reach a stored run.
++static BY_KIND: [AtomicU64; 10] = [const { AtomicU64::new(0) }; 10];
++static SAID_AT_MS: AtomicU64 = AtomicU64::new(0);
++static SAID_TOTAL: AtomicU64 = AtomicU64::new(0);
++const NAMES: [&str; 10] = ["clzero", "clzero loop", "rdpru", "rdpid", "monitorx", "mwaitx", "clwb", "extrq", "insertq", "replaced clwb"];
++
++fn f7_trap_tally(bit: u32, total: u64) {
++    BY_KIND[(bit.trailing_zeros() as usize).min(9)].fetch_add(1, Relaxed);
++    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
++    let now = START.get_or_init(std::time::Instant::now).elapsed().as_millis() as u64;
++    let said = SAID_AT_MS.load(Relaxed);
++    if now < said + 30_000 || SAID_AT_MS.compare_exchange(said, now, Relaxed, Relaxed).is_err() {
++        return;
++    }
++    let before = SAID_TOTAL.swap(total, Relaxed);
++    if total == before {
++        return;
++    }
++    let kinds: Vec<String> = BY_KIND.iter().zip(NAMES).filter_map(|(c, n)| {
++        let c = c.load(Relaxed);
++        (c > 0).then(|| format!("{n} {c}"))
++    }).collect();
++    tracing::info!(
++        "console instructions (f7.69): {total} trapped and emulated so far, {} in the last {} s; by kind: {}",
++        total - before,
++        (now - said) / 1000,
++        kinds.join(", ")
++    );
++}
+ /// A thread is replacing a `clwb` (see [`jump_over`]).
+ #[cfg(windows)]
+ static REPLACING: AtomicBool = AtomicBool::new(false);
+@@ -530,6 +562,7 @@ pub(crate) unsafe fn emulate(ctx: &mut CONTEXT) -> i32 {
+         );
+     }
+     let count = EMULATED.fetch_add(1, Relaxed) + 1;
++    f7_trap_tally(bit, count);
+     if count >= REPORT_FROM && count.is_power_of_two() {
+         let (thunk_aligned, thunk_unaligned) = clzero_thunk_stats();
+         tracing::debug!(
+-- 
+2.43.0
+
