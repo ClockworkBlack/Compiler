@@ -915,3 +915,25 @@ One more line a repetition: `wait probe R of 3: small jobs started from an argum
 **Published (run 85, 22 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7pvt1-run85` (from commit `7f1ea2a3`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7pvt1.zip`, 2,695,117 bytes, SHA-256 `bb7d4d3176928659f7cb6939399d6afd8ee5802241b345587dd00fafefaf94c7` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). It carries 0001–0017 and 0034, nothing else. Checked: `meta.json` declares the pinned `tuBuildId` `477940b5621f205cd36cd817f3dc54ee13242f69` and those 18 patches, the pinned ID's first 16 bytes are in the driver at offset 730,240, and the library holds `pvtmem use: the`, the switch's name and 0017's line, and none of 0018 to 0033's. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7pvt1**. It ran with runner f7.62 as fix try 12 (below).
 
 **On the phone (22 Dec, 09:07 UTC):** the suspicion is right. Before the world the graphics line is 0; in it, 96 of 192 blocks are used below place 4,096 **and 96 of 192 from there on, highest place 6,143** (three readings). So pixel programs do reach past the stock size, and the one-in-twelve above was too low. The cure stays in every later build. The owner's video, sent later, shows the tint on matte surfaces gone and the coloured dots and wrong shapes still there; the runner's new light limit went in at the same time, so the two are not told apart (MRD343). The device was lost at 260 s on a GPU page fault that F7passes1 also had on 21 Dec, so 0034 did not bring it (chain-inbox MRD340, MRD341).
+
+## Patch 0035: marks that name the programs running when the GPU is lost (22 Dec, not yet run on the phone)
+
+**Why.** Two runs ended with the same GPU page fault and a job that never finished (chain-inbox MRD341). The kernel's report gives the bad address but not the program, and its own snapshot needs root. The owner approved this addition on 22 Dec.
+
+**What it does.** As the GPU reads its commands it writes down what it is about to start, in memory the driver can still read after the loss:
+1. **Before each compute job:** the first 8 digits of the program's module hash and a count, in the next of 64 places. After a wait for the whole GPU to go idle the list is emptied. So it holds the jobs that may still be running, and perhaps some that have just finished.
+2. **At each change of the drawing programs:** the pixel and the vertex program, in one of 16 places, never emptied.
+3. **When the GPU is lost**, two lines in `turnip-memory.log`, newest first: `fault report: … compute jobs since the last full wait: …` and `fault report: … pixel/vertex programs begun last: …`.
+4. **Once a minute**, beside the render pass line: `Program marks recorded since the last such line: N compute jobs (M of a program with no module), K changes of the graphics programs. On the GPU now …`. This is the proof that the marks work when nothing is lost.
+
+A mark becomes a program through VKD3D's own log: `F7 shader: CS hash <program> module <module hash> …`; the mark is the start of the module hash.
+
+`TU_F7_MARKS=0` leaves the marks out; unset, they are on. No program is compiled again and the saved pipelines stay valid. The cost is 7 words of commands for a compute job and 11 for a program change, with no wait added.
+
+**Checked on the host build** (Adreno 830 target, Mesa's GPU shim, which runs no job) [doc, host]:
+- the recorded command stream, played back: one mark before every compute job, the list emptied after each full wait, one mark for each change of drawing programs, none with `TU_F7_MARKS=0`; with no wait between jobs the list grows and starts over after 64;
+- the function that reads the list, on 586,907 random states: every answer right, 40,671 of them with more than 64 jobs waiting;
+- programs loaded from the saved cache carry their name too;
+- it applies with no fuzz on 0001–0017 with 0034 and on 0001–0034, with the same marks on both; the phone's kernel layer compiles.
+
+**Not checked:** the lines at a real loss, as the host cannot lose a GPU.

@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T09:34Z",
+ "updated": "2026-12-22T09:44Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2391,32 +2391,34 @@
    "id": "gpu.bad-address",
    "kind": "learn",
    "status": "open",
-   "owner": "runner",
+   "owner": "driver",
    "order": 2,
    "title": "Two device losses on a GPU read at 0x4800000000 plus a title address",
-   "next": "No path in the runner forms it; f7.63 closes one stale-slot hole as a guard and counts it. Naming the program needs driver patch 0035, stopped on the owner's word",
+   "next": "No path in the runner forms it; f7.63 closes one stale-slot hole as a guard and counts it. Driver patch 0035 (Turnip F7pvt2) names the programs begun at the next loss, on every fix try",
    "evidence": [
     "MRD341",
-    "MRD345"
+    "MRD345",
+    "MRO84"
    ],
    "expect": "A read by address through an empty or stale page entry",
-   "updated": "2026-12-22T09:34:03Z"
+   "updated": "2026-12-22T09:44:46Z"
   },
   {
    "id": "speckle.old-pictures",
    "kind": "hypothesis",
-   "status": "lead",
-   "owner": "runner",
+   "status": "ready",
+   "owner": "owner",
    "order": 1,
-   "title": "A frame's last list misses its present: 7 of 63 pictures shown are ones from exactly three presents back; the same slip earlier in a frame would give the wrong shapes",
-   "next": "The runner says whether a present can go out ahead of its frame's last list, and whether LARP_SEND_AS_PREPARED=0 is safe on f7.62",
+   "title": "Pictures are shown before they are drawn: the container's present mode is fifo, in which GameNative's wrapper never waits for the GPU; what shows is the picture from three presents back",
+   "next": "Fix try 13: Edit container › Graphics › Present Modes › mailbox (a setting, once). Later our app patch 0077 must stop writing fifo",
    "evidence": [
     "MRD344",
+    "MRD347",
     "MRD297",
-    "MRL148"
+    "MRL150"
    ],
-   "expect": "With the setting off no old picture comes back; if they still do, the list is lost, not late",
-   "updated": "2026-12-22T09:28:52Z"
+   "expect": "No old picture comes back: about three in five",
+   "updated": "2026-12-22T09:44:46Z"
   },
   {
    "id": "speckle.fix-try-13",
@@ -2424,17 +2426,20 @@
    "status": "open",
    "owner": "any",
    "order": 1,
-   "title": "Fix try 13: fix try 12 plus the reflection filters weighted by largest channel and LARP_SEND_AS_PREPARED=0",
-   "next": "The pace session rebuilds the filters with a bound near 4 times white (the ready one sat at 980); the runner says whether early sending can go off safely",
+   "title": "Fix try 13: fix try 12 plus present mode mailbox and the reflection filters weighted by largest channel, on runner f7.64 and Turnip F7pvt2",
+   "next": "Not published yet. Waits for runner f7.64, Turnip F7pvt2 and the rebuilt filter files; mods holds the draft",
    "evidence": [
     "MRD343",
     "MRD344",
     "MRO83",
     "MRD346",
-    "MRL149"
+    "MRD347",
+    "MRD348",
+    "MRL149",
+    "MRL150"
    ],
-   "expect": "Fewer or paler dots, about one in three; no old pictures, about one in three",
-   "updated": "2026-12-22T09:34:03Z"
+   "expect": "No old pictures, about three in five; fewer or paler dots, about one in three; wrong shapes as before",
+   "updated": "2026-12-22T09:44:46Z"
   }
  ]
 }

@@ -1,0 +1,434 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 09:41:55 +0000
+Subject: [PATCH] tu: marks in the command stream that name the programs begun
+ when the device is lost
+
+Two runs on the Adreno 830 ended with the same GPU page fault and a job
+that never finished. KGSL's report gives the bad address, not the program,
+and its snapshot can be read by root only.
+
+So the GPU writes the names itself as it reads the command stream. Before
+each compute job a CP_MEM_WRITE puts the first 4 bytes of the program's
+SPIR-V module hash, and a count, into the next of 64 slots in the global
+buffer; after a wait for the whole GPU to go idle, the first slot is
+emptied. A change of the graphics programs puts the pixel and the vertex
+program's into one of 16 slots, never emptied. The front end runs ahead of
+the shader cores, so the list holds every job that may still run, and maybe
+some that have finished: waits the driver writes outside the two flush
+functions do not empty it.
+
+- When the device is lost, two "fault report" lines give the lists, newest
+  first. VKD3D's "F7 shader" lines tie a module's hash to a program.
+- With the once-a-minute render pass line, one line says how many marks
+  were recorded and what the lists hold at that moment.
+- TU_F7_MARKS=0 leaves the marks out. It never changes a program's binary.
+
+Cost: 7 dwords a compute job and 11 a change of the graphics programs, with
+no wait.
+---
+ src/freedreno/vulkan/tu_cmd_buffer.cc | 93 +++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_cmd_buffer.h  |  5 ++
+ src/freedreno/vulkan/tu_device.cc     | 12 ++++
+ src/freedreno/vulkan/tu_device.h      | 33 ++++++++++
+ src/freedreno/vulkan/tu_knl_kgsl.cc   | 11 ++++
+ src/freedreno/vulkan/tu_shader.cc     | 89 ++++++++++++++++++++++++-
+ src/freedreno/vulkan/tu_shader.h      | 12 ++++
+ 7 files changed, 254 insertions(+), 1 deletion(-)
+
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 9379289..e4d05da 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -604,6 +604,71 @@ tu7_set_thread_both_patchpoint(struct tu_cmd_buffer *cmd,
+                      CP_THREAD_CONTROL_0_CONCURRENT_BIN_DISABLE);
+ }
+ 
++/* F7 patch 0035: whether these flushes make tu6_emit_flushes() write a wait for
++ * the whole GPU to go idle.
++ */
++template <chip CHIP>
++static bool
++tu_f7_full_wait(BITMASK_ENUM(tu_cmd_flush_bits) flushes)
++{
++   return (flushes & TU_CMD_FLAG_WAIT_FOR_IDLE) ||
++          (CHIP >= A7XX && (flushes & TU_CMD_FLAG_CCHE_INVALIDATE) &&
++           !(flushes & TU_CMD_FLAG_CACHE_INVALIDATE));
++}
++
++/* F7 patch 0035: a full wait has just been written: every job marked before it
++ * has finished once the GPU reads on.
++ */
++static void
++tu_f7_marks_done(struct tu_cmd_buffer *cmd, struct tu_cs *cs)
++{
++   if (!cmd->device->f7_marks || !cmd->state.f7_job_n)
++      return;
++   tu_cs_emit_pkt7(cs, CP_MEM_WRITE, 4);
++   tu_cs_emit_qw(cs, global_iova_arr(cmd, f7_job_marks, 0));
++   tu_cs_emit(cs, 0);
++   tu_cs_emit(cs, 0);
++   cmd->state.f7_job_n = 0;
++}
++
++/* F7 patch 0035: mark the compute job about to be written. */
++static void
++tu_f7_mark_job(struct tu_cmd_buffer *cmd, struct tu_cs *cs, uint32_t mark)
++{
++   if (!cmd->device->f7_marks)
++      return;
++   const uint32_t n = cmd->state.f7_job_n++;
++   tu_cs_emit_pkt7(cs, CP_MEM_WRITE, 6);
++   tu_cs_emit_qw(cs, global_iova_arr(cmd, f7_job_marks, n % TU_F7_JOB_MARKS));
++   tu_cs_emit(cs, mark);
++   tu_cs_emit(cs, n + 1);
++   tu_cs_emit(cs, 0);
++   tu_cs_emit(cs, 0);
++   p_atomic_inc(&cmd->device->f7_marks_jobs);
++   if (!mark)
++      p_atomic_inc(&cmd->device->f7_marks_unnamed);
++}
++
++/* F7 patch 0035: mark a change of the graphics programs. */
++static void
++tu_f7_mark_draw(struct tu_cmd_buffer *cmd, struct tu_cs *cs)
++{
++   if (!cmd->device->f7_marks)
++      return;
++   const struct tu_shader *fs = cmd->state.shaders[MESA_SHADER_FRAGMENT];
++   const struct tu_shader *vs = cmd->state.shaders[MESA_SHADER_VERTEX];
++   const uint32_t n = cmd->state.f7_draw_n++;
++   tu_cs_emit_pkt7(cs, CP_MEM_WRITE, 10);
++   tu_cs_emit_qw(cs, global_iova_arr(cmd, f7_draw_marks, n % TU_F7_DRAW_MARKS));
++   tu_cs_emit(cs, fs ? fs->f7_mark : 0);
++   tu_cs_emit(cs, vs ? vs->f7_mark : 0);
++   tu_cs_emit(cs, n + 1);
++   tu_cs_emit(cs, 0);
++   for (unsigned i = 0; i < 4; i++)
++      tu_cs_emit(cs, 0);
++   p_atomic_inc(&cmd->device->f7_marks_draws);
++}
++
+ /* "Normal" cache flushes outside the renderpass, that don't require any special handling */
+ template <chip CHIP>
+ void
+@@ -614,6 +679,8 @@ tu_emit_cache_flush(struct tu_cmd_buffer *cmd_buffer)
+    BITMASK_ENUM(tu_cmd_flush_bits) flushes = cache->flush_bits;
+ 
+    tu6_emit_flushes<CHIP>(cmd_buffer, cs, cache);
++   if (tu_f7_full_wait<CHIP>(flushes)) /* F7 patch 0035 */
++      tu_f7_marks_done(cmd_buffer, cs);
+ 
+    if ((flushes & TU_CMD_FLAG_WAIT_FOR_BR) && CHIP >= A7XX &&
+        !(cmd_buffer->state.pass && cmd_buffer->state.renderpass_cb_disabled) &&
+@@ -698,7 +765,11 @@ tu_emit_cache_flush_renderpass(struct tu_cmd_buffer *cmd_buffer)
+    if (cache->flush_bits & TU_CMD_FLAG_BLIT_CACHE_CLEAN) {
+       cmd_buffer->state.blit_cache_cleaned = true;
+    }
++   /* F7 patch 0035 */
++   const bool f7_full_wait = tu_f7_full_wait<CHIP>(cache->flush_bits);
+    tu6_emit_flushes<CHIP>(cmd_buffer, cs, cache);
++   if (f7_full_wait)
++      tu_f7_marks_done(cmd_buffer, cs);
+ }
+ TU_GENX(tu_emit_cache_flush_renderpass);
+ 
+@@ -4373,6 +4444,22 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+       mem->rp_buckets = 0;
+       mem->rp_dropped = 0;
+       mem->rp_last_ns = t;
++      /* F7 patch 0035: the marks at work, and a look at them now. */
++      if (dev->f7_marks) {
++         /* A log line holds 1,024 characters: the newest 16 jobs, 8 changes. */
++         char jobs[16 * 9 + 4], draws[8 * 18 + 4];
++         const uint32_t mj = p_atomic_xchg(&dev->f7_marks_jobs, 0);
++         const uint32_t md = p_atomic_xchg(&dev->f7_marks_draws, 0);
++         const uint32_t mu = p_atomic_xchg(&dev->f7_marks_unnamed, 0);
++         tu_f7_marks_describe(dev, jobs, sizeof(jobs), draws, sizeof(draws));
++         tu_f7_mem_log("Program marks recorded since the last such line: %u compute "
++                       "jobs (%u of a program with no module), %u changes of "
++                       "the graphics programs. On the GPU now, newest first, "
++                       "as the first 8 digits of the module's hash: compute "
++                       "jobs begun since the last full wait: %s; pixel/vertex "
++                       "programs begun last: %s",
++                       mj, mu, md, jobs, draws);
++      }
+    }
+    simple_mtx_unlock(&mem->rp_lock);
+ }
+@@ -9112,6 +9199,10 @@ tu6_draw_common(struct tu_cmd_buffer *cmd,
+          cmd->vk.dynamic_graphics_state.ia.primitive_restart_index));
+    }
+ 
++   if (cmd->state.dirty &
++       (TU_CMD_DIRTY_PROGRAM | TU_CMD_DIRTY_FS | TU_CMD_DIRTY_VS))
++      tu_f7_mark_draw(cmd, cs); /* F7 patch 0035 */
++
+    if (FD_QUIRK(cmd->device->physical_device->info, QCTDD10497382_rt_workaround) &&
+        cmd->state.program->uses_ray_intersection) {
+       tu_set_render_mode<CHIP>(cs, { .shader_uses_rt = true });
+@@ -10951,6 +11042,8 @@ tu_dispatch(struct tu_cmd_buffer *cmd,
+       }
+    }
+ 
++   tu_f7_mark_job(cmd, cs, shader->f7_mark); /* F7 patch 0035 */
++
+    if (FD_QUIRK(cmd->device->physical_device->info, QCTDD10497382_rt_workaround) &&
+        shader->variant->info.uses_ray_intersection) {
+       tu_set_render_mode<CHIP>(cs, { .shader_uses_rt = true });
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.h b/src/freedreno/vulkan/tu_cmd_buffer.h
+index ee4cb6a..b3ad311 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.h
++++ b/src/freedreno/vulkan/tu_cmd_buffer.h
+@@ -630,6 +630,11 @@ struct tu_cmd_state
+    bool stencil_front_write;
+    bool stencil_back_write;
+    bool stencil_written_on_depth_fail;
++   /* F7 patch 0035: in this command buffer, the compute jobs marked since the
++    * last full wait and the changes of the graphics programs marked.
++    */
++   uint32_t f7_job_n;
++   uint32_t f7_draw_n;
+    bool stencil_written_based_on_depth_test;
+    bool pipeline_sysmem_single_prim_mode;
+    bool pipeline_has_tess;
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 2e7ae30..666382f 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -3402,6 +3402,18 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+    device->global_bo_map = global;
+    tu_init_clear_blit_shaders(device);
+ 
++   /* F7 patch 0035: program marks in the command stream, on unless
++    * TU_F7_MARKS=0.
++    */
++   {
++      const char *opt = os_get_option("TU_F7_MARKS");
++      device->f7_marks = !opt || !*opt || atoi(opt) != 0;
++      memset((void *) global->f7_job_marks, 0, sizeof(global->f7_job_marks));
++      memset((void *) global->f7_draw_marks, 0, sizeof(global->f7_draw_marks));
++      tu_f7_mem_log("program marks in the command stream: %s (TU_F7_MARKS)",
++                    device->f7_marks ? "on" : "off");
++   }
++
+    if (device->vk.enabled_features.accelerationStructure &&
+        device->vk.enabled_features.nullDescriptor) {
+       result = tu_init_null_accel_struct(device);
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 82f733f..ba7ecc9 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -218,6 +218,10 @@ VK_DEFINE_HANDLE_CASTS(tu_instance, vk.base, VkInstance,
+                        VK_OBJECT_TYPE_INSTANCE)
+ 
+ /* This struct defines the layout of the global_bo */
++/* F7 patch 0035 */
++#define TU_F7_JOB_MARKS 64
++#define TU_F7_DRAW_MARKS 16
++
+ struct tu6_global
+ {
+    /* clear/blit shaders */
+@@ -293,6 +297,29 @@ struct tu6_global
+    uint64_t preemption_latency_cmp_scratch;
+    uint64_t zero_64b;
+ 
++   /* F7 patch 0035: which programs the GPU has begun, written by the GPU
++    * itself as it reads the command stream, so that the list survives a lost
++    * device. mark is the first 4 bytes of the SPIR-V module's hash (0 for a
++    * program of the driver's own), seq counts from 1 within a command buffer.
++    *
++    * Compute jobs begun since the last full wait: a job writes its slot and
++    * an empty one after it, a full wait empties the first slot. The spare
++    * slot takes the empty one of the last.
++    */
++   struct {
++      uint32_t mark;
++      uint32_t seq;
++   } f7_job_marks[TU_F7_JOB_MARKS + 1];
++   /* The last changes of the graphics programs, in the same way, but never
++    * emptied: the draws of a pass overlap.
++    */
++   struct {
++      uint32_t fs_mark;
++      uint32_t vs_mark;
++      uint32_t seq;
++      uint32_t pad;
++   } f7_draw_marks[TU_F7_DRAW_MARKS + 1];
++
+    struct bcolor_entry bcolor_builtin[TU_BORDER_COLOR_BUILTIN];
+    struct bcolor_entry bcolor[];
+ };
+@@ -580,6 +607,12 @@ struct tu_device
+    uint32_t vis_stream_count;
+    uint32_t vis_stream_size;
+ 
++   /* F7 patch 0035: program marks in the command stream (TU_F7_MARKS, on
++    * unless 0), and how many were recorded since the last line about them.
++    */
++   bool f7_marks;
++   uint32_t f7_marks_jobs, f7_marks_draws, f7_marks_unnamed;
++
+    /* Monotonically increasing counter assigned to each tu_image at creation. */
+    uint64_t next_image_id;
+ 
+diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
+index 041d3fc..dde54e7 100644
+--- a/src/freedreno/vulkan/tu_knl_kgsl.cc
++++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
+@@ -1186,6 +1186,17 @@ f7_fault_report(struct tu_device *device, uint32_t context_id, const char *why)
+       done[ndone++] = context_id;
+    simple_mtx_unlock(&lock);
+ 
++   if (device->f7_marks && device->global_bo_map) { /* F7 patch 0035 */
++      char jobs[TU_F7_JOB_MARKS * 9 + 16], draws[TU_F7_DRAW_MARKS * 18 + 16];
++      tu_f7_marks_describe(device, jobs, sizeof(jobs), draws, sizeof(draws));
++      tu_f7_mem_log("fault report: context %u (%s): the programs the GPU had "
++                    "begun, newest first, as the first 8 digits of the "
++                    "module's hash: compute jobs since the last full wait: %s",
++                    context_id, why, jobs);
++      tu_f7_mem_log("fault report: context %u (%s): pixel/vertex programs "
++                    "begun last: %s", context_id, why, draws);
++   }
++
+    struct kgsl_fault_report rep = { .context_id = context_id };
+    if (ioctl(device->fd, IOCTL_KGSL_GET_FAULT_REPORT, &rep)) {
+       int e = errno;
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 90738bc..262e22a 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -4146,6 +4146,90 @@ tu_f7_shader_forget(const struct tu_shader *shader)
+    simple_mtx_unlock(&named_mtx);
+ }
+ 
++/* F7 patch 0035: keep the first 4 bytes of the module's hash with the shader,
++ * for the marks in the command stream. Shaders are shared between pipelines
++ * and threads; two modules that compile to one shader keep the first's.
++ */
++static void
++tu_f7_shader_mark(const struct tu_shader *shader,
++                  const VkPipelineShaderStageCreateInfo *stage_info)
++{
++   uint32_t *mark = const_cast<uint32_t *>(&shader->f7_mark);
++   if (p_atomic_read(mark))
++      return;
++
++   uint8_t id[BLAKE3_OUT_LEN] = {};
++   const VkShaderModuleCreateInfo *minfo;
++   const VkPipelineShaderStageModuleIdentifierCreateInfoEXT *iinfo;
++   if (stage_info->module != VK_NULL_HANDLE) {
++      VK_FROM_HANDLE(vk_shader_module, module, stage_info->module);
++      memcpy(id, module->hash, 4);
++   } else if ((minfo = vk_find_struct_const(stage_info->pNext,
++                                            SHADER_MODULE_CREATE_INFO))) {
++      vk_shader_module_hash(minfo, id);
++   } else if ((iinfo = vk_find_struct_const(
++                  stage_info->pNext,
++                  PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT))) {
++      memcpy(id, iinfo->pIdentifier, MIN2(iinfo->identifierSize, 4u));
++   }
++   p_atomic_set(mark, (uint32_t) id[0] << 24 | (uint32_t) id[1] << 16 |
++                         (uint32_t) id[2] << 8 | id[3]);
++}
++
++void
++tu_f7_marks_describe(struct tu_device *dev, char *jobs, size_t jobs_len,
++                     char *draws, size_t draws_len)
++{
++   const struct tu6_global *global = dev->global_bo_map;
++   size_t at = 0;
++   unsigned n = 0;
++
++   /* The GPU may be writing: take a copy, and trust a slot only by its count. */
++   uint32_t job[TU_F7_JOB_MARKS + 1][2];
++   for (unsigned i = 0; i <= TU_F7_JOB_MARKS; i++) {
++      job[i][0] = p_atomic_read(&global->f7_job_marks[i].mark);
++      job[i][1] = p_atomic_read(&global->f7_job_marks[i].seq);
++   }
++   jobs[0] = 0;
++   while (n < TU_F7_JOB_MARKS && job[n][1] &&
++          (n == 0 || job[n][1] == job[n - 1][1] + 1))
++      n++;
++   const uint32_t newest = n ? job[n - 1][1] : 0;
++   /* Newest first; once the slots have wrapped, the older jobs lie behind. */
++   for (unsigned k = 0; k < MIN2(newest, (uint32_t) TU_F7_JOB_MARKS); k++) {
++      const uint32_t seq = newest - k;
++      const unsigned s = (seq - 1) % TU_F7_JOB_MARKS;
++      if (job[s][1] != seq || at + 12 >= jobs_len)
++         continue;
++      at += snprintf(jobs + at, jobs_len - at, "%s%08x", at ? " " : "", job[s][0]);
++   }
++   if (!at)
++      snprintf(jobs, jobs_len, "none");
++
++   uint32_t draw[TU_F7_DRAW_MARKS][3];
++   uint32_t top = 0;
++   for (unsigned i = 0; i < TU_F7_DRAW_MARKS; i++) {
++      draw[i][0] = p_atomic_read(&global->f7_draw_marks[i].fs_mark);
++      draw[i][1] = p_atomic_read(&global->f7_draw_marks[i].vs_mark);
++      draw[i][2] = p_atomic_read(&global->f7_draw_marks[i].seq);
++   }
++   for (unsigned i = 0; i < TU_F7_DRAW_MARKS && draw[i][2] &&
++                        (i == 0 || draw[i][2] == draw[i - 1][2] + 1); i++)
++      top = draw[i][2];
++   at = 0;
++   draws[0] = 0;
++   for (unsigned k = 0; k < MIN2(top, (uint32_t) TU_F7_DRAW_MARKS); k++) {
++      const uint32_t seq = top - k;
++      const unsigned s = (seq - 1) % TU_F7_DRAW_MARKS;
++      if (draw[s][2] != seq || at + 21 >= draws_len)
++         continue;
++      at += snprintf(draws + at, draws_len - at, "%s%08x/%08x", at ? " " : "",
++                     draw[s][0], draw[s][1]);
++   }
++   if (!at)
++      snprintf(draws, draws_len, "none");
++}
++
+ void
+ tu_f7_shader_name(const struct tu_shader *shader,
+                   const VkPipelineShaderStageCreateInfo *stage_info)
+@@ -4153,7 +4237,10 @@ tu_f7_shader_name(const struct tu_shader *shader,
+    static int mode = -1;
+    if (p_atomic_read(&mode) < 0)
+       p_atomic_set(&mode, tu_f7_census_env("TU_F7_SHADER_CENSUS", 1));
+-   if (!shader || !shader->variant || !stage_info || p_atomic_read(&mode) <= 0)
++   if (!shader || !shader->variant || !stage_info)
++      return;
++   tu_f7_shader_mark(shader, stage_info); /* F7 patch 0035 */
++   if (p_atomic_read(&mode) <= 0)
+       return;
+    if (p_atomic_read(&mode) < 2 && !tu_f7_shader_notable(shader->variant))
+       return;
+diff --git a/src/freedreno/vulkan/tu_shader.h b/src/freedreno/vulkan/tu_shader.h
+index 1c54ac0..202a146 100644
+--- a/src/freedreno/vulkan/tu_shader.h
++++ b/src/freedreno/vulkan/tu_shader.h
+@@ -81,6 +81,10 @@ struct tu_shader
+    struct tu_draw_state safe_const_binning_state;
+ 
+    struct tu_const_state const_state;
++   /* F7 patch 0035: the first 4 bytes of the SPIR-V module's hash, 0 while
++    * no pipeline has named the shader. Never stored.
++    */
++   uint32_t f7_mark;
+    uint32_t view_mask;
+    uint32_t active_desc_sets;
+ 
+@@ -157,6 +161,14 @@ void
+ tu_f7_shader_name(const struct tu_shader *shader,
+                   const VkPipelineShaderStageCreateInfo *stage_info);
+ 
++/* F7 (kit/turnip patch 0035): write into buf the programs the GPU had begun:
++ * the compute jobs since the last full wait and the last changes of the
++ * graphics programs, as module hashes.
++ */
++void
++tu_f7_marks_describe(struct tu_device *dev, char *jobs, size_t jobs_len,
++                     char *draws, size_t draws_len);
++
+ /* F7 (kit/turnip patch 0009): say where a compute pipeline's shader came
+  * from (the pipeline cache in memory, Mesa's disk cache, or a compile), and
+  * for a long compile, wait for its disk write and check the file is there.
