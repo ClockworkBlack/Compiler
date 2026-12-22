@@ -1285,7 +1285,7 @@
   {
    "id": "speckle.standin-unwritten-vertices",
    "kind": "fix",
-   "status": "testing",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
    "title": "Fix try 10: runner f7.59 (published and checked, MRD320) with LARP_F7_MESH_UNWRITTEN and LARP_F7_MESH_ORDER on by default: a preset pass marks every vertex position of a batch before its emitters run, and a check pass culls and counts each live triangle that still has a marked corner; with the owner since 21 Dec 22:40 UTC, not run yet",
@@ -1303,8 +1303,8 @@
     "MRD334"
    ],
    "expect": "The GPU session: the wrong shapes go at about 50 to 60 %. The runner: the streaks from the centre may go and the slabs stay, since whole objects replaced look like wrong input. The colour cast and the dots stay. The count line says whether unwritten vertices are drawn at all",
-   "next": "Still untested: the 22 Dec 07:59 UTC run used f7.58. Now rides on f7.60 with Fix try 11: first the build line, then the count line's guarded and skipped figures before its drops",
-   "updated": "2026-12-22T08:17Z"
+   "next": "Ran 22 Dec 08:16 UTC on f7.59: 0 of 685,934,096 live primitives named an unwritten corner, and the wrong shapes stay (MRD336). A count of slots still marked is asked for as the proof that the marker lands",
+   "updated": "2026-12-22T08:29:36Z"
   },
   {
    "id": "speckle.f758-piece-rest",
@@ -2211,7 +2211,7 @@
   {
    "id": "speckle.title-waits-dropped",
    "kind": "learn",
-   "status": "lead",
+   "status": "out",
    "owner": "runner",
    "title": "Does the runner's translation drop or weaken any of the title's console barrier or wait forms, above all between the title's cull jobs and the stand-in's mesh compute that reads their lists? (MRD310; the GPU session puts it at about 30 %)",
    "evidence": [
@@ -2221,8 +2221,8 @@
     "MRD316"
    ],
    "expect": "About 10 % (the runner, from its source, MRD312): indirect mesh draws are covered by the stand-in's own global barrier; the gap is direct-only batches and title barriers scoped to the console's mesh stage",
-   "next": "Rides on runner f7.59 together with the stand-in guard (speckle.standin-unwritten-vertices), fix try 10",
-   "updated": "2026-12-21T21:53Z"
+   "next": "LARP_F7_MESH_ORDER=1 was on in the 22 Dec 08:16 UTC run and the wrong shapes stay (MRD336)",
+   "updated": "2026-12-22T08:29:36Z"
   },
   {
    "id": "speckle.cast-follows-frame",
@@ -2231,7 +2231,7 @@
    "owner": "any",
    "order": 2,
    "title": "The tint sits in the scene's light, not in the grading: the sky holds its colour while papers, hair and shirt change; the white balance is steady (MRD330). Lead: the light stand-in, fed by the picture before, limits each sample by eye-weighted brightness, so a pure blue dot counts about 14 times a white one (MRD331)",
-   "next": "speckle.standin-limit-by-channel",
+   "next": "speckle.standin-limit-by-channel in the next build; the GPU session names the inputs of a944b2f732760372 to census in the same run",
    "evidence": [
     "MRD314",
     "MRD321",
@@ -2242,7 +2242,7 @@
     "MRD331",
     "MRL145"
    ],
-   "updated": "2026-12-22T08:12Z"
+   "updated": "2026-12-22T08:29:36Z"
   },
   {
    "id": "speckle.jobs-dropped-at-bound",
@@ -2305,7 +2305,7 @@
    "owner": "runner",
    "order": 1,
    "title": "The light stand-in holds each sample of the picture by its largest channel instead of its eye-weighted brightness, so a coloured dot counts no more than a white one (MRD331): the fix for the tint, on by default if it works",
-   "next": "Built as runner f7.60 (run 203), on by default, with f7.59's shape guard in the same exe. After the release check the owner puts it in place and picks Fix try 11 again (the list is unchanged)",
+   "next": "On by default from f7.60; the owner gets it in the next build (f7.61 plus the counts asked for as f7.62), with Fix try 11",
    "evidence": [
     "MRD331",
     "MRD332",
@@ -2315,7 +2315,7 @@
     "MRD334"
    ],
    "expect": "The violet and blue tint on papers, shirt and window frame goes or turns faint. If it stays, the stand-in is not what carries it",
-   "updated": "2026-12-22T08:17Z"
+   "updated": "2026-12-22T08:29:36Z"
   },
   {
    "id": "speckle.unwritten-primitives",
@@ -2324,14 +2324,43 @@
    "owner": "runner",
    "order": 2,
    "title": "The mesh stand-in's per-triangle records (material, tint, identifiers) or other vertex outputs are left unwritten for some triangles, so the deferred resolve lights random values: wrong shapes and random colours from one cause (the GPU session's lead)",
-   "next": "f7.59 and f7.60 guard positions only (MRD319 (6)). Proposed to the runner as the next build: the guard's preset marks the other vertex words and the per-triangle records too, and its check sets a still-marked word to 0 and counts it, dropping nothing. Never with LARP_MESH_EMU_CLEAR=1, which wipes the guard's marker",
+   "next": "Less likely since MRD336. f7.61 (run 207) clears and counts the records; it rides on the next build the owner runs, not on a run of its own",
    "evidence": [
     "MRD335",
     "MRD319",
     "MRL145"
    ],
    "expect": "If it holds, f7.60 alone leaves part of the colours, and a build that also guards those records clears shapes and colours together",
-   "updated": "2026-12-22T08:18Z"
+   "updated": "2026-12-22T08:29:36Z"
+  },
+  {
+   "id": "speckle.wrong-plate-program",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "runner",
+   "order": 2,
+   "title": "Which mesh program draws the surfaces that come and go",
+   "next": "Asked of the runner 22 Dec 08:29 UTC as f7.62: screen-wide primitives by program, the draws outside a batch by name, and a count of slots still marked",
+   "evidence": [
+    "MRD336",
+    "MRL146"
+   ],
+   "expect": "One to three programs whose count jumps between lines while the floor and walls stay level",
+   "updated": "2026-12-22T08:29:36Z"
+  },
+  {
+   "id": "speckle.private-memory",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "driver",
+   "order": 2,
+   "title": "A value spilled to private memory comes back as another pixel's",
+   "next": "The GPU session is asked for its odds; then a start-up self-check in the driver, only if a driver import is needed anyway",
+   "evidence": [
+    "MRD337"
+   ],
+   "expect": "0 mismatches: about seven in eight",
+   "updated": "2026-12-22T08:29:36Z"
   }
  ]
 }
