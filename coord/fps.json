@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T18:01Z",
+ "updated": "2026-12-22T18:09Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -477,15 +477,16 @@
    "kind": "fix",
    "status": "ready",
    "owner": "driver",
-   "title": "Fix try 18: the screen-probe resolve refusing samples over four times white or over 256 at its specular and translucent inputs (the other input takes their place; zero only when both fail), with every specular store held inside that limit; private workbench only",
+   "title": "Fix try 18: the screen-probe resolve refusing samples over sixteen times white or over 256 at its specular and translucent inputs (the other input takes their place; zero only when both fail), with every specular store held inside that limit; private workbench only",
    "evidence": [
     "PMD56",
+    "PMD57",
     "PMD55",
     "PMD54"
    ],
-   "expect": "The resolve's current input still bad; its outputs, the material pass's copy, the filters' picture and, from the second world frame, both histories clean (nothing over four times white or 256); the dots on hair gloss and glossy metal gone. Wrong if the dots stay while those are clean (then they come in after the resolve), or if the start line does not show the file from the second folder",
-   "updated": "2026-12-22T18:01Z",
-   "next": "The driver's fix try 18 (decision of 17:42 UTC), from the phone's second replacement folder, on runner f7.68 unchanged. Open: whether the resolve's exposure input is the filters' (a census of it at the same frames); the source upstream (the final gathers' atlas, the miss shading's three cube maps: a census of their format and last writer; a session without the special-material gather splits it)"
+   "expect": "The resolve's current input still bad; its outputs, the material pass's copy, the filters' picture and, from the second world frame, both histories clean (nothing over sixteen times white or 256); the dots on hair gloss and glossy metal gone. Wrong if the dots stay while those are clean (then they come in after the resolve), or if the start line does not show the file from the second folder",
+   "updated": "2026-12-22T18:09Z",
+   "next": "The driver's fix try 18 (decision of 17:42 UTC, bound of 17:55 UTC), from the phone's second replacement folder, on runner f7.68 unchanged. Open: whether the resolve's exposure input is the filters' (the driver adds it to the census); the source upstream: the final gathers' probe light atlas, made by the injection, the spatial filter and the mip pass (PMD57); the census of the atlas at the first world frame splits level 0 from the mip levels"
   }
  ]
 }
