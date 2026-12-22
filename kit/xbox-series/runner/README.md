@@ -820,3 +820,16 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 
 
 **Build.** Workflow run 221 published `f7-runner-vodka-legacy-0.8.5-f7.67-run221` (patches 0001–0134, from commit `2b4c3e5df3`): `vodka-legacy.exe` 32,315,904 bytes, SHA-256 `bcf27168e68c2cb465a347a39c2858b936b5bd1d9d899a327b4cd22a78e1711a`, matching `SHA256SUMS` and GitHub's digest; runtime only, no warm-up.
+
+## Patch 0135: a placed view's copy from the texture written last (f7.68)
+
+**Why.** In fix try 16 (22 Dec, 14:31 UTC) the reflection filter's output was clean after the filter in all 25 looks, yet the history step after it wrote runaway values in all 7, the same every frame and never decaying [F7]. The history step reads its last output through a view the title places in that memory in another format (R9G9B9E5 over R32_UINT), and the runner fills such a view by a copy from one texture per address: the one made there last, not the one written last [doc]. Its bad texels read as the bits of a two-channel 16-bit picture whose upper half is a large negative number [F7, decoded at the desk].
+
+**What it does (runner only, no warm-up).**
+- `LARP_F7_ALIAS_SOURCE=written` (off unless set): of the textures the host writes at a placed view's address, of the view's shape, the copy comes from the one the host's lists bound for writing last (unordered access, render target, depth, a copy's destination); with none written yet, as before. A start line says so.
+- Each time a placed view's copy source changes (the first 64 of a run), a line gives the view's address, format and size, the source's format, flags and last writer, and the formats of every texture the host writes at that address.
+- `LARP_F7_COLOUR_CENSUS_AT` takes places after a name (`<program>:r1+64:r0+528`): at its own points the program counts only those bindings, which lifts the four-a-call limit off the one wanted.
+- `LARP_F7_CLEAR_AT` takes `watch` among a program's places: its texture is followed and its first writer of each frame named, never cleared. The first-writer line gives the view's format.
+
+**Checked here.** It type-checks for Windows; the census places and `watch` have tests.
+

@@ -1,0 +1,548 @@
+From 96525f1648b1e1c54e78b135b8d2c24fa1e30ed4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 14:53:15 +0000
+Subject: [PATCH] runner f7.68: a placed view's alias copy may come from the
+ texture the host wrote last (LARP_F7_ALIAS_SOURCE=written); its source said
+ on a change; census places; CLEAR_AT watch
+
+A view the title placed in another format copied from the one texture the host writes that was made last at its address. With LARP_F7_ALIAS_SOURCE=written it copies from the one of its shape the host's lists bound for writing last. Each change of a view's source is said (the first 64). LARP_F7_COLOUR_CENSUS_AT takes places after a name (name:r1+64:r0+528), and LARP_F7_CLEAR_AT takes watch: followed and its first writer named, never cleared. The first-writer line gives the view's format.
+---
+ crates/larp-gpu/src/draw.rs              | 24 +++++-
+ crates/larp-gpu/src/f7census.rs          | 40 ++++++++++
+ crates/larp-gpu/src/f7census/pure.rs     | 47 ++++++++++++
+ crates/larp-gpu/src/f7clear.rs           | 18 ++++-
+ crates/larp-gpu/src/f7clear/pure.rs      | 23 +++++-
+ crates/larp-gpu/src/host.rs              |  4 +
+ crates/larp-gpu/src/pipeline/manifest.rs |  1 +
+ crates/larp-gpu/src/resource.rs          | 93 ++++++++++++++++++++++++
+ crates/larp-gpu/src/texture.rs           | 35 +++++++++
+ 9 files changed, 275 insertions(+), 10 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 696da7a..7f8975f 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -6035,6 +6035,7 @@ impl State {
+                                 image.mip,
+                                 &format!("{} {binding}", name()),
+                                 crate::f7clear::named_of(stage),
++                                crate::f7clear::watch_of(stage),
+                             ),
+                             None => crate::f7clear::not_cleared(
+                                 &binding,
+@@ -6045,7 +6046,13 @@ impl State {
+                     let mut cleared = false;
+                     if crate::f7clear::looking() {
+                         for image in &images {
+-                            let by = format!("{} {} (a dispatch, {})", name(), stage.shader.hash, image.binding);
++                            let by = format!(
++                                "{} {} (a dispatch, {}, view format {})",
++                                name(),
++                                stage.shader.hash,
++                                image.binding,
++                                image.format.map_or_else(|| "not known".to_owned(), |f| f.to_string())
++                            );
+                             let Some(label) = crate::f7clear::due_by(image.resource, image.mip, places.is_some(), &by) else { continue };
+                             let Some(format) = image.format else {
+                                 crate::f7clear::not_cleared(&image.binding, "the format of the host view bound there is not known");
+@@ -6081,7 +6088,12 @@ impl State {
+                 // SAFETY: the view's dimension says which member is set.
+                 let mip = unsafe { view.Anonymous.Texture2D.MipSlice };
+                 let by = p.stages.last().map_or_else(String::new, |s| {
+-                    format!("{} {} (a draw's render target)", crate::f7census::program_name(s).unwrap_or_default(), s.shader.hash)
++                    format!(
++                        "{} {} (a draw's render target, view format {})",
++                        crate::f7census::program_name(s).unwrap_or_default(),
++                        s.shader.hash,
++                        view.Format.0
++                    )
+                 });
+                 let Some(label) = crate::f7clear::due_by(resource, mip, false, &by) else { continue };
+                 crate::f7clear::clear_target(list, &label, texture, &view, mip);
+@@ -11698,7 +11710,13 @@ fn readable(
+             // A view the title placed, in another format, in the memory of
+             // a texture the host writes: that texture's texels, copied on
+             // the host (title memory does not have them).
+-            let alias = side.alias.map(|source| source as This);
++            // F7 (f7.68): with the source by the host's last write, asked again at each read (the
++            // view's kept side holds the one found when it was staged).
++            let alias = if crate::resource::alias_by_written() {
++                crate::resource::alias_of(this)
++            } else {
++                side.alias.map(|source| source as This)
++            };
+             let aliased = alias.is_some_and(|source| crate::texture::alias(list, this, source));
+             // Diagnostics: a use of a texture the title fills.
+             #[cfg(feature = "diagnostics")]
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 495c946..611dabd 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -167,6 +167,31 @@ fn asked() -> &'static Asked {
+     })
+ }
+ 
++/// F7 (f7.68): the places `LARP_F7_COLOUR_CENSUS_AT` gives the program of `hash` (named by its
++/// hash or a part of its `label`), if any.
++fn places_of(hash: u64, label: &str) -> Option<&'static [(u8, u32)]> {
++    static PLACES: OnceLock<Vec<(String, Vec<(u8, u32)>)>> = OnceLock::new();
++    let all = PLACES.get_or_init(|| {
++        let all = pure::f768_places(std::env::var("LARP_F7_COLOUR_CENSUS_AT").ok().as_deref()).unwrap_or_else(|why| {
++            tracing::warn!("colour census (LARP_F7_COLOUR_CENSUS_AT, f7.68 places): {why}; no places");
++            Vec::new()
++        });
++        if !all.is_empty() {
++            tracing::info!(
++                "colour census (LARP_F7_COLOUR_CENSUS_AT, f7.68 places): at its own points a named program counts only {}",
++                all.iter()
++                    .map(|(n, p)| format!("{n} at {}", p.iter().map(|(s, d)| format!("r{s}+{d}")).collect::<Vec<_>>().join(", ")))
++                    .collect::<Vec<_>>()
++                    .join("; ")
++            );
++        }
++        all
++    });
++    let want = format!("{hash:016x}");
++    let label = label.to_ascii_lowercase();
++    all.iter().find(|(n, _)| *n == want || (n.len() != 16 && label.contains(n.as_str()))).map(|(_, p)| p.as_slice())
++}
++
+ /// Whether the census runs: asked, and not given up.
+ pub(crate) fn on() -> bool {
+     asked().on && GIVEN_UP.get().is_none()
+@@ -308,6 +333,11 @@ pub(crate) fn wrote(resources: impl IntoIterator<Item = usize>, stage: &crate::p
+     }
+ }
+ 
++/// F7 (f7.68): the program the census last saw write title texture `resource`, if it saw one.
++pub(crate) fn last_writer(resource: usize) -> Option<String> {
++    writer_of(resource)
++}
++
+ fn writer_of(resource: usize) -> Option<String> {
+     let hash = *WRITERS.lock().unwrap_or_else(|e| e.into_inner()).as_ref()?.get(&resource)?;
+     let label = KNOWN.lock().unwrap_or_else(|e| e.into_inner()).as_ref()?.get(&hash).map(|k| k.label.clone());
+@@ -952,6 +982,16 @@ fn sample_with(
+     };
+     let (counts_buf, back_buf) = graph_buffers.map_or((&pass.counts, &pass.back), |(c, b)| (c, b));
+     let per_call = if graph.is_some() { GRAPH_PER_CALL } else { pure::F719_PER_CALL };
++    // F7 (f7.68): a named program's places, where `LARP_F7_COLOUR_CENSUS_AT` gives them: only those
++    // bindings are counted at its own points.
++    let places = matches!(point, F719Point::Named | F719Point::NamedBefore | F719Point::NamedIn)
++        .then(|| places_of(hash, &program.label))
++        .flatten();
++    let filtered: Vec<&Image>;
++    let images: &[&Image] = {
++        filtered = images.iter().filter(|i| places.is_none_or(|p| pure::f768_binding_in(&i.binding, p))).collect();
++        &filtered
++    };
+     let skip = |image: &Image, format: Option<u32>, why: &str| {
+         if let Some(tag) = graph {
+             f7graph::skipped(tag, &graph_bound(image, format), why);
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index 9feb92e..284df93 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -169,6 +169,9 @@ pub(crate) fn f719_parse_at(value: Option<&str>) -> Result<Option<String>, Strin
+     if parts.len() > F719_AT_PARTS {
+         return Err(format!("`{v}` names {} parts; at most {F719_AT_PARTS}; no named point", parts.len()));
+     }
++    // F7 (f7.68): a part may carry places after its name, `name:r1+64:r0+528`; only the name
++    // stays in the parts given back ([`f768_places`] reads the places).
++    let parts: Vec<&str> = parts.iter().map(|p| p.split(':').next().unwrap_or(p)).collect();
+     for p in &parts {
+         if p.len() < 3 || !p.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
+             return Err(format!(
+@@ -179,6 +182,50 @@ pub(crate) fn f719_parse_at(value: Option<&str>) -> Result<Option<String>, Strin
+     Ok(Some(parts.join(",")))
+ }
+ 
++/// F7 (f7.68): the places `LARP_F7_COLOUR_CENSUS_AT`'s parts carry after their names
++/// (`name:r1+64:r0+528`), as `(name, places)`, places as `(slot, dword)`; a part without places
++/// is left out, and a place that does not read as `r<slot>+<dword>` is an error.
++pub(crate) fn f768_places(value: Option<&str>) -> Result<Vec<(String, Vec<(u8, u32)>)>, String> {
++    let Some(v) = value.map(str::trim).filter(|v| !v.is_empty()) else { return Ok(Vec::new()) };
++    let mut out = Vec::new();
++    for part in v.split(|c: char| c == ',' || c == '|' || c == ';' || c.is_whitespace()).filter(|p| !p.is_empty()) {
++        let mut it = part.split(':');
++        let name = it.next().unwrap_or_default();
++        let mut places = Vec::new();
++        for place in it.filter(|p| !p.is_empty()) {
++            let t = place.trim();
++            let t = t.strip_prefix('r').or_else(|| t.strip_prefix('R')).ok_or_else(|| format!("`{place}` in `{part}` is not a place (r<slot>+<dword>)"))?;
++            let (slot, dword) = t.split_once('+').ok_or_else(|| format!("`{place}` in `{part}` is not a place (r<slot>+<dword>)"))?;
++            let (Ok(slot), Ok(dword)) = (slot.parse::<u8>(), dword.parse::<u32>()) else {
++                return Err(format!("`{place}` in `{part}` is not a place (r<slot>+<dword>)"));
++            };
++            places.push((slot, dword));
++        }
++        if !places.is_empty() {
++            out.push((name.to_ascii_lowercase(), places));
++        }
++    }
++    Ok(out)
++}
++
++/// F7 (f7.68): whether a binding as the census writes it (`SRV r1+64`, `UAV r1+72`) is one of `places`.
++pub(crate) fn f768_binding_in(binding: &str, places: &[(u8, u32)]) -> bool {
++    let at = binding.rsplit(' ').next().unwrap_or(binding);
++    places.iter().any(|(s, d)| at == format!("r{s}+{d}"))
++}
++
++#[cfg(test)]
++#[test]
++fn f768_census_places() {
++    let v = Some("00000000000000a1:r1+64:r0+528, 00000000000000b2 CS_Name:r1+16");
++    assert_eq!(f719_parse_at(v).unwrap().as_deref(), Some("00000000000000a1,00000000000000b2,CS_Name"));
++    let p = f768_places(v).unwrap();
++    assert_eq!(p, vec![("00000000000000a1".to_owned(), vec![(1, 64), (0, 528)]), ("cs_name".to_owned(), vec![(1, 16)])]);
++    assert!(f768_binding_in("SRV r1+64", &p[0].1));
++    assert!(!f768_binding_in("SRV r1+640", &p[0].1));
++    assert!(f768_places(Some("00000000000000a1:x1")).is_err());
++}
++
+ /// F7 (f7.63): whether one of `at`'s parts (joined by `,`) is the program's hash, as the layer
+ /// prints it (16 hex digits, any case).
+ pub(crate) fn f763_at_names_hash(at: Option<&str>, hash: u64) -> bool {
+diff --git a/crates/larp-gpu/src/f7clear.rs b/crates/larp-gpu/src/f7clear.rs
+index 759f1ab..8e4d285 100644
+--- a/crates/larp-gpu/src/f7clear.rs
++++ b/crates/larp-gpu/src/f7clear.rs
+@@ -307,6 +307,8 @@ struct Followed {
+     changes: u32,
+     /// F7 (f7.67): the frame of the last pass that bound it for writing.
+     first: u64,
++    /// F7 (f7.68): followed and named, never cleared.
++    watch: bool,
+ }
+ 
+ static FOLLOWED: Mutex<Vec<Followed>> = Mutex::new(Vec::new());
+@@ -347,13 +349,21 @@ pub(crate) fn named_of(stage: &crate::pipeline::host::Stage) -> bool {
+     at.is_some_and(|at| asked()[at].named)
+ }
+ 
++/// F7 (f7.68): whether the entry naming the program of `stage` only watches (`watch`).
++pub(crate) fn watch_of(stage: &crate::pipeline::host::Stage) -> bool {
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return false };
++    let at = BY_HASH.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|all| all.get(&hash).copied().flatten());
++    at.is_some_and(|at| asked()[at].watch)
++}
++
+ /// The named program's texture `resource` (mip `mip`) seen at `seen`: followed from now on.
+ /// F7 (f7.67): `named`, cleared only right before the named program's dispatches.
+-pub(crate) fn follow_named(resource: usize, mip: u32, seen: &str, named: bool) {
++pub(crate) fn follow_named(resource: usize, mip: u32, seen: &str, named: bool, watch: bool) {
+     follow(resource, mip, seen);
+     let mut all = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
+     if let Some(f) = all.iter_mut().find(|f| f.resource == resource && f.mip == mip) {
+         f.named = named;
++        f.watch = watch;
+     }
+ }
+ 
+@@ -368,7 +378,7 @@ pub(crate) fn follow(resource: usize, mip: u32, seen: &str) {
+         not_cleared(seen, "more textures than the clear follows (16)");
+         return;
+     }
+-    all.push(Followed { resource, mip, seen: seen.to_owned(), last: u64::MAX, clears: 0, title: 0, named: false, before: String::new(), changes: 0, first: u64::MAX });
++    all.push(Followed { resource, mip, seen: seen.to_owned(), last: u64::MAX, clears: 0, title: 0, named: false, before: String::new(), changes: 0, first: u64::MAX, watch: false });
+     ANY.store(true, Relaxed);
+     tracing::info!("clear (LARP_F7_CLEAR_AT): follows the texture at {seen} (mip {mip}) from now on");
+ }
+@@ -393,12 +403,12 @@ pub(crate) fn due_by(resource: usize, mip: u32, named_pass: bool, by: &str) -> O
+                 f.seen,
+                 if f.before.is_empty() { "none yet" } else { f.before.as_str() },
+                 f.changes,
+-                if f.named { "; cleared before the named program only" } else { "; our clear goes before it" }
++                if f.watch { "; watched, not cleared" } else if f.named { "; cleared before the named program only" } else { "; our clear goes before it" }
+             );
+         }
+         f.before = by.to_owned();
+     }
+-    if f.last == frame || (f.named && !named_pass) {
++    if f.watch || f.last == frame || (f.named && !named_pass) {
+         return None;
+     }
+     f.last = frame;
+diff --git a/crates/larp-gpu/src/f7clear/pure.rs b/crates/larp-gpu/src/f7clear/pure.rs
+index c519252..5d5539e 100644
+--- a/crates/larp-gpu/src/f7clear/pure.rs
++++ b/crates/larp-gpu/src/f7clear/pure.rs
+@@ -11,6 +11,9 @@ pub(crate) struct Entry {
+     /// F7 (f7.67): `named` among the places: its textures are cleared only right before this
+     /// program's first dispatch of each frame, not before an earlier writer.
+     pub(crate) named: bool,
++    /// F7 (f7.68): `watch` among the places: its textures are followed and their first writer
++    /// named, never cleared.
++    pub(crate) watch: bool,
+ }
+ 
+ /// Programs the variable may name, and places of each.
+@@ -41,11 +44,16 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Vec<Entry>, String> {
+         let hash = (program.len() == 16).then(|| u64::from_str_radix(&program, 16).ok()).flatten();
+         let mut list = Vec::new();
+         let mut named = false;
++        let mut watch = false;
+         for p in places.split(',').map(str::trim).filter(|p| !p.is_empty()) {
+             if p.eq_ignore_ascii_case("named") {
+                 named = true;
+                 continue;
+             }
++            if p.eq_ignore_ascii_case("watch") {
++                watch = true;
++                continue;
++            }
+             let at = place(p).ok_or_else(|| format!("{part:?}: {p:?} is not a place such as r1+96"))?;
+             if !list.contains(&at) {
+                 list.push(at);
+@@ -57,7 +65,7 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Vec<Entry>, String> {
+         if list.len() > MOST_PLACES {
+             return Err(format!("{part:?}: at most {MOST_PLACES} places"));
+         }
+-        out.push(Entry { program, hash, places: list, named });
++        out.push(Entry { program, hash, places: list, named, watch });
+     }
+     if out.len() > MOST_PROGRAMS {
+         return Err(format!("at most {MOST_PROGRAMS} programs"));
+@@ -79,7 +87,7 @@ pub(crate) fn start_line(entries: &[Entry], phased: bool) -> String {
+         .iter()
+         .map(|e| {
+             let places: Vec<String> = e.places.iter().map(|(s, d)| format!("r{s}+{d}")).collect();
+-            format!("{} at {}{}", e.program, places.join(", "), if e.named { " (f7.67 named: right before its first dispatch of each frame)" } else { "" })
++            format!("{} at {}{}", e.program, places.join(", "), if e.watch { " (f7.68 watch: followed and its first writer named, never cleared)" } else if e.named { " (f7.67 named: right before its first dispatch of each frame)" } else { "" })
+         })
+         .collect();
+     format!(
+@@ -99,7 +107,7 @@ pub(crate) fn mark_start_line(entries: &[Entry], phased: bool) -> String {
+         .iter()
+         .map(|e| {
+             let places: Vec<String> = e.places.iter().map(|(s, d)| format!("r{s}+{d}")).collect();
+-            format!("{} at {}{}", e.program, places.join(", "), if e.named { " (f7.67 named: right before its first dispatch of each frame)" } else { "" })
++            format!("{} at {}{}", e.program, places.join(", "), if e.watch { " (f7.68 watch: followed and its first writer named, never cleared)" } else if e.named { " (f7.67 named: right before its first dispatch of each frame)" } else { "" })
+         })
+         .collect();
+     format!(
+@@ -286,6 +294,15 @@ fn f766_discard_zero_pending() {
+     assert!(line.contains("2 not cleared: x; pending now 0"));
+ }
+ 
++#[cfg(test)]
++#[test]
++fn f768_watch_parses() {
++    let e = parse(Some("00000000000000a1:r1+128,watch")).unwrap();
++    assert!(e[0].watch && !e[0].named);
++    assert_eq!(e[0].places, vec![(1, 128)]);
++    assert!(start_line(&e, false).contains("f7.68 watch"));
++}
++
+ #[cfg(test)]
+ #[test]
+ fn f767_named_placement_parses() {
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index dfc8973..6bce2d5 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -13452,6 +13452,10 @@ impl HostList {
+     pub(crate) fn uses(&self, resource: crate::object::This, copy: &std::sync::Arc<crate::resource::HostTexture>, wanted: u32) -> bool {
+         let write = wanted & WRITE_STATES != 0;
+         self.note_gpu_commands(|| !write);
++        // F7 (f7.68, `LARP_F7_ALIAS_SOURCE=written`): the order of the host's writes.
++        if write && crate::resource::alias_by_written() {
++            crate::resource::note_written(resource);
++        }
+         let legal = legal_for(copy.flags(), wanted);
+         let copy_ptr = std::sync::Arc::as_ptr(copy) as usize;
+         let cacheable = !cfg!(feature = "diagnostics") && copy.rest().is_none() && !crate::copyback::writes(legal);
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index a8f3c0b..a651667 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -257,6 +257,7 @@ const RUNTIME_ONLY: &[&str] = &[
+     // (`crate::shader_replace::identity`).
+     "LARP_F7_SHADER_REPLACE_2",
+     // F7 (f7.66): discarded pooled textures cleared before their first writer; runtime clears.
++    "LARP_F7_ALIAS_SOURCE",
+     "LARP_F7_DISCARD_ZERO",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+diff --git a/crates/larp-gpu/src/resource.rs b/crates/larp-gpu/src/resource.rs
+index 69a77de..e049e0b 100644
+--- a/crates/larp-gpu/src/resource.rs
++++ b/crates/larp-gpu/src/resource.rs
+@@ -1438,6 +1438,69 @@ fn textures() -> std::sync::MutexGuard<'static, std::collections::BTreeSet<usize
+ static TARGETS_AT: std::sync::Mutex<std::collections::BTreeMap<u64, usize>> =
+     std::sync::Mutex::new(std::collections::BTreeMap::new());
+ 
++/// F7 (f7.68): every title texture the host writes, by the address of its memory ([`TARGETS_AT`]
++/// keeps only the one made last there), in the order made.
++static ALL_TARGETS_AT: std::sync::Mutex<std::collections::BTreeMap<u64, Vec<usize>>> =
++    std::sync::Mutex::new(std::collections::BTreeMap::new());
++
++/// F7 (f7.68): the order in which the host's lists bound title textures for writing
++/// (`LARP_F7_ALIAS_SOURCE=written` only): by texture, its last such use.
++static LAST_WRITTEN: std::sync::Mutex<Option<std::collections::HashMap<usize, u64>>> = std::sync::Mutex::new(None);
++static WRITE_SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
++
++/// F7 (f7.68, `LARP_F7_ALIAS_SOURCE=written`, off unless set): a view the title placed in another
++/// format in memory where several textures the host writes lie copies from the one the host
++/// bound for writing last, not the one made there last.
++pub(crate) fn alias_by_written() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = std::env::var("LARP_F7_ALIAS_SOURCE").is_ok_and(|v| v.trim().eq_ignore_ascii_case("written"));
++        if on {
++            tracing::info!(
++                "alias copies (LARP_F7_ALIAS_SOURCE=written, f7.68): a view placed in another format where several \
++                 textures the host writes lie is copied into from the one the host bound for writing last (an \
++                 unordered access, a render target, depth, a copy's destination), not the one made there last"
++            );
++        }
++        on
++    })
++}
++
++/// F7 (f7.68): a list binds title texture `this` for writing (`LARP_F7_ALIAS_SOURCE=written`).
++pub(crate) fn note_written(this: This) {
++    if this.is_null() {
++        return;
++    }
++    let seq = WRITE_SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    LAST_WRITTEN.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(this as usize, seq);
++}
++
++/// F7 (f7.68): the address of the memory of title texture `this`.
++pub(crate) fn address_of(this: This) -> u64 {
++    resource(this).data() as u64
++}
++
++/// F7 (f7.68): for the lines, the format, width, height and flags of title texture `this`.
++pub(crate) fn texture_brief(this: This) -> (u32, u64, u32, u32) {
++    let d = &resource(this).desc;
++    (d.format, d.width, d.height, d.flags)
++}
++
++/// F7 (f7.68): for the lines, the textures the host writes at `address` now: each one's format and
++/// whether it is of the shape a view placed there as `this` takes.
++pub(crate) fn targets_at_brief(address: u64, this: This) -> Vec<(u32, bool)> {
++    let read = &resource(this).desc;
++    let all = ALL_TARGETS_AT.lock().unwrap_or_else(|e| e.into_inner());
++    all.get(&address)
++        .into_iter()
++        .flatten()
++        .map(|&t| {
++            let d = &resource(t as This).desc;
++            (d.format, same_shape(d, read))
++        })
++        .collect()
++}
++
+ /// For `this`, a texture made for a view the title placed in memory
+ /// ([`texture_at`]): the title texture the host writes that lies in the
+ /// same memory, if there is one of the same size, levels and layers with
+@@ -1468,6 +1531,22 @@ pub(crate) fn alias_of(this: This) -> Option<This> {
+     if !r.host.placed.load(Relaxed) || !fills(&r.desc) || !one_texture(&r.desc) {
+         return None;
+     }
++    // F7 (f7.68): of the textures there of its shape, the one the host wrote last.
++    if alias_by_written() {
++        let all = ALL_TARGETS_AT.lock().unwrap_or_else(|e| e.into_inner());
++        let written = LAST_WRITTEN.lock().unwrap_or_else(|e| e.into_inner());
++        let seq = |t: usize| written.as_ref().and_then(|w| w.get(&t).copied()).unwrap_or(0);
++        let best = all
++            .get(&(r.data() as u64))
++            .into_iter()
++            .flatten()
++            .copied()
++            .filter(|&t| same_shape(&resource(t as This).desc, &r.desc))
++            .max_by_key(|&t| seq(t));
++        if let Some(best) = best.filter(|&t| seq(t) != 0) {
++            return Some(best as This);
++        }
++    }
+     // Under the table's lock: a texture leaves it before it is freed.
+     let targets = TARGETS_AT.lock().unwrap_or_else(|e| e.into_inner());
+     let other = *targets.get(&(r.data() as u64))? as This;
+@@ -2640,6 +2719,7 @@ fn hand_out_resource(
+                 .lock()
+                 .unwrap_or_else(|e| e.into_inner())
+                 .insert(resource.data() as u64, at);
++            ALL_TARGETS_AT.lock().unwrap_or_else(|e| e.into_inner()).entry(resource.data() as u64).or_default().push(at);
+             object_changed(resource.data() as u64);
+         }
+     }
+@@ -2693,6 +2773,19 @@ impl Drop for Resource {
+             textures().remove(&(std::ptr::from_ref::<Resource>(self) as usize));
+             crate::texevents::object_released(std::ptr::from_ref::<Resource>(self).cast());
+             if !fills(&self.desc) {
++                let this = std::ptr::from_ref::<Resource>(self) as usize;
++                {
++                    let mut all = ALL_TARGETS_AT.lock().unwrap_or_else(|e| e.into_inner());
++                    if let Some(list) = all.get_mut(&(self.data() as u64)) {
++                        list.retain(|&t| t != this);
++                        if list.is_empty() {
++                            all.remove(&(self.data() as u64));
++                        }
++                    }
++                }
++                if let Some(w) = LAST_WRITTEN.lock().unwrap_or_else(|e| e.into_inner()).as_mut() {
++                    w.remove(&this);
++                }
+                 let mut targets = TARGETS_AT.lock().unwrap_or_else(|e| e.into_inner());
+                 let at = self.data() as u64;
+                 if targets.get(&at) == Some(&(std::ptr::from_ref::<Resource>(self) as usize)) {
+diff --git a/crates/larp-gpu/src/texture.rs b/crates/larp-gpu/src/texture.rs
+index 9a44534..774b727 100644
+--- a/crates/larp-gpu/src/texture.rs
++++ b/crates/larp-gpu/src/texture.rs
+@@ -167,6 +167,39 @@ unsafe impl Send for Through {}
+ // SAFETY: as above.
+ unsafe impl Sync for Through {}
+ 
++/// F7 (f7.68): each placed view's last source, and the changes said (the first 64 of the run).
++static SOURCES: Mutex<Option<(HashMap<usize, usize>, u32)>> = Mutex::new(None);
++
++/// F7 (f7.68): says the source of placed view `placed` when it is not the one it had.
++fn source_said(placed: This, source: This) {
++    let mut all = SOURCES.lock().unwrap_or_else(|e| e.into_inner());
++    let (all, said) = all.get_or_insert_with(|| (HashMap::new(), 0));
++    let before = all.insert(placed as usize, source as usize);
++    if before == Some(source as usize) || *said >= 64 {
++        return;
++    }
++    *said += 1;
++    let n = *said;
++    drop(all);
++    let (vf, vw, vh, _) = crate::resource::texture_brief(placed);
++    let (sf, _, _, sflags) = crate::resource::texture_brief(source);
++    let at = crate::resource::address_of(placed);
++    let there: Vec<String> = crate::resource::targets_at_brief(at, placed)
++        .iter()
++        .map(|(f, fits)| format!("{f}{}", if *fits { "" } else { " (other shape)" }))
++        .collect();
++    tracing::info!(
++        "alias copies (f7.68): the view placed at {at:#x} (format {vf}, {vw}x{vh}) is copied into from the texture of \
++         format {sf} (flags {sflags:#x}, last written by {}){}; textures the host writes at that address now: {} [{}] \
++         (change {n} of the first 64 said; {})",
++        crate::f7census::last_writer(source as usize).unwrap_or_else(|| "a program the census has not seen".to_owned()),
++        if before.is_some() { ", a change of source" } else { "" },
++        there.len(),
++        there.join(", "),
++        if crate::resource::alias_by_written() { "the one written last (LARP_F7_ALIAS_SOURCE=written)" } else { "the one made there last" }
++    );
++}
++
+ /// The copy plans of [`alias`], by the placed view's texture.
+ static THROUGH: Mutex<Option<HashMap<usize, Arc<AliasPlan>>>> = Mutex::new(None);
+ 
+@@ -295,6 +328,8 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
+             }
+         }
+     };
++    // F7 (f7.68): a change of a view's source said.
++    source_said(placed, source);
+     let first = list.first_use(placed as usize);
+     // Copied at the list's first use of the view and again after a write
+     // of the source in the list (its last use is then another than this
+-- 
+2.43.0
+

@@ -5,6 +5,6 @@
  "sections": [
   {"file": "chain-inbox/2026-12-19-runner-colour-hunt/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[F7]": 22, "[doc]": 31, "[inferred]": 16, "[other]": 1}, "level": 2, "line": 11, "lines_with_figures": 50, "links": [3, 12], "section": "Data", "sources": 0, "status": "ready", "words": 7665},
   {"file": "chain-inbox/2026-12-19-runner-colour-hunt/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 66, "lines_with_figures": 8, "links": [3], "section": "Logic", "sources": 0, "status": "needs a label", "words": 836},
-  {"file": "chain-inbox/2026-12-19-runner-colour-hunt/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[F7]": 23, "[doc]": 27, "[inferred]": 16}, "level": 2, "line": 79, "lines_with_figures": 22, "links": [3, 12], "section": "Open items", "sources": 0, "status": "ready", "words": 3831}
+  {"file": "chain-inbox/2026-12-19-runner-colour-hunt/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[F7]": 25, "[doc]": 30, "[inferred]": 16}, "level": 2, "line": 79, "lines_with_figures": 23, "links": [3, 12], "section": "Open items", "sources": 0, "status": "ready", "words": 3959}
  ]
 }
