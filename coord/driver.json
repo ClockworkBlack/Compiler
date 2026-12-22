@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T09:44Z",
+ "updated": "2026-12-22T09:51Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2427,7 +2427,7 @@
    "owner": "any",
    "order": 1,
    "title": "Fix try 13: fix try 12 plus present mode mailbox and the reflection filters weighted by largest channel, on runner f7.64 and Turnip F7pvt2",
-   "next": "Not published yet. Waits for runner f7.64, Turnip F7pvt2 and the rebuilt filter files; mods holds the draft",
+   "next": "Turnip F7pvt2 is published and checked. Waits for runner f7.64 and the filter files with the lower hold; mods holds the draft. The colour census at a944b2f732760372 rides along",
    "evidence": [
     "MRD343",
     "MRD344",
@@ -2435,11 +2435,12 @@
     "MRD346",
     "MRD347",
     "MRD348",
-    "MRL149",
-    "MRL150"
+    "MRD349",
+    "MRL150",
+    "MRL151"
    ],
    "expect": "No old pictures, about three in five; fewer or paler dots, about one in three; wrong shapes as before",
-   "updated": "2026-12-22T09:44:46Z"
+   "updated": "2026-12-22T09:51Z"
   }
  ]
 }
