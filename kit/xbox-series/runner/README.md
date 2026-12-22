@@ -798,3 +798,23 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **Checked here.** It type-checks for Windows; the phase gate and the merge of the two folders have tests.
 
 **Build.** Workflow run 218 published `f7-runner-vodka-legacy-0.8.5-f7.65-run218` (patches 0001–0132): `vodka-legacy.exe` 32,285,184 bytes, SHA-256 `0e621b82e94f91443d6a6d1f9779ab0838bb4808962ec172bcbe46aec3d5b95a`, matching `SHA256SUMS` and GitHub's digest; runtime only, no warm-up.
+
+## Patch 0133: discarded pool textures start at zero (f7.66)
+
+**Why.** In fix try 13 (22 Dec, 10:39 UTC) the reflection filters' output held texels near its format's top, while their input was clean [F7]. On the console a texel of a discarded target that no pass writes reads zero; here it reads whatever the memory held [inferred].
+
+**What it does (runner only, no warm-up; off unless `LARP_F7_DISCARD_ZERO=1`).** A pooled texture the title discards from undefined into a written layout (render target or unordered access) is cleared to zero before its first writer in the same list. One start line, the first 24 textures named, and a count once a minute.
+
+**Checked here.** It type-checks for Windows; what waits to be cleared has a test.
+
+## Patch 0134: the clear names its first writer; a named placement (f7.67)
+
+**Why.** In fix try 15 (22 Dec, 11:23 UTC) the clear of `LARP_F7_CLEAR_AT` stood right before the reflection filter only in its first frame, and that frame's output was clean (0 texels over 256). In every later frame it went before an earlier pass that writes the same texture, and the bad texels came back (up to 27,629 of 409,440) [F7].
+
+**What it does (runner only, no warm-up).**
+- `named` among a program's places (`LARP_F7_CLEAR_AT=<program>:r<slot>+<dword>,named`) clears its textures only right before that program's first dispatch of each frame, after any earlier writer. The start line then says "(f7.67 named: right before its first dispatch of each frame)".
+- With or without `named`, when the first pass of a frame that binds a followed texture for writing changes program, a line names it, its hash and how it binds the texture (the first 32 changes).
+- The clear's counts are said once a minute, so a run ended from the quick menu still shows whether it acted every frame.
+
+**Checked here.** It type-checks for Windows; the value's form has a test.
+

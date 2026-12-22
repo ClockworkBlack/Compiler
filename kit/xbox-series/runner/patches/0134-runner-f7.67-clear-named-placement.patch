@@ -1,0 +1,256 @@
+From bac7a9079037118d0c38e7179c8234ba32857101 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 11:39:31 +0000
+Subject: [PATCH] runner f7.67: the clear names the first writer of each frame
+ when it changes, counts once a minute, and a named placement clears right
+ before the named program only
+
+LARP_F7_CLEAR_AT takes ,named among a program's places: its textures are cleared only right before that program's first dispatch of each frame, after any earlier writer.
+---
+ crates/larp-gpu/src/draw.rs         | 15 ++++--
+ crates/larp-gpu/src/f7clear.rs      | 72 +++++++++++++++++++++++++++--
+ crates/larp-gpu/src/f7clear/pure.rs | 26 +++++++++--
+ 3 files changed, 103 insertions(+), 10 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 3b7c22e..696da7a 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -6030,7 +6030,12 @@ impl State {
+                     for &(slot, dword) in places.unwrap_or_default() {
+                         let binding = format!("UAV r{slot}+{dword}");
+                         match images.iter().find(|i| i.binding == binding) {
+-                            Some(image) => crate::f7clear::follow(image.resource, image.mip, &format!("{} {binding}", name())),
++                            Some(image) => crate::f7clear::follow_named(
++                                image.resource,
++                                image.mip,
++                                &format!("{} {binding}", name()),
++                                crate::f7clear::named_of(stage),
++                            ),
+                             None => crate::f7clear::not_cleared(
+                                 &binding,
+                                 "no view of a 2D one-sample texture bound there that the host heap holds (or a buffer view)",
+@@ -6040,7 +6045,8 @@ impl State {
+                     let mut cleared = false;
+                     if crate::f7clear::looking() {
+                         for image in &images {
+-                            let Some(label) = crate::f7clear::due(image.resource, image.mip) else { continue };
++                            let by = format!("{} {} (a dispatch, {})", name(), stage.shader.hash, image.binding);
++                            let Some(label) = crate::f7clear::due_by(image.resource, image.mip, places.is_some(), &by) else { continue };
+                             let Some(format) = image.format else {
+                                 crate::f7clear::not_cleared(&image.binding, "the format of the host view bound there is not known");
+                                 continue;
+@@ -6074,7 +6080,10 @@ impl State {
+                 }
+                 // SAFETY: the view's dimension says which member is set.
+                 let mip = unsafe { view.Anonymous.Texture2D.MipSlice };
+-                let Some(label) = crate::f7clear::due(resource, mip) else { continue };
++                let by = p.stages.last().map_or_else(String::new, |s| {
++                    format!("{} {} (a draw's render target)", crate::f7census::program_name(s).unwrap_or_default(), s.shader.hash)
++                });
++                let Some(label) = crate::f7clear::due_by(resource, mip, false, &by) else { continue };
+                 crate::f7clear::clear_target(list, &label, texture, &view, mip);
+             }
+         }
+diff --git a/crates/larp-gpu/src/f7clear.rs b/crates/larp-gpu/src/f7clear.rs
+index d2262c5..759f1ab 100644
+--- a/crates/larp-gpu/src/f7clear.rs
++++ b/crates/larp-gpu/src/f7clear.rs
+@@ -228,6 +228,8 @@ struct Tally {
+     left: Vec<(&'static str, u64)>,
+     /// The run's total of `done`, for the first and every 600th line.
+     run: u64,
++    /// F7 (f7.67): when the phase's counts were last said without a phase end.
++    said_at: Option<std::time::Instant>,
+ }
+ 
+ static TALLIES: Mutex<[Option<Tally>; 2]> = Mutex::new([None, None]);
+@@ -252,6 +254,21 @@ fn tally(kind: usize, event: Event) -> u64 {
+             None => t.left.push((why, 1)),
+         },
+     }
++    // F7 (f7.67): once a minute the phase's counts so far, so a run that ends from the quick menu
++    // (no phase end) still shows whether the clear acted every frame.
++    let now = std::time::Instant::now();
++    match t.said_at {
++        None => t.said_at = Some(now),
++        Some(at) if now.duration_since(at).as_secs() >= 60 => {
++            t.said_at = Some(now);
++            tracing::info!(
++                "{} (f7.67: the phase so far, once a minute; frame {})",
++                pure::tally_line(kind == MARK, &t.tag, t.done, t.title, t.later, &t.left),
++                crate::queue::presented()
++            );
++        }
++        Some(_) => {}
++    }
+     t.run
+ }
+ 
+@@ -265,7 +282,7 @@ pub(crate) fn phase_ended() {
+             continue;
+         }
+         tracing::info!("{}", pure::tally_line(kind == MARK, &t.tag, t.done, t.title, t.later, &t.left));
+-        *t = Tally { run: t.run, ..Tally::default() };
++        *t = Tally { run: t.run, said_at: t.said_at, ..Tally::default() };
+     }
+ }
+ 
+@@ -282,6 +299,14 @@ struct Followed {
+     clears: u64,
+     /// The title's own clears of it (`ClearRenderTargetView`), counted.
+     title: u64,
++    /// F7 (f7.67): cleared only before the named program (`named` among its places).
++    named: bool,
++    /// F7 (f7.67): the pass its last clear went before, said when it changes.
++    before: String,
++    /// F7 (f7.67): changes said.
++    changes: u32,
++    /// F7 (f7.67): the frame of the last pass that bound it for writing.
++    first: u64,
+ }
+ 
+ static FOLLOWED: Mutex<Vec<Followed>> = Mutex::new(Vec::new());
+@@ -315,6 +340,23 @@ pub(crate) fn places_of(stage: &crate::pipeline::host::Stage) -> Option<&'static
+     Some(entries[at].places.as_slice())
+ }
+ 
++/// F7 (f7.67): whether the entry naming the program of `stage` asks for the named placement.
++pub(crate) fn named_of(stage: &crate::pipeline::host::Stage) -> bool {
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return false };
++    let at = BY_HASH.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|all| all.get(&hash).copied().flatten());
++    at.is_some_and(|at| asked()[at].named)
++}
++
++/// The named program's texture `resource` (mip `mip`) seen at `seen`: followed from now on.
++/// F7 (f7.67): `named`, cleared only right before the named program's dispatches.
++pub(crate) fn follow_named(resource: usize, mip: u32, seen: &str, named: bool) {
++    follow(resource, mip, seen);
++    let mut all = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
++    if let Some(f) = all.iter_mut().find(|f| f.resource == resource && f.mip == mip) {
++        f.named = named;
++    }
++}
++
+ /// The named program's texture `resource` (mip `mip`) seen at `seen`: followed from now on.
+ pub(crate) fn follow(resource: usize, mip: u32, seen: &str) {
+     let mut all = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
+@@ -326,17 +368,39 @@ pub(crate) fn follow(resource: usize, mip: u32, seen: &str) {
+         not_cleared(seen, "more textures than the clear follows (16)");
+         return;
+     }
+-    all.push(Followed { resource, mip, seen: seen.to_owned(), last: u64::MAX, clears: 0, title: 0 });
++    all.push(Followed { resource, mip, seen: seen.to_owned(), last: u64::MAX, clears: 0, title: 0, named: false, before: String::new(), changes: 0, first: u64::MAX });
+     ANY.store(true, Relaxed);
+     tracing::info!("clear (LARP_F7_CLEAR_AT): follows the texture at {seen} (mip {mip}) from now on");
+ }
+ 
+ /// Whether `resource` (mip `mip`), bound for writing by a pass about to run, is followed and not
+ /// yet cleared this frame: then it is taken as cleared, and the caller clears it. Its label.
+-pub(crate) fn due(resource: usize, mip: u32) -> Option<String> {
++/// F7 (f7.67): from a pass that is (`named_pass`) or is not the named program's
++/// dispatch, `by` its program and binding: a texture of the named placement is due only before
++/// the named program; the first pass each clear goes before is said when it changes program.
++pub(crate) fn due_by(resource: usize, mip: u32, named_pass: bool, by: &str) -> Option<String> {
+     let frame = crate::queue::presented();
+     let mut all = FOLLOWED.lock().unwrap_or_else(|e| e.into_inner());
+-    let f = all.iter_mut().find(|f| f.resource == resource && f.mip == mip && f.last != frame)?;
++    let f = all.iter_mut().find(|f| f.resource == resource && f.mip == mip)?;
++    let first_of_frame = f.first != frame;
++    f.first = frame;
++    if first_of_frame && !by.is_empty() && f.before != by {
++        if f.changes < 32 {
++            f.changes += 1;
++            tracing::info!(
++                "clear (LARP_F7_CLEAR_AT, f7.67): the texture seen at {} is first bound for writing this frame by {by} \
++                 (before: {}; frame {frame}; change {} of the first 32 said){}",
++                f.seen,
++                if f.before.is_empty() { "none yet" } else { f.before.as_str() },
++                f.changes,
++                if f.named { "; cleared before the named program only" } else { "; our clear goes before it" }
++            );
++        }
++        f.before = by.to_owned();
++    }
++    if f.last == frame || (f.named && !named_pass) {
++        return None;
++    }
+     f.last = frame;
+     f.clears += 1;
+     let n = f.clears;
+diff --git a/crates/larp-gpu/src/f7clear/pure.rs b/crates/larp-gpu/src/f7clear/pure.rs
+index f4dbd09..c519252 100644
+--- a/crates/larp-gpu/src/f7clear/pure.rs
++++ b/crates/larp-gpu/src/f7clear/pure.rs
+@@ -8,6 +8,9 @@ pub(crate) struct Entry {
+     pub(crate) hash: Option<u64>,
+     /// Its places, as `(slot, dword)`: `r1+96` is the table at root slot 1, its entry at dword 96.
+     pub(crate) places: Vec<(u8, u32)>,
++    /// F7 (f7.67): `named` among the places: its textures are cleared only right before this
++    /// program's first dispatch of each frame, not before an earlier writer.
++    pub(crate) named: bool,
+ }
+ 
+ /// Programs the variable may name, and places of each.
+@@ -37,7 +40,12 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Vec<Entry>, String> {
+         }
+         let hash = (program.len() == 16).then(|| u64::from_str_radix(&program, 16).ok()).flatten();
+         let mut list = Vec::new();
++        let mut named = false;
+         for p in places.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++            if p.eq_ignore_ascii_case("named") {
++                named = true;
++                continue;
++            }
+             let at = place(p).ok_or_else(|| format!("{part:?}: {p:?} is not a place such as r1+96"))?;
+             if !list.contains(&at) {
+                 list.push(at);
+@@ -49,7 +57,7 @@ pub(crate) fn parse(value: Option<&str>) -> Result<Vec<Entry>, String> {
+         if list.len() > MOST_PLACES {
+             return Err(format!("{part:?}: at most {MOST_PLACES} places"));
+         }
+-        out.push(Entry { program, hash, places: list });
++        out.push(Entry { program, hash, places: list, named });
+     }
+     if out.len() > MOST_PROGRAMS {
+         return Err(format!("at most {MOST_PROGRAMS} programs"));
+@@ -71,7 +79,7 @@ pub(crate) fn start_line(entries: &[Entry], phased: bool) -> String {
+         .iter()
+         .map(|e| {
+             let places: Vec<String> = e.places.iter().map(|(s, d)| format!("r{s}+{d}")).collect();
+-            format!("{} at {}", e.program, places.join(", "))
++            format!("{} at {}{}", e.program, places.join(", "), if e.named { " (f7.67 named: right before its first dispatch of each frame)" } else { "" })
+         })
+         .collect();
+     format!(
+@@ -91,7 +99,7 @@ pub(crate) fn mark_start_line(entries: &[Entry], phased: bool) -> String {
+         .iter()
+         .map(|e| {
+             let places: Vec<String> = e.places.iter().map(|(s, d)| format!("r{s}+{d}")).collect();
+-            format!("{} at {}", e.program, places.join(", "))
++            format!("{} at {}{}", e.program, places.join(", "), if e.named { " (f7.67 named: right before its first dispatch of each frame)" } else { "" })
+         })
+         .collect();
+     format!(
+@@ -278,6 +286,18 @@ fn f766_discard_zero_pending() {
+     assert!(line.contains("2 not cleared: x; pending now 0"));
+ }
+ 
++#[cfg(test)]
++#[test]
++fn f767_named_placement_parses() {
++    let e = parse(Some("00000000000000a1:r1+72,named")).unwrap();
++    assert_eq!(e[0].places, vec![(1, 72)]);
++    assert!(e[0].named);
++    let e = parse(Some("00000000000000a1:r1+72")).unwrap();
++    assert!(!e[0].named);
++    assert!(parse(Some("00000000000000a1:named")).is_err(), "named alone names no place");
++    assert!(start_line(&parse(Some("00000000000000a1:r1+72,NAMED")).unwrap(), false).contains("f7.67 named"));
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-- 
+2.43.0
+

@@ -1,0 +1,515 @@
+From ec2e5001f1913d929c48eeeb6af2bcb9e5f72531 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 11:06:46 +0000
+Subject: [PATCH] runner f7.66: discarded pooled textures cleared to zero
+ before their first writer (LARP_F7_DISCARD_ZERO, off by default)
+
+---
+ crates/larp-gpu/src/barriers.rs          |  25 ++++
+ crates/larp-gpu/src/draw.rs              |  70 +++++++++-
+ crates/larp-gpu/src/f7clear.rs           | 144 +++++++++++++++++++++
+ crates/larp-gpu/src/f7clear/pure.rs      | 156 +++++++++++++++++++++++
+ crates/larp-gpu/src/pipeline/manifest.rs |   2 +
+ 5 files changed, 394 insertions(+), 3 deletions(-)
+
+diff --git a/crates/larp-gpu/src/barriers.rs b/crates/larp-gpu/src/barriers.rs
+index acf014d..9a3ba31 100644
+--- a/crates/larp-gpu/src/barriers.rs
++++ b/crates/larp-gpu/src/barriers.rs
+@@ -693,6 +693,12 @@ pub(crate) struct Read {
+     /// ([`title_groups`], [`zero_textures`]); none while
+     /// `LARP_F7_ALIAS_CLEAR` is not set.
+     zeroed: Vec<ZeroEntry>,
++    /// F7 (f7.66 discard zero, `LARP_F7_DISCARD_ZERO`): whether it is on for this call; the
++    /// pooled textures the call takes from undefined with the discard flag into a render-target or
++    /// unordered-access layout (title resource, mip levels as bits); the other textures it names.
++    discard_zero: bool,
++    discard: Vec<(usize, u32)>,
++    touched: Vec<usize>,
+     /// The call is on a direct list (`D3D12_COMMAND_LIST_TYPE_DIRECT`),
+     /// the only kind a render target can be cleared on, and
+     /// `LARP_F7_ALIAS_CLEAR` is set: only then is an entry planned.
+@@ -727,6 +733,8 @@ pub(crate) fn read(count: u32, groups: *const u8, read: &mut Read) {
+     read.refused = 0;
+     // F7 (f7.13 alias clear): emptied with the rest (`direct` is the caller's).
+     read.zeroed.clear();
++    read.discard.clear();
++    read.touched.clear();
+     #[cfg(feature = "diagnostics")]
+     {
+         read.told.clear();
+@@ -1113,6 +1121,18 @@ impl Read {
+         {
+             self.zeroed.push(ZeroEntry { index: self.textures.len(), format });
+         }
++        // F7 (f7.66 discard zero): a pooled texture discarded from undefined into a layout a pass
++        // writes it in: its first writer in this list is to find it zero, as on the console.
++        if self.discard_zero {
++            let into_written = matches!(r.layout[1], LAYOUT_RENDER_TARGET | LAYOUT_UNORDERED_ACCESS);
++            if crate::f7clear::pure::discarded_into_written(r.layout[0], r.flags, into_written)
++                && crate::poolheap::pooled(&self.copies[at].texture)
++            {
++                self.discard.push((r.resource, crate::f7clear::pure::mip_bits(r.sub[0], r.sub[1])));
++            } else {
++                self.touched.push(r.resource);
++            }
++        }
+         self.textures.push(Texture {
+             sync: [before.2, after.2],
+             access: [before.1, after.1],
+@@ -1572,6 +1592,7 @@ pub(crate) fn title_groups(list: &HostList, count: u32, groups: *const u8) -> bo
+     READ.with_borrow_mut(|read| {
+         // F7 (f7.13 alias clear): with `LARP_F7_ALIAS_CLEAR` not set this is
+         // the one look a call takes (a `OnceLock`), and nothing is planned.
++        read.discard_zero = crate::f7clear::discard_zero_on();
+         read.direct = crate::f7aliasclear::on()
+             // SAFETY: a plain query on a live list.
+             && unsafe { list.list7.GetType() } == windows::Win32::Graphics::Direct3D12::D3D12_COMMAND_LIST_TYPE_DIRECT;
+@@ -1607,6 +1628,10 @@ pub(crate) fn title_groups(list: &HostList, count: u32, groups: *const u8) -> bo
+         for (_, at, twin, sub) in read.twins.iter().filter(|t| !t.0) {
+             list.twin_out(&read.copies[*at], twin, *sub);
+         }
++        // F7 (f7.66 discard zero): the list's pending zeros (`crate::f7clear`).
++        if read.discard_zero && !(read.discard.is_empty() && read.touched.is_empty()) {
++            crate::f7clear::discarded(crate::f7clear::list_id(list), &read.discard, &read.touched);
++        }
+         if !(read.kept.is_empty() && read.textures.is_empty()) {
+             #[cfg(feature = "diagnostics")]
+             crate::passes::by(stats::SITE_TITLE);
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index d8d39f5..3b7c22e 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4114,7 +4114,7 @@ impl State {
+         // own; the draw's state is then all set anew by the bind.
+         // F7 (f7.46 clear): followed render targets cleared before their first draw of the frame
+         // (before the census reads them, so it reads what the draw will find).
+-        if crate::f7clear::on() {
++        if crate::f7clear::on() || crate::f7clear::discard_pending() {
+             self.f7_clear(list, p, false);
+         }
+         if crate::f7census::on() && self.f7_census_targets(list, p) {
+@@ -5582,7 +5582,7 @@ impl State {
+             return;
+         }
+         // F7 (f7.46 clear): a named program's outputs cleared before its first dispatch of the frame.
+-        if crate::f7clear::on() {
++        if crate::f7clear::on() || crate::f7clear::discard_pending() {
+             self.f7_clear(list, p, true);
+         }
+         // F7 (f7.48 marker): a named program's outputs filled with the marker right before its
+@@ -5955,6 +5955,70 @@ impl State {
+     /// on the list before its bind.) The host's clears leave the list's heaps, root signature and
+     /// pipeline as they were.
+     fn f7_clear(&mut self, list: &HostList, p: &HostPipeline, compute: bool) {
++        // F7 (f7.66 discard zero, `LARP_F7_DISCARD_ZERO`): a texture this list discarded from
++        // undefined (pooled, into a render-target or unordered-access layout) is cleared to zero
++        // right before its first writer in the list: a dispatch's unordered-access views, a
++        // draw's render targets; a draw's unordered-access views (the heaps are not set yet) and
++        // views the host heap does not hold are not cleared, and the texture is no longer
++        // pending (the pass writes it first).
++        if crate::f7clear::discard_pending() {
++            let at = crate::f7clear::list_id(list);
++            if compute && let Some(stage) = p.stages.first() {
++                let (resources, _, _) = self.f7_census_views(stage, true, ResourceType::Uav, false);
++                if resources.iter().any(|&r| crate::f7clear::discard_names(at, r)) {
++                    let (_, _, images) = self.f7_census_views(stage, true, ResourceType::Uav, true);
++                    let mut cleared = false;
++                    for image in &images {
++                        if !crate::f7clear::discard_take(at, image.resource, image.mip) {
++                            continue;
++                        }
++                        let (Some(format), Some(host)) = (image.format, crate::resource::host_copy_made(image.resource as This)) else {
++                            crate::f7clear::discard_left("a dispatch's view whose format or host copy is not known");
++                            continue;
++                        };
++                        let name = crate::f7census::program_name(stage).unwrap_or_else(|| stage.shader.hash.clone());
++                        crate::f7clear::discard_clear_unordered(list, &name, &image.binding, &host.texture, format, image.mip, image.handle);
++                        cleared = true;
++                    }
++                    for &r in &resources {
++                        crate::f7clear::discard_written(at, r, "a dispatch wrote it through a view the clear does not take");
++                    }
++                    if cleared {
++                        crate::f7clear::barrier(list);
++                    }
++                }
++            }
++            if !compute {
++                for record in &self.target_views {
++                    let resource = record.resource as usize;
++                    if resource == 0 || !crate::f7clear::discard_names(at, resource) {
++                        continue;
++                    }
++                    let (Some(texture), Some(view)) = (crate::resource::host_resource(record.resource), record.desc()) else {
++                        crate::f7clear::discard_written(at, resource, "a draw's target whose host copy or view is not known");
++                        continue;
++                    };
++                    if view.ViewDimension != D3D12_RTV_DIMENSION_TEXTURE2D {
++                        crate::f7clear::discard_written(at, resource, "a draw's target view other than a 2D texture's");
++                        continue;
++                    }
++                    // SAFETY: the view's dimension says which member is set.
++                    let mip = unsafe { view.Anonymous.Texture2D.MipSlice };
++                    if crate::f7clear::discard_take(at, resource, mip) {
++                        crate::f7clear::discard_clear_target(list, texture, &view, mip);
++                    }
++                }
++                for stage in &p.stages {
++                    let (resources, _, _) = self.f7_census_views(stage, true, ResourceType::Uav, false);
++                    for &r in &resources {
++                        crate::f7clear::discard_written(at, r, "a draw wrote it through an unordered-access view");
++                    }
++                }
++            }
++        }
++        if !crate::f7clear::on() {
++            return;
++        }
+         if compute && let Some(stage) = p.stages.first() {
+             let places = crate::f7clear::places_of(stage);
+             let looking = crate::f7clear::looking();
+@@ -10807,7 +10871,7 @@ impl State {
+             w.ran();
+         }
+         // F7 (f7.46 clear): as for a direct dispatch.
+-        if exec_kind == DISPATCH && crate::f7clear::on() {
++        if exec_kind == DISPATCH && (crate::f7clear::on() || crate::f7clear::discard_pending()) {
+             self.f7_clear(list, p, true);
+         }
+         if exec_kind == DISPATCH && crate::f7clear::mark_on() {
+diff --git a/crates/larp-gpu/src/f7clear.rs b/crates/larp-gpu/src/f7clear.rs
+index 5ade1a7..d2262c5 100644
+--- a/crates/larp-gpu/src/f7clear.rs
++++ b/crates/larp-gpu/src/f7clear.rs
+@@ -504,3 +504,147 @@ pub(crate) fn barrier(list: &crate::host::HostList) {
+     // SAFETY: an open list; the barrier names no resource.
+     unsafe { list.list.ResourceBarrier(&[barrier]) };
+ }
++
++// ---- F7 (f7.66 discard zero, `LARP_F7_DISCARD_ZERO`) ----
++//
++// The console's discard of a target leaves it reading zero where no pass writes it; the host's
++// discard leaves the memory as it is, which in the shared alias pool is another member's last
++// write. With `LARP_F7_DISCARD_ZERO=1`, a texture of the pool that a title barrier takes from
++// the undefined layout with the discard flag into a render-target or unordered-access layout is
++// cleared to zero, through the pass's own view, right before its first writer in the same list:
++// a dispatch's unordered-access views (then one barrier for unordered access) or a draw's render
++// targets. What that writer and every later pass write stays. A draw's unordered-access views,
++// views of more than a 2D texture's one level, another barrier naming the texture first, or no
++// writer within two frames end the pending zero without a clear (counted). The discards into a
++// layout the title only reads are `LARP_F7_ALIAS_CLEAR`'s (`crate::f7aliasclear`). Runtime only;
++// off unless set to 1, on or yes.
++
++/// Whether `LARP_F7_DISCARD_ZERO` is on (read once; one line when it is).
++pub(crate) fn discard_zero_on() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = std::env::var("LARP_F7_DISCARD_ZERO")
++            .is_ok_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "on" | "yes" | "true"));
++        if on {
++            tracing::info!(
++                "discard zero (LARP_F7_DISCARD_ZERO=1, f7.66): textures of the alias pool the title discards from undefined \
++                 into a render-target or unordered-access layout are cleared to zero right before their first writer in \
++                 the same list (a dispatch's unordered-access views, a draw's render targets), as the console's discard \
++                 reads zero; one line a minute counts them"
++            );
++        }
++        on
++    })
++}
++
++static PENDING: Mutex<Option<(pure::Pending, pure::DiscardCounts, Option<std::time::Instant>)>> = Mutex::new(None);
++static ANY_PENDING: AtomicBool = AtomicBool::new(false);
++/// Distinct textures said when first cleared.
++const DISCARD_SAID: usize = 24;
++static DISCARD_SAID_SO_FAR: Mutex<Vec<usize>> = Mutex::new(Vec::new());
++
++/// A list's identity for the pending zeros: its host command list.
++pub(crate) fn list_id(list: &crate::host::HostList) -> usize {
++    use windows::core::Interface;
++    list.list.as_raw() as usize
++}
++
++fn with_pending<R>(f: impl FnOnce(&mut pure::Pending, &mut pure::DiscardCounts) -> R) -> R {
++    let mut g = PENDING.lock().unwrap_or_else(|e| e.into_inner());
++    let (pending, counts, since) = g.get_or_insert_with(Default::default);
++    let r = f(pending, counts);
++    ANY_PENDING.store(!pending.all.is_empty(), Relaxed);
++    let now = std::time::Instant::now();
++    match since {
++        None => *since = Some(now),
++        Some(t) if now.duration_since(*t).as_secs() >= 60 => {
++            *t = now;
++            let line = counts.line(pending.all.len());
++            *counts = pure::DiscardCounts::default();
++            tracing::info!("{line}");
++        }
++        Some(_) => {}
++    }
++    r
++}
++
++/// A title barrier call of `list`: the pooled textures it discarded into a written layout (title
++/// resource, mip bits) and the other textures it named (`crate::barriers` `title_groups`).
++pub(crate) fn discarded(list: usize, discard: &[(usize, u32)], touched: &[usize]) {
++    let frame = crate::queue::presented();
++    with_pending(|p, c| p.discarded(list, discard, touched, frame, c));
++}
++
++/// Whether any list has a pending zero (a cheap first look at every pass).
++#[inline]
++pub(crate) fn discard_pending() -> bool {
++    ANY_PENDING.load(Relaxed)
++}
++
++/// Whether `list` has a pending zero of `resource`.
++pub(crate) fn discard_names(list: usize, resource: usize) -> bool {
++    PENDING.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|(p, _, _)| p.names(list, resource))
++}
++
++/// Takes `list`'s pending zero of `resource`'s mip `mip`: whether the caller clears it now.
++pub(crate) fn discard_take(list: usize, resource: usize, mip: u32) -> bool {
++    with_pending(|p, _| p.take(list, resource, mip))
++}
++
++/// A pass of `list` writes `resource` with no clear first: its pending zero, if any, ends (`why`).
++pub(crate) fn discard_written(list: usize, resource: usize, why: &'static str) {
++    with_pending(|p, c| {
++        if p.written(list, resource) {
++            c.leave(why);
++        }
++    });
++}
++
++/// A pending zero taken but not cleared (`why`).
++pub(crate) fn discard_left(why: &'static str) {
++    with_pending(|_, c| c.leave(why));
++}
++
++fn discard_said(texture: &ID3D12Resource, mip: u32, format: u32, by: &str) {
++    use windows::core::Interface;
++    let key = texture.as_raw() as usize;
++    let mut said = DISCARD_SAID_SO_FAR.lock().unwrap_or_else(|e| e.into_inner());
++    if said.len() >= DISCARD_SAID || said.contains(&key) {
++        return;
++    }
++    said.push(key);
++    let n = said.len();
++    drop(said);
++    // SAFETY: a plain query of a live resource.
++    let desc = unsafe { texture.GetDesc() };
++    tracing::info!(
++        "discard zero (f7.66): a pooled texture discarded into a written layout cleared to zero before {by}: {}x{} mip {mip}, \
++         format {format} (frame {}; texture {n} of the first {DISCARD_SAID} said)",
++        desc.Width >> mip,
++        desc.Height >> mip,
++        crate::queue::presented()
++    );
++}
++
++/// Clears a discarded texture before a dispatch that binds it at `binding` (the dispatch's own view
++/// `gpu`); the caller puts one barrier for unordered access ([`barrier`]) before the pass.
++pub(crate) fn discard_clear_unordered(
++    list: &crate::host::HostList,
++    program: &str,
++    binding: &str,
++    texture: &ID3D12Resource,
++    format: u32,
++    mip: u32,
++    gpu: D3D12_GPU_DESCRIPTOR_HANDLE,
++) {
++    clear_unordered(list, "", "", texture, format, mip, gpu);
++    with_pending(|_, c| c.cleared_unordered += 1);
++    discard_said(texture, mip, format, &format!("{program} (a dispatch, {binding})"));
++}
++
++/// Clears a discarded render target before the draw that renders to it.
++pub(crate) fn discard_clear_target(list: &crate::host::HostList, texture: &ID3D12Resource, view: &D3D12_RENDER_TARGET_VIEW_DESC, mip: u32) {
++    clear_target(list, "", texture, view, mip);
++    with_pending(|_, c| c.cleared_target += 1);
++    discard_said(texture, mip, view.Format.0 as u32, "a draw that renders to it");
++}
+diff --git a/crates/larp-gpu/src/f7clear/pure.rs b/crates/larp-gpu/src/f7clear/pure.rs
+index aa2cc93..f4dbd09 100644
+--- a/crates/larp-gpu/src/f7clear/pure.rs
++++ b/crates/larp-gpu/src/f7clear/pure.rs
+@@ -122,6 +122,162 @@ pub(crate) fn tally_line(mark: bool, tag: &str, done: u64, title: u64, later: u6
+     s
+ }
+ 
++/// F7 (f7.66 discard zero): a texture barrier entry from the undefined layout (`before`, the
++/// title's layout number) with the discard flag (bit 0 of `flags`) into a layout a pass writes it
++/// in (`into_written`: render target or unordered access).
++pub(crate) fn discarded_into_written(before: u32, flags: u32, into_written: bool) -> bool {
++    before == UNDEFINED && flags & 1 != 0 && into_written
++}
++
++/// The title's undefined layout (`D3D12_BARRIER_LAYOUT_UNDEFINED`).
++const UNDEFINED: u32 = 0xffff_ffff;
++
++/// F7 (f7.66): the mip levels a barrier entry names as bits (`first` = `u32::MAX`: every
++/// subresource); levels past 31 are not followed.
++pub(crate) fn mip_bits(first: u32, count: u32) -> u32 {
++    if first == u32::MAX {
++        return u32::MAX;
++    }
++    let mut bits = 0u32;
++    for m in first..first.saturating_add(count).min(32) {
++        bits |= 1 << m;
++    }
++    bits
++}
++
++/// F7 (f7.66): the pending zeros of the lists: (list, title resource, mip bits, frame).
++#[derive(Debug, Default, Clone)]
++pub(crate) struct Pending {
++    pub(crate) all: Vec<(usize, usize, u32, u64)>,
++}
++
++/// F7 (f7.66): what became of pending zeros.
++#[derive(Debug, Default, Clone, PartialEq, Eq)]
++pub(crate) struct DiscardCounts {
++    pub(crate) seen: u64,
++    pub(crate) cleared_unordered: u64,
++    pub(crate) cleared_target: u64,
++    pub(crate) ended_by_barrier: u64,
++    pub(crate) stale: u64,
++    pub(crate) left: Vec<(&'static str, u64)>,
++}
++
++impl DiscardCounts {
++    pub(crate) fn leave(&mut self, why: &'static str) {
++        match self.left.iter_mut().find(|l| l.0 == why) {
++            Some(l) => l.1 += 1,
++            None => self.left.push((why, 1)),
++        }
++    }
++
++    pub(crate) fn line(&self, pending: usize) -> String {
++        let mut s = format!(
++            "discard zero (LARP_F7_DISCARD_ZERO, f7.66, since the last line): pooled textures discarded into a written \
++             layout {}, cleared before their first writer {} (a dispatch's unordered-access view {}, a draw's render \
++             target {}), ended by a later barrier first {}, no writer in their list within {} frames {}",
++            self.seen,
++            self.cleared_unordered + self.cleared_target,
++            self.cleared_unordered,
++            self.cleared_target,
++            self.ended_by_barrier,
++            STALE_FRAMES,
++            self.stale,
++        );
++        for (why, n) in &self.left {
++            s.push_str(&format!(", {n} not cleared: {why}"));
++        }
++        s.push_str(&format!("; pending now {pending}"));
++        s
++    }
++}
++
++/// F7 (f7.66): frames a pending zero waits for a writer in its list.
++pub(crate) const STALE_FRAMES: u64 = 2;
++
++impl Pending {
++    /// A list's discards and the other textures its barrier call named; `frame` now.
++    pub(crate) fn discarded(&mut self, list: usize, discard: &[(usize, u32)], touched: &[usize], frame: u64, c: &mut DiscardCounts) {
++        let before = self.all.len();
++        self.all.retain(|p| p.3.saturating_add(STALE_FRAMES) >= frame);
++        c.stale += (before - self.all.len()) as u64;
++        for &r in touched {
++            let before = self.all.len();
++            self.all.retain(|p| !(p.0 == list && p.1 == r));
++            c.ended_by_barrier += (before - self.all.len()) as u64;
++        }
++        for &(r, mips) in discard {
++            c.seen += 1;
++            match self.all.iter_mut().find(|p| p.0 == list && p.1 == r) {
++                Some(p) => {
++                    p.2 |= mips;
++                    p.3 = frame;
++                }
++                None => self.all.push((list, r, mips, frame)),
++            }
++        }
++    }
++
++    /// Whether `list` has a pending zero of `resource`.
++    pub(crate) fn names(&self, list: usize, resource: usize) -> bool {
++        self.all.iter().any(|p| p.0 == list && p.1 == resource)
++    }
++
++    /// Takes the pending zero of `resource`'s mip `mip` in `list`: whether there was one.
++    pub(crate) fn take(&mut self, list: usize, resource: usize, mip: u32) -> bool {
++        let Some(at) = self.all.iter().position(|p| p.0 == list && p.1 == resource && mip < 32 && p.2 & (1 << mip) != 0) else {
++            return false;
++        };
++        self.all[at].2 &= !(1 << mip);
++        if self.all[at].2 == 0 {
++            self.all.swap_remove(at);
++        }
++        true
++    }
++
++    /// A pass of `list` writes `resource` without a clear: its pending zero ends. Whether it had one.
++    pub(crate) fn written(&mut self, list: usize, resource: usize) -> bool {
++        let before = self.all.len();
++        self.all.retain(|p| !(p.0 == list && p.1 == resource));
++        self.all.len() != before
++    }
++}
++
++#[cfg(test)]
++#[test]
++fn f766_discard_zero_pending() {
++    assert!(discarded_into_written(u32::MAX, 1, true));
++    assert!(!discarded_into_written(u32::MAX, 0, true));
++    assert!(!discarded_into_written(3, 1, true));
++    assert!(!discarded_into_written(u32::MAX, 1, false));
++    assert_eq!(mip_bits(u32::MAX, 0), u32::MAX);
++    assert_eq!(mip_bits(1, 2), 0b110);
++    assert_eq!(mip_bits(30, 5), 0b11 << 30);
++    let mut p = Pending::default();
++    let mut c = DiscardCounts::default();
++    // List 7 discards textures 100 (mip 0) and 200 (mips 0-1); list 8's barrier names 100 again.
++    p.discarded(7, &[(100, 1), (200, 0b11)], &[], 10, &mut c);
++    p.discarded(8, &[], &[100], 10, &mut c);
++    assert!(p.names(7, 100) && !p.names(8, 100), "another list's barrier ends nothing of list 7's");
++    assert!(p.take(7, 100, 0));
++    assert!(!p.take(7, 100, 0), "cleared once");
++    assert!(!p.take(8, 200, 0), "only in its own list");
++    assert!(p.take(7, 200, 1));
++    assert!(p.written(7, 200), "mip 0 written first: the pending zero ends");
++    assert!(p.all.is_empty());
++    // A later barrier in the same list ends it; a pending zero with no writer goes stale.
++    p.discarded(7, &[(300, 1)], &[], 11, &mut c);
++    p.discarded(7, &[], &[300], 11, &mut c);
++    p.discarded(7, &[(400, 1)], &[], 11, &mut c);
++    p.discarded(9, &[], &[], 14, &mut c);
++    assert!(p.all.is_empty());
++    assert_eq!((c.seen, c.ended_by_barrier, c.stale), (4, 1, 1));
++    c.leave("x");
++    c.leave("x");
++    let line = c.line(0);
++    assert!(line.contains("discarded into a written layout 4"));
++    assert!(line.contains("2 not cleared: x; pending now 0"));
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 6b07c74..a8f3c0b 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -256,6 +256,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7 (f7.65): the second replacement folder; the files it gives are in the identity already
+     // (`crate::shader_replace::identity`).
+     "LARP_F7_SHADER_REPLACE_2",
++    // F7 (f7.66): discarded pooled textures cleared before their first writer; runtime clears.
++    "LARP_F7_DISCARD_ZERO",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+-- 
+2.43.0
+
