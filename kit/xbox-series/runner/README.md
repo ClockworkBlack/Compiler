@@ -773,3 +773,13 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **Cost.** Copies a view heap slot shows stay until the slot is made again, and given-back copies until the work then on the card has finished: a little more memory held for a few frames.
 
 **Checked here.** It type-checks for Windows; the switch, the depth-only count and the census hash match have tests.
+
+**Build.** Workflow run 213 was cancelled before it finished: f7.63 was not published, and f7.64 holds it.
+
+## Patch 0131: a line of what the presents showed (f7.64)
+
+**Why.** In the video of fix try 12 (22 Dec, 09:07 UTC), 7 of the 63 pictures shown were old ones, each exactly 3 presents back, all in the first 20 s; the meter over the picture moved on [F7]. The runner's swap chain has 2 buffers, and its copy of the shown title texture goes to the queue behind the same submission lock as the title's lists, so a slip in the runner would show a picture 2 back, not 3 [doc]. A 3-image swap chain below the runner, whose image reaches the display before the card has finished it, would show one 3 back [inferred].
+
+**What it does (runner only, log-only, no warm-up).** At each present it records the title texture shown, the back buffer index the copy went to, whether the copy was sent and whether `Present` succeeded. Every 10 s one line gives: the presents; the title textures shown in turn (how many distinct ones in the last 8); a texture shown twice in a row; a back buffer index that did not move on; copies not sent; failed presents; and the frames of the first 8 odd cases. If the old pictures come while all of these stay normal, they come from below the runner.
+
+**Checked here.** It type-checks for Windows; the counts and the line have a test.

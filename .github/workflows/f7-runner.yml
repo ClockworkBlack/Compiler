@@ -254,7 +254,7 @@ jobs:
           cargo test --locked -p larp-gpu --lib -- f762_ f761_ f759_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # f7.63: the memory hold's switch, the depth-only count, the census by hash.
-          cargo test --locked -p larp-gpu --lib -- f763_
+          cargo test --locked -p larp-gpu --lib -- f763_ f764_
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # The translator (f7.40's view class, and 0093's gathers): its whole suite.
           cargo test --locked -p larp-shader --lib
@@ -288,6 +288,8 @@ jobs:
           # 0130 (f7.63): view heap slots hold their copies; shadow maps counted apart
           grep -a -c "LARP_F7_MEMORY_HOLD" out/vodka-legacy.exe
           grep -a -c "in depth-only passes (shadow maps)" out/vodka-legacy.exe
+          # 0131 (f7.64): the presents' line
+          grep -a -c "presents (f7.64)" out/vodka-legacy.exe
           # 0005 (memory in place), 0006 (smaller heaps and windows), 0007 (back-pressure), 0008 (the fed heap), 0009 (geometry), 0011 (the remap override)
           for name in LARP_F7_DIRECT LARP_F7_DIRECT_HEAP LARP_F7_DIRECT_PIECES LARP_F7_DIRECT_MAX_MB \
                       LARP_CARD_HEAP_MB LARP_F7_WINDOW_KB LARP_F7_BACKPRESSURE LARP_F7_PRESSURE_FILE \

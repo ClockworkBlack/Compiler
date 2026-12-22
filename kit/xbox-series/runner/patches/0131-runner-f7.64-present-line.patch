@@ -1,0 +1,195 @@
+From f7332c19eaecd520631df2fb8a1af32e399d9040 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 09:31:24 +0000
+Subject: [PATCH] runner f7.64: a line of what the presents showed (title
+ texture ring, repeats, back buffer index, copies not sent)
+
+---
+ crates/larp-gpu/src/f7present.rs | 147 +++++++++++++++++++++++++++++++
+ crates/larp-gpu/src/host.rs      |   2 +
+ crates/larp-gpu/src/lib.rs       |   2 +
+ 3 files changed, 151 insertions(+)
+ create mode 100644 crates/larp-gpu/src/f7present.rs
+
+diff --git a/crates/larp-gpu/src/f7present.rs b/crates/larp-gpu/src/f7present.rs
+new file mode 100644
+index 0000000..fd1e1fc
+--- /dev/null
++++ b/crates/larp-gpu/src/f7present.rs
+@@ -0,0 +1,147 @@
++//! F7 (f7.64 presents): what each present showed, to tell an old picture on the phone made by the
++//! runner from one made below it (the Vulkan swap chain, the display). Always on, runtime only:
++//! one lock and a few compares a present, one line every [`EVERY_S`] s.
++//!
++//! At each present ([`shown`]): the title texture shown (its host texture's identity), the swap
++//! chain's back buffer index the copy went to, whether the copy's list was sent, and whether
++//! `Present` succeeded. Counted, since the last line:
++//! - the title textures shown in turn (the title's ring: how many distinct ones in the last
++//!   [`RING`] presents);
++//! - a texture shown twice in a row (the title presented an unchanged picture, or the runner
++//!   took the same one twice);
++//! - a back buffer index that did not move on from the last present's (with two buffers it
++//!   alternates; a repeat means the last `Present` did not take);
++//! - copies not sent and presents that failed.
++//! The first [`FIRST`] of each odd case are named with their frame.
++
++use std::sync::Mutex;
++use std::time::Instant;
++
++pub(crate) const EVERY_S: u64 = 10;
++pub(crate) const RING: usize = 8;
++pub(crate) const FIRST: usize = 8;
++
++pub(crate) mod pure {
++    use super::{FIRST, RING};
++
++    /// What the presents since the last line showed.
++    #[derive(Debug, Default, Clone, PartialEq, Eq)]
++    pub(crate) struct Tally {
++        pub(crate) presents: u64,
++        pub(crate) same_twice: u64,
++        pub(crate) index_kept: u64,
++        pub(crate) not_sent: u64,
++        pub(crate) failed: u64,
++        /// Frames of the first odd cases: (frame, what).
++        pub(crate) firsts: Vec<(u64, &'static str)>,
++    }
++
++    /// The run's state across lines.
++    #[derive(Debug, Default, Clone)]
++    pub(crate) struct State {
++        pub(crate) last: Vec<usize>,
++        pub(crate) index: Option<u32>,
++        pub(crate) tally: Tally,
++    }
++
++    impl State {
++        /// One present: `texture` the shown title texture's identity, `index` the back buffer the
++        /// copy went to, `sent` the copy's list sent, `ok` `Present` succeeded.
++        pub(crate) fn shown(&mut self, frame: u64, texture: usize, index: u32, sent: bool, ok: bool) {
++            let t = &mut self.tally;
++            t.presents += 1;
++            let mut odd = |what: &'static str, t: &mut Tally| {
++                if t.firsts.len() < FIRST {
++                    t.firsts.push((frame, what));
++                }
++            };
++            if self.last.last() == Some(&texture) {
++                t.same_twice += 1;
++                odd("same title texture as the last present", t);
++            }
++            if self.index == Some(index) {
++                t.index_kept += 1;
++                odd("back buffer index did not move on", t);
++            }
++            if !sent {
++                t.not_sent += 1;
++                odd("copy not sent", t);
++            }
++            if !ok {
++                t.failed += 1;
++                odd("Present failed", t);
++            }
++            self.index = Some(index);
++            self.last.push(texture);
++            if self.last.len() > RING {
++                self.last.remove(0);
++            }
++        }
++
++        /// The distinct textures of the last [`RING`] presents.
++        pub(crate) fn ring(&self) -> usize {
++            let mut seen: Vec<usize> = self.last.clone();
++            seen.sort_unstable();
++            seen.dedup();
++            seen.len()
++        }
++
++        /// The line, and the tally started again.
++        pub(crate) fn line(&mut self) -> String {
++            let t = std::mem::take(&mut self.tally);
++            let firsts = if t.firsts.is_empty() {
++                "none".to_owned()
++            } else {
++                t.firsts.iter().map(|(f, w)| format!("frame {f}: {w}")).collect::<Vec<_>>().join("; ")
++            };
++            format!(
++                "presents (f7.64): {} since the last line, title textures shown in turn {} (distinct in the last {RING}); \
++                 same texture twice in a row {}, back buffer index not moved on {}, copy not sent {}, Present failed {}; \
++                 first: {}",
++                t.presents,
++                self.ring(),
++                t.same_twice,
++                t.index_kept,
++                t.not_sent,
++                t.failed,
++                firsts,
++            )
++        }
++    }
++
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++
++        #[test]
++        fn f764_presents_count_repeats_and_kept_indices() {
++            let mut s = State::default();
++            // A ring of three, indices alternating: nothing odd.
++            for (f, (tex, idx)) in [(10, 0), (11, 1), (12, 0), (10, 1), (11, 0), (12, 1)].into_iter().enumerate() {
++                s.shown(f as u64, tex, idx, true, true);
++            }
++            assert_eq!(s.ring(), 3);
++            assert_eq!((s.tally.same_twice, s.tally.index_kept, s.tally.not_sent), (0, 0, 0));
++            // The same texture again, the index kept, the copy not sent.
++            s.shown(6, 12, 1, false, true);
++            assert_eq!((s.tally.same_twice, s.tally.index_kept, s.tally.not_sent), (1, 1, 1));
++            let line = s.line();
++            assert!(line.contains("presents (f7.64): 7 since the last line, title textures shown in turn 3"));
++            assert!(line.contains("frame 6: same title texture as the last present; frame 6: back buffer index did not move on; frame 6: copy not sent"));
++            assert_eq!(s.tally, Tally::default());
++        }
++    }
++}
++
++static STATE: Mutex<Option<(pure::State, Instant)>> = Mutex::new(None);
++
++/// At a present (`crate::host` `Host::present`, after `Present`).
++pub(crate) fn shown(frame: u64, texture: usize, index: u32, sent: bool, ok: bool) {
++    let mut g = STATE.lock().unwrap_or_else(|e| e.into_inner());
++    let (state, since) = g.get_or_insert_with(|| (pure::State::default(), Instant::now()));
++    state.shown(frame, texture, index, sent, ok);
++    if since.elapsed().as_secs() >= EVERY_S {
++        *since = Instant::now();
++        tracing::info!("{}", state.line());
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 9cae6bc..dfc8973 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -16935,6 +16935,8 @@ impl Host {
+                 let result = p.swap_chain.Present(sync_interval, flags);
+                 crate::benchmark::present_result(false, result.0);
+                 presented(result);
++                // F7 (f7.64): what this present showed, the index its copy went to, sent or not.
++                crate::f7present::shown(frame, texture.as_raw() as usize, index, slot.is_none() || flown != 0, result.0 >= 0);
+                 note_hitch_us(HITCH_PRESENT, present_t0.elapsed().as_micros() as u64);
+                 if xefg {
+                     crate::xefg::after_present();
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index bb9b012..51c9053 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -120,6 +120,8 @@ mod f7cpu;
+ mod f7aliasclear;
+ /// F7 (f7.18 target writers): which pixel program writes which render targets, in which formats, by variable.
+ mod f7targets;
++// F7 (f7.64): what each present showed.
++mod f7present;
+ /// F7 (f7.18c FSR guard): non-finite texels reaching FSR counted and scrubbed, and FSR's version asked for, by variable.
+ mod f7fsrguard;
+ /// F7 (f7.18d left out): reflection programs left out on a host without ray tracing, by variable; barycentrics refusals counted.
+-- 
+2.43.0
+
