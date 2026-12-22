@@ -180,17 +180,19 @@
   {
    "id": "memory.cold-to-storage",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "ready",
    "owner": "any",
-   "title": "Texture source bytes, which only the CPU reads once the card has its copy, could live on storage instead of compressed RAM; Madeira does this on an iPhone (1.2 GB at 3.2 GB streamed)",
+   "title": "F7 Wine patch 0038 moves the runner's cold streaming arena and upload heap from compressed RAM to storage (WINE_F7_COLD_MB, off by default). Texture source bytes, Madeira's target, are already given back by the runner",
    "evidence": [
-    "MCD23",
-    "MCD24",
-    "MCL8"
+    "MCD31",
+    "MCD32",
+    "MCD34",
+    "MCL13",
+    "MCL15"
    ],
-   "expect": "Less memory in use and fewer swap-ins; wrong if the title reads those bytes often, which would turn into storage reads",
-   "next": "The fallback of MRL5 with a named first target. First a reading: how much of the runner's streamed memory is such bytes, and how often they are read",
-   "updated": "2026-12-22T17:40Z"
+   "expect": "1,000 to 2,000 MB cold at minute 4; moved, 0.5 to 1.1 GB more RAM available. Wrong if under 500 MB is cold, or it is read back and the patch stops by itself",
+   "next": "A 7042 build for Android, then a count-only run (WINE_F7_COLD_MB=0) riding on another run (MCO9), then one with 2048 (MCO10). After the picture fix tries",
+   "updated": "2026-12-22T18:43Z"
   }
  ]
 }

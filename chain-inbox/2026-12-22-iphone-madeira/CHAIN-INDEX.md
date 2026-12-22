@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 22 Dec: what the iPhone port (Madeira) teaches the Fold 7 stack
-- **Labels used:** [F7] [doc] [report] [inferred]
+- **Labels used:** [F7] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

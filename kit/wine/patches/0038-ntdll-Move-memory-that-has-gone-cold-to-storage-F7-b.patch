@@ -1,0 +1,833 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 18:41:00 +0000
+Subject: [PATCH] ntdll: Move memory that has gone cold to storage (F7 builds)
+
+A phone's swap is compressed RAM, so a page that nobody has touched for
+minutes still takes about half its size there. GTA VI's streaming arena
+and upload heap, two reservations of several GB, held about 2.5 GB at
+minute 4 of the run of 22 Dec, 17:19 UTC, and by a sample of their pages
+about 0.4 GB of that was in RAM.
+
+WINE_F7_COLD_MB=<n> starts a thread that looks at the write-watched
+reservations of 256 MB and more through /proc/self/pagemap. Memory that
+was swapped out at every look for 60 seconds is written to a nameless
+file in the prefix, at most n MB in the life of a process and 32 MB a
+second, and the file is mapped privately in its place. A read brings a
+page back from storage, a write makes it the program's own again.
+n = 0 only counts what it would move. Unset, nothing of this runs.
+
+The swap is made under virtual_mutex, on memory made read-only and
+compared with the file, so a write that meets it waits in
+virtual_handle_fault like any write to a watched page. Memory given to
+the graphics driver through VK_EXT_external_memory_host is never moved.
+MEM_RESET maps new pages over moved ones: they have to read as zeros,
+and MADV_DONTNEED alone would show the file's bytes again. A file read
+that meets a swap half way is continued.
+
+It stops moving at the first error of the storage, above 45,000
+mappings, and when a quarter of what it moved is back in RAM.
+WINE_F7_COLD_AGE, _MIN_MB, _RATE and _BACK change the limits. A line in
+the Wine console log every 30 seconds has the counts.
+---
+ dlls/kernelbase/f7diag.c  |   2 +-
+ dlls/ntdll/unix/virtual.c | 712 +++++++++++++++++++++++++++++++++++++-
+ dlls/win32u/vulkan.c      |   2 +
+ include/wine/unixlib.h    |   1 +
+ 4 files changed, 715 insertions(+), 2 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index d18f578..9d87d39 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1312,7 +1312,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":30,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":31,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+diff --git a/dlls/ntdll/unix/virtual.c b/dlls/ntdll/unix/virtual.c
+index 04dad72..a0024a8 100644
+--- a/dlls/ntdll/unix/virtual.c
++++ b/dlls/ntdll/unix/virtual.c
+@@ -40,6 +40,12 @@
+ #ifdef HAVE_SYS_SYSINFO_H
+ # include <sys/sysinfo.h>
+ #endif
++#ifdef __linux__
++# include <limits.h>
++# include <sys/prctl.h>
++# include <sys/resource.h>
++# include <sys/statfs.h>
++#endif
+ #ifdef HAVE_SYS_SYSCALL_H
+ # include <sys/syscall.h>
+ #endif
+@@ -4047,6 +4053,697 @@ static void *alloc_virtual_heap( SIZE_T size )
+     return anon_mmap_alloc( size, PROT_READ | PROT_WRITE );
+ }
+ 
++#if defined(__linux__) && defined(_WIN64)
++
++/* F7 builds: memory that has gone cold, on storage instead of in compressed RAM.
++ *
++ * A phone's swap is compressed RAM: a page a program has not touched for minutes still takes
++ * about half its size there, and more for data that is packed already. A game console's title
++ * keeps large reservations (its streaming arena, its upload heap) of which most is written
++ * once and then only read by the program that copied it to the graphics card.
++ *
++ * With WINE_F7_COLD_MB=<n> a thread of its own looks at the committed read-write memory of
++ * write-watched reservations of WINE_F7_COLD_MIN_MB (256) or more, every few seconds, through
++ * /proc/self/pagemap, which touches nothing. A block of 64 KiB no page of which was in RAM at
++ * any look for WINE_F7_COLD_AGE (60) seconds, because all of it was swapped out, is cold.
++ * Runs of 256 KiB of cold blocks and more are written to a nameless file in the prefix's own
++ * storage, and the file's bytes are then mapped, privately, where the memory was. A read
++ * brings a page back from storage; a write gives the program an ordinary page of its own
++ * again, and nothing is ever written to the file a second time. n is the most that a process
++ * writes to storage in its life (up to 4096); 0 only looks and says what it would move. At
++ * most WINE_F7_COLD_RATE (32) MB a second are moved.
++ * Unset: nothing of this runs.
++ *
++ * What keeps it safe:
++ *  - each part of the file is mapped once, at one address, and never used again;
++ *  - the bytes are on storage, and the write is known to have succeeded, before the memory
++ *    they came from is given up;
++ *  - the swap happens under virtual_mutex with the memory read-only, after the bytes were
++ *    compared with the file's once more. A thread that writes meanwhile faults, waits for the
++ *    mutex in virtual_handle_fault and carries on, as at any write-watched page;
++ *  - moved memory that is given back (MEM_RESET, MEM_DECOMMIT) is ordinary memory again, and
++ *    reads as zeros as it does without this;
++ *  - memory a graphics driver was given (VK_EXT_external_memory_host) is left alone for good:
++ *    the device keeps the pages it was given, whatever is mapped there later;
++ *  - it stops for good at the first error of the storage or refusal of a mapping;
++ *  - it also stops when WINE_F7_COLD_BACK (25) percent of what it moved is back in RAM (100:
++ *    never). That memory was not cold, and Android's low-memory killer counts pages of files
++ *    that are read again and again, which it does not do for swap. */
++
++#ifndef MADV_POPULATE_READ
++#define MADV_POPULATE_READ 22            /* Linux 5.14 */
++#endif
++
++#define F7_COLD_BLOCK   0x10000          /* what is looked at, and aged, as one */
++#define F7_COLD_UNIT    0x40000          /* what is moved under one hold of the lock */
++#define F7_COLD_BATCH   128              /* units written before the storage is waited for: 32 MiB */
++#define F7_COLD_LOOK    0x1000000        /* what one read of pagemap covers */
++#define F7_COLD_MAPS    45000            /* mappings of the process beyond which nothing is moved */
++
++#define F7_COLD_AGE_MAX 0xfd             /* a block's byte: looks it has been cold for, or */
++#define F7_COLD_MOVED   0xfe             /* its bytes come from the file, or */
++#define F7_COLD_DEVICE  0xff             /* a device was given it */
++
++struct f7_cold_area
++{
++    char *base;      /* the reservation, NULL: this place is free */
++    size_t size;
++    BYTE *blocks;    /* one byte for each block; changed under virtual_mutex */
++    BOOL gone;       /* another reservation took its place */
++};
++
++struct f7_cold_unit
++{
++    struct f7_cold_area *area;
++    char *addr;
++    size_t size;
++    off_t offset;
++};
++
++static struct f7_cold_area f7_cold_areas[16];   /* under virtual_mutex */
++static int f7_cold_mode;            /* 0: not asked yet, -1: off, 1: look, 2: move */
++static unsigned int f7_cold_age;    /* looks after which a block is cold */
++static unsigned int f7_cold_wait;   /* seconds between two looks */
++static size_t f7_cold_min;          /* the smallest reservation looked at */
++static off_t f7_cold_cap;           /* bytes of the file at most */
++static unsigned int f7_cold_rate;   /* MB a second moved at most */
++static unsigned int f7_cold_back;   /* percent of the moved in RAM again at which to stop */
++static off_t f7_cold_used;          /* bytes of the file written, or given up */
++static int f7_cold_fd = -1;
++static BOOL f7_cold_moves;          /* memory may have been moved: reads into it may meet a swap */
++static unsigned int f7_cold_waits;  /* writes that waited for a swap, or for another thread's fault; under virtual_mutex */
++
++static struct
++{
++    unsigned long long in_ram, swapped, cold, file_ram, own;    /* bytes, by the last look */
++    unsigned long long moved, rewritten, device;                /* bytes, since the start */
++    unsigned int changed, mixed, unreadable;                    /* units, since the start */
++    unsigned int locks, lock_max_us;                            /* holds of the lock for a swap */
++    unsigned long long lock_us;
++} f7_cold;
++
++/* the thread has no TEB, so no debug channel */
++static void __attribute__((format(printf, 1, 2))) f7_cold_say( const char *format, ... )
++{
++    char buffer[512];
++    va_list args;
++    int len;
++
++    va_start( args, format );
++    len = vsnprintf( buffer, sizeof(buffer), format, args );
++    va_end( args );
++    if (len > (int)sizeof(buffer) - 1) len = sizeof(buffer) - 1;
++    if (len > 0 && write( 2, buffer, len ) == -1) return;
++}
++
++static unsigned int f7_cold_env( const char *name, unsigned int unset, unsigned int low, unsigned int high )
++{
++    const char *env = getenv( name );
++    unsigned long value;
++
++    if (!env || env[0] < '0' || env[0] > '9') return unset;
++    value = strtoul( env, NULL, 10 );
++    return min( max( value, low ), high );
++}
++
++static void f7_cold_stop( const char *why, int err )
++{
++    f7_cold_mode = 1;
++    f7_cold_say( "F7 cold: moves nothing more: %s%s%s; what was moved stays where it is\n",
++                 why, err ? ": " : "", err ? strerror( err ) : "" );
++}
++
++/* a nameless file in the prefix; its name goes at once, so nothing is left behind at the end */
++static int f7_cold_open(void)
++{
++    char *path, real[PATH_MAX], link[32];
++    struct statfs fs;
++    struct stat st;
++    ssize_t len;
++    void *test;
++    int fd, err;
++
++    if (asprintf( &path, "%s/f7-cold-%u", config_dir, (unsigned int)getpid() ) == -1) return -1;
++    unlink( path );  /* of a process with this number that ended between the open and the unlink */
++    if ((fd = open( path, O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0600 )) != -1)
++    {
++        /* by the name the kernel has for it: an open may have been sent elsewhere */
++        sprintf( link, "/proc/self/fd/%d", fd );
++        if ((len = readlink( link, real, sizeof(real) - 1 )) > 0)
++        {
++            real[len] = 0;
++            unlink( real );
++        }
++        if (!fstat( fd, &st ) && st.st_nlink) unlink( path );
++    }
++    free( path );
++    if (fd == -1)
++    {
++        f7_cold_stop( "no file in the prefix", errno );
++        return -1;
++    }
++    if (fstatfs( fd, &fs ) || fs.f_type == 0x01021994 /* tmpfs */ || fs.f_type == 0x858458f6 /* ramfs */)
++    {
++        f7_cold_stop( "the prefix is not on storage", 0 );
++        close( fd );
++        return -1;
++    }
++    if ((unsigned long long)fs.f_bavail * fs.f_bsize < f7_cold_cap + (4ull << 30))
++    {
++        f7_cold_stop( "less than 4 GB would stay free on the storage", 0 );
++        close( fd );
++        return -1;
++    }
++    /* a refusal at the first real swap would find the memory already gone */
++    if ((err = posix_fallocate( fd, 0, F7_COLD_BLOCK )) ||
++        (test = mmap( NULL, F7_COLD_BLOCK, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_NORESERVE, fd, 0 )) == MAP_FAILED)
++    {
++        f7_cold_stop( "the storage's files cannot be mapped", err ? err : errno );
++        close( fd );
++        return -1;
++    }
++    munmap( test, F7_COLD_BLOCK );
++    f7_cold_moves = TRUE;
++    f7_cold_say( "F7 cold: a file for up to %u MB on storage (file system %#lx, %llu MB free)\n",
++                 (unsigned int)(f7_cold_cap >> 20), (unsigned long)fs.f_type,
++                 (unsigned long long)fs.f_bavail * fs.f_bsize >> 20 );
++    return fd;
++}
++
++/* whether a reservation is still the one an area was made for; under virtual_mutex */
++static BOOL f7_cold_area_stands( const struct f7_cold_area *area )
++{
++    struct file_view *view;
++
++    if (area->gone || !(view = find_view( area->base, 0 ))) return FALSE;
++    return view->base == (void *)area->base && view->size == area->size && is_view_valloc( view ) &&
++           (view->protect & VPROT_WRITEWATCH);
++}
++
++/* whether a range is plain committed read-write memory in one state, and the protection it is
++ * mapped with; under virtual_mutex */
++static BOOL f7_cold_may_move( const struct f7_cold_unit *unit, int *prot )
++{
++    const struct f7_cold_area *area = unit->area;
++    size_t i, first = (unit->addr - area->base) / F7_COLD_BLOCK;
++    BYTE vprot;
++
++    if (process_exiting || !f7_cold_area_stands( area )) return FALSE;
++    for (i = 0; i < unit->size / F7_COLD_BLOCK; i++)
++        if (area->blocks[first + i] > F7_COLD_AGE_MAX) return FALSE;
++
++    vprot = get_host_page_vprot( unit->addr );
++    if ((vprot & ~VPROT_WRITEWATCH) != (VPROT_COMMITTED | VPROT_READ | VPROT_WRITE)) return FALSE;
++    for (i = host_page_size; i < unit->size; i += host_page_size)
++        if (get_host_page_vprot( unit->addr + i ) != vprot) return FALSE;
++    *prot = get_unix_prot( vprot );
++    return TRUE;
++}
++
++/* whether the memory still holds what the file does; under virtual_mutex */
++static BOOL f7_cold_same( const struct f7_cold_unit *unit, char *buffer )
++{
++    size_t pos;
++
++    for (pos = 0; pos < unit->size; pos += F7_COLD_BLOCK)
++    {
++        if (pread( f7_cold_fd, buffer, F7_COLD_BLOCK, unit->offset + pos ) != F7_COLD_BLOCK) return FALSE;
++        if (memcmp( buffer, unit->addr + pos, F7_COLD_BLOCK )) return FALSE;
++    }
++    return TRUE;
++}
++
++static void f7_cold_set_blocks( const struct f7_cold_unit *unit, BYTE state )
++{
++    size_t i, first = (unit->addr - unit->area->base) / F7_COLD_BLOCK;
++
++    for (i = 0; i < unit->size / F7_COLD_BLOCK; i++)
++        if (unit->area->blocks[first + i] != F7_COLD_DEVICE) unit->area->blocks[first + i] = state;
++}
++
++/* put the file's bytes where the memory was */
++static void f7_cold_swap( const struct f7_cold_unit *unit, char *buffer )
++{
++    struct timespec from, to;
++    unsigned int us;
++    sigset_t sigset;
++    size_t pos;
++    int prot;
++
++    /* both copies into RAM first, so that nobody waits for swap or storage while the lock is held;
++     * this fails, and does not fault, where memory was taken away */
++    madvise( unit->addr, unit->size, MADV_POPULATE_READ );
++    for (pos = 0; pos < unit->size; pos += F7_COLD_BLOCK)
++        if (pread( f7_cold_fd, buffer, F7_COLD_BLOCK, unit->offset + pos ) != F7_COLD_BLOCK) break;
++
++    server_enter_uninterrupted_section( &virtual_mutex, &sigset );
++    clock_gettime( CLOCK_MONOTONIC, &from );
++    if (!f7_cold_may_move( unit, &prot ))
++    {
++        f7_cold.mixed++;
++        if (!process_exiting && f7_cold_area_stands( unit->area )) f7_cold_set_blocks( unit, 0 );
++    }
++    /* once without holding writers up: what has changed is not cold */
++    else if (!f7_cold_same( unit, buffer ))
++    {
++        f7_cold.changed++;
++        f7_cold_set_blocks( unit, 0 );
++    }
++    else if ((prot & PROT_WRITE) && mprotect( unit->addr, unit->size, PROT_READ ))
++        f7_cold_stop( "memory could not be made read-only", errno );
++    else
++    {
++        BOOL same = f7_cold_same( unit, buffer );
++
++        if (same && mmap( unit->addr, unit->size, prot, MAP_PRIVATE | MAP_FIXED | MAP_NORESERVE,
++                          f7_cold_fd, unit->offset ) != MAP_FAILED)
++        {
++            f7_cold.moved += unit->size;
++            f7_cold_set_blocks( unit, F7_COLD_MOVED );
++        }
++        else
++        {
++            int err = errno;
++
++            /* exactly what was made read-only above, so this splits no mapping */
++            if (prot & PROT_WRITE) mprotect( unit->addr, unit->size, prot );
++            f7_cold_set_blocks( unit, 0 );
++            if (same) f7_cold_stop( "a mapping of the file was refused", err );
++            else f7_cold.changed++;
++        }
++    }
++    clock_gettime( CLOCK_MONOTONIC, &to );
++    server_leave_uninterrupted_section( &virtual_mutex, &sigset );
++
++    us = (to.tv_sec - from.tv_sec) * 1000000 + (to.tv_nsec - from.tv_nsec) / 1000;
++    f7_cold.locks++;
++    f7_cold.lock_us += us;
++    f7_cold.lock_max_us = max( f7_cold.lock_max_us, us );
++}
++
++/* write the units to the file, wait for the storage, then swap them in */
++static void f7_cold_move( struct f7_cold_unit *units, unsigned int count, char *buffer )
++{
++    off_t start = f7_cold_used, end = start;
++    unsigned int i, kept = 0;
++    sigset_t sigset;
++    ssize_t ret;
++    size_t pos;
++    BOOL ok;
++    int prot, err;
++
++    for (i = 0; i < count; i++) end += units[i].size;
++    if ((err = posix_fallocate( f7_cold_fd, start, end - start )))
++    {
++        f7_cold_stop( "the storage gives no more room", err );
++        return;
++    }
++    for (i = 0; i < count; i++)
++    {
++        server_enter_uninterrupted_section( &virtual_mutex, &sigset );
++        ok = f7_cold_may_move( &units[i], &prot );
++        if (!ok && !process_exiting && f7_cold_area_stands( units[i].area )) f7_cold_set_blocks( &units[i], 0 );
++        server_leave_uninterrupted_section( &virtual_mutex, &sigset );
++        if (process_exiting) return;
++        if (!ok)
++        {
++            f7_cold.mixed++;
++            continue;
++        }
++        units[i].offset = f7_cold_used;
++        /* the lock is not held: memory taken away meanwhile makes the write fail, not fault */
++        for (pos = 0; pos < units[i].size; pos += ret)
++        {
++            ret = pwrite( f7_cold_fd, units[i].addr + pos, units[i].size - pos, units[i].offset + pos );
++            if (ret == -1 && errno == EINTR) ret = 0;
++            else if (ret <= 0) break;
++        }
++        if (pos < units[i].size)
++        {
++            if (ret == -1 && errno != EFAULT)
++            {
++                f7_cold_stop( "the storage refused a write", errno );
++                return;
++            }
++            f7_cold.unreadable++;
++            continue;
++        }
++        f7_cold_used += units[i].size;
++        units[kept++] = units[i];
++    }
++    if (!kept) return;
++    /* the bytes only: nothing has to find the file again, so its place on storage need not be
++     * written down, which on f2fs would hold up everyone else's writes */
++    if (sync_file_range( f7_cold_fd, start, f7_cold_used - start, SYNC_FILE_RANGE_WAIT_BEFORE |
++                         SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER ))
++    {
++        f7_cold_stop( "the storage did not take what was written", errno );
++        return;
++    }
++    for (i = 0; i < kept && f7_cold_mode == 2 && !process_exiting; i++) f7_cold_swap( &units[i], buffer );
++    posix_fadvise( f7_cold_fd, start, f7_cold_used - start, POSIX_FADV_DONTNEED );
++}
++
++/* one look at an area's pages */
++static void f7_cold_look( struct f7_cold_area *area, int pagemap, UINT64 *entries )
++{
++    const size_t per_block = F7_COLD_BLOCK / host_page_size;
++    size_t pos, len, i, j;
++    sigset_t sigset;
++    ssize_t got;
++    BOOL any, stands;
++
++    for (pos = 0; pos < area->size && !process_exiting; pos += len)
++    {
++        len = min( area->size - pos, F7_COLD_LOOK );
++        server_enter_uninterrupted_section( &virtual_mutex, &sigset );
++        stands = f7_cold_area_stands( area );
++        for (i = 0, any = FALSE; stands && i < len / F7_COLD_BLOCK; i++)
++        {
++            if (get_page_vprot( area->base + pos + i * F7_COLD_BLOCK ) & VPROT_COMMITTED) any = TRUE;
++            else if (area->blocks[pos / F7_COLD_BLOCK + i] != F7_COLD_DEVICE)
++                area->blocks[pos / F7_COLD_BLOCK + i] = 0;
++        }
++        server_leave_uninterrupted_section( &virtual_mutex, &sigset );
++        if (!stands) return;
++        if (!any) continue;
++
++        got = pread( pagemap, entries, len / host_page_size * sizeof(*entries),
++                     (UINT_PTR)(area->base + pos) / host_page_size * sizeof(*entries) );
++        if (got != len / host_page_size * sizeof(*entries)) return;
++
++        server_enter_uninterrupted_section( &virtual_mutex, &sigset );
++        stands = f7_cold_area_stands( area );
++        for (i = 0; stands && i < len / F7_COLD_BLOCK; i++)
++        {
++            BYTE *block = &area->blocks[pos / F7_COLD_BLOCK + i];
++            unsigned int ram = 0, swapped = 0, file = 0;
++
++            for (j = 0; j < per_block; j++)
++            {
++                UINT64 entry = entries[i * per_block + j];
++
++                if (entry >> 63)
++                {
++                    if ((entry >> 61) & 1) file++;
++                    else ram++;
++                }
++                else if ((entry >> 62) & 1) swapped++;
++            }
++            f7_cold.in_ram += ram * host_page_size;
++            f7_cold.swapped += swapped * host_page_size;
++            f7_cold.file_ram += file * host_page_size;
++            if (*block == F7_COLD_DEVICE) continue;
++            if (*block == F7_COLD_MOVED)
++            {
++                f7_cold.own += (ram + swapped) * host_page_size;
++                if ((ram + swapped) * 2 < per_block) continue;
++                f7_cold.rewritten += F7_COLD_BLOCK;  /* mostly the program's own again: it ages anew */
++                *block = 0;
++            }
++            if (ram || file || swapped * 2 < per_block) *block = 0;
++            else if (*block < F7_COLD_AGE_MAX) (*block)++;
++            if (*block >= f7_cold_age) f7_cold.cold += F7_COLD_BLOCK;
++        }
++        server_leave_uninterrupted_section( &virtual_mutex, &sigset );
++        if (!stands) return;
++    }
++}
++
++/* the next run of cold blocks of an area from a block on: its first, and its length in blocks */
++static size_t f7_cold_run( const struct f7_cold_area *area, size_t *first )
++{
++    size_t start, end, count = area->size / F7_COLD_BLOCK;
++
++    for (start = *first; start < count; start = end + 1)
++    {
++        for (end = start; end < count && area->blocks[end] >= f7_cold_age &&
++                          area->blocks[end] <= F7_COLD_AGE_MAX; end++) /* nothing */;
++        if (end - start < F7_COLD_UNIT / F7_COLD_BLOCK) continue;
++        *first = start;
++        return end - start;
++    }
++    return 0;
++}
++
++static void f7_cold_move_areas( struct f7_cold_unit *units, char *buffer )
++{
++    off_t left = (off_t)f7_cold_wait * f7_cold_rate << 20, planned = 0;
++    unsigned int i, count = 0;
++    size_t first, run, size;
++
++    for (i = 0; i < ARRAY_SIZE(f7_cold_areas); i++)
++    {
++        struct f7_cold_area *area = &f7_cold_areas[i];
++
++        if (!area->base) continue;
++        for (first = 0; (run = f7_cold_run( area, &first )); first += run)
++        {
++            char *addr = area->base + first * F7_COLD_BLOCK, *end = addr + run * F7_COLD_BLOCK;
++
++            for (; addr < end; addr += size)
++            {
++                size = min( end - addr, F7_COLD_UNIT );
++                if (f7_cold_used + planned + size > f7_cold_cap || left < size) goto last;
++                units[count].area = area;
++                units[count].addr = addr;
++                units[count].size = size;
++                planned += size;
++                left -= size;
++                if (++count < F7_COLD_BATCH) continue;
++                f7_cold_move( units, count, buffer );
++                count = planned = 0;
++                if (f7_cold_mode != 2 || process_exiting) return;
++            }
++        }
++    }
++last:
++    if (count) f7_cold_move( units, count, buffer );
++}
++
++static void *f7_cold_thread( void *arg )
++{
++    const size_t entries_size = F7_COLD_LOOK / host_page_size * sizeof(UINT64);
++    const size_t units_size = ROUND_SIZE( 0, F7_COLD_BATCH * sizeof(struct f7_cold_unit), host_page_mask );
++    unsigned int i, looks = 0, places;
++    unsigned long long said = 0;
++    struct f7_cold_unit *units;
++    sigset_t sigset;
++    UINT64 *entries;
++    char *buffer;
++    int pagemap;
++
++    sigfillset( &sigset );
++    pthread_sigmask( SIG_BLOCK, &sigset, NULL );
++#ifdef PR_SET_NAME
++    prctl( PR_SET_NAME, "f7-cold" );
++#endif
++    setpriority( PRIO_PROCESS, syscall( SYS_gettid ), 10 );
++
++    pagemap = open( "/proc/self/pagemap", O_RDONLY | O_CLOEXEC );
++    buffer = mmap( NULL, F7_COLD_BLOCK + entries_size + units_size, PROT_READ | PROT_WRITE,
++                   MAP_PRIVATE | MAP_ANON, -1, 0 );
++    if (pagemap == -1 || buffer == MAP_FAILED)
++    {
++        f7_cold_say( "F7 cold: off: %s\n", pagemap == -1 ? "this process may not read its page map" : "no memory" );
++        return NULL;
++    }
++    entries = (UINT64 *)(buffer + F7_COLD_BLOCK);
++    units = (struct f7_cold_unit *)(buffer + F7_COLD_BLOCK + entries_size);
++
++    for (;;)
++    {
++        sleep( f7_cold_wait );
++        if (process_exiting) return NULL;
++
++        f7_cold.in_ram = f7_cold.swapped = f7_cold.cold = f7_cold.file_ram = f7_cold.own = 0;
++        for (i = places = 0; i < ARRAY_SIZE(f7_cold_areas); i++)
++        {
++            struct f7_cold_area *area = &f7_cold_areas[i];
++            struct f7_cold_area old = { 0 };
++
++            server_enter_uninterrupted_section( &virtual_mutex, &sigset );
++            if (area->base && !f7_cold_area_stands( area ))
++            {
++                old = *area;
++                memset( area, 0, sizeof(*area) );
++            }
++            server_leave_uninterrupted_section( &virtual_mutex, &sigset );
++            if (old.base) munmap( old.blocks, ROUND_SIZE( 0, old.size / F7_COLD_BLOCK, host_page_mask ));
++            if (!area->base) continue;
++            places++;
++            f7_cold_look( area, pagemap, entries );
++        }
++
++        if (f7_cold_mode == 2 && f7_cold_back < 100 && f7_cold.moved >= 64 << 20 &&
++            f7_cold.file_ram * 100 > f7_cold.moved * f7_cold_back)
++            f7_cold_stop( "too much of what was moved is read again", 0 );
++
++        if (f7_cold_mode == 2 && f7_cold.cold && f7_cold_used + F7_COLD_UNIT <= f7_cold_cap)
++        {
++            if (f7_cold_fd == -1) f7_cold_fd = f7_cold_open();
++            if (f7_cold_fd != -1)
++            {
++                if (f7_count_mappings() < F7_COLD_MAPS) f7_cold_move_areas( units, buffer );
++                else f7_cold_stop( "the process holds too many mappings", 0 );
++            }
++        }
++
++        if (process_exiting) return NULL;
++        if (++looks * f7_cold_wait < 30 && f7_cold.moved == said) continue;
++        if (looks * f7_cold_wait < 10) continue;
++        looks = 0;
++        said = f7_cold.moved;
++        f7_cold_say( "F7 cold: %u reservations: %llu MB in RAM, %llu MB in swap, %llu MB cold; on storage since the start "
++                     "%llu MB, of it back in RAM %llu MB, written again %llu MB and %llu MB; given to a device %llu MB; "
++                     "not moved: %u changed, %u mixed, %u unreadable; lock %u times, %llu ms, longest %u us; %u writes waited\n",
++                     places, f7_cold.in_ram >> 20, f7_cold.swapped >> 20, f7_cold.cold >> 20, f7_cold.moved >> 20,
++                     f7_cold.file_ram >> 20, f7_cold.own >> 20, f7_cold.rewritten >> 20, f7_cold.device >> 20,
++                     f7_cold.changed, f7_cold.mixed, f7_cold.unreadable,
++                     f7_cold.locks, f7_cold.lock_us / 1000, f7_cold.lock_max_us, f7_cold_waits );
++    }
++}
++
++/* a new write-watched reservation; under virtual_mutex */
++static void f7_cold_add( char *base, size_t size )
++{
++    unsigned int i, mb, age, place = ARRAY_SIZE(f7_cold_areas);
++    pthread_attr_t attr;
++    pthread_t thread;
++    BYTE *blocks;
++
++    if (!f7_cold_mode)
++    {
++        const char *env = getenv( "WINE_F7_COLD_MB" );
++
++        f7_cold_mode = -1;
++        if (!env || env[0] < '0' || env[0] > '9') return;
++        if (use_kernel_writewatch || force_exec_prot || F7_COLD_BLOCK % host_page_size)
++        {
++            MESSAGE( "F7 cold: off: not made for this system's write watch or pages\n" );
++            return;
++        }
++        mb = f7_cold_env( "WINE_F7_COLD_MB", 0, 0, 4096 );
++        age = f7_cold_env( "WINE_F7_COLD_AGE", 60, 3, 1200 );
++        f7_cold_min = (size_t)f7_cold_env( "WINE_F7_COLD_MIN_MB", 256, 16, 65536 ) << 20;
++        f7_cold_cap = (off_t)mb << 20;
++        f7_cold_rate = f7_cold_env( "WINE_F7_COLD_RATE", 32, 1, 1024 );
++        f7_cold_back = f7_cold_env( "WINE_F7_COLD_BACK", 25, 1, 100 );
++        f7_cold_wait = min( max( age / 6, 1 ), 10 );
++        f7_cold_age = min( (age + f7_cold_wait - 1) / f7_cold_wait, F7_COLD_AGE_MAX );
++        f7_cold_mode = -2;  /* on, no thread yet */
++        MESSAGE( "F7 cold: looks every %u s at write-watched reservations of %u MB and more; cold is %u s without a page in RAM; %s %u MB\n",
++                 f7_cold_wait, (unsigned int)(f7_cold_min >> 20), f7_cold_age * f7_cold_wait,
++                 mb ? "moves to storage at most" : "only counts, moves", mb );
++    }
++    if (f7_cold_mode == -1 || size < f7_cold_min || ((UINT_PTR)base | size) % F7_COLD_BLOCK) return;
++
++    for (i = 0; i < ARRAY_SIZE(f7_cold_areas); i++)
++    {
++        struct f7_cold_area *area = &f7_cold_areas[i];
++
++        if (!area->base) place = min( place, i );
++        else if (area->base < base + size && base < area->base + area->size) area->gone = TRUE;
++    }
++    if (place == ARRAY_SIZE(f7_cold_areas)) return;
++    blocks = mmap( NULL, ROUND_SIZE( 0, size / F7_COLD_BLOCK, host_page_mask ), PROT_READ | PROT_WRITE,
++                   MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0 );
++    if (blocks == MAP_FAILED) return;
++    f7_cold_areas[place].size = size;
++    f7_cold_areas[place].blocks = blocks;
++    f7_cold_areas[place].gone = FALSE;
++    f7_cold_areas[place].base = base;
++
++    if (f7_cold_mode != -2) return;
++    f7_cold_mode = f7_cold_cap ? 2 : 1;
++    pthread_attr_init( &attr );
++    pthread_attr_setdetachstate( &attr, PTHREAD_CREATE_DETACHED );
++    if (pthread_create( &thread, &attr, f7_cold_thread, NULL ))
++    {
++        f7_cold_mode = -1;
++        MESSAGE( "F7 cold: off: no thread\n" );
++    }
++    pthread_attr_destroy( &attr );
++}
++
++/* pages given back with MEM_RESET read as zeros; those that come from the file would show its
++ * bytes again. A block may hold such pages whatever its state says, once the program has written
++ * others of it, so all of the range becomes ordinary memory; under virtual_mutex */
++static void f7_cold_reset( char *base, size_t size )
++{
++    unsigned int i;
++
++    if (!f7_cold_moves) return;
++    for (i = 0; i < ARRAY_SIZE(f7_cold_areas); i++)
++    {
++        struct f7_cold_area *area = &f7_cold_areas[i];
++        char *from, *to, *at;
++        size_t len, block;
++
++        if (!area->base || !f7_cold_area_stands( area )) continue;
++        from = max( base, area->base );
++        to = min( base + size, area->base + area->size );
++        for (at = from; at < to; at += len)
++        {
++            int prot = get_unix_prot( get_host_page_vprot( at ));
++
++            for (len = host_page_size; at + len < to; len += host_page_size)
++                if (get_unix_prot( get_host_page_vprot( at + len )) != prot) break;
++            if (anon_mmap_fixed( at, len, prot, 0 ) == MAP_FAILED) return;
++        }
++        for (at = (char *)ROUND_SIZE( 0, from, F7_COLD_BLOCK - 1 ); at + F7_COLD_BLOCK <= to; at += F7_COLD_BLOCK)
++        {
++            block = (at - area->base) / F7_COLD_BLOCK;
++            if (area->blocks[block] != F7_COLD_DEVICE) area->blocks[block] = 0;
++        }
++    }
++}
++
++
++/***********************************************************************
++ *           ntdll_f7_device_memory
++ *
++ * F7 builds: a graphics driver is about to be given this memory of the program's. It keeps the
++ * pages themselves, so they must stay what is mapped there.
++ */
++void ntdll_f7_device_memory( const void *addr, size_t size )
++{
++    const char *start = addr, *end = start + size;
++    sigset_t sigset;
++    unsigned int i;
++
++    if (f7_cold_mode <= 0) return;
++    server_enter_uninterrupted_section( &virtual_mutex, &sigset );
++    for (i = 0; i < ARRAY_SIZE(f7_cold_areas); i++)
++    {
++        struct f7_cold_area *area = &f7_cold_areas[i];
++        const char *at;
++
++        if (!area->base || end <= area->base || start >= area->base + area->size) continue;
++        at = area->base + (max( start, (const char *)area->base ) - area->base) / F7_COLD_BLOCK * F7_COLD_BLOCK;
++        for (; at < end && at < area->base + area->size; at += F7_COLD_BLOCK)
++        {
++            BYTE *block = &area->blocks[(at - area->base) / F7_COLD_BLOCK];
++
++            if (*block == F7_COLD_DEVICE) continue;
++            *block = F7_COLD_DEVICE;
++            f7_cold.device += F7_COLD_BLOCK;
++        }
++    }
++    server_leave_uninterrupted_section( &virtual_mutex, &sigset );
++}
++
++#else
++
++#define f7_cold_moves FALSE
++static unsigned int f7_cold_waits;
++static inline void f7_cold_add( char *base, size_t size ) { }
++static inline void f7_cold_reset( char *base, size_t size ) { }
++void ntdll_f7_device_memory( const void *addr, size_t size ) { }
++
++#endif
++
++
+ /***********************************************************************
+  *           virtual_init
+  */
+@@ -5112,6 +5809,8 @@ NTSTATUS virtual_handle_fault( EXCEPTION_RECORD *rec, void *stack )
+         {
+             if ((vprot & VPROT_WRITEWATCH) || is_write_watch_range( page, 1 ))
+                 ret = STATUS_SUCCESS;
++            /* F7 builds: f7_cold_swap held it read-only, or another thread's write has just opened it */
++            if (!ret && !(vprot & VPROT_WRITEWATCH)) f7_cold_waits++;
+         }
+     }
+     mutex_unlock( &virtual_mutex );
+@@ -5256,6 +5955,12 @@ ssize_t virtual_locked_pread( int fd, void *addr, size_t size, off_t offset )
+     int err = EFAULT;
+ 
+     ssize_t ret = pread( fd, addr, size, offset );
++    if (ret > 0 && ret < size && f7_cold_moves)
++    {
++        /* F7 builds: at the end of the file, or at a page f7_cold_swap held read-only for a moment */
++        ssize_t more = virtual_locked_pread( fd, (char *)addr + ret, size - ret, offset + ret );
++        return more > 0 ? ret + more : ret;
++    }
+     if (ret != -1 || use_kernel_writewatch || errno != EFAULT) return ret;
+ 
+     server_enter_uninterrupted_section( &virtual_mutex, &sigset );
+@@ -5687,13 +6392,18 @@ static NTSTATUS allocate_virtual_memory( void **ret, SIZE_T *size_ptr, ULONG typ
+             {
+                 base = view->base;
+                 if (vprot & VPROT_EXEC || force_exec_prot) mprotect_range( base, size, 0, 0 );
++                if (vprot & VPROT_WRITEWATCH && !(vprot & VPROT_PLACEHOLDER)) f7_cold_add( base, size );
+             }
+         }
+     }
+     else if (type & MEM_RESET)
+     {
+         if (!(view = find_view( base, size ))) status = STATUS_NOT_MAPPED_VIEW;
+-        else madvise( base, size, MADV_DONTNEED );
++        else
++        {
++            madvise( base, size, MADV_DONTNEED );
++            f7_cold_reset( base, size );
++        }
+     }
+     else  /* commit the pages */
+     {
+diff --git a/dlls/win32u/vulkan.c b/dlls/win32u/vulkan.c
+index 911db79..d7fd164 100644
+--- a/dlls/win32u/vulkan.c
++++ b/dlls/win32u/vulkan.c
+@@ -1088,6 +1088,8 @@ static VkResult win32u_vkAllocateMemory( VkDevice client_device, const VkMemoryA
+             break;
+         case VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT:
+             pointer_info = (VkImportMemoryHostPointerInfoEXT *)*next;
++            /* F7 builds: the driver keeps these pages, so ntdll must not move them to storage */
++            ntdll_f7_device_memory( pointer_info->pHostPointer, alloc_info->allocationSize );
+             break;
+         case VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR:
+             import_win32 = (VkImportMemoryWin32HandleInfoKHR *)*next;
+diff --git a/include/wine/unixlib.h b/include/wine/unixlib.h
+index 364625b..a9e5074 100644
+--- a/include/wine/unixlib.h
++++ b/include/wine/unixlib.h
+@@ -44,6 +44,7 @@ NTSYSAPI const WCHAR *ntdll_get_build_dir(void);
+ NTSYSAPI const WCHAR *ntdll_get_data_dir(void);
+ NTSYSAPI NTSTATUS ntdll_get_dos_file_name( const char *unix_name, WCHAR **dos, UINT disposition );
+ NTSYSAPI NTSTATUS ntdll_get_unix_file_name( const WCHAR *dos, char **unix_name, UINT disposition );
++NTSYSAPI void ntdll_f7_device_memory( const void *addr, size_t size );
+ 
+ /* exception handling */
+ 
