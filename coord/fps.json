@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T15:16Z",
+ "updated": "2026-12-22T17:48Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -469,8 +469,22 @@
     "PMD51"
    ],
    "expect": "With fix try 16's runner settings and the filters' pack unchanged, no pixel over 256 in the history step's output or the material pass's copy from the first look, and the dots on hair gloss and glossy metal gone within a frame or two; reflections elsewhere look as in fix try 16. Wrong if the dots stay while those read at most 256 (then they are drawn after the reflection chain), or if the folder's start line refuses the file",
-   "updated": "2026-12-22T15:16Z",
-   "next": "Held by the driver (14:49 UTC): fix try 17 is the runner's own fix of its copy behind placed pictures (f7.68), which feeds this step's history; the gate only if dots remain after it. The screen-probe resolve's three history reads and its three packed outputs are named for the driver's census (PMD54). If the dots go, a later try drops the runner's clear, to bring back the probe-light underlay (PMD54 (3))"
+   "updated": "2026-12-22T17:48Z",
+   "next": "Fix try 17 (the runner's copy fix, f7.68) failed by eye on 22 Dec: the bad light is already in the resolve's current specular input, and the resolve writes this step's output picture first each frame, so this gate comes too late (PMD55). It stays held behind the resolve's input gate (pace.refl-input-gate), only if dots remain after that"
+  },
+  {
+   "id": "pace.refl-input-gate",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "The screen-probe resolve refusing samples over four times white at its current specular, specular history, current translucent and translucent history inputs (two forms: left out of the blend, or read as zero), for the dots fix try 17 left; private workbench only",
+   "evidence": [
+    "PMD55",
+    "PMD54"
+   ],
+   "expect": "The resolve's current input as before; its outputs and, from the second world frame, its histories with nothing over about four times white; the dots on hair gloss and glossy metal gone. Wrong if the dots stay while those are clean (then they come in after the resolve), if reflections go dark broadly (then the exposure value it reads is not the filters'), or if the folder's start line refuses the file",
+   "updated": "2026-12-22T17:48Z",
+   "next": "Held for the driver's check (its ask of 17:33 UTC). Before or with it, a census of the resolve's exposure input and of the final gather's atlas input at the first world frame settles the two open points (PMD55 (4), (5))"
   }
  ]
 }
