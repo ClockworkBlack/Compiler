@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T23:30Z",
+ "updated": "2026-12-22T23:55Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -337,11 +337,12 @@
     "PMD38",
     "PMD39",
     "PMD40",
-    "PMD66"
+    "PMD66",
+    "PMD67"
    ],
    "expect": "The folder's start line reads no refusals and the three are replaced; 2 to 4 ms off the three's 9.2 ms of world time (desk: 46-57 % fewer instructions, 20-35 % fewer image reads). Wrong if under 1 ms comes off or a card time rises",
-   "updated": "2026-12-22T23:30Z",
-   "next": "driver's order after the present sitting is read: a control with only the three ray programs' no-ray replacements, run twice, then this set, then arm E; no rate is compared across a swap. Both are packed (with upstream's later animation-graph fix built from its public source, at the phone's size, in both) in the private workbench, each under a folder of its own name chosen by the run entry's folder variable (the phone's own folder is never renamed); the driver hands them over once the runner confirms the variable's path form. A folder the variable names must exist, or the start stops; the control's no-ray files load only beside their base files 23:30 UTC 22 Dec: at runner f7.71 (speed try 1) the three are still refused: the host does not declare the constant buffer they bind, and their four side files each are refused by their names (the runner takes only a .dxil and a .views file); the names or the runner must change before this set can run (PMD66 (8))"
+   "updated": "2026-12-22T23:55Z",
+   "next": "driver's order after the present sitting is read: a control with only the three ray programs' no-ray replacements, run twice, then this set, then arm E; no rate is compared across a swap. Both are packed (with upstream's later animation-graph fix built from its public source, at the phone's size, in both) in the private workbench, each under a folder of its own name chosen by the run entry's folder variable (the phone's own folder is never renamed); the driver hands them over once the runner confirms the variable's path form. A folder the variable names must exist, or the start stops; the control's no-ray files load only beside their base files 23:30 UTC 22 Dec: at runner f7.71 (speed try 1) the three are still refused: the host does not declare the constant buffer they bind, and their four side files each are refused by their names (the runner takes only a .dxil and a .views file); the names or the runner must change before this set can run (PMD66 (8)) 23:55 UTC 22 Dec: the driver session asked to bundle the three; the runner takes a program from the second folder in place of the first's, with its wide-heap copies (the phone uses the wide heap), so a copy of fix try 21's second folder with the three added works; fps advises speed try 3 (a driver that changes nothing in the picture), not speed try 2, as they have never run on the phone (PMD67 (8))"
   },
   {
    "id": "pace.replacement-int",
@@ -613,14 +614,41 @@
    "kind": "fix",
    "status": "ready",
    "owner": "driver",
-   "title": "Speed try 2: speed try 1 with the one-pass compaction on (the phase plan that held it off cut to compaction with one-pass) and the vertex guard off; runtime only, same runner f7.71 and Turnip F7pvt2",
+   "title": "Speed try 2: speed try 1 with the one-pass compaction on (the phase plan that held it off cut to compaction with one-pass), the vertex guard off and traffic at 25 %; runtime only, same runner f7.71 and Turnip F7pvt2",
    "evidence": [
+    "PMD67",
     "PMD66",
     "PMD65"
    ],
-   "expect": "At thermal status 2 or less, world fps above speed try 1's 2.25, with the mesh stand-in's four stages well under 190 ms a frame (about 100 to 135), jobs from argument records about 17,000 to 3,400 a frame and the runner's counted global barriers about half; the picture as fix try 21's. Wrong if the jobs fall and the stand-in's time by under 30 ms (full waits are cheap here; the programs' own work is next), if compaction rises (one group an item too serial: one-pass back off), or if streaks, missing geometry or colour faults appear (the guard back on first)",
-   "next": "23:30 UTC 22 Dec: sent to the driver session (cc gpu, runner, mods); mods updates the entry. Run from a cool start that passes the start check, never back to back, the cooler on its own ring plate in low mode on wall power, never pre-chilling. Speed try 3 asked of the driver session at the same time: F7pvt2's patches plus 0026 to 0032 with the constants switch at 1 (PMD66 (7))",
-   "updated": "2026-12-22T23:30Z"
+   "expect": "At thermal status 2 or less, about 340 to 390 ms a world frame (2.6 to 2.9 fps) from the stand-in's cut alone, nearer 320 ms with traffic at 25 %, against speed try 1's 444 ms (2.25 fps); the mesh stand-in's four stages well under 190 ms a frame (about 100 to 135), jobs from argument records about 17,000 to 3,400 a frame and the runner's counted global barriers about half; the picture as fix try 21's, with fewer cars. Wrong if the jobs fall and the stand-in's time by under 30 ms (full waits are cheap here; the programs' own work is next), if compaction rises (one group an item too serial: one-pass back off), or if streaks, missing geometry or colour faults appear (the guard back on first)",
+   "next": "23:30 UTC 22 Dec: sent to the driver session (cc gpu, runner, mods); mods updates the entry. Run from a cool start that passes the start check, never back to back, the cooler on its own ring plate in low mode on wall power, never pre-chilling. Speed try 3 asked of the driver session at the same time: F7pvt2's patches plus 0026 to 0032 with the constants switch at 1 (PMD66 (7)) 23:55 UTC 22 Dec: the driver session agreed it, adding LARP_TRAFFIC_DENSITY=25% (the owner's ask for fewer objects); fps adds LARP_SKIP_SHADOW_MESH=keep=1000000, which leaves out nothing and writes one line splitting the first 40,000 shadow-map draws of the stand-in by texture, slice and viewport (PMD67 (5)). No LARP_DRAW_SCALE (settings.ini sets its three fields); shader folders as speed try 1's. Traffic density and the shadow switch change the identity of the runner's early pipeline list, as crowd density did in speed try 1 with no slow start (PMD67 (4)). The three rebuilt lighting programs go to speed try 3, not here (PMD67 (8))",
+   "updated": "2026-12-22T23:55Z"
+  },
+  {
+   "id": "pace.shadow-far",
+   "kind": "fix",
+   "status": "lead",
+   "owner": "driver",
+   "title": "Fewer shadow draws: LARP_SKIP_SHADOW_MESH=far leaves out the stand-in's draws into the far sun cascades (2 and up), once speed try 2's line shows the shadow maps' layout",
+   "evidence": [
+    "PMD67"
+   ],
+   "expect": "The stand-in's items a frame fall by the far cascades' share, at about 50 µs an item before speed try 2 and about 30 after; near shadows (the first two cascades) unchanged, far ones lose the stand-in's geometry. Wrong if a light's shadow map is tiled like the cascades (its tiles from 2 up lose geometry and light shows through walls): then keep=N above its tiles, or the lever is out",
+   "next": "23:55 UTC 22 Dec: never set in any run. Speed try 2 carries keep=1000000, which leaves out nothing and writes the split; size the cut from that line, then put far (or keep=N) in a later speed try judged by eye on shadows, day and night",
+   "updated": "2026-12-22T23:55Z"
+  },
+  {
+   "id": "pace.fsr-back",
+   "kind": "fix",
+   "status": "lead",
+   "owner": "driver",
+   "title": "FSR back on: take LARP_UPSCALER=off out of the entry (put in on 18 Dec for the dots test, which FSR failed to explain), so settings.ini's FSR Performance renders 640x360 in place of the title's own 853x480",
+   "evidence": [
+    "PMD67"
+   ],
+   "expect": "About 30 to 50 ms a world frame off the per-pixel programs at the same heat, a softer picture. Wrong if the GPU's frame shortens by under 15 ms (pixels then matter as little as on 17 Dec, MRL25), or if FSR's own programs, run at a wave width they do not ask for, show faults",
+   "next": "23:55 UTC 22 Dec: needs the runner session's word on its start cost at f7.71 (on 18 Dec's runner the variable changed the early pipeline list's identity and cost two cold starts) and the owner's on the softer picture; after speed tries 2 and 3",
+   "updated": "2026-12-22T23:55Z"
   }
  ]
 }
