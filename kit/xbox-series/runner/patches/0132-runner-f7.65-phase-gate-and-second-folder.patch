@@ -1,0 +1,220 @@
+From 35915bb766d11bc2ff547ecb2c3c57eb2b5b2775 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 10:31:44 +0000
+Subject: [PATCH] runner f7.65: the marker and the clears wait for a phase that
+ names them; a second replacement folder whose files win
+ (LARP_F7_SHADER_REPLACE_2, default D:\F7\shader-replace)
+
+---
+ crates/larp-gpu/src/f7phases.rs          |   6 +-
+ crates/larp-gpu/src/f7phases/pure.rs     |  15 +++
+ crates/larp-gpu/src/pipeline/manifest.rs |   3 +
+ crates/larp-gpu/src/shader_replace.rs    | 124 ++++++++++++++++++++++-
+ 4 files changed, 145 insertions(+), 3 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7phases.rs b/crates/larp-gpu/src/f7phases.rs
+index f5474ab..cd478b8 100644
+--- a/crates/larp-gpu/src/f7phases.rs
++++ b/crates/larp-gpu/src/f7phases.rs
+@@ -27,7 +27,8 @@
+ //!
+ //! A lever no phase names stays as its variable says; a lever some phase names is on only in the
+ //! phases that name it (and its variable must be set for it to do anything). Before the first
+-//! phase the first phase's levers hold. Each phase is said when it begins and summed when it ends
++//! phase the first phase's levers hold, but for `mark` and `clear` (f7.65): those wait for a phase
++//! that names them, so no marker or clear reaches a picture outside its phase. Each phase is said when it begins and summed when it ends
+ //! (frames, frames a second, mean and longest interval), and one full-size picture of its middle
+ //! is written to `LARP_F7_PHASES_DIR` (default `D:\F7\phases`) as a PNG. The 5 s GPU time lines
+ //! carry the phase. Runtime only: the warm manifest and the shader cache stay as they are.
+@@ -179,7 +180,8 @@ fn plan() -> Option<&'static Plan> {
+                     tracing::warn!("phases (LARP_F7_PHASES): the lever {name} does nothing: {var} is not set for the run");
+                 }
+             }
+-            MASK.store(plan.phases[0].levers, Relaxed);
++            // F7 (f7.65): a marker or clear never sits in a picture outside a phase that names it.
++            MASK.store(pure::before_first(plan.phases[0].levers), Relaxed);
+             CROWD.store(pure::crowd_bits(plan.phases[0].crowd), Relaxed);
+             if plan.named & Lever::Crowd as u32 != 0 {
+                 tracing::info!(
+diff --git a/crates/larp-gpu/src/f7phases/pure.rs b/crates/larp-gpu/src/f7phases/pure.rs
+index 4dc62de..2471a4f 100644
+--- a/crates/larp-gpu/src/f7phases/pure.rs
++++ b/crates/larp-gpu/src/f7phases/pure.rs
+@@ -68,3 +68,18 @@ mod tests {
+         assert_eq!(crowd_from_bits(crowd_bits(Some(0.25))), Some(0.25));
+     }
+ }
++
++/// F7 (f7.65): the levers that hold before the first phase begins: the first phase's, without the
++/// marker's and the clears' (`Lever::Mark`, `Lever::Clear`), which wait for a phase that names them.
++pub(crate) fn before_first(first: u32) -> u32 {
++    first & !(super::Lever::Mark as u32 | super::Lever::Clear as u32)
++}
++
++#[cfg(test)]
++#[test]
++fn f765_mark_and_clear_wait_for_their_phase() {
++    use super::Lever;
++    let first = Lever::Compact as u32 | Lever::Mark as u32 | Lever::Clear as u32 | Lever::Twins as u32;
++    assert_eq!(before_first(first), Lever::Compact as u32 | Lever::Twins as u32);
++    assert_eq!(before_first(0), 0);
++}
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 2d6e597..6b07c74 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -253,6 +253,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7 (f7.61 rest): the same runner passes clear the words the program does not write.
+     "LARP_F7_MESH_CLEAR_REST",
+     "LARP_F7_MEMORY_HOLD",
++    // F7 (f7.65): the second replacement folder; the files it gives are in the identity already
++    // (`crate::shader_replace::identity`).
++    "LARP_F7_SHADER_REPLACE_2",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+diff --git a/crates/larp-gpu/src/shader_replace.rs b/crates/larp-gpu/src/shader_replace.rs
+index 21f9cea..6f33b6b 100644
+--- a/crates/larp-gpu/src/shader_replace.rs
++++ b/crates/larp-gpu/src/shader_replace.rs
+@@ -280,7 +280,95 @@ fn file(hash: &str, stage: &str) -> Option<&'static File> {
+ /// `translate`, before any program is translated; each stops on the error,
+ /// which names the folders looked for.
+ pub fn open() -> Result<(), String> {
+-    FOLDER.get_or_init(|| folder().and_then(|dir| read(&dir))).as_ref().map(|_| ()).map_err(Clone::clone)
++    FOLDER
++        .get_or_init(|| folder().and_then(|dir| read(&dir).map(|first| with_second(first, &dir))))
++        .as_ref()
++        .map(|_| ())
++        .map_err(Clone::clone)
++}
++
++/// F7 (f7.65): the second folder's default, where the phone's run list goes (Download/F7).
++const SECOND_DEFAULT: &str = r"D:\F7\shader-replace";
++
++/// F7 (f7.65): the second folder, `LARP_F7_SHADER_REPLACE_2` when set (empty, `0` or `off`: none),
++/// else [`SECOND_DEFAULT`].
++fn second_folder() -> Option<PathBuf> {
++    match std::env::var_os("LARP_F7_SHADER_REPLACE_2") {
++        Some(v) => {
++            let t = v.to_string_lossy().trim().to_owned();
++            (!t.is_empty() && !matches!(t.to_ascii_lowercase().as_str(), "0" | "off" | "false" | "no")).then(|| PathBuf::from(t))
++        }
++        None => Some(PathBuf::from(SECOND_DEFAULT)),
++    }
++}
++
++/// F7 (f7.65): the second folder's files over the first's. Same names and layout (`heap-2097152`,
++/// `no-ray`, `.views`, `.interface`); a program the second folder has runs the second folder's file,
++/// variants and all, never a mix. A second folder that is missing, the first itself, or cannot be
++/// read changes nothing (one line says which).
++fn with_second(mut first: Replacements, first_dir: &Path) -> Replacements {
++    let Some(dir) = second_folder() else {
++        return first;
++    };
++    let same = match (std::fs::canonicalize(&dir), std::fs::canonicalize(first_dir)) {
++        (Ok(a), Ok(b)) => a == b,
++        _ => false,
++    };
++    if same || !dir.is_dir() {
++        tracing::info!(
++            "shader replacements (f7.65): second folder {} {}; {} from {}",
++            dir.display(),
++            if same { "is the first folder" } else { "not there" },
++            first.files.len(),
++            first_dir.display()
++        );
++        return first;
++    }
++    let second = match read(&dir) {
++        Ok(second) => second,
++        Err(why) => {
++            tracing::warn!("shader replacements (f7.65): second folder not read ({why}); the first folder's files only");
++            return first;
++        }
++    };
++    let (from_first, from_second, over, without_wide) = merge(&mut first.files, second.files);
++    for name in &without_wide {
++        tracing::warn!(
++            "shader replacements (f7.65): {name} in {} has no heap-2097152/{name}; where the wide view heap is in use \
++             (as on the phone) the translation runs for it, not the first folder's file",
++            dir.display()
++        );
++    }
++    tracing::info!(
++        "shader replacements (f7.65): {} in use, {from_first} from {}, {from_second} from {} ({over} of them in place of \
++         the first folder's); of the second's, {} without heap-2097152",
++        first.files.len(),
++        first_dir.display(),
++        dir.display(),
++        without_wide.len()
++    );
++    first
++}
++
++/// F7 (f7.65): `second` over `first`: (left from the first, from the second, of those in place of
++/// the first's, the second's file names with no wide variant).
++fn merge(
++    first: &mut HashMap<ReplacementKey, File>,
++    second: HashMap<ReplacementKey, File>,
++) -> (usize, usize, usize, Vec<String>) {
++    let from_second = second.len();
++    let mut over = 0;
++    let mut without_wide = Vec::new();
++    for (key, file) in second {
++        if file.wide.is_none() {
++            without_wide.push(format!("{}.{}.dxil", key.0, key.1));
++        }
++        if first.insert(key, file).is_some() {
++            over += 1;
++        }
++    }
++    without_wide.sort();
++    (first.len() - from_second, from_second, over, without_wide)
+ }
+ 
+ /// The usable files, read by [`open`] at the start.
+@@ -1123,6 +1211,40 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f765_second_folder_wins_and_counts() {
++        use super::{File, ReplacementHash, merge};
++        let f = |n: u8, wide: bool| File {
++            path: std::path::PathBuf::from(format!("{n}")),
++            bytes: vec![n],
++            digest_set: false,
++            bindings: Vec::new(),
++            fixed_wave: None,
++            views: Vec::new(),
++            heap: false,
++            interface: None,
++            requires_ray: false,
++            wide: wide.then(|| Box::new(File {
++                path: std::path::PathBuf::new(), bytes: vec![n, n], digest_set: false, bindings: Vec::new(),
++                fixed_wave: None, views: Vec::new(), heap: false, interface: None, requires_ray: false,
++                wide: None, no_ray: None, no_ray_wide: None,
++            })),
++            no_ray: None,
++            no_ray_wide: None,
++        };
++        let a = (ReplacementHash(1), "compute");
++        let b = (ReplacementHash(2), "compute");
++        let c = (ReplacementHash(3), "pixel");
++        let mut first = std::collections::HashMap::from([(a, f(1, true)), (b, f(2, true))]);
++        let second = std::collections::HashMap::from([(b, f(20, true)), (c, f(30, false))]);
++        let (from_first, from_second, over, without_wide) = merge(&mut first, second);
++        assert_eq!((from_first, from_second, over), (1, 2, 1));
++        assert_eq!(without_wide, vec!["0000000000000003.pixel.dxil".to_owned()]);
++        assert_eq!(first[&b].bytes, vec![20]);
++        assert_eq!(first[&a].bytes, vec![1]);
++        assert_eq!(first.len(), 3);
++    }
++
+     // Packaging checks file names and digests. Also run both actual files
+     // through the runtime parser and selector for the system in #894.
+     #[test]
+-- 
+2.43.0
+

@@ -785,3 +785,14 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **Checked here.** It type-checks for Windows; the counts and the line have a test.
 
 **Build.** Workflow run 215 published `f7-runner-vodka-legacy-0.8.5-f7.64-run215` (patches 0001–0131): `vodka-legacy.exe` 32,285,184 bytes, SHA-256 `da59e837e60a0f5c0ec3a165a8013cf60a75f9f6a5900f3497c27a76b7283c74`, matching `SHA256SUMS` and GitHub's digest; runtime only, no warm-up.
+
+## Patch 0132: the marker waits for its phase; a second replacement folder (f7.65)
+
+**Why.** In the run of 21 Dec 15:12 UTC the marker of `LARP_F7_MARK_AT` filled the scene colour from frame 2827, 100 s before the first phase that names `mark` began: before the first phase the first phase's levers held [F7]. In fix try 13 (22 Dec, 10:18 UTC) the two replacement filters were not used: the owner's hard step is putting files into the runner's own folder [F7].
+
+**What it does (runner only, no warm-up).**
+- Before the first phase of `LARP_F7_PHASES`, its levers hold except `mark` and `clear`, which wait for a phase that names them: no marker or clear reaches a picture outside its phase.
+- After the first replacement folder the runner reads a second, `LARP_F7_SHADER_REPLACE_2` (default `D:\F7\shader-replace`, the phone's Download/F7; empty, `0` or `off`: none), with the same names and layout. A program the second folder has runs that folder's file and its variants, never a mix. A missing folder, the first folder itself or one that cannot be read changes nothing. A start line gives how many replacements came from each folder and how many of the second's lack a `heap-2097152` copy (on the phone, with the wide view heap, such a file runs the translation; each is warned of).
+- Like any change of replacements, it changes the warm manifest's identity, so the first start after it describes every pipeline again (its blob found on disk); only the replaced programs' pipelines are compiled anew [doc].
+
+**Checked here.** It type-checks for Windows; the phase gate and the merge of the two folders have tests.
