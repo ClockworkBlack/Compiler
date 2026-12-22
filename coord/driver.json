@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T11:38Z",
+ "updated": "2026-12-22T11:55Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2455,7 +2455,7 @@
    "owner": "runner",
    "order": 1,
    "title": "A pass before the reflection filters writes runaway red and blue into the filters' output picture each frame; the filters do not overwrite those texels",
-   "next": "Runner f7.67 names the writer and can place the clear right before the filter (fix try 16)",
+   "next": "Runner: does a copy between views at one address land in the reflection picture, before or after the clear in its new place; f7.67 names the writer",
    "evidence": [
     "MRD355",
     "MRL154",
@@ -2465,10 +2465,11 @@
     "MRL155",
     "MRD365",
     "MRL156",
-    "MRO86"
+    "MRO86",
+    "MRD367"
    ],
    "expect": "A third writer for mirror-smooth tiles, about one in two; never-written places read anyway, about one in three",
-   "updated": "2026-12-22T11:38Z"
+   "updated": "2026-12-22T11:55Z"
   },
   {
    "id": "speckle.fix-try-14",
@@ -2534,15 +2535,16 @@
    "owner": "runner",
    "order": 1,
    "title": "Fix try 16: the reflection filters' picture cleared right before the first filter each frame, on runner f7.67; the log names the earlier writer",
-   "next": "Runner builds and publishes f7.67; the driver checks it; the run sheet writes the entry",
+   "next": "Waits for f7.67 and for the runner's answer on where the copy stands relative to the clear",
    "evidence": [
     "MRD364",
     "MRD365",
     "MRL156",
-    "MRO86"
+    "MRO86",
+    "MRD367"
    ],
    "expect": "The coloured dots and streaks go, as in the one clean frame of fix try 15: about two in three. Some reflections may go missing if the earlier pass's output was meant to stay",
-   "updated": "2026-12-22T11:38Z"
+   "updated": "2026-12-22T11:55Z"
   }
  ]
 }
