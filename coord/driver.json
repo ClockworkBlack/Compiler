@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T08:17Z",
+ "updated": "2026-12-22T08:18Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2316,6 +2316,22 @@
    ],
    "expect": "The violet and blue tint on papers, shirt and window frame goes or turns faint. If it stays, the stand-in is not what carries it",
    "updated": "2026-12-22T08:17Z"
+  },
+  {
+   "id": "speckle.unwritten-primitives",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "order": 2,
+   "title": "The mesh stand-in's per-triangle records (material, tint, identifiers) or other vertex outputs are left unwritten for some triangles, so the deferred resolve lights random values: wrong shapes and random colours from one cause (the GPU session's lead)",
+   "next": "f7.59 and f7.60 guard positions only (MRD319 (6)). Proposed to the runner as the next build: the guard's preset marks the other vertex words and the per-triangle records too, and its check sets a still-marked word to 0 and counts it, dropping nothing. Never with LARP_MESH_EMU_CLEAR=1, which wipes the guard's marker",
+   "evidence": [
+    "MRD335",
+    "MRD319",
+    "MRL145"
+   ],
+   "expect": "If it holds, f7.60 alone leaves part of the colours, and a build that also guards those records clears shapes and colours together",
+   "updated": "2026-12-22T08:18Z"
   }
  ]
 }
