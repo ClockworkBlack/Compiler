@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T18:53Z",
+ "updated": "2026-12-22T19:29Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -492,16 +492,31 @@
   {
    "id": "pace.cube-source",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "out",
    "owner": "driver",
    "title": "The bad reflection light comes from one of the miss shading's three cube maps, filled by a copy from a texture that nothing on the phone draws; its old bytes read as very bright red and blue",
    "evidence": [
-    "PMD58",
-    "PMD57"
+    "PMD59",
+    "PMD58"
    ],
    "expect": "The 18:34 UTC run's log names none of the game's cube capture or blur programs; a reading of that cube's faces shows values at the format's top with little green. Wrong if the capture programs ran, or if the cube reads in a normal range",
-   "next": "The driver session checks the 18:34 UTC log for the 39 capture programs (list sent); a cube-face reading needs the runner's next version. If confirmed, the fix is the runner's (do not copy from a texture nothing wrote, or have the capture run); a guard at the miss shading is buildable from its translation",
-   "updated": "2026-12-22T18:53Z"
+   "next": "Out (22 Dec, 19:18 UTC): the capture programs are not named in the 18:34 log either, but green stays normal in 21 of 22 looks, which old bytes in the shared-exponent format would not do; the glass-tint step fits better (pace.fix-try-20)",
+   "updated": "2026-12-22T19:29Z"
+  },
+  {
+   "id": "pace.fix-try-20",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "Fix try 20: the miss shading's glass-tint step off, a per-ray colour guard at the probe light injection, fix try 18's gate unchanged",
+   "evidence": [
+    "PMD59",
+    "PMD58",
+    "PMD56"
+   ],
+   "expect": "Nothing over 256 at the probe light texture's full-size level or the reflection inputs from the first look; the saturated patches on edges and the hair speckle gone. Wrong if runaway red or blue remains there, or night scenes lose coloured reflections",
+   "next": "Pack built and checked (sizes and checksums sent to the driver session); the driver checks it, mods writes the entry, then the owner runs it and judges by eye. If neon or coloured lamps look grey, rebuild with a floor of 4",
+   "updated": "2026-12-22T19:29Z"
   }
  ]
 }
