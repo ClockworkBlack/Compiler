@@ -416,6 +416,19 @@ projects:
     keywords: [mesh, barycentrics, Vulkan, Proton, Wine, vkd3d, frame generation, FSR, Turnip, Adreno]
     why: "A fallback for GPUs without mesh shaders would change what the owner can try in GameNative F7 (staged AOL1)."
 
+  - id: madeira
+    name: Madeira (Windows games on an iPhone, with FEX, Wine ARM64EC and Direct3D on Metal)
+    forge: github
+    repo: willfaust/Madeira
+    branch: larp-compat
+    tier: b
+    learned:
+      - "The console-runner work is on the larp-compat branches of Madeira and of its FEX, wine and dxmt forks, not on main, which ends on 12 Nov 2026 (read at 7ff0e0e, 22 Dec 2026, staged MCD18)."
+      - "Licences differ by part: the Wine fork is LGPL-2.1-or-later; Madeira's own code and its changes to FEX and DXMT are GPL-3.0-or-later with an exception. Check the part before carrying any code."
+      - "Its Direct3D 12 goes to Metal, so nothing there is a Turnip or VKD3D-Proton fix. What carries over: FEX running monitorx and mwaitx itself, texture source bytes on file-backed memory, and the guard against mesh draws that read a skipped job's leftovers (staged MCD21, MCD23, MCD25)."
+    keywords: [monitorx, mwaitx, clzero, larp, XCL, mesh, uma-alias, swap, hang-guard]
+    why: "The other ARM phone stack that runs a runner of our family: a fix in its FEX, memory or mesh code is a candidate idea for ours."
+
   - id: kgsl-sm8650-mirror
     name: Qualcomm KGSL graphics kernel module (LineageOS mirror for SM8650)
     forge: github

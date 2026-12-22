@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-20T23:50Z",
+ "updated": "2026-12-22T17:40Z",
  "items": [
   {
    "id": "pace.full-capture",
@@ -125,6 +125,68 @@
    ],
    "expect": "Switching run 1 to run 2 takes two taps and one confirmation instead of about 20 hand edits; the container's variables outside the named set are left exactly as they were",
    "next": "Driver built it 19 Dec: GameNative F7 patch 0117, app 1.4.32 (versionCode 61), CI run 137 building. Reads Download/F7/f7-runs.json (f7-runs/1); the row works out 'Set up for' from the variables; names in any run's env count as managed; 14 JVM tests pass; the screen is checked only by CI. Owner: once the APK is handed over, put the private page's 'Copy f7-runs.json' text in that file. 19 Dec 16:23 UTC: app 1.4.32 is up as one prerelease file (run 138; APK sha256 starts 1fbaafb0); the driver checked its checksum list, manifest, signature and the switcher's texts, and sent it to the owner. Not yet run on the phone: the switcher's screen is checked only by CI. 19 Dec 17:38 UTC: the owner's 17:25 run on 1.4.32 started on run 1b's variables (profile not applied or container not saved; the logs cannot say). The run page now spells out Apply, Save, check the row. Driver agreed app 1.4.33 writes one launch line to the session folder (the matching run, 'none' or 'edited by hand', plus the file's updated text), built only after run 3 so runs 2 and 3 share app 1.4.32."
+  },
+  {
+   "id": "pace.console-wait-traps",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "The title's waiting loops use two AMD instructions that raise an exception on the phone; the runner repairs each one and nothing counts them",
+   "evidence": [
+    "MCD21",
+    "MCD22",
+    "MCL7",
+    "MCO6"
+   ],
+   "expect": "Some thousands a second from waiting threads; wrong if the count stays under about a hundred",
+   "next": "A count by kind at info level in the runner's next build, every 30 s. If it is high: write a no-op and a pause over them at load, as for the clzero loops. No FEX build needed",
+   "updated": "2026-12-22T17:40Z"
+  },
+  {
+   "id": "gpu.mesh-batch-breaks",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "The mesh stand-in's batches hold about 13 of 64 draws and cost about 1,200 global barriers a frame; Vodka Legacy v0.8.11 (21 Dec) replaces its slots with four arenas",
+   "evidence": [
+    "MCD27",
+    "MCD28",
+    "MCL10",
+    "MCO7"
+   ],
+   "expect": "A mix of reasons with the title's own barriers first; the arenas are worth carrying if full slots or bytes lead",
+   "next": "Read in the F7 tree what ends a batch, then a count by reason on the mesh_emu/frame line",
+   "updated": "2026-12-22T17:40Z"
+  },
+  {
+   "id": "other.mesh-input-writer",
+   "kind": "learn",
+   "status": "lead",
+   "owner": "runner",
+   "title": "For the draws behind a wrong surface: was the buffer they read written in this frame, by which job, and before the draw? Madeira fixed exploding triangles that came from a skipped job's leftovers",
+   "evidence": [
+    "MCD25",
+    "MCL9",
+    "MCO8"
+   ],
+   "expect": "Few or none; any hit names the fault. Skipped jobs alone are not the cause, as wrong shapes came in a run with none",
+   "next": "After fix try 17 is read: extend the record of writers to the buffers mesh programs read, camera views only",
+   "updated": "2026-12-22T17:40Z"
+  },
+  {
+   "id": "memory.cold-to-storage",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "any",
+   "title": "Texture source bytes, which only the CPU reads once the card has its copy, could live on storage instead of compressed RAM; Madeira does this on an iPhone (1.2 GB at 3.2 GB streamed)",
+   "evidence": [
+    "MCD23",
+    "MCD24",
+    "MCL8"
+   ],
+   "expect": "Less memory in use and fewer swap-ins; wrong if the title reads those bytes often, which would turn into storage reads",
+   "next": "The fallback of MRL5 with a named first target. First a reading: how much of the runner's streamed memory is such bytes, and how often they are read",
+   "updated": "2026-12-22T17:40Z"
   }
  ]
 }
