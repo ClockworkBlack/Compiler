@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T18:21Z",
+ "updated": "2026-12-22T18:24Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -837,8 +837,8 @@
     "MRD377"
    ],
    "expect": "A program-info line for 67e181d3a101bd72, or none, settles whether the title ever dispatches it: its pipeline was made (its container is among the saved programs) and nothing in the runner stops it, so most likely the title never runs it with global illumination and reflections on low, or it is too cheap to show (MRD201). If it never runs, the reflection rays' miss shading (06bb6e728c7c99bf, output at r1+104) samples cube maps nothing relights; the stand-in's reflection fill replaces that light. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
-   "next": "22 Dec: the 15:12 UTC run of 21 Dec named the relight program and it printed no info line, like one other of 28 (MRD377 (1)); the runner: a draw into cube faces never prints, and on 21 Dec a compute dispatch not ready in 500 ms was dropped unseen; a host texture starts zeroed, so stale is possible and runaway values are not (MRD376 (7)). Runner f7.69 names every dropped program; its cube view line comes in f7.70. Behind speckle.final-gather",
-   "updated": "2026-12-22T18:02Z"
+   "next": "22 Dec, 18:24 UTC: the owner asked, through the pace session, for the value ranges and last writer of the three cube maps the probes' miss shading samples. The census on f7.68 reads only plain 2D views, so fix try 18 gives their kind, size, format and flags by the info line of b48d48f8304e5bd3, and their light after the inject pass by the atlas's level 0; the runner is asked for cube-face looks at a named point in f7.70. Behind speckle.atlas-levels",
+   "updated": "2026-12-22T18:24Z"
   },
   {
    "id": "speckle.gather-replace",
