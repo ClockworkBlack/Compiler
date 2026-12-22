@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T08:16Z",
+ "updated": "2026-12-22T08:17Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1299,11 +1299,12 @@
     "MRD319",
     "MRD320",
     "MRD326",
-    "MRD329"
+    "MRD329",
+    "MRD334"
    ],
    "expect": "The GPU session: the wrong shapes go at about 50 to 60 %. The runner: the streaks from the centre may go and the slabs stay, since whole objects replaced look like wrong input. The colour cast and the dots stay. The count line says whether unwritten vertices are drawn at all",
-   "next": "Still untested: the 22 Dec 07:59 UTC run used f7.58. The owner puts the f7.59 exe in place and picks Fix try 11 again; first check the build line, then the count line's guarded and skipped figures before its drops",
-   "updated": "2026-12-22T08:12Z"
+   "next": "Still untested: the 22 Dec 07:59 UTC run used f7.58. Now rides on f7.60 with Fix try 11: first the build line, then the count line's guarded and skipped figures before its drops",
+   "updated": "2026-12-22T08:17Z"
   },
   {
    "id": "speckle.f758-piece-rest",
@@ -2304,16 +2305,17 @@
    "owner": "runner",
    "order": 1,
    "title": "The light stand-in holds each sample of the picture by its largest channel instead of its eye-weighted brightness, so a coloured dot counts no more than a white one (MRD331): the fix for the tint, on by default if it works",
-   "next": "The runner confirms the limit in its f7.59 tree and builds it; in the same build, if cheap, the reflection filters bounded by a limit that follows the exposure (MRD333 (4)). LARP_AMBIENT_ONCE=1 is a setting that could ride (the GPU session: about 35 % for the tint). Then one entry: fix try 11's settings on that build",
+   "next": "Built as runner f7.60 (run 203), on by default, with f7.59's shape guard in the same exe. After the release check the owner puts it in place and picks Fix try 11 again (the list is unchanged)",
    "evidence": [
     "MRD331",
     "MRD332",
     "MRD333",
     "MRL145",
-    "MRO79"
+    "MRO79",
+    "MRD334"
    ],
    "expect": "The violet and blue tint on papers, shirt and window frame goes or turns faint. If it stays, the stand-in is not what carries it",
-   "updated": "2026-12-22T08:16Z"
+   "updated": "2026-12-22T08:17Z"
   }
  ]
 }
