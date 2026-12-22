@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T11:55Z",
+ "updated": "2026-12-22T12:24Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2531,20 +2531,21 @@
   {
    "id": "speckle.fix-try-16",
    "kind": "run",
-   "status": "open",
-   "owner": "runner",
+   "status": "ready",
+   "owner": "owner",
    "order": 1,
    "title": "Fix try 16: the reflection filters' picture cleared right before the first filter each frame, on runner f7.67; the log names the earlier writer",
-   "next": "Waits for f7.67 and for the runner's answer on where the copy stands relative to the clear",
+   "next": "Owner: install runner f7.67, put the new list in Download/F7, pick Fix try 16, Apply, save; run charged, unplugged and cool; send about 30 s of video and the session folder",
    "evidence": [
     "MRD364",
     "MRD365",
     "MRL156",
     "MRO86",
-    "MRD367"
+    "MRD367",
+    "MRD369"
    ],
    "expect": "The coloured dots and streaks go, as in the one clean frame of fix try 15: about two in three. Some reflections may go missing if the earlier pass's output was meant to stay",
-   "updated": "2026-12-22T11:55Z"
+   "updated": "2026-12-22T12:24Z"
   }
  ]
 }
