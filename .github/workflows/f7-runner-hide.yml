@@ -1,0 +1,55 @@
+name: Hide runner downloads
+
+# Turns every published f7-runner-* release into a draft, which only people who can edit this repository see.
+# Nothing is deleted unless the box is ticked. Run by hand. Undo one:
+#   gh api -X PATCH repos/ClockworkBlack/Compiler/releases/ID -F draft=false
+# Why: the runner is GPL-3.0-or-later and part of its source is no longer public
+# (chain-inbox/2026-12-22-runner-source). The owner asked for the drafts on 22 December.
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete_build_copies:
+        description: "Also delete the old runner build copies on the Actions page (cannot be undone)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # the releases
+  actions: write    # the build copies, only when the box is ticked
+
+jobs:
+  hide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Turn the runner releases into drafts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          list() { gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]|select((.tag_name|startswith("f7-runner-")) and (.draft|not))|[.id,.tag_name]|@tsv'; }
+          list > todo.tsv
+          echo "published runner releases: $(wc -l < todo.tsv)"
+          while IFS=$'\t' read -r id tag; do
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -F draft=true --silent
+            echo "hidden: $tag"
+            sleep 1
+          done < todo.tsv
+          left=$(list | wc -l)
+          echo "still published: $left"
+          test "$left" = 0
+
+      - name: Delete the old build copies
+        if: inputs.delete_build_copies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100&name=f7-runner" --jq '.artifacts[]|select(.expired|not)|.id' > ids
+          echo "build copies: $(wc -l < ids)"
+          while read -r id; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --silent
+            sleep 1
+          done < ids
+          echo "deleted"
