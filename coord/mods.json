@@ -1,6 +1,6 @@
 {
  "session": "mods",
- "updated": "2026-12-22T17:40Z",
+ "updated": "2026-12-22T17:52Z",
  "items": [
   {
    "id": "pace.full-capture",
@@ -135,12 +135,13 @@
    "evidence": [
     "MCD21",
     "MCD22",
+    "MCD29",
     "MCL7",
     "MCO6"
    ],
    "expect": "Some thousands a second from waiting threads; wrong if the count stays under about a hundred",
-   "next": "A count by kind at info level in the runner's next build, every 30 s. If it is high: write a no-op and a pause over them at load, as for the clzero loops. No FEX build needed",
-   "updated": "2026-12-22T17:40Z"
+   "next": "Runner f7.69 (local, 22 Dec) counts them by kind at info, at most every 30 s; it rides on the next fix build, no run of its own. If the count is high: patch both at load, as a fix try of its own",
+   "updated": "2026-12-22T17:52Z"
   },
   {
    "id": "gpu.mesh-batch-breaks",
@@ -151,12 +152,14 @@
    "evidence": [
     "MCD27",
     "MCD28",
+    "MCD29",
     "MCL10",
+    "MCL12",
     "MCO7"
    ],
-   "expect": "A mix of reasons with the title's own barriers first; the arenas are worth carrying if full slots or bytes lead",
-   "next": "Read in the F7 tree what ends a batch, then a count by reason on the mesh_emu/frame line",
-   "updated": "2026-12-22T17:40Z"
+   "expect": "Slot collisions lead: one counter over 64 slots is shared by every recording list, and 64 / about 5 lists is about 13. Wrong if render-target changes or other work lead",
+   "next": "Runner f7.69 (local, 22 Dec) counts batch ends by reason on the mesh_emu/frame line. If slot leads: slot ranges per list or a longer ring, not the v0.8.11 arenas",
+   "updated": "2026-12-22T17:52Z"
   },
   {
    "id": "other.mesh-input-writer",
@@ -166,12 +169,13 @@
    "title": "For the draws behind a wrong surface: was the buffer they read written in this frame, by which job, and before the draw? Madeira fixed exploding triangles that came from a skipped job's leftovers",
    "evidence": [
     "MCD25",
+    "MCD30",
     "MCL9",
     "MCO8"
    ],
    "expect": "Few or none; any hit names the fault. Skipped jobs alone are not the cause, as wrong shapes came in a run with none",
-   "next": "After fix try 17 is read: extend the record of writers to the buffers mesh programs read, camera views only",
-   "updated": "2026-12-22T17:40Z"
+   "next": "Held until the colour fault is settled (runner, 22 Dec): new code. The guard on the stand-in's own output counted 0 in the 14:31 UTC run; what the title's mesh programs read is still unchecked",
+   "updated": "2026-12-22T17:52Z"
   },
   {
    "id": "memory.cold-to-storage",
