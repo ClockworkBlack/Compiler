@@ -783,3 +783,5 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **What it does (runner only, log-only, no warm-up).** At each present it records the title texture shown, the back buffer index the copy went to, whether the copy was sent and whether `Present` succeeded. Every 10 s one line gives: the presents; the title textures shown in turn (how many distinct ones in the last 8); a texture shown twice in a row; a back buffer index that did not move on; copies not sent; failed presents; and the frames of the first 8 odd cases. If the old pictures come while all of these stay normal, they come from below the runner.
 
 **Checked here.** It type-checks for Windows; the counts and the line have a test.
+
+**Build.** Workflow run 215 published `f7-runner-vodka-legacy-0.8.5-f7.64-run215` (patches 0001–0131): `vodka-legacy.exe` 32,285,184 bytes, SHA-256 `da59e837e60a0f5c0ec3a165a8013cf60a75f9f6a5900f3497c27a76b7283c74`, matching `SHA256SUMS` and GitHub's digest; runtime only, no warm-up.
