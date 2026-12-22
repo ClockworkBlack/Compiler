@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T18:17Z",
+ "updated": "2026-12-22T18:53Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -475,18 +475,33 @@
   {
    "id": "pace.refl-input-gate",
    "kind": "fix",
-   "status": "ready",
+   "status": "confirmed",
    "owner": "driver",
    "title": "Fix try 18: the screen-probe resolve refusing samples over sixteen times white or over 256 at its specular and translucent inputs (the other input takes their place; zero only when both fail), with every specular store held inside that limit; private workbench only",
    "evidence": [
+    "PMD58",
     "PMD56",
     "PMD57",
     "PMD55",
     "PMD54"
    ],
    "expect": "The resolve's current input still bad; its outputs, the material pass's copy, the filters' picture and, from the second world frame, both histories clean (nothing over sixteen times white or 256); the dots on hair gloss and glossy metal gone. Wrong if the dots stay while those are clean (then they come in after the resolve), or if the start line does not show the file from the second folder",
-   "updated": "2026-12-22T18:17Z",
-   "next": "The driver's fix try 18 (decision of 17:42 UTC, bound of 17:55 UTC), from the phone's second replacement folder, on runner f7.68 unchanged. Open: whether the resolve's exposure input is the filters' (the driver adds it to the census); the source upstream: the final gathers' probe light atlas, made by the injection, the spatial filter and the mip pass (PMD57); the census of the atlas at the first world frame splits level 0 from the mip levels; both gathers leave level 0 by roughness alike (PMD57), so stale smaller levels would reach most rough surfaces"
+   "updated": "2026-12-22T18:53Z",
+   "next": "Ran 22 Dec, 18:34 UTC: the resolve's output held nothing over 256 at all 22 looks and the picture was the best so far (PMD58); it stays on as the guard. The light comes in earlier, at the probe light texture's full-size level: pace.cube-source"
+  },
+  {
+   "id": "pace.cube-source",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "driver",
+   "title": "The bad reflection light comes from one of the miss shading's three cube maps, filled by a copy from a texture that nothing on the phone draws; its old bytes read as very bright red and blue",
+   "evidence": [
+    "PMD58",
+    "PMD57"
+   ],
+   "expect": "The 18:34 UTC run's log names none of the game's cube capture or blur programs; a reading of that cube's faces shows values at the format's top with little green. Wrong if the capture programs ran, or if the cube reads in a normal range",
+   "next": "The driver session checks the 18:34 UTC log for the 39 capture programs (list sent); a cube-face reading needs the runner's next version. If confirmed, the fix is the runner's (do not copy from a texture nothing wrote, or have the capture run); a guard at the miss shading is buildable from its translation",
+   "updated": "2026-12-22T18:53Z"
   }
  ]
 }
