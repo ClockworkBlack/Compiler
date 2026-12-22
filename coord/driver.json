@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T10:52Z",
+ "updated": "2026-12-22T10:55Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2455,14 +2455,33 @@
    "owner": "runner",
    "order": 1,
    "title": "The runaway red and blue sit in parts of the reflection filters' output picture that the two filters do not write in that frame: a third writer, or places left from before and read as valid",
-   "next": "Runner: list every program that writes that picture and whether anything clears it. Pace: does the 0.2 hold act before or after the first scale word",
+   "next": "Fix try 14 tests the shared-memory reading; if dots stay, the clear of the picture before its first writer is the next try",
    "evidence": [
     "MRD355",
     "MRL154",
-    "MRO85"
+    "MRO85",
+    "MRD357"
    ],
    "expect": "A third writer for mirror-smooth tiles, about one in two; never-written places read anyway, about one in three",
-   "updated": "2026-12-22T10:52Z"
+   "updated": "2026-12-22T10:55Z"
+  },
+  {
+   "id": "speckle.fix-try-14",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 1,
+   "title": "Fix try 14: fix try 13 plus memory of its own for every reflection-format picture (LARP_F7_ALIAS_OWN=26), on runner f7.64 and Turnip F7pvt2 as installed",
+   "next": "The run sheet writes the entry; the driver checks the list and hands it over",
+   "evidence": [
+    "MRD355",
+    "MRD356",
+    "MRD357",
+    "MRL154",
+    "MRO85"
+   ],
+   "expect": "The coloured dots and streaks on hair, shirt and glossy metal go or thin out clearly: about two in five",
+   "updated": "2026-12-22T10:55Z"
   }
  ]
 }
