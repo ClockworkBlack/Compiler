@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T22:52Z",
+ "updated": "2026-12-22T22:54Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -593,14 +593,14 @@
    "kind": "fix",
    "status": "ready",
    "owner": "driver",
-   "title": "Speed try 1: fix try 21 with crowd density at 25 %, the colour-hunt logging off and GPU time per program on",
+   "title": "Speed try 1: fix try 21 with crowd density at 25 %, the colour-hunt logging and the who-writes trace off, GPU time per program on, the cooler in low mode",
    "evidence": [
     "PMD64",
     "PMD63"
    ],
    "expect": "At thermal status 2 or less, world fps above the 22:35 run's 1.7 and GPU time a frame below its 361 ms, with fewer draws and about half the people's GPU calls; the picture as fix try 21's with fewer people. Wrong if draws and people's calls stay the same, or the frame stays near 600 ms",
-   "next": "The driver session checks it and hands it to the owner; fps reads the run and ranks its GPU time by program",
-   "updated": "2026-12-22T22:52Z"
+   "next": "The driver session hands it to the owner once mods has it (the driver session adds the who-writes trace off; fps asked that crowd density 25 % be in it). Run with the cooler on its own ring plate, low mode, powered from the wall, never pre-chilling; fps judges at matched thermal status and reads the people's GPU time per skinning call, not as totals",
+   "updated": "2026-12-22T22:54Z"
   }
  ]
 }
