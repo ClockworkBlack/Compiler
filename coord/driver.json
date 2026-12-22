@@ -2360,7 +2360,7 @@
     "MRD337",
     "MRD338"
    ],
-   "expect": "The graphics line shows no block from thread 4,096 on: about four in five",
+   "expect": "The graphics line shows no block from thread 4,096 on: about eleven in twelve (MRD338)",
    "updated": "2026-12-22T08:36:27Z"
   }
  ]
