@@ -2340,13 +2340,13 @@
    "owner": "runner",
    "order": 2,
    "title": "Which mesh program draws the surfaces that come and go",
-   "next": "In runner f7.62 (published, checked: MRD339); goes to the owner with Turnip F7pvt1 as fix try 12",
+   "next": "f7.62's count is mostly shadow draws, where wide triangles are normal; the next build counts camera views only (MRD340 (4))",
    "evidence": [
     "MRD336",
     "MRL146"
    ],
    "expect": "One to three programs whose count jumps between lines while the floor and walls stay level",
-   "updated": "2026-12-22T08:56:09Z"
+   "updated": "2026-12-22T09:16:57Z"
   },
   {
    "id": "speckle.private-memory",
@@ -2355,29 +2355,43 @@
    "owner": "driver",
    "order": 2,
    "title": "A value spilled to private memory comes back as another pixel's",
-   "next": "Turnip F7pvt1 is published and checked (run 85). The owner runs it with runner f7.62 in one run, fix try 12. The pvtmem use lines answer it (MRO81)",
+   "next": "Proven on the phone: pixel programs use places up to 6,143 of a stock 4,096 (MRD340). The picture still needs the owner's eye or video",
    "evidence": [
     "MRD337",
     "MRD338"
    ],
    "expect": "The graphics line shows no block from thread 4,096 on: about eleven in twelve (MRD338)",
-   "updated": "2026-12-22T08:39:21Z"
+   "updated": "2026-12-22T09:16:57Z"
   },
   {
    "id": "speckle.fix-try-12",
    "kind": "run",
-   "status": "ready",
+   "status": "testing",
    "owner": "owner",
    "order": 2,
    "title": "Fix try 12: runner f7.62 with Turnip F7pvt1",
-   "next": "With the owner since 08:56 UTC on 22 Dec: vodka-legacy.exe f7.62 (c59427b2…ba92), the driver zip F7pvt1 (bb7d4d31…94c7) and the run list of Codebreakers 7fc66dbb (f7-runs.json SHA-256 b5c276f1…f3c0). Read first: the build line, the 96 MB layout line, the control count, then the video",
+   "next": "Ran 22 Dec, 09:07 UTC; the device was lost at 260 s (MRD341). Waiting for the video or the owner's word on the picture",
    "evidence": [
     "MRD336",
     "MRD338",
     "MRD339"
    ],
    "expect": "The tint goes: about one in four, by either fix. If the wrong surfaces stay, the large-triangle count names one to three programs",
-   "updated": "2026-12-22T08:56:48Z"
+   "updated": "2026-12-22T09:16:57Z"
+  },
+  {
+   "id": "gpu.bad-address",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "order": 2,
+   "title": "Two device losses on a GPU read at 0x4800000000 plus a title address",
+   "next": "The runner says which path can form it (MRO82)",
+   "evidence": [
+    "MRD341"
+   ],
+   "expect": "A read by address through an empty or stale page entry",
+   "updated": "2026-12-22T09:16:57Z"
   }
  ]
 }
