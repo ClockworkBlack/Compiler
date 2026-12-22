@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T11:56Z",
+ "updated": "2026-12-22T15:09Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -413,6 +413,7 @@
    "owner": "driver",
    "title": "The reflections' spatial filter and its sibling weighted by each sample's largest colour channel and held at 4 times one over the exposure, so a pure-colour sample counts no more than a white one, for the saturated dots; private workbench only",
    "evidence": [
+    "PMD54",
     "PMD52",
     "PMD51",
     "PMD50",
@@ -422,8 +423,8 @@
     "PMD46"
    ],
    "expect": "If the dots reach the two filters as runaway samples, a lone one dims to about one and a half times the brightest honest pixel and a patch of them to a held patch of its colour, from up to hundreds of times now; nothing honest that a log has shown changes (PMD48 (2)), and the matte surfaces look as on fix try 12. Wrong if the dots stay unchanged, which puts the runaway colour after the filters or in a colour input they do not read, or if the folder's start line refuses the files",
-   "updated": "2026-12-22T11:56Z",
-   "next": "The store-clamp pack (PMD52 (5)) is held by the driver: next only if fix try 16's census shows pixels over 256 right after the first filter with the clear counted in every frame. The 0.2 pack stays in place as the owner has it"
+   "updated": "2026-12-22T15:09Z",
+   "next": "Stays in place as in fix try 16 (the filters' output was clean after them in all 25 looks, PMD54 (1)); the store-clamp pack stays held, unused. Fix try 17 adds the gated history step beside it (pace.refl-history-gate)"
   },
   {
    "id": "pace.refl-source",
@@ -442,17 +443,34 @@
   {
    "id": "pace.refl-unwritten",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "out",
    "owner": "runner",
    "title": "The red-blue dots come from pixels of the reflection filters' output that the filters do not write, holding bytes an earlier pass of the frame wrote into the same memory in another format; the console reads them as zero",
    "evidence": [
+    "PMD54",
     "PMD53",
     "PMD52",
     "PMD51"
    ],
    "expect": "With that picture zeroed where the title discards it (or before the two filters each frame), the census of the filters' output loses its red-blue pixels over 100 and the dots on hair gloss and glossy metal go; reflections elsewhere look as now. Wrong if they stay, which puts a render pass writing that picture, or a stale copy, in the frame",
-   "updated": "2026-12-22T11:56Z",
-   "next": "The driver's fix try 16 (the runner's clear right before the first filter, with a line naming the earlier writer) decides it. Desk candidates for that writer: the passes drawing full-size two-channel 16-bit pictures (PMD53 (4)); the bad pixels decode as such a picture with a large negative second channel"
+   "updated": "2026-12-22T15:09Z",
+   "next": "Out as stated: fix try 16 cleared the picture right before the first filter and the filters' output was clean in all 25 looks, yet the dots stayed (PMD54 (1)). The earlier writer is the screen-probe temporal resolve, writing honest probe light, most likely as the title's underlay for pixels without a traced ray (PMD54 (2), (3)). The dots are now carried by the reflections' history step: pace.refl-history-gate"
+  },
+  {
+   "id": "pace.refl-history-gate",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "The reflections' history step with a gate at 256: a filtered or history pixel outside 0 to 256 is read as zero (its own no-history path) and each output channel is clamped to 0 to 256, for the dots its history carries; private workbench only",
+   "evidence": [
+    "PMD54",
+    "PMD53",
+    "PMD52",
+    "PMD51"
+   ],
+   "expect": "With fix try 16's runner settings and the filters' pack unchanged, no pixel over 256 in the history step's output or the material pass's copy from the first look, and the dots on hair gloss and glossy metal gone within a frame or two; reflections elsewhere look as in fix try 16. Wrong if the dots stay while those read at most 256 (then they are drawn after the reflection chain), or if the folder's start line refuses the file",
+   "updated": "2026-12-22T15:09Z",
+   "next": "Fix try 17 if the driver takes it, with the program-info line for the screen-probe resolve riding on it (is its history input the history step's output?). If it works, fix try 18 drops the runner's clear, to bring back the probe-light underlay with only its bad pixels zeroed; a look at rough glossy surfaces in fix try 16 against fix try 15 first tests the underlay reading (PMD54 (3))"
   }
  ]
 }
