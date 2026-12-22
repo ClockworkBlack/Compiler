@@ -5,6 +5,6 @@
  "sections": [
   {"file": "chain-inbox/2026-12-22-iphone-madeira/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[F7]": 6, "[doc]": 9, "[other]": 1, "[report]": 2}, "level": 2, "line": 5, "lines_with_figures": 18, "links": [3, 13], "section": "Data", "sources": 0, "status": "ready", "words": 1440},
   {"file": "chain-inbox/2026-12-22-iphone-madeira/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 8}, "level": 2, "line": 28, "lines_with_figures": 9, "links": [3, 13], "section": "Logic", "sources": 0, "status": "ready", "words": 781},
-  {"file": "chain-inbox/2026-12-22-iphone-madeira/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 42, "lines_with_figures": 5, "links": [3, 13], "section": "Open items", "sources": 0, "status": "needs a label", "words": 387}
+  {"file": "chain-inbox/2026-12-22-iphone-madeira/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 42, "lines_with_figures": 5, "links": [3, 13], "section": "Open items", "sources": 0, "status": "needs a label", "words": 420}
  ]
 }
