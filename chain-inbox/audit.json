@@ -8299,6 +8299,27 @@
    "notes": []
   },
   {
+   "id": "MCD36",
+   "where": "chain-inbox/2026-12-22-runner-source/README.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCL16",
+   "where": "chain-inbox/2026-12-22-runner-source/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCO11",
+   "where": "chain-inbox/2026-12-22-runner-source/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -13923,6 +13944,11 @@
   "chain-inbox/2026-12-22-iphone-madeira": {
    "ready": 2,
    "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-22-runner-source": {
+   "ready": 0,
+   "needs a label": 0,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {
