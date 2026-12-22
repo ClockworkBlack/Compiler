@@ -2362,6 +2362,22 @@
    ],
    "expect": "The graphics line shows no block from thread 4,096 on: about eleven in twelve (MRD338)",
    "updated": "2026-12-22T08:39:21Z"
+  },
+  {
+   "id": "speckle.fix-try-12",
+   "kind": "run",
+   "status": "ready",
+   "owner": "owner",
+   "order": 2,
+   "title": "Fix try 12: runner f7.62 with Turnip F7pvt1",
+   "next": "With the owner since 08:56 UTC on 22 Dec: vodka-legacy.exe f7.62 (c59427b2…ba92), the driver zip F7pvt1 (bb7d4d31…94c7) and the run list of Codebreakers 7fc66dbb (f7-runs.json SHA-256 b5c276f1…f3c0). Read first: the build line, the 96 MB layout line, the control count, then the video",
+   "evidence": [
+    "MRD336",
+    "MRD338",
+    "MRD339"
+   ],
+   "expect": "The tint goes: about one in four, by either fix. If the wrong surfaces stay, the large-triangle count names one to three programs",
+   "updated": "2026-12-22T08:56:48Z"
   }
  ]
 }
