@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T19:52Z",
+ "updated": "2026-12-22T21:58Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -506,31 +506,72 @@
   {
    "id": "pace.fix-try-20",
    "kind": "fix",
-   "status": "ready",
+   "status": "out",
    "owner": "driver",
    "title": "Fix try 20: the miss shading's glass-tint step off, a per-ray colour guard (version 2: too high or too low against green) at the probe light injection, fix try 18's gate unchanged",
    "evidence": [
+    "PMD62",
     "PMD60",
     "PMD59",
     "PMD58",
     "PMD56"
    ],
    "expect": "Nothing over 256 at the probe light texture's full-size level or the reflection inputs from the first look; the diffuse light sums plausible at every look; the saturated patches on edges and the hair tint gone. Wrong if red or blue still run away or sit at 0 under normal green there, or if neon, yellow lamps or a deep sunset lose their colour",
-   "next": "Rebuilt with guard version 2 (sizes and checksums sent to the driver session); the driver checks it, mods writes the entry, then the owner runs it and judges by eye",
-   "updated": "2026-12-22T19:33Z"
+   "next": "Dropped by the driver session (21:52 UTC): the cause was the misread ray list, not the glass-tint step, and the guard greys coloured lights; fix try 21 goes to the owner instead",
+   "updated": "2026-12-22T21:58Z"
   },
   {
    "id": "pace.light-record",
    "kind": "learn",
-   "status": "lead",
+   "status": "out",
    "owner": "driver",
    "title": "The first probe family's light record keeps green only in upper halves, red and blue mostly in lower halves: a record holding foreign data would give the runaway red and blue with sane green",
    "evidence": [
+    "PMD62",
     "PMD61"
    ],
    "expect": "If the record is the source, a count of that buffer per colour finds green clean and red and blue over 256, infinite or not a number; then the fix is which buffer is bound there. Wrong if all three are clean: the guard then belongs in the family's copy pass",
-   "next": "The driver session decides whether the next run counts the record buffer per colour; nothing to build until then",
-   "updated": "2026-12-22T19:52Z"
+   "next": "Answered from the stored runs (the driver session's MRD392): that light is clean, and the wiped terms read 0 in both halves; no census needed",
+   "updated": "2026-12-22T21:58Z"
+  },
+  {
+   "id": "pace.pack-fix-src",
+   "kind": "rule",
+   "status": "confirmed",
+   "owner": "fps",
+   "title": "Every new replacement pack fps builds carries the corrected screen-tile sorter, and any of the eight programs with the same read-and-write pattern gets the same correction when touched",
+   "evidence": [
+    "PMD62"
+   ],
+   "expect": "A rebuilt pack differs from the old one only in the corrected programs' files",
+   "next": "The build tool refuses a pack that would mix the old and the corrected program; the packs already made keep the old file and are not rebuilt",
+   "updated": "2026-12-22T21:58Z"
+  },
+  {
+   "id": "pace.f7-71-compute",
+   "kind": "rule",
+   "status": "open",
+   "owner": "fps",
+   "title": "Title compute time may fall at the runner build that fixes the misread, because two light-cache jobs stop running at the 2,048-group cap; that fall is not credited to any other arm",
+   "evidence": [
+    "PMD62"
+   ],
+   "expect": "Those two jobs drop to about one group a frame, and title compute time falls with no pace change. Wrong if their group counts stay at the cap",
+   "next": "Read the two jobs' group counts and the title compute time in the first run on the new build, against the last run before it",
+   "updated": "2026-12-22T21:58Z"
+  },
+  {
+   "id": "pace.view-readying",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "fps",
+   "title": "The runner readies every view of its heap once a frame as soon as any bound program carries the label table; that may cost frame time",
+   "evidence": [
+    "PMD62"
+   ],
+   "expect": "A measurable share of CPU or GPU time per frame on the phone, by the runner's own comment tens of thousands of views and thousands of copies on another machine. Wrong if it costs under a millisecond a frame",
+   "next": "Price it once the picture is right (after fix try 21), from the runner's code and a run's timings",
+   "updated": "2026-12-22T21:58Z"
   }
  ]
 }
