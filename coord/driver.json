@@ -2355,13 +2355,13 @@
    "owner": "driver",
    "order": 2,
    "title": "A value spilled to private memory comes back as another pixel's",
-   "next": "Turnip F7pvt1 (F7passes1 plus patch 0034) is being built; the owner runs it with runner f7.62 in one run. The pvtmem use lines answer it (MRO81)",
+   "next": "Turnip F7pvt1 is published and checked (run 85). The owner runs it with runner f7.62 in one run, fix try 12. The pvtmem use lines answer it (MRO81)",
    "evidence": [
     "MRD337",
     "MRD338"
    ],
    "expect": "The graphics line shows no block from thread 4,096 on: about eleven in twelve (MRD338)",
-   "updated": "2026-12-22T08:36:27Z"
+   "updated": "2026-12-22T08:39:21Z"
   }
  ]
 }
