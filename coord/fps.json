@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T15:09Z",
+ "updated": "2026-12-22T15:16Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -469,8 +469,8 @@
     "PMD51"
    ],
    "expect": "With fix try 16's runner settings and the filters' pack unchanged, no pixel over 256 in the history step's output or the material pass's copy from the first look, and the dots on hair gloss and glossy metal gone within a frame or two; reflections elsewhere look as in fix try 16. Wrong if the dots stay while those read at most 256 (then they are drawn after the reflection chain), or if the folder's start line refuses the file",
-   "updated": "2026-12-22T15:09Z",
-   "next": "Fix try 17 if the driver takes it, with the program-info line for the screen-probe resolve riding on it (is its history input the history step's output?). If it works, fix try 18 drops the runner's clear, to bring back the probe-light underlay with only its bad pixels zeroed; a look at rough glossy surfaces in fix try 16 against fix try 15 first tests the underlay reading (PMD54 (3))"
+   "updated": "2026-12-22T15:16Z",
+   "next": "Held by the driver (14:49 UTC): fix try 17 is the runner's own fix of its copy behind placed pictures (f7.68), which feeds this step's history; the gate only if dots remain after it. The screen-probe resolve's three history reads and its three packed outputs are named for the driver's census (PMD54). If the dots go, a later try drops the runner's clear, to bring back the probe-light underlay (PMD54 (3))"
   }
  ]
 }
