@@ -743,3 +743,17 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **Checked here.** It type-checks for Windows; the record clear and the new counts have tests, and the CI compiles both runner programs again.
 
 **What we expect.** If records left unwritten feed the colours, the new count is above zero for the programs that draw the tinted and dotted surfaces, and the tint and dots go with them. If it is 0, this cause is ruled out.
+
+## Patch 0129: the guard proves its marks landed, names large primitives, and covers the immediate draws (f7.62)
+
+**Why.** Fix try 11 ran on f7.59 (22 Dec, 08:16 UTC): f7.59's guard dropped 0 of about 686 million live primitives over 914,365 guarded items, and the wrong shapes, tint and dots all stayed [F7]. Nothing showed that the marks ever landed where the check reads. In the same run, 16,076 mesh draws took the immediate path, which f7.59 and f7.61 do not reach: none on the title screen, then 71 to 74 a frame in the yard (about 34 direct, 37 indirect), as in fix tries 6, 9 and 11 [F7]. Those are the programs that write buffers or images, use root UAVs or read memory by address, and the counted or multi-command indirect draws [doc].
+
+**What it does (runner only, no translation change, so no warm-up).**
+- **Control:** the check also counts the vertex slots below the program's maximum that still hold the marker after the program, referenced or not. Most groups fill fewer than the maximum, so this must be large; 0 would mean the marks never reach the words the check reads, and the guard's zeros would mean nothing.
+- **Large primitives:** for each kept primitive whose three corners are in front of the camera, the check counts per program those spanning more than half the screen in x or y. The five programs with the most are named every 5 s, to match against the wrong plates in the video.
+- **Immediate draws:** the preset and check of f7.59 and f7.61 now wrap the direct and indirect immediate paths too, so their unwritten vertices are dropped and their unwritten words read 0 as in batches. A direct immediate draw opens with the global UAV barrier a batch has had since f7.59 (under `LARP_F7_MESH_ORDER`). A line every 5 s names the immediate draws by program, direct or indirect, with the reasons taken from the program's stages (buffer stores, image stores, root UAVs, reads by address, structures, listed walks) and the draw's own (counted or multi-command, split, batching off), and how many were guarded.
+- No new switch: it rides on `LARP_F7_MESH_UNWRITTEN` and `LARP_F7_MESH_CLEAR_REST`.
+
+**Cost.** Two more small dispatches and two barriers per immediate draw (about 70 a frame in the yard), and the check reads every vertex slot once more. Small next to the stand-in's own work.
+
+**Checked here.** It type-checks for Windows; the large test, the control counts and both new lines have tests, and the CI compiles both guard programs again.

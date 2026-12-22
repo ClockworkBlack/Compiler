@@ -8338,36 +8338,47 @@
    ]
   },
   {
-   "id": "CHO7",
+   "id": "CHD57",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:95",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [
+    "no source cell",
+    "possible local clock time",
+    "no link named"
+   ]
   },
   {
-   "id": "CHO8",
+   "id": "CHO7",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:96",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHO9",
+   "id": "CHO8",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:97",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHO10",
+   "id": "CHO9",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:98",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "CHO11",
+   "id": "CHO10",
    "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:99",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "CHO11",
+   "where": "chain-inbox/2026-12-19-runner-colour-hunt/README.md:100",
    "ok": true,
    "problems": [],
    "notes": []

@@ -1,0 +1,687 @@
+From 4bdaa2355d986baf0f54bec425a7bdf0e35818dc Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 08:32:51 +0000
+Subject: [PATCH] f7.62: the mesh stand-in's guard proves its marks landed,
+ names large primitives by program, and wraps the immediate draws too
+
+---
+ crates/larp-gpu/src/draw.rs                 |  82 ++++++++-
+ crates/larp-gpu/src/f7meshunwritten.rs      |  39 +++-
+ crates/larp-gpu/src/f7meshunwritten/pure.rs | 188 +++++++++++++++++++-
+ crates/larp-gpu/src/mesh_emu.rs             | 105 +++++++++++
+ crates/larp-gpu/src/pipeline/host.rs        |  28 +++
+ 5 files changed, 418 insertions(+), 24 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 66114c8..d8d39f5 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -7664,7 +7664,11 @@ impl State {
+ 
+         // Immediate fallback (e.g. UAV-writing mesh/pixel shaders or batching disabled).
+         crate::mesh_emu::STAT_DIRECT_IMM.fetch_add(1, Ordering::Relaxed);
+-        crate::f7meshunwritten::immediate(); // F7 (f7.59 unwritten): not guarded, counted
++        // F7 (f7.62 immediate): counted by program and why, and guarded below as a batched one is.
++        let f7_item = emu.f7_unwritten.item();
++        let f7_guarded = bufs.unwritten.is_some() && f7_item.position.is_some()
++            && emu.info.max_vertices != 0 && emu.info.max_primitives != 0;
++        emu.f7_unwritten.immediate(true, if batching { 0 } else { crate::f7meshunwritten::pure::why::NO_BATCHING }, f7_guarded);
+         crate::mesh_emu::STAT_DIRECT_GROUPS.fetch_add(u64::from(total), Ordering::Relaxed);
+         crate::mesh_emu::STAT_DIRECT_VERTS
+             .fetch_add(u64::from(total) * u64::from(emu.info.max_primitives) * 3, Ordering::Relaxed);
+@@ -7675,6 +7679,33 @@ impl State {
+         while base < total {
+             let count = (total - base).min(cap);
+             let slot = bufs.next_slot();
++            // F7 (f7.62 immediate): the output to UNORDERED_ACCESS before the title's program is
++            // bound (it was after), so the guard's preset can run first with its own program.
++            let out_before = list.mesh_emu_take_output(slot.index);
++            crate::mesh_emu::transition(
++                l,
++                &slot.output,
++                out_before,
++                D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
++            );
++            let f7_it = crate::mesh_emu::ImmediateItem {
++                item: f7_item,
++                group_bytes: emu.info.group_bytes(),
++                max_vertices: emu.info.max_vertices,
++                max_primitives: emu.info.max_primitives,
++                output_va: slot.output_va,
++                groups: crate::mesh_emu::ImmediateGroups::Direct(count),
++                label: &p.name,
++            };
++            let f7_preset = crate::mesh_emu::immediate_preset(list, bufs, &f7_it);
++            if !f7_preset && crate::mesh_emu::f7_mesh_order() {
++                // F7 (f7.62): the opening barrier a batch of direct draws has had since f7.59.
++                crate::mesh_emu::uav_barrier_all(l);
++            }
++            if f7_preset {
++                self.host_roots[1] = 0;
++                self.host_pipeline = 0;
++            }
+             if !self.bind_inner(
+                 list,
+                 p,
+@@ -7684,15 +7715,14 @@ impl State {
+                 false,
+                 true,
+             ) {
++                crate::mesh_emu::transition(
++                    l,
++                    &slot.output,
++                    D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
++                    D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE,
++                );
+                 return false;
+             }
+-            let out_before = list.mesh_emu_take_output(slot.index);
+-            crate::mesh_emu::transition(
+-                l,
+-                &slot.output,
+-                out_before,
+-                D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+-            );
+             if emu.pruned_outputs { crate::benchmark::mesh_pruned_draw(); }
+             // SAFETY: an open list with `emu.cs_root` bound and live buffers.
+             unsafe {
+@@ -7709,6 +7739,12 @@ impl State {
+                 ));
+                 l.Dispatch(count, 1, 1);
+             }
++            // F7 (f7.62 immediate): the check, before the output leaves UNORDERED_ACCESS.
++            if f7_preset {
++                crate::mesh_emu::immediate_check(list, bufs, &f7_it);
++                self.host_roots[1] = 0;
++                self.host_pipeline = 0;
++            }
+             crate::mesh_emu::transition(
+                 l,
+                 &slot.output,
+@@ -8109,7 +8145,17 @@ impl State {
+ 
+         // Immediate fallback for multi-command / counted / UAV-writing indirect draws.
+         crate::mesh_emu::STAT_INDIRECT_IMM.fetch_add(1, Ordering::Relaxed);
+-        crate::f7meshunwritten::immediate(); // F7 (f7.59 unwritten): not guarded, counted
++        // F7 (f7.62 immediate): counted by program and why, and guarded below as a batched one is.
++        let f7_item = emu.f7_unwritten.item();
++        let f7_guarded = bufs.unwritten.is_some() && f7_item.position.is_some()
++            && emu.info.max_vertices != 0 && emu.info.max_primitives != 0;
++        {
++            use crate::f7meshunwritten::pure::why;
++            let extra = if !single_fast { why::COUNTED_OR_MULTI } else { 0 }
++                | if split { why::SPLIT } else { 0 }
++                | if batching { 0 } else { why::NO_BATCHING };
++            emu.f7_unwritten.immediate(false, extra, f7_guarded);
++        }
+         list.flush_mesh_emu();
+         self.sync_mesh_emu_flush(list);
+ 
+@@ -8199,6 +8245,18 @@ impl State {
+             }
+             self.host_roots[1] = 0;
+             self.host_pipeline = 0;
++            // F7 (f7.62 immediate): the preset, the indirect arguments written and the output in
++            // UNORDERED_ACCESS; before the title's program is bound.
++            let f7_it = crate::mesh_emu::ImmediateItem {
++                item: f7_item,
++                group_bytes: emu.info.group_bytes(),
++                max_vertices: emu.info.max_vertices,
++                max_primitives: emu.info.max_primitives,
++                output_va: slot.output_va,
++                groups: crate::mesh_emu::ImmediateGroups::Indirect(&slot.indirect),
++                label: &p.name,
++            };
++            let f7_preset = crate::mesh_emu::immediate_preset(list, bufs, &f7_it);
+ 
+             if !self.bind_inner(
+                 list,
+@@ -8250,6 +8308,12 @@ impl State {
+                     0,
+                 );
+             }
++            // F7 (f7.62 immediate): the check, before the output leaves UNORDERED_ACCESS.
++            if f7_preset {
++                crate::mesh_emu::immediate_check(list, bufs, &f7_it);
++                self.host_roots[1] = 0;
++                self.host_pipeline = 0;
++            }
+ 
+             crate::mesh_emu::transition(
+                 l,
+diff --git a/crates/larp-gpu/src/f7meshunwritten.rs b/crates/larp-gpu/src/f7meshunwritten.rs
+index ba4a14a..1917512 100644
+--- a/crates/larp-gpu/src/f7meshunwritten.rs
++++ b/crates/larp-gpu/src/f7meshunwritten.rs
+@@ -86,11 +86,29 @@ pub(crate) struct Program {
+     rest: Rest,
+     hash: Box<str>,
+     slot: OnceLock<u16>,
++    /// F7 (f7.62 immediate): why its draws take the immediate path ([`pure::why`]), from its stages.
++    why: u16,
+ }
+ 
+ impl Program {
+-    pub(crate) fn new(position: Option<(u32, u32)>, rest: Rest, hash: &str) -> Self {
+-        Self { position, rest, hash: hash.into(), slot: OnceLock::new() }
++    pub(crate) fn new(position: Option<(u32, u32)>, rest: Rest, hash: &str, why: u16) -> Self {
++        Self { position, rest, hash: hash.into(), slot: OnceLock::new(), why }
++    }
++
++    /// F7 (f7.62 immediate): one draw of it on an immediate path, counted by program, direct or
++    /// indirect, and why (its stages' reasons and `extra`, the draw's own); `guarded` when the
++    /// preset and check wrap it.
++    pub(crate) fn immediate(&self, direct: bool, extra: u16, guarded: bool) {
++        if !on() {
++            return;
++        }
++        IMMEDIATE.fetch_add(1, Relaxed);
++        if guarded {
++            IMMEDIATE_GUARDED.fetch_add(1, Relaxed);
++        }
++        let slot = *self.slot.get_or_init(|| program_slot(&self.hash));
++        let mut m = IMMEDIATES.lock().unwrap_or_else(|e| e.into_inner());
++        *m.entry((slot, direct, self.why | extra)).or_insert(0) += 1;
+     }
+ 
+     /// The item's part, at a batched draw: nothing to guard while the switch is off.
+@@ -129,12 +147,12 @@ pub(crate) static FUSED: AtomicU64 = AtomicU64::new(0);
+ /// cover; counted only while the switch is on.
+ pub(crate) static IMMEDIATE: AtomicU64 = AtomicU64::new(0);
+ 
+-/// An immediate (unbatched) emulated mesh draw: not guarded, counted.
+-pub(crate) fn immediate() {
+-    if on() {
+-        IMMEDIATE.fetch_add(1, Relaxed);
+-    }
+-}
++/// F7 (f7.62 immediate): immediate draws wrapped by the preset and check, since the last line.
++pub(crate) static IMMEDIATE_GUARDED: AtomicU64 = AtomicU64::new(0);
++
++/// F7 (f7.62 immediate): immediate draws by (program slot, direct, why), since the last line.
++static IMMEDIATES: Mutex<std::collections::BTreeMap<(u16, bool, u16), u64>> =
++    Mutex::new(std::collections::BTreeMap::new());
+ 
+ /// A copy recorded and not yet let go ([`Back`]).
+ static BUSY: AtomicBool = AtomicBool::new(false);
+@@ -236,9 +254,14 @@ pub(crate) fn landed(backs: Vec<Back>) {
+         fused: FUSED.swap(0, Relaxed),
+         immediate: IMMEDIATE.swap(0, Relaxed),
+     };
++    let immediates = std::mem::take(&mut *IMMEDIATES.lock().unwrap_or_else(|e| e.into_inner()));
++    let immediate_guarded = IMMEDIATE_GUARDED.swap(0, Relaxed);
+     let programs = PROGRAMS.lock().unwrap_or_else(|e| e.into_inner());
+     let name = |slot: usize| programs.get(slot).map_or_else(|| "other".to_owned(), |h| h.to_string());
+     tracing::info!("{}", pure::line(&gained, &items, name));
++    // F7 (f7.62): the marker's control and the large primitives; the immediate draws by program.
++    tracing::info!("{}", pure::control_line(&gained, name));
++    tracing::info!("{}", pure::immediate_line(&immediates, immediate_guarded, name));
+     drop(programs);
+     // Lets the next copy be recorded.
+     drop(backs);
+diff --git a/crates/larp-gpu/src/f7meshunwritten/pure.rs b/crates/larp-gpu/src/f7meshunwritten/pure.rs
+index 8dd3787..0f14c26 100644
+--- a/crates/larp-gpu/src/f7meshunwritten/pure.rs
++++ b/crates/larp-gpu/src/f7meshunwritten/pure.rs
+@@ -20,11 +20,22 @@ pub(crate) const PROGRAM_WORD: usize = 16;
+ /// per-primitive record held a word the program did not write.
+ pub(crate) const RECORD_WORD: usize = PROGRAM_WORD + SLOTS;
+ 
++/// F7 (f7.62 large): the first word of the per-program counts of kept primitives in front of the
++/// camera spanning more than half the screen in x or y.
++pub(crate) const LARGE_WORD: usize = RECORD_WORD + SLOTS;
++
+ /// The counts buffer's words: 0 the primitives dropped for the marker, 1 the live primitives
+ /// checked and kept, 2 (f7.61 rest) the kept primitives whose record held an unwritten word, 3 the
+-/// kept primitives with a record checked, 4..16 unused, then one word per program slot (dropped
+-/// for the marker), then one per program slot (records with an unwritten word, [`RECORD_WORD`]).
+-pub(crate) const WORDS: usize = RECORD_WORD + SLOTS;
++/// kept primitives with a record checked, 4 (f7.62 control) the vertex slots below `max_vertices`
++/// still marked after their program, referenced or not, 5 the vertex slots looked at, 6..16 unused,
++/// then one word per program slot (dropped for the marker), one per program slot (records with an
++/// unwritten word, [`RECORD_WORD`]) and one per program slot (large primitives, [`LARGE_WORD`]).
++pub(crate) const WORDS: usize = LARGE_WORD + SLOTS;
++
++/// F7 (f7.62 large): a kept primitive is large when its three corners are in front (w above this)
++/// and its corners' x/w or y/w span more than [`LARGE_SPAN`] (half the screen's 2).
++pub(crate) const LARGE_W: f32 = 1e-4;
++pub(crate) const LARGE_SPAN: f32 = 1.0;
+ 
+ /// The counts buffer's bytes, all read back.
+ pub(crate) const BYTES: u64 = WORDS as u64 * 4;
+@@ -112,6 +123,20 @@ groupshared uint sh_dropped;
+ groupshared uint sh_kept;
+ groupshared uint sh_record;
+ groupshared uint sh_records;
++groupshared uint sh_marked;
++groupshared uint sh_slots;
++groupshared uint sh_large;
++
++float4 corner(uint at) {
++    return asfloat(mesh_out.Load4(at));
++}
++
++bool large(float4 a, float4 b, float4 c) {
++    if (!(a.w > 1e-4 && b.w > 1e-4 && c.w > 1e-4)) return false;
++    float2 p = a.xy / a.w, q = b.xy / b.w, r = c.xy / c.w;
++    float2 span = max(p, max(q, r)) - min(p, min(q, r));
++    return span.x > 1.0 || span.y > 1.0;
++}
+ 
+ [numthreads(64, 1, 1)]
+ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+@@ -120,6 +145,9 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+         sh_kept = 0u;
+         sh_record = 0u;
+         sh_records = 0u;
++        sh_marked = 0u;
++        sh_slots = 0u;
++        sh_large = 0u;
+     }
+     GroupMemoryBarrierWithGroupSync();
+     uint base = gid.x * group_bytes;
+@@ -127,6 +155,13 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+     uint kept = 0u;
+     uint record = 0u;
+     uint records = 0u;
++    uint marked = 0u;
++    uint slots = 0u;
++    uint big = 0u;
++    for (uint v = tid; v < max_vertices; v += 64u) {
++        slots += 1u;
++        if (mesh_out.Load(base + position_offset + v * vertex_stride) == 0x7FC0F7F7u) marked += 1u;
++    }
+     for (uint p = tid; p < max_primitives; p += 64u) {
+         uint packed = mesh_out.Load(base + p * 4u);
+         uint i0 = packed & 511u;
+@@ -141,6 +176,9 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+                 dropped += 1u;
+             } else {
+                 kept += 1u;
++                if (large(corner(base + position_offset + i0 * vertex_stride),
++                          corner(base + position_offset + i1 * vertex_stride),
++                          corner(base + position_offset + i2 * vertex_stride))) big += 1u;
+                 if (clear_rest != 0u && prim_dwords != 0u) {
+                     uint at = base + prim_base + p * prim_dwords * 4u;
+                     bool unwritten = false;
+@@ -161,6 +199,9 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+     if (kept != 0u) InterlockedAdd(sh_kept, kept, ignored);
+     if (record != 0u) InterlockedAdd(sh_record, record, ignored);
+     if (records != 0u) InterlockedAdd(sh_records, records, ignored);
++    if (marked != 0u) InterlockedAdd(sh_marked, marked, ignored);
++    if (slots != 0u) InterlockedAdd(sh_slots, slots, ignored);
++    if (big != 0u) InterlockedAdd(sh_large, big, ignored);
+     GroupMemoryBarrierWithGroupSync();
+     if (tid == 0u) {
+         if (sh_dropped != 0u) {
+@@ -173,6 +214,9 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+             counts.InterlockedAdd((2064u + program) * 4u, sh_record, ignored);
+         }
+         if (sh_records != 0u) counts.InterlockedAdd(12, sh_records, ignored);
++        if (sh_marked != 0u) counts.InterlockedAdd(16, sh_marked, ignored);
++        if (sh_slots != 0u) counts.InterlockedAdd(20, sh_slots, ignored);
++        if (sh_large != 0u) counts.InterlockedAdd((4112u + program) * 4u, sh_large, ignored);
+     }
+ }
+ "#;
+@@ -212,6 +256,20 @@ pub(crate) fn clear_record(record: &mut [u32]) -> bool {
+     unwritten
+ }
+ 
++/// F7 (f7.62 large): the large test, as [`CHECK_SOURCE`] makes it, on three clip positions.
++#[cfg(test)]
++pub(crate) fn large(c: [[f32; 4]; 3]) -> bool {
++    if !c.iter().all(|v| v[3] > LARGE_W) {
++        return false;
++    }
++    (0..2).any(|k| {
++        let p: Vec<f32> = c.iter().map(|v| v[k] / v[3]).collect();
++        let hi = p.iter().cloned().fold(f32::MIN, f32::max);
++        let lo = p.iter().cloned().fold(f32::MAX, f32::min);
++        hi - lo > LARGE_SPAN
++    })
++}
++
+ /// The counts buffer's words as read back.
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub(crate) struct Words(pub(crate) Vec<u32>);
+@@ -234,17 +292,24 @@ pub(crate) struct Gained {
+     pub(crate) records: u64,
+     /// The program slots with the most such records, as `top`.
+     pub(crate) top_record: Vec<(usize, u64)>,
++    /// F7 (f7.62 control): vertex slots still marked after their program, of `slots` looked at.
++    pub(crate) marked: u64,
++    pub(crate) slots: u64,
++    /// F7 (f7.62 large): the five program slots with the most large primitives, and their total.
++    pub(crate) top_large: Vec<(usize, u64)>,
++    pub(crate) large: u64,
+ }
+ 
+ pub(crate) fn gained(before: &Words, now: &Words) -> Gained {
+     let diff = |i: usize| u64::from(now.0[i].wrapping_sub(before.0[i]));
+-    let rank = |first: usize| {
++    let rank_n = |first: usize, n: usize| {
+         let mut top: Vec<(usize, u64)> =
+             (0..SLOTS).map(|s| (s, diff(first + s))).filter(|&(_, n)| n != 0).collect();
+         top.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+-        top.truncate(3);
++        top.truncate(n);
+         top
+     };
++    let rank = |first: usize| rank_n(first, 3);
+     Gained {
+         dropped: diff(0),
+         kept: diff(1),
+@@ -252,6 +317,10 @@ pub(crate) fn gained(before: &Words, now: &Words) -> Gained {
+         record: diff(2),
+         records: diff(3),
+         top_record: rank(RECORD_WORD),
++        marked: diff(4),
++        slots: diff(5),
++        top_large: rank_n(LARGE_WORD, 5),
++        large: (0..SLOTS).map(|s| diff(LARGE_WORD + s)).sum(),
+     }
+ }
+ 
+@@ -306,6 +375,77 @@ pub(crate) fn line(g: &Gained, items: &Items, name: impl Fn(usize) -> String) ->
+     )
+ }
+ 
++/// F7 (f7.62): the second line, with the first: the marker's control and the large primitives.
++pub(crate) fn control_line(g: &Gained, name: impl Fn(usize) -> String) -> String {
++    let top = if g.top_large.is_empty() {
++        "none".to_owned()
++    } else {
++        g.top_large.iter().map(|&(s, n)| format!("{} {}", name(s), n)).collect::<Vec<_>>().join(", ")
++    };
++    format!(
++        "mesh stand-in: control (f7.62): {} of {} vertex slots still held the marker after their program (the marks \
++         reached the words the check reads when this is above 0; 0 with slots looked at means they did not); kept \
++         primitives in front spanning more than half the screen: {}, most by program: {} (since the last line)",
++        g.marked, g.slots, g.large, top
++    )
++}
++
++/// F7 (f7.62 immediate): why an emulated mesh program's draws take the immediate path, as bits.
++pub(crate) mod why {
++    pub(crate) const STORES: u16 = 1;
++    pub(crate) const IMAGES: u16 = 2;
++    pub(crate) const ROOT_UAVS: u16 = 4;
++    pub(crate) const MEMORY: u16 = 8;
++    pub(crate) const STRUCTURES: u16 = 16;
++    pub(crate) const WALKS: u16 = 32;
++    pub(crate) const COUNTED_OR_MULTI: u16 = 64;
++    pub(crate) const SPLIT: u16 = 128;
++    pub(crate) const NO_BATCHING: u16 = 256;
++    pub(crate) const NAMES: [(u16, &str); 9] = [
++        (STORES, "buffer stores"),
++        (IMAGES, "image stores"),
++        (ROOT_UAVS, "root UAVs"),
++        (MEMORY, "reads by address"),
++        (STRUCTURES, "structures"),
++        (WALKS, "listed walks"),
++        (COUNTED_OR_MULTI, "counted or multi-command"),
++        (SPLIT, "split"),
++        (NO_BATCHING, "batching off"),
++    ];
++
++    pub(crate) fn words(bits: u16) -> String {
++        let named: Vec<&str> = NAMES.iter().filter(|(b, _)| bits & b != 0).map(|&(_, n)| n).collect();
++        if named.is_empty() { "no reason named".to_owned() } else { named.join(" + ") }
++    }
++}
++
++/// F7 (f7.62 immediate): the immediate draws since the last line, by (program slot, direct, why):
++/// the five with the most, and the total.
++pub(crate) fn immediate_line(
++    counts: &std::collections::BTreeMap<(u16, bool, u16), u64>,
++    guarded: u64,
++    name: impl Fn(usize) -> String,
++) -> String {
++    let total: u64 = counts.values().sum();
++    let mut top: Vec<(&(u16, bool, u16), &u64)> = counts.iter().collect();
++    top.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
++    top.truncate(5);
++    let top = if top.is_empty() {
++        "none".to_owned()
++    } else {
++        top.iter()
++            .map(|&(&(slot, direct, bits), &n)| {
++                format!("{} {} {} ({})", name(usize::from(slot)), if direct { "direct" } else { "indirect" }, n, why::words(bits))
++            })
++            .collect::<Vec<_>>()
++            .join(", ")
++    };
++    format!(
++        "mesh stand-in: immediate draws (f7.62): {total}, of which guarded and cleared as the batched ones {guarded}; \
++         most by program: {top} (since the last line)"
++    )
++}
++
+ /// F7 (f7.61 rest): `LARP_F7_MESH_CLEAR_REST`, read once (said by `crate::f7meshunwritten::on`).
+ pub(crate) fn clear_rest() -> bool {
+     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+@@ -352,9 +492,10 @@ mod tests {
+     fn f759_unwritten_programs_carry_the_marker() {
+         let hex = format!("0x{MARK:08X}u");
+         assert!(PRESET_SOURCE.contains(&hex));
+-        assert_eq!(CHECK_SOURCE.matches(&hex).count(), 4);
++        assert_eq!(CHECK_SOURCE.matches(&hex).count(), 5);
+         assert_eq!(PRESET_SOURCE.matches(&hex).count(), 2);
+         assert!(CHECK_SOURCE.contains(&format!("({}u + program) * 4u", RECORD_WORD)));
++        assert!(CHECK_SOURCE.contains(&format!("({}u + program) * 4u", LARGE_WORD)));
+         assert!(CHECK_SOURCE.contains(&format!("({PROGRAM_WORD}u + program) * 4u")));
+     }
+ 
+@@ -379,7 +520,7 @@ mod tests {
+         assert!(text.contains("of 25 live primitives checked"));
+         assert!(text.contains("p9 9, p3 2, p7 2"));
+         assert!(text.contains("no position 1, fused index 0"));
+-        assert_eq!(BYTES, (16 + 2 * 2048) * 4);
++        assert_eq!(BYTES, (16 + 3 * 2048) * 4);
+     }
+ 
+     #[test]
+@@ -403,4 +544,37 @@ mod tests {
+         assert_eq!(g.top_record, vec![(5, 6), (2, 1)]);
+         assert!(g.top.is_empty());
+     }
++
++    #[test]
++    fn f762_control_large_and_immediate_lines() {
++        let mut now = Words::zero();
++        now.0[4] = 120;
++        now.0[5] = 4096;
++        for (s, n) in [(1, 3), (2, 9), (3, 1), (4, 4), (5, 7), (6, 2)] {
++            now.0[LARGE_WORD + s] = n;
++        }
++        let g = gained(&Words::zero(), &now);
++        assert_eq!((g.marked, g.slots, g.large), (120, 4096, 26));
++        assert_eq!(g.top_large, vec![(2, 9), (5, 7), (4, 4), (1, 3), (6, 2)]);
++        let text = control_line(&g, |s| format!("p{s}"));
++        assert!(text.contains("120 of 4096 vertex slots"));
++        assert!(text.contains("half the screen: 26, most by program: p2 9, p5 7, p4 4, p1 3, p6 2"));
++        let mut im = std::collections::BTreeMap::new();
++        im.insert((3u16, true, why::STORES | why::ROOT_UAVS), 34u64);
++        im.insert((4u16, false, why::COUNTED_OR_MULTI), 37u64);
++        let text = immediate_line(&im, 71, |s| format!("p{s}"));
++        assert!(text.contains("immediate draws (f7.62): 71, of which guarded and cleared as the batched ones 71"));
++        assert!(text.contains("p4 indirect 37 (counted or multi-command), p3 direct 34 (buffer stores + root UAVs)"));
++        assert_eq!(why::words(0), "no reason named");
++    }
++
++    #[test]
++    fn f762_large_wants_all_corners_in_front_and_half_the_screen() {
++        let v = |x: f32, y: f32, w: f32| [x, y, 0.5, w];
++        assert!(large([v(-0.6, 0.0, 1.0), v(0.6, 0.0, 1.0), v(0.0, 0.1, 1.0)]));
++        assert!(!large([v(-0.4, 0.0, 1.0), v(0.4, 0.0, 1.0), v(0.0, 0.1, 1.0)]));
++        assert!(large([v(0.0, -2.0, 2.0), v(0.0, 2.0, 2.0), v(0.1, 0.0, 2.0)]));
++        assert!(!large([v(-5.0, 0.0, 1.0), v(5.0, 0.0, -1.0), v(0.0, 0.1, 1.0)]));
++        assert!(!large([v(-5.0, 0.0, 0.0), v(5.0, 0.0, 1.0), v(0.0, 0.1, 1.0)]));
++    }
+ }
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index 493e72a..cbf9b66 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -2321,6 +2321,111 @@ fn f7_mesh_order_for(value: Option<&str>) -> bool {
+     !matches!(value.map(|v| v.trim().to_ascii_lowercase()).as_deref(), Some("0" | "off" | "false" | "no"))
+ }
+ 
++/// F7 (f7.62 immediate): how many groups an immediate draw's emitter runs: a count, or the
++/// arguments its prep program wrote into the slot's indirect buffer (in INDIRECT_ARGUMENT).
++pub(crate) enum ImmediateGroups<'a> {
++    Direct(u32),
++    Indirect(&'a ID3D12Resource),
++}
++
++/// F7 (f7.62 immediate): what the guard needs of an immediate draw.
++pub(crate) struct ImmediateItem<'a> {
++    pub(crate) item: crate::f7meshunwritten::Item,
++    pub(crate) group_bytes: u32,
++    pub(crate) max_vertices: u32,
++    pub(crate) max_primitives: u32,
++    pub(crate) output_va: u64,
++    pub(crate) groups: ImmediateGroups<'a>,
++    pub(crate) label: &'a str,
++}
++
++impl ImmediateItem<'_> {
++    /// Whether the guard wraps it: on and made, a position to mark, groups that hold something.
++    pub(crate) fn guarded(&self, bufs: &Buffers) -> bool {
++        bufs.unwritten.is_some() && self.item.position.is_some() && self.max_vertices != 0 && self.max_primitives != 0
++    }
++
++    fn dispatch(&self, l: &ID3D12GraphicsCommandList, bufs: &Buffers) {
++        // SAFETY: an open list with our program bound; the indirect buffer in INDIRECT_ARGUMENT.
++        unsafe {
++            match self.groups {
++                ImmediateGroups::Direct(n) => l.Dispatch(n, 1, 1),
++                ImmediateGroups::Indirect(args) => l.ExecuteIndirect(&bufs.dispatch_sig, 1, args, INDIRECT_DISPATCH_OFFSET, None, 0),
++            }
++        }
++    }
++}
++
++/// F7 (f7.62 immediate): the preset of an immediate draw, as `flush_batch` does it for a batched
++/// one, with the counts taken to UNORDERED_ACCESS; the output must be in UNORDERED_ACCESS. A global
++/// UAV barrier follows (the marks before the emitter's writes). The caller binds the title's
++/// compute program again after it. False, and nothing recorded, when the draw is not guarded.
++pub(crate) fn immediate_preset(list: &crate::host::HostList, bufs: &Buffers, it: &ImmediateItem) -> bool {
++    let Some(u) = bufs.unwritten.as_ref().filter(|_| it.guarded(bufs)) else { return false };
++    let l = &list.list;
++    let before = list.mesh_emu_take_unwritten();
++    if before != D3D12_RESOURCE_STATE_UNORDERED_ACCESS {
++        transition(l, &u.counts, before, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
++    }
++    let (stride, offset) = it.item.position.unwrap_or((0, 0));
++    let rest = it.item.rest;
++    let consts: [u32; UNWRITTEN_PRESET_CONSTANTS as usize] = [
++        it.group_bytes,
++        offset,
++        stride,
++        it.max_vertices,
++        rest.vertex_base,
++        rest.vertex_dwords,
++        rest.prim_base,
++        rest.prim_dwords,
++        it.max_primitives,
++        u32::from(crate::f7meshunwritten::pure::clear_rest()),
++    ];
++    // SAFETY: an open list; our program, the slot's output in UNORDERED_ACCESS.
++    unsafe {
++        l.SetComputeRootSignature(&u.preset.0);
++        l.SetPipelineState(&u.preset.1);
++        l.SetComputeRoot32BitConstants(0, UNWRITTEN_PRESET_CONSTANTS, consts.as_ptr().cast(), 0);
++        l.SetComputeRootUnorderedAccessView(1, it.output_va);
++    }
++    note_dred(list, || format!("mesh_emu unwritten preset immediate out={:#x} {}", it.output_va, it.label));
++    it.dispatch(l, bufs);
++    uav_barrier_all(l);
++    true
++}
++
++/// F7 (f7.62 immediate): the check of an immediate draw after its emitter, as `flush_batch` does
++/// it, behind a global UAV barrier and before the output leaves UNORDERED_ACCESS. The caller binds
++/// what it needs again after it. Readings are taken at batches only.
++pub(crate) fn immediate_check(list: &crate::host::HostList, bufs: &Buffers, it: &ImmediateItem) {
++    let Some(u) = bufs.unwritten.as_ref().filter(|_| it.guarded(bufs)) else { return };
++    let l = &list.list;
++    uav_barrier_all(l);
++    let (stride, offset) = it.item.position.unwrap_or((0, 0));
++    let consts: [u32; UNWRITTEN_CHECK_CONSTANTS as usize] = [
++        it.group_bytes,
++        offset,
++        stride,
++        it.max_vertices,
++        it.max_primitives,
++        u32::from(it.item.program),
++        it.item.rest.prim_base,
++        it.item.rest.prim_dwords,
++        u32::from(crate::f7meshunwritten::pure::clear_rest()),
++    ];
++    // SAFETY: an open list; our program, the output and the counts in UNORDERED_ACCESS (the preset).
++    unsafe {
++        l.SetComputeRootSignature(&u.check.0);
++        l.SetPipelineState(&u.check.1);
++        l.SetComputeRoot32BitConstants(0, UNWRITTEN_CHECK_CONSTANTS, consts.as_ptr().cast(), 0);
++        l.SetComputeRootUnorderedAccessView(1, it.output_va);
++        l.SetComputeRootUnorderedAccessView(2, u.counts_va);
++    }
++    note_dred(list, || format!("mesh_emu unwritten check immediate out={:#x} {}", it.output_va, it.label));
++    it.dispatch(l, bufs);
++    uav_barrier_all(l);
++}
++
+ /// F7 (f7.59 order): batches of direct items opened with a global UAV barrier.
+ pub(crate) static F7_ORDER_DIRECT: AtomicU64 = AtomicU64::new(0);
+ 
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index a643679..1e34cfc 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -785,6 +785,32 @@ impl Plan {
+ }
+ 
+ impl Stage {
++    /// F7 (f7.62 immediate): why `mesh_batch_safe` is false, as `crate::f7meshunwritten::pure::why` bits.
++    fn mesh_batch_why(&self) -> u16 {
++        use crate::f7meshunwritten::pure::why;
++        let t = self.translated();
++        let mut bits = 0;
++        if t.stores {
++            bits |= why::STORES;
++        }
++        if t.stores_images {
++            bits |= why::IMAGES;
++        }
++        if !self.root_uavs.is_empty() {
++            bits |= why::ROOT_UAVS;
++        }
++        if self.plan.memory {
++            bits |= why::MEMORY;
++        }
++        if self.plan.structures || self.heap_structures {
++            bits |= why::STRUCTURES;
++        }
++        if self.walks_listed {
++            bits |= why::WALKS;
++        }
++        bits
++    }
++
+     fn mesh_batch_safe(&self) -> bool {
+         let t = self.translated();
+         !t.stores && !t.stores_images && self.root_uavs.is_empty()
+@@ -2057,6 +2083,8 @@ impl HostPipeline {
+                     prim_dwords: emu_meta.prim_dwords,
+                 },
+                 &ms_shader.hash,
++                // F7 (f7.62 immediate): why its draws would take the immediate path.
++                cs_stage.mesh_batch_why() | gfx_bound.iter().fold(0, |b, s| b | s.mesh_batch_why()),
+             );
+             return Some(HostPipeline {
+                 compute: false,
+-- 
+2.43.0
+
