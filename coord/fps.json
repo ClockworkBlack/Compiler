@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T10:45Z",
+ "updated": "2026-12-22T10:57Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -413,13 +413,14 @@
    "owner": "driver",
    "title": "The reflections' spatial filter and its sibling weighted by each sample's largest colour channel and held at 4 times one over the exposure, so a pure-colour sample counts no more than a white one, for the saturated dots; private workbench only",
    "evidence": [
+    "PMD50",
     "PMD49",
     "PMD48",
     "PMD47",
     "PMD46"
    ],
    "expect": "If the dots reach the two filters as runaway samples, a lone one dims to about one and a half times the brightest honest pixel and a patch of them to a held patch of its colour, from up to hundreds of times now; nothing honest that a log has shown changes (PMD48 (2)), and the matte surfaces look as on fix try 12. Wrong if the dots stay unchanged, which puts the runaway colour after the filters or in a colour input they do not read, or if the folder's start line refuses the files",
-   "updated": "2026-12-22T10:45Z",
+   "updated": "2026-12-22T10:57Z",
    "next": "built and ready for the next fix try, beside one runner setting if the runner says that is safe (the driver's plan). Use the build held at 0.2 (the driver, 09:34 UTC), which supersedes the hold at 49 of 09:39. Four files for the phone's own replacement folder, keeping their paths; not together with pace.refl-bound. Needs the view-class setting on, as in the 09:07 run; the runner's f7.62 translates both programs as the desk does. The reflections' temporal step stays out (PMD48 (4)); naming it as a colour-census point can ride on the same fix try. The start line should show the folder's usable and wide counts two higher than the 09:07 run's and one replaced line for each filter, with the size and digest given to the driver session. The first start rebuilds the warm manifest once: not a run to judge pace on. To go back, delete the four files. A hold four times lower is a few minutes to build if the dots dim but stay"
   },
   {
