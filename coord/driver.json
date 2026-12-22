@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T15:39Z",
+ "updated": "2026-12-22T18:02Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -832,11 +832,13 @@
     "MRD204",
     "MRL118",
     "MRO59",
-    "MRD210"
+    "MRD210",
+    "MRD376",
+    "MRD377"
    ],
    "expect": "A program-info line for 67e181d3a101bd72, or none, settles whether the title ever dispatches it: its pipeline was made (its container is among the saved programs) and nothing in the runner stops it, so most likely the title never runs it with global illumination and reflections on low, or it is too cheap to show (MRD201). If it never runs, the reflection rays' miss shading (06bb6e728c7c99bf, output at r1+104) samples cube maps nothing relights; the stand-in's reflection fill replaces that light. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
-   "next": "03:16 UTC 21 Dec: the runner has answered (nothing of its own stops the program; the census cannot read a cube face before a later build). The program is named for a program-info line in the stand-in entry asked of the mods session for the owner's present sitting, and in the colour session's draft; the fps session was asked which programs write those cube maps. 03:31 UTC: the fps session named the cube maps' writers (five gather programs, the prefilter programs, three relight programs); in the 11 stored runs none has a line but one call of the paraboloid relight program (MRD204). The stand-in run tests the consequence, not this cause; the writers are named for info lines only if that run leaves the reflection points high (MRO59).",
-   "updated": "2026-12-21T03:55Z"
+   "next": "22 Dec: the 15:12 UTC run of 21 Dec named the relight program and it printed no info line, like one other of 28 (MRD377 (1)); the runner: a draw into cube faces never prints, and on 21 Dec a compute dispatch not ready in 500 ms was dropped unseen; a host texture starts zeroed, so stale is possible and runaway values are not (MRD376 (7)). Runner f7.69 names every dropped program; its cube view line comes in f7.70. Behind speckle.final-gather",
+   "updated": "2026-12-22T18:02Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -2451,11 +2453,11 @@
   {
    "id": "speckle.refl-unwritten",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "confirmed",
    "owner": "runner",
    "order": 1,
    "title": "Runaway values reach the reflection history step by a way other than the filters; 34fb51b8a0312e82 writes them into the reflection picture before the filters",
-   "next": "Fix try 17 tests the copy-source fault; its new line names the source",
+   "next": "Settled by the 17:19 UTC run: the resolve 34fb51b8a0312e82 stores the gather's runaway specular light as the base under the filters' picture and under the history step's output (MRD375 (4), (7)). The fix try: speckle.fix-try-18",
    "evidence": [
     "MRD355",
     "MRL154",
@@ -2469,10 +2471,12 @@
     "MRD367",
     "MRD371",
     "MRL157",
-    "MRD372"
+    "MRD372",
+    "MRD375",
+    "MRL159"
    ],
    "expect": "A third writer for mirror-smooth tiles, about one in two; never-written places read anyway, about one in three",
-   "updated": "2026-12-22T14:49Z"
+   "updated": "2026-12-22T18:02Z"
   },
   {
    "id": "speckle.fix-try-14",
@@ -2554,19 +2558,73 @@
   {
    "id": "speckle.fix-try-17",
    "kind": "run",
-   "status": "ready",
+   "status": "failed",
    "owner": "owner",
    "order": 1,
    "title": "Fix try 17: the history is copied from the picture last written at its address (runner f7.68)",
-   "next": "Owner: install runner f7.68, put the new list in Download/F7, pick Fix try 17, Apply, save; run cool and unplugged, cooler on if to hand; send about 30 s of video and the session folder",
+   "next": "Ran 22 Dec, 17:19 UTC: blotches and dots still there; each of 57 views had one source, so the copy was right all along (MRD375). Fix try 18 follows",
    "evidence": [
     "MRD372",
     "MRL158",
     "MRD373",
-    "MRD374"
+    "MRD374",
+    "MRD375",
+    "MRL159"
    ],
    "expect": "The coloured dots and blotches go; reflections look normal, as nothing is cleared. Wrong if the copy already took the history step's own output as its source",
-   "updated": "2026-12-22T15:39Z"
+   "updated": "2026-12-22T18:02Z"
+  },
+  {
+   "id": "speckle.final-gather",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "any",
+   "order": 1,
+   "title": "The runaway colours are the final gathers' specular light: it comes from the probe light atlas, is already wrong at the first world frame, and nothing bounds it on its way into the lighting history",
+   "next": "The atlas view's kind and format ride on fix try 18 (the info line of 940c2635dc1312f4); the pace session reads the atlas's writers and mips; the first cause tested is the skipped irradiance cache gather (speckle.irradiance-gather)",
+   "evidence": [
+    "MRD375",
+    "MRD376",
+    "MRL159",
+    "MRO89"
+   ],
+   "expect": "The atlas holds the red-only light: either the title's own bytes where a skipped pass never wrote, or tiles and mips no pass writes on the phone. Wrong if the atlas is clean and the gather's output is not: then the gather's translation makes it, and the builds from the exe's own tree replace it",
+   "updated": "2026-12-22T18:02Z"
+  },
+  {
+   "id": "speckle.irradiance-gather",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "owner",
+   "order": 1,
+   "title": "Take out the leftover skip of the irradiance cache's gather b58eb3ca6ee46427 (LARP_SKIP_PIPELINES, set on 19 Dec): while it is skipped its readers get the title's own bytes at that address, not zeros. Settings only; it runs in its no-ray form today",
+   "next": "Part of fix try 18, with LARP_F7_COMPUTE_WAIT_MS=60000 as the guard against a pipeline that never finishes",
+   "evidence": [
+    "MRD141",
+    "MRD142",
+    "MRD375",
+    "MRD376",
+    "MRL160"
+   ],
+   "expect": "The gather's specular output r1+88 comes clean at the first world frame, about one chance in three; a stop of a few seconds when the world starts. Wrong if r1+88 stays as bad: then the skip is not the source and stays out only if nothing else gets worse",
+   "updated": "2026-12-22T18:02Z"
+  },
+  {
+   "id": "speckle.fix-try-18",
+   "kind": "run",
+   "status": "open",
+   "owner": "fps",
+   "order": 1,
+   "title": "Fix try 18: the lighting-history program refuses out-of-range specular and translucent light where it comes in (two files in Download/F7/shader-replace), and the irradiance cache's gather runs again; fix try 19 is the same with the skip kept. Runner f7.68 or f7.69, no new build",
+   "next": "The pace session rebuilds the gate at 16 times white or 256 raw; the mods session drafts both entries; both are checked here, then handed to the owner",
+   "evidence": [
+    "MRL159",
+    "MRL160",
+    "MRD377",
+    "MRO88"
+   ],
+   "expect": "The resolve's output r1+192 and the material passes' input r0+456 hold nothing over 256 from the first world frame; dots and blotches gone from reflections, hair gloss and shiny metal. Wrong if dots stay while those are clean, or reflections go dark broadly",
+   "updated": "2026-12-22T18:02Z"
   }
  ]
 }

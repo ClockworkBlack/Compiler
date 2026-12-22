@@ -396,6 +396,7 @@ projects:
       - "Newer is not lighter: issue 3157 (an RTX 5060 8 GB PC) shows 0.7.5 holding 1.2 to 1.35 GB more than 0.7.0; the F7 runner stays on Legacy v0.8.5 and backports single changes (staged MRD8, MRL7, 16 Dec 2026)."
       - "Release notes read on 21 Dec 2026 (staged MRD207): v0.7.2 (14 Dec) added the replacement side files .cbvs, .srvs, .tsrvs and .tuavs and a new translation format, and uses the translation for an incomplete replacement; v0.8.0 (19 Dec) lists a fix for Format 26 (R11G11B10_FLOAT) alias-pool artifacts, ray-query hit guards and headlight speckles; v0.8.1 (19 Dec, da4549a) is a launcher fix; a v0.9.0 candidate adds frame pacing."
       - "shaders/replace/0aa7934094794dbf.compute.hlsl at tag v0.8.1, read on 21 Dec 2026 (staged MRD214): a hand-written replacement of an animation-graph expression program that keeps its first 4,096 workspace words in group-shared memory, because under VKD3D-Proton's descriptor-heap path RADV can read stale values from the typed buffer between rounds; its header credits LarpCity #183 and vodka-rdna #51. Not in Vodka 0.7.0, so not in the F7 base's tree; the phone has it through its newer replacement folder."
+      - "Read on 22 Dec 2026 (staged MRD378): v0.9.0 (e71f45a, 22 Dec) fixes road speckles by explicit gradients in one road material (643a8c3), corrects the specular F0 curve in the material-mask replacement (02b49c4), ends a night glass flicker by an ordering fix (7de8424) and stops its shader optimiser hoisting or merging derivatives (1b022a5); nothing in it bounds over-bright probe light. Commit 613d1d9 (17 Dec, the Format 26 change of v0.8.0) is a budget and layout rule of the shared alias pool plus barriers around every alias copy."
     keywords: [vodka, LARP, clzero, Series S, mesh shaders]
     why: "The upstream of the runner the owner uses (Vodka Legacy): the F7 runner build fetches two of its commits (kit/xbox-series/runner)."
 
@@ -404,7 +405,7 @@ projects:
     forge: github
     repo: cgz12345/vodka-legacy
     tier: b
-    known: {release: v0.8.10, note: "The owner runs v0.8.5 (tag commit 2a724bba); the F7 runner build is that source plus kit/xbox-series/runner/patches. v0.8.8 (on Vodka 0.7.6) seen at 26ff3c3 on 16 Dec 2026; v0.8.9 (c09d212) and v0.8.10 (1302003, 20 Dec 2026), both on Vodka 0.8.1, read on 21 Dec 2026."}
+    known: {release: v0.8.11, note: "v0.8.11 (30f6f9e, 21 Dec 2026, on Vodka 0.8.1; stable ambient lighting on by default) read on 22 Dec 2026 (staged MRD378). The owner runs v0.8.5 (tag commit 2a724bba); the F7 runner build is that source plus kit/xbox-series/runner/patches. v0.8.8 (on Vodka 0.7.6) seen at 26ff3c3 on 16 Dec 2026; v0.8.9 (c09d212) and v0.8.10 (1302003, 20 Dec 2026), both on Vodka 0.8.1, read on 21 Dec 2026."}
     learned:
       - "Its source is made, not stored: tools/prepare-vodka070-full.py merges skuza-oss/vodka 8c65543e and ad61e457 into tree 42ed93a2 at the v0.8.5 tag; its release workflows build with cargo build --locked --release -p larp on windows-2025 (staged WLD67, 16 Dec 2026)."
       - "Memory switches read in 0.8.5 on 16 Dec 2026 (staged WLD108, WLD109, WLD117): the alias pool's tiled layout is off under Wine (poolheap.rs); LARP_WINE_NO_SPARSE makes geometry buffers whole; LARP_MESH_EMU_MB, LARP_UPLOAD_HEAP_RETAIN, LARP_ARENA_KEEP. v0.8.7 adds LARP_STREAM_TOTAL_CAP (off by default)."
