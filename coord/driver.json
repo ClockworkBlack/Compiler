@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T18:24Z",
+ "updated": "2026-12-22T18:25Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -837,8 +837,8 @@
     "MRD377"
    ],
    "expect": "A program-info line for 67e181d3a101bd72, or none, settles whether the title ever dispatches it: its pipeline was made (its container is among the saved programs) and nothing in the runner stops it, so most likely the title never runs it with global illumination and reflections on low, or it is too cheap to show (MRD201). If it never runs, the reflection rays' miss shading (06bb6e728c7c99bf, output at r1+104) samples cube maps nothing relights; the stand-in's reflection fill replaces that light. Wrong if the info line shows the program dispatched, or the miss shading's output is clean",
-   "next": "22 Dec, 18:24 UTC: the owner asked, through the pace session, for the value ranges and last writer of the three cube maps the probes' miss shading samples. The census on f7.68 reads only plain 2D views, so fix try 18 gives their kind, size, format and flags by the info line of b48d48f8304e5bd3, and their light after the inject pass by the atlas's level 0; the runner is asked for cube-face looks at a named point in f7.70. Behind speckle.atlas-levels",
-   "updated": "2026-12-22T18:24Z"
+   "next": "22 Dec, 18:24 UTC: the owner asked, through the pace session, for the value ranges and last writer of the three cube maps the probes' miss shading samples. The census on f7.68 reads only plain 2D views, so fix try 18 gives their kind, size, format and flags by the info line of b48d48f8304e5bd3, and their light after the inject pass by the atlas's level 0; the runner confirms f7.68 skips every view that is not plain 2D and plans cube-face looks at named places in f7.70, each face counted as one texture. Behind speckle.atlas-levels",
+   "updated": "2026-12-22T18:25Z"
   },
   {
    "id": "speckle.gather-replace",
@@ -2636,14 +2636,14 @@
    "owner": "runner",
    "order": 1,
    "title": "The probe light atlas's mip levels 1 to 3 never reach the gathers' view on the phone: a writer placed at a level's own address is not copied, and the level keeps the bytes of the texture that had its memory before. Runner f7.70: LARP_F7_ALIAS_LEVELS=placed fills each level from the texture placed there, LARP_F7_PLACED_CLEAR=1 clears a placed piece when it is taken",
-   "next": "The runner builds f7.70 (about 2 to 3 hours and a build). Fix try 18's log tells which half acts; then f7.70 is checked here and goes to the owner as the next fix try, with the gate left in",
+   "next": "The runner is writing f7.70 and builds it once the owner gives it the word (the owner stopped f7.69). Fix try 18's log tells which half acts; then f7.70 is checked here and goes to the owner as the next fix try, with the gate left in. Planned in the same build, log only: census looks at a level of a view (a place with @N) and at cube faces, each line naming its source",
    "evidence": [
     "MRD380",
     "MRL161",
     "MRO90"
    ],
    "expect": "The gather's specular output r1+88 clean from the first world frame, about two chances in three. Wrong if the atlas's level 0 is itself bad, or if r1+88 stays bad with every level filled and cleared",
-   "updated": "2026-12-22T18:20Z"
+   "updated": "2026-12-22T18:25Z"
   }
  ]
 }
