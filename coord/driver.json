@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T14:49Z",
+ "updated": "2026-12-22T15:11Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2558,13 +2558,14 @@
    "owner": "runner",
    "order": 1,
    "title": "Fix try 17: the history is copied from the picture last written at its address (runner f7.68)",
-   "next": "Runner publishes f7.68; driver checks it and the run list, then hands both to the owner",
+   "next": "Runner f7.68 builds (run 225); driver checks the release and the list, then hands both to the owner. Fallback held: the gated history step (fix try 18)",
    "evidence": [
     "MRD372",
-    "MRL158"
+    "MRL158",
+    "MRD373"
    ],
    "expect": "The coloured dots and blotches go; reflections look normal, as nothing is cleared. Wrong if the copy already took the history step's own output as its source",
-   "updated": "2026-12-22T14:49Z"
+   "updated": "2026-12-22T15:11Z"
   }
  ]
 }
