@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-21T23:15Z",
+ "updated": "2026-12-22T08:35Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -370,15 +370,28 @@
   {
    "id": "pace.wb-neutral",
    "kind": "fix",
-   "status": "ready",
+   "status": "out",
    "owner": "driver",
    "title": "A stand-in for the colour-grading bake with its white balance off (the title's own off switch held on), the fallback for the moving colour cast; private workbench only",
    "evidence": [
     "PMD44"
    ],
    "expect": "If the cast comes from the grade's white balance, the session with the stand-in shows no moving cast and a steadier, more neutral picture, with the art's warm and cool grading gone too; the bake's time falls a little (desk: 15 % fewer instructions). Wrong if the cast stays as it was (it then comes from lighting or reflections, not the grade), or if the folder's start line refuses the file",
-   "updated": "2026-12-21T23:15Z",
-   "next": "held for the driver. Order (driver, 23:05 UTC): fix try 11 first, which carries no cap on the reflection filters; if the cast still moves, the runner's build that copies constant and parameter buffers at record time (fix try 12) or this stand-in, a compromise as the art's warm and cool grade goes; if the cast goes with it, the white balance is proven to carry it. Two files to add to the phone's own replacement folder, keeping their paths (the folder has no file for this program, so nothing is overwritten); to go back, delete them. A changed folder rebuilds the warm manifest once, so the first start is slow and not a pace run. The log should show the folder's usable and wide counts one higher than now and a replaced line for the bake. If the look is too flat, a gentler variant would keep the art's temperature and drop only the texture-driven part, which needs that texture's writer found first. 23:05 UTC, the runner: the translation's layout holds for f7.59 (nothing in translation or replacement changed). A replaced program runs without its store guard, so keep the stand-in out of any try that guards or traces the bake, fix try 11 included; if a later try wants both, the guard can be built into the stand-in from that try's exact entry"
+   "updated": "2026-12-22T08:35Z",
+   "next": "held for the driver. Order (driver, 23:05 UTC): fix try 11 first, which carries no cap on the reflection filters; if the cast still moves, the runner's build that copies constant and parameter buffers at record time (fix try 12) or this stand-in, a compromise as the art's warm and cool grade goes; if the cast goes with it, the white balance is proven to carry it. Two files to add to the phone's own replacement folder, keeping their paths (the folder has no file for this program, so nothing is overwritten); to go back, delete them. A changed folder rebuilds the warm manifest once, so the first start is slow and not a pace run. The log should show the folder's usable and wide counts one higher than now and a replaced line for the bake. If the look is too flat, a gentler variant would keep the art's temperature and drop only the texture-driven part, which needs that texture's writer found first. 23:05 UTC, the runner: the translation's layout holds for f7.59 (nothing in translation or replacement changed). A replaced program runs without its store guard, so keep the stand-in out of any try that guards or traces the bake, fix try 11 included; if a later try wants both, the guard can be built into the stand-in from that try's exact entry. 22 Dec 08:13 UTC, the driver, from fix try 11's run (07:59 UTC): the white balance is on and steady (its temperature drifts smoothly by about 150 K over 100 s, a small steady tint) and the sky keeps its colour while paper, hair and shirt change, so the tint is not made in the grading: out, not needed. The files stay in the private workbench"
+  },
+  {
+   "id": "pace.turn-taking",
+   "kind": "learn",
+   "status": "open",
+   "owner": "runner",
+   "title": "Why the CPU waits for the GPU every frame: in fix try 11's world the main thread and the GPU take turns (frame 330 ms, main thread 173, GPU 116, the runner's wait for the GPU 108 to 120 ms a frame)",
+   "evidence": [
+    "PMD45"
+   ],
+   "expect": "The runner's by-reason count of its waits for the GPU names one reason for most of the 110 ms (most likely title memory read or a wait for a memory value, as the title reads GPU results each frame) [inferred]. If that wait can move a frame later or run under the next frame's CPU work, the world goes from about 3.0 to about 4.5 frames a second at the same clocks. Wrong if the waits spread over many reasons with none above a third",
+   "updated": "2026-12-22T08:35Z",
+   "next": "runner: an info-level copy of the by-reason wait line (debug today, once per frame-rate line) on the next fix try, as fix try 11 carried program-info lines; no run of its own. Then the reason decides the build"
   }
  ]
 }
