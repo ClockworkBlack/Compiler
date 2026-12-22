@@ -849,3 +849,15 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 
 **Checked here.** It type-checks for Windows; the switch's parse and the census rule have tests.
 
+
+## Patch 0137: a placed view's levels from their own writers (f7.70)
+
+**Why.** The final light gathers sample the probes' light atlas through a view the title places in another format over the texture the probes write, with several levels blended [F7, from the title's views]. The runner fills such a view by copying every level from that one texture [doc]. In the 22 Dec 17:19 UTC run every copy source line named the first level's writers only; the program that writes the smaller levels was never named, and no view of those sizes appeared [F7]. If the title writes each smaller level through a texture of its own placed at that level's address, the host's copy never sees those writes, and the source's own levels keep what its heap piece held before: a texture the title places gets a piece of a heap that stays, which holds the previous texture's bytes [doc]. Bytes of an 8-bit colour texture with full alpha read as packed float colour give blue at 57,344 and red up to 63,488, the values the census found [F7, decoded at the desk].
+
+**What it does (runner only, no warm-up).**
+- `LARP_F7_ALIAS_LEVELS=placed` (off unless set): each level past the first of such a view is copied from the texture the host writes at that level's own address in the title's layout (that level's size and texel width; the one written last), where there is one; otherwise from the source's level, as before.
+- `LARP_F7_ALIAS_LEVELS=placed,zero`: in addition, a level with no writer of its own reads zero instead of the source's level, so an earlier texture's bytes can never show.
+- Once a view (the first 48), with or without the switch: a line `alias levels (f7.70)` gives each level's address, the textures the host writes there and the writer taken.
+
+**Checked here.** It type-checks for Windows; the switch's parse has a test.
+

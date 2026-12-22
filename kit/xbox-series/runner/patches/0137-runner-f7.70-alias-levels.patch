@@ -1,0 +1,321 @@
+From 605ba46362328a3b099dec6eee76ed462984a337 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 18:28:55 +0000
+Subject: [PATCH] runner f7.70: a placed view's levels from their own writers
+ (LARP_F7_ALIAS_LEVELS=placed[,zero]); a line of each level's address and
+ writer (F7)
+
+- A view the title places in another format over a texture the host writes is
+  filled by a copy of every level from that texture; a level the title writes
+  through a texture of its own at that level's address never reached it, and
+  the source's own level then held what the heap piece held before.
+- LARP_F7_ALIAS_LEVELS=placed: each level past the first is copied from the
+  texture the host writes at that level's address in the title's layout (that
+  level's size and texel width, the one written last), else from the source.
+- LARP_F7_ALIAS_LEVELS=placed,zero: a level with no writer of its own reads
+  zero instead of the source's level.
+- Once a view (first 48): every level's address, the textures there and the
+  writer taken. Runtime only.
+---
+ crates/larp-gpu/src/host.rs     |   2 +-
+ crates/larp-gpu/src/resource.rs | 100 +++++++++++++++++++++++
+ crates/larp-gpu/src/texture.rs  | 138 +++++++++++++++++++++++++++++++-
+ 3 files changed, 236 insertions(+), 4 deletions(-)
+
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 527874a..79b4b3d 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -13462,7 +13462,7 @@ impl HostList {
+         let write = wanted & WRITE_STATES != 0;
+         self.note_gpu_commands(|| !write);
+         // F7 (f7.68, `LARP_F7_ALIAS_SOURCE=written`): the order of the host's writes.
+-        if write && crate::resource::alias_by_written() {
++        if write && (crate::resource::alias_by_written() || crate::resource::alias_levels()) {
+             crate::resource::note_written(resource);
+         }
+         let legal = legal_for(copy.flags(), wanted);
+diff --git a/crates/larp-gpu/src/resource.rs b/crates/larp-gpu/src/resource.rs
+index e049e0b..7169153 100644
+--- a/crates/larp-gpu/src/resource.rs
++++ b/crates/larp-gpu/src/resource.rs
+@@ -1501,6 +1501,106 @@ pub(crate) fn targets_at_brief(address: u64, this: This) -> Vec<(u32, bool)> {
+         .collect()
+ }
+ 
++/// F7 (f7.70, `LARP_F7_ALIAS_LEVELS=placed`): whether each level of a view placed in another
++/// format is filled from the texture the host writes at that level's own address.
++pub(crate) fn alias_levels() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = alias_levels_parse(std::env::var("LARP_F7_ALIAS_LEVELS").ok().as_deref()).0;
++        if on {
++            tracing::info!(
++                "alias copies (LARP_F7_ALIAS_LEVELS=placed, f7.70): a level past the first of a view placed in another \
++                 format is copied from the texture the host writes at that level's own address in the title's layout (of \
++                 that level's size and texel width, the one written last), where there is one; else from the source's \
++                 level as before"
++            );
++        }
++        on
++    })
++}
++
++/// F7 (f7.70): `LARP_F7_ALIAS_LEVELS`: `placed` (each level from its own writer), `placed,zero`
++/// (and a level with none reads zero, not the source's level): (placed, zero).
++pub(crate) fn alias_levels_parse(raw: Option<&str>) -> (bool, bool) {
++    let parts: Vec<String> = raw.unwrap_or("").split(',').map(|p| p.trim().to_ascii_lowercase()).collect();
++    let placed = parts.iter().any(|p| p == "placed");
++    (placed, placed && parts.iter().any(|p| p == "zero"))
++}
++
++/// F7 (f7.70): `LARP_F7_ALIAS_LEVELS=placed,zero`: a level past the first with no writer of its
++/// own reads zero (the source's own level may never have been written: a reused heap piece).
++pub(crate) fn alias_levels_zero() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = alias_levels_parse(std::env::var("LARP_F7_ALIAS_LEVELS").ok().as_deref()).1;
++        if on {
++            tracing::info!(
++                "alias copies (LARP_F7_ALIAS_LEVELS=placed,zero, f7.70): a level past the first of a view placed in \
++                 another format that has no writer of its own reads zero, not the source's level (whose memory may \
++                 hold an earlier texture's bytes)"
++            );
++        }
++        on
++    })
++}
++
++#[cfg(test)]
++#[test]
++fn f770_alias_levels_parse() {
++    assert_eq!(alias_levels_parse(Some("placed")), (true, false));
++    assert_eq!(alias_levels_parse(Some(" Placed , zero ")), (true, true));
++    assert_eq!(alias_levels_parse(Some("zero")), (false, false));
++    assert_eq!(alias_levels_parse(None), (false, false));
++}
++
++/// F7 (f7.70): the title address of each level of a placed view's texture `this` (one layer, two
++/// or more levels), from the title's layout; empty otherwise.
++pub(crate) fn level_addresses(this: This) -> Vec<u64> {
++    let r = resource(this);
++    let d = &r.desc;
++    if d.dimension == BUFFER || d.mip_levels < 2 || d.depth_or_array_size != 1 || d.sample_count > 1 {
++        return Vec::new();
++    }
++    let Some(t) = texture_layout(d) else { return Vec::new() };
++    let Some(plane) = t.planes.first() else { return Vec::new() };
++    let base = r.data() as u64 + plane.offset;
++    (0..u32::from(d.mip_levels))
++        .map_while(|m| plane.layout.offset(m, 0, 0, 0).ok().map(|o| base + o))
++        .collect()
++}
++
++/// F7 (f7.70): the texture the host writes at `address` that can stand for level `level` of the
++/// placed view `this` (one level's size, one layer, the view's texel width; the one written
++/// last, else the one made there last), and every texture there for the line.
++pub(crate) fn level_source(this: This, level: u32, address: u64) -> (Option<This>, Vec<(u32, u64, u32, bool)>) {
++    let read = &resource(this).desc;
++    let (w, h) = ((read.width >> level).max(1), (read.height >> level).max(1));
++    let all = ALL_TARGETS_AT.lock().unwrap_or_else(|e| e.into_inner());
++    let written = LAST_WRITTEN.lock().unwrap_or_else(|e| e.into_inner());
++    let seq = |t: usize| written.as_ref().and_then(|m| m.get(&t).copied()).unwrap_or(0);
++    let there: Vec<usize> = all.get(&address).cloned().unwrap_or_default();
++    let fits = |t: usize| {
++        let d = &resource(t as This).desc;
++        one_texture(d)
++            && d.dimension == read.dimension
++            && d.width == w
++            && d.height == h
++            && d.depth_or_array_size == 1
++            && d.flags & 0x2 == 0
++            && element(d.format).is_some_and(|e| e.1 == 1 && Some(e) == element(read.format))
++    };
++    let brief = there
++        .iter()
++        .map(|&t| {
++            let d = &resource(t as This).desc;
++            (d.format, d.width, d.height, fits(t))
++        })
++        .collect();
++    // The last of the list is the one made last: a tie of sequences keeps it.
++    let best = there.iter().copied().filter(|&t| fits(t)).max_by_key(|&t| seq(t)).map(|t| t as This);
++    (best, brief)
++}
++
+ /// For `this`, a texture made for a view the title placed in memory
+ /// ([`texture_at`]): the title texture the host writes that lies in the
+ /// same memory, if there is one of the same size, levels and layers with
+diff --git a/crates/larp-gpu/src/texture.rs b/crates/larp-gpu/src/texture.rs
+index 1204984..097385b 100644
+--- a/crates/larp-gpu/src/texture.rs
++++ b/crates/larp-gpu/src/texture.rs
+@@ -203,6 +203,108 @@ fn source_said(placed: This, source: This) -> bool {
+     changed
+ }
+ 
++/// F7 (f7.70): levels set to zero (`LARP_F7_ALIAS_LEVELS=placed,zero`).
++static ALIAS_LEVEL_ZEROS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++/// F7 (f7.70): the bytes of one part's rows in the copy's buffer.
++fn part_bytes(row: &D3D12_PLACED_SUBRESOURCE_FOOTPRINT) -> u64 {
++    let f = row.Footprint;
++    u64::from(f.RowPitch) * u64::from(f.Height) * u64::from(f.Depth.max(1))
++}
++/// F7 (f7.70): the most bytes of zeros kept for the copies.
++const ZEROS_MOST: u64 = 16 << 20;
++/// F7 (f7.70): an upload buffer of zeros at least `bytes` long (kept for the run; a larger one
++/// is made when needed, the smaller ones kept, as lists in flight may read them).
++fn zeros(host: &crate::host::Host, bytes: u64) -> Option<ID3D12Resource> {
++    static KEPT: Mutex<Vec<(ID3D12Resource, u64)>> = Mutex::new(Vec::new());
++    if bytes == 0 || bytes > ZEROS_MOST {
++        return None;
++    }
++    let mut kept = KEPT.lock().unwrap_or_else(|e| e.into_inner());
++    if let Some((b, _)) = kept.last().filter(|(_, n)| *n >= bytes) {
++        return Some(b.clone());
++    }
++    let size = bytes.next_power_of_two().max(64 << 10);
++    let (buffer, data) = host.upload_buffer(crate::hostmem::Pool::Upload, size)?;
++    // SAFETY: a mapped upload buffer of `size` bytes, not yet used by any list.
++    unsafe { std::ptr::write_bytes(data, 0, size as usize) };
++    crate::host::name(&buffer, || format!("alias level zeros {size:#x}"));
++    kept.push((buffer.clone(), size));
++    Some(buffer)
++}
++
++/// F7 (f7.70): levels copied from their own writer ([`level_writers`]).
++static ALIAS_LEVEL_COPIES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++/// F7 (f7.70): each placed view's levels' title addresses, and the views said.
++static LEVELS: Mutex<Option<(HashMap<usize, Arc<Vec<u64>>>, usize)>> = Mutex::new(None);
++const LEVELS_SAID: usize = 48;
++
++/// F7 (f7.70): for each part of `placed`'s copy plan (a view of one layer and several levels),
++/// the texture the host writes at that level's own address when `LARP_F7_ALIAS_LEVELS=placed`
++/// takes it (none for the first level, and none without the switch). Once a view, for the first
++/// 48, a line gives every level's address and what the host writes there.
++fn level_writers(placed: This, source: This, plan: &AliasPlan) -> Vec<Option<This>> {
++    let AliasPlan::Through(through) = plan else { return Vec::new() };
++    let (addresses, say) = {
++        let mut g = LEVELS.lock().unwrap_or_else(|e| e.into_inner());
++        let (map, said) = g.get_or_insert_with(|| (HashMap::new(), 0));
++        match map.get(&(placed as usize)) {
++            Some(a) => (a.clone(), false),
++            None => {
++                let a = Arc::new(crate::resource::level_addresses(placed));
++                map.insert(placed as usize, a.clone());
++                let say = !a.is_empty() && *said < LEVELS_SAID;
++                if say {
++                    *said += 1;
++                }
++                (a, say)
++            }
++        }
++    };
++    if addresses.len() < 2 || addresses.len() != through.parts.len() {
++        return Vec::new();
++    }
++    let on = crate::resource::alias_levels();
++    let mut out = vec![None; addresses.len()];
++    let mut text = Vec::new();
++    for (level, &at) in addresses.iter().enumerate().skip(1) {
++        let (best, there) = crate::resource::level_source(placed, level as u32, at);
++        if on {
++            out[level] = best;
++        }
++        if say {
++            let there: Vec<String> = there
++                .iter()
++                .map(|(f, w, h, fits)| format!("f{f} {w}x{h}{}", if *fits { "" } else { " (other shape)" }))
++                .collect();
++            let by = best.map_or_else(
++                || "none of its size: from the source's own level".to_owned(),
++                |b| format!(
++                    "its writer last written by {}",
++                    crate::f7census::last_writer(b as usize).unwrap_or_else(|| "a program the census has not seen".to_owned())
++                ),
++            );
++            text.push(format!("level {level} at {at:#x}: there [{}]; {by}", there.join(", ")));
++        }
++    }
++    if say {
++        let (vf, vw, vh, _) = crate::resource::texture_brief(placed);
++        let (sf, _, _, _) = crate::resource::texture_brief(source);
++        tracing::info!(
++            "alias levels (f7.70): the view placed at {:#x} (format {vf}, {vw}x{vh}, {} levels) is copied into from a \
++             texture of format {sf} (last written by {}); {}; {} (copies from a level's own writer so far: {}, levels \
++             zeroed: {})",
++            addresses[0],
++            addresses.len(),
++            crate::f7census::last_writer(source as usize).unwrap_or_else(|| "a program the census has not seen".to_owned()),
++            text.join("; "),
++            if on { "LARP_F7_ALIAS_LEVELS=placed copies each level from its own writer where there is one" } else { "LARP_F7_ALIAS_LEVELS is off: every level from the source" },
++            ALIAS_LEVEL_COPIES.load(Ordering::Relaxed),
++            ALIAS_LEVEL_ZEROS.load(Ordering::Relaxed)
++        );
++    }
++    out
++}
++
+ /// The copy plans of [`alias`], by the placed view's texture.
+ static THROUGH: Mutex<Option<HashMap<usize, Arc<AliasPlan>>>> = Mutex::new(None);
+ 
+@@ -333,6 +435,12 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
+     };
+     // F7 (f7.68): a change of a view's source said, and copied anew from the new one.
+     let changed = source_said(placed, source);
++    // F7 (f7.70): each level past the first: the texture the host writes at that level's own
++    // address (said once a view; with `LARP_F7_ALIAS_LEVELS=placed`, copied from).
++    let level_from = level_writers(placed, source, &plan);
++    let written_levels = level_from.iter().flatten().fold(false, |any, &w| {
++        crate::resource::host_side(w).is_some_and(|(copy, _)| list.uses(w, &copy, COPY_SOURCE)) || any
++    });
+     let first = list.first_use(placed as usize);
+     // Copied at the list's first use of the view and again after a write
+     // of the source in the list (its last use is then another than this
+@@ -341,7 +449,7 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
+     // (`crate::barriers`); the view's own texture is one the title does
+     // not track, in the common layout, which holds the copy's write.
+     let written = crate::resource::host_side(source).is_some_and(|(copy, _)| list.uses(source, &copy, COPY_SOURCE));
+-    if !first && !written && !rebuilt && !changed {
++    if !first && !written && !rebuilt && !changed && !written_levels {
+         return true;
+     }
+     crate::list::uses(list, placed, COPY_DEST);
+@@ -424,8 +532,32 @@ pub(crate) fn alias(list: &HostList, placed: This, source: This) -> bool {
+         list.list
+             .ResourceBarrier(&[crate::host::transition(&through.buffer, common, written)]);
+         for (index, (of_written, _)) in through.parts.iter().enumerate() {
+-            list.list
+-                .CopyTextureRegion(&rows(of_written), 0, 0, 0, &part(from, index), None);
++            // F7 (f7.70): a level's own writer, where `LARP_F7_ALIAS_LEVELS=placed` found one of
++            // that level's size: its first level, under its own format, into that level's rows.
++            let own = level_from
++                .get(index)
++                .copied()
++                .flatten()
++                .and_then(crate::resource::host_resource)
++                .filter(|t| {
++                    let d = t.GetDesc();
++                    d.Width == u64::from(of_written.Footprint.Width) && d.Height == of_written.Footprint.Height
++                });
++            let zero = (index > 0 && own.is_none() && level_from.len() > 1 && crate::resource::alias_levels_zero())
++                .then(|| zeros(host, part_bytes(of_written)))
++                .flatten();
++            if let Some(own) = own {
++                let mut fp = *of_written;
++                fp.Footprint.Format = own.GetDesc().Format;
++                list.list.CopyTextureRegion(&rows(&fp), 0, 0, 0, &part(own, 0), None);
++                ALIAS_LEVEL_COPIES.fetch_add(1, Ordering::Relaxed);
++            } else if let Some(zero) = zero {
++                list.list.CopyBufferRegion(&through.buffer, of_written.Offset, &zero, 0, part_bytes(of_written));
++                ALIAS_LEVEL_ZEROS.fetch_add(1, Ordering::Relaxed);
++            } else {
++                list.list
++                    .CopyTextureRegion(&rows(of_written), 0, 0, 0, &part(from, index), None);
++            }
+         }
+         list.list
+             .ResourceBarrier(&[crate::host::transition(&through.buffer, written, read)]);
+-- 
+2.43.0
+
