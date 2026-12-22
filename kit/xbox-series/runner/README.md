@@ -759,3 +759,17 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **Checked here.** It type-checks for Windows; the large test, the control counts and both new lines have tests, and the CI compiles both guard programs again.
 
 **Build.** Workflow run 51011801936 (run 209, 22 Dec 2026) published `f7-runner-vodka-legacy-0.8.5-f7.62-run209`: `vodka-legacy.exe`, 32,274,432 bytes, SHA-256 `c59427b29f212d6eeaaff8055148dc8650897ba8fcb185d0f0178c051a20ba92`, build id `v0.8.5-vodka-f7.62`; the `f759_` to `f762_` tests passed on Windows. f7.60 (run 203) and f7.61 (run 207) built and passed their tests, but their prereleases were refused (HTTP 403) because the next push changed the workflow file while they ran; f7.62 holds both.
+
+## Patch 0130: view heap slots hold the copy they show; shadow maps counted apart (f7.63)
+
+**Why.** Fix try 12 ran on f7.62 (22 Dec, 09:07 UTC). At 260 s the device was lost on a GPU read at an address in no live buffer, a translation fault. It matches the fault of 21 Dec 15:17 UTC, which came with other memory settings [F7]. The oldest unfinished submission of both runs holds the one program on file that reads title memory by address [F7]. The guard's control showed its marks landing, and all immediate draws were guarded [F7]. The program's reads by address go through a directory of 64 KiB pages to a numbered copy, and through that number's view in a run of slots in each view heap [doc]. When a copy's number was given back, its copy was let go at once. A view heap's run is made again only when a list on that heap next readies such a program [doc]. So a list recorded before the number went to another copy could, when it ran, find the new copy's entry in the directory but read through the old view, at the new copy's offset, into a buffer that may already have been freed [inferred]. That would be a GPU page fault in no live buffer, as both runs show. This is a likely cause, not a proven one.
+
+**What it does (runner only, no translation change, so no warm-up).**
+- `LARP_F7_MEMORY_HOLD` (on unless `0`/`off`/`false`/`no`): each view heap slot keeps the copy it shows until the slot shows another. A number given back lets its copy go only after every submission running then has finished. An old view then reads bytes that still exist: at worst wrong bytes, never a freed buffer.
+- A line (info) counts the view heap slots that went from one copy's view straight to another's: each was a window for the fault above.
+- The mesh stand-in's large-primitive count is split. Pipelines with a colour target (camera views) are counted by program. Depth-only pipelines (shadow maps, where large primitives are normal) go into one total.
+- `LARP_F7_COLOUR_CENSUS_AT` also takes a program's 16-digit hash.
+
+**Cost.** Copies a view heap slot shows stay until the slot is made again, and given-back copies until the work then on the card has finished: a little more memory held for a few frames.
+
+**Checked here.** It type-checks for Windows; the switch, the depth-only count and the census hash match have tests.

@@ -1,0 +1,404 @@
+From 94675eed192cde54be94c25b3e163d2d90d2fe46 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 09:25:16 +0000
+Subject: [PATCH] runner f7.63: view heap slots hold the copy they show
+ (LARP_F7_MEMORY_HOLD); census by hash; large primitives by camera and
+ depth-only passes
+
+---
+ crates/larp-gpu/src/f7census.rs             |  9 ++-
+ crates/larp-gpu/src/f7census/pure.rs        | 19 +++++
+ crates/larp-gpu/src/f7meshunwritten.rs      | 15 +++-
+ crates/larp-gpu/src/f7meshunwritten/pure.rs | 32 +++++++-
+ crates/larp-gpu/src/memory.rs               | 84 ++++++++++++++++++++-
+ crates/larp-gpu/src/mesh_emu.rs             |  4 +-
+ crates/larp-gpu/src/pipeline/host.rs        |  2 +
+ crates/larp-gpu/src/pipeline/manifest.rs    |  1 +
+ 8 files changed, 154 insertions(+), 12 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7census.rs b/crates/larp-gpu/src/f7census.rs
+index 9f80e41..495c946 100644
+--- a/crates/larp-gpu/src/f7census.rs
++++ b/crates/larp-gpu/src/f7census.rs
+@@ -204,7 +204,14 @@ fn known(stage: &crate::pipeline::host::Stage, compute: bool) -> Option<(u64, Kn
+     let prefix: &[u8] = if compute { b"CS_" } else { b"PS_" };
+     let container = stage.shader.container();
+     let names = pure::f719_names(container, prefix);
+-    let point = pure::f719_point_of(compute, &names, asked().at.as_deref());
++    // F7 (f7.63): a part of `LARP_F7_COLOUR_CENSUS_AT` that is the program's 16-digit hash names it,
++    // before any point its name would give it.
++    let at = asked().at.as_deref();
++    let point = if pure::f763_at_names_hash(at, hash) {
++        Some(F719Point::Named)
++    } else {
++        pure::f719_point_of(compute, &names, at)
++    };
+     let inputs = pure::f719_spatial_inputs(compute, &names);
+     let label = format!("{} {hash:016x}", names.first().copied().unwrap_or("(no name)"));
+     let k = Known { point, inputs, label };
+diff --git a/crates/larp-gpu/src/f7census/pure.rs b/crates/larp-gpu/src/f7census/pure.rs
+index 42a8cb0..9feb92e 100644
+--- a/crates/larp-gpu/src/f7census/pure.rs
++++ b/crates/larp-gpu/src/f7census/pure.rs
+@@ -179,6 +179,13 @@ pub(crate) fn f719_parse_at(value: Option<&str>) -> Result<Option<String>, Strin
+     Ok(Some(parts.join(",")))
+ }
+ 
++/// F7 (f7.63): whether one of `at`'s parts (joined by `,`) is the program's hash, as the layer
++/// prints it (16 hex digits, any case).
++pub(crate) fn f763_at_names_hash(at: Option<&str>, hash: u64) -> bool {
++    let want = format!("{hash:016x}");
++    at.is_some_and(|at| at.split(',').any(|part| part.len() == 16 && part.eq_ignore_ascii_case(&want)))
++}
++
+ /// F7 (f7.45): whether a name holds any of `at`'s parts (joined by `,`).
+ pub(crate) fn f719_named(name: &str, at: &str) -> bool {
+     at.split(',').any(|part| has(name, part))
+@@ -888,6 +895,18 @@ impl F719Budget {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn f763_census_at_names_a_program_by_its_hash() {
++        let h = 0x0123_4567_89ab_cdefu64;
++        assert!(f763_at_names_hash(Some("0123456789abcdef"), h));
++        assert!(f763_at_names_hash(Some("Composite,0123456789ABCDEF"), h));
++        assert!(!f763_at_names_hash(Some("0123456789abcde"), h));
++        assert!(!f763_at_names_hash(Some("0123456789abcdee"), h));
++        assert!(!f763_at_names_hash(None, h));
++        // The parser takes a hash as a part already.
++        assert_eq!(f719_parse_at(Some(" 0123456789abcdef | fedcba9876543210 ")).unwrap().as_deref(), Some("0123456789abcdef,fedcba9876543210"));
++    }
++
+     use super::*;
+ 
+     #[test]
+diff --git a/crates/larp-gpu/src/f7meshunwritten.rs b/crates/larp-gpu/src/f7meshunwritten.rs
+index 1917512..14d280e 100644
+--- a/crates/larp-gpu/src/f7meshunwritten.rs
++++ b/crates/larp-gpu/src/f7meshunwritten.rs
+@@ -77,6 +77,8 @@ pub(crate) struct Item {
+     pub(crate) program: u16,
+     /// F7 (f7.61 rest): the group's record layout.
+     pub(crate) rest: Rest,
++    /// F7 (f7.63 camera): its pipeline draws to a colour target (not a depth-only pass).
++    pub(crate) camera: bool,
+ }
+ 
+ /// An emulated mesh pipeline's part: its position layout and its program's hash, the count slot
+@@ -88,11 +90,13 @@ pub(crate) struct Program {
+     slot: OnceLock<u16>,
+     /// F7 (f7.62 immediate): why its draws take the immediate path ([`pure::why`]), from its stages.
+     why: u16,
++    /// F7 (f7.63 camera): its pipeline has a colour target.
++    camera: bool,
+ }
+ 
+ impl Program {
+-    pub(crate) fn new(position: Option<(u32, u32)>, rest: Rest, hash: &str, why: u16) -> Self {
+-        Self { position, rest, hash: hash.into(), slot: OnceLock::new(), why }
++    pub(crate) fn new(position: Option<(u32, u32)>, rest: Rest, hash: &str, why: u16, camera: bool) -> Self {
++        Self { position, rest, hash: hash.into(), slot: OnceLock::new(), why, camera }
+     }
+ 
+     /// F7 (f7.62 immediate): one draw of it on an immediate path, counted by program, direct or
+@@ -116,7 +120,12 @@ impl Program {
+         if !on() {
+             return Item::default();
+         }
+-        Item { position: self.position, program: *self.slot.get_or_init(|| program_slot(&self.hash)), rest: self.rest }
++        Item {
++            position: self.position,
++            program: *self.slot.get_or_init(|| program_slot(&self.hash)),
++            rest: self.rest,
++            camera: self.camera,
++        }
+     }
+ }
+ 
+diff --git a/crates/larp-gpu/src/f7meshunwritten/pure.rs b/crates/larp-gpu/src/f7meshunwritten/pure.rs
+index 0f14c26..c87be09 100644
+--- a/crates/larp-gpu/src/f7meshunwritten/pure.rs
++++ b/crates/larp-gpu/src/f7meshunwritten/pure.rs
+@@ -114,6 +114,7 @@ cbuffer CheckArgs : register(b0) {
+     uint prim_base;
+     uint prim_dwords;
+     uint clear_rest;
++    uint camera;
+ };
+ 
+ RWByteAddressBuffer mesh_out : register(u0);
+@@ -216,7 +217,10 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+         if (sh_records != 0u) counts.InterlockedAdd(12, sh_records, ignored);
+         if (sh_marked != 0u) counts.InterlockedAdd(16, sh_marked, ignored);
+         if (sh_slots != 0u) counts.InterlockedAdd(20, sh_slots, ignored);
+-        if (sh_large != 0u) counts.InterlockedAdd((4112u + program) * 4u, sh_large, ignored);
++        if (sh_large != 0u) {
++            if (camera != 0u) counts.InterlockedAdd((4112u + program) * 4u, sh_large, ignored);
++            else counts.InterlockedAdd(24, sh_large, ignored);
++        }
+     }
+ }
+ "#;
+@@ -298,6 +302,9 @@ pub(crate) struct Gained {
+     /// F7 (f7.62 large): the five program slots with the most large primitives, and their total.
+     pub(crate) top_large: Vec<(usize, u64)>,
+     pub(crate) large: u64,
++    /// F7 (f7.63 camera): large primitives of pipelines with no colour target (depth-only passes,
++    /// shadow maps), word 6; from f7.63 `top_large` and `large` are those with one.
++    pub(crate) large_depth: u64,
+ }
+ 
+ pub(crate) fn gained(before: &Words, now: &Words) -> Gained {
+@@ -321,6 +328,7 @@ pub(crate) fn gained(before: &Words, now: &Words) -> Gained {
+         slots: diff(5),
+         top_large: rank_n(LARGE_WORD, 5),
+         large: (0..SLOTS).map(|s| diff(LARGE_WORD + s)).sum(),
++        large_depth: diff(6),
+     }
+ }
+ 
+@@ -385,8 +393,10 @@ pub(crate) fn control_line(g: &Gained, name: impl Fn(usize) -> String) -> String
+     format!(
+         "mesh stand-in: control (f7.62): {} of {} vertex slots still held the marker after their program (the marks \
+          reached the words the check reads when this is above 0; 0 with slots looked at means they did not); kept \
+-         primitives in front spanning more than half the screen: {}, most by program: {} (since the last line)",
+-        g.marked, g.slots, g.large, top
++         primitives in front spanning more than half the screen, in camera views (f7.63: pipelines with a colour \
++         target): {}, most by program: {}; in depth-only passes (shadow maps), not counted by program: {} (since the \
++         last line)",
++        g.marked, g.slots, g.large, top, g.large_depth
+     )
+ }
+ 
+@@ -558,7 +568,7 @@ mod tests {
+         assert_eq!(g.top_large, vec![(2, 9), (5, 7), (4, 4), (1, 3), (6, 2)]);
+         let text = control_line(&g, |s| format!("p{s}"));
+         assert!(text.contains("120 of 4096 vertex slots"));
+-        assert!(text.contains("half the screen: 26, most by program: p2 9, p5 7, p4 4, p1 3, p6 2"));
++        assert!(text.contains("colour target): 26, most by program: p2 9, p5 7, p4 4, p1 3, p6 2"));
+         let mut im = std::collections::BTreeMap::new();
+         im.insert((3u16, true, why::STORES | why::ROOT_UAVS), 34u64);
+         im.insert((4u16, false, why::COUNTED_OR_MULTI), 37u64);
+@@ -568,6 +578,20 @@ mod tests {
+         assert_eq!(why::words(0), "no reason named");
+     }
+ 
++    #[test]
++    fn f763_depth_only_large_primitives_are_counted_apart() {
++        assert!(CHECK_SOURCE.contains("uint camera;"));
++        assert!(CHECK_SOURCE.contains("if (camera != 0u) counts.InterlockedAdd((4112u + program) * 4u, sh_large, ignored);"));
++        assert!(CHECK_SOURCE.contains("else counts.InterlockedAdd(24, sh_large, ignored);"));
++        let mut now = Words::zero();
++        now.0[6] = 14_000;
++        now.0[LARGE_WORD + 3] = 539;
++        let g = gained(&Words::zero(), &now);
++        assert_eq!((g.large, g.large_depth), (539, 14_000));
++        let text = control_line(&g, |s| format!("p{s}"));
++        assert!(text.contains("colour target): 539, most by program: p3 539; in depth-only passes (shadow maps), not counted by program: 14000"));
++    }
++
+     #[test]
+     fn f762_large_wants_all_corners_in_front_and_half_the_screen() {
+         let v = |x: f32, y: f32, w: f32| [x, y, 0.5, w];
+diff --git a/crates/larp-gpu/src/memory.rs b/crates/larp-gpu/src/memory.rs
+index 781c0f9..0c7b96d 100644
+--- a/crates/larp-gpu/src/memory.rs
++++ b/crates/larp-gpu/src/memory.rs
+@@ -123,8 +123,57 @@ struct HeapRun {
+     base: u32,
+     shown: Vec<u64>,
+     handed: u64,
++    /// F7 (f7.63 hold): the copy each slot's view is of, held while the slot shows it
++    /// ([`hold_slots`]); let go through `crate::host::retire` when the slot is made again.
++    held: Vec<Option<Arc<Shadow>>>,
+ }
+ 
++/// F7 (f7.63 hold, `LARP_F7_MEMORY_HOLD`, on unless `0`/`off`/`false`/`no`): a view heap slot of
++/// a numbered copy keeps the copy until the slot shows another, and a number given back lets its
++/// copy go only once every submission running then has finished. Without it a copy given back
++/// could be freed while a view heap whose run was not yet made again still showed it: a list
++/// recorded before the number went to another copy reads the directory as it is when the list
++/// runs, finds the new copy's entry, and reads through the old copy's view at the new copy's
++/// offset, into a buffer that may no longer exist (a GPU page fault, the device lost).
++fn hold_slots() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        let on = hold_slots_from(std::env::var("LARP_F7_MEMORY_HOLD").ok().as_deref());
++        tracing::info!(
++            "LARP_F7_MEMORY_HOLD={} (f7.63): title memory by address: {}",
++            u8::from(on),
++            if on {
++                "a view heap slot holds the copy it shows until it shows another, and a number given back lets its \
++                 copy go after the submissions running then"
++            } else {
++                "copies are let go when their number is given back, whatever a view heap slot still shows (as before \
++                 f7.63)"
++            }
++        );
++        on
++    })
++}
++
++fn hold_slots_from(asked: Option<&str>) -> bool {
++    !matches!(asked.map(|s| s.trim().to_ascii_lowercase()).as_deref(), Some("0" | "off" | "false" | "no"))
++}
++
++#[cfg(test)]
++#[test]
++fn f763_memory_hold_is_on_unless_off() {
++    assert!(hold_slots_from(None));
++    assert!(hold_slots_from(Some("1")));
++    assert!(hold_slots_from(Some("")));
++    for off in ["0", "off", " OFF ", "false", "no"] {
++        assert!(!hold_slots_from(Some(off)), "{off}");
++    }
++}
++
++/// F7 (f7.63 hold): view heap slots made again from one copy straight to another (the number was
++/// given back and handed out again before the heap's run was made again): each was a window in
++/// which a list recorded before could read through the old view at the new copy's offsets.
++static SWAPPED_SLOTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++
+ /// A number is given back only if nothing named its copy for this many
+ /// frames: lists recorded since have run by then, and none of those after
+ /// reaches the copy through the directory (they find the page empty, note
+@@ -404,6 +453,10 @@ impl Memory {
+         self.by_shadow.remove(&c.key());
+         self.free.push(n as u32);
+         GIVEN_BACK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++        // F7 (f7.63 hold): a list running now may have read the page's entry before it was emptied.
++        if hold_slots() {
++            crate::host::retire(c.shadow);
++        }
+     }
+ 
+     /// The pages shaders found empty since the last frame: each gets its
+@@ -515,7 +568,12 @@ pub(crate) fn forget_heap(host: &HostHeap) {
+     let gone = memory()
+         .as_mut()
+         .and_then(|m| m.heaps.remove(&(std::ptr::from_ref(host) as usize)));
+-    drop(gone);
++    // F7 (f7.63 hold): the copies its slots held, after the submissions running now.
++    if let Some(run) = gone {
++        for held in run.held.into_iter().flatten() {
++            crate::host::retire(held);
++        }
++    }
+ }
+ 
+ /// Where the directory is (diagnostics): 0 not made yet, 1 the PC's
+@@ -596,6 +654,15 @@ pub(crate) fn report(frames: f64) {
+         return;
+     }
+     let (copies, recent, cap, given_back, no_number) = numbered();
++    let swapped = SWAPPED_SLOTS.swap(0, Relaxed);
++    if swapped != 0 {
++        tracing::info!(
++            "title memory by address (f7.63): {swapped} view heap slots went from one copy's view straight to another's \
++             since the last line (a list recorded before could read the old view at the new copy's offsets; \
++             LARP_F7_MEMORY_HOLD={} keeps the old copy until then)",
++            u8::from(hold_slots())
++        );
++    }
+     let w: [u64; 5] = std::array::from_fn(|i| WHOLE[i].swap(0, Relaxed));
+     let per = |v: u64| v as f64 / frames;
+     let mb = |v: u64| v as f64 / frames / (1 << 20) as f64;
+@@ -603,7 +670,8 @@ pub(crate) fn report(frames: f64) {
+         "  title memory by address: numbered copies {copies} of {cap}, {recent} of them named in the last \
+          {IDLE_FRAMES} frames; per frame {:.1} numbers given back, {:.1} pages left without a copy for want of a \
+          number, {:.1} lists looked over the numbered copies and brought {:.0} copies up to date ({:.1} MB), left \
+-         out {:.0} named by none in the last {IDLE_FRAMES} frames ({:.1} MB)",
++         out {:.0} named by none in the last {IDLE_FRAMES} frames ({:.1} MB); view heap slots made from one copy \
++         straight to another (f7.63; held by LARP_F7_MEMORY_HOLD): {swapped}",
+         per(given_back),
+         per(no_number),
+         per(w[W_LISTS]),
+@@ -661,7 +729,7 @@ pub(crate) fn ready(
+         // Held for the heap's life: not given back with a list's slots.
+         let base = heap.dynamic(COPIES + 1)?;
+         heap.null_raw_uav_at(base);
+-        m.heaps.insert(key, HeapRun { base, shown: Vec::new(), handed: 0 });
++        m.heaps.insert(key, HeapRun { base, shown: Vec::new(), handed: 0, held: Vec::new() });
+     }
+     let (handed, copies) = (m.handed, &m.copies);
+     let run = m.heaps.get_mut(&key)?;
+@@ -669,11 +737,21 @@ pub(crate) fn ready(
+         // Slots of numbers handed out (or given back) since: the copy that
+         // has the number now, or the null view.
+         run.shown.resize(copies.len(), 0);
++        run.held.resize_with(copies.len(), || None);
++        let hold = hold_slots();
+         for (n, c) in copies.iter().enumerate() {
+             let id = c.as_ref().map_or(0, |c| c.id);
+             if run.shown[n] == id {
+                 continue;
+             }
++            // F7 (f7.63 hold): one copy's view straight to another's.
++            if run.shown[n] != 0 && c.is_some() {
++                SWAPPED_SLOTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++            }
++            let old = std::mem::replace(&mut run.held[n], c.as_ref().filter(|_| hold).map(|c| c.shadow.clone()));
++            if let Some(old) = old {
++                crate::host::retire(old);
++            }
+             match c {
+                 Some(c) => {
+                     let (_, len) = c.span();
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index cbf9b66..9ccf99a 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -956,7 +956,7 @@ pub(crate) struct Unwritten {
+ /// F7 (f7.59 unwritten): root constants of the preset and check programs
+ /// (`crate::f7meshunwritten::pure::PRESET_SOURCE`, `CHECK_SOURCE`).
+ const UNWRITTEN_PRESET_CONSTANTS: u32 = 10;
+-const UNWRITTEN_CHECK_CONSTANTS: u32 = 9;
++const UNWRITTEN_CHECK_CONSTANTS: u32 = 10;
+ 
+ // SAFETY: D3D12 resources, root signatures, PSOs and command signatures are
+ // free-threaded; `next` is atomic.
+@@ -1924,6 +1924,7 @@ pub(crate) fn flush_batch(
+                     item.unwritten.rest.prim_base,
+                     item.unwritten.rest.prim_dwords,
+                     u32::from(crate::f7meshunwritten::pure::clear_rest()),
++                    u32::from(item.unwritten.camera),
+                 ];
+                 l.SetComputeRoot32BitConstants(0, UNWRITTEN_CHECK_CONSTANTS, consts.as_ptr().cast(), 0);
+                 l.SetComputeRootUnorderedAccessView(1, slot.output_va);
+@@ -2412,6 +2413,7 @@ pub(crate) fn immediate_check(list: &crate::host::HostList, bufs: &Buffers, it:
+         it.item.rest.prim_base,
+         it.item.rest.prim_dwords,
+         u32::from(crate::f7meshunwritten::pure::clear_rest()),
++        u32::from(it.item.camera),
+     ];
+     // SAFETY: an open list; our program, the output and the counts in UNORDERED_ACCESS (the preset).
+     unsafe {
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index 1e34cfc..1a25bc2 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -2085,6 +2085,8 @@ impl HostPipeline {
+                 &ms_shader.hash,
+                 // F7 (f7.62 immediate): why its draws would take the immediate path.
+                 cs_stage.mesh_batch_why() | gfx_bound.iter().fold(0, |b, s| b | s.mesh_batch_why()),
++                // F7 (f7.63 camera): large primitives counted by program only where it draws to a colour target.
++                g.targets.NumRenderTargets > 0,
+             );
+             return Some(HostPipeline {
+                 compute: false,
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index f35092f..2d6e597 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -252,6 +252,7 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_F7_AMBIENT_CHANNEL_LIMIT",
+     // F7 (f7.61 rest): the same runner passes clear the words the program does not write.
+     "LARP_F7_MESH_CLEAR_REST",
++    "LARP_F7_MEMORY_HOLD",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+-- 
+2.43.0
+
