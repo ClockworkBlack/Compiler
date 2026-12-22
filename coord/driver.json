@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-22T09:28Z",
+ "updated": "2026-12-22T09:34Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2343,13 +2343,14 @@
    "owner": "runner",
    "order": 2,
    "title": "Which mesh program draws the surfaces that come and go",
-   "next": "f7.62's count is mostly shadow draws, where wide triangles are normal; the next build counts camera views only (MRD340 (4))",
+   "next": "f7.63 counts camera views only and names the top five programs",
    "evidence": [
     "MRD336",
-    "MRL146"
+    "MRL146",
+    "MRD345"
    ],
    "expect": "One to three programs whose count jumps between lines while the floor and walls stay level",
-   "updated": "2026-12-22T09:16:57Z"
+   "updated": "2026-12-22T09:34:03Z"
   },
   {
    "id": "speckle.private-memory",
@@ -2393,12 +2394,13 @@
    "owner": "runner",
    "order": 2,
    "title": "Two device losses on a GPU read at 0x4800000000 plus a title address",
-   "next": "The runner says which path can form it (MRO82)",
+   "next": "No path in the runner forms it; f7.63 closes one stale-slot hole as a guard and counts it. Naming the program needs driver patch 0035, stopped on the owner's word",
    "evidence": [
-    "MRD341"
+    "MRD341",
+    "MRD345"
    ],
    "expect": "A read by address through an empty or stale page entry",
-   "updated": "2026-12-22T09:16:57Z"
+   "updated": "2026-12-22T09:34:03Z"
   },
   {
    "id": "speckle.old-pictures",
@@ -2423,14 +2425,16 @@
    "owner": "any",
    "order": 1,
    "title": "Fix try 13: fix try 12 plus the reflection filters weighted by largest channel and LARP_SEND_AS_PREPARED=0",
-   "next": "Waits for the runner's and the pace session's answers; then checked here before it goes to the owner",
+   "next": "The pace session rebuilds the filters with a bound near 4 times white (the ready one sat at 980); the runner says whether early sending can go off safely",
    "evidence": [
     "MRD343",
     "MRD344",
-    "MRO83"
+    "MRO83",
+    "MRD346",
+    "MRL149"
    ],
    "expect": "Fewer or paler dots, about one in three; no old pictures, about one in three",
-   "updated": "2026-12-22T09:28:52Z"
+   "updated": "2026-12-22T09:34:03Z"
   }
  ]
 }
