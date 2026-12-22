@@ -727,3 +727,17 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **Checked here.** It type-checks for Windows; the switch and the arithmetic have tests (white held alike, a pure blue sample held to white's top, the census glint inside the limit, a dim sample untouched), and every ambient pass is compiled with and without the new limit on the Windows machine.
 
 **What we expect.** If runaway glints feed the tint, the scene's colour cast steadies and the light on matte surfaces turns neutral. The dots on glossy spots come from the reflections themselves and are not changed by this.
+
+## Patch 0128: the mesh stand-in's words its program does not write read 0 (f7.61)
+
+**Why.** The GPU session read the 21 Dec census in frame order: the earliest runaway colour is in the full lit picture the title's deferred lighting writes, with a new hue and size each frame, before the reflection filters [F7] [inferred]. The lighting reads the picture's material buffers, and on mesh draws those take each vertex's and each primitive's values from the runner's mesh stand-in. Each group's slice of the stand-in's buffer holds the primitives' index words, then the vertex records, then the per-primitive records (material, tint, IDs), and a slice is reused draw after draw. f7.59 guards only each vertex's position. Any other word the title's program does not write (a normal, a texture coordinate, a colour, a per-primitive value) kept what an earlier draw left there: a foreign value, different each frame [doc].
+
+**What it does (runner only, no translation change, so no warm-up).**
+- **`LARP_F7_MESH_CLEAR_REST`** (on by default; 0 as in f7.60; it rides on `LARP_F7_MESH_UNWRITTEN`): f7.59's preset pass also sets every vertex word other than the position marker to 0, and marks every per-primitive word. After the program, f7.59's check pass sets the still-marked record words of each drawn primitive to 0. So a word the program does not write reads 0, a neutral default, and nothing more is culled. The translator's own clear of the same records (`LARP_MESH_EMU_CLEAR`) is part of the translation and needs a warm-up; this one does not.
+- The f7.59 count line gains: how many drawn primitives with a per-primitive record held a word their program did not write, of how many, and the three programs with the most.
+
+**Cost.** The preset now writes the whole slice instead of one word per vertex, so the stand-in's writes about double. Expect a few percent to perhaps 15 % more stand-in GPU time; the frame times will show it.
+
+**Checked here.** It type-checks for Windows; the record clear and the new counts have tests, and the CI compiles both runner programs again.
+
+**What we expect.** If records left unwritten feed the colours, the new count is above zero for the programs that draw the tinted and dotted surfaces, and the tint and dots go with them. If it is 0, this cause is ruled out.

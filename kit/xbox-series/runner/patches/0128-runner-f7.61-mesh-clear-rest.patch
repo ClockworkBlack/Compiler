@@ -1,0 +1,483 @@
+From 44c222b8d4a1b348002cea08a9196b3dfcf5482e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 08:21:26 +0000
+Subject: [PATCH] f7.61: the mesh stand-in's words its program does not write
+ read 0, not an earlier draw's (LARP_F7_MESH_CLEAR_REST)
+
+---
+ crates/larp-gpu/src/f7meshunwritten.rs      |  32 +++-
+ crates/larp-gpu/src/f7meshunwritten/pure.rs | 168 +++++++++++++++++---
+ crates/larp-gpu/src/mesh_emu.rs             |  23 ++-
+ crates/larp-gpu/src/pipeline/host.rs        |  12 +-
+ crates/larp-gpu/src/pipeline/manifest.rs    |   2 +
+ 5 files changed, 211 insertions(+), 26 deletions(-)
+
+diff --git a/crates/larp-gpu/src/f7meshunwritten.rs b/crates/larp-gpu/src/f7meshunwritten.rs
+index 9f07c5c..ba4a14a 100644
+--- a/crates/larp-gpu/src/f7meshunwritten.rs
++++ b/crates/larp-gpu/src/f7meshunwritten.rs
+@@ -42,29 +42,55 @@ pub(crate) fn on() -> bool {
+                 "a primitive naming a vertex its program did not write draws what the slot held before (as before f7.59)"
+             }
+         );
++        if on {
++            tracing::info!(
++                "mesh emulation: LARP_F7_MESH_CLEAR_REST={} (f7.61): {}",
++                u8::from(pure::clear_rest()),
++                if pure::clear_rest() {
++                    "with the marks, every other vertex word is set to 0 and every per-primitive record word is marked; \
++                     after the program, a drawn primitive's record words still marked are set to 0: a word the program \
++                     did not write reads 0, never an earlier draw's data; counted with the line"
++                } else {
++                    "vertex words other than the position, and per-primitive records, keep what the slot held before"
++                }
++            );
++        }
+         on
+     })
+ }
+ 
++/// F7 (f7.61 rest): the record layout of a group, for the rest's clear: the byte offset of the
++/// vertex records and their words, the byte offset of the per-primitive records and their words.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Rest {
++    pub(crate) vertex_base: u32,
++    pub(crate) vertex_dwords: u32,
++    pub(crate) prim_base: u32,
++    pub(crate) prim_dwords: u32,
++}
++
+ /// What a batched item carries for the guard: where its position is (record stride, byte offset of
+ /// the position in a group; none: nothing to guard) and its program's slot in the count table.
+ #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+ pub(crate) struct Item {
+     pub(crate) position: Option<(u32, u32)>,
+     pub(crate) program: u16,
++    /// F7 (f7.61 rest): the group's record layout.
++    pub(crate) rest: Rest,
+ }
+ 
+ /// An emulated mesh pipeline's part: its position layout and its program's hash, the count slot
+ /// taken at the first draw.
+ pub(crate) struct Program {
+     position: Option<(u32, u32)>,
++    rest: Rest,
+     hash: Box<str>,
+     slot: OnceLock<u16>,
+ }
+ 
+ impl Program {
+-    pub(crate) fn new(position: Option<(u32, u32)>, hash: &str) -> Self {
+-        Self { position, hash: hash.into(), slot: OnceLock::new() }
++    pub(crate) fn new(position: Option<(u32, u32)>, rest: Rest, hash: &str) -> Self {
++        Self { position, rest, hash: hash.into(), slot: OnceLock::new() }
+     }
+ 
+     /// The item's part, at a batched draw: nothing to guard while the switch is off.
+@@ -72,7 +98,7 @@ impl Program {
+         if !on() {
+             return Item::default();
+         }
+-        Item { position: self.position, program: *self.slot.get_or_init(|| program_slot(&self.hash)) }
++        Item { position: self.position, program: *self.slot.get_or_init(|| program_slot(&self.hash)), rest: self.rest }
+     }
+ }
+ 
+diff --git a/crates/larp-gpu/src/f7meshunwritten/pure.rs b/crates/larp-gpu/src/f7meshunwritten/pure.rs
+index 05304ae..a8e4e45 100644
+--- a/crates/larp-gpu/src/f7meshunwritten/pure.rs
++++ b/crates/larp-gpu/src/f7meshunwritten/pure.rs
+@@ -16,9 +16,15 @@ pub(crate) const SLOTS: usize = 2048;
+ /// The first word of the per-program dropped counts.
+ pub(crate) const PROGRAM_WORD: usize = 16;
+ 
++/// F7 (f7.61 rest): the first word of the per-program counts of live primitives whose
++/// per-primitive record held a word the program did not write.
++pub(crate) const RECORD_WORD: usize = PROGRAM_WORD + SLOTS;
++
+ /// The counts buffer's words: 0 the primitives dropped for the marker, 1 the live primitives
+-/// checked and kept, 2..16 unused, then one word per program slot (dropped for the marker).
+-pub(crate) const WORDS: usize = PROGRAM_WORD + SLOTS;
++/// checked and kept, 2 (f7.61 rest) the kept primitives whose record held an unwritten word, 3 the
++/// kept primitives with a record checked, 4..16 unused, then one word per program slot (dropped
++/// for the marker), then one per program slot (records with an unwritten word, [`RECORD_WORD`]).
++pub(crate) const WORDS: usize = RECORD_WORD + SLOTS;
+ 
+ /// The counts buffer's bytes, all read back.
+ pub(crate) const BYTES: u64 = WORDS as u64 * 4;
+@@ -27,28 +33,52 @@ pub(crate) const BYTES: u64 = WORDS as u64 * 4;
+ pub(crate) const READ_SECS: u64 = 5;
+ 
+ /// Off only for `0`, `off`, `false` or `no` (any case, spaces trimmed); on without the variable.
++/// The same rule for `LARP_F7_MESH_UNWRITTEN` and (f7.61) `LARP_F7_MESH_CLEAR_REST`.
+ pub(crate) fn on_for(value: Option<&str>) -> bool {
+     !matches!(value.map(|v| v.trim().to_ascii_lowercase()).as_deref(), Some("0" | "off" | "false" | "no"))
+ }
+ 
+ /// The preset pass: one thread group per group the emitter runs (the same dispatch), each writing
+ /// [`MARK`] into the x word of the position of every vertex slot below `max_vertices` of its group.
+-/// Nothing else in the record is written; per-primitive records are not touched.
++/// F7 (f7.61 rest): with `clear_rest`, first every other word of each vertex slot is set to 0, and
++/// every word of each per-primitive record below `max_primitives` gets [`MARK`], so a word the
++/// program does not write reads 0 (vertex) or is found and set to 0 by the check (record), never
++/// what an earlier draw left in the slot.
+ pub(crate) const PRESET_SOURCE: &str = r#"
+ cbuffer PresetArgs : register(b0) {
+     uint group_bytes;
+     uint position_offset;
+     uint vertex_stride;
+     uint max_vertices;
++    uint vertex_base;
++    uint vertex_dwords;
++    uint prim_base;
++    uint prim_dwords;
++    uint max_primitives;
++    uint clear_rest;
+ };
+ 
+ RWByteAddressBuffer mesh_out : register(u0);
+ 
+ [numthreads(64, 1, 1)]
+ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+-    uint base = gid.x * group_bytes + position_offset;
++    uint group = gid.x * group_bytes;
+     for (uint v = tid; v < max_vertices; v += 64u) {
+-        mesh_out.Store(base + v * vertex_stride, 0x7FC0F7F7u);
++        if (clear_rest != 0u) {
++            uint record = group + vertex_base + v * vertex_stride;
++            for (uint d = 0u; d < vertex_dwords; d++) {
++                mesh_out.Store(record + d * 4u, 0u);
++            }
++        }
++        mesh_out.Store(group + position_offset + v * vertex_stride, 0x7FC0F7F7u);
++    }
++    if (clear_rest != 0u) {
++        for (uint p = tid; p < max_primitives; p += 64u) {
++            uint record = group + prim_base + p * prim_dwords * 4u;
++            for (uint d = 0u; d < prim_dwords; d++) {
++                mesh_out.Store(record + d * 4u, 0x7FC0F7F7u);
++            }
++        }
+     }
+ }
+ "#;
+@@ -58,8 +88,10 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+ /// indices below `max_vertices`, as the unpack vertex program and every compaction pass read it)
+ /// with a corner whose position x word is [`MARK`] bit for bit gets bit 31 set (culled) and is
+ /// counted dropped (word 0 and its program's word); any other live primitive is counted kept
+-/// (word 1). The group sums its counts in groupshared memory and adds each to the buffer once
+-/// (none when it is zero).
++/// (word 1). F7 (f7.61 rest): with `clear_rest`, a kept primitive's per-primitive record words
++/// still holding [`MARK`] are set to 0, the primitive counted in word 2 and its program's record
++/// word, and every kept primitive with a record in word 3. The group sums its counts in
++/// groupshared memory and adds each to the buffer once (none when it is zero).
+ pub(crate) const CHECK_SOURCE: &str = r#"
+ cbuffer CheckArgs : register(b0) {
+     uint group_bytes;
+@@ -68,6 +100,9 @@ cbuffer CheckArgs : register(b0) {
+     uint max_vertices;
+     uint max_primitives;
+     uint program;
++    uint prim_base;
++    uint prim_dwords;
++    uint clear_rest;
+ };
+ 
+ RWByteAddressBuffer mesh_out : register(u0);
+@@ -75,17 +110,23 @@ RWByteAddressBuffer counts   : register(u1);
+ 
+ groupshared uint sh_dropped;
+ groupshared uint sh_kept;
++groupshared uint sh_record;
++groupshared uint sh_records;
+ 
+ [numthreads(64, 1, 1)]
+ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+     if (tid == 0u) {
+         sh_dropped = 0u;
+         sh_kept = 0u;
++        sh_record = 0u;
++        sh_records = 0u;
+     }
+     GroupMemoryBarrierWithGroupSync();
+     uint base = gid.x * group_bytes;
+     uint dropped = 0u;
+     uint kept = 0u;
++    uint record = 0u;
++    uint records = 0u;
+     for (uint p = tid; p < max_primitives; p += 64u) {
+         uint packed = mesh_out.Load(base + p * 4u);
+         uint i0 = packed & 511u;
+@@ -100,12 +141,26 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+                 dropped += 1u;
+             } else {
+                 kept += 1u;
++                if (clear_rest != 0u && prim_dwords != 0u) {
++                    uint at = base + prim_base + p * prim_dwords * 4u;
++                    bool unwritten = false;
++                    for (uint d = 0u; d < prim_dwords; d++) {
++                        if (mesh_out.Load(at + d * 4u) == 0x7FC0F7F7u) {
++                            mesh_out.Store(at + d * 4u, 0u);
++                            unwritten = true;
++                        }
++                    }
++                    records += 1u;
++                    if (unwritten) record += 1u;
++                }
+             }
+         }
+     }
+     uint ignored;
+     if (dropped != 0u) InterlockedAdd(sh_dropped, dropped, ignored);
+     if (kept != 0u) InterlockedAdd(sh_kept, kept, ignored);
++    if (record != 0u) InterlockedAdd(sh_record, record, ignored);
++    if (records != 0u) InterlockedAdd(sh_records, records, ignored);
+     GroupMemoryBarrierWithGroupSync();
+     if (tid == 0u) {
+         if (sh_dropped != 0u) {
+@@ -113,6 +168,11 @@ void main(uint3 gid : SV_GroupID, uint tid : SV_GroupIndex) {
+             counts.InterlockedAdd((16u + program) * 4u, sh_dropped, ignored);
+         }
+         if (sh_kept != 0u) counts.InterlockedAdd(4, sh_kept, ignored);
++        if (sh_record != 0u) {
++            counts.InterlockedAdd(8, sh_record, ignored);
++            counts.InterlockedAdd((2064u + program) * 4u, sh_record, ignored);
++        }
++        if (sh_records != 0u) counts.InterlockedAdd(12, sh_records, ignored);
+     }
+ }
+ "#;
+@@ -140,6 +200,18 @@ pub(crate) fn check(packed: u32, max_vertices: u32, position_x: impl Fn(u32) ->
+     if idx.iter().any(|&i| position_x(i) == MARK) { Check::Dropped(packed | 0x8000_0000) } else { Check::Kept }
+ }
+ 
++/// F7 (f7.61 rest): what the check does with a kept primitive's record, as [`CHECK_SOURCE`] does
++/// it: each word still holding [`MARK`] set to 0; whether any was.
++#[cfg(test)]
++pub(crate) fn clear_record(record: &mut [u32]) -> bool {
++    let mut unwritten = false;
++    for w in record.iter_mut().filter(|w| **w == MARK) {
++        *w = 0;
++        unwritten = true;
++    }
++    unwritten
++}
++
+ /// The counts buffer's words as read back.
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub(crate) struct Words(pub(crate) Vec<u32>);
+@@ -157,15 +229,30 @@ pub(crate) struct Gained {
+     pub(crate) kept: u64,
+     /// The program slots with the most dropped, at most three, most first (ties: lower slot).
+     pub(crate) top: Vec<(usize, u64)>,
++    /// F7 (f7.61 rest): kept primitives whose record held an unwritten word, of `records` with one.
++    pub(crate) record: u64,
++    pub(crate) records: u64,
++    /// The program slots with the most such records, as `top`.
++    pub(crate) top_record: Vec<(usize, u64)>,
+ }
+ 
+ pub(crate) fn gained(before: &Words, now: &Words) -> Gained {
+     let diff = |i: usize| u64::from(now.0[i].wrapping_sub(before.0[i]));
+-    let mut top: Vec<(usize, u64)> =
+-        (0..SLOTS).map(|s| (s, diff(PROGRAM_WORD + s))).filter(|&(_, n)| n != 0).collect();
+-    top.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+-    top.truncate(3);
+-    Gained { dropped: diff(0), kept: diff(1), top }
++    let rank = |first: usize| {
++        let mut top: Vec<(usize, u64)> =
++            (0..SLOTS).map(|s| (s, diff(first + s))).filter(|&(_, n)| n != 0).collect();
++        top.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
++        top.truncate(3);
++        top
++    };
++    Gained {
++        dropped: diff(0),
++        kept: diff(1),
++        top: rank(PROGRAM_WORD),
++        record: diff(2),
++        records: diff(3),
++        top_record: rank(RECORD_WORD),
++    }
+ }
+ 
+ /// The CPU's counts of batched items since the last line.
+@@ -184,15 +271,29 @@ pub(crate) struct Items {
+ 
+ /// The line, said at most every [`READ_SECS`]: `name(slot)` gives a program slot's hash.
+ pub(crate) fn line(g: &Gained, items: &Items, name: impl Fn(usize) -> String) -> String {
+-    let top = if g.top.is_empty() {
+-        "none".to_owned()
++    let list = |top: &[(usize, u64)]| {
++        if top.is_empty() {
++            "none".to_owned()
++        } else {
++            top.iter().map(|&(s, n)| format!("{} {}", name(s), n)).collect::<Vec<_>>().join(", ")
++        }
++    };
++    let top = list(&g.top);
++    let rest = if clear_rest() {
++        format!(
++            "; rest cleared (LARP_F7_MESH_CLEAR_REST): {} of {} kept primitives with a per-primitive record held a \
++             word their program did not write, set to 0; most by program: {}",
++            g.record,
++            g.records,
++            list(&g.top_record)
++        )
+     } else {
+-        g.top.iter().map(|&(s, n)| format!("{} {}", name(s), n)).collect::<Vec<_>>().join(", ")
++        String::new()
+     };
+     format!(
+         "mesh stand-in: unwritten vertices (LARP_F7_MESH_UNWRITTEN): {} primitives named a vertex their program did \
+          not write and were dropped, of {} live primitives checked; most dropped by program: {}; {} items guarded; \
+-         skipped: no position {}, fused index {}; immediate draws not guarded: {} (since the last line)",
++         skipped: no position {}, fused index {}; immediate draws not guarded: {}{} (since the last line)",
+         g.dropped,
+         g.dropped + g.kept,
+         top,
+@@ -200,9 +301,16 @@ pub(crate) fn line(g: &Gained, items: &Items, name: impl Fn(usize) -> String) ->
+         items.no_position,
+         items.fused,
+         items.immediate,
++        rest,
+     )
+ }
+ 
++/// F7 (f7.61 rest): `LARP_F7_MESH_CLEAR_REST`, read once (said by `crate::f7meshunwritten::on`).
++pub(crate) fn clear_rest() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| on_for(std::env::var("LARP_F7_MESH_CLEAR_REST").ok().as_deref()))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -243,7 +351,9 @@ mod tests {
+     fn f759_unwritten_programs_carry_the_marker() {
+         let hex = format!("0x{MARK:08X}u");
+         assert!(PRESET_SOURCE.contains(&hex));
+-        assert_eq!(CHECK_SOURCE.matches(&hex).count(), 3);
++        assert_eq!(CHECK_SOURCE.matches(&hex).count(), 4);
++        assert_eq!(PRESET_SOURCE.matches(&hex).count(), 2);
++        assert!(CHECK_SOURCE.contains(&format!("({}u + program) * 4u", RECORD_WORD)));
+         assert!(CHECK_SOURCE.contains(&format!("({PROGRAM_WORD}u + program) * 4u")));
+     }
+ 
+@@ -268,6 +378,28 @@ mod tests {
+         assert!(text.contains("of 25 live primitives checked"));
+         assert!(text.contains("p9 9, p3 2, p7 2"));
+         assert!(text.contains("no position 1, fused index 0"));
+-        assert_eq!(BYTES, (16 + 2048) * 4);
++        assert_eq!(BYTES, (16 + 2 * 2048) * 4);
++    }
++
++    #[test]
++    fn f761_rest_clears_only_unwritten_record_words_and_counts() {
++        let mut record = [MARK, 7, MARK, 0x7FC0_0000];
++        assert!(clear_record(&mut record));
++        assert_eq!(record, [0, 7, 0, 0x7FC0_0000]);
++        let mut written = [1u32, 2, 3];
++        assert!(!clear_record(&mut written));
++        assert_eq!(written, [1, 2, 3]);
++        assert!(!clear_record(&mut []));
++        let mut before = Words::zero();
++        before.0[2] = 3;
++        let mut now = before.clone();
++        now.0[2] = 10;
++        now.0[3] = 40;
++        now.0[RECORD_WORD + 5] = 6;
++        now.0[RECORD_WORD + 2] = 1;
++        let g = gained(&before, &now);
++        assert_eq!((g.record, g.records), (7, 40));
++        assert_eq!(g.top_record, vec![(5, 6), (2, 1)]);
++        assert!(g.top.is_empty());
+     }
+ }
+diff --git a/crates/larp-gpu/src/mesh_emu.rs b/crates/larp-gpu/src/mesh_emu.rs
+index a6aac5f..493e72a 100644
+--- a/crates/larp-gpu/src/mesh_emu.rs
++++ b/crates/larp-gpu/src/mesh_emu.rs
+@@ -955,8 +955,8 @@ pub(crate) struct Unwritten {
+ 
+ /// F7 (f7.59 unwritten): root constants of the preset and check programs
+ /// (`crate::f7meshunwritten::pure::PRESET_SOURCE`, `CHECK_SOURCE`).
+-const UNWRITTEN_PRESET_CONSTANTS: u32 = 4;
+-const UNWRITTEN_CHECK_CONSTANTS: u32 = 6;
++const UNWRITTEN_PRESET_CONSTANTS: u32 = 10;
++const UNWRITTEN_CHECK_CONSTANTS: u32 = 9;
+ 
+ // SAFETY: D3D12 resources, root signatures, PSOs and command signatures are
+ // free-threaded; `next` is atomic.
+@@ -1765,8 +1765,20 @@ pub(crate) fn flush_batch(
+             for item in items.iter().filter(|item| guarded(item)) {
+                 let slot = bufs.slot(item.slot_index);
+                 let (stride, offset) = item.unwritten.position.unwrap_or((0, 0));
+-                let consts: [u32; UNWRITTEN_PRESET_CONSTANTS as usize] =
+-                    [item.group_bytes, offset, stride, item.max_vertices];
++                let rest = item.unwritten.rest;
++                // F7 (f7.61 rest): the records' layout and the switch.
++                let consts: [u32; UNWRITTEN_PRESET_CONSTANTS as usize] = [
++                    item.group_bytes,
++                    offset,
++                    stride,
++                    item.max_vertices,
++                    rest.vertex_base,
++                    rest.vertex_dwords,
++                    rest.prim_base,
++                    rest.prim_dwords,
++                    item.max_primitives,
++                    u32::from(crate::f7meshunwritten::pure::clear_rest()),
++                ];
+                 l.SetComputeRoot32BitConstants(0, UNWRITTEN_PRESET_CONSTANTS, consts.as_ptr().cast(), 0);
+                 l.SetComputeRootUnorderedAccessView(1, slot.output_va);
+                 note_dred(list, || format!(
+@@ -1909,6 +1921,9 @@ pub(crate) fn flush_batch(
+                     item.max_vertices,
+                     item.max_primitives,
+                     u32::from(item.unwritten.program),
++                    item.unwritten.rest.prim_base,
++                    item.unwritten.rest.prim_dwords,
++                    u32::from(crate::f7meshunwritten::pure::clear_rest()),
+                 ];
+                 l.SetComputeRoot32BitConstants(0, UNWRITTEN_CHECK_CONSTANTS, consts.as_ptr().cast(), 0);
+                 l.SetComputeRootUnorderedAccessView(1, slot.output_va);
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index bdc966b..a643679 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -2047,7 +2047,17 @@ impl HostPipeline {
+             let batch_safe = cs_stage.mesh_batch_safe() && gfx_bound.iter().all(Stage::mesh_batch_safe);
+             let fast_indirect_safe = batch_safe && fast.as_ref().is_some_and(|f| f.gfx_stages.iter().all(Stage::mesh_batch_safe));
+             // F7 (f7.59 unwritten): from the layout the emitter and the unpack program use.
+-            let f7_unwritten = crate::f7meshunwritten::Program::new(emu_meta.position_guard_layout(), &ms_shader.hash);
++            let f7_unwritten = crate::f7meshunwritten::Program::new(
++                emu_meta.position_guard_layout(),
++                // F7 (f7.61 rest): the records' layout, for the clear of the words the program does not write.
++                crate::f7meshunwritten::Rest {
++                    vertex_base: emu_meta.vertex_offset_bytes(),
++                    vertex_dwords: emu_meta.vertex_dwords,
++                    prim_base: emu_meta.prim_offset_bytes(),
++                    prim_dwords: emu_meta.prim_dwords,
++                },
++                &ms_shader.hash,
++            );
+             return Some(HostPipeline {
+                 compute: false,
+                 mesh: true,
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 4b96fef..f35092f 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -250,6 +250,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     // nowhere (`crate::f7meshunwritten`).
+     "LARP_F7_MESH_UNWRITTEN",
+     "LARP_F7_AMBIENT_CHANNEL_LIMIT",
++    // F7 (f7.61 rest): the same runner passes clear the words the program does not write.
++    "LARP_F7_MESH_CLEAR_REST",
+     // F7 (f718e live): the compacted items' live primitives read back and said; logging only.
+     "LARP_F7_MESH_LIVE",
+     // F7 (f7.36 scanless): the same compaction in two passes for most items; its program is
+-- 
+2.43.0
+
