@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T21:58Z",
+ "updated": "2026-12-22T22:47Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -572,6 +572,19 @@
    "expect": "A measurable share of CPU or GPU time per frame on the phone, by the runner's own comment tens of thousands of views and thousands of copies on another machine. Wrong if it costs under a millisecond a frame",
    "next": "Price it once the picture is right (after fix try 21), from the runner's code and a run's timings",
    "updated": "2026-12-22T21:58Z"
+  },
+  {
+   "id": "pace.after-try-21",
+   "kind": "learn",
+   "status": "open",
+   "owner": "fps",
+   "title": "Where the world's GPU time goes after fix try 21: GPU time by program and by game feature, from a clean, cool baseline with every colour-hunt diagnostic off",
+   "evidence": [
+    "PMD63"
+   ],
+   "expect": "The world above 2 fps with the diagnostics off and a cool start; GPU time still most of each frame, people and probe lighting on top as on 18 Dec. Wrong if the programs' GPU time adds up to far less than the frame time",
+   "next": "The driver session sets the run (fix try 21's set-up, diagnostics off, GPU time per program on, run log on, cool start); fps ranks it and hands the GPU side to the gpu session",
+   "updated": "2026-12-22T22:47Z"
   }
  ]
 }
