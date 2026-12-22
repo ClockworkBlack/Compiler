@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-22T08:45Z",
+ "updated": "2026-12-22T09:42Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -396,15 +396,29 @@
   {
    "id": "pace.refl-bound",
    "kind": "fix",
-   "status": "ready",
+   "status": "out",
    "owner": "driver",
    "title": "The reflections' spatial filter and its sibling with each sample held to 49/k before its squeeze, for the bright dots; private workbench only",
    "evidence": [
     "PMD46"
    ],
    "expect": "If the dots come from samples brighter than 49/k (a bright area or float rounding at the widening), they go and every result of the two filters stays at or under 49/k before the final scale; wrong if the dots stay, which points at the filter's second scale word or another writer of its colour input (PMD46 (2)), or if the folder's start line refuses the files",
-   "updated": "2026-12-22T08:45Z",
-   "next": "built and held: held until the next runner version's run is read; used only if the dots stay on it (the driver, 08:17 UTC), as it rebuilds the warm manifest once. Needs the view-class setting on and the two programs translated as in the f7.57 tree (the runner to confirm for the next version). The GPU session places the runaway colour in the lit scene, before the filters, which fits a runaway sample that this hold catches; the owner's next run, f7.62 (fix try 12), goes without these files and tries to stop it at its source. If the dots stay after it, the filter's two scale words are read first (the driver has asked the runner for a log line of them in the build after f7.62, and to confirm the translation is unchanged), then these files. Before spending the rebuild, reading the filter's two scale words on a dots frame decides whether this bound can reach the dots. Four files to add to the phone's own replacement folder, keeping their paths (nothing is overwritten); to go back, delete them. The log should show the folder's usable and wide counts two higher and a replaced line for each filter"
+   "updated": "2026-12-22T09:42Z",
+   "next": "replaced by pace.refl-maxw for the next fix try (the driver, 09:28 UTC): on fix try 12 the filter's two scale words multiply to 1.000, so the gain is not theirs, and the dots look like lone one-colour samples, which this hold barely touches (a pure-blue share falls only from 13.9/k to 10.8/k). Still valid if wanted: the runner's f7.62 translates both programs as the desk does (PMD47 (4)). Not to be used together with pace.refl-maxw (same file names). Was: built and held until the next runner version's run was read; four files for the phone's own replacement folder; needs the view-class setting on"
+  },
+  {
+   "id": "pace.refl-maxw",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "The reflections' spatial filter and its sibling weighted by each sample's largest colour channel (held to 49/k), so a pure-colour sample counts no more than a white one, for the saturated dots; private workbench only",
+   "evidence": [
+    "PMD47",
+    "PMD46"
+   ],
+   "expect": "If the dots reach the two filters as lone bright one-colour samples, they go or dim to a white sparkle's size (a pure-blue sample's share falls from up to 13.9/k to under 1/k), and small saturated lights in reflections dim to a white light's brightness above about 0.1/k; lamps that fill the kernel and the matte surfaces look as on fix try 12. Wrong if the dots stay unchanged, which puts the runaway colour upstream of the filters (the lit scene the GPU session named), or if the folder's start line refuses the files",
+   "updated": "2026-12-22T09:42Z",
+   "next": "built and ready for the next fix try, beside one runner setting if the runner says that is safe (the driver's plan, 09:28 UTC). Four files for the phone's own replacement folder, keeping their paths (nothing is overwritten); not together with pace.refl-bound. Needs the view-class setting on, as in the 09:07 run; the runner's f7.62 translates both programs as the desk does. The start line should show the folder's usable and wide counts two higher than the 09:07 run's and one replaced line for each filter, with the size and digest given to the driver session. The first start rebuilds the warm manifest once: not a run to judge pace on. To go back, delete the four files"
   }
  ]
 }
