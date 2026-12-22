@@ -2305,7 +2305,7 @@
    "owner": "runner",
    "order": 1,
    "title": "The light stand-in holds each sample of the picture by its largest channel instead of its eye-weighted brightness, so a coloured dot counts no more than a white one (MRD331): the fix for the tint, on by default if it works",
-   "next": "On by default from f7.60; the owner gets it in the next build (f7.61 plus the counts asked for as f7.62), with Fix try 11",
+   "next": "In runner f7.62 (run 209), on by default; the owner runs it with Turnip F7pvt1 once both releases are checked",
    "evidence": [
     "MRD331",
     "MRD332",
@@ -2315,7 +2315,7 @@
     "MRD334"
    ],
    "expect": "The violet and blue tint on papers, shirt and window frame goes or turns faint. If it stays, the stand-in is not what carries it",
-   "updated": "2026-12-22T08:29:36Z"
+   "updated": "2026-12-22T08:36:27Z"
   },
   {
    "id": "speckle.unwritten-primitives",
@@ -2324,14 +2324,14 @@
    "owner": "runner",
    "order": 2,
    "title": "The mesh stand-in's per-triangle records (material, tint, identifiers) or other vertex outputs are left unwritten for some triangles, so the deferred resolve lights random values: wrong shapes and random colours from one cause (the GPU session's lead)",
-   "next": "Less likely since MRD336. f7.61 (run 207) clears and counts the records; it rides on the next build the owner runs, not on a run of its own",
+   "next": "In runner f7.62 (run 209), on by default; the owner runs it with Turnip F7pvt1 once both releases are checked",
    "evidence": [
     "MRD335",
     "MRD319",
     "MRL145"
    ],
    "expect": "If it holds, f7.60 alone leaves part of the colours, and a build that also guards those records clears shapes and colours together",
-   "updated": "2026-12-22T08:29:36Z"
+   "updated": "2026-12-22T08:36:27Z"
   },
   {
    "id": "speckle.wrong-plate-program",
@@ -2340,27 +2340,28 @@
    "owner": "runner",
    "order": 2,
    "title": "Which mesh program draws the surfaces that come and go",
-   "next": "Asked of the runner 22 Dec 08:29 UTC as f7.62: screen-wide primitives by program, the draws outside a batch by name, and a count of slots still marked",
+   "next": "In runner f7.62 (run 209): control count, screen-wide primitives by program, draws outside a batch by name and now guarded too. With the owner once checked",
    "evidence": [
     "MRD336",
     "MRL146"
    ],
    "expect": "One to three programs whose count jumps between lines while the floor and walls stay level",
-   "updated": "2026-12-22T08:29:36Z"
+   "updated": "2026-12-22T08:36:27Z"
   },
   {
    "id": "speckle.private-memory",
    "kind": "hypothesis",
-   "status": "lead",
+   "status": "testing",
    "owner": "driver",
    "order": 2,
    "title": "A value spilled to private memory comes back as another pixel's",
-   "next": "The GPU session is asked for its odds; then a start-up self-check in the driver, only if a driver import is needed anyway",
+   "next": "Turnip F7pvt1 (F7passes1 plus patch 0034) is being built; the owner runs it with runner f7.62 in one run. The pvtmem use lines answer it (MRO81)",
    "evidence": [
-    "MRD337"
+    "MRD337",
+    "MRD338"
    ],
-   "expect": "0 mismatches: about seven in eight",
-   "updated": "2026-12-22T08:29:36Z"
+   "expect": "The graphics line shows no block from thread 4,096 on: about four in five",
+   "updated": "2026-12-22T08:36:27Z"
   }
  ]
 }
