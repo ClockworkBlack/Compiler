@@ -757,3 +757,5 @@ Unchanged: samples and gathers (sampling an integer view is not allowed anyway),
 **Cost.** Two more small dispatches and two barriers per immediate draw (about 70 a frame in the yard), and the check reads every vertex slot once more. Small next to the stand-in's own work.
 
 **Checked here.** It type-checks for Windows; the large test, the control counts and both new lines have tests, and the CI compiles both guard programs again.
+
+**Build.** Workflow run 51011801936 (run 209, 22 Dec 2026) published `f7-runner-vodka-legacy-0.8.5-f7.62-run209`: `vodka-legacy.exe`, 32,274,432 bytes, SHA-256 `c59427b29f212d6eeaaff8055148dc8650897ba8fcb185d0f0178c051a20ba92`, build id `v0.8.5-vodka-f7.62`; the `f759_` to `f762_` tests passed on Windows. f7.60 (run 203) and f7.61 (run 207) built and passed their tests, but their prereleases were refused (HTTP 403) because the next push changed the workflow file while they ran; f7.62 holds both.
