@@ -132,6 +132,15 @@
 
 ## Merged in the last 30 days
 
+- [#2681](https://github.com/utkarshdalal/GameNative/pull/2681) “Component updates: logic for moving containers to the newest builds” · 22 Dec 2026
+- [#2679](https://github.com/utkarshdalal/GameNative/pull/2679) “Proton 11.0-3 ARM64ec rebuild 9: manifest entry and default for new containers” · 22 Dec 2026 · matches adreno-830, windows-arm, "Adreno 830", "arm64ec"
+- [#2678](https://github.com/utkarshdalal/GameNative/pull/2678) “Default FEX: 2611-gn-14” · 22 Dec 2026
+- [#2677](https://github.com/utkarshdalal/GameNative/pull/2677) “Manifest: FEX 2611-gn-14” · 22 Dec 2026
+- [#2673](https://github.com/utkarshdalal/GameNative/pull/2673) “Steam Controller: haptics and rumble match Steam” · 22 Dec 2026
+- [#2672](https://github.com/utkarshdalal/GameNative/pull/2672) “Steam Controller: pad click and importer fixes to match Steam” · 22 Dec 2026
+- [#2644](https://github.com/utkarshdalal/GameNative/pull/2644) “Avoid blocking controller input on X11 socket writes” · 22 Dec 2026
+- [#2604](https://github.com/utkarshdalal/GameNative/pull/2604) “Keep a container's Windows computer name across networks” · 22 Dec 2026
+- [#2508](https://github.com/utkarshdalal/GameNative/pull/2508) “Initialize gamepad shared memory when hostname lookup fails” · 22 Dec 2026
 - [#2671](https://github.com/utkarshdalal/GameNative/pull/2671) “Proton 11.0-3 ARM64ec rebuild 8: manifest entry and default for new containers” · 21 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2670](https://github.com/utkarshdalal/GameNative/pull/2670) “Workshop: tell the Steam client which items are installed” · 21 Dec 2026
 - [#2669](https://github.com/utkarshdalal/GameNative/pull/2669) “Ubisoft sign-in: keep the session the page stores, and close when none is found” · 21 Dec 2026
@@ -153,20 +162,13 @@
 - [#2650](https://github.com/utkarshdalal/GameNative/pull/2650) “Manifest: RADV Xclipse 27.0.0-devel as an optional driver” · 20 Dec 2026 · matches "Samsung"
 - [#2649](https://github.com/utkarshdalal/GameNative/pull/2649) “Path of Exile 2: start on the DirectX 12 renderer” · 20 Dec 2026 · matches "DirectX 12"
 - [#2648](https://github.com/utkarshdalal/GameNative/pull/2648) “Add Proton 11.0-3 x86-64 (4) to the component manifest” · 20 Dec 2026
-- [#2647](https://github.com/utkarshdalal/GameNative/pull/2647) “x64 guest runtime 20261220: Anti-Cheat mode starts on stock Android phones” · 20 Dec 2026 · matches firmware, "Android 17"
-- [#2646](https://github.com/utkarshdalal/GameNative/pull/2646) “Processor affinity: cores grouped by cluster, wrapped onto more lines” · 20 Dec 2026
-- [#2645](https://github.com/utkarshdalal/GameNative/pull/2645) “Shader cache: Fossilize layer and replay tool no longer load libandroid.so” · 20 Dec 2026 · matches "Samsung"
-- [#2630](https://github.com/utkarshdalal/GameNative/pull/2630) “DX wrapper: one DXVK + VKD3D entry” · 20 Dec 2026 · matches "vkd3d", "D3D12"
-- [#2629](https://github.com/utkarshdalal/GameNative/pull/2629) “refactor: edit container with tabs on the left side and easier navigation with controller” · 20 Dec 2026
-- [#2572](https://github.com/utkarshdalal/GameNative/pull/2572) “Controller input: cache device checks and binding lookups, skip per-event allocations” · 20 Dec 2026
-- [#2643](https://github.com/utkarshdalal/GameNative/pull/2643) “Overlay: a drive root is a folder, not a link” · 19 Dec 2026
-- [#2641](https://github.com/utkarshdalal/GameNative/pull/2641) “Rockstar helper version from the download server” · 19 Dec 2026 · matches gtav-activation, "Rockstar"
-- [#2640](https://github.com/utkarshdalal/GameNative/pull/2640) “Ubisoft sign-in: forget the last account so another one can sign in” · 19 Dec 2026
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#2683](https://github.com/utkarshdalal/GameNative/pull/2683) “fix: gamescope touchscreen mode and cursor hiding” · open 22 Dec 2026 · matches "Gamescope"
+- [#2675](https://github.com/utkarshdalal/GameNative/pull/2675) “Fix Android 8 game launch crash from API 29 thermal listener” · open 21 Dec 2026 · matches "thermal"
 - [#2656](https://github.com/utkarshdalal/GameNative/pull/2656) “Improve S-Pen stylus support in old Samsung devices (OneUI 5/Android 13 and older)” · open 21 Dec 2026 · matches "Samsung"
 - [#2612](https://github.com/utkarshdalal/GameNative/pull/2612) “Emulation: run cross86 in place of FEXCore on arm64ec prefixes” · open 11 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2546](https://github.com/utkarshdalal/GameNative/pull/2546) “Add Proton 11.0-3 to the component manifest” · closed 1 Dec 2026 · matches windows-arm, "arm64ec"
@@ -174,8 +176,9 @@ Reports, not facts: what users or developers say, unchecked.
 - [#2498](https://github.com/utkarshdalal/GameNative/pull/2498) “Gamescope: the cursor follows the show-cursor setting” · open 24 Nov 2026 · matches "Gamescope"
 - [#2475](https://github.com/utkarshdalal/GameNative/pull/2475) “fix: gamescope issues in 1.4.1 (lsfg fps limit)” · closed 20 Nov 2026 · matches frame-cap, "Gamescope"
 
-## Commits that match our words (72 commits in the window)
+## Commits that match our words (81 commits in the window)
 
+- [4d837b92e6ab](https://github.com/utkarshdalal/GameNative/commit/4d837b92e6ab2334a83cae5a6304bc60ed48cec3) “Proton 11.0-3 ARM64ec rebuild 9: manifest entry and default for new containers (#2679)” · 22 Dec 2026 · matches windows-arm, "arm64ec"
 - [1ee9f2de0bb7](https://github.com/utkarshdalal/GameNative/commit/1ee9f2de0bb79c6dd3f93cefa88a58ae92beeef4) “Proton 11.0-3 ARM64ec rebuild 8: manifest entry and default for new containers (#2671)” · 21 Dec 2026 · matches windows-arm, "arm64ec"
 - [1a76adeaaea5](https://github.com/utkarshdalal/GameNative/commit/1a76adeaaea5d59b6b25c25659f3211788fa3026) “Manifest: Proton 11.0-3 ARM64ec rebuild 7 (#2668)” · 21 Dec 2026 · matches windows-arm, "arm64ec"
 - [f55390a6717d](https://github.com/utkarshdalal/GameNative/commit/f55390a6717dd016aa9c72b90d205f0deb0e6445) “Stop forcing D3D12 shader model 6.0 in new containers (#2664)” · 21 Dec 2026 · matches "D3D12"

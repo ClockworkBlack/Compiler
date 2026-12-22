@@ -42,4 +42,3 @@ Reports, not facts: what users or developers say, unchecked.
 - [#33](https://github.com/Droid-Deck/Drivers/pull/33) “patches: guard Adreno 831 fallback by GPU chip\_id” · open 1 Dec 2026 · matches adreno-830
 - [#25](https://github.com/Droid-Deck/Drivers/pull/25) “Fetch every A8XX command stream through the KGSL alias” · closed 26 Nov 2026 · matches adreno-830, d3d12-arm
 - [#34](https://github.com/Droid-Deck/Drivers/pull/34) “tu/kgsl: VK\_EXT\_external\_memory\_host; ir3: lower leftover fmulz/fmadz” · open 25 Nov 2026 · matches adreno-830, d3d12-arm
-- [#21](https://github.com/Droid-Deck/Drivers/pull/21) “patches: add the Adreno 831 KGSL chip id (0x44050100)” · open 22 Nov 2026 · matches adreno-830
