@@ -215,6 +215,20 @@ pages:
     tier: c
     about: Android's thermal API for games (ADPF)
 
+  - id: samsung-game-booster-settings
+    url: https://www.samsung.com/uk/support/apps-services/updates-to-game-booster-settings-and-features-on-the-samsung-galaxy-devices/
+    label: vendor
+    tier: c
+    about: Samsung's page on Game Booster's performance mode and per-game settings
+    why: "Where Game optimisation › Performance is set (an app-side lever for CPU and GPU caps, unmeasured here); a One UI change moves the path."
+
+  - id: shizuku-setup-guide
+    url: https://shizuku.rikka.app/guide/setup/
+    label: doc
+    tier: c
+    about: "Shizuku's user manual: how it starts without root"
+    why: "The F7 app's Game mode needs Shizuku; the manual says a wireless-debugging start must be redone after each reboot. A start-on-boot change would remove that step."
+
   # ---------------------------------------------------------------- Drivers and frame generation
   - id: mesa-relnotes
     url: https://docs.mesa3d.org/relnotes.html
