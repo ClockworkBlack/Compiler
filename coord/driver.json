@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T02:46Z",
+ "updated": "2026-12-23T03:00Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2806,6 +2806,24 @@
    ],
    "expect": "In the world the on-screen buttons act; the 30 s trace line reads GPU X of Y MHz",
    "updated": "2026-12-23T02:46Z"
+  },
+  {
+   "id": "pace.maxfps2-run",
+   "kind": "run",
+   "status": "testing",
+   "owner": "owner",
+   "order": 1,
+   "title": "Max FPS 2: every lever on, with FSR at Performance",
+   "next": "Handed to the owner 2026-12-23T03:00Z with the run list, shader-replace-23 and app 1.4.34, on runner f7.73 and Turnip F7spd1. Read: world fps against the expectation written before the run, the clocks, the five replaced matrix programs (jitter, frozen poses, missing people), whether FSR answered, buttons and the display on 1.4.34",
+   "evidence": [
+    "MRD413",
+    "MRD414",
+    "MRD415",
+    "MRL173",
+    "MRL174"
+   ],
+   "expect": "4 to 6.5 fps in the world by the fps session's expectation; the first minutes do not count if FSR makes its programs",
+   "updated": "2026-12-23T03:00Z"
   }
  ]
 }
