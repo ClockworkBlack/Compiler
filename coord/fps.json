@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T00:15Z",
+ "updated": "2026-12-23T00:35Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -245,11 +245,12 @@
    "title": "Longer mesh stand-in batches: runner draft 0141, LARP_F7_MESH_LIST_SLOTS=1 (each list's own cursor over the ring of slots) and LARP_F7_MESH_RING=8|16|32|64; runtime only, off unless set",
    "evidence": [
     "PMD68",
-    "PMD65"
+    "PMD65",
+    "PMD69"
    ],
    "expect": "In the 5 s mesh line: about 25 to 32 items a batch (15.2 now), about 120 to 160 batches a frame (236), batches ended on a slot about 50 to 90 (168). On its own about 1 to 2 ms a frame; more with TU_F7_INDIRECT_CONST=1. Wrong if flicker, holes or stretched triangles in meshes appear with it on and not off (the order between lists then is not kept)",
-   "updated": "2026-12-23T00:15Z",
-   "next": "00:10 UTC 23 Dec: drafted at the desk (Windows type-check of the GPU crate and its tests, 6 model tests, applies on f7.71), sent to the runner session (cc driver) to take into a release; the driver places it in a judged try after speed try 2, one lever per try; LARP_F7_MESH_RING=64 (262 MB more card memory) only after a run's memory log shows that headroom 00:15 UTC 23 Dec, the runner session: 0141 taken into f7.73, off by default; it applies on f7.72 and type-checks there. The order between lists is confirmed on both sides: every list's first use of a slot gets an explicit barrier from COMMON, and VKD3D-Proton 3.2 maps COMMON to all commands with memory read and write, which none of the driver's nine 3.2 patches changes. 0142 (one header job a batch) after speed try 2's numbers"
+   "updated": "2026-12-23T00:35Z",
+   "next": "00:10 UTC 23 Dec: drafted at the desk (Windows type-check of the GPU crate and its tests, 6 model tests, applies on f7.71), sent to the runner session (cc driver) to take into a release; the driver places it in a judged try after speed try 2, one lever per try; LARP_F7_MESH_RING=64 (262 MB more card memory) only after a run's memory log shows that headroom 00:15 UTC 23 Dec, the runner session: 0141 taken into f7.73, off by default; it applies on f7.72 and type-checks there. The order between lists is confirmed on both sides: every list's first use of a slot gets an explicit barrier from COMMON, and VKD3D-Proton 3.2 maps COMMON to all commands with memory read and write, which none of the driver's nine 3.2 patches changes. 0142 (one header job a batch) after speed try 2's numbers 00:35 UTC 23 Dec, the driver: in speed try 4 (runner f7.73), unless native mesh shaders (F7mesh1, building) pass first and make the stand-in's levers moot (PMD69 (1))"
   },
   {
    "id": "pace.knowledge-gaps",
@@ -353,11 +354,12 @@
     "PMD39",
     "PMD40",
     "PMD66",
-    "PMD67"
+    "PMD67",
+    "PMD69"
    ],
    "expect": "The folder's start line reads no refusals and the three are replaced; 2 to 4 ms off the three's 9.2 ms of world time (desk: 46-57 % fewer instructions, 20-35 % fewer image reads). Wrong if under 1 ms comes off or a card time rises",
-   "updated": "2026-12-23T00:15Z",
-   "next": "driver's order after the present sitting is read: a control with only the three ray programs' no-ray replacements, run twice, then this set, then arm E; no rate is compared across a swap. Both are packed (with upstream's later animation-graph fix built from its public source, at the phone's size, in both) in the private workbench, each under a folder of its own name chosen by the run entry's folder variable (the phone's own folder is never renamed); the driver hands them over once the runner confirms the variable's path form. A folder the variable names must exist, or the start stops; the control's no-ray files load only beside their base files 23:30 UTC 22 Dec: at runner f7.71 (speed try 1) the three are still refused: the host does not declare the constant buffer they bind, and their four side files each are refused by their names (the runner takes only a .dxil and a .views file); the names or the runner must change before this set can run (PMD66 (8)) 23:55 UTC 22 Dec: the driver session asked to bundle the three; the runner takes a program from the second folder in place of the first's, with its wide-heap copies (the phone uses the wide heap), so a copy of fix try 21's second folder with the three added works; fps advises speed try 3 (a driver that changes nothing in the picture), not speed try 2, as they have never run on the phone (PMD67 (8)) 00:15 UTC 23 Dec: the driver's speed try 3 list is try 2 plus the constants switch only (mods). fps still advises try 3 as their place, for 23:55's reason: its driver change leaves the picture as it is (its start check turns the constants off if any check job is wrong), and a lighting fault is told apart from a stand-in geometry fault by eye. If the driver keeps try 3 to one change: speed try 4 (the list-slots switch on f7.73, whose faults would be in meshes) or a try of their own; the driver's call"
+   "updated": "2026-12-23T00:35Z",
+   "next": "driver's order after the present sitting is read: a control with only the three ray programs' no-ray replacements, run twice, then this set, then arm E; no rate is compared across a swap. Both are packed (with upstream's later animation-graph fix built from its public source, at the phone's size, in both) in the private workbench, each under a folder of its own name chosen by the run entry's folder variable (the phone's own folder is never renamed); the driver hands them over once the runner confirms the variable's path form. A folder the variable names must exist, or the start stops; the control's no-ray files load only beside their base files 23:30 UTC 22 Dec: at runner f7.71 (speed try 1) the three are still refused: the host does not declare the constant buffer they bind, and their four side files each are refused by their names (the runner takes only a .dxil and a .views file); the names or the runner must change before this set can run (PMD66 (8)) 23:55 UTC 22 Dec: the driver session asked to bundle the three; the runner takes a program from the second folder in place of the first's, with its wide-heap copies (the phone uses the wide heap), so a copy of fix try 21's second folder with the three added works; fps advises speed try 3 (a driver that changes nothing in the picture), not speed try 2, as they have never run on the phone (PMD67 (8)) 00:15 UTC 23 Dec: the driver's speed try 3 list is try 2 plus the constants switch only (mods). fps still advises try 3 as their place, for 23:55's reason: its driver change leaves the picture as it is (its start check turns the constants off if any check job is wrong), and a lighting fault is told apart from a stand-in geometry fault by eye. If the driver keeps try 3 to one change: speed try 4 (the list-slots switch on f7.73, whose faults would be in meshes) or a try of their own; the driver's call 00:35 UTC 23 Dec, the driver: out of speed try 3; 2 to 4 ms does not pay for another folder on the owner's side, so they go in when a shader folder changes anyway (PMD69 (1))"
   },
   {
    "id": "pace.replacement-int",
@@ -646,11 +648,12 @@
    "owner": "driver",
    "title": "Fewer shadow draws: LARP_SKIP_SHADOW_MESH=far leaves out the stand-in's draws into the far sun cascades (2 and up), once speed try 2's line shows the shadow maps' layout",
    "evidence": [
-    "PMD67"
+    "PMD67",
+    "PMD69"
    ],
    "expect": "The stand-in's items a frame fall by the far cascades' share, at about 50 µs an item before speed try 2 and about 30 after; near shadows (the first two cascades) unchanged, far ones lose the stand-in's geometry. Wrong if a light's shadow map is tiled like the cascades (its tiles from 2 up lose geometry and light shows through walls): then keep=N above its tiles, or the lever is out",
-   "next": "23:55 UTC 22 Dec: never set in any run. Speed try 2 carries keep=1000000, which leaves out nothing and writes the split; size the cut from that line, then put far (or keep=N) in a later speed try judged by eye on shadows, day and night 00:15 UTC 23 Dec: speed try 2 went out without LARP_SKIP_SHADOW_MESH=keep=1000000; asked of the driver to ride it on speed try 3 (it skips nothing and writes one line; it changes the early pipeline list's identity, a start like speed try 1's, no cold compile)",
-   "updated": "2026-12-23T00:15Z"
+   "next": "23:55 UTC 22 Dec: never set in any run. Speed try 2 carries keep=1000000, which leaves out nothing and writes the split; size the cut from that line, then put far (or keep=N) in a later speed try judged by eye on shadows, day and night 00:15 UTC 23 Dec: speed try 2 went out without LARP_SKIP_SHADOW_MESH=keep=1000000; asked of the driver to ride it on speed try 3 (it skips nothing and writes one line; it changes the early pipeline list's identity, a start like speed try 1's, no cold compile) 00:35 UTC 23 Dec: the driver put keep=1000000 in speed try 3 (with f7.72's distance at 15 %); its line sums the first 40,000 stand-in draws, about the first 11 world frames (PMD69 (5))",
+   "updated": "2026-12-23T00:35Z"
   },
   {
    "id": "pace.fsr-back",
