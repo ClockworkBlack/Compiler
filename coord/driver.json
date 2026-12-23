@@ -1859,11 +1859,12 @@
     "MRD405",
     "MRD418",
     "MRD420",
-    "MRD421"
+    "MRD421",
+    "MRD425"
    ],
    "expect": "The start test passes, the runner drops its stand-in, the picture stays whole and a world frame gets a tenth to a fifth shorter. Wrong if the test fails (the log names the step), the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "shader-replace-24 (MRD418) rides along in place of 23. 01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (Max FPS plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after the Max FPS result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141 Moves to runner f7.75 with the by-size shadow rule and shader-replace-24 (next list e0593bd9, checked: only native1 and fg4x's build line differ); the seed made with f7.75 is to be added when it is ready. 23 Dec 04:50 UTC: everything for this run is checked and held: F7mesh3, f7.75, shader-replace-24, the seed folder shader-seed-1 (7,169 files) and run list 27fdd1a1 (only native1 changes from e0593bd9). It goes to the owner once the 4x run's cache key line equals the seed's; else the seed is made again (35 minutes).",
-   "updated": "2026-12-23T04:46Z"
+   "next": "shader-replace-24 (MRD418) rides along in place of 23. 01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (Max FPS plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after the Max FPS result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141 Moves to runner f7.75 with the by-size shadow rule and shader-replace-24 (next list e0593bd9, checked: only native1 and fg4x's build line differ); the seed made with f7.75 is to be added when it is ready. 23 Dec 04:50 UTC: everything for this run is checked and held: F7mesh3, f7.75, shader-replace-24, the seed folder shader-seed-1 (7,169 files) and run list 27fdd1a1 (only native1 changes from e0593bd9). It goes to the owner once the 4x run's cache key line equals the seed's; else the seed is made again (35 minutes). 06:35 UTC: runner f7.76 and shader-replace-25 (MRD425) take the places of f7.75 and 24, with LARP_F7_MUL_FORM for the nine other programs; the list is being remade.",
+   "updated": "2026-12-23T06:27Z"
   },
   {
    "id": "pace.indexed-driver",
