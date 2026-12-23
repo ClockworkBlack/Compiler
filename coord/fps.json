@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T01:33Z",
+ "updated": "2026-12-23T02:06Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -669,6 +669,19 @@
    "expect": "About 15 to 40 ms off a 320 to 390 ms world frame at the same heat, net of FSR's own passes (about 1.5 ms, 2 to 6 at worst; the gpu session's prices), a softer picture. Wrong if the GPU's frame shortens by under 15 ms (pixels then matter as little as on 17 Dec, MRL25), or if FSR's surfaces (depth by atomic maximum, lock and luma) show faults: the kind of view f7.71 changed, never yet run with FSR",
    "next": "23:55 UTC 22 Dec: needs the runner session's word on its start cost at f7.71 (on 18 Dec's runner the variable changed the early pipeline list's identity and cost two cold starts) and the owner's on the softer picture; after speed tries 2 and 3 00:10 UTC 23 Dec: the runner session's word (23:52 UTC): the variable re-keys no program on f7.71, but changes the early pipeline list's identity; FSR makes its own pipelines at its first frame and each change of size; the guard pass is made once; FSR-path title programs not drawn since 18 Dec may be translated at first use, with stutter; try it first in a run that is not a speed measurement. Asked of the owner (22 Dec, 23:58 UTC): FSR Performance back on in a later try, accepting a softer picture and possibly one slow first start; no answer yet (PMD68 (4))",
    "updated": "2026-12-23T00:10Z"
+  },
+  {
+   "id": "pace.app-taps",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "GameNative F7 patch 0118 (1.4.33): the tap hold follows a 1 to 3 fps game's frame time up to 2 s (was capped at 160 ms), and the performance HUD on again once",
+   "evidence": [
+    "PMD71"
+   ],
+   "expect": "Buttons on the on-screen pad act in GTA VI's world; the 30 s F7 input lines read each hold at about 1.25 frame times (500 to 1,100 ms at 1 to 2.5 fps), not 160 ms; the HUD shows at the first start of 1.4.33. Wrong if taps still fail with holds that long (then the pad link itself, not the timing)",
+   "updated": "2026-12-23T02:06Z",
+   "next": "02:06 UTC 23 Dec: drafted by fps on the 0117 tree, desk-checked (3 JVM tests and an end-to-end check), on claude/hopeful-mendel-q76m7r; handed to the driver to take into its branch and build 1.4.33"
   }
  ]
 }

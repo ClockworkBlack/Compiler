@@ -1,0 +1,183 @@
+From 6928b655927d05ef937091df6283ef4a6fe6484f Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 01:53:47 +0000
+Subject: [PATCH] F7: taps a 1 to 3 fps game can see, and the performance HUD
+ back on (1.4.33)
+
+The tap hold (F7Tap, patch 0059) was capped at 160 ms, made for GTA V at 12 to 19 fps, and was 60 ms at 1 fps or less. GTA VI's world runs at 1 to 3 fps: in the 22 Dec 22:59 UTC run every tap stayed 160 ms while the game read the pad about every 440 ms, so most taps of the on-screen pad were never seen. The hold now follows the frame time (1.25 frames + 10 ms) up to 2 s; 160 ms while no fresh reading exists. JVM tests: F7TapHoldTest.
+
+The performance HUD (Quick Menu > Performance HUD) is turned on once more at 1.4.33's first start, and every session's trace says whether it is on and where its switch is.
+---
+ app/build.gradle.kts                          |  4 +--
+ .../main/java/app/gamenative/f7/F7Defaults.kt |  7 ++++
+ .../main/java/app/gamenative/f7/F7Session.kt  |  4 +++
+ app/src/main/java/app/gamenative/f7/F7Tap.kt  | 35 +++++++++++++++----
+ .../java/app/gamenative/f7/F7TapHoldTest.kt   | 27 ++++++++++++++
+ 5 files changed, 69 insertions(+), 8 deletions(-)
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7TapHoldTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 64c11b5..2b894ea 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 61
+-        versionName = "1.4.32"
++        versionCode = 62
++        versionName = "1.4.33"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Defaults.kt b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+index 3f92745..24cf61e 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Defaults.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+@@ -16,6 +16,8 @@ import timber.log.Timber
+  *
+  * - [applyOnce]: once per install, turn on what makes a failed launch readable:
+  *   Settings › Debug › Enable Wine Debug Logs, and the performance overlay.
++ *   1.4.33 (patch 0118) turns the performance overlay on once more, at its first start: the owner had lost it
++ *   (one tap on Quick Menu › Performance HUD › Performance HUD turns it off for every game, for good).
+  * - [forGtaV]: a new container for GTA V Enhanced (3240220) or Legacy (271590) starts with the
+  *   project's settings (kit/wine/ENHANCED.md step 4), each one only when it can work here.
+  */
+@@ -29,6 +31,11 @@ object F7Defaults {
+         if (!context.packageName.endsWith(".f7")) return
+         runCatching {
+             val prefs = context.getSharedPreferences("f7_defaults", Context.MODE_PRIVATE)
++            if (!prefs.getBoolean("hud_on_v2", false)) {
++                PrefManager.showFps = true
++                prefs.edit().putBoolean("hud_on_v2", true).apply()
++                Timber.i("F7 defaults: performance overlay on again (1.4.33, once)")
++            }
+             if (prefs.getBoolean("applied_v1", false)) return
+             PrefManager.enableWineDebug = true
+             PrefManager.showFps = true
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 0e53189..ac84f0f 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -58,6 +58,10 @@ object F7Session {
+         runCatching { F7Memory.launcher = F7Memory.launcherLevel(container) }
+         runCatching { F7GameSettings.atPlay(context, container) }.onFailure { Timber.w(it, "F7 game settings not applied") }
+         runCatching { F7Trace.step("F7 tap", F7Tap.load(container)) }.onFailure { Timber.w(it, "F7 tap not loaded") }
++        runCatching {
++            F7Trace.step("F7 HUD", if (app.gamenative.PrefManager.showFps) "performance HUD on"
++                else "performance HUD off: to show it, open the Quick Menu (the ≡ button) › Performance HUD › Performance HUD")
++        }
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
+         val ownFg = runCatching { F7Fg.sessionStart(container) }.getOrElse { "not started: ${it.message}" }
+         if (ownFg != "off") F7Trace.step("F7 fg", ownFg)
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tap.kt b/app/src/main/java/app/gamenative/f7/F7Tap.kt
+index fd80b96..e81f4ea 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tap.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tap.kt
+@@ -13,9 +13,16 @@ import java.util.Locale
+  * is lost often, on the on-screen pad and on a real one alike.
+  *
+  * Here every change of a button, and of a trigger past its first tenth, stays in the state for a minimum time
+- * before the opposite change is let through: one and a quarter game frames plus 10 ms, between 35 and 160 ms,
++ * before the opposite change is let through: one and a quarter game frames plus 10 ms, between 35 ms and 2 s,
+  * from the app's own frame times. A press reaches the game at once, as before; only a release (or a second
+  * press) that follows too soon waits. Sticks are not touched. f7Test.tapPlain turns it off.
++ *
++ * 1.4.33 (patch 0118): the top was 160 ms, made for GTA V at 12 to 19 fps. GTA VI's world runs at 1 to 3 fps
++ * (frames 330 to 1,000 ms apart, and freezes of seconds on a first start after a change): in the 22 Dec 22:59 UTC
++ * run every tap stayed 160 ms while the game read the pad about every 440 ms, so most taps were never seen and
++ * the on-screen pad looked dead while its sticks worked. Under 1 fps the hold was even 60 ms. Now the hold
++ * follows the frame time up to 2 s; with no frame reading at all (no game frames measured yet, or a reading
++ * over 10 s old) it is 160 ms, the old top.
+  */
+ object F7Tap {
+     private const val SLOTS = 4
+@@ -25,7 +32,7 @@ object F7Tap {
+     private val owed = Array(SLOTS) { BooleanArray(N) }
+     private val lastLevel = Array(SLOTS) { FloatArray(2) }
+     @Volatile private var off = false
+-    @Volatile private var holdMs = 60L
++    @Volatile private var holdMs = UNKNOWN_MS
+     private var holdAt = 0L
+     private var changes = 0
+     private var kept = 0
+@@ -35,10 +42,10 @@ object F7Tap {
+         off = container.getExtra("f7Test.tapPlain", "") == "true"
+         synchronized(this) {
+             for (s in 0 until SLOTS) { shown[s].fill(false); since[s].fill(0L); owed[s].fill(false); lastLevel[s].fill(0f) }
+-            changes = 0; kept = 0; holdMs = 60L; holdAt = 0L
++            changes = 0; kept = 0; holdMs = UNKNOWN_MS; holdAt = 0L
+         }
+         return if (off) "off (f7Test.tapPlain): buttons reach the game as they are"
+-        else "on: every button change stays at least 1.25 game frames + 10 ms (35 to 160 ms), so a slow game sees quick taps"
++        else "on: every button change stays at least 1.25 game frames + 10 ms (35 ms to 2 s; 160 ms until the game's frame rate is known), so a slow game sees quick taps"
+     }
+ 
+     /** Off for this session, whatever the container says (an installer session: a wizard needs no stretched taps). */
+@@ -48,11 +55,27 @@ object F7Tap {
+         return "off ($why): buttons reach the guest as they are"
+     }
+ 
++    const val MIN_MS = 35L
++    const val MAX_MS = 2000L
++    const val UNKNOWN_MS = 160L
++    private const val STALE_MS = 10_000L
++
++    /**
++     * The hold for a game drawing [fps] frames a second, as read [ageMs] ago; null when nothing was read.
++     * A reading of 0 that is fresh is a game that drew nothing in the window (a freeze): the longest hold.
++     */
++    @JvmStatic
++    fun holdFor(fps: Float?, ageMs: Long): Long = when {
++        fps == null || fps.isNaN() || fps < 0f || ageMs > STALE_MS -> UNKNOWN_MS
++        fps < 0.625f -> MAX_MS
++        else -> (1250f / fps + 10f).toLong().coerceIn(MIN_MS, MAX_MS)
++    }
++
+     private fun hold(now: Long): Long {
+         if (now - holdAt >= 2000L) {
+             holdAt = now
+-            val fps = runCatching { PowerManager.latestMetrics?.fps }.getOrNull() ?: 0f
+-            holdMs = if (fps > 1f) (1250f / fps + 10f).toLong().coerceIn(35L, 160L) else 60L
++            val m = runCatching { PowerManager.latestMetrics }.getOrNull()
++            holdMs = holdFor(m?.fps, if (m == null) Long.MAX_VALUE else System.currentTimeMillis() - m.timestampMs)
+         }
+         return holdMs
+     }
+diff --git a/app/src/test/java/app/gamenative/f7/F7TapHoldTest.kt b/app/src/test/java/app/gamenative/f7/F7TapHoldTest.kt
+new file mode 100644
+index 0000000..55c4748
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7TapHoldTest.kt
+@@ -0,0 +1,27 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++/** The tap hold of patch 0118: it follows the game's frame time up to 2 s, and is 160 ms when nothing was read. */
++class F7TapHoldTest {
++    @Test fun fastGamesKeepTheOldHold() {
++        assertEquals(35L, F7Tap.holdFor(60f, 0L))  // 30.8 ms, held at the floor
++        assertEquals(51L, F7Tap.holdFor(30f, 0L))  // the menus in the 22:59 run
++        assertEquals(114L, F7Tap.holdFor(12f, 0L)) // GTA V's 12 fps
++    }
++
++    @Test fun slowGamesAreNoLongerCappedAt160() {
++        assertEquals(565L, F7Tap.holdFor(2.25f, 0L)) // speed try 1's world: was 160 ms against 444 ms frames
++        assertEquals(1051L, F7Tap.holdFor(1.2f, 0L)) // the 23 Dec screenshot's 1.2 fps
++        assertEquals(1260L, F7Tap.holdFor(1f, 0L))   // was 60 ms at 1 fps and below
++    }
++
++    @Test fun freezesAndUnknownReadings() {
++        assertEquals(2000L, F7Tap.holdFor(0.5f, 0L))
++        assertEquals(2000L, F7Tap.holdFor(0f, 1000L))        // a fresh reading of no frames: a freeze
++        assertEquals(160L, F7Tap.holdFor(null, Long.MAX_VALUE)) // no reading yet
++        assertEquals(160L, F7Tap.holdFor(2f, 10_001L))       // a reading from an earlier session
++        assertEquals(160L, F7Tap.holdFor(Float.NaN, 0L))
++    }
++}
+-- 
+2.43.0
+

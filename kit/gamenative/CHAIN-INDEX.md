@@ -2,18 +2,25 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 5; cited by the chain: 2; not cited: 3.
+- Files: 6; cited by the chain: 2; not cited: 4.
 - Sections: 106; in the chain: 97; not cited yet: 9.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 9 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
+- `0118-taps-and-hud.md`: Taps a 1 to 3 fps game can see, and the performance HUD back on, version 1.4.33: patch 0118 (23 Dec 2026)
 - `KEEP-THE-DOWNLOAD.md`: Keeping GTA V Enhanced's download through the F7 app's one uninstall
 - `OFFICIAL-APP-ROUTE.md`: GTA V Enhanced by GameNative's own solution: the official app
 - `upstream-report-gta5-activation.md`: Reports for GameNative: Rockstar's own launcher under the arm64ec Proton, and "Activation Required" for GTA V Legacy
 
 ## Files
+
+### 0118-taps-and-hud.md
+
+- **Title:** Taps a 1 to 3 fps game can see, and the performance HUD back on, version 1.4.33: patch 0118 (23 Dec 2026)
+- **Labels used:** none
+- **Cited as a whole by:** no line
 
 ### FULL-STEAM.md
 
