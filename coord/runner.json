@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T04:10Z",
+  "updated": "2026-12-23T04:45Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -499,9 +499,9 @@
     {
       "id": "gpu.native-mesh-seed",
       "kind": "build",
-      "status": "testing",
-      "owner": "runner",
-      "title": "A seed for the driver's own mesh shaders: the 5,682 translations a native start would make (every saved mesh program and the pixel programs that read barycentrics), made on a build machine as the phone's host and copied in by the runner (f7.74 and later); the first job run made them in 17 minutes, a second with f7.75's program adds the quad-mask variants",
+      "status": "ready",
+      "owner": "owner",
+      "title": "A seed for the driver's own mesh shaders: the translations a native start would make (every saved mesh program, the pixel programs that read barycentrics, and those programs' quad-mask variants: 7,169 entries), made on a build machine as the phone's host with runner f7.75's program and handed to the driver session; the runner copies them in (f7.74 and later)",
       "evidence": [
         "MFD13",
         "MFD14",
@@ -509,8 +509,8 @@
         "MFO4"
       ],
       "expect": "The seed's key equals the phone's key line and the first native start translates nothing. Wrong if the keys differ: then the runner ignores the seed and the start warms up",
-      "next": "The driver session compares the seed's key with the key line of the first f7.75 run on the phone",
-      "updated": "2026-12-23T04:10Z"
+      "next": "The driver session compares the seed's key with the key line of the first f7.75 run on the phone, then the owner runs the native entry with the seed folder set",
+      "updated": "2026-12-23T04:45Z"
     },
     {
       "id": "gpu.native-mesh-first-run",
@@ -674,6 +674,59 @@
       ],
       "expect": "With every switch unset it draws what f7.73 draws, with no shader warm-up; with frame generation on, the pictures are spaced over the frame. Wrong if the first start translates programs or the colours change",
       "updated": "2026-12-23T04:10Z"
+    },
+    {
+      "id": "gpu.fsr-lowest-step",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "FSR's lowest step: the runner draws 432x240 for a 1280x720 picture at one third scale (640x368 today; 544x304 at 0.42). No build needed, no shader-cache key reads it",
+      "switch": {
+        "name": "LARP_UPSCALER_SCALE",
+        "value": "ultra performance (one third), or 0.42 for a middle step",
+        "build": "any"
+      },
+      "evidence": [
+        "MFD29",
+        "MFL12",
+        "MFO15"
+      ],
+      "expect": "Up to about 50 ms less card time a frame of 216, by an unclean comparison of the two Max FPS runs; the picture gets soft and shimmers on fine detail. Wrong if the card's time a frame does not fall",
+      "updated": "2026-12-23T04:45Z"
+    },
+    {
+      "id": "other.reverb-off",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "The audio threads' room reverb off: two audio threads ran 19 % of a processor each in the world; the switch gives the dry sound without the convolution",
+      "switch": {
+        "name": "LARP_DSP_REVERB",
+        "value": "0",
+        "build": "any"
+      },
+      "evidence": [
+        "MFD30",
+        "MFL13",
+        "MFO17"
+      ],
+      "expect": "At most 0.4 of a processor less heat, no frames by itself; rooms and tunnels lose their echo. Wrong if the two threads' time does not fall",
+      "updated": "2026-12-23T04:45Z"
+    },
+    {
+      "id": "other.thread-kinds",
+      "kind": "learn",
+      "status": "open",
+      "owner": "runner",
+      "title": "What the 109 threads below the busiest eight are: they ran 2.2 of the world's 4.5 busy processors and the runner's line names none of them",
+      "evidence": [
+        "MFD31",
+        "MFL13",
+        "MFO16"
+      ],
+      "expect": "A pool of the title's own workers that share one start routine, and some that poll; then a worker limit or a slower poll may be worth building",
+      "next": "The line of every thread's time by kind is written for runner f7.76 (the title's own threads by start routine, named ones by name); built when the driver session asks",
+      "updated": "2026-12-23T04:45Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
