@@ -2,6 +2,12 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 23 December 2026 (the upscaler)
+
+| File | Said | Now |
+|---|---|---|
+| `chain-inbox/2026-12-23-app-levers/README.md`, MCD46 and MCD49 (written the same hour) | The upscaler is already on; FSR through the runner has never run on the phone | It is off since 18 December (`LARP_UPSCALER=off` typed for the dots test), and FSR ran on 17 December at 640x368 (MRD45, MRD46) |
+
 ## Stale statements fixed on 15 December 2026 by report 21 (Gamescope's newer payload, wave32)
 
 | File | Said | Now |
