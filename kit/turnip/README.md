@@ -35,6 +35,8 @@
 | `patches/0032-tu-the-constants-start-up-check-gets-a-control-and-t.patch` | Mesa `src/freedreno/vulkan` (`tu_f7_probe.cc`, `tu_cmd_buffer.cc`, `tu_device.cc`, `tu_device.h`): 0031's check gets a **control**: with the constants on, a job of a program that does load the group counts follows each job that is given constants; the constants now go on only if every one of those 192 jobs kept the driver's copy and wrote the right counts as well. `TU_F7_INDIRECT_CONST` gets two values for telling a fault's cause, decided by the same check: `3` puts a full wait for idle before each job given constants, `4` a full wait, a cache invalidation and a second full wait (all the shared copy did but the copy); `2`, `5` and `6` are `1`, `3` and `4` without the check, for the desk; any other value leaves the switch off and says so. The test's lines keep their count (16, and 47 timestamps). Unset or at `1`, no command changes against 0031 outside the check. Checked on the host build; **in F7waits6 (published 21 Dec), not run on a device** |
 | `patches/0033-tu-count-the-draws-that-follow-a-compute-job-with-no.patch` | Mesa `src/freedreno/vulkan` (`tu_cmd_buffer.cc`, `tu_cmd_buffer.h`, `tu_device.cc`, `tu_device.h`): a **count**, with the once-a-minute lines, of the draws that were the first after a compute job of their command buffer: how many had a full wait on its way (a barrier asked for it), how many had none, and of those how many had no barrier at all between the job and the draw. And a **switch**, `TU_F7_CS_DRAW_WAIT=1`, on this GPU's generation only: such a draw with no wait on its way gets one full wait for idle and a cache invalidation written before it. Unset or `0`: no GPU command changes; any other value says in one line that it changes nothing. No shader or pipeline-cache key changes |
 | `patches/0034-tu-the-A830-s-doubled-private-memory-for-the-graphic.patch` | Mesa `src/freedreno/vulkan` (`tu_shader.cc`, `tu_device.h`): the Adreno 830's **doubled private memory** (a hardware bug's cure upstream gives compute only) for vertex and pixel programs too, `TU_F7_PVTMEM_X2=0` for the stock size; and a `pvtmem use` line that says how far the threads really reach into it. **Not run on the phone** (below) |
+| `patches/0035-tu-program-marks-in-the-command-stream-for-a-device-loss.patch` | Mesa `src/freedreno/vulkan`: marks in the command stream that **name the programs running when the GPU is lost** (`TU_F7_MARKS=0` leaves them out). Its section is below |
+| `patches/0036-tu-upstream-s-mesh-shaders-behind-TU_F7_MESH-with-a-start-up-check.patch` | Mesa's compiler and `src/freedreno`: upstream's **mesh shaders drawn by the GPU itself** (merge request !47485, Connor Abbott, not merged yet), behind the switch `TU_F7_MESH` (off by default) and a **test at the start** of the session. It takes the recipe's community emulation out. **Not run on the phone** (below) |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and, when the build was started by hand, to `refs/builds/f7-turnip` (a push build writes neither). The zip is never committed |
 
@@ -941,3 +943,35 @@ A mark becomes a program through VKD3D's own log: `F7 shader: CS hash <program> 
 **Published (run 87, 22 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7pvt2-run87` (from commit `1956332a`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7pvt2.zip`, 2,698,023 bytes, SHA-256 `72aee0844febb9d168799180ac656be54ba4359c0c0c17db4187f9a4cf54a8d8` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). It carries 0001–0017, 0034 and 0035, nothing else. Checked: `meta.json` declares the pinned `tuBuildId` `477940b5621f205cd36cd817f3dc54ee13242f69` and those 19 patches, the pinned ID's first 16 bytes are in the driver at offset 730,848, and the library holds the marks' lines, `TU_F7_MARKS` and 0034's switch, and none of 0018 to 0033's. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7pvt2**. It goes to the owner with fix try 13. After a loss, `tools/readmarks` in the private workbench turns the marks into program hashes.
 
 Run on the phone (22 Dec, 10:18 UTC, 312 s, no device loss): the start line reads `program marks in the command stream: on`, and each minute a `Program marks recorded` line counts them (4,354 compute jobs and 9,605 program changes in one), none without a module (MRD351).
+
+## Speed try 3's driver, F7spd1 (22 Dec, not yet run on the phone)
+
+**Published (run 89, 22 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7spd1-run89` (from commit `4855910b`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7spd1.zip`, 2,721,153 bytes, SHA-256 `3a7f09bba2c48d5211b1c48dd5c94f595ad30dbfdfef55794ec083bc879edf29` (downloaded; GitHub's own digest agrees). It carries 0001–0035 with the pinned `tuBuildId`, so the saved pipelines stay valid. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7spd1**. The run that uses it adds one variable, `TU_F7_INDIRECT_CONST=1` (patches 0031 and 0032).
+
+## Patch 0036: the GPU draws the mesh shaders itself (23 Dec, not yet run on the phone)
+
+**Why.** The game draws its world in meshlets, small groups of triangles that a mesh program builds. Today a stand-in in the runner does that with ordinary compute jobs: about 190 of 366 ms of the GPU's work a frame in the world (Speed try 1's run and the pace session's reading). The Adreno 830 has hardware for it, and upstream's merge request !47485 drives it. The owner asked for it on 22 Dec.
+
+**The switch `TU_F7_MESH`:**
+
+| Value | What happens |
+|---|---|
+| unset, `0` | Mesh shaders are not offered |
+| `1` | At the session's start the driver tests them on a device of its own and offers them only if every step was right |
+| `2` | Offered without the test. For the desk only |
+
+**The test.** Up to ten steps, each compared by the programs' own counters and by every pixel of a small picture: an empty draw, one meshlet, three, a culled triangle, an indirect draw, a counted indirect draw, draws between compute jobs, a task shader, 768 meshlets of the largest size, and corner values in the pixel program (only with `TU_F7_BARYCENTRIC=1`). A step waits one second at most. The first wrong step ends it: the game then sees a driver without mesh shaders. The lines are in `turnip-memory.log` and start with `mesh check:`; the verdict is kept in the session's folder for the game's other processes, and a test that never ended counts as failed.
+
+**What a run needs besides:** a runner that uses mesh shaders of the driver (f7.72 or later) and `TU_F7_BARYCENTRIC=1`.
+
+**What can go wrong.** If the helper core's firmware on this phone does not do what upstream's code expects, the GPU can hang at the first mesh draw: a frozen picture for some seconds, at worst a restart of the phone. Nothing lasting. The test is there to meet that before the game does. A pass with mesh shaders always draws straight to memory, never in tiles.
+
+**Checked on the desk** [doc, host]; no GPU ran a mesh program of this driver yet:
+- the test itself, on Mesa's software driver: every step it can run is right, with exact counters and pixels, and it finds the triangle that driver drops in the culling step;
+- on the simulated Adreno 830 (which runs nothing) every step records with all of Mesa's own checks on; with `TU_F7_MESH=1` the test fails at step 1 as it must there, and the extension is not offered;
+- the commands of all ten steps, decoded and compared with upstream's untouched branch: the same but for addresses, the A8XX cache registers, what the recipe sets on every draw, and a push constant written at its exact length;
+- with the switch off, 1,769 of the game's own programs (351 vertex, 1,014 pixel, 404 compute) compile to the same machine code as with 0001–0035. The commands of ordinary draws and compute jobs differ only in registers that upstream's branch changed, each with its reason.
+
+**Saved pipelines.** Stored shaders have another layout, so this driver starts with an empty cache of its own: its first session compiles everything again.
+
+It must stay the last patch, or later ones must be made on top of it.
