@@ -24,7 +24,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Profileable from the shell, version 1.4.34: patch 0119 (23 Dec 2026) | **not cited yet** |
+| Profileable from the shell: patch 0120 (23 Dec 2026; first numbered 0119, which the driver's own 0119 took) | **not cited yet** |
 
 ### FULL-STEAM.md
 

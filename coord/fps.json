@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T02:22Z",
+ "updated": "2026-12-23T02:12Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -673,15 +673,15 @@
   {
    "id": "pace.app-taps",
    "kind": "fix",
-   "status": "ready",
+   "status": "testing",
    "owner": "driver",
    "title": "GameNative F7 patch 0118 (1.4.33): the tap hold follows a 1 to 3 fps game's frame time up to 2 s (was capped at 160 ms), and the performance HUD on again once",
    "evidence": [
     "PMD71"
    ],
    "expect": "Buttons on the on-screen pad act in GTA VI's world; the 30 s F7 input lines read each hold at about 1.25 frame times (500 to 1,100 ms at 1 to 2.5 fps), not 160 ms; the HUD shows at the first start of 1.4.33. Wrong if taps still fail with holds that long (then the pad link itself, not the timing)",
-   "updated": "2026-12-23T02:06Z",
-   "next": "02:06 UTC 23 Dec: drafted by fps on the 0117 tree, desk-checked (3 JVM tests and an end-to-end check), on claude/hopeful-mendel-q76m7r; handed to the driver to take into its branch and build 1.4.33"
+   "updated": "2026-12-23T02:12Z",
+   "next": "02:06 UTC 23 Dec: drafted by fps on the 0117 tree, desk-checked (3 JVM tests and an end-to-end check), on claude/hopeful-mendel-q76m7r; handed to the driver to take into its branch and build 1.4.33 02:12 UTC 23 Dec, the driver: 0118 taken unchanged, 1.4.33 building (run 139) with its own 0119; 28 stored starts show the game's first press in the menus, so the pad link was not dead and the cause stands. fps's profileable patch renumbered 0120 (manifest only)"
   },
   {
    "id": "pace.hair-off",

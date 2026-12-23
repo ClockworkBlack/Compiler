@@ -31,10 +31,10 @@ The owner (23 Dec): after a change, the on-screen pad's input is not accepted un
 
 **What would prove it:** in the first world minutes of the next run, buttons on the on-screen pad act. The 30 s `F7 input` lines read "each stays" at about 1.25 frame times (500–1,100 ms at 1–2.5 fps), not 160.
 
-# Profileable from the shell, version 1.4.34: patch 0119 (23 Dec 2026)
+# Profileable from the shell: patch 0120 (23 Dec 2026; first numbered 0119, which the driver's own 0119 took)
 
 One manifest line, `<profileable android:shell="true"/>`: simpleperf, run from `adb shell` on Android 10 or later, can then sample the app and the processes it starts. Those processes (Wine, FEX, the runner, the GPU driver) all run under the app's user. No root and no debuggable build are needed. Nothing changes at run time.
 
 It is the way to see where the game's CPU time goes now that the busiest title thread spends 150–195 ms of CPU a frame. FEX's translated code has no symbols, but its share still separates from Wine, the runner, the driver and the kernel.
 
-Checked here: the manifest still parses as XML, and the patch applies after 0118 (both made on the 0117 tree in order). Not built.
+Checked here: the manifest still parses as XML. The patch is manifest-only, with no version change, and applies after the driver's 0119 (on c1dc119 + 0001–0119). Not built.
