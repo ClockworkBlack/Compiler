@@ -8333,6 +8333,13 @@
    ]
   },
   {
+   "id": "MCD38",
+   "where": "chain-inbox/2026-12-23-mesh-switches/README.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -13965,6 +13972,11 @@
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-22-runner-source": {
+   "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-23-mesh-switches": {
    "ready": 0,
    "needs a label": 0,
    "nothing to fold in": 0
