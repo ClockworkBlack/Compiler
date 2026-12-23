@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T02:06Z",
+ "updated": "2026-12-23T02:22Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -249,8 +249,8 @@
     "PMD69"
    ],
    "expect": "In the 5 s mesh line: about 25 to 32 items a batch (15.2 now), about 120 to 160 batches a frame (236), batches ended on a slot about 50 to 90 (168). On its own about 1 to 2 ms a frame; more with TU_F7_INDIRECT_CONST=1. Wrong if flicker, holes or stretched triangles in meshes appear with it on and not off (the order between lists then is not kept)",
-   "updated": "2026-12-23T01:33Z",
-   "next": "00:10 UTC 23 Dec: drafted at the desk (Windows type-check of the GPU crate and its tests, 6 model tests, applies on f7.71), sent to the runner session (cc driver) to take into a release; the driver places it in a judged try after speed try 2, one lever per try; LARP_F7_MESH_RING=64 (262 MB more card memory) only after a run's memory log shows that headroom 00:15 UTC 23 Dec, the runner session: 0141 taken into f7.73, off by default; it applies on f7.72 and type-checks there. The order between lists is confirmed on both sides: every list's first use of a slot gets an explicit barrier from COMMON, and VKD3D-Proton 3.2 maps COMMON to all commands with memory read and write, which none of the driver's nine 3.2 patches changes. 0142 (one header job a batch) after speed try 2's numbers 00:16 UTC 23 Dec, the driver: in speed try 4 (runner f7.73), unless native mesh shaders (F7mesh1, building) pass first and make the stand-in's levers moot (PMD69 (1)) 01:31 UTC 23 Dec: the driver moved the owner's Max FPS set onto runner f7.73 (same keys and path as f7.72 with its switches off) with 9 settings lines (lighting and time-of-day quality out); fps advised LIST_SLOTS=1 ride in it (runtime only, no warm-up; about 1 to 6 ms with the constants on), judged by its own counters, and first off if any mesh shape fault shows 01:33 UTC 23 Dec, the driver: the Max FPS list went to the owner at 01:30 UTC without it, and stays so: within run-to-run noise, a second list costs the owner a file swap, and one more suspect for a shape fault beside nine untried settings lines. If native mesh shaders (native1) work, the stand-in and this switch go; if not, it rides on the next stand-in run as a rider, judged by its counters. fps's Max FPS expectation and the two replacement checks are recorded as the driver's MRO99"
+   "updated": "2026-12-23T02:22Z",
+   "next": "00:10 UTC 23 Dec: drafted at the desk (Windows type-check of the GPU crate and its tests, 6 model tests, applies on f7.71), sent to the runner session (cc driver) to take into a release; the driver places it in a judged try after speed try 2, one lever per try; LARP_F7_MESH_RING=64 (262 MB more card memory) only after a run's memory log shows that headroom 00:15 UTC 23 Dec, the runner session: 0141 taken into f7.73, off by default; it applies on f7.72 and type-checks there. The order between lists is confirmed on both sides: every list's first use of a slot gets an explicit barrier from COMMON, and VKD3D-Proton 3.2 maps COMMON to all commands with memory read and write, which none of the driver's nine 3.2 patches changes. 0142 (one header job a batch) after speed try 2's numbers 00:16 UTC 23 Dec, the driver: in speed try 4 (runner f7.73), unless native mesh shaders (F7mesh1, building) pass first and make the stand-in's levers moot (PMD69 (1)) 01:31 UTC 23 Dec: the driver moved the owner's Max FPS set onto runner f7.73 (same keys and path as f7.72 with its switches off) with 9 settings lines (lighting and time-of-day quality out); fps advised LIST_SLOTS=1 ride in it (runtime only, no warm-up; about 1 to 6 ms with the constants on), judged by its own counters, and first off if any mesh shape fault shows 01:33 UTC 23 Dec, the driver: the Max FPS list went to the owner at 01:30 UTC without it, and stays so: within run-to-run noise, a second list costs the owner a file swap, and one more suspect for a shape fault beside nine untried settings lines. If native mesh shaders (native1) work, the stand-in and this switch go; if not, it rides on the next stand-in run as a rider, judged by its counters. fps's Max FPS expectation and the two replacement checks are recorded as the driver's MRO99 02:22 UTC 23 Dec: the Max FPS run (01:33 UTC, the runner's reading) had 380 batch ends a frame in the dense scene (slot 228, other 150); list slots can remove at most 60 %, about 2 to 7 ms. The header-merge idea (one header job a batch) is shelved: the prepare stage took 5 ms a frame on average (9.5 dense), under the 10 ms bar (PMD72)"
   },
   {
    "id": "pace.knowledge-gaps",
@@ -682,6 +682,19 @@
    "expect": "Buttons on the on-screen pad act in GTA VI's world; the 30 s F7 input lines read each hold at about 1.25 frame times (500 to 1,100 ms at 1 to 2.5 fps), not 160 ms; the HUD shows at the first start of 1.4.33. Wrong if taps still fail with holds that long (then the pad link itself, not the timing)",
    "updated": "2026-12-23T02:06Z",
    "next": "02:06 UTC 23 Dec: drafted by fps on the 0117 tree, desk-checked (3 JVM tests and an end-to-end check), on claude/hopeful-mendel-q76m7r; handed to the driver to take into its branch and build 1.4.33"
+  },
+  {
+   "id": "pace.hair-off",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "runner",
+   "title": "Hair off: one all-or-none LARP_SKIP_PIPELINES list of the strand-hair draws, strand building and strand simulation (29 programs), keeping the hair visibility buffer's per-frame clear",
+   "evidence": [
+    "PMD72"
+   ],
+   "expect": "About 18 to 25 ms a frame less GPU time; characters show no hair and no hair shadows, and the coloured hair dots go with the hair. Wrong if hair stays frozen or garbage shows around heads (then the buffer's clear sits in a skipped pipeline and the list is out)",
+   "updated": "2026-12-23T02:22Z",
+   "next": "02:22 UTC 23 Dec: the list sent to the runner (cc driver) in answer to its ask; the owner's call whether bald characters are acceptable for speed"
   }
  ]
 }
