@@ -1,0 +1,431 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 23:08:00 +0000
+Subject: [PATCH] tu: a census of the driver's GPU memory by kind
+
+VK_EXT_memory_budget reports only what the application allocated with
+vkAllocateMemory. On a Galaxy Z Fold 7 (Adreno 830, 16 GB) a Direct3D 12
+title under vkd3d-proton showed 5.5 GB there while the kernel counted
+6.9 GB of GPU memory for the process (8.0 GB in the system's own
+per-process figure), and every byte of it is pinned: KGSL memory cannot
+be swapped. The 1.4 to 2.5 GB between the two is the driver's own memory,
+and nothing says what it is.
+
+Count every BO the kernel backs, by kind, at allocation and at release,
+whether or not TU_DEBUG=bos is set: the application's memory, imports,
+pipeline_suballoc (shader code and pipeline state), private memory,
+descriptor pools and embedded samplers, command streams, queries,
+scratch, the visibility stream and the rest. Without TU_DEBUG=bos a BO
+keeps its kind's name, so its release is counted against the right kind;
+sparse BOs, which have no name and no pages of their own, are not counted.
+Also count the live pieces of pipeline_suballoc, to tell code still in
+use from BOs kept by a few live pieces.
+
+After a submit, a line is written when 30 s have passed or the total has
+moved by 256 MB (at most one a 2 s); and a line each time a private-memory
+layout grows, with the size the shader needs and the size it gets (the
+next power of two, times 4096 fibers an SP and 6 SPs on an A830): the old
+BO stays alive while pipelines made with it live. The lines go to
+$F7_SESSION_DIR/turnip-memory.log, or to the file TU_F7_MEM_LOG names (0
+for none), else to stderr; one write a line, O_APPEND.
+
+No behaviour changes but the lines. Compiled for a Linux host with
+-Dfreedreno-kmds=kgsl at the desk; not run on a device.
+---
+ src/freedreno/vulkan/tu_device.cc   | 182 +++++++++++++++++++++++++++-
+ src/freedreno/vulkan/tu_device.h    |  42 +++++++
+ src/freedreno/vulkan/tu_queue.cc    |   1 +
+ src/freedreno/vulkan/tu_shader.cc   |  13 ++
+ src/freedreno/vulkan/tu_suballoc.cc |   4 +
+ src/freedreno/vulkan/tu_suballoc.h  |   5 +
+ 6 files changed, 245 insertions(+), 2 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index b0c2feecc3c..620985c05ac 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -9,6 +9,11 @@
+ 
+ #include "tu_device.h"
+ 
++#include <fcntl.h>
++#include <stdarg.h>
++#include <time.h>
++#include <unistd.h>
++
+ #ifdef MAJOR_IN_MKDEV
+ #include <sys/mkdev.h>
+ #endif
+@@ -27,6 +32,7 @@
+ #include "util/driconf.h"
+ #include "util/hex.h"
+ #include "util/os_misc.h"
++#include "util/os_time.h"
+ #include "util/u_atomic.h"
+ #include "util/u_debug.h"
+ #include "util/u_process.h"
+@@ -3511,6 +3517,7 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+    tu_gpu_tracepoint_config_variable();
+ 
+    device->submit_count = 0;
++   device->f7_mem.start_ns = os_time_get_nano();
+    list_inithead(&device->copy_timestamp_cs_pool);
+    u_trace_context_init(&device->trace_context, device,
+                      sizeof(uint64_t),
+@@ -5056,6 +5063,167 @@ uint64_t tu_GetDeviceMemoryOpaqueCaptureAddress(
+    return mem->iova;
+ }
+ 
++/* F7 (kit/turnip patch 0003): the census of the driver's GPU memory. */
++
++static const char *const tu_f7_mem_names[TU_F7_MEM_KINDS] = {
++   "vkAlloc()", "hostptr", "pipeline_suballoc", "pvtmem", "descriptor",
++   "cs", "query", "scratch", "visibility stream", "other",
++};
++
++static const char *const tu_f7_mem_labels[TU_F7_MEM_KINDS] = {
++   "app", "import", "pipeline", "pvtmem", "descriptor",
++   "cs", "query", "scratch", "visibility", "other",
++};
++
++/* Each name in tu_f7_mem_names is of its own kind. */
++static enum tu_f7_mem_kind
++tu_f7_mem_kind_of(const char *name)
++{
++   if (!strncmp(name, "vkAlloc", 7) || !strncmp(name, "lazy vkAlloc", 12))
++      return TU_F7_MEM_APP;
++   if (!strcmp(name, "dmabuf") || !strcmp(name, "hostptr"))
++      return TU_F7_MEM_IMPORT;
++   if (!strcmp(name, "pipeline_suballoc"))
++      return TU_F7_MEM_PIPELINE;
++   if (!strcmp(name, "pvtmem"))
++      return TU_F7_MEM_PVTMEM;
++   if (strstr(name, "descriptor") || strstr(name, "sampler"))
++      return TU_F7_MEM_DESCRIPTOR;
++   if (strstr(name, "query"))
++      return TU_F7_MEM_QUERY;
++   if (!strcmp(name, "scratch"))
++      return TU_F7_MEM_SCRATCH;
++   if (strstr(name, "visibility") || strstr(name, "vis_stream"))
++      return TU_F7_MEM_VIS_STREAM;
++   size_t len = strlen(name);
++   if (len >= 2 && !strcmp(name + len - 2, "cs"))
++      return TU_F7_MEM_CS;
++   return TU_F7_MEM_OTHER;
++}
++
++static void
++tu_f7_mem_count(struct tu_device *dev, const char *name, uint64_t size,
++                int32_t sign)
++{
++   enum tu_f7_mem_kind kind = tu_f7_mem_kind_of(name);
++   p_atomic_add(&dev->f7_mem.bytes[kind], sign * (int64_t) align64(size, 4096));
++   p_atomic_add(&dev->f7_mem.count[kind], sign);
++}
++
++void
++tu_f7_mem_suballoc(const struct tu_suballocator *suballoc, int64_t bytes,
++                   int32_t pieces)
++{
++   struct tu_device *dev = suballoc->dev;
++   if (suballoc != &dev->pipeline_suballoc)
++      return;
++   p_atomic_add(&dev->f7_mem.pipeline_live, bytes);
++   p_atomic_add(&dev->f7_mem.pipeline_pieces, pieces);
++}
++
++static int
++tu_f7_mem_open(void)
++{
++   const char *path = getenv("TU_F7_MEM_LOG");
++   char buf[4096];
++   if (path && !strcmp(path, "0"))
++      return -1;
++   if (!path || !*path) {
++      const char *dir = getenv("F7_SESSION_DIR");
++      if (!dir || !*dir)
++         return STDERR_FILENO;
++      snprintf(buf, sizeof(buf), "%s/turnip-memory.log", dir);
++      path = buf;
++   }
++   int fd = open(path, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0644);
++   return fd >= 0 ? fd : STDERR_FILENO;
++}
++
++void
++tu_f7_mem_log(const char *fmt, ...)
++{
++   static const int fd = tu_f7_mem_open();
++   if (fd < 0)
++      return;
++
++   char line[1024];
++   struct timespec ts;
++   struct tm tm;
++   clock_gettime(CLOCK_REALTIME, &ts);
++   gmtime_r(&ts.tv_sec, &tm);
++   int n = snprintf(line, sizeof(line), "%02d:%02d:%02d.%03dZ pid %d F7 tu mem: ",
++                    tm.tm_hour, tm.tm_min, tm.tm_sec,
++                    (int) (ts.tv_nsec / 1000000), (int) getpid());
++
++   va_list ap;
++   va_start(ap, fmt);
++   int m = vsnprintf(line + n, sizeof(line) - n - 1, fmt, ap);
++   va_end(ap);
++   n += MIN2(MAX2(m, 0), (int) sizeof(line) - n - 2);
++   line[n++] = '\n';
++   /* One write a line, to an O_APPEND file: lines from threads stay whole. */
++   ssize_t ret = write(fd, line, n);
++   (void) ret;
++}
++
++/* Called after every submit (now = false: writes only when due) and when a
++ * private-memory layout grows (now = true).
++ */
++void
++tu_f7_mem_report(struct tu_device *dev, bool now)
++{
++   struct tu_f7_mem *mem = &dev->f7_mem;
++   int64_t bytes[TU_F7_MEM_KINDS];
++   int32_t count[TU_F7_MEM_KINDS];
++   int64_t total = 0;
++   int32_t bos = 0;
++   for (unsigned i = 0; i < TU_F7_MEM_KINDS; i++) {
++      bytes[i] = p_atomic_read(&mem->bytes[i]);
++      count[i] = p_atomic_read(&mem->count[i]);
++      total += bytes[i];
++      bos += count[i];
++   }
++
++   int64_t peak = p_atomic_read(&mem->peak);
++   while (total > peak) {
++      int64_t seen = p_atomic_cmpxchg(&mem->peak, peak, total);
++      if (seen == peak)
++         break;
++      peak = seen;
++   }
++
++   uint64_t t = os_time_get_nano();
++   uint64_t last = p_atomic_read(&mem->last_ns);
++   int64_t moved = total - p_atomic_read(&mem->last_total);
++   bool due = last == 0 || t - last >= 30ull * 1000000000ull ||
++              ((moved >= (256ll << 20) || moved <= -(256ll << 20)) &&
++               t - last >= 2ull * 1000000000ull);
++   if (!now && !due)
++      return;
++   /* One thread writes the line. */
++   if (p_atomic_cmpxchg(&mem->last_ns, last, t) != last)
++      return;
++   p_atomic_set(&mem->last_total, total);
++
++   char kinds[640];
++   int n = 0;
++   for (unsigned i = 0; i < TU_F7_MEM_KINDS && n < (int) sizeof(kinds); i++) {
++      n += snprintf(kinds + n, sizeof(kinds) - n, "%s%s %lld/%d",
++                    i ? ", " : "", tu_f7_mem_labels[i],
++                    (long long) (bytes[i] >> 20), count[i]);
++   }
++
++   tu_f7_mem_log("%.1f s: %lld MB in %d BOs (peak %lld MB), MB/BOs by kind: %s; "
++                 "pipeline pieces live %lld MB in %d; pvtmem a fiber: "
++                 "per-fiber layout %u B, per-wave %u B",
++                 (t - mem->start_ns) / 1e9, (long long) (total >> 20), bos,
++                 (long long) (peak >> 20), kinds,
++                 (long long) (p_atomic_read(&mem->pipeline_live) >> 20),
++                 p_atomic_read(&mem->pipeline_pieces),
++                 dev->fiber_pvtmem_bo.per_fiber_size,
++                 dev->wave_pvtmem_bo.per_fiber_size);
++}
++
+ struct tu_debug_bos_entry {
+    uint32_t count;
+    uint64_t size;
+@@ -5067,8 +5235,13 @@ tu_debug_bos_add(struct tu_device *dev, uint64_t size, const char *name)
+ {
+    assert(name);
+ 
++   tu_f7_mem_count(dev, name, size, 1);
++
++   /* F7: without TU_DEBUG=bos the BO keeps its kind's name, for the count
++    * at its release.
++    */
+    if (likely(!dev->bo_sizes))
+-      return NULL;
++      return tu_f7_mem_names[tu_f7_mem_kind_of(name)];
+ 
+    mtx_lock(&dev->bo_mutex);
+    struct hash_entry *entry = _mesa_hash_table_search(dev->bo_sizes, name);
+@@ -5093,7 +5266,12 @@ tu_debug_bos_add(struct tu_device *dev, uint64_t size, const char *name)
+ void
+ tu_debug_bos_del(struct tu_device *dev, struct tu_bo *bo)
+ {
+-   if (likely(!dev->bo_sizes) || !bo->name)
++   if (!bo->name)
++      return;
++
++   tu_f7_mem_count(dev, bo->name, bo->size, -1);
++
++   if (likely(!dev->bo_sizes))
+       return;
+ 
+    mtx_lock(&dev->bo_mutex);
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 104805358b0..8c6e8e2fd8c 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -307,6 +307,40 @@ struct tu_pvtmem_bo {
+       uint32_t per_fiber_size, per_sp_size;
+ };
+ 
++/* F7 (kit/turnip patch 0003): every BO the kernel backs, counted by kind at
++ * allocation and at release, whether or not TU_DEBUG=bos is set, so that the
++ * driver's own GPU memory (shader code, private memory, descriptor pools,
++ * command streams) can be told apart from the application's vkAllocateMemory,
++ * which is all that VK_EXT_memory_budget reports. Written every 30 s, and when
++ * the total has moved by 256 MB, to $F7_SESSION_DIR/turnip-memory.log
++ * (TU_F7_MEM_LOG names another file, or 0 for none; with neither, stderr).
++ */
++enum tu_f7_mem_kind {
++   TU_F7_MEM_APP,         /* vkAllocateMemory, lazy or not */
++   TU_F7_MEM_IMPORT,      /* dma-buf and host-pointer imports */
++   TU_F7_MEM_PIPELINE,    /* pipeline_suballoc: shader code, pipeline state */
++   TU_F7_MEM_PVTMEM,      /* shaders' private (spill) memory */
++   TU_F7_MEM_DESCRIPTOR,  /* descriptor pools, embedded samplers */
++   TU_F7_MEM_CS,          /* command streams */
++   TU_F7_MEM_QUERY,
++   TU_F7_MEM_SCRATCH,
++   TU_F7_MEM_VIS_STREAM,
++   TU_F7_MEM_OTHER,
++   TU_F7_MEM_KINDS,
++};
++
++struct tu_f7_mem {
++   int64_t bytes[TU_F7_MEM_KINDS];
++   int32_t count[TU_F7_MEM_KINDS];
++   /* What pipeline_suballoc's pieces hold now, against its BOs' size. */
++   int64_t pipeline_live;
++   int32_t pipeline_pieces;
++   int64_t peak;
++   int64_t last_total;
++   uint64_t start_ns;
++   uint64_t last_ns;
++};
++
+ struct tu_virtio_device;
+ 
+ struct tu_device
+@@ -517,6 +551,9 @@ struct tu_device
+ 
+    /* Monotonically increasing counter assigned to each tu_image at creation. */
+    uint64_t next_image_id;
++
++   /* F7: the driver's own census of its GPU memory, by kind (tu_f7_mem_*). */
++   struct tu_f7_mem f7_mem;
+ };
+ VK_DEFINE_HANDLE_CASTS(tu_device, vk.base, VkDevice, VK_OBJECT_TYPE_DEVICE)
+ 
+@@ -738,6 +775,11 @@ tu_debug_bos_del(struct tu_device *dev, struct tu_bo *bo);
+ void
+ tu_debug_bos_print_stats(struct tu_device *dev);
+ 
++void
++tu_f7_mem_report(struct tu_device *dev, bool now);
++void
++tu_f7_mem_log(const char *fmt, ...) PRINTFLIKE(1, 2);
++
+ void
+ tu_dump_bo_init(struct tu_device *dev, struct tu_bo *bo);
+ void
+diff --git a/src/freedreno/vulkan/tu_queue.cc b/src/freedreno/vulkan/tu_queue.cc
+index e6495e8f8a2..67cc999c62d 100644
+--- a/src/freedreno/vulkan/tu_queue.cc
++++ b/src/freedreno/vulkan/tu_queue.cc
+@@ -578,6 +578,7 @@ queue_submit(struct vk_queue *_queue, struct vk_queue_submit *vk_submit)
+    }
+ 
+    tu_debug_bos_print_stats(device);
++   tu_f7_mem_report(device, false);
+ 
+    if (u_trace_submission_data) {
+       u_trace_submission_data->submission_id = device->submit_count;
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index ed70f424fb5..d506216beee 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -3589,6 +3589,7 @@ tu_setup_pvtmem(struct tu_device *dev,
+    mtx_lock(&pvtmem_bo->mtx);
+ 
+    if (pvtmem_bo->per_fiber_size < pvtmem_bytes) {
++      const uint64_t f7_old_size = pvtmem_bo->bo ? pvtmem_bo->bo->size : 0;
+       if (pvtmem_bo->bo)
+          tu_bo_finish(dev, pvtmem_bo->bo);
+ 
+@@ -3605,10 +3606,22 @@ tu_setup_pvtmem(struct tu_device *dev,
+ 
+       VkResult result = tu_bo_init_new(dev, NULL, &pvtmem_bo->bo, total_size,
+                                        TU_BO_ALLOC_INTERNAL_RESOURCE, "pvtmem");
++      tu_f7_mem_log("pvtmem: the %s layout grows for a shader that needs %u B "
++                    "a fiber: %u B a fiber (a power of two), %u B an SP, "
++                    "%u MB in all (%u SPs, %u fibers an SP)%s; the old one, "
++                    "%llu MB, stays while pipelines made with it live",
++                    per_wave ? "per-wave" : "per-fiber", pvtmem_bytes,
++                    pvtmem_bo->per_fiber_size, pvtmem_bo->per_sp_size,
++                    total_size >> 20,
++                    dev->physical_device->info->num_sp_cores,
++                    dev->physical_device->info->fibers_per_sp,
++                    result == VK_SUCCESS ? "" : ": the allocation FAILED",
++                    (unsigned long long) (f7_old_size >> 20));
+       if (result != VK_SUCCESS) {
+          mtx_unlock(&pvtmem_bo->mtx);
+          return result;
+       }
++      tu_f7_mem_report(dev, true);
+    }
+ 
+    config->per_wave = per_wave;
+diff --git a/src/freedreno/vulkan/tu_suballoc.cc b/src/freedreno/vulkan/tu_suballoc.cc
+index 81eadc8d4c1..bd3136969a6 100644
+--- a/src/freedreno/vulkan/tu_suballoc.cc
++++ b/src/freedreno/vulkan/tu_suballoc.cc
+@@ -62,6 +62,7 @@ tu_suballoc_bo_alloc(struct tu_suballoc_bo *suballoc_bo,
+          suballoc_bo->size = size;
+ 
+          suballoc->next_offset = offset + size;
++         tu_f7_mem_suballoc(suballoc, size, 1);
+          return VK_SUCCESS;
+       } else {
+          tu_bo_finish(suballoc->dev, bo);
+@@ -101,6 +102,7 @@ tu_suballoc_bo_alloc(struct tu_suballoc_bo *suballoc_bo,
+    suballoc_bo->size = size;
+    suballoc->next_offset = size;
+ 
++   tu_f7_mem_suballoc(suballoc, size, 1);
+    return VK_SUCCESS;
+ }
+ 
+@@ -110,6 +112,8 @@ tu_suballoc_bo_free(struct tu_suballocator *suballoc, struct tu_suballoc_bo *bo)
+    if (!bo->bo)
+       return;
+ 
++   tu_f7_mem_suballoc(suballoc, -(int64_t) bo->size, -1);
++
+    /* If we we held the last reference to this BO, so just move it to the
+     * suballocator for the next time we need to allocate.
+     */
+diff --git a/src/freedreno/vulkan/tu_suballoc.h b/src/freedreno/vulkan/tu_suballoc.h
+index 0c82d0b62d1..c8ef7d6a368 100644
+--- a/src/freedreno/vulkan/tu_suballoc.h
++++ b/src/freedreno/vulkan/tu_suballoc.h
+@@ -58,4 +58,9 @@ tu_suballoc_bo_map(struct tu_suballoc_bo *bo);
+ void
+ tu_suballoc_bo_free(struct tu_suballocator *suballoc, struct tu_suballoc_bo *bo);
+ 
++/* F7 (tu_device.cc): counts the pieces of the device's pipeline_suballoc. */
++void
++tu_f7_mem_suballoc(const struct tu_suballocator *suballoc, int64_t bytes,
++                   int32_t pieces);
++
+ #endif /* TU_SUBALLOC_H */
+-- 
+2.43.0
+

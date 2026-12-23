@@ -1,0 +1,738 @@
+From 1df6a618a797764625609aab69f01a6a5e0a25e6 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 09:05:34 +0000
+Subject: [PATCH] tu: the start-up test checks and prices the indirect jobs'
+ two ways (F7 0028)
+
+More in the test of patch 0024 (TU_F7_WAIT_PROBE=1):
+
+- Before the repetitions, 64 indirect compute jobs that write the group
+  counts and thread numbers they are given, each from an argument record of
+  its own (one to five groups): first through the driver's shared copy,
+  then each through a slot of its own (patch 0027, switched on for those
+  jobs only), then through slots once more with other counts, in the same
+  command buffer recorded anew, so that the slots lie where the ones before
+  did. One line says how many were right each way: on the device that is
+  the check that a slot gives a job its own values, neighbours and an
+  earlier use of the same memory included.
+
+- In each repetition, 200 small indirect jobs through the shared copy and
+  200 through a slot, for what the two full waits and the invalidation of
+  the shared copy cost a job; and 200 small direct jobs each after a
+  barrier from a compute write to an indirect read, which is one full wait
+  and a wait for the command processor.
+
+- One large job at the start and one at the end of each repetition: if the
+  two differ by more than a tenth the GPU's clock moved during the
+  repetition, and the line says so.
+
+The check also becomes the gate of patch 0027's switch. With
+TU_F7_INDIRECT_SLOT=1 the check alone runs at start, whether or not the
+timing test is asked for, and the device gets the slot only if all 64 jobs
+were right each of the three ways; a line says which, and later devices of
+the process take the first one's verdict. TU_F7_INDIRECT_SLOT=2 is the
+switch without the check, for a build whose GPU runs no job.
+
+A second small shader (tu_f7_probe_check.comp) does the writing; the
+argument records and its output live in the test's own buffer, which grows
+to 16 KiB. With neither variable set, nothing here runs.
+---
+ src/freedreno/vulkan/meson.build            |  12 +
+ src/freedreno/vulkan/tu_device.cc           |  13 +-
+ src/freedreno/vulkan/tu_f7_probe.cc         | 430 +++++++++++++++++---
+ src/freedreno/vulkan/tu_f7_probe_check.comp |  25 ++
+ 4 files changed, 417 insertions(+), 63 deletions(-)
+ create mode 100644 src/freedreno/vulkan/tu_f7_probe_check.comp
+
+diff --git a/src/freedreno/vulkan/meson.build b/src/freedreno/vulkan/meson.build
+index 39fe236c53b..63cdef40492 100644
+--- a/src/freedreno/vulkan/meson.build
++++ b/src/freedreno/vulkan/meson.build
+@@ -106,6 +106,18 @@ libtu_files += custom_target(
+   depfile : 'tu_f7_probe_spv.h.d',
+ )
+ 
++# F7 patch 0028: its checking job.
++libtu_files += custom_target(
++  'tu_f7_probe_check_spv.h',
++  input : 'tu_f7_probe_check.comp',
++  output : 'tu_f7_probe_check_spv.h',
++  command : [
++    prog_glslang, '-V', '-S', 'comp', '-x', '-o', '@OUTPUT@', '@INPUT@',
++    glslang_quiet, glslang_depfile,
++  ],
++  depfile : 'tu_f7_probe_check_spv.h.d',
++)
++
+ subdir('bvh')
+ 
+ libtu_includes = [
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index a1e96f573b4..ecd6e424d11 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -3586,17 +3586,20 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+    device->vis_stream_count = 0;
+ 
+    {
+-      /* F7 patch 0027 */
++      /* F7 patches 0027 and 0028: 1 asks for the slot once the start-up
++       * check has passed on this device, which tu_f7_wait_probe decides;
++       * 2 or more asks for it without the check.
++       */
+       const char *opt = os_get_option("TU_F7_INDIRECT_SLOT");
+-      device->f7_indirect_slot = opt && atoi(opt) > 0;
++      device->f7_indirect_slot = opt && atoi(opt) > 1;
+       if (device->f7_indirect_slot)
+          tu_f7_mem_log("indirect compute jobs whose parameters would go "
+                        "through the driver's shared copy get a slot of "
+-                       "their own instead, with no wait "
+-                       "(TU_F7_INDIRECT_SLOT)");
++                       "their own instead, with no wait, and without the "
++                       "start-up check (TU_F7_INDIRECT_SLOT=2)");
+    }
+ 
+-   tu_f7_wait_probe(device); /* F7 patch 0024: only when asked for */
++   tu_f7_wait_probe(device); /* F7 patches 0024, 0028: only when asked for */
+ 
+    *pDevice = tu_device_to_handle(device);
+    return VK_SUCCESS;
+diff --git a/src/freedreno/vulkan/tu_f7_probe.cc b/src/freedreno/vulkan/tu_f7_probe.cc
+index 95315938107..21909a68b95 100644
+--- a/src/freedreno/vulkan/tu_f7_probe.cc
++++ b/src/freedreno/vulkan/tu_f7_probe.cc
+@@ -20,10 +20,29 @@
+  * writes (RB_DONE_TS, no wait) is taken right after a long job and compared
+  * with the timestamps that wait.
+  *
++ * F7 patch 0028 adds the indirect jobs. An indirect compute job whose shader
++ * reads its work-group ID or its global invocation ID has its driver
++ * parameters go through the driver's one shared copy, with two full waits
++ * and a cache invalidation a job (tu_emit_compute_driver_params);
++ * TU_F7_INDIRECT_SLOT gives such a job a slot of its own instead (F7 patch
++ * 0027). The test first runs jobs that
++ * write the group counts and thread numbers they are given, through the
++ * shared copy, through slots, and through slots again after the command
++ * buffer was recorded anew with other counts, and says how many saw their
++ * own; then each repetition times a block of small indirect jobs each way,
++ * a block of small direct jobs each after a barrier from a compute write to
++ * an indirect read, and one large job at its start and at its end, to show
++ * whether the GPU's clock moved meanwhile.
++ *
++ * That first part is also the check TU_F7_INDIRECT_SLOT=1 waits for: with
++ * it the check alone runs at start, timing or no timing, and the slot is
++ * switched on for the device only if every job was right each way.
++ *
+  * Everything goes through the driver's own entry points, as an application's
+  * calls would; only the timeline-style stamp is written to the command
+- * stream directly, the way tu_trace_record_ts does. The result is lines in
+- * the memory log. Unset, nothing here runs.
++ * stream directly, the way tu_trace_record_ts does, and the switch of patch
++ * 0027 is set and put back around the blocks that need it. The result is
++ * lines in the memory log. With neither variable set, nothing here runs.
+  *
+  * SPDX-License-Identifier: MIT
+  */
+@@ -34,6 +53,7 @@
+ 
+ #include "util/os_misc.h"
+ #include "util/os_time.h"
++#include "util/simple_mtx.h"
+ #include "util/u_atomic.h"
+ 
+ #include "tu_buffer.h"
+@@ -45,6 +65,10 @@ static const uint32_t tu_f7_probe_spv[] = {
+ #include "tu_f7_probe_spv.h"
+ };
+ 
++static const uint32_t tu_f7_probe_check_spv[] = {
++#include "tu_f7_probe_check_spv.h"
++};
++
+ #define F7_PROBE_REPS        3
+ #define F7_PROBE_TINY        200   /* jobs of one group in a block */
+ #define F7_PROBE_BIG_MAX     16    /* large jobs in a block, at most */
+@@ -53,13 +77,24 @@ static const uint32_t tu_f7_probe_spv[] = {
+ #define F7_PROBE_BIG_X       1024  /* a large job: 1024 x 64 groups of 64 */
+ #define F7_PROBE_BIG_Y       64
+ #define F7_PROBE_LONG_Y      128   /* the long job: twice a large one */
+-#define F7_PROBE_STAMPS      9     /* waiting timestamps a repetition */
++#define F7_PROBE_STAMPS      14    /* waiting timestamps a repetition */
+ #define F7_PROBE_EVENTS      3     /* timeline-style stamps a repetition */
+ #define F7_PROBE_JOB_EVENTS  512   /* where the stamps around each job go,
+                                     * behind those: 16 bytes a job */
+ #define F7_PROBE_QUERIES     (2 + F7_PROBE_REPS * F7_PROBE_STAMPS)
+ #define F7_PROBE_DATA_SIZE   4096  /* what the shader writes */
+-#define F7_PROBE_BUF_SIZE    8192  /* the stamps live behind it */
++#define F7_PROBE_CHECK_OFFSET 8192 /* the stamps live behind it, up to here;
++                                    * then what the checking jobs write */
++#define F7_PROBE_CHECK_SIZE  4096
++#define F7_PROBE_CHECK_JOBS  64    /* checking jobs a way */
++#define F7_PROBE_CHECK_WAYS  3     /* the shared copy, a slot, a slot again */
++#define F7_PROBE_CHECK_WORDS 8     /* words kept for each of them */
++#define F7_PROBE_ARGS_OFFSET 12288 /* the argument records: the small job's,
++                                    * then one a checking job from +16, 12
++                                    * bytes each, and a second set with
++                                    * other counts from +1024 */
++#define F7_PROBE_ARGS_AGAIN  1024
++#define F7_PROBE_BUF_SIZE    16384
+ 
+ /* A stamp as the timeline writes it on A7XX and later: no wait, the GPU
+  * writes its always-on counter when the event comes through.
+@@ -88,20 +123,32 @@ f7_probe_us(struct tu_device *dev, uint64_t from, uint64_t to)
+    return tu_device_ticks_to_ns(dev, ticks) / 1000.0;
+ }
+ 
+-void
+-tu_f7_wait_probe(struct tu_device *dev)
++/* The groups of checking job j: one to five, the other way round when the
++ * command buffer is recorded again.
++ */
++static uint32_t
++f7_probe_check_groups(unsigned way, unsigned j)
+ {
+-   static int ran;
+-   const char *opt = os_get_option("TU_F7_WAIT_PROBE");
++   return way == 2 ? 5 - j % 5 : 1 + j % 5;
++}
++
++/* timing: the whole test. slot_asked: TU_F7_INDIRECT_SLOT=1, so the check
++ * decides whether this device gets the slot. Returns the check's verdict:
++ * 1 every job right each way, 0 not, -1 the check did not run.
++ */
++static int
++f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked)
++{
++   const char *tag = timing ? "wait probe" : "start-up check";
+ 
+-   if (!opt || atoi(opt) <= 0)
+-      return;
+-   if (p_atomic_xchg(&ran, 1))
+-      return;
+    if (dev->physical_device->info->chip < 7 || dev->queue_count[0] < 1) {
+-      tu_f7_mem_log("wait probe: not run (it needs an A7XX or later GPU and "
+-                    "a queue of family 0)");
+-      return;
++      tu_f7_mem_log("%s: not run (it needs an A7XX or later GPU and a queue "
++                    "of family 0)", tag);
++      if (slot_asked)
++         tu_f7_mem_log("indirect compute jobs: the start-up check could not "
++                       "run, so the driver's shared copy stays "
++                       "(TU_F7_INDIRECT_SLOT=1)");
++      return -1;
+    }
+ 
+    const struct vk_device_dispatch_table *d = &dev->vk.dispatch_table;
+@@ -117,6 +164,10 @@ tu_f7_wait_probe(struct tu_device *dev)
+    VkDescriptorSet set = VK_NULL_HANDLE;
+    VkShaderModule module = VK_NULL_HANDLE;
+    VkPipeline pipeline = VK_NULL_HANDLE;
++   VkPipelineLayout check_layout = VK_NULL_HANDLE;
++   VkDescriptorSet check_set = VK_NULL_HANDLE;
++   VkShaderModule check_module = VK_NULL_HANDLE;
++   VkPipeline check_pipeline = VK_NULL_HANDLE;
+    VkQueryPool queries = VK_NULL_HANDLE;
+    VkQueryPool job_stamps = VK_NULL_HANDLE;
+    VkCommandPool cmd_pool = VK_NULL_HANDLE;
+@@ -130,6 +181,16 @@ tu_f7_wait_probe(struct tu_device *dev)
+    unsigned big = 8, warm = 32; /* used as they are if the first job reads 0 */
+    unsigned warm_jobs = 0, warm_submits = 0;
+    double first_us = 0;
++   /* The checking jobs, by way: 0 the shared copy, 1 a slot of their own,
++    * 2 a slot again in the command buffer recorded anew, with other counts.
++    */
++   unsigned check_right[F7_PROBE_CHECK_WAYS] = { 0 };
++   unsigned check_wrote[F7_PROBE_CHECK_WAYS] = { 0 };
++   int verdict = -1;
++   /* What the device's switch is put back to: as it was, or, once the check
++    * has passed and TU_F7_INDIRECT_SLOT=1 asked for it, on.
++    */
++   bool slot_keep = dev->f7_indirect_slot;
+ 
+ #define F7_STEP(name, call)                                                  \
+    do {                                                                      \
+@@ -143,7 +204,8 @@ tu_f7_wait_probe(struct tu_device *dev)
+       VkBufferCreateInfo info = {};
+       info.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
+       info.size = F7_PROBE_BUF_SIZE;
+-      info.usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
++      info.usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT |
++                   VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT;
+       info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+       F7_STEP("buffer", d->CreateBuffer(h, &info, NULL, &buffer));
+    }
+@@ -160,6 +222,21 @@ tu_f7_wait_probe(struct tu_device *dev)
+       F7_STEP("bind", d->BindBufferMemory(h, buffer, memory, 0));
+       F7_STEP("map", d->MapMemory(h, memory, 0, VK_WHOLE_SIZE, 0, &map));
+       memset(map, 0, F7_PROBE_BUF_SIZE);
++
++      /* The argument records: one group for the small job, one to five
++       * groups for the checking jobs.
++       */
++      uint32_t *args = (uint32_t *) ((char *) map + F7_PROBE_ARGS_OFFSET);
++      uint32_t *again = args + F7_PROBE_ARGS_AGAIN / 4;
++      args[0] = args[1] = args[2] = 1;
++      for (unsigned j = 0; j < F7_PROBE_CHECK_JOBS; j++) {
++         args[4 + 3 * j] = f7_probe_check_groups(0, j);
++         args[4 + 3 * j + 1] = 1;
++         args[4 + 3 * j + 2] = 1;
++         again[3 * j] = f7_probe_check_groups(2, j);
++         again[3 * j + 1] = 1;
++         again[3 * j + 2] = 1;
++      }
+    }
+    {
+       VkDescriptorSetLayoutBinding binding = {};
+@@ -182,15 +259,24 @@ tu_f7_wait_probe(struct tu_device *dev)
+       info.pSetLayouts = &set_layout;
+       F7_STEP("pipeline layout",
+               d->CreatePipelineLayout(h, &info, NULL, &layout));
++
++      VkPushConstantRange range = {};
++      range.stageFlags = VK_SHADER_STAGE_COMPUTE_BIT;
++      range.offset = 0;
++      range.size = sizeof(uint32_t);
++      info.pushConstantRangeCount = 1;
++      info.pPushConstantRanges = &range;
++      F7_STEP("second pipeline layout",
++              d->CreatePipelineLayout(h, &info, NULL, &check_layout));
+    }
+    {
+       VkDescriptorPoolSize size = {};
+       size.type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+-      size.descriptorCount = 1;
++      size.descriptorCount = 2;
+ 
+       VkDescriptorPoolCreateInfo info = {};
+       info.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
+-      info.maxSets = 1;
++      info.maxSets = 2;
+       info.poolSizeCount = 1;
+       info.pPoolSizes = &size;
+       F7_STEP("descriptor pool",
+@@ -216,6 +302,14 @@ tu_f7_wait_probe(struct tu_device *dev)
+       write.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+       write.pBufferInfo = &range;
+       d->UpdateDescriptorSets(h, 1, &write, 0, NULL);
++
++      /* The checking job's set: the part of the buffer it writes. */
++      F7_STEP("second descriptor set",
++              d->AllocateDescriptorSets(h, &alloc, &check_set));
++      range.offset = F7_PROBE_CHECK_OFFSET;
++      range.range = F7_PROBE_CHECK_SIZE;
++      write.dstSet = check_set;
++      d->UpdateDescriptorSets(h, 1, &write, 0, NULL);
+    }
+    {
+       VkShaderModuleCreateInfo info = {};
+@@ -234,6 +328,18 @@ tu_f7_wait_probe(struct tu_device *dev)
+       info.layout = layout;
+       F7_STEP("pipeline", d->CreateComputePipelines(h, VK_NULL_HANDLE, 1,
+                                                     &info, NULL, &pipeline));
++
++      VkShaderModuleCreateInfo code = {};
++      code.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
++      code.codeSize = sizeof(tu_f7_probe_check_spv);
++      code.pCode = tu_f7_probe_check_spv;
++      F7_STEP("second shader module",
++              d->CreateShaderModule(h, &code, NULL, &check_module));
++      info.stage.module = check_module;
++      info.layout = check_layout;
++      F7_STEP("second pipeline",
++              d->CreateComputePipelines(h, VK_NULL_HANDLE, 1, &info, NULL,
++                                        &check_pipeline));
+    }
+    {
+       VkQueryPoolCreateInfo info = {};
+@@ -287,6 +393,16 @@ tu_f7_wait_probe(struct tu_device *dev)
+       VkDependencyInfo dep_write = dep_read;
+       dep_write.pMemoryBarriers = &to_write;
+ 
++      /* What an application puts between a compute job that writes argument
++       * records and the indirect job that is started from them.
++       */
++      VkMemoryBarrier2 to_args = to_read;
++      to_args.dstStageMask = VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT;
++      to_args.dstAccessMask = VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT;
++
++      VkDependencyInfo dep_args = dep_read;
++      dep_args.pMemoryBarriers = &to_args;
++
+       VkCommandBufferBeginInfo begin = {};
+       begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+       begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+@@ -332,17 +448,22 @@ tu_f7_wait_probe(struct tu_device *dev)
+          goto out;                                                           \
+    } while (0)
+ 
+-      F7_BEGIN();
+-      d->CmdWriteTimestamp2(cmd, end, queries, 0);
+-      d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
+-      d->CmdWriteTimestamp2(cmd, end, queries, 1);
+-      F7_SUBMIT();
+-      /* The queue is idle, so the timestamps are written: no wait here, and
+-       * what is missing is said in the log.
+-       */
+-      F7_RESULTS();
+-      first_us = f7_probe_us(dev, raw[0], raw[2]);
+-      const bool timed = raw[1] && raw[3] && first_us > 0;
++      bool timed = false;
++      if (timing) {
++         F7_BEGIN();
++         d->CmdWriteTimestamp2(cmd, end, queries, 0);
++         d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
++         d->CmdWriteTimestamp2(cmd, end, queries, 1);
++         F7_SUBMIT();
++         /* The queue is idle, so the timestamps are written: no wait here,
++          * and what is missing is said in the log.
++          */
++         F7_RESULTS();
++         first_us = f7_probe_us(dev, raw[0], raw[2]);
++         timed = raw[1] && raw[3] && first_us > 0;
++      } else {
++         warm = 0;
++      }
+       if (timed) {
+          /* Submits of about 20 ms of load and blocks of about 40 ms; a GPU
+           * that needs over 200 ms for one job gets no more of them.
+@@ -371,12 +492,69 @@ tu_f7_wait_probe(struct tu_device *dev)
+       if (!timed && warm)
+          warm_submits = 1;
+ 
+-      for (unsigned rep = 0; rep < F7_PROBE_REPS; rep++) {
++      /* Indirect jobs that write what they are given, first through the
++       * driver's shared copy, then each through a slot of its own, then
++       * through slots once more with other counts: the command buffer is
++       * recorded anew, so its slots come to lie where the ones before did.
++       * Each job has its own argument record (one to five groups) and its
++       * own eight words to write to; a job is right when each of its groups
++       * wrote the job's group counts and its own number, and nothing else
++       * was written to its words.
++       */
++      for (unsigned way = 0; way < F7_PROBE_CHECK_WAYS; way++) {
++         uint32_t *check =
++            (uint32_t *) ((char *) map + F7_PROBE_CHECK_OFFSET);
++         memset(check, 0, F7_PROBE_CHECK_SIZE);
++
++         F7_STEP("begin", d->BeginCommandBuffer(cmd, &begin));
++         d->CmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE,
++                            check_pipeline);
++         d->CmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE,
++                                  check_layout, 0, 1, &check_set, 0, NULL);
++         dev->f7_indirect_slot = way >= 1;
++         for (unsigned j = 0; j < F7_PROBE_CHECK_JOBS; j++) {
++            const uint32_t base = j * F7_PROBE_CHECK_WORDS;
++            d->CmdPushConstants(cmd, check_layout,
++                                VK_SHADER_STAGE_COMPUTE_BIT, 0,
++                                sizeof(base), &base);
++            d->CmdDispatchIndirect(cmd, buffer, F7_PROBE_ARGS_OFFSET +
++                                   (way == 2 ? F7_PROBE_ARGS_AGAIN : 16) +
++                                   12 * j);
++         }
++         dev->f7_indirect_slot = slot_keep;
++         F7_SUBMIT();
++
++         for (unsigned j = 0; j < F7_PROBE_CHECK_JOBS; j++) {
++            const uint32_t groups = f7_probe_check_groups(way, j);
++            bool right = true, wrote = false;
++            for (unsigned g = 0; g < F7_PROBE_CHECK_WORDS; g++) {
++               const uint32_t is = check[j * F7_PROBE_CHECK_WORDS + g];
++               const uint32_t want = g < groups ?
++                  0x5a000000u | (groups << 16) | (1u << 12) | (1u << 8) |
++                  (g + 1) : 0;
++               right &= is == want;
++               wrote |= is != 0;
++            }
++            check_right[way] += right;
++            check_wrote[way] += wrote;
++         }
++      }
++      verdict = 1;
++      for (unsigned way = 0; way < F7_PROBE_CHECK_WAYS; way++)
++         verdict &= check_right[way] == F7_PROBE_CHECK_JOBS;
++      if (slot_asked)
++         slot_keep = verdict == 1;
++
++      for (unsigned rep = 0; timing && rep < F7_PROBE_REPS; rep++) {
+          uint32_t q = 2 + rep * F7_PROBE_STAMPS;
+          const uint64_t ev = events_iova + rep * F7_PROBE_EVENTS * 8;
+ 
+          F7_BEGIN();
+          d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* One large job, to compare with the one at the end. */
++         if (big)
++            d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
+          /* Small jobs, nothing between them. */
+          for (unsigned i = 0; i < F7_PROBE_TINY; i++)
+             d->CmdDispatch(cmd, 1, 1, 1);
+@@ -431,42 +609,83 @@ tu_f7_wait_probe(struct tu_device *dev)
+          f7_probe_event_stamp(cmd, ev + 8);
+          d->CmdWriteTimestamp2(cmd, end, queries, q++);
+          f7_probe_event_stamp(cmd, ev + 16);
++         /* Small jobs started from an argument record, their parameters
++          * through the driver's shared copy.
++          */
++         dev->f7_indirect_slot = false;
++         for (unsigned i = 0; i < F7_PROBE_TINY; i++)
++            d->CmdDispatchIndirect(cmd, buffer, F7_PROBE_ARGS_OFFSET);
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* The same, each through a slot of its own. */
++         dev->f7_indirect_slot = true;
++         for (unsigned i = 0; i < F7_PROBE_TINY; i++)
++            d->CmdDispatchIndirect(cmd, buffer, F7_PROBE_ARGS_OFFSET);
++         dev->f7_indirect_slot = slot_keep;
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* Small direct jobs, each after a barrier to an indirect read. */
++         for (unsigned i = 0; i < F7_PROBE_TINY; i++) {
++            d->CmdPipelineBarrier2(cmd, &dep_args);
++            d->CmdDispatch(cmd, 1, 1, 1);
++         }
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* One large job again. */
++         if (big)
++            d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
+          F7_SUBMIT();
+       }
+-      F7_RESULTS();
+-      for (unsigned i = 0; i < F7_PROBE_QUERIES; i++)
+-         written += raw[2 * i + 1] != 0;
++      if (timing) {
++         F7_RESULTS();
++         for (unsigned i = 0; i < F7_PROBE_QUERIES; i++)
++            written += raw[2 * i + 1] != 0;
++      }
+ #undef F7_BEGIN
+ #undef F7_SUBMIT
+ #undef F7_RESULTS
+    }
+ 
+-   tu_f7_mem_log("wait probe: one large job (%u groups of 64) took %.0f us, "
+-                 "so %u of them in %u submit(s) to bring the GPU's clock up "
+-                 "and %u a block; %u small jobs (one group) a block; %u "
+-                 "times over; times by the GPU's own clock, between "
+-                 "timestamps that wait for idle (%u of %u timestamps "
+-                 "written)",
+-                 F7_PROBE_BIG_X * F7_PROBE_BIG_Y, first_us, warm_jobs,
+-                 warm_submits, big, F7_PROBE_TINY, F7_PROBE_REPS, written,
+-                 F7_PROBE_QUERIES);
+-   for (unsigned rep = 0; rep < F7_PROBE_REPS; rep++) {
++   if (timing)
++      tu_f7_mem_log("wait probe: one large job (%u groups of 64) took %.0f "
++                    "us, so %u of them in %u submit(s) to bring the GPU's "
++                    "clock up and %u a block; %u small jobs (one group) a "
++                    "block; %u times over; times by the GPU's own clock, "
++                    "between timestamps that wait for idle (%u of %u "
++                    "timestamps written)",
++                    F7_PROBE_BIG_X * F7_PROBE_BIG_Y, first_us, warm_jobs,
++                    warm_submits, big, F7_PROBE_TINY, F7_PROBE_REPS, written,
++                    F7_PROBE_QUERIES);
++   tu_f7_mem_log("%s: %u indirect jobs that write the group counts and "
++                 "thread numbers they are given: %u right through the "
++                 "driver's shared copy, %u right through a slot of their "
++                 "own, %u right through a slot again after the command "
++                 "buffer was recorded anew with other counts "
++                 "(TU_F7_INDIRECT_SLOT)%s",
++                 tag, F7_PROBE_CHECK_JOBS, check_right[0], check_right[1],
++                 check_right[2],
++                 check_wrote[0] || check_wrote[1] || check_wrote[2] ? "" :
++                    "; no job wrote anything, so the jobs did not run");
++   for (unsigned rep = 0; timing && rep < F7_PROBE_REPS; rep++) {
+       uint64_t s[F7_PROBE_STAMPS];
+       for (unsigned i = 0; i < F7_PROBE_STAMPS; i++)
+          s[i] = raw[2 * (2 + rep * F7_PROBE_STAMPS + i)];
+       const uint64_t *ev = (const uint64_t *)
+          ((const char *) map + F7_PROBE_DATA_SIZE + rep * F7_PROBE_EVENTS * 8);
+-      const double tiny_none = f7_probe_us(dev, s[0], s[1]);
+-      const double tiny_read = f7_probe_us(dev, s[1], s[2]);
+-      const double tiny_write = f7_probe_us(dev, s[2], s[3]);
+-      const double tiny_stamp = f7_probe_us(dev, s[3], s[4]);
+-      const double tiny_event = f7_probe_us(dev, s[4], s[5]);
+-      const double big_none = f7_probe_us(dev, s[5], s[6]);
+-      const double big_read = f7_probe_us(dev, s[6], s[7]);
+-      const double long_job = f7_probe_us(dev, s[7], s[8]);
+-      const double ev_before = f7_probe_us(dev, s[7], ev[0]);
+-      const double ev_after = f7_probe_us(dev, s[7], ev[1]);
+-      const double ev_waited = f7_probe_us(dev, s[7], ev[2]);
++      const double big_start = f7_probe_us(dev, s[0], s[1]);
++      const double tiny_none = f7_probe_us(dev, s[1], s[2]);
++      const double tiny_read = f7_probe_us(dev, s[2], s[3]);
++      const double tiny_write = f7_probe_us(dev, s[3], s[4]);
++      const double tiny_stamp = f7_probe_us(dev, s[4], s[5]);
++      const double tiny_event = f7_probe_us(dev, s[5], s[6]);
++      const double big_none = f7_probe_us(dev, s[6], s[7]);
++      const double big_read = f7_probe_us(dev, s[7], s[8]);
++      const double long_job = f7_probe_us(dev, s[8], s[9]);
++      const double ev_before = f7_probe_us(dev, s[8], ev[0]);
++      const double ev_after = f7_probe_us(dev, s[8], ev[1]);
++      const double ev_waited = f7_probe_us(dev, s[8], ev[2]);
++      const double ind_copy = f7_probe_us(dev, s[9], s[10]);
++      const double ind_slot = f7_probe_us(dev, s[10], s[11]);
++      const double tiny_args = f7_probe_us(dev, s[11], s[12]);
++      const double big_end = f7_probe_us(dev, s[12], s[13]);
+ 
+       tu_f7_mem_log("wait probe %u of %u: small jobs: %.0f us with no "
+                     "barrier, %.0f us each after a barrier to a compute read "
+@@ -501,20 +720,71 @@ tu_f7_wait_probe(struct tu_device *dev)
+                     ev_after <= 0.1 * long_job ?
+                        "does not wait for a compute job in flight" :
+                        "comes partway through a compute job in flight");
++      tu_f7_mem_log("wait probe %u of %u: small jobs started from an "
++                    "argument record: %.0f us through the driver's shared "
++                    "copy (two full waits and a cache invalidation each), "
++                    "%.0f us through a slot of their own: over the direct "
++                    "ones that is %.2f us and %.2f us a job, so a slot "
++                    "saves %.2f us a job. Small direct jobs each after a "
++                    "barrier to an indirect read: %.0f us, so %.2f us a "
++                    "barrier. One large job took %.0f us at the start of "
++                    "this repetition and %.0f us at its end: %s",
++                    rep + 1, F7_PROBE_REPS, ind_copy, ind_slot,
++                    (ind_copy - tiny_none) / F7_PROBE_TINY,
++                    (ind_slot - tiny_none) / F7_PROBE_TINY,
++                    (ind_copy - ind_slot) / F7_PROBE_TINY, tiny_args,
++                    (tiny_args - tiny_none) / F7_PROBE_TINY, big_start,
++                    big_end,
++                    !big || big_start <= 0 || big_end <= 0 ?
++                       "no clock check" :
++                    big_end > 1.1 * big_start || big_start > 1.1 * big_end ?
++                       "more than a tenth apart, so the GPU's clock moved "
++                       "and this repetition should not be used" :
++                       "within a tenth, so the GPU's clock held");
+    }
+ 
+ out:
+    if (result != VK_SUCCESS)
+-      tu_f7_mem_log("wait probe: stopped at the step \"%s\" (VkResult %d)",
++      tu_f7_mem_log("%s: stopped at the step \"%s\" (VkResult %d)", tag,
+                     step, (int) result);
+ #undef F7_STEP
+ 
++   if (slot_asked) {
++      if (verdict == 1)
++         tu_f7_mem_log("indirect compute jobs: the start-up check passed on "
++                       "this device (%u of %u jobs right each of %u ways), "
++                       "so jobs whose parameters would go through the "
++                       "driver's shared copy get a slot of their own "
++                       "instead, with no wait (TU_F7_INDIRECT_SLOT=1)",
++                       F7_PROBE_CHECK_JOBS, F7_PROBE_CHECK_JOBS,
++                       F7_PROBE_CHECK_WAYS);
++      else if (verdict == 0)
++         tu_f7_mem_log("indirect compute jobs: the start-up check did not "
++                       "pass on this device (%u of %u jobs right through "
++                       "the shared copy, %u through a slot of their own, %u "
++                       "through a slot again), so the driver's shared copy "
++                       "stays (TU_F7_INDIRECT_SLOT=1)",
++                       check_right[0], F7_PROBE_CHECK_JOBS, check_right[1],
++                       check_right[2]);
++      else
++         tu_f7_mem_log("indirect compute jobs: the start-up check could not "
++                       "run, so the driver's shared copy stays "
++                       "(TU_F7_INDIRECT_SLOT=1)");
++   }
++
+    if (cmd_pool)
+       d->DestroyCommandPool(h, cmd_pool, NULL);
+    if (job_stamps)
+       d->DestroyQueryPool(h, job_stamps, NULL);
+    if (queries)
+       d->DestroyQueryPool(h, queries, NULL);
++   dev->f7_indirect_slot = slot_keep;
++   if (check_pipeline)
++      d->DestroyPipeline(h, check_pipeline, NULL);
++   if (check_module)
++      d->DestroyShaderModule(h, check_module, NULL);
++   if (check_layout)
++      d->DestroyPipelineLayout(h, check_layout, NULL);
+    if (pipeline)
+       d->DestroyPipeline(h, pipeline, NULL);
+    if (module)
+@@ -532,7 +802,51 @@ out:
+    if (memory)
+       d->FreeMemory(h, memory, NULL);
+ 
+-   tu_f7_mem_log("wait probe: done in %.0f ms (TU_F7_WAIT_PROBE); its jobs "
+-                 "and waits are in the first \"GPU waits\" line",
+-                 (os_time_get_nano() - t_start) / 1e6);
++   if (timing)
++      tu_f7_mem_log("wait probe: done in %.0f ms (TU_F7_WAIT_PROBE); its "
++                    "jobs and waits are in the first \"GPU waits\" line",
++                    (os_time_get_nano() - t_start) / 1e6);
++   else
++      tu_f7_mem_log("start-up check: done in %.0f ms "
++                    "(TU_F7_INDIRECT_SLOT=1); its jobs and waits are in the "
++                    "first \"GPU waits\" line",
++                    (os_time_get_nano() - t_start) / 1e6);
++   return verdict;
++}
++
++void
++tu_f7_wait_probe(struct tu_device *dev)
++{
++   /* Once a process: the timing test, and the check's verdict (-1 while no
++    * check has run), which later devices of the process take over, the GPU
++    * and the driver being the same.
++    */
++   static bool timed;
++   static int checked = -1;
++   static simple_mtx_t lock = SIMPLE_MTX_INITIALIZER;
++   const char *opt = os_get_option("TU_F7_WAIT_PROBE");
++   const char *slot_opt = os_get_option("TU_F7_INDIRECT_SLOT");
++   const bool slot_asked = slot_opt && atoi(slot_opt) == 1;
++
++   if (!slot_asked && (!opt || atoi(opt) <= 0))
++      return;
++
++   simple_mtx_lock(&lock);
++   const bool timing = opt && atoi(opt) > 0 && !timed;
++   if (timing)
++      timed = true;
++   if (timing || (slot_asked && checked < 0)) {
++      const int verdict = f7_probe_run(dev, timing, slot_asked);
++      if (verdict >= 0)
++         checked = verdict;
++   } else if (slot_asked) {
++      dev->f7_indirect_slot = checked == 1;
++      tu_f7_mem_log("indirect compute jobs: as this process's first "
++                    "start-up check said, %s (TU_F7_INDIRECT_SLOT=1)",
++                    checked == 1 ?
++                       "jobs whose parameters would go through the driver's "
++                       "shared copy get a slot of their own instead" :
++                       "the driver's shared copy stays");
++   }
++   simple_mtx_unlock(&lock);
+ }
+diff --git a/src/freedreno/vulkan/tu_f7_probe_check.comp b/src/freedreno/vulkan/tu_f7_probe_check.comp
+new file mode 100644
+index 00000000000..05c1b55cba7
+--- /dev/null
++++ b/src/freedreno/vulkan/tu_f7_probe_check.comp
+@@ -0,0 +1,25 @@
++/*
++ * F7 kit patch 0028: the checking job of the wait probe (tu_f7_probe.cc).
++ * Each group writes the group counts it is given and its own number, so the
++ * test can tell whether an indirect job saw its own parameters.
++ * SPDX-License-Identifier: MIT
++ */
++#version 450
++
++layout(local_size_x = 1) in;
++
++layout(set = 0, binding = 0) buffer F7ProbeCheck {
++   uint v[];
++} data;
++
++layout(push_constant) uniform F7ProbeJob {
++   uint base;
++} job;
++
++void main()
++{
++   uint g = gl_GlobalInvocationID.x;
++   data.v[job.base + g] = 0x5a000000u | (gl_NumWorkGroups.x << 16) |
++                          (gl_NumWorkGroups.y << 12) |
++                          (gl_NumWorkGroups.z << 8) | (g + 1u);
++}
+-- 
+2.43.0
+

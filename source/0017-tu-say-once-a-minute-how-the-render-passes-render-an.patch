@@ -1,0 +1,171 @@
+From 644f7298053e64f9570d0f14b225df58c77e1ec0 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 02:20:00 +0000
+Subject: [PATCH] tu: say once a minute how the render passes render and why
+ (F7 0017)
+
+Each recorded render pass is counted by how it renders (sysmem, GMEM
+with binning, GMEM without) and by the reason use_sysmem_rendering gave
+(else "autotune"), with its draws and tiles. Once a minute one line in
+the memory log gives the buckets, most draws first: passes, draws (and
+the most in one pass), tiles a pass. Counted when the pass is recorded,
+not when it is submitted. Logs only: no render mode is changed.
+---
+ src/freedreno/vulkan/tu_cmd_buffer.cc | 94 ++++++++++++++++++++++++++-
+ src/freedreno/vulkan/tu_device.cc     |  1 +
+ src/freedreno/vulkan/tu_device.h      | 13 ++++
+ 3 files changed, 106 insertions(+), 2 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 854858c..9379289 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -4290,6 +4290,93 @@ tu_cmd_render_sysmem(struct tu_cmd_buffer *cmd,
+    tu_trace_end_render_pass<CHIP>(cmd, false, NULL);
+ }
+ 
++/* F7 patch 0017: counts each recorded render pass by how it renders (0
++ * sysmem, 1 GMEM with binning, 2 GMEM without) and why (the reason
++ * use_sysmem_rendering gave, else the autotune's choice), with its draws
++ * and tiles, and once a minute says the buckets, most draws first.
++ */
++static void
++tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
++{
++   struct tu_device *dev = cmd->device;
++   struct tu_f7_mem *mem = &dev->f7_mem;
++   const char *why = cmd->state.rp.force_render_mode_reason;
++   if (!why)
++      why = "autotune";
++   int32_t draws = cmd->state.rp.drawcall_count;
++   int32_t tiles = 0;
++   if (mode) {
++      const struct tu_vsc_config *vsc = tu_vsc_config(cmd, cmd->state.tiling);
++      tiles = vsc->tile_count.width * vsc->tile_count.height;
++   }
++
++   simple_mtx_lock(&mem->rp_lock);
++   int b = -1;
++   for (int i = 0; i < mem->rp_buckets; i++) {
++      if (mem->rp[i].mode == mode && mem->rp[i].why == why) {
++         b = i;
++         break;
++      }
++   }
++   if (b < 0 && mem->rp_buckets < (int) ARRAY_SIZE(mem->rp)) {
++      b = mem->rp_buckets++;
++      mem->rp[b] = {};
++      mem->rp[b].why = why;
++      mem->rp[b].mode = mode;
++   }
++   if (b >= 0) {
++      mem->rp[b].passes++;
++      mem->rp[b].draws += draws;
++      mem->rp[b].tiles += tiles;
++      mem->rp[b].most_draws = MAX2(mem->rp[b].most_draws, draws);
++      mem->rp[b].most_tiles = MAX2(mem->rp[b].most_tiles, tiles);
++   } else {
++      mem->rp_dropped++;
++   }
++
++   uint64_t t = os_time_get_nano();
++   if (!mem->rp_last_ns)
++      mem->rp_last_ns = t;
++   if (t - mem->rp_last_ns >= 60ull * 1000000000ull) {
++      static const char *const modes[] = { "sysmem", "GMEM binned", "GMEM unbinned" };
++      int order[ARRAY_SIZE(mem->rp)];
++      for (int i = 0; i < mem->rp_buckets; i++)
++         order[i] = i;
++      for (int i = 1; i < mem->rp_buckets; i++) {
++         for (int j = i; j > 0 && mem->rp[order[j]].draws > mem->rp[order[j - 1]].draws; j--) {
++            int x = order[j];
++            order[j] = order[j - 1];
++            order[j - 1] = x;
++         }
++      }
++      char list[760];
++      int n = 0;
++      int64_t passes = 0, all_draws = 0;
++      for (int k = 0; k < mem->rp_buckets; k++) {
++         const auto &r = mem->rp[order[k]];
++         passes += r.passes;
++         all_draws += r.draws;
++         if (n < (int) sizeof(list) - 1)
++            n += snprintf(list + n, sizeof(list) - n,
++                          "%s%s (%s): %d passes, %lld draws (most %d)",
++                          k ? "; " : "", modes[r.mode], r.why, r.passes,
++                          (long long) r.draws, r.most_draws);
++         if (r.mode && n < (int) sizeof(list) - 1)
++            n += snprintf(list + n, sizeof(list) - n, ", tiles %.1f a pass (most %d)",
++                          r.passes ? (double) r.tiles / r.passes : 0.0, r.most_tiles);
++      }
++      tu_f7_mem_log("render passes recorded in the last %.0f s: %lld, %lld draws; "
++                    "by how they render and why, most draws first: %s%s",
++                    (t - mem->rp_last_ns) / 1e9, (long long) passes,
++                    (long long) all_draws, list,
++                    mem->rp_dropped ? " (some passes not counted: too many kinds)" : "");
++      mem->rp_buckets = 0;
++      mem->rp_dropped = 0;
++      mem->rp_last_ns = t;
++   }
++   simple_mtx_unlock(&mem->rp_lock);
++}
++
+ template <chip CHIP>
+ void
+ tu_cmd_render(struct tu_cmd_buffer *cmd_buffer,
+@@ -4303,10 +4390,13 @@ tu_cmd_render(struct tu_cmd_buffer *cmd_buffer,
+    tu_occlusion_query_render_begin<CHIP>(cmd_buffer);
+ 
+    tu_autotune::rp_ctx_t rp_ctx = NULL;
+-   if (use_sysmem_rendering(cmd_buffer, &rp_ctx, rp_key))
++   if (use_sysmem_rendering(cmd_buffer, &rp_ctx, rp_key)) {
++      tu_f7_rp_count(cmd_buffer, 0);
+       tu_cmd_render_sysmem<CHIP>(cmd_buffer, rp_ctx);
+-   else
++   } else {
++      tu_f7_rp_count(cmd_buffer, use_hw_binning(cmd_buffer) ? 1 : 2);
+       tu_cmd_render_tiles<CHIP>(cmd_buffer, rp_ctx, fdm_offsets);
++   }
+ 
+    tu_occlusion_query_render_end<CHIP>(cmd_buffer);
+ }
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 8aff829..2e7ae30 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -3544,6 +3544,7 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+ 
+    device->submit_count = 0;
+    device->f7_mem.start_ns = os_time_get_nano();
++   simple_mtx_init(&device->f7_mem.rp_lock, mtx_plain);
+    list_inithead(&device->copy_timestamp_cs_pool);
+    u_trace_context_init(&device->trace_context, device,
+                      sizeof(uint64_t),
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index a27f0d9..2e7b737 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -349,6 +349,19 @@ struct tu_f7_mem {
+    int32_t shaders_live;
+    int64_t shader_bin_bytes;
+    int32_t pipelines_no_cache, pipelines_app_cache;
++   /* F7 patch 0017: render passes recorded since the last minute's line,
++    * by how each renders (GMEM with or without binning, or sysmem) and why.
++    */
++   simple_mtx_t rp_lock;
++   uint64_t rp_last_ns;
++   struct {
++      const char *why;
++      uint8_t mode; /* 0 sysmem, 1 GMEM with binning, 2 GMEM without */
++      int32_t passes;
++      int64_t draws, tiles;
++      int32_t most_draws, most_tiles;
++   } rp[24];
++   int32_t rp_buckets, rp_dropped;
+    int64_t peak;
+    int64_t last_total;
+    uint64_t start_ns;
+-- 
+2.43.0
+

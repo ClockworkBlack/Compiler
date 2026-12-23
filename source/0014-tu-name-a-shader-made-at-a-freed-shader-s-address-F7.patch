@@ -1,0 +1,63 @@
+From bd9389d270bf08aab1caf82d12b14c0205a5889a Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 22:00:45 +0000
+Subject: [PATCH] tu: name a shader made at a freed shader's address (F7 0014)
+
+Patch 0008's set of shaders already named kept each shader's address after
+the shader was freed, so a new shader made at that address got no name line
+(seen once at 17:43, 18 Dec: an upload line with no name line). A shader now
+leaves the set when tu_shader_destroy frees it.
+---
+ src/freedreno/vulkan/tu_shader.cc | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 51caea4..6e4b20d 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -3997,6 +3997,25 @@ tu_f7_pipeline_cache_verdict(struct tu_device *dev,
+  * shaders the upload line logs (private memory, 4 waves a core or fewer, 4,096
+  * instructions or more); in 2 for every shader. The key is the upload line's.
+  */
++/* F7 (0014): the shaders already named. A shader leaves the set when it is
++ * freed (tu_f7_shader_forget), so a new shader made at the same address is
++ * named too; before, the set kept freed addresses and skipped such shaders.
++ */
++static simple_mtx_t named_mtx = SIMPLE_MTX_INITIALIZER;
++static struct set *named = NULL;
++
++static void
++tu_f7_shader_forget(const struct tu_shader *shader)
++{
++   simple_mtx_lock(&named_mtx);
++   if (named) {
++      struct set_entry *e = _mesa_set_search(named, shader);
++      if (e)
++         _mesa_set_remove(named, e);
++   }
++   simple_mtx_unlock(&named_mtx);
++}
++
+ void
+ tu_f7_shader_name(const struct tu_shader *shader,
+                   const VkPipelineShaderStageCreateInfo *stage_info)
+@@ -4009,8 +4028,6 @@ tu_f7_shader_name(const struct tu_shader *shader,
+    if (p_atomic_read(&mode) < 2 && !tu_f7_shader_notable(shader->variant))
+       return;
+ 
+-   static simple_mtx_t named_mtx = SIMPLE_MTX_INITIALIZER;
+-   static struct set *named = NULL;
+    simple_mtx_lock(&named_mtx);
+    if (!named)
+       named = _mesa_pointer_set_create(NULL);
+@@ -5333,6 +5350,7 @@ void
+ tu_shader_destroy(struct tu_device *dev,
+                   struct tu_shader *shader)
+ {
++   tu_f7_shader_forget(shader);
+    tu_cs_finish(&shader->cs);
+    TU_RMV(resource_destroy, dev, &shader->bo);
+ 
+-- 
+2.43.0
+

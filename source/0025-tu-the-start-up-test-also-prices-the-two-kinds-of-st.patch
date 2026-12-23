@@ -1,0 +1,159 @@
+From d53d75a6acec9d785a20b01e3bd5c6022191ae39 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 08:13:46 +0000
+Subject: [PATCH] tu: the start-up test also prices the two kinds of stamps a
+ frame carries (F7 0025)
+
+Two more blocks in each repetition of the test of patch 0024
+(TU_F7_WAIT_PROBE=1):
+
+- 200 one-group compute jobs with a timestamp that waits after each.
+  The stage is the one VKD3D-Proton gives a Direct3D timestamp query
+  (all commands), which this driver answers with a full wait for idle
+  and a read of the GPU's clock: what an application's GPU-time marks
+  cost a job.
+
+- 200 one-group compute jobs, each between two stamps of the kind the
+  timeline (u_trace) writes at a compute job's start and end: what the
+  timeline's own stamps cost a job while it records.
+
+Each block lies between two timestamps that wait, like the others; the
+difference from the block with nothing between the jobs is the price.
+One more line a repetition in the memory log. The timestamps after the
+jobs go to a query pool of their own that nothing reads.
+
+Logs only, and only when asked for.
+---
+ src/freedreno/vulkan/tu_f7_probe.cc | 66 ++++++++++++++++++++++++-----
+ 1 file changed, 56 insertions(+), 10 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_f7_probe.cc b/src/freedreno/vulkan/tu_f7_probe.cc
+index da46dc0f90d..95315938107 100644
+--- a/src/freedreno/vulkan/tu_f7_probe.cc
++++ b/src/freedreno/vulkan/tu_f7_probe.cc
+@@ -10,9 +10,15 @@
+  * write (one), each block between two timestamps that wait for idle. The
+  * differences are what a barrier costs a job, lost overlap included.
+  *
+- * It also answers a question about the timeline (u_trace): a stamp of the
+- * kind the timeline writes (RB_DONE_TS, no wait) is taken right after a long
+- * job and compared with the timestamps that wait.
++ * Two more blocks price the stamps a frame can carry beside its barriers
++ * (F7 patch 0025): small jobs with a timestamp that waits after each, which
++ * is what a Direct3D timestamp query becomes on this driver, and small jobs
++ * each between two stamps of the kind the timeline (u_trace) writes around a
++ * job.
++ *
++ * It also answers a question about the timeline: a stamp of the kind it
++ * writes (RB_DONE_TS, no wait) is taken right after a long job and compared
++ * with the timestamps that wait.
+  *
+  * Everything goes through the driver's own entry points, as an application's
+  * calls would; only the timeline-style stamp is written to the command
+@@ -47,8 +53,10 @@ static const uint32_t tu_f7_probe_spv[] = {
+ #define F7_PROBE_BIG_X       1024  /* a large job: 1024 x 64 groups of 64 */
+ #define F7_PROBE_BIG_Y       64
+ #define F7_PROBE_LONG_Y      128   /* the long job: twice a large one */
+-#define F7_PROBE_STAMPS      7     /* waiting timestamps a repetition */
++#define F7_PROBE_STAMPS      9     /* waiting timestamps a repetition */
+ #define F7_PROBE_EVENTS      3     /* timeline-style stamps a repetition */
++#define F7_PROBE_JOB_EVENTS  512   /* where the stamps around each job go,
++                                    * behind those: 16 bytes a job */
+ #define F7_PROBE_QUERIES     (2 + F7_PROBE_REPS * F7_PROBE_STAMPS)
+ #define F7_PROBE_DATA_SIZE   4096  /* what the shader writes */
+ #define F7_PROBE_BUF_SIZE    8192  /* the stamps live behind it */
+@@ -110,6 +118,7 @@ tu_f7_wait_probe(struct tu_device *dev)
+    VkShaderModule module = VK_NULL_HANDLE;
+    VkPipeline pipeline = VK_NULL_HANDLE;
+    VkQueryPool queries = VK_NULL_HANDLE;
++   VkQueryPool job_stamps = VK_NULL_HANDLE;
+    VkCommandPool cmd_pool = VK_NULL_HANDLE;
+    VkCommandBuffer cmd = VK_NULL_HANDLE;
+    void *map = NULL;
+@@ -233,6 +242,12 @@ tu_f7_wait_probe(struct tu_device *dev)
+       info.queryCount = F7_PROBE_QUERIES;
+       F7_STEP("query pool", d->CreateQueryPool(h, &info, NULL, &queries));
+       d->ResetQueryPool(h, queries, 0, F7_PROBE_QUERIES);
++
++      /* The timestamps after each job of one block: written, never read. */
++      info.queryCount = F7_PROBE_REPS * F7_PROBE_TINY;
++      F7_STEP("second query pool",
++              d->CreateQueryPool(h, &info, NULL, &job_stamps));
++      d->ResetQueryPool(h, job_stamps, 0, F7_PROBE_REPS * F7_PROBE_TINY);
+    }
+    {
+       VkCommandPoolCreateInfo info = {};
+@@ -378,6 +393,25 @@ tu_f7_wait_probe(struct tu_device *dev)
+             d->CmdDispatch(cmd, 1, 1, 1);
+          }
+          d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* Small jobs, a timestamp that waits after each: the stage is the
++          * one VKD3D-Proton gives a Direct3D timestamp query.
++          */
++         for (unsigned i = 0; i < F7_PROBE_TINY; i++) {
++            d->CmdDispatch(cmd, 1, 1, 1);
++            d->CmdWriteTimestamp2(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT,
++                                  job_stamps, rep * F7_PROBE_TINY + i);
++         }
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
++         /* Small jobs, each between two stamps of the timeline's kind, as
++          * the timeline's start and end lines of a compute job are.
++          */
++         for (unsigned i = 0; i < F7_PROBE_TINY; i++) {
++            const uint64_t at = events_iova + F7_PROBE_JOB_EVENTS + 16 * i;
++            f7_probe_event_stamp(cmd, at);
++            d->CmdDispatch(cmd, 1, 1, 1);
++            f7_probe_event_stamp(cmd, at + 8);
++         }
++         d->CmdWriteTimestamp2(cmd, end, queries, q++);
+          /* Large jobs, nothing between them. */
+          for (unsigned i = 0; i < big; i++)
+             d->CmdDispatch(cmd, F7_PROBE_BIG_X, F7_PROBE_BIG_Y, 1);
+@@ -425,12 +459,14 @@ tu_f7_wait_probe(struct tu_device *dev)
+       const double tiny_none = f7_probe_us(dev, s[0], s[1]);
+       const double tiny_read = f7_probe_us(dev, s[1], s[2]);
+       const double tiny_write = f7_probe_us(dev, s[2], s[3]);
+-      const double big_none = f7_probe_us(dev, s[3], s[4]);
+-      const double big_read = f7_probe_us(dev, s[4], s[5]);
+-      const double long_job = f7_probe_us(dev, s[5], s[6]);
+-      const double ev_before = f7_probe_us(dev, s[5], ev[0]);
+-      const double ev_after = f7_probe_us(dev, s[5], ev[1]);
+-      const double ev_waited = f7_probe_us(dev, s[5], ev[2]);
++      const double tiny_stamp = f7_probe_us(dev, s[3], s[4]);
++      const double tiny_event = f7_probe_us(dev, s[4], s[5]);
++      const double big_none = f7_probe_us(dev, s[5], s[6]);
++      const double big_read = f7_probe_us(dev, s[6], s[7]);
++      const double long_job = f7_probe_us(dev, s[7], s[8]);
++      const double ev_before = f7_probe_us(dev, s[7], ev[0]);
++      const double ev_after = f7_probe_us(dev, s[7], ev[1]);
++      const double ev_waited = f7_probe_us(dev, s[7], ev[2]);
+ 
+       tu_f7_mem_log("wait probe %u of %u: small jobs: %.0f us with no "
+                     "barrier, %.0f us each after a barrier to a compute read "
+@@ -442,6 +478,14 @@ tu_f7_wait_probe(struct tu_device *dev)
+                     (tiny_read - tiny_none) / F7_PROBE_TINY,
+                     (tiny_write - tiny_none) / F7_PROBE_TINY, big_none,
+                     big_read, big ? (big_read - big_none) / big : 0.0);
++      tu_f7_mem_log("wait probe %u of %u: small jobs with a timestamp that "
++                    "waits after each (what a Direct3D timestamp query "
++                    "becomes): %.0f us, so %.2f us a timestamp; small jobs "
++                    "each between two stamps of the timeline's kind: %.0f us, "
++                    "so %.2f us a job",
++                    rep + 1, F7_PROBE_REPS, tiny_stamp,
++                    (tiny_stamp - tiny_none) / F7_PROBE_TINY, tiny_event,
++                    (tiny_event - tiny_none) / F7_PROBE_TINY);
+       tu_f7_mem_log("wait probe %u of %u: a job of %u groups took %.0f us "
+                     "between two timestamps that wait; stamps of the "
+                     "timeline's kind read %.0f us (before the job), %.0f us "
+@@ -467,6 +511,8 @@ out:
+ 
+    if (cmd_pool)
+       d->DestroyCommandPool(h, cmd_pool, NULL);
++   if (job_stamps)
++      d->DestroyQueryPool(h, job_stamps, NULL);
+    if (queries)
+       d->DestroyQueryPool(h, queries, NULL);
+    if (pipeline)
+-- 
+2.43.0
+

@@ -1,0 +1,218 @@
+From fcf0cdd2008c94de1a00aa649ff7d47737ed5e63 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 07:21:48 +0000
+Subject: [PATCH 23/23] tu: a time window for the timeline, and its program
+ hash in the census (F7 0023)
+
+TU_F7_TIMELINE_WINDOW="S/P" keeps the driver's timeline (MESA_GPU_TRACES)
+to the first S seconds of every P, counted from the first submit: outside
+the window no tracepoint records, so a session's file stays small. The
+window is looked at once a submit, so it moves one submit late. Each
+opening and closing is a line in the memory log; an opening also says
+what the GPU's clock reads, which is the timeline's time_ns, where the
+kernel lets the driver read it.
+
+The shader census line ends with the first 16 digits of the hash the
+timeline prints for a compute job (cs_sha1, the hash of the compiled
+program), so a timeline line can be joined to the census line of its
+program.
+
+A compute job's line in the timeline ends with waited=1 when the flush
+just before it made the GPU wait for idle in full, and waited=0 when it
+did not, so one session can compare the gap before a job with and without
+such a wait.
+---
+ src/freedreno/vulkan/tu_cmd_buffer.cc  |  8 +++-
+ src/freedreno/vulkan/tu_cmd_buffer.h   |  4 ++
+ src/freedreno/vulkan/tu_queue.cc       | 62 ++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_shader.cc      |  4 +-
+ src/freedreno/vulkan/tu_tracepoints.py |  4 ++
+ 5 files changed, 78 insertions(+), 4 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 5b156d443fc..79f92b9de2e 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -549,6 +549,7 @@ tu6_emit_flushes(struct tu_cmd_buffer *cmd_buffer,
+       tu_cs_emit_pkt7(cs, CP_WAIT_FOR_ME, 0);
+    if (f7_waited)
+       p_atomic_inc(&f7->wait_points[f7_site]);
++   cmd_buffer->state.f7_flush_waited = f7_waited; /* F7 patch 0023 */
+ }
+ 
+ static void
+@@ -10865,6 +10866,7 @@ tu_dispatch(struct tu_cmd_buffer *cmd,
+    cmd->state.f7_flush_site = 1;
+    tu_emit_cache_flush<CHIP>(cmd);
+    cmd->state.f7_flush_site = 0;
++   const bool f7_waited_cs = cmd->state.f7_flush_waited; /* F7 patch 0023 */
+ 
+    /* note: no reason to have this in a separate IB */
+    tu_cs_emit_state_ib(cs, tu_emit_consts<CHIP>(cmd, true));
+@@ -11043,7 +11045,8 @@ tu_dispatch(struct tu_cmd_buffer *cmd,
+ 
+    if (info->indirect) {
+       trace_start_compute_indirect(&cmd->trace, cs, cmd, info->unaligned,
+-                                   const_cast<char *>(shader->variant->blake3_str));
++                                   const_cast<char *>(shader->variant->blake3_str),
++                                   f7_waited_cs);
+ 
+       if (info->unaligned) {
+          tu_cs_emit_pkt7(cs, CP_RUN_OPENCL, 1);
+@@ -11068,7 +11071,8 @@ tu_dispatch(struct tu_cmd_buffer *cmd,
+       trace_start_compute(&cmd->trace, cs, cmd, info->indirect != 0,
+                           info->unaligned, local_size[0], local_size[1],
+                           local_size[2], info->blocks[0], info->blocks[1],
+-                          info->blocks[2], const_cast<char *>(shader->variant->blake3_str));
++                          info->blocks[2], const_cast<char *>(shader->variant->blake3_str),
++                          f7_waited_cs);
+ 
+       if (info->unaligned) {
+          tu_cs_emit_pkt7(cs, CP_EXEC_CS, 4);
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.h b/src/freedreno/vulkan/tu_cmd_buffer.h
+index f8222cf7707..bf448c1b38d 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.h
++++ b/src/freedreno/vulkan/tu_cmd_buffer.h
+@@ -626,6 +626,10 @@ struct tu_cmd_state
+     * counters: 0 elsewhere, 1 before a compute job, 2 before a draw.
+     */
+    uint8_t f7_flush_site;
++   /* F7 patch 0023: whether the last flush emitted carried a full wait, for
++    * the timeline's compute lines.
++    */
++   bool f7_flush_waited;
+ 
+    bool predication_active;
+    bool msaa_disable;
+diff --git a/src/freedreno/vulkan/tu_queue.cc b/src/freedreno/vulkan/tu_queue.cc
+index 67cc999c62d..982e42e0a81 100644
+--- a/src/freedreno/vulkan/tu_queue.cc
++++ b/src/freedreno/vulkan/tu_queue.cc
+@@ -19,6 +19,7 @@
+ #include "tu_dynamic_rendering.h"
+ #include "tu_image.h"
+ #include "tu_knl.h"
++#include "tu_tracepoints.h"
+ 
+ static int
+ tu_get_submitqueue_priority(const struct tu_physical_device *pdevice,
+@@ -413,12 +414,73 @@ out:
+    return result;
+ }
+ 
++/* F7 patch 0023: TU_F7_TIMELINE_WINDOW="S/P" keeps the driver's timeline
++ * (MESA_GPU_TRACES) to the first S seconds of every P, counted from the
++ * first submit, so that a session's file stays small: outside the window no
++ * tracepoint records. Looked at once a submit. Each opening says in the
++ * memory log what the GPU's clock reads, which is the timeline's time_ns,
++ * beside the log's own wall-clock stamp.
++ */
++static void
++tu_f7_timeline_window(struct tu_device *dev)
++{
++   static int state = -1; /* -1 not read yet, 0 no window, 1 open, 2 closed */
++   static unsigned on_s, period_s;
++   static uint64_t t0, mask;
++   static simple_mtx_t lock = SIMPLE_MTX_INITIALIZER;
++
++   if (likely(p_atomic_read(&state) == 0))
++      return;
++
++   simple_mtx_lock(&lock);
++   if (state < 0) {
++      const char *s = os_get_option("TU_F7_TIMELINE_WINDOW");
++      if (!s || !u_trace_enabled(&dev->trace_context) ||
++          sscanf(s, "%u/%u", &on_s, &period_s) != 2 || !on_s ||
++          period_s <= on_s) {
++         if (s && u_trace_enabled(&dev->trace_context))
++            tu_f7_mem_log("timeline: TU_F7_TIMELINE_WINDOW=%s is not \"S/P\" "
++                          "with S below P: recording all the time", s);
++         p_atomic_set(&state, 0);
++         simple_mtx_unlock(&lock);
++         return;
++      }
++      t0 = os_time_get_nano();
++      mask = tu_gpu_tracepoint;
++      state = 2;
++      tu_f7_mem_log("timeline: recording %u s of every %u, from the first "
++                    "submit (TU_F7_TIMELINE_WINDOW)", on_s, period_s);
++   }
++   const uint64_t phase_s =
++      ((os_time_get_nano() - t0) / 1000000000ull) % period_s;
++   const int want = phase_s < on_s ? 1 : 2;
++   if (want != state) {
++      state = want;
++      if (want == 1) {
++         uint64_t ticks = 0;
++         tu_gpu_tracepoint = mask;
++         if (!tu_device_get_gpu_timestamp(dev, &ticks) && ticks)
++            tu_f7_mem_log("timeline window opens: the GPU's clock reads "
++                          "%" PRIu64 " ns (the timeline's time_ns)",
++                          tu_device_ticks_to_ns(dev, ticks));
++         else
++            tu_f7_mem_log("timeline window opens (the GPU's clock could not "
++                          "be read)");
++      } else {
++         tu_gpu_tracepoint = 0;
++         tu_f7_mem_log("timeline window closes");
++      }
++   }
++   simple_mtx_unlock(&lock);
++}
++
+ static VkResult
+ queue_submit(struct vk_queue *_queue, struct vk_queue_submit *vk_submit)
+ {
+    MESA_TRACE_FUNC();
+    struct tu_queue *queue = list_entry(_queue, struct tu_queue, vk);
+    struct tu_device *device = queue->device;
++   tu_f7_timeline_window(device);
+    bool u_trace_enabled = u_trace_should_process(&queue->device->trace_context);
+    struct util_dynarray dump_cmds;
+    struct tu_cs *autotune_cs = NULL;
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index cfe19a8f4af..fabc8962d01 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -3842,7 +3842,7 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+                  "core%s, private stores %u and loads %u (components), private "
+                  "memory %u B a fiber (%s), sync waits ss %u sy %u (stall "
+                  "estimate %u and %u), constlen %u, branch stack %u%s, "
+-                 "subgroup %u lanes (%s)",
++                 "subgroup %u lanes (%s), timeline %.16s",
+                  upload ? "uploaded" : "of pipeline",
+                  _mesa_shader_stage_to_abbrev(v->type),
+                  upload ? "" : " ", upload ? "" : name, key,
+@@ -3853,7 +3853,7 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+                  v->info.stp_count, v->info.ldp_count, v->pvtmem_size,
+                  v->pvtmem_per_wave ? "per wave" : "per fiber", v->info.ss,
+                  v->info.sy, v->info.sstall, v->info.systall, v->constlen,
+-                 v->branchstack, cs, lanes, wavesize);
++                 v->branchstack, cs, lanes, wavesize, v->blake3_str);
+ }
+ 
+ /* F7 (kit/turnip patch 0009): the pipeline cache verdict.
+diff --git a/src/freedreno/vulkan/tu_tracepoints.py b/src/freedreno/vulkan/tu_tracepoints.py
+index ff73f80a94d..4d4a7fc29a0 100644
+--- a/src/freedreno/vulkan/tu_tracepoints.py
++++ b/src/freedreno/vulkan/tu_tracepoints.py
+@@ -279,12 +279,16 @@ begin_end_tp('compute',
+           Arg(type='uint16_t', var='num_groups_z',   c_format='%u'),
+           Arg(type='tu_sha1_str', var='cs_sha1',
+               c_format='%s', copy_func='strcpy'),
++          # F7 patch 0023: 1 when the flush before this job carried a full
++          # wait for idle (a barrier's stages, or the constant cache).
++          Arg(type='uint8_t',  var='waited',         c_format='%u'),
+           ])
+ 
+ begin_end_tp('compute_indirect',
+              args=[Arg(type='uint8_t', var='unaligned', c_format='%u'),
+                    Arg(type='tu_sha1_str', var='cs_sha1',
+                        c_format='%s', copy_func='strcpy'),
++                   Arg(type='uint8_t', var='waited', c_format='%u'),
+                    ],
+              end_args=[ArgStruct(type='VkDispatchIndirectCommand', var='size',
+                                       is_indirect=True, c_format="%ux%ux%u",
+-- 
+2.43.0
+

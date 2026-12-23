@@ -1,0 +1,312 @@
+From f2851da61eb9f1c6a5fba78dab025406f17becf1 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 07:21:48 +0000
+Subject: [PATCH 21/23] tu: say with the render-pass line how often the GPU is
+ made to wait (F7 0021)
+
+Beside patch 0017's line the memory log now says, for the same stretch,
+what the recorded command streams make the GPU wait for: every full wait
+for idle (CP_WAIT_FOR_IDLE) in all; the compute jobs, how many are
+indirect and how many come after a flush that carries a full wait, split
+into the waits a barrier's stages asked for and those emitted to
+invalidate the constant cache (CCHE); the same for draws and for flushes
+elsewhere; the timestamps that wait first; the waits at a sysmem clear,
+at a 2D blit and at a command buffer's start; the rest; the lighter
+waits (memory writes, the command processor, within a pass) and the
+UCHE flushes and invalidations.
+
+TU_F7_LINE_SECONDS sets how often both lines come (60 by default), so
+that a short phase of a session gets lines of its own.
+
+Counted when a command stream is recorded, not when it runs. Logs only:
+no wait is added or removed.
+---
+ src/freedreno/vulkan/tu_clear_blit.cc |  5 +-
+ src/freedreno/vulkan/tu_cmd_buffer.cc | 91 ++++++++++++++++++++++++++-
+ src/freedreno/vulkan/tu_cmd_buffer.h  |  4 ++
+ src/freedreno/vulkan/tu_cs.cc         |  3 +
+ src/freedreno/vulkan/tu_cs.h          |  6 ++
+ src/freedreno/vulkan/tu_device.h      | 17 +++++
+ src/freedreno/vulkan/tu_query_pool.cc |  1 +
+ 7 files changed, 123 insertions(+), 4 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_clear_blit.cc b/src/freedreno/vulkan/tu_clear_blit.cc
+index 6d1f7a62b94..74d3dc20310 100644
+--- a/src/freedreno/vulkan/tu_clear_blit.cc
++++ b/src/freedreno/vulkan/tu_clear_blit.cc
+@@ -807,8 +807,10 @@ r2d_run(struct tu_cmd_buffer *cmd, struct tu_cs *cs)
+    /* TODO: try to track when there has been a draw without any intervening
+     * WFI or CP_EVENT_WRITE and only WFI then.
+     */
+-   if (cmd->device->physical_device->info->props.blit_wfi_quirk)
++   if (cmd->device->physical_device->info->props.blit_wfi_quirk) {
+       tu_cs_emit_wfi(cs);
++      p_atomic_inc(&cmd->device->f7_mem.wait_blit); /* F7 patch 0021 */
++   }
+ 
+    tu_cs_emit_pkt7(cs, CP_BLIT, 1);
+    tu_cs_emit(cs, CP_BLIT_0_OP(BLIT_OP_SCALE));
+@@ -5441,6 +5443,7 @@ tu_clear_sysmem_attachment(struct tu_cmd_buffer *cmd,
+    }
+ 
+    tu_cs_emit_wfi(cs);
++   p_atomic_inc(&cmd->device->f7_mem.wait_clear); /* F7 patch 0021 */
+ }
+ TU_GENX(tu_clear_sysmem_attachment);
+ 
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 9379289a918..5b156d443fc 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -431,6 +431,22 @@ tu6_emit_flushes(struct tu_cmd_buffer *cmd_buffer,
+                  TU_CMD_FLAG_WAIT_FOR_IDLE |
+                  TU_CMD_FLAG_WAIT_FOR_ME;
+ 
++   /* F7 patch 0021: count what this flush makes the GPU wait for. */
++   struct tu_f7_mem *f7 = &cmd_buffer->device->f7_mem;
++   const unsigned f7_site = MIN2(cmd_buffer->state.f7_flush_site, 2);
++   bool f7_waited = false;
++   if (flushes) {
++      p_atomic_inc(&f7->flushes_emitted);
++      if (flushes & TU_CMD_FLAG_CACHE_CLEAN)
++         p_atomic_inc(&f7->uche_clean);
++      if (flushes & TU_CMD_FLAG_CACHE_INVALIDATE)
++         p_atomic_inc(&f7->uche_invalidate);
++      if (flushes & TU_CMD_FLAG_WAIT_MEM_WRITES)
++         p_atomic_inc(&f7->wait_mem);
++      if (flushes & TU_CMD_FLAG_WAIT_FOR_ME)
++         p_atomic_inc(&f7->wait_me);
++   }
++
+    /* Experiments show that invalidating CCU while it still has data in it
+     * doesn't work, so make sure to always flush before invalidating in case
+     * any data remains that hasn't yet been made available through a barrier.
+@@ -494,6 +510,8 @@ tu6_emit_flushes(struct tu_cmd_buffer *cmd_buffer,
+        */
+       tu_cs_emit_wfi(cs);
+       tu_cs_emit_pkt7(cs, CP_CCHE_INVALIDATE, 0);
++      p_atomic_inc(&f7->wait_cche[f7_site]);
++      f7_waited = true;
+    }
+    if (CHIP == A7XX && (flushes & TU_CMD_FLAG_RTU_INVALIDATE) &&
+        FD_QUIRK(cmd_buffer->device->physical_device->info, QCTDD10497382_rt_workaround))
+@@ -508,8 +526,10 @@ tu6_emit_flushes(struct tu_cmd_buffer *cmd_buffer,
+                              CP_COND_REG_EXEC_0_SYSMEM);
+       if (emit_cache_invalidate_gmem)
+          tu_emit_event_write<CHIP>(cmd_buffer, cs, FD_CACHE_INVALIDATE);
+-      if (emit_subpass_slice_wait)
++      if (emit_subpass_slice_wait) {
+          tu_cs_emit_wfi(cs);
++         p_atomic_inc(&f7->wait_slice);
++      }
+       tu_cond_exec_end(cs);
+ 
+       if (CHIP >= A8XX) {
+@@ -520,10 +540,15 @@ tu6_emit_flushes(struct tu_cmd_buffer *cmd_buffer,
+          tu_emit_event_write<CHIP>(cmd_buffer, cs, FD_SUBPASS_FENCE);
+       }
+    }
+-   if (flushes & TU_CMD_FLAG_WAIT_FOR_IDLE)
++   if (flushes & TU_CMD_FLAG_WAIT_FOR_IDLE) {
+       tu_cs_emit_wfi(cs);
++      p_atomic_inc(&f7->wait_idle[f7_site]);
++      f7_waited = true;
++   }
+    if (flushes & TU_CMD_FLAG_WAIT_FOR_ME)
+       tu_cs_emit_pkt7(cs, CP_WAIT_FOR_ME, 0);
++   if (f7_waited)
++      p_atomic_inc(&f7->wait_points[f7_site]);
+ }
+ 
+ static void
+@@ -2598,6 +2623,7 @@ tu_init_hw(struct tu_cmd_buffer *cmd, struct tu_cs *cs)
+       tu_emit_bindless_invalidate<CHIP>(cs, true, true);
+ 
+    tu_cs_emit_wfi(cs);
++   p_atomic_inc(&dev->f7_mem.wait_init); /* F7 patch 0021 */
+ 
+    if (dev->dbg_cmdbuf_stomp_cs) {
+       tu_cs_emit_call(cs, dev->dbg_cmdbuf_stomp_cs);
+@@ -4337,7 +4363,16 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+    uint64_t t = os_time_get_nano();
+    if (!mem->rp_last_ns)
+       mem->rp_last_ns = t;
+-   if (t - mem->rp_last_ns >= 60ull * 1000000000ull) {
++   /* F7 patch 0021: TU_F7_LINE_SECONDS sets how often these lines come (60
++    * by default), so that a short phase of a session gets lines of its own.
++    */
++   static uint64_t every_ns;
++   if (!every_ns) {
++      const char *e = os_get_option("TU_F7_LINE_SECONDS");
++      const long v = e ? strtol(e, NULL, 10) : 0;
++      every_ns = (v >= 1 && v <= 3600 ? v : 60) * 1000000000ull;
++   }
++   if (t - mem->rp_last_ns >= every_ns) {
+       static const char *const modes[] = { "sysmem", "GMEM binned", "GMEM unbinned" };
+       int order[ARRAY_SIZE(mem->rp)];
+       for (int i = 0; i < mem->rp_buckets; i++)
+@@ -4370,6 +4405,49 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+                     (t - mem->rp_last_ns) / 1e9, (long long) passes,
+                     (long long) all_draws, list,
+                     mem->rp_dropped ? " (some passes not counted: too many kinds)" : "");
++      /* F7 patch 0021: the waits of the same stretch. */
++      {
++         uint32_t pts[3], idle[3], cche[3];
++         for (int i = 0; i < 3; i++) {
++            pts[i] = p_atomic_xchg(&mem->wait_points[i], 0);
++            idle[i] = p_atomic_xchg(&mem->wait_idle[i], 0);
++            cche[i] = p_atomic_xchg(&mem->wait_cche[i], 0);
++         }
++         const uint32_t all_now = p_atomic_read(&tu_f7_wfi_all);
++         const uint32_t all = all_now - mem->wfi_all_last;
++         mem->wfi_all_last = all_now;
++         const uint32_t jobs = p_atomic_xchg(&mem->cs_jobs, 0);
++         const uint32_t jobs_ind = p_atomic_xchg(&mem->cs_jobs_indirect, 0);
++         const uint32_t ts = p_atomic_xchg(&mem->wait_ts, 0);
++         const uint32_t slice = p_atomic_xchg(&mem->wait_slice, 0);
++         const uint32_t in_flushes = idle[0] + idle[1] + idle[2] + cche[0] +
++                                     cche[1] + cche[2] + slice;
++         const uint32_t clears = p_atomic_xchg(&mem->wait_clear, 0);
++         const uint32_t blits = p_atomic_xchg(&mem->wait_blit, 0);
++         const uint32_t inits = p_atomic_xchg(&mem->wait_init, 0);
++         tu_f7_mem_log("GPU waits recorded in the last %.0f s: %u full waits "
++                       "for idle in all. Compute jobs: %u (%u indirect), %u "
++                       "of them after a full wait (%u for a barrier's "
++                       "stages, %u to invalidate the constant cache). Draws "
++                       "after a full wait: %u (%u stages, %u constant cache). "
++                       "Other flushes with one: %u (%u, %u). Timestamps that "
++                       "wait first: %u. Clears at a pass's start: %u. "
++                       "Copies, fills and blits: %u. Command buffers begun: "
++                       "%u (two waits each). Other full waits: %u. Lighter "
++                       "waits: %u for memory writes, %u for the command "
++                       "processor, %u within a pass. Cache: %u flushes, %u "
++                       "invalidations; %u flush points",
++                       (t - mem->rp_last_ns) / 1e9, all, jobs, jobs_ind,
++                       pts[1], idle[1], cche[1], pts[2], idle[2], cche[2],
++                       pts[0], idle[0], cche[0], ts, clears, blits, inits,
++                       all - MIN2(all, in_flushes + ts + clears + blits +
++                                          2 * inits),
++                       p_atomic_xchg(&mem->wait_mem, 0),
++                       p_atomic_xchg(&mem->wait_me, 0), slice,
++                       p_atomic_xchg(&mem->uche_clean, 0),
++                       p_atomic_xchg(&mem->uche_invalidate, 0),
++                       p_atomic_xchg(&mem->flushes_emitted, 0));
++      }
+       mem->rp_buckets = 0;
+       mem->rp_dropped = 0;
+       mem->rp_last_ns = t;
+@@ -9080,7 +9158,9 @@ tu6_draw_common(struct tu_cmd_buffer *cmd,
+    if (cmd->state.dirty & TU_CMD_DIRTY_FS)
+       tu_flush_dynamic_input_attachments<CHIP>(cmd);
+ 
++   cmd->state.f7_flush_site = 2;
+    tu_emit_cache_flush_renderpass<CHIP>(cmd);
++   cmd->state.f7_flush_site = 0;
+ 
+   if (BITSET_TEST(cmd->vk.dynamic_graphics_state.dirty,
+                   MESA_VK_DYNAMIC_IA_PRIMITIVE_RESTART_ENABLE) ||
+@@ -10779,7 +10859,12 @@ tu_dispatch(struct tu_cmd_buffer *cmd,
+    /* TODO: We could probably flush less if we add a compute_flush_bits
+     * bitfield.
+     */
++   p_atomic_inc(&cmd->device->f7_mem.cs_jobs);
++   if (info->indirect)
++      p_atomic_inc(&cmd->device->f7_mem.cs_jobs_indirect);
++   cmd->state.f7_flush_site = 1;
+    tu_emit_cache_flush<CHIP>(cmd);
++   cmd->state.f7_flush_site = 0;
+ 
+    /* note: no reason to have this in a separate IB */
+    tu_cs_emit_state_ib(cs, tu_emit_consts<CHIP>(cmd, true));
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.h b/src/freedreno/vulkan/tu_cmd_buffer.h
+index ee4cb6aca3c..f8222cf7707 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.h
++++ b/src/freedreno/vulkan/tu_cmd_buffer.h
+@@ -622,6 +622,10 @@ struct tu_cmd_state
+     * state has to be emitted again before the next dispatch.
+     */
+    bool compute_program_stale;
++   /* F7 patch 0021: where the next flush is emitted from, for the wait
++    * counters: 0 elsewhere, 1 before a compute job, 2 before a draw.
++    */
++   uint8_t f7_flush_site;
+ 
+    bool predication_active;
+    bool msaa_disable;
+diff --git a/src/freedreno/vulkan/tu_cs.cc b/src/freedreno/vulkan/tu_cs.cc
+index 41a7ca6950e..e3d7079e273 100644
+--- a/src/freedreno/vulkan/tu_cs.cc
++++ b/src/freedreno/vulkan/tu_cs.cc
+@@ -11,6 +11,9 @@
+ 
+ #include "util/u_math.h"
+ 
++/* F7 patch 0021 (tu_cs.h). */
++uint32_t tu_f7_wfi_all;
++
+ uint32_t tu_cs_fail_sink[TU_CS_FAIL_SINK_SIZE];
+ 
+ /* There is a limit to IB size supported by HW,
+diff --git a/src/freedreno/vulkan/tu_cs.h b/src/freedreno/vulkan/tu_cs.h
+index 0a128c965d2..7d61c8504a7 100644
+--- a/src/freedreno/vulkan/tu_cs.h
++++ b/src/freedreno/vulkan/tu_cs.h
+@@ -514,9 +514,15 @@ tu_cs_emit_pkt7(struct tu_cs *cs, uint8_t opcode, uint16_t cnt)
+    tu_cs_emit(cs, pm4_pkt7_hdr(opcode, cnt));
+ }
+ 
++/* F7 patch 0021: every CP_WAIT_FOR_IDLE the driver records, whoever asked
++ * for it (tu_cs.cc).
++ */
++extern uint32_t tu_f7_wfi_all;
++
+ static inline void
+ tu_cs_emit_wfi(struct tu_cs *cs)
+ {
++   p_atomic_inc(&tu_f7_wfi_all);
+    tu_cs_emit_pkt7(cs, CP_WAIT_FOR_IDLE, 0);
+ }
+ 
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 3ce46d6551a..5e953d94eec 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -394,6 +394,23 @@ struct tu_f7_mem {
+       int32_t most_draws, most_tiles;
+    } rp[24];
+    int32_t rp_buckets, rp_dropped;
++   /* F7 patch 0021: what the recorded command streams make the GPU wait
++    * for, since the last minute's line. By where a flush was emitted (0
++    * elsewhere, 1 before a compute job, 2 before a draw): the flushes that
++    * carried a full wait for idle, the full waits a barrier's stages or
++    * accesses asked for, and those emitted only to invalidate the constant
++    * cache (CCHE). Then the lighter waits, the cache events, the timestamps
++    * that wait first, and the compute jobs. Atomics.
++    */
++   uint32_t wait_points[3], wait_idle[3], wait_cche[3];
++   uint32_t wait_slice, wait_mem, wait_me, uche_clean, uche_invalidate;
++   uint32_t wait_ts, cs_jobs, cs_jobs_indirect, flushes_emitted;
++   /* Full waits outside the flushes: at a sysmem clear of an attachment, at
++    * a 2D blit (copies, fills, clears of images), at a command buffer's
++    * start (two each).
++    */
++   uint32_t wait_clear, wait_blit, wait_init;
++   uint32_t wfi_all_last;
+    int64_t peak;
+    int64_t last_total;
+    uint64_t start_ns;
+diff --git a/src/freedreno/vulkan/tu_query_pool.cc b/src/freedreno/vulkan/tu_query_pool.cc
+index a982a577c2e..4e68fad924e 100644
+--- a/src/freedreno/vulkan/tu_query_pool.cc
++++ b/src/freedreno/vulkan/tu_query_pool.cc
+@@ -2309,6 +2309,7 @@ tu_CmdWriteTimestamp2(VkCommandBuffer commandBuffer,
+        * because CP_EVENT_WRITE doesn't support 64-bit timestamps.
+        */
+       emit_counter_barrier<CHIP>(cs);
++      p_atomic_inc(&cmd->device->f7_mem.wait_ts);
+    }
+ 
+    cs->reg_to_mem(query_result_iova(pool, query, uint64_t, 0), CP_ALWAYS_ON_COUNTER(CHIP));
+-- 
+2.43.0
+

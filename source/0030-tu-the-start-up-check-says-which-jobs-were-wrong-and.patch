@@ -1,0 +1,179 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 10:12:34 +0000
+Subject: [PATCH] tu: the start-up check says which jobs were wrong and what
+ the first wrote (F7 0030)
+
+After the GPU session's reading of patch 0029.
+
+When a job of the start-up check is wrong, the check's line gives only how
+many were right each way. Two more lines now follow it, only when jobs ran
+and some were wrong:
+
+- one bit for each job, from job 0 up, for each way and round, so that a
+  pattern can be read: every second job, the first of each four, one job
+  only;
+- for the first wrong job of each way, its round, the group count it was
+  given, how many words it wrote and the first of them. A word holds the
+  three group counts the job saw and the group's own number.
+
+The information way (slots 64 bytes apart) now gives its jobs a third
+group count of 2 where the three judged ways give 1, and expects it back.
+Its slot 4b lies at the address of block b of the judged ways. For three
+jobs of the back-to-back way, and three of the information way, the first
+count that the other layout's job had left at that address in the
+recording before was the very count the job expected, so a cache line
+that outlived a command buffer could have passed for right there. With
+the third count the two layouts cannot be taken for each other. The
+verdict never leaned on those jobs: the other jobs of the way, and every
+job of the way with waits, would have been wrong.
+
+A check in which every job is right, or in which no job wrote anything,
+writes what it wrote before. With TU_F7_INDIRECT_SLOT unset or 0 and
+TU_F7_WAIT_PROBE unset, nothing here runs and no command changes.
+---
+ src/freedreno/vulkan/tu_f7_probe.cc | 95 ++++++++++++++++++++++++++---
+ 1 file changed, 88 insertions(+), 7 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_f7_probe.cc b/src/freedreno/vulkan/tu_f7_probe.cc
+index 11fd6e1410a..de530f95b92 100644
+--- a/src/freedreno/vulkan/tu_f7_probe.cc
++++ b/src/freedreno/vulkan/tu_f7_probe.cc
+@@ -35,8 +35,12 @@
+  * anew with other counts every time, and the slots must come to lie where
+  * the ones before did, so that a line a cache kept from an earlier
+  * recording would show. A fourth way, for information only, puts the slots
+- * 64 bytes apart. Then each repetition times a block of small indirect jobs
+- * each way,
++ * 64 bytes apart; its jobs are given a third group count of 2 where the
++ * others have 1, so that neither layout can leave behind what the other
++ * expects (F7 patch 0030). When jobs ran and some were wrong, two more
++ * lines say which, one bit a job by way and round, and what the first
++ * wrong job of each way was given and wrote. Then each repetition times a
++ * block of small indirect jobs each way,
+  * a block of small direct jobs each after a barrier from a compute write to
+  * an indirect read, and one large job at its start and at its end, to show
+  * whether the GPU's clock moved meanwhile.
+@@ -212,6 +216,16 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked)
+    unsigned check_right[F7_PROBE_CHECK_WAYS][F7_PROBE_CHECK_ROUNDS] = {};
+    unsigned check_sum[F7_PROBE_CHECK_WAYS] = { 0 };
+    unsigned check_wrote = 0;
++   /* The jobs that were wrong, one bit a job, by way and round; and the
++    * first wrong job of each way: its round (from 1; 0 is none), what it
++    * was given and what it wrote.
++    */
++   uint64_t check_mask[F7_PROBE_CHECK_WAYS][F7_PROBE_CHECK_ROUNDS] = {};
++   struct {
++      unsigned round, job, groups, words;
++      uint32_t first;
++   } check_first[F7_PROBE_CHECK_WAYS] = {};
++   unsigned check_wrong = 0;
+    /* The recordings of ways 1 and 2 that were run, and those of them whose
+     * slots lay where the slots of the recording before had.
+     */
+@@ -538,7 +552,7 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked)
+       for (unsigned j = 0; j < F7_PROBE_CHECK_JOBS; j++) {                   \
+          check_args[3 * j] = f7_probe_check_groups(recording, j);            \
+          check_args[3 * j + 1] = 1;                                          \
+-         check_args[3 * j + 2] = 1;                                          \
++         check_args[3 * j + 2] = (way) == 3 ? 2 : 1;                         \
+       }                                                                      \
+       memset(check, 0, F7_PROBE_CHECK_SIZE);                                 \
+       F7_STEP("begin", d->BeginCommandBuffer(cmd, &begin));                  \
+@@ -601,18 +615,38 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked)
+                for (unsigned j = 0; j < F7_PROBE_CHECK_JOBS; j++) {
+                   const uint32_t groups =
+                      f7_probe_check_groups(recording, j);
+-                  bool right = true, wrote = false;
++                  /* The jobs of the information way are given a third count
++                   * of 2 and write it into their words: its slots lie
++                   * elsewhere than the other ways', so without it a count
++                   * one layout left behind could be the very one the other
++                   * expects.
++                   */
++                  const uint32_t layers = way == 3 ? 2 : 1;
++                  bool right = true;
++                  unsigned words = 0;
+                   for (unsigned g = 0; g < F7_PROBE_CHECK_WORDS; g++) {
+                      const uint32_t is = check[j * F7_PROBE_CHECK_WORDS + g];
+                      const uint32_t want = g < groups ?
+                         0x5a000000u | (groups << 16) | (1u << 12) |
+-                        (1u << 8) | (g + 1) : 0;
++                        (layers << 8) | (g + 1) : 0;
+                      right &= is == want;
+-                     wrote |= is != 0;
++                     words += is != 0;
+                   }
+                   check_right[way][round] += right;
+                   check_sum[way] += right;
+-                  check_wrote += wrote;
++                  check_wrote += words != 0;
++                  if (!right) {
++                     check_wrong++;
++                     check_mask[way][round] |= UINT64_C(1) << j;
++                     if (!check_first[way].round) {
++                        check_first[way].round = round + 1;
++                        check_first[way].job = j;
++                        check_first[way].groups = groups;
++                        check_first[way].words = words;
++                        check_first[way].first =
++                           check[j * F7_PROBE_CHECK_WORDS];
++                     }
++                  }
+                }
+             }
+          }
+@@ -762,6 +796,53 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked)
+                  check_right[3][0], check_right[3][1], check_right[3][2],
+                  check_wrote ? "" :
+                     "; no job wrote anything, so the jobs did not run");
++   /* Which jobs, and what the first of them wrote, in two lines (a line of
++    * the log holds about 1,000 characters): only when some job ran and some
++    * job was wrong.
++    */
++   if (check_wrote && check_wrong) {
++      static const char *const ways[F7_PROBE_CHECK_WAYS] = {
++         "through the driver's shared copy",
++         "through slots of their own",
++         "through slots with a full wait after each job",
++         "through slots only 64 bytes apart",
++      };
++      char firsts[640];
++      size_t at = 0;
++      firsts[0] = 0;
++      for (unsigned way = 0; way < F7_PROBE_CHECK_WAYS; way++) {
++         if (!check_first[way].round || at >= sizeof(firsts) - 1)
++            continue;
++         const int n =
++            snprintf(firsts + at, sizeof(firsts) - at,
++                     "%s%s, job %u in round %u was given %u %s and wrote "
++                     "%u %s, the first %08x",
++                     at ? "; " : "", ways[way], check_first[way].job,
++                     check_first[way].round, check_first[way].groups,
++                     check_first[way].groups == 1 ? "group" : "groups",
++                     check_first[way].words,
++                     check_first[way].words == 1 ? "word" : "words",
++                     check_first[way].first);
++         at = n < 0 ? at : MIN2(at + (size_t) n, sizeof(firsts) - 1);
++      }
++      tu_f7_mem_log("%s: the checking jobs that were wrong, one bit a job "
++                    "from job 0 up, in rounds 1, 2 and 3. Through the "
++                    "driver's shared copy: %016" PRIx64 ", %016" PRIx64
++                    " and %016" PRIx64 "; through slots of their own: %016"
++                    PRIx64 ", %016" PRIx64 " and %016" PRIx64 "; through "
++                    "slots with a full wait after each job: %016" PRIx64
++                    ", %016" PRIx64 " and %016" PRIx64 "; through slots only "
++                    "64 bytes apart: %016" PRIx64 ", %016" PRIx64 " and %016"
++                    PRIx64, tag,
++                    check_mask[0][0], check_mask[0][1], check_mask[0][2],
++                    check_mask[1][0], check_mask[1][1], check_mask[1][2],
++                    check_mask[2][0], check_mask[2][1], check_mask[2][2],
++                    check_mask[3][0], check_mask[3][1], check_mask[3][2]);
++      tu_f7_mem_log("%s: the first wrong job each way: %s (a word reads 5a, "
++                    "the groups the job saw as two digits, its second and "
++                    "its third count, then the group's own number; the "
++                    "third count is 2 only 64 bytes apart)", tag, firsts);
++   }
+    for (unsigned rep = 0; timing && rep < F7_PROBE_REPS; rep++) {
+       uint64_t s[F7_PROBE_STAMPS];
+       for (unsigned i = 0; i < F7_PROBE_STAMPS; i++)

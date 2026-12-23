@@ -1,0 +1,961 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 00:45:00 +0000
+Subject: [PATCH] tu: the mesh check covers the game's shape; a mesh shader
+ keeps its vertex stage
+
+Repair of a fault of merge request !47485: struct tu_shader keeps a mesh
+shader's passthrough vertex shader and the "safe constlen" variant of the
+other stages in one place (a union). A mesh shader that needs more constants
+than the safe limit got such a variant, which overwrote the passthrough vertex
+shader, and the pipeline then bound the mesh program as the vertex stage. The
+debug build stops there ("bad last_shader type"); a release build goes on with
+wrong state. Of the 4,195 mesh programs of our game 60 did that. Mesh and task
+shaders are never trimmed by ir3_trim_constlen, so they now get no such
+variant. In the shader cache the passthrough vertex shader is stored once, not
+twice.
+
+The start-up check (TU_F7_MESH=1) has five steps more, all after a review of
+patch 0036:
+
+- meshlets of the shape that every mesh program of the game has: 128 threads,
+  128 vertices and triangles at most, clip distances, values of the group
+  from its first thread, with a depth buffer;
+- the same through shared memory, with barriers;
+- meshlets and ordinary draws in turn in one render pass, some of them behind
+  others, and two different mesh programs one after the other;
+- 30 passes of that, and 30 of the 768 largest meshlets, in one submit each,
+  so that other users of the GPU can come in between.
+
+Also:
+- without F7_SESSION_DIR nothing is checked and mesh shaders are not offered:
+  every process would run the check, several at once;
+- when TU_F7_MESH is set and mesh shaders are not offered after all, corner
+  values (TU_F7_BARYCENTRIC) are not offered either, so that the game finds
+  the driver of a session without both;
+- the other start-up tests skip the check's own device;
+- once a minute the log says how many mesh draws were recorded, of how many
+  groups, and for how many draws the indirect calls allow: each of those takes
+  its place in the command stream whether it is drawn or not.
+
+With TU_F7_MESH unset or 0 nothing changes.
+---
+ src/freedreno/vulkan/meson.build          |   7 +-
+ src/freedreno/vulkan/tu_cmd_buffer.cc     |  38 +++++
+ src/freedreno/vulkan/tu_device.cc         |  15 +-
+ src/freedreno/vulkan/tu_device.h          |   6 +
+ src/freedreno/vulkan/tu_f7_mesh.cc        |  44 +++++-
+ src/freedreno/vulkan/tu_f7_mesh.frag      |  16 ++
+ src/freedreno/vulkan/tu_f7_mesh.mesh      |   9 +-
+ src/freedreno/vulkan/tu_f7_mesh.vert      |  29 ++++
+ src/freedreno/vulkan/tu_f7_mesh_check.h   | 178 +++++++++++++++++-----
+ src/freedreno/vulkan/tu_f7_mesh_game.mesh |  91 +++++++++++
+ src/freedreno/vulkan/tu_shader.cc         |  14 +-
+ 11 files changed, 395 insertions(+), 52 deletions(-)
+ create mode 100644 src/freedreno/vulkan/tu_f7_mesh.vert
+ create mode 100644 src/freedreno/vulkan/tu_f7_mesh_game.mesh
+
+diff --git a/src/freedreno/vulkan/meson.build b/src/freedreno/vulkan/meson.build
+index 3cf5f8d82a7..b118841832a 100644
+--- a/src/freedreno/vulkan/meson.build
++++ b/src/freedreno/vulkan/meson.build
+@@ -142,10 +142,15 @@ foreach s : [
+   ['tu_f7_frag_big_spv.h', 'frag', ['-DBIG']],
+   ['tu_f7_frag_bary_spv.h', 'frag', ['-DBARY']],
+   ['tu_f7_comp_spv.h', 'comp', []],
++  ['tu_f7_vert_spv.h', 'vert', []],
++  ['tu_f7_frag_vertex_spv.h', 'frag', ['-DVERTEX']],
++  ['tu_f7_frag_game_spv.h', 'frag', ['-DGAME']],
++  ['tu_f7_mesh_game_spv.h', 'mesh', [], 'tu_f7_mesh_game'],
++  ['tu_f7_mesh_game_shared_spv.h', 'mesh', ['-DSHARED'], 'tu_f7_mesh_game'],
+ ]
+   libtu_files += custom_target(
+     s[0],
+-    input : 'tu_f7_mesh.' + s[1],
++    input : s.get(3, 'tu_f7_mesh') + '.' + s[1],
+     output : s[0],
+     command : [
+       prog_glslang, '-V', '--target-env', 'vulkan1.3', '-S', s[1], s[2],
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 324c4703278..fca65a10901 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -4583,6 +4583,21 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+                        (t - mem->rp_last_ns) / 1e9, first, waited, nowait,
+                        nobarrier, forced, dev->f7_cs_draw_wait ? 1 : 0);
+       }
++      /* F7 patch 0037 */
++      if (dev->physical_device->f7_mesh) {
++         const uint32_t draws = p_atomic_xchg(&mem->mesh_draws, 0);
++         const uint32_t groups = p_atomic_xchg(&mem->mesh_groups, 0);
++         const uint32_t most = p_atomic_xchg(&mem->mesh_groups_most, 0);
++         const uint32_t ind = p_atomic_xchg(&mem->mesh_ind, 0);
++         const uint32_t ind_draws = p_atomic_xchg(&mem->mesh_ind_draws, 0);
++         const uint32_t ind_most = p_atomic_xchg(&mem->mesh_ind_most, 0);
++         tu_f7_mem_log("Mesh draws recorded in the last %.0f s: %u with %u "
++                       "meshlet groups (most %u a draw); %u indirect calls "
++                       "for up to %u draws (most %u a call, and each of them "
++                       "takes its place in the command stream whether it is "
++                       "drawn or not)", (t - mem->rp_last_ns) / 1e9, draws,
++                       groups, most, ind, ind_draws, ind_most);
++      }
+       mem->rp_buckets = 0;
+       mem->rp_dropped = 0;
+       mem->rp_last_ns = t;
+@@ -10745,6 +10760,26 @@ tu_emit_mesh_common(struct tu_cmd_buffer *cmd, struct tu_cs *cs)
+    tu_cs_emit(cs, layout->mesh_count_size);
+ }
+ 
++/* F7 patch 0037: for the minute's line of mesh draws. */
++static void
++tu_f7_mesh_count(struct tu_cmd_buffer *cmd, uint32_t groups, uint32_t indirect)
++{
++   struct tu_f7_mem *f7 = &cmd->device->f7_mem;
++
++   /* The two greatest are kept without care for a race: a log line's. */
++   if (indirect) {
++      p_atomic_inc(&f7->mesh_ind);
++      p_atomic_add(&f7->mesh_ind_draws, indirect);
++      if (indirect > p_atomic_read(&f7->mesh_ind_most))
++         p_atomic_set(&f7->mesh_ind_most, indirect);
++   } else {
++      p_atomic_inc(&f7->mesh_draws);
++      p_atomic_add(&f7->mesh_groups, groups);
++      if (groups > p_atomic_read(&f7->mesh_groups_most))
++         p_atomic_set(&f7->mesh_groups_most, groups);
++   }
++}
++
+ template <chip CHIP>
+ VKAPI_ATTR void VKAPI_CALL
+ tu_CmdDrawMeshTasksEXT(
+@@ -10756,6 +10791,7 @@ tu_CmdDrawMeshTasksEXT(
+    VK_FROM_HANDLE(tu_cmd_buffer, cmd, commandBuffer);
+    struct tu_cs *cs = &cmd->draw_cs;
+ 
++   tu_f7_mesh_count(cmd, groupCountX * groupCountY * groupCountZ, 0);
+    tu6_draw_common<CHIP>(cmd, cs, false, 0);
+ 
+    tu_cs_emit_regs(cs, SP_SHARED_CONSTANT_GFX_REG(CHIP, TU_MESH_TASK_DRAW_ID / 4, 0));
+@@ -10782,6 +10818,7 @@ tu_CmdDrawMeshTasksIndirectEXT(
+    VK_FROM_HANDLE(tu_buffer, buf, buffer);
+    struct tu_cs *cs = &cmd->draw_cs;
+ 
++   tu_f7_mesh_count(cmd, 0, drawCount);
+    tu6_draw_common<CHIP>(cmd, cs, false, 0);
+ 
+    uint64_t iova = buf->vk.device_address + offset;
+@@ -10813,6 +10850,7 @@ tu_CmdDrawMeshTasksIndirectCountEXT(
+    VK_FROM_HANDLE(tu_buffer, count_buf, countBuffer);
+    struct tu_cs *cs = &cmd->draw_cs;
+ 
++   tu_f7_mesh_count(cmd, 0, maxDrawCount);
+    tu6_draw_common<CHIP>(cmd, cs, false, 0);
+ 
+    uint64_t iova = buf->vk.device_address + offset;
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 29edba15837..386b1516ae3 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -2154,6 +2154,18 @@ tu_physical_device_init(struct tu_physical_device *device,
+             device->vk.properties.requiredSubgroupSizeStages &=
+                ~(VK_SHADER_STAGE_MESH_BIT_EXT | VK_SHADER_STAGE_TASK_BIT_EXT);
+       }
++
++      /* F7 patch 0037: a game that falls back to its own way with meshlets
++       * finds the driver as it is with neither switch set, so that nothing
++       * it keeps from such sessions has to be made again.
++       */
++      if (!device->f7_mesh &&
++          device->vk.supported_extensions.KHR_fragment_shader_barycentric) {
++         tu_f7_mem_log("mesh shaders: not offered, so TU_F7_BARYCENTRIC is "
++                       "left out as well");
++         device->vk.supported_extensions.KHR_fragment_shader_barycentric = false;
++         device->vk.supported_features.fragmentShaderBarycentric = false;
++      }
+    }
+ 
+    return VK_SUCCESS;
+@@ -3692,7 +3704,8 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+                        "A8XX)", val);
+    }
+ 
+-   tu_f7_wait_probe(device); /* F7 patches 0024, 0028, 0031: only when asked for */
++   if (!physical_device->f7_mesh_checking) /* F7 patch 0037 */
++      tu_f7_wait_probe(device); /* F7 patches 0024, 0028, 0031: only when asked for */
+ 
+    *pDevice = tu_device_to_handle(device);
+    return VK_SUCCESS;
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 7ed523e6c9b..aa90c430323 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -131,6 +131,7 @@ struct tu_physical_device
+     * (tu_f7_mesh.cc).
+     */
+    bool f7_mesh;
++   bool f7_mesh_checking; /* F7 patch 0037: while the check makes its device */
+    bool has_vm_bind;
+    /* Whether a sparse queue can be created. */
+    bool has_sparse;
+@@ -477,6 +478,11 @@ struct tu_f7_mem {
+     */
+    uint32_t cs_draw_first, cs_draw_waited, cs_draw_nowait;
+    uint32_t cs_draw_nobarrier, cs_draw_forced;
++   /* F7 patch 0037: mesh draws recorded, their workgroups, the most of one
++    * draw; the indirect calls, and the most draws one of them allows for.
++    */
++   uint32_t mesh_draws, mesh_groups, mesh_groups_most;
++   uint32_t mesh_ind, mesh_ind_draws, mesh_ind_most;
+    int64_t peak;
+    int64_t last_total;
+    uint64_t start_ns;
+diff --git a/src/freedreno/vulkan/tu_f7_mesh.cc b/src/freedreno/vulkan/tu_f7_mesh.cc
+index 594da30d7e9..e6d326452ca 100644
+--- a/src/freedreno/vulkan/tu_f7_mesh.cc
++++ b/src/freedreno/vulkan/tu_f7_mesh.cc
+@@ -11,7 +11,8 @@
+  *
+  * One process of a session checks and writes what came of it to a file in
+  * F7_SESSION_DIR; the others read it. A check that ended the process, or the
+- * phone, counts as failed.
++ * phone, counts as failed. Without that folder every process would check,
++ * several at once, so then nothing is checked or offered (F7 patch 0037).
+  *
+  * TU_F7_MESH unset or 0: mesh shaders are not offered and nothing here runs.
+  * TU_F7_MESH=2: they are offered without the check, for the desk.
+@@ -62,6 +63,22 @@ static const uint32_t tu_f7_frag_bary_spv[] = {
+ static const uint32_t tu_f7_comp_spv[] = {
+ #include "tu_f7_comp_spv.h"
+ };
++/* F7 patch 0037 */
++static const uint32_t tu_f7_mesh_game_spv[] = {
++#include "tu_f7_mesh_game_spv.h"
++};
++static const uint32_t tu_f7_mesh_game_shared_spv[] = {
++#include "tu_f7_mesh_game_shared_spv.h"
++};
++static const uint32_t tu_f7_frag_game_spv[] = {
++#include "tu_f7_frag_game_spv.h"
++};
++static const uint32_t tu_f7_vert_spv[] = {
++#include "tu_f7_vert_spv.h"
++};
++static const uint32_t tu_f7_frag_vertex_spv[] = {
++#include "tu_f7_frag_vertex_spv.h"
++};
+ 
+ /* Outside a render pass: wait for the GPU, then leave the number. */
+ static void
+@@ -124,17 +141,23 @@ tu_f7_mesh_run(struct tu_physical_device *pdev)
+ 
+    const char *extensions[] = { VK_EXT_MESH_SHADER_EXTENSION_NAME,
+                                 VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME };
++   VkPhysicalDeviceFeatures f_10 = {};
++   f_10.shaderClipDistance = true;
+    VkDeviceCreateInfo info = {};
+    info.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
++   info.pEnabledFeatures = &f_10;
+    info.pNext = &f_11;
+    info.queueCreateInfoCount = 1;
+    info.pQueueCreateInfos = &queue_info;
+    info.enabledExtensionCount = bary ? 2 : 1;
+    info.ppEnabledExtensionNames = extensions;
+ 
++   /* The other start-up tests are for the game's device, not for this one. */
+    VkDevice h;
++   pdev->f7_mesh_checking = true;
+    VkResult result =
+       tu_CreateDevice(tu_physical_device_to_handle(pdev), &info, NULL, &h);
++   pdev->f7_mesh_checking = false;
+    if (result != VK_SUCCESS) {
+       tu_f7_mem_log("mesh check: no device of its own (%d)", result);
+       return false;
+@@ -178,8 +201,15 @@ tu_f7_mesh_passes(struct tu_physical_device *pdev)
+        (size_t) snprintf(path, sizeof(path), "%s/turnip-mesh-check", dir) < sizeof(path))
+       fd = open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
+ 
++   if (fd < 0) {
++      tu_f7_mem_log("mesh check: not run and mesh shaders not offered, for want "
++                    "of a file in F7_SESSION_DIR (%s) that all processes of "
++                    "the session can read", dir && *dir ? strerror(errno) : "not set");
++      return false;
++   }
++
+    /* Whoever checks holds the lock until it has written what came of it. */
+-   if (fd >= 0) {
++   {
+       while (flock(fd, LOCK_EX) && errno == EINTR)
+          ;
+       const ssize_t n = pread(fd, was, sizeof(was) - 1, 0);
+@@ -198,11 +228,9 @@ tu_f7_mesh_passes(struct tu_physical_device *pdev)
+ 
+    pass = tu_f7_mesh_run(pdev);
+ 
+-   if (fd >= 0) {
+-      if (pwrite(fd, pass ? passed : failed, strlen(passed), 0) < 0 ||
+-          ftruncate(fd, strlen(passed)))
+-         tu_f7_mem_log("mesh check: its file cannot be written (%s)", path);
+-      close(fd);
+-   }
++   if (pwrite(fd, pass ? passed : failed, strlen(passed), 0) < 0 ||
++       ftruncate(fd, strlen(passed)))
++      tu_f7_mem_log("mesh check: its file cannot be written (%s)", path);
++   close(fd);
+    return pass;
+ }
+diff --git a/src/freedreno/vulkan/tu_f7_mesh.frag b/src/freedreno/vulkan/tu_f7_mesh.frag
+index cca07b4a9e2..0bd466055a4 100644
+--- a/src/freedreno/vulkan/tu_f7_mesh.frag
++++ b/src/freedreno/vulkan/tu_f7_mesh.frag
+@@ -6,6 +6,8 @@
+  * BARY: red and green are put together from the three corners by hand, and
+  * alpha says which corners came in which order.
+  * BIG: alpha is right only if every one of the many inputs is.
++ * VERTEX: what comes per triangle comes from its first vertex instead.
++ * GAME: the same, and many smooth inputs, all of which alpha tells.
+  */
+ #version 460
+ #extension GL_EXT_mesh_shader : require
+@@ -18,10 +20,17 @@ layout(location = 0) pervertexEXT in vec4 corner[3];
+ #else
+ layout(location = 0) in vec4 corner;
+ #endif
++#if defined(VERTEX) || defined(GAME)
++layout(location = 1) flat in uvec4 prim;
++#else
+ layout(location = 1) perprimitiveEXT flat in uvec4 prim;
++#endif
+ #ifdef BIG
+ layout(location = 2) flat in vec4 more[14];
+ #endif
++#ifdef GAME
++layout(location = 2) in vec4 more[12];
++#endif
+ 
+ layout(location = 0) out vec4 colour;
+ 
+@@ -43,6 +52,13 @@ main()
+       if (more[i] != vec4(prim.y, i, prim.y + i, 7.0))
+          alpha = i + 1;
+    }
++#endif
++#ifdef GAME
++   for (uint i = 0; i < 12; i++) {
++      const vec4 off = abs(more[i] - vec4(at * float(i + 1), i, prim.y));
++      if (any(greaterThan(off, vec4(0.02))))
++         alpha = i + 1;
++   }
+ #endif
+    colour = vec4(at, float(prim.x * 8u + (prim.y & 7u)) / 255.0,
+                  float(alpha) / 255.0);
+diff --git a/src/freedreno/vulkan/tu_f7_mesh.mesh b/src/freedreno/vulkan/tu_f7_mesh.mesh
+index 2fdb9af416f..93ea30df899 100644
+--- a/src/freedreno/vulkan/tu_f7_mesh.mesh
++++ b/src/freedreno/vulkan/tu_f7_mesh.mesh
+@@ -20,7 +20,7 @@ layout(triangles, max_vertices = 4, max_primitives = 4) out;
+ #endif
+ 
+ layout(push_constant) uniform Push {
+-   uint base;
++   uint base; /* bit 16: behind what is there */
+    uint columns;
+    uint rows;
+ } push;
+@@ -48,7 +48,8 @@ layout(location = 2) flat out vec4 more[][14];
+ void
+ main()
+ {
+-   uint cell = push.base + gl_DrawID + gl_WorkGroupID.x;
++   const bool behind = (push.base & 0x10000u) != 0;
++   uint cell = (push.base & 0xffffu) + gl_DrawID + gl_WorkGroupID.x;
+ #ifdef TASKED
+    cell += payload.base - 100u;
+    for (uint i = 0; i < 7; i++) {
+@@ -69,7 +70,7 @@ main()
+    const vec2 grid = vec2(push.columns, push.rows);
+    const vec2 origin = vec2(cell % push.columns, cell / push.columns);
+    gl_MeshVerticesEXT[v].gl_Position =
+-      vec4((origin + at) / grid * 2.0 - 1.0, 0.0, 1.0);
++      vec4((origin + at) / grid * 2.0 - 1.0, behind ? 0.25 : 0.5, 1.0);
+    corner[v] = vec4(at, float(v), float(cell));
+ #ifdef BIG
+    for (uint i = 0; i < 14; i++)
+@@ -85,5 +86,5 @@ main()
+       return;
+ #endif
+    gl_PrimitiveTriangleIndicesEXT[v] = triangle[v];
+-   prim[v] = uvec4(v + 1, cell, 0xa5, 0);
++   prim[v] = uvec4(v + 1, cell, behind ? 0x11 : 0xa5, 0);
+ }
+diff --git a/src/freedreno/vulkan/tu_f7_mesh.vert b/src/freedreno/vulkan/tu_f7_mesh.vert
+new file mode 100644
+index 00000000000..1c82db45c08
+--- /dev/null
++++ b/src/freedreno/vulkan/tu_f7_mesh.vert
+@@ -0,0 +1,29 @@
++/* F7 patch 0037: the ordinary draws between the meshlets of the driver's
++ * start-up check: one cell of the grid, two triangles.
++ */
++#version 460
++
++layout(push_constant) uniform Push {
++   uint base; /* bit 16: behind what is there */
++   uint columns;
++   uint rows;
++} push;
++
++layout(location = 0) out vec4 corner;
++layout(location = 1) flat out uvec4 prim;
++
++void
++main()
++{
++   const uint order[6] = uint[6](0, 1, 2, 3, 2, 1);
++   const uint cell = push.base & 0xffffu;
++   const bool behind = (push.base & 0x10000u) != 0;
++   const uint v = order[gl_VertexIndex];
++   const vec2 at = vec2(v & 1, v >> 1);
++   const vec2 grid = vec2(push.columns, push.rows);
++   const vec2 origin = vec2(cell % push.columns, cell / push.columns);
++
++   gl_Position = vec4((origin + at) / grid * 2.0 - 1.0, behind ? 0.25 : 0.5, 1.0);
++   corner = vec4(at, float(v), float(cell));
++   prim = uvec4(gl_VertexIndex / 3 + 1, cell, behind ? 0x11 : 0xa5, 0);
++}
+diff --git a/src/freedreno/vulkan/tu_f7_mesh_check.h b/src/freedreno/vulkan/tu_f7_mesh_check.h
+index 567d6aa12b8..bbd4022bd4d 100644
+--- a/src/freedreno/vulkan/tu_f7_mesh_check.h
++++ b/src/freedreno/vulkan/tu_f7_mesh_check.h
+@@ -13,6 +13,7 @@
+ #define F7_MESH_W        64
+ #define F7_MESH_H        48
+ #define F7_MESH_PIXELS   (F7_MESH_W * F7_MESH_H)
++#define F7_MESH_ROUND    4   /* cells of one round of draws in turn */
+ #define F7_MESH_BUF_SIZE 65536
+ /* What lies where in the one buffer. */
+ #define F7_MESH_OFF_COUNT   0     /* the mesh and task shaders' counters */
+@@ -41,7 +42,7 @@
+    F(BeginCommandBuffer) F(EndCommandBuffer) F(QueueSubmit2)                 \
+    F(CmdPipelineBarrier2) F(CmdBeginRendering) F(CmdEndRendering)            \
+    F(CmdBindPipeline) F(CmdBindDescriptorSets) F(CmdPushConstants)           \
+-   F(CmdDispatch) F(CmdCopyImageToBuffer) F(CmdDrawMeshTasksEXT)             \
++   F(CmdDispatch) F(CmdCopyImageToBuffer) F(CmdDraw) F(CmdDrawMeshTasksEXT)  \
+    F(CmdDrawMeshTasksIndirectEXT) F(CmdDrawMeshTasksIndirectCountEXT)
+ 
+ struct f7_mesh_vk {
+@@ -56,6 +57,11 @@ enum f7_mesh_pipe {
+    F7_PIPE_TASK,
+    F7_PIPE_BARY,
+    F7_PIPE_BIG,
++   /* F7 patch 0037: these draw with a depth buffer. */
++   F7_PIPE_GAME,
++   F7_PIPE_GAME_SHARED,
++   F7_PIPE_PLAIN_DEPTH,
++   F7_PIPE_VERTEX,
+    F7_PIPE_COMPUTE,
+    F7_PIPES,
+ };
+@@ -65,6 +71,7 @@ enum f7_mesh_kind {
+    F7_DRAW_INDIRECT,
+    F7_DRAW_COUNT,
+    F7_DRAW_BETWEEN_JOBS,
++   F7_DRAW_IN_TURN,
+ };
+ 
+ struct f7_mesh_step {
+@@ -75,6 +82,7 @@ struct f7_mesh_step {
+    uint32_t columns, rows;   /* the grid of cells on the image */
+    uint32_t cells;           /* how many of them, from the first, are drawn */
+    uint32_t mesh, task, compute; /* what the counters say after it */
++   uint32_t times;           /* the pass is recorded so often, 0 being once */
+ };
+ 
+ /* In the order of what a failure says: the first stops the check. */
+@@ -89,8 +97,34 @@ static const struct f7_mesh_step f7_mesh_steps[] = {
+    { "a task shader", F7_PIPE_TASK, F7_DRAW, 1, 1, 3, 3, 12, 1, 0 },
+    { "768 of the largest meshlets", F7_PIPE_BIG, F7_DRAW, 768, 32, 24, 768, 3072, 0, 0 },
+    { "corner values in the pixel shader", F7_PIPE_BARY, F7_DRAW, 3, 1, 3, 3, 12, 0, 0 },
++   /* F7 patch 0037: as the game draws. Its mesh shaders have 128 threads that
++    * make up to 128 vertices and triangles, with a depth buffer, and stand
++    * among ordinary draws in one render pass. The last two give the phone's
++    * other users of the GPU time to come in between.
++    */
++   { "meshlets of the game's shape", F7_PIPE_GAME, F7_DRAW, 48, 8, 6, 40, 48 * 128, 0, 0 },
++   { "the same through shared memory", F7_PIPE_GAME_SHARED, F7_DRAW, 48, 8, 6, 40, 48 * 128, 0, 0 },
++   { "meshlets and ordinary draws in turn", F7_PIPE_GAME, F7_DRAW_IN_TURN, 1, 8, 6, 48, 12 * 136, 0, 0 },
++   { "the same, 30 passes", F7_PIPE_GAME, F7_DRAW_IN_TURN, 1, 8, 6, 48, 30 * 12 * 136, 0, 0, 30 },
++   { "768 of the largest, 30 passes", F7_PIPE_BIG, F7_DRAW, 768, 32, 24, 768, 30 * 3072, 0, 0, 30 },
+ };
+ 
++/* One draw of one cell of its own; flags as in the shaders' push constant. */
++static void
++f7_mesh_cell(VkCommandBuffer cmd, const struct f7_mesh_vk *d,
++             VkPipelineLayout layout, VkPipeline pipe, bool mesh, uint32_t base,
++             const struct f7_mesh_step *s, VkShaderStageFlags stages)
++{
++   const uint32_t push[3] = { base, s->columns, s->rows };
++
++   d->CmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipe);
++   d->CmdPushConstants(cmd, layout, stages, 0, sizeof(push), push);
++   if (mesh)
++      d->CmdDrawMeshTasksEXT(cmd, 1, 1, 1);
++   else
++      d->CmdDraw(cmd, 6, 1, 0, 0);
++}
++
+ static bool
+ f7_mesh_near(int a, int b)
+ {
+@@ -146,13 +180,13 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+ {
+    struct {
+       VkBuffer buffer;
+-      VkDeviceMemory memory, image_memory;
+-      VkImage image;
+-      VkImageView view;
++      VkDeviceMemory memory, image_memory[2];
++      VkImage image[2]; /* colour and depth */
++      VkImageView view[2];
+       VkDescriptorSetLayout set_layout;
+       VkPipelineLayout layout;
+       VkDescriptorPool desc_pool;
+-      VkShaderModule modules[9];
++      VkShaderModule modules[14];
+       VkPipeline pipes[F7_PIPES];
+       VkCommandPool cmd_pool;
+       VkFence fence;
+@@ -167,7 +201,8 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+    int failed = 0;
+    const unsigned steps = sizeof(f7_mesh_steps) / sizeof(f7_mesh_steps[0]);
+    const VkShaderStageFlags gfx_stages = VK_SHADER_STAGE_MESH_BIT_EXT |
+-                                         VK_SHADER_STAGE_TASK_BIT_EXT;
++                                         VK_SHADER_STAGE_TASK_BIT_EXT |
++                                         VK_SHADER_STAGE_VERTEX_BIT;
+ 
+    *hung = false;
+ 
+@@ -205,11 +240,11 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       F7_TRY("map", d->MapMemory(h, o.memory, 0, VK_WHOLE_SIZE, 0, &map));
+       mem = (uint8_t *) map;
+    }
+-   {
++   for (unsigned i = 0; i < 2; i++) {
+       VkImageCreateInfo info = {};
+       info.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+       info.imageType = VK_IMAGE_TYPE_2D;
+-      info.format = VK_FORMAT_R8G8B8A8_UNORM;
++      info.format = i ? VK_FORMAT_D32_SFLOAT : VK_FORMAT_R8G8B8A8_UNORM;
+       info.extent.width = F7_MESH_W;
+       info.extent.height = F7_MESH_H;
+       info.extent.depth = 1;
+@@ -217,28 +252,32 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       info.arrayLayers = 1;
+       info.samples = VK_SAMPLE_COUNT_1_BIT;
+       info.tiling = VK_IMAGE_TILING_OPTIMAL;
+-      info.usage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT |
+-                   VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+-      F7_TRY("image", d->CreateImage(h, &info, NULL, &o.image));
++      info.usage = i ? VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT :
++                       VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT |
++                       VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
++      F7_TRY("image", d->CreateImage(h, &info, NULL, &o.image[i]));
+ 
+       VkMemoryRequirements reqs;
+-      d->GetImageMemoryRequirements(h, o.image, &reqs);
++      d->GetImageMemoryRequirements(h, o.image[i], &reqs);
+       VkMemoryAllocateInfo alloc = {};
+       alloc.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+       alloc.allocationSize = reqs.size;
+       alloc.memoryTypeIndex = 0;
+-      F7_TRY("image memory", d->AllocateMemory(h, &alloc, NULL, &o.image_memory));
+-      F7_TRY("image bind", d->BindImageMemory(h, o.image, o.image_memory, 0));
++      F7_TRY("image memory",
++             d->AllocateMemory(h, &alloc, NULL, &o.image_memory[i]));
++      F7_TRY("image bind",
++             d->BindImageMemory(h, o.image[i], o.image_memory[i], 0));
+ 
+       VkImageViewCreateInfo view = {};
+       view.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
+-      view.image = o.image;
++      view.image = o.image[i];
+       view.viewType = VK_IMAGE_VIEW_TYPE_2D;
+       view.format = info.format;
+-      view.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
++      view.subresourceRange.aspectMask = i ? VK_IMAGE_ASPECT_DEPTH_BIT :
++                                             VK_IMAGE_ASPECT_COLOR_BIT;
+       view.subresourceRange.levelCount = 1;
+       view.subresourceRange.layerCount = 1;
+-      F7_TRY("image view", d->CreateImageView(h, &view, NULL, &o.view));
++      F7_TRY("image view", d->CreateImageView(h, &view, NULL, &o.view[i]));
+    }
+    {
+       VkDescriptorSetLayoutBinding binding = {};
+@@ -304,7 +343,7 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       static const struct {
+          const uint32_t *code;
+          size_t size;
+-      } spv[9] = {
++      } spv[14] = {
+          { tu_f7_mesh_spv, sizeof(tu_f7_mesh_spv) },
+          { tu_f7_mesh_task_spv, sizeof(tu_f7_mesh_task_spv) },
+          { tu_f7_mesh_big_spv, sizeof(tu_f7_mesh_big_spv) },
+@@ -314,8 +353,13 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+          { tu_f7_frag_bary_spv, sizeof(tu_f7_frag_bary_spv) },
+          { tu_f7_comp_spv, sizeof(tu_f7_comp_spv) },
+          { tu_f7_mesh_cull_spv, sizeof(tu_f7_mesh_cull_spv) },
++         { tu_f7_mesh_game_spv, sizeof(tu_f7_mesh_game_spv) },
++         { tu_f7_mesh_game_shared_spv, sizeof(tu_f7_mesh_game_shared_spv) },
++         { tu_f7_frag_game_spv, sizeof(tu_f7_frag_game_spv) },
++         { tu_f7_vert_spv, sizeof(tu_f7_vert_spv) },
++         { tu_f7_frag_vertex_spv, sizeof(tu_f7_frag_vertex_spv) },
+       };
+-      for (unsigned i = 0; i < 9; i++) {
++      for (unsigned i = 0; i < 14; i++) {
+          if (i == 6 && !bary)
+             continue;
+          VkShaderModuleCreateInfo info = {};
+@@ -327,7 +371,10 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       }
+    }
+    for (unsigned i = 0; i < F7_PIPE_COMPUTE; i++) {
+-      static const uint8_t mesh_of[] = { 0, 8, 1, 0, 2 }, frag_of[] = { 4, 4, 4, 6, 5 };
++      /* The module of the mesh or vertex shader, and of the pixel shader. */
++      static const uint8_t mesh_of[] = { 0, 8, 1, 0, 2, 9, 10, 0, 12 },
++                           frag_of[] = { 4, 4, 4, 6, 5, 11, 11, 4, 13 };
++      const bool depth = i >= F7_PIPE_GAME;
+       if (i == F7_PIPE_BARY && !bary)
+          continue;
+ 
+@@ -337,7 +384,8 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+          stages[n].stage = VK_SHADER_STAGE_TASK_BIT_EXT;
+          stages[n++].module = o.modules[3];
+       }
+-      stages[n].stage = VK_SHADER_STAGE_MESH_BIT_EXT;
++      stages[n].stage = i == F7_PIPE_VERTEX ? VK_SHADER_STAGE_VERTEX_BIT :
++                                              VK_SHADER_STAGE_MESH_BIT_EXT;
+       stages[n++].module = o.modules[mesh_of[i]];
+       stages[n].stage = VK_SHADER_STAGE_FRAGMENT_BIT;
+       stages[n++].module = o.modules[frag_of[i]];
+@@ -366,11 +414,22 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       cb.sType = VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO;
+       cb.attachmentCount = 1;
+       cb.pAttachments = &att;
++      VkPipelineDepthStencilStateCreateInfo ds = {};
++      ds.sType = VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
++      ds.depthTestEnable = ds.depthWriteEnable = true;
++      ds.depthCompareOp = VK_COMPARE_OP_GREATER_OR_EQUAL;
++      VkPipelineVertexInputStateCreateInfo vi = {};
++      vi.sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO;
++      VkPipelineInputAssemblyStateCreateInfo ia = {};
++      ia.sType = VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
++      ia.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
+       const VkFormat format = VK_FORMAT_R8G8B8A8_UNORM;
+       VkPipelineRenderingCreateInfo rendering = {};
+       rendering.sType = VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO;
+       rendering.colorAttachmentCount = 1;
+       rendering.pColorAttachmentFormats = &format;
++      if (depth)
++         rendering.depthAttachmentFormat = VK_FORMAT_D32_SFLOAT;
+ 
+       VkGraphicsPipelineCreateInfo info = {};
+       info.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO;
+@@ -381,10 +440,19 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       info.pRasterizationState = &rs;
+       info.pMultisampleState = &ms;
+       info.pColorBlendState = &cb;
++      if (depth)
++         info.pDepthStencilState = &ds;
++      if (i == F7_PIPE_VERTEX) {
++         info.pVertexInputState = &vi;
++         info.pInputAssemblyState = &ia;
++      }
+       info.layout = o.layout;
+       F7_TRY(i == F7_PIPE_BARY ? "corner pipeline" :
+              i == F7_PIPE_BIG ? "large pipeline" :
+-             i == F7_PIPE_TASK ? "task pipeline" : "mesh pipeline",
++             i == F7_PIPE_TASK ? "task pipeline" :
++             i == F7_PIPE_GAME ? "game pipeline" :
++             i == F7_PIPE_GAME_SHARED ? "shared memory pipeline" :
++             i == F7_PIPE_VERTEX ? "vertex pipeline" : "mesh pipeline",
+              d->CreateGraphicsPipelines(h, VK_NULL_HANDLE, 1, &info, NULL,
+                                         &o.pipes[i]));
+    }
+@@ -463,7 +531,7 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       full.srcAccessMask = VK_ACCESS_2_MEMORY_WRITE_BIT;
+       full.dstAccessMask = VK_ACCESS_2_MEMORY_READ_BIT |
+                            VK_ACCESS_2_MEMORY_WRITE_BIT;
+-      VkImageMemoryBarrier2 to = {};
++      VkImageMemoryBarrier2 images[2] = {}, &to = images[0];
+       to.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2;
+       to.srcStageMask = to.dstStageMask = all;
+       to.srcAccessMask = full.srcAccessMask;
+@@ -471,13 +539,18 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       to.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+       to.newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+       to.srcQueueFamilyIndex = to.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+-      to.image = o.image;
++      to.image = o.image[0];
+       to.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+       to.subresourceRange.levelCount = to.subresourceRange.layerCount = 1;
+       VkDependencyInfo dep = {};
+       dep.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
+-      dep.imageMemoryBarrierCount = 1;
+-      dep.pImageMemoryBarriers = &to;
++      images[1] = to;
++      images[1].newLayout = VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL;
++      images[1].image = o.image[1];
++      images[1].subresourceRange.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
++      const bool depth = s->pipe >= F7_PIPE_GAME;
++      dep.imageMemoryBarrierCount = depth ? 2 : 1;
++      dep.pImageMemoryBarriers = images;
+       d->CmdPipelineBarrier2(cmd, &dep);
+       d->CmdWriteTimestamp2(cmd, all, o.queries, 0);
+ 
+@@ -486,8 +559,13 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       wait.memoryBarrierCount = 1;
+       wait.pMemoryBarriers = &full;
+ 
+-      const unsigned passes = s->kind == F7_DRAW_BETWEEN_JOBS ? 2 : 1;
++      const unsigned passes = s->kind == F7_DRAW_BETWEEN_JOBS ? 2 :
++                              s->times ? s->times : 1;
+       for (unsigned pass = 0; pass < passes; pass++) {
++         /* The second of two adds to the first's image, each of many starts
++          * again.
++          */
++         const unsigned cell = s->times ? 0 : pass;
+          if (s->kind == F7_DRAW_BETWEEN_JOBS) {
+             d->CmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE,
+                                o.pipes[F7_PIPE_COMPUTE]);
+@@ -499,9 +577,9 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+ 
+          VkRenderingAttachmentInfo colour = {};
+          colour.sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
+-         colour.imageView = o.view;
++         colour.imageView = o.view[0];
+          colour.imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+-         colour.loadOp = pass ? VK_ATTACHMENT_LOAD_OP_LOAD :
++         colour.loadOp = cell ? VK_ATTACHMENT_LOAD_OP_LOAD :
+                                 VK_ATTACHMENT_LOAD_OP_CLEAR;
+          colour.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+          VkRenderingInfo rendering = {};
+@@ -511,12 +589,19 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+          rendering.layerCount = 1;
+          rendering.colorAttachmentCount = 1;
+          rendering.pColorAttachments = &colour;
++         VkRenderingAttachmentInfo zbuf = colour;
++         zbuf.imageView = o.view[1];
++         zbuf.imageLayout = VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL;
++         if (depth)
++            rendering.pDepthAttachment = &zbuf;
+          d->CmdBeginRendering(cmd, &rendering);
+          d->CmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS,
+                             o.pipes[s->pipe]);
+          d->CmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS,
+                                   o.layout, 0, 1, &sets[0], 0, NULL);
+-         const uint32_t push[3] = { pass, s->columns, s->rows };
++         /* Bit 17: the meshlets from cell 40 on clip themselves away. */
++         const uint32_t push[3] = { cell | (depth ? 0x20000u : 0), s->columns,
++                                    s->rows };
+          d->CmdPushConstants(cmd, o.layout, gfx_stages, 0, sizeof(push), push);
+          if (s->kind == F7_DRAW_INDIRECT)
+             d->CmdDrawMeshTasksIndirectEXT(cmd, o.buffer, F7_MESH_OFF_ARGS, 1,
+@@ -525,7 +610,25 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+             d->CmdDrawMeshTasksIndirectCountEXT(cmd, o.buffer,
+                                                 F7_MESH_OFF_ARGS, o.buffer,
+                                                 F7_MESH_OFF_DRAWS, 3, 12);
+-         else
++         else if (s->kind == F7_DRAW_IN_TURN) {
++            /* Two mesh programs one after the other, each switch between them
++             * and ordinary draws, and one of each kind behind the other's.
++             */
++            for (unsigned c = 0; c < s->cells; c += F7_MESH_ROUND) {
++               static const struct {
++                  enum f7_mesh_pipe pipe;
++                  uint32_t base;
++               } turn[] = {
++                  { F7_PIPE_PLAIN_DEPTH, 0 }, { F7_PIPE_GAME, 2 },
++                  { F7_PIPE_VERTEX, 1 }, { F7_PIPE_PLAIN_DEPTH, 0x10001 },
++                  { F7_PIPE_VERTEX, 3 }, { F7_PIPE_VERTEX, 0x10002 },
++               };
++               for (unsigned t = 0; t < sizeof(turn) / sizeof(turn[0]); t++)
++                  f7_mesh_cell(cmd, d, o.layout, o.pipes[turn[t].pipe],
++                               turn[t].pipe != F7_PIPE_VERTEX,
++                               turn[t].base + c, s, gfx_stages);
++            }
++         } else
+             d->CmdDrawMeshTasksEXT(cmd, s->groups, s->groups ? 1 : 0,
+                                    s->groups ? 1 : 0);
+          d->CmdEndRendering(cmd);
+@@ -536,6 +639,7 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+ 
+       to.oldLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+       to.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
++      dep.imageMemoryBarrierCount = 1;
+       d->CmdPipelineBarrier2(cmd, &dep);
+       VkBufferImageCopy copy = {};
+       copy.bufferOffset = F7_MESH_OFF_IMAGE;
+@@ -544,7 +648,7 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+       copy.imageExtent.width = F7_MESH_W;
+       copy.imageExtent.height = F7_MESH_H;
+       copy.imageExtent.depth = 1;
+-      d->CmdCopyImageToBuffer(cmd, o.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
++      d->CmdCopyImageToBuffer(cmd, o.image[0], VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                               o.buffer, 1, &copy);
+       full.dstStageMask = VK_PIPELINE_STAGE_2_HOST_BIT;
+       full.dstAccessMask = VK_ACCESS_2_HOST_READ_BIT;
+@@ -609,7 +713,7 @@ out:
+ 
+    for (unsigned i = 0; i < F7_PIPES; i++)
+       d->DestroyPipeline(h, o.pipes[i], NULL);
+-   for (unsigned i = 0; i < 9; i++)
++   for (unsigned i = 0; i < 14; i++)
+       d->DestroyShaderModule(h, o.modules[i], NULL);
+    d->DestroyQueryPool(h, o.queries, NULL);
+    d->DestroyFence(h, o.fence, NULL);
+@@ -617,10 +721,12 @@ out:
+    d->DestroyDescriptorPool(h, o.desc_pool, NULL);
+    d->DestroyPipelineLayout(h, o.layout, NULL);
+    d->DestroyDescriptorSetLayout(h, o.set_layout, NULL);
+-   d->DestroyImageView(h, o.view, NULL);
+-   d->DestroyImage(h, o.image, NULL);
++   for (unsigned i = 0; i < 2; i++) {
++      d->DestroyImageView(h, o.view[i], NULL);
++      d->DestroyImage(h, o.image[i], NULL);
++      d->FreeMemory(h, o.image_memory[i], NULL);
++   }
+    d->DestroyBuffer(h, o.buffer, NULL);
+-   d->FreeMemory(h, o.image_memory, NULL);
+    d->FreeMemory(h, o.memory, NULL);
+    return failed;
+ #undef F7_TRY
+diff --git a/src/freedreno/vulkan/tu_f7_mesh_game.mesh b/src/freedreno/vulkan/tu_f7_mesh_game.mesh
+new file mode 100644
+index 00000000000..eea2d064841
+--- /dev/null
++++ b/src/freedreno/vulkan/tu_f7_mesh_game.mesh
+@@ -0,0 +1,91 @@
++/* F7 patch 0037: a mesh shader shaped as the game's are.
++ *
++ * All of the game's 4,195 mesh programs have 128 threads, make up to 128
++ * vertices and 128 triangles, write per vertex only, some of them clip
++ * distances, and read values of the workgroup from its first thread. This one
++ * covers one cell of the grid with 8x8 squares, 81 vertices and 128 triangles.
++ *
++ * What is flat comes from the triangle's first vertex; another vertex of the
++ * triangles on the cell's diagonal would give another number.
++ *
++ * SHARED: the vertices go through shared memory, each written by another
++ * thread than the one that reads it, with a barrier between.
++ */
++#version 460
++#extension GL_EXT_mesh_shader : require
++#extension GL_KHR_shader_subgroup_ballot : require
++
++layout(local_size_x = 128) in;
++layout(triangles, max_vertices = 128, max_primitives = 128) out;
++
++layout(push_constant) uniform Push {
++   uint base; /* bit 16: behind what is there; bit 17: clip from cell 40 on */
++   uint columns;
++   uint rows;
++} push;
++
++layout(set = 0, binding = 0, std430) buffer Count {
++   uint mesh;
++   uint task;
++   uint compute;
++} count;
++
++out gl_MeshPerVertexEXT {
++   vec4 gl_Position;
++   float gl_ClipDistance[2];
++} gl_MeshVerticesEXT[];
++
++layout(location = 0) out vec4 corner[];
++layout(location = 1) flat out uvec4 prim[];
++layout(location = 2) out vec4 more[][12];
++
++#ifdef SHARED
++shared uvec2 place[128];
++shared uint sum;
++#endif
++
++void
++main()
++{
++   uint cell = subgroupBroadcastFirst((push.base & 0xffffu) + gl_DrawID +
++                                      gl_WorkGroupID.x);
++   const bool behind = (push.base & 0x10000u) != 0;
++   const uint i = gl_LocalInvocationIndex;
++   uvec2 at = uvec2(i % 9, i / 9);
++
++   atomicAdd(count.mesh, 1);
++#ifdef SHARED
++   if (i == 0)
++      sum = 0;
++   barrier();
++   const uint other = (i * 37 + 11) & 127;
++   place[other] = uvec2(other % 9, other / 9);
++   atomicAdd(sum, i);
++   barrier();
++   at = place[i];
++   if (sum != 127 * 64)
++      cell = 1000;
++#endif
++
++   SetMeshOutputsEXT(81, 128);
++
++   if (i < 81) {
++      const vec2 inside = vec2(at) / 8.0;
++      const vec2 grid = vec2(push.columns, push.rows);
++      const vec2 origin = vec2(cell % push.columns, cell / push.columns);
++      const bool clipped = (push.base & 0x20000u) != 0 && cell >= 40;
++
++      gl_MeshVerticesEXT[i].gl_Position =
++         vec4((origin + inside) / grid * 2.0 - 1.0, behind ? 0.25 : 0.5, 1.0);
++      gl_MeshVerticesEXT[i].gl_ClipDistance[0] = 1.0;
++      gl_MeshVerticesEXT[i].gl_ClipDistance[1] = clipped ? -1.0 : 1.0;
++      corner[i] = vec4(inside, float(i), float(cell));
++      prim[i] = uvec4(at.x + at.y <= 7 ? 1 : 2, cell, behind ? 0x11 : 0xa5, 0);
++      for (uint k = 0; k < 12; k++)
++         more[i][k] = vec4(inside * float(k + 1), float(k), float(cell));
++   }
++
++   const uint v = (i >> 4) * 9 + ((i >> 1) & 7); /* the square's first vertex */
++   gl_PrimitiveTriangleIndicesEXT[i] =
++      (i & 1) == 0 ? uvec3(v, v + 1, v + 9) : uvec3(v + 1, v + 10, v + 9);
++}
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 31f7f8e1e73..e14ad05d06a 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -4860,8 +4860,12 @@ tu_shader_cache_process_blob(IO &io, struct tu_shader *shader)
+    io.variant(shader->variant);
+ 
+    uint8_t has_safe_const;
++   /* F7 patch 0037: a mesh shader's passthrough VS, which lives in the same
++    * place, is written below, once.
++    */
+    if constexpr (IO::is_write())
+-      has_safe_const = shader->safe_const_variant ? 1 : 0;
++      has_safe_const = shader->variant->type != MESA_SHADER_MESH &&
++                       shader->safe_const_variant ? 1 : 0;
+    io.u8(has_safe_const);
+    if (has_safe_const)
+       io.variant(shader->safe_const_variant);
+@@ -5336,7 +5340,13 @@ tu_shader_create(struct tu_device *dev,
+    shader->variant =
+       ir3_shader_create_variant(ir3_shader, ir3_key, executable_info);
+ 
+-   if (ir3_exceeds_safe_constlen(shader->variant)) {
++   /* F7 patch 0037: not for mesh and task shaders. ir3_trim_constlen never
++    * trims those two, and a mesh shader's passthrough VS lives in the same
++    * place as this variant, which would then be bound in its stead.
++    */
++   if (shader->variant->type != MESA_SHADER_MESH &&
++       shader->variant->type != MESA_SHADER_TASK &&
++       ir3_exceeds_safe_constlen(shader->variant)) {
+       struct ir3_shader_key safe_constlen_key = *ir3_key;
+       safe_constlen_key.safe_constlen = true;
+       shader->safe_const_variant =

@@ -1,0 +1,293 @@
+From 6f684ea79a433d2c1764cd42e53d503ba05395b5 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 20:33:13 +0000
+Subject: [PATCH] tu/kgsl: read KGSL's fault report at a device loss (F7 0013)
+
+Create each KGSL context with KGSL_CONTEXT_FAULT_INFO (TU_F7_FAULT_INFO=0
+leaves it out; a kernel without the flag masks it off). When a wait or the
+reset status says the device is lost, ask IOCTL_KGSL_GET_FAULT_REPORT once
+per context for the GPU page faults KGSL kept: address, read or write, kind,
+and the live buffer the address falls in (or the nearest one). A hang with
+no page fault says so. Log KGSL's reset status by name.
+
+Also log a summary of missed wake-ups every 5 s: catches, late sum and
+maximum, and the part already late when the wait began.
+---
+ src/freedreno/vulkan/tu_knl_kgsl.cc | 188 +++++++++++++++++++++++++++-
+ 1 file changed, 187 insertions(+), 1 deletion(-)
+
+diff --git a/src/freedreno/vulkan/tu_knl_kgsl.cc b/src/freedreno/vulkan/tu_knl_kgsl.cc
+index 8386b08..041d3fc 100644
+--- a/src/freedreno/vulkan/tu_knl_kgsl.cc
++++ b/src/freedreno/vulkan/tu_knl_kgsl.cc
+@@ -59,6 +59,14 @@ kgsl_submitqueue_new(struct tu_device *dev, struct tu_queue *queue)
+               KGSL_CONTEXT_NO_GMEM_ALLOC |
+               KGSL_CONTEXT_PREAMBLE,
+    };
++   /* F7: ask KGSL to keep this context's GPU page faults, which
++    * IOCTL_KGSL_GET_FAULT_REPORT returns once the context is invalid (a
++    * device loss); a kernel without the flag masks it off. TU_F7_FAULT_INFO=0
++    * leaves it out.
++    */
++   const char *f7_fi = os_get_option("TU_F7_FAULT_INFO");
++   if (!f7_fi || atoi(f7_fi) != 0)
++      req.flags |= KGSL_CONTEXT_FAULT_INFO;
+ 
+    int ret = safe_ioctl(dev->physical_device->local_fd, IOCTL_KGSL_DRAWCTXT_CREATE, &req);
+    if (ret)
+@@ -81,6 +89,22 @@ kgsl_submitqueue_close(struct tu_device *dev, struct tu_queue *queue)
+ 
+ static void kgsl_bo_finish(struct tu_device *dev, struct tu_bo *bo);
+ 
++/* F7: the largest KGSL buffer id handed out, so a fault report can name the
++ * buffer a faulting address falls in by walking ids 1 to it.
++ */
++static uint32_t f7_max_handle;
++static inline void
++f7_note_handle(uint32_t id)
++{
++   uint32_t cur = p_atomic_read(&f7_max_handle);
++   while (id > cur) {
++      uint32_t prev = p_atomic_cmpxchg(&f7_max_handle, cur, id);
++      if (prev == cur)
++         break;
++      cur = prev;
++   }
++}
++
+ static VkResult
+ bo_init_new_dmaheap(struct tu_device *dev, struct tu_bo **out_bo, uint64_t size,
+                 uint64_t align, enum tu_bo_alloc_flags flags)
+@@ -487,6 +511,7 @@ kgsl_bo_init(struct tu_device *dev,
+    }
+ 
+    struct tu_bo* bo = tu_device_lookup_bo(dev, id);
++   f7_note_handle(id);
+    assert(bo && bo->gem_handle == 0);
+ 
+    *bo = (struct tu_bo) {
+@@ -572,6 +597,7 @@ kgsl_bo_init_dmabuf(struct tu_device *dev,
+    }
+ 
+    struct tu_bo* bo = tu_device_lookup_bo(dev, req.id);
++   f7_note_handle(req.id);
+    assert(bo && bo->gem_handle == 0);
+ 
+    *bo = (struct tu_bo) {
+@@ -673,6 +699,7 @@ kgsl_bo_init_user_ptr(struct tu_device *dev,
+    madvise(host_ptr, size, MADV_DONTFORK);
+ 
+    struct tu_bo* bo = tu_device_lookup_bo(dev, req.id);
++   f7_note_handle(req.id);
+    assert(bo && bo->gem_handle == 0);
+ 
+    *bo = (struct tu_bo) {
+@@ -799,6 +826,7 @@ kgsl_sparse_vma_init(struct tu_device *dev,
+    }
+ 
+    struct tu_bo *bo = tu_device_lookup_bo(dev, req.id);
++   f7_note_handle(req.id);
+    assert(bo && bo->gem_handle == 0);
+ 
+    *bo = (struct tu_bo) {
+@@ -1090,6 +1118,129 @@ get_relative_ms(uint64_t abs_timeout_ns)
+    return relative_ms > INT_MAX ? -1 : relative_ms;
+ }
+ 
++/* F7: at a device loss, say what KGSL kept for the context: its page faults
++ * (address, read or write, kind) and the buffer each address falls in. KGSL
++ * answers only for an invalid context created with KGSL_CONTEXT_FAULT_INFO;
++ * a hang without a page fault reports none. Once per context.
++ */
++static const char *
++f7_pf_kind(uint32_t t)
++{
++   if (t & KGSL_PAGEFAULT_TYPE_TRANSLATION) return "translation (no page there)";
++   if (t & KGSL_PAGEFAULT_TYPE_PERMISSION) return "permission";
++   if (t & KGSL_PAGEFAULT_TYPE_EXTERNAL) return "external";
++   if (t & KGSL_PAGEFAULT_TYPE_TRANSACTION_STALLED) return "transaction stalled";
++   return "other";
++}
++
++static void
++f7_fault_bo(struct tu_device *device, uint64_t addr, char *out, size_t len)
++{
++   struct tu_bo *best = NULL;
++   uint64_t best_gap = UINT64_MAX;
++   uint32_t max = MIN2(p_atomic_read(&f7_max_handle), 1u << 20);
++   for (uint32_t h = 1; h <= max; h++) {
++      struct tu_bo *bo = tu_device_lookup_bo(device, h);
++      if (!bo || bo->gem_handle != h || !bo->size || !bo->iova)
++         continue;
++      if (addr >= bo->iova && addr < bo->iova + bo->size) {
++         snprintf(out, len, "in buffer %u (%s, %llu KB) at +0x%llx", h,
++                  bo->name ? bo->name : "unnamed",
++                  (unsigned long long) (bo->size >> 10),
++                  (unsigned long long) (addr - bo->iova));
++         return;
++      }
++      if (bo->iova > addr && bo->iova - addr < best_gap) {
++         best_gap = bo->iova - addr;
++         best = bo;
++      } else if (addr >= bo->iova + bo->size &&
++                 addr - (bo->iova + bo->size) < best_gap) {
++         best_gap = addr - (bo->iova + bo->size);
++         best = bo;
++      }
++   }
++   if (best)
++      snprintf(out, len, "in no live buffer; the nearest is buffer %u (%s, %llu KB at 0x%llx), %llu KB away",
++               best->gem_handle, best->name ? best->name : "unnamed",
++               (unsigned long long) (best->size >> 10),
++               (unsigned long long) best->iova,
++               (unsigned long long) (best_gap >> 10));
++   else
++      snprintf(out, len, "in no live buffer");
++}
++
++static void
++f7_fault_report(struct tu_device *device, uint32_t context_id, const char *why)
++{
++   static simple_mtx_t lock = SIMPLE_MTX_INITIALIZER;
++   static uint32_t done[8];
++   static unsigned ndone;
++   simple_mtx_lock(&lock);
++   for (unsigned i = 0; i < ndone; i++) {
++      if (done[i] == context_id) {
++         simple_mtx_unlock(&lock);
++         return;
++      }
++   }
++   if (ndone < ARRAY_SIZE(done))
++      done[ndone++] = context_id;
++   simple_mtx_unlock(&lock);
++
++   struct kgsl_fault_report rep = { .context_id = context_id };
++   if (ioctl(device->fd, IOCTL_KGSL_GET_FAULT_REPORT, &rep)) {
++      int e = errno;
++      tu_f7_mem_log("fault report: context %u (%s): KGSL gave none (errno %d, %s: %s)",
++                    context_id, why, e, strerror(e),
++                    e == EINVAL ? "the context is not invalid, or was made without fault info"
++                    : e == ENOTTY ? "this kernel has no fault report" : "unexpected");
++      return;
++   }
++   unsigned n = MIN2(rep.faultnents, 8u);
++   struct kgsl_fault faults[8];
++   memset(faults, 0, sizeof(faults));
++   rep.faultlist = (uint64_t) (uintptr_t) faults;
++   rep.faultnents = n;
++   rep.faultsize = sizeof(struct kgsl_fault);
++   if (ioctl(device->fd, IOCTL_KGSL_GET_FAULT_REPORT, &rep)) {
++      tu_f7_mem_log("fault report: context %u (%s): the count call failed (errno %d)",
++                    context_id, why, errno);
++      return;
++   }
++   unsigned pf = 0;
++   for (unsigned i = 0; i < n; i++)
++      if (faults[i].type == KGSL_FAULT_TYPE_PAGEFAULT)
++         pf = faults[i].count;
++   if (!pf) {
++      tu_f7_mem_log("fault report: context %u (%s): no GPU page fault recorded, so "
++                    "a hang or a fault of another kind, not a bad address", context_id, why);
++      return;
++   }
++   unsigned take = MIN2(pf, 16u);
++   struct kgsl_pagefault_report pfs[16];
++   memset(pfs, 0, sizeof(pfs));
++   memset(faults, 0, sizeof(faults));
++   faults[0].fault = (uint64_t) (uintptr_t) pfs;
++   faults[0].type = KGSL_FAULT_TYPE_PAGEFAULT;
++   faults[0].count = take;
++   faults[0].size = sizeof(struct kgsl_pagefault_report);
++   rep.faultnents = 1;
++   if (ioctl(device->fd, IOCTL_KGSL_GET_FAULT_REPORT, &rep)) {
++      tu_f7_mem_log("fault report: context %u (%s): %u page fault(s); reading them failed (errno %d)",
++                    context_id, why, pf, errno);
++      return;
++   }
++   tu_f7_mem_log("fault report: context %u (%s): %u GPU page fault(s) recorded%s",
++                 context_id, why, pf, pf > take ? ", the first 16 follow" : "");
++   for (unsigned i = 0; i < take; i++) {
++      char where[192];
++      f7_fault_bo(device, pfs[i].fault_addr, where, sizeof(where));
++      tu_f7_mem_log("fault report:   %u: %s at 0x%llx, %s; %s", i + 1,
++                    (pfs[i].fault_type & KGSL_PAGEFAULT_TYPE_WRITE) ? "write" : "read",
++                    (unsigned long long) pfs[i].fault_addr,
++                    f7_pf_kind(pfs[i].fault_type), where);
++   }
++}
++
+ static VkResult
+ kgsl_timestamp_error(
+    struct tu_device *device, unsigned int context_id, unsigned int timestamp, const char *operation, int error)
+@@ -1100,9 +1251,11 @@ kgsl_timestamp_error(
+    /* - EPROTO - Device faulted since the last check;
+     * - ENOENT - Context has been detached.
+     */
+-   if (error == EDEADLK || error == EPROTO || error == ENOENT)
++   if (error == EDEADLK || error == EPROTO || error == ENOENT) {
++      f7_fault_report(device, context_id, operation);
+       return vk_device_set_lost(&device->vk, "KGSL timestamp %s failed: context %u, timestamp %u, errno %d (%s)",
+                                 operation, context_id, timestamp, error, strerror(error));
++   }
+ 
+    return vk_errorf(device, VK_ERROR_UNKNOWN, "KGSL timestamp %s failed: context %u, timestamp %u, errno %d (%s)",
+                     operation, context_id, timestamp, error, strerror(error));
+@@ -1154,6 +1307,11 @@ static struct {
+    simple_mtx_t lock;
+    uint64_t found, logged;
+    double late_max_ms;
++   /* The 5 s summary: catches, lateness and the part already late when the
++    * wait began (the retire reached memory late, which no slice recovers).
++    */
++   uint64_t win_start_ns, win_n;
++   double win_late_sum, win_late_max, win_before_sum;
+ } f7_wake = { SIMPLE_MTX_INITIALIZER };
+ 
+ /* Defined with the slow-submit log below. */
+@@ -1173,7 +1331,30 @@ f7_missed_wake(uint32_t context_id, uint32_t timestamp, uint64_t start_ns,
+    double late_max = f7_wake.late_max_ms;
+    if (log)
+       f7_wake.logged++;
++   double into = (now - start_ns) / 1e6;
++   if (!f7_wake.win_start_ns)
++      f7_wake.win_start_ns = now;
++   f7_wake.win_n++;
++   if (late >= 0) {
++      f7_wake.win_late_sum += late;
++      f7_wake.win_late_max = MAX2(f7_wake.win_late_max, late);
++      f7_wake.win_before_sum += MAX2(late - into, 0.0);
++   }
++   bool sum = now - f7_wake.win_start_ns >= 5000000000ull;
++   uint64_t s_n = f7_wake.win_n;
++   double s_sum = f7_wake.win_late_sum, s_max = f7_wake.win_late_max,
++          s_before = f7_wake.win_before_sum,
++          s_secs = (now - f7_wake.win_start_ns) / 1e9;
++   if (sum) {
++      f7_wake.win_start_ns = now;
++      f7_wake.win_n = 0;
++      f7_wake.win_late_sum = f7_wake.win_late_max = f7_wake.win_before_sum = 0;
++   }
+    simple_mtx_unlock(&f7_wake.lock);
++   if (sum)
++      tu_f7_mem_log("missed wake %.1f s: %llu caught, late sum %.0f ms, max %.0f ms, "
++                    "of which already late when the wait began %.0f ms",
++                    s_secs, (unsigned long long) s_n, s_sum, s_max, s_before);
+    if (!log)
+       return;
+    char late_txt[64] = "";
+@@ -2609,6 +2790,11 @@ kgsl_device_check_status(struct tu_device *device)
+ 
+          if (value != KGSL_CTX_STAT_NO_ERROR &&
+             value != KGSL_CTX_STAT_INNOCENT_CONTEXT_RESET_EXT) {
++            tu_f7_mem_log("fault report: context %u: KGSL's reset status %u (%s)",
++                          device->queues[i][q].msm_queue_id, value,
++                          value == KGSL_CTX_STAT_GUILTY_CONTEXT_RESET_EXT ? "this context was guilty"
++                          : value == KGSL_CTX_STAT_UNKNOWN_CONTEXT_RESET_EXT ? "unknown" : "other");
++            f7_fault_report(device, device->queues[i][q].msm_queue_id, "reset status");
+             return vk_device_set_lost(&device->vk, "GPU faulted or hung");
+          }
+       }
+-- 
+2.43.0
+

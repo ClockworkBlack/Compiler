@@ -1,0 +1,207 @@
+From 6adb3e35518f3efcd951ff5dfaa3b0169b3da3ee Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 08:32:18 +0000
+Subject: [PATCH] tu: tie each shader's census line to its SPIR-V module
+
+---
+ src/freedreno/vulkan/tu_pipeline.cc | 32 +++++------
+ src/freedreno/vulkan/tu_shader.cc   | 82 +++++++++++++++++++++++++++--
+ src/freedreno/vulkan/tu_shader.h    |  8 +++
+ 3 files changed, 99 insertions(+), 23 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_pipeline.cc b/src/freedreno/vulkan/tu_pipeline.cc
+index 089b2006d49..3010de7479b 100644
+--- a/src/freedreno/vulkan/tu_pipeline.cc
++++ b/src/freedreno/vulkan/tu_pipeline.cc
+@@ -2134,6 +2134,16 @@ tu_pipeline_builder_compile_shaders(struct tu_pipeline_builder *builder,
+ 
+ done:
+ 
++   /* F7 (kit/turnip patch 0008): tie each shader this pipeline compiled or
++    * found in the cache to its SPIR-V module, once per shader. Stages that
++    * came from pipeline libraries were named when their library was made.
++    */
++   for (mesa_shader_stage stage = MESA_SHADER_VERTEX; stage < ARRAY_SIZE(nir);
++        stage = static_cast<mesa_shader_stage>(stage + 1)) {
++      if (stage_infos[stage] && shaders[stage])
++         tu_f7_shader_name(shaders[stage], stage_infos[stage]);
++   }
++
+    /* Create empty shaders which contain the draw states to initialize
+     * registers for unused shader stages.
+     */
+@@ -5207,26 +5217,10 @@ tu_compute_pipeline_create(VkDevice device,
+ 
+    v = shader->variant;
+ 
+-   /* F7 (kit/turnip patch 0007): name the compute shader by its module's
+-    * debug name (VKD3D-Proton's shader hash under VKD3D_CONFIG=debug_utils),
+-    * once per shader.
++   /* F7 (kit/turnip patches 0007, 0008): tie the compute shader to its
++    * SPIR-V module, once per shader.
+     */
+-   if (stage_info->module != VK_NULL_HANDLE) {
+-      VK_FROM_HANDLE(vk_shader_module, f7_module, stage_info->module);
+-      if (f7_module->base.object_name) {
+-         static simple_mtx_t f7_mtx = SIMPLE_MTX_INITIALIZER;
+-         static struct set *f7_named = NULL;
+-         simple_mtx_lock(&f7_mtx);
+-         if (!f7_named)
+-            f7_named = _mesa_pointer_set_create(NULL);
+-         bool f7_new = f7_named && !_mesa_set_search(f7_named, shader);
+-         if (f7_new)
+-            _mesa_set_add(f7_named, shader);
+-         simple_mtx_unlock(&f7_mtx);
+-         if (f7_new)
+-            tu_f7_shader_census(shader, f7_module->base.object_name);
+-      }
+-   }
++   tu_f7_shader_name(shader, stage_info);
+ 
+    tu_pipeline_set_linkage(&pipeline->base.program.link[MESA_SHADER_COMPUTE],
+                            &shader->const_state, v);
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 8d2a87561b5..894720de6f0 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -12,10 +12,13 @@
+ #include "util/blob.h"
+ #include "util/macros.h"
+ #include "util/mesa-blake3.h"
++#include "util/set.h"
++#include "util/simple_mtx.h"
+ #include "vk_nir.h"
+ #include "vk_nir_convert_ycbcr.h"
+ #include "vk_nir_lower_descriptor_heaps.h"
+ #include "vk_pipeline.h"
++#include "vk_shader_module.h"
+ #include "vk_util.h"
+ 
+ #include "ir3/ir3_compiler.h"
+@@ -3686,7 +3689,7 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+ {
+    static int mode = -1, cap = -1;
+    if (p_atomic_read(&mode) < 0) {
+-      p_atomic_set(&cap, tu_f7_census_env("TU_F7_SHADER_CENSUS_MAX", 4000));
++      p_atomic_set(&cap, tu_f7_census_env("TU_F7_SHADER_CENSUS_MAX", 10000));
+       p_atomic_set(&mode, tu_f7_census_env("TU_F7_SHADER_CENSUS", 1));
+    }
+    const struct ir3_shader_variant *v = shader ? shader->variant : NULL;
+@@ -3742,14 +3745,14 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+                v->local_size[0], v->local_size[1], v->local_size[2],
+                v->local_size_variable ? " (variable)" : "", v->shared_size);
+ 
+-   tu_f7_mem_log("shader %s %s%s%.40s key %s: %u instructions (preamble %u, "
++   tu_f7_mem_log("shader %s %s%s%.96s key %s: %u instructions (preamble %u, "
+                  "%u loops), registers %d full and %d half (vec4), %d waves a "
+                  "core%s, private stores %u and loads %u (components), private "
+                  "memory %u B a fiber (%s), sync waits ss %u sy %u (stall "
+                  "estimate %u and %u), constlen %u, branch stack %u%s",
+-                 upload ? "uploaded" : "of compute pipeline",
++                 upload ? "uploaded" : "of pipeline",
+                  _mesa_shader_stage_to_abbrev(v->type),
+-                 upload ? "" : " named ", upload ? "" : name, key,
++                 upload ? "" : " ", upload ? "" : name, key,
+                  v->info.instrs_count, v->info.preamble_instrs_count,
+                  v->info.loops, v->info.max_reg + 1, v->info.max_half_reg + 1,
+                  v->info.max_waves,
+@@ -3760,6 +3763,77 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+                  v->branchstack, cs);
+ }
+ 
++/* F7 (kit/turnip patch 0008): the name line. Patch 0007's name line needed a
++ * debug name on the module, which never reached the driver on the Fold 7 (no
++ * named line in the runs of 17 Dec), and VKD3D-Proton often hands no module at
++ * all: SPIR-V inline, or only a module identifier for a pipeline from its
++ * pipeline library. All three carry the same identifier, the BLAKE3 of the
++ * SPIR-V, which VKD3D-Proton F7 build 7 prints beside its own 16-digit shader
++ * hash (the runner's "host container fnv1"), so a program is tied to its
++ * census line by: program -> VKD3D hash -> module -> this line's key.
++ *
++ * Logged once per shader: in TU_F7_SHADER_CENSUS=1 (the default) only for the
++ * shaders the upload line logs (private memory, 4 waves a core or fewer, 4,096
++ * instructions or more); in 2 for every shader. The key is the upload line's.
++ */
++void
++tu_f7_shader_name(const struct tu_shader *shader,
++                  const VkPipelineShaderStageCreateInfo *stage_info)
++{
++   static int mode = -1;
++   if (p_atomic_read(&mode) < 0)
++      p_atomic_set(&mode, tu_f7_census_env("TU_F7_SHADER_CENSUS", 1));
++   if (!shader || !shader->variant || !stage_info || p_atomic_read(&mode) <= 0)
++      return;
++   if (p_atomic_read(&mode) < 2 && !tu_f7_shader_notable(shader->variant))
++      return;
++
++   static simple_mtx_t named_mtx = SIMPLE_MTX_INITIALIZER;
++   static struct set *named = NULL;
++   simple_mtx_lock(&named_mtx);
++   if (!named)
++      named = _mesa_pointer_set_create(NULL);
++   const bool is_new = named && !_mesa_set_search(named, shader);
++   if (is_new)
++      _mesa_set_add(named, shader);
++   simple_mtx_unlock(&named_mtx);
++   if (!is_new)
++      return;
++
++   uint8_t id[BLAKE3_OUT_LEN];
++   unsigned id_len = 0;
++   const char *how = "";
++   const char *debug_name = NULL;
++   const VkShaderModuleCreateInfo *minfo;
++   const VkPipelineShaderStageModuleIdentifierCreateInfoEXT *iinfo;
++   if (stage_info->module != VK_NULL_HANDLE) {
++      VK_FROM_HANDLE(vk_shader_module, module, stage_info->module);
++      memcpy(id, module->hash, sizeof(module->hash));
++      id_len = sizeof(module->hash);
++      debug_name = module->base.object_name;
++   } else if ((minfo = vk_find_struct_const(stage_info->pNext,
++                                            SHADER_MODULE_CREATE_INFO))) {
++      vk_shader_module_hash(minfo, id);
++      id_len = BLAKE3_OUT_LEN;
++      how = ", inline";
++   } else if ((iinfo = vk_find_struct_const(
++                  stage_info->pNext,
++                  PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT))) {
++      id_len = MIN2(iinfo->identifierSize, (uint32_t) sizeof(id));
++      memcpy(id, iinfo->pIdentifier, id_len);
++      how = ", by identifier";
++   }
++
++   char hex[17] = "-";
++   for (unsigned i = 0; i < 8 && i < id_len; i++)
++      snprintf(hex + 2 * i, 3, "%02x", id[i]);
++
++   char name[96];
++   snprintf(name, sizeof(name), "module %s%s%s%.48s", hex, how,
++            debug_name ? ", debug name " : "", debug_name ? debug_name : "");
++   tu_f7_shader_census(shader, name);
++}
++
+ static VkResult
+ tu_upload_shader(struct tu_device *dev,
+                  struct tu_shader *shader)
+diff --git a/src/freedreno/vulkan/tu_shader.h b/src/freedreno/vulkan/tu_shader.h
+index 9950308e8a3..8f9e42c840f 100644
+--- a/src/freedreno/vulkan/tu_shader.h
++++ b/src/freedreno/vulkan/tu_shader.h
+@@ -137,6 +137,14 @@ struct tu_shader
+ void
+ tu_f7_shader_census(const struct tu_shader *shader, const char *name);
+ 
++/* F7 (kit/turnip patch 0008): log a shader's census once under the first 8
++ * bytes of its SPIR-V module's identifier (the module's BLAKE3, what
++ * vkGetShaderModuleIdentifierEXT returns), however the stage gave the module.
++ */
++void
++tu_f7_shader_name(const struct tu_shader *shader,
++                  const VkPipelineShaderStageCreateInfo *stage_info);
++
+ struct tu_shader_key {
+    unsigned multiview_mask;
+    uint16_t read_only_input_attachments;
+-- 
+2.43.0
+

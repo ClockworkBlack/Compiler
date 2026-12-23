@@ -1,0 +1,581 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 11:37:38 +0000
+Subject: [PATCH] tu: the constants' start-up check gets a control, and the
+ switch two values that tell a fault's cause (F7 0032)
+
+Patch 0031 gives an indirect compute job its driver parameters as constants
+when the driver's reading of the program's code finds no load of the group
+counts. Its start-up check ran only a program that never loads them. A
+reading that missed a load would hand a job zeros for its group counts, and
+nothing in the check would have shown it.
+
+The control: three more recordings with the constants on, in which a job of
+the check's first program, which writes the group counts it is given,
+follows a job of the second every time. TU_F7_INDIRECT_CONST=1 now needs,
+besides what it needed before, every one of those 192 jobs of the first
+program right and none of them given constants, and every one of the 192
+jobs of the second, recorded in turn with them, given constants and right.
+The check's third line carries the control's counts, the verdict lines say
+what held or did not, and the line of wrong jobs has the control's row. The
+count of lines is as before: four for the check alone with one switch, five
+with both, sixteen for the timing test.
+
+The shared copy did three things before each job besides copying: a full
+wait, a cache invalidation and a second full wait. Taking them away can
+show a fault that was the application's all along: two jobs that needed a
+barrier between them and had none, or a read of memory something other than
+a shader wrote. Two more values of the switch put them back, the start-up
+check deciding as for 1:
+
+  TU_F7_INDIRECT_CONST=3  constants, and a full wait for idle before each
+                          such job (the order of jobs the shared copy kept)
+  TU_F7_INDIRECT_CONST=4  constants, and a full wait, a cache invalidation
+                          and a second full wait before each (all the
+                          shared copy did but the copy)
+
+A fault that 3 cures was the order of two jobs; one that only 4 cures was a
+stale cache; one that stays with 4 is the constants' own. 5 and 6 are 3 and
+4 without the check, as 2 is 1 without it: for the desk, where no job runs.
+Any other value now leaves the switch off and says so. The count line says
+how many full waits the value added and leaves them out of its "other full
+waits", as it does the shared copy's.
+
+With the switch unset or at 1 no command changes against patch 0031 outside
+the check itself.
+---
+ src/freedreno/vulkan/tu_cmd_buffer.cc |  41 +++++-
+ src/freedreno/vulkan/tu_device.cc     |  32 +++-
+ src/freedreno/vulkan/tu_device.h      |  11 ++
+ src/freedreno/vulkan/tu_f7_probe.cc   | 205 ++++++++++++++++++++++----
+ 4 files changed, 246 insertions(+), 43 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
+index 5488b86a6d2..6f7d7f9447d 100644
+--- a/src/freedreno/vulkan/tu_cmd_buffer.cc
++++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
+@@ -4439,6 +4439,18 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+          /* F7 patch 0031 */
+          const uint32_t ind_const = p_atomic_xchg(&mem->cs_ind_const, 0);
+          const uint32_t ind_noread = p_atomic_xchg(&mem->cs_ind_noread, 0);
++         /* F7 patch 0032 */
++         const uint32_t ind_const_waits =
++            p_atomic_xchg(&mem->cs_ind_const_waits, 0);
++         char const_how[192];
++         if (ind_const_waits)
++            snprintf(const_how, sizeof(const_how),
++                     "with no copy, after %u full waits in all, which the "
++                     "switch's value asks for and the line above also "
++                     "leaves out of its other full waits", ind_const_waits);
++         else
++            snprintf(const_how, sizeof(const_how),
++                     "with no wait and no copy");
+          tu_f7_mem_log("GPU waits recorded in the last %.0f s: %u full waits "
+                        "for idle in all. Compute jobs: %u (%u indirect), %u "
+                        "of them after a full wait (%u for a barrier's "
+@@ -4455,7 +4467,8 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+                        pts[1], idle[1], cche[1], pts[2], idle[2], cche[2],
+                        pts[0], idle[0], cche[0], ts, clears, blits, inits,
+                        all - MIN2(all, in_flushes + ts + clears + blits +
+-                                          2 * inits + 2 * ind_copies),
++                                          2 * inits + 2 * ind_copies +
++                                          ind_const_waits),
+                        p_atomic_xchg(&mem->wait_mem, 0),
+                        p_atomic_xchg(&mem->wait_me, 0), slice,
+                        p_atomic_xchg(&mem->uche_clean, 0),
+@@ -4471,14 +4484,14 @@ tu_f7_rp_count(struct tu_cmd_buffer *cmd, uint8_t mode)
+                        "counts, %u only because the argument address is not "
+                        "a multiple of 16), %u through a slot of their own "
+                        "with no wait (TU_F7_INDIRECT_SLOT), %u as constants "
+-                       "written when the job was recorded, with no wait and "
+-                       "no copy (TU_F7_INDIRECT_CONST). Of the jobs through "
+-                       "the shared copy or a slot, %u were of programs "
+-                       "whose code never loads the group counts: those the "
++                       "written when the job was recorded, %s "
++                       "(TU_F7_INDIRECT_CONST). Of the jobs through the "
++                       "shared copy or a slot, %u were of programs whose "
++                       "code never loads the group counts: those the "
+                        "constants would take",
+                        (t - mem->rp_last_ns) / 1e9, jobs_ind, ind_none,
+                        ind_direct, ind_copies, ind_params, ind_align,
+-                       ind_slot, ind_const, ind_noread);
++                       ind_slot, ind_const, const_how, ind_noread);
+       }
+       mem->rp_buckets = 0;
+       mem->rp_dropped = 0;
+@@ -10707,6 +10720,22 @@ tu_emit_compute_driver_params(struct tu_cmd_buffer *cmd,
+          memcpy(consts.map, &driver_params, num_consts * sizeof(uint32_t));
+          iova = consts.iova;
+          p_atomic_inc(&cmd->device->f7_mem.cs_ind_const);
++
++         /* F7 patch 0032: on request, what the shared copy did before each
++          * job besides copying, to tell where a fault with the constants
++          * comes from. A full wait puts the job behind the one before, as
++          * the shared copy's first wait did; the invalidation and second
++          * wait empty the caches as its last two commands did.
++          */
++         if (cmd->device->f7_indirect_const_wait) {
++            tu_cs_emit_wfi(cs);
++            if (cmd->device->f7_indirect_const_wait > 1) {
++               tu_emit_event_write<CHIP>(cmd, cs, FD_CACHE_INVALIDATE);
++               tu_cs_emit_wfi(cs);
++            }
++            p_atomic_add(&cmd->device->f7_mem.cs_ind_const_waits,
++                         cmd->device->f7_indirect_const_wait);
++         }
+       } else if (cmd->device->f7_indirect_slot) {
+          /* F7 patch 0027: a slot of this job's own instead of the shared
+           * one below. Nothing has used it, so there is no earlier use to
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 33384625e25..af9d95970fe 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -3599,16 +3599,38 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+                        "their own instead, with no wait, and without the "
+                        "start-up check (TU_F7_INDIRECT_SLOT=2)");
+ 
+-      /* F7 patch 0031: the same two values for the constants. */
++      /* F7 patch 0031: the same two values for the constants. F7 patch
++       * 0032: 3 and 4 ask as 1 does, the start-up check deciding, and have
++       * waits written before each such job; 5 and 6 are those two without
++       * the check, as 2 is 1 without it. Any other value leaves the switch
++       * off.
++       */
+       const char *const_opt = os_get_option("TU_F7_INDIRECT_CONST");
+-      device->f7_indirect_const = const_opt && atoi(const_opt) > 1;
++      const int const_val = const_opt ? atoi(const_opt) : 0;
++      device->f7_indirect_const =
++         const_val == 2 || const_val == 5 || const_val == 6;
++      device->f7_indirect_const_wait =
++         const_val == 3 || const_val == 5 ? 1 :
++         const_val == 4 || const_val == 6 ? 2 : 0;
+       if (device->f7_indirect_const)
+          tu_f7_mem_log("indirect compute jobs of a program whose code never "
+                        "loads the number of work groups get their "
+                        "parameters as a direct job does, written when the "
+-                       "job is recorded, with no wait and no copy on the "
+-                       "GPU, and without the start-up check "
+-                       "(TU_F7_INDIRECT_CONST=2)");
++                       "job is recorded, %s, and without the start-up check "
++                       "(TU_F7_INDIRECT_CONST=%d)",
++                       const_val == 2 ?
++                          "with no wait and no copy on the GPU" :
++                       const_val == 5 ?
++                          "with no copy on the GPU, after a full wait for "
++                          "idle" :
++                          "with no copy on the GPU, after a full wait for "
++                          "idle, a cache invalidation and a second full "
++                          "wait",
++                       const_val);
++      else if (const_val < 0 || const_val > 6)
++         tu_f7_mem_log("indirect compute jobs: TU_F7_INDIRECT_CONST=%d is "
++                       "not a value this driver knows, so no job is given "
++                       "its parameters as constants", const_val);
+    }
+ 
+    tu_f7_wait_probe(device); /* F7 patches 0024, 0028, 0031: only when asked for */
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index ea50d2840df..8df782b0b49 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -427,6 +427,10 @@ struct tu_f7_mem {
+     * constants would take over.
+     */
+    uint32_t cs_ind_const, cs_ind_noread;
++   /* F7 patch 0032: the full waits written before jobs given constants,
++    * which only TU_F7_INDIRECT_CONST=3 to 6 ask for.
++    */
++   uint32_t cs_ind_const_waits;
+    int64_t peak;
+    int64_t last_total;
+    uint64_t start_ns;
+@@ -663,6 +667,13 @@ struct tu_device
+     * does: constants written when the job is recorded.
+     */
+    bool f7_indirect_const;
++   /* F7 patch 0032: TU_F7_INDIRECT_CONST=3 or 4 (5 or 6 at the desk), for
++    * telling a fault's cause. Written before each job given constants: 1 a
++    * full wait for idle, which keeps the jobs in the order the shared copy
++    * kept them in; 2 a full wait, a cache invalidation and a second full
++    * wait, all the shared copy did but the copy. 0 nothing.
++    */
++   uint8_t f7_indirect_const_wait;
+ };
+ VK_DEFINE_HANDLE_CASTS(tu_device, vk.base, VkDevice, VK_OBJECT_TYPE_DEVICE)
+ 
+diff --git a/src/freedreno/vulkan/tu_f7_probe.cc b/src/freedreno/vulkan/tu_f7_probe.cc
+index 93f84373f4a..fe3973eaf4e 100644
+--- a/src/freedreno/vulkan/tu_f7_probe.cc
++++ b/src/freedreno/vulkan/tu_f7_probe.cc
+@@ -59,6 +59,17 @@
+  * parameters so. TU_F7_INDIRECT_CONST=1 waits for that part of the check as
+  * TU_F7_INDIRECT_SLOT=1 waits for the slots' part.
+  *
++ * F7 patch 0032 adds the control to the constants' part: three more
++ * recordings with the constants on, in which a job of the first program,
++ * which loads the group counts, follows a job of the second every time. The
++ * first program's jobs must keep the driver's copy, none of them given
++ * constants, and write the counts they were given; the second's must be
++ * given constants and be right as before. A driver that read a program's
++ * code wrongly and missed its load of the group counts fails here, on the
++ * device, before any job of an application is given constants. The same
++ * patch has TU_F7_INDIRECT_CONST=3 and 4 wait for the check as 1 does; what
++ * they add before each job given constants is off for all the test's jobs.
++ *
+  * Everything goes through the driver's own entry points, as an application's
+  * calls would; only the timeline-style stamp is written to the command
+  * stream directly, the way tu_trace_record_ts does, and the switch of patch
+@@ -112,11 +123,17 @@ static const uint32_t tu_f7_probe_const_spv[] = {
+                                     * then what the checking jobs write */
+ #define F7_PROBE_CHECK_SIZE  4096
+ #define F7_PROBE_CHECK_JOBS  64    /* checking jobs a recording */
+-#define F7_PROBE_CHECK_WAYS  5     /* the shared copy; slots; slots with a
++#define F7_PROBE_CHECK_WAYS  6     /* the shared copy; slots; slots with a
+                                     * full wait after each job; for
+                                     * information, the same 64 bytes apart;
+-                                    * and constants (F7 patch 0031) */
++                                    * constants (F7 patch 0031); and the
++                                    * constants' control (F7 patch 0032) */
+ #define F7_PROBE_CHECK_CONST 4     /* the way of the constants */
++#define F7_PROBE_CHECK_CONTROL 5   /* the control: the constants on, and a
++                                    * job of the second program before each
++                                    * job of the first, which loads the
++                                    * group counts; the second program's
++                                    * jobs write behind the first's */
+ #define F7_PROBE_CHECK_JUDGED 3    /* the ways the verdict counts */
+ #define F7_PROBE_CHECK_ROUNDS 3
+ #define F7_PROBE_CHECK_PRIME 8     /* recordings, at most, until the slots
+@@ -179,14 +196,19 @@ f7_probe_check_groups(unsigned recording, unsigned j)
+ /* timing: the whole test. slot_asked: TU_F7_INDIRECT_SLOT=1, so the check
+  * decides whether this device gets the slot. Returns the check's verdict:
+  * 1 every job right each way, 0 not, -1 the check did not run.
+- * const_asked: TU_F7_INDIRECT_CONST=1, so the check's fifth way decides
+- * whether this device gets the constants; *const_verdict is that way's
+- * verdict, in the same three values.
++ * const_asked: the value of TU_F7_INDIRECT_CONST when it is one the check
++ * decides (1, 3 or 4), else 0: the check's fifth way and its control decide
++ * whether this device gets the constants; *const_verdict is their verdict,
++ * in the same three values.
+  */
+ static int
+ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+-             bool const_asked, int *const_verdict)
++             int const_asked, int *const_verdict)
+ {
++   static_assert(2 * F7_PROBE_CHECK_JOBS * F7_PROBE_CHECK_WORDS *
++                    sizeof(uint32_t) <= F7_PROBE_CHECK_SIZE,
++                 "the control's second program writes behind the first's");
++
+    const char *tag = timing ? "wait probe" : "start-up check";
+ 
+    *const_verdict = -1;
+@@ -200,7 +222,7 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+       if (const_asked)
+          tu_f7_mem_log("indirect compute jobs: the start-up check could not "
+                        "run, so no job is given its parameters as constants "
+-                       "(TU_F7_INDIRECT_CONST=1)");
++                       "(TU_F7_INDIRECT_CONST=%d)", const_asked);
+       return -1;
+    }
+ 
+@@ -239,7 +261,7 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+    /* The checking jobs that were right, by way and round: 0 through the
+     * shared copy, 1 through slots of their own, 2 through slots with a full
+     * wait after each job, 3 the same with the slots 64 bytes apart, 4 as
+-    * constants.
++    * constants, 5 the control's jobs of the first program.
+     */
+    unsigned check_right[F7_PROBE_CHECK_WAYS][F7_PROBE_CHECK_ROUNDS] = {};
+    unsigned check_sum[F7_PROBE_CHECK_WAYS] = { 0 };
+@@ -273,6 +295,18 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+    unsigned const_taken = 0, tiny_taken = 0;
+    int const_ok = -1;
+    dev->f7_indirect_const = false;
++   /* F7 patch 0032, the control: the first program's jobs that were given
++    * constants (there must be none), the second's that were, and the
++    * second's that were right, by round and in all. The first program's
++    * right jobs are counted with the ways', as way F7_PROBE_CHECK_CONTROL.
++    * const_wait_keep: what TU_F7_INDIRECT_CONST=3 or 4 has written before
++    * each job given constants, off for all the test's jobs.
++    */
++   unsigned control_count_taken = 0, control_const_taken = 0;
++   unsigned control_const_right[F7_PROBE_CHECK_ROUNDS] = {};
++   unsigned control_const_sum = 0;
++   const uint8_t const_wait_keep = dev->f7_indirect_const_wait;
++   dev->f7_indirect_const_wait = 0;
+ 
+ #define F7_STEP(name, call)                                                  \
+    do {                                                                      \
+@@ -612,14 +646,32 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+                                check_layout, 0, 1, &check_set, 0, NULL);     \
+       dev->f7_indirect_slot = (way) >= 1 && (way) <= 3;                      \
+       dev->f7_indirect_slot_dwords = (way) == 3 ? 16 : 64;                   \
+-      dev->f7_indirect_const = (way) == F7_PROBE_CHECK_CONST;                \
++      dev->f7_indirect_const = (way) >= F7_PROBE_CHECK_CONST;                \
+       for (unsigned j = 0; j < F7_PROBE_CHECK_JOBS; j++) {                   \
+          const uint32_t base = j * F7_PROBE_CHECK_WORDS;                     \
++         if ((way) == F7_PROBE_CHECK_CONTROL) {                              \
++            const uint32_t behind =                                          \
++               (F7_PROBE_CHECK_JOBS + j) * F7_PROBE_CHECK_WORDS;             \
++            d->CmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE,          \
++                               const_pipeline);                              \
++            d->CmdPushConstants(cmd, check_layout,                           \
++                                VK_SHADER_STAGE_COMPUTE_BIT, 0,              \
++                                sizeof(behind), &behind);                    \
++            d->CmdDispatchIndirect(cmd, buffer,                              \
++                                   F7_PROBE_ARGS_OFFSET + 16 + 12 * j);      \
++            d->CmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE,          \
++                               check_pipeline);                              \
++         }                                                                   \
++         const uint32_t taken_at =                                           \
++            p_atomic_read(&dev->f7_mem.cs_ind_const);                        \
+          d->CmdPushConstants(cmd, check_layout,                              \
+                              VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(base),   \
+                              &base);                                         \
+          d->CmdDispatchIndirect(cmd, buffer,                                 \
+                                 F7_PROBE_ARGS_OFFSET + 16 + 12 * j);         \
++         if ((way) == F7_PROBE_CHECK_CONTROL)                                \
++            control_count_taken +=                                           \
++               p_atomic_read(&dev->f7_mem.cs_ind_const) - taken_at;          \
+          if ((way) == 2 || (way) == 3)                                       \
+             f7_probe_full_wait(cmd);                                         \
+       }                                                                      \
+@@ -656,10 +708,15 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+                recording++;
+                const uint32_t taken_before =
+                   p_atomic_read(&dev->f7_mem.cs_ind_const);
++               const unsigned count_taken_before = control_count_taken;
+                F7_CHECK_RECORD(way);
+                if (way == F7_PROBE_CHECK_CONST)
+                   const_taken += p_atomic_read(&dev->f7_mem.cs_ind_const) -
+                                  taken_before;
++               if (way == F7_PROBE_CHECK_CONTROL)
++                  control_const_taken +=
++                     p_atomic_read(&dev->f7_mem.cs_ind_const) - taken_before -
++                     (control_count_taken - count_taken_before);
+                if (way == 1 || way == 2) {
+                   slot_recordings++;
+                   slot_reused += before_count && F7_CHECK_SAME();
+@@ -708,6 +765,24 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+                      }
+                   }
+                }
++               /* F7 patch 0032: the control's jobs of the second program,
++                * which wrote behind the first's.
++                */
++               for (unsigned j = 0; way == F7_PROBE_CHECK_CONTROL &&
++                                    j < F7_PROBE_CHECK_JOBS; j++) {
++                  const uint32_t groups =
++                     f7_probe_check_groups(recording, j);
++                  const uint32_t *wrote =
++                     check + (F7_PROBE_CHECK_JOBS + j) * F7_PROBE_CHECK_WORDS;
++                  bool right = true;
++                  for (unsigned g = 0; g < F7_PROBE_CHECK_WORDS; g++) {
++                     right &= wrote[g] ==
++                              (g >= groups ? 0 : 0x6b000000u | (g + 1));
++                     check_wrote += wrote[g] != 0;
++                  }
++                  control_const_right[round] += right;
++                  control_const_sum += right;
++               }
+             }
+          }
+ #undef F7_CHECK_RECORD
+@@ -736,6 +811,20 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+             check_sum[F7_PROBE_CHECK_CONST] ==
+                F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS &&
+             const_taken == F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS;
++         /* F7 patch 0032, and the control held: with the constants on, every
++          * job of the program that loads the group counts was right and
++          * none of them was given constants, while every job of the other
++          * program, recorded in turn with them, was given constants and
++          * was right.
++          */
++         const_ok = const_ok &&
++            check_sum[F7_PROBE_CHECK_CONTROL] ==
++               F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS &&
++            control_count_taken == 0 &&
++            control_const_sum ==
++               F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS &&
++            control_const_taken ==
++               F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS;
+          if (const_asked)
+             const_keep = const_ok == 1;
+       }
+@@ -890,11 +979,26 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+                  "counts, given their parameters as constants written when "
+                  "the job is recorded, in the same %u rounds. Right: %u, %u "
+                  "and %u; %u of %u jobs were given their parameters that "
+-                 "way (TU_F7_INDIRECT_CONST)",
++                 "way (TU_F7_INDIRECT_CONST). The control, with the "
++                 "constants on and a job of each program in turn, %u of "
++                 "each a round: of the first program, which loads the group "
++                 "counts and so must keep the driver's copy, right %u, %u "
++                 "and %u, and %u of %u given constants (it must be none); "
++                 "of the second, right %u, %u and %u, and %u of %u given "
++                 "constants",
+                  tag, F7_PROBE_CHECK_JOBS, F7_PROBE_CHECK_ROUNDS,
+                  check_right[F7_PROBE_CHECK_CONST][0],
+                  check_right[F7_PROBE_CHECK_CONST][1],
+                  check_right[F7_PROBE_CHECK_CONST][2], const_taken,
++                 F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS,
++                 F7_PROBE_CHECK_JOBS,
++                 check_right[F7_PROBE_CHECK_CONTROL][0],
++                 check_right[F7_PROBE_CHECK_CONTROL][1],
++                 check_right[F7_PROBE_CHECK_CONTROL][2],
++                 control_count_taken,
++                 F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS,
++                 control_const_right[0], control_const_right[1],
++                 control_const_right[2], control_const_taken,
+                  F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS);
+    /* Which jobs, and what the first of them wrote, in two lines (a line of
+     * the log holds about 1,000 characters): only when some job ran and some
+@@ -907,6 +1011,7 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+          "through slots with a full wait after each job",
+          "through slots only 64 bytes apart",
+          "as constants",
++         "in the control, of the program that loads the group counts",
+       };
+       char firsts[640];
+       size_t at = 0;
+@@ -935,12 +1040,15 @@ f7_probe_run(struct tu_device *dev, bool timing, bool slot_asked,
+                     ", %016" PRIx64 " and %016" PRIx64 "; through slots only "
+                     "64 bytes apart: %016" PRIx64 ", %016" PRIx64 " and %016"
+                     PRIx64 "; as constants: %016" PRIx64 ", %016" PRIx64
+-                    " and %016" PRIx64, tag,
++                    " and %016" PRIx64 "; in the control, of the program "
++                    "that loads the group counts: %016" PRIx64 ", %016"
++                    PRIx64 " and %016" PRIx64, tag,
+                     check_mask[0][0], check_mask[0][1], check_mask[0][2],
+                     check_mask[1][0], check_mask[1][1], check_mask[1][2],
+                     check_mask[2][0], check_mask[2][1], check_mask[2][2],
+                     check_mask[3][0], check_mask[3][1], check_mask[3][2],
+-                    check_mask[4][0], check_mask[4][1], check_mask[4][2]);
++                    check_mask[4][0], check_mask[4][1], check_mask[4][2],
++                    check_mask[5][0], check_mask[5][1], check_mask[5][2]);
+       tu_f7_mem_log("%s: the first wrong job each way: %s (a word reads 5a, "
+                     "the groups the job saw as two digits, its second and "
+                     "its third count, then the group's own number; the "
+@@ -1074,25 +1182,46 @@ out:
+          tu_f7_mem_log("indirect compute jobs: the start-up check passed "
+                        "for the constants on this device (%u of %u jobs "
+                        "right in each of %u rounds, every one given its "
+-                       "parameters that way), so jobs of a program whose "
+-                       "code never loads the number of work groups get "
+-                       "their parameters as a direct job does, written when "
+-                       "the job is recorded: no wait and no copy on the GPU "
+-                       "(TU_F7_INDIRECT_CONST=1)",
++                       "parameters that way; and in the control, with the "
++                       "constants on, every job of a program that loads the "
++                       "group counts kept the driver's copy and was right, "
++                       "in turn with jobs given constants), so jobs of a "
++                       "program whose code never loads the number of work "
++                       "groups get their parameters as a direct job does, "
++                       "written when the job is recorded: %s "
++                       "(TU_F7_INDIRECT_CONST=%d)",
+                        F7_PROBE_CHECK_JOBS, F7_PROBE_CHECK_JOBS,
+-                       F7_PROBE_CHECK_ROUNDS);
++                       F7_PROBE_CHECK_ROUNDS,
++                       const_wait_keep == 1 ?
++                          "no copy on the GPU, and before each such job a "
++                          "full wait for idle, which keeps the jobs in the "
++                          "order the shared copy kept them in" :
++                       const_wait_keep ?
++                          "no copy on the GPU, and before each such job a "
++                          "full wait for idle, a cache invalidation and a "
++                          "second full wait, all the shared copy did but "
++                          "the copy" :
++                          "no wait and no copy on the GPU",
++                       const_asked);
+       else if (const_ok == 0)
+          tu_f7_mem_log("indirect compute jobs: the start-up check did not "
+                        "pass for the constants on this device (of %u jobs, "
+-                       "%u right and %u given their parameters that way), "
+-                       "so no job is given its parameters as constants "
+-                       "(TU_F7_INDIRECT_CONST=1)",
++                       "%u right and %u given their parameters that way; in "
++                       "the control, of %u jobs of the program that loads "
++                       "the group counts %u right and %u given constants, "
++                       "of %u of the other %u right and %u given "
++                       "constants), so no job is given its parameters as "
++                       "constants (TU_F7_INDIRECT_CONST=%d)",
+                        F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS,
+-                       check_sum[F7_PROBE_CHECK_CONST], const_taken);
++                       check_sum[F7_PROBE_CHECK_CONST], const_taken,
++                       F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS,
++                       check_sum[F7_PROBE_CHECK_CONTROL], control_count_taken,
++                       F7_PROBE_CHECK_ROUNDS * F7_PROBE_CHECK_JOBS,
++                       control_const_sum, control_const_taken, const_asked);
+       else
+          tu_f7_mem_log("indirect compute jobs: the start-up check could not "
+                        "run, so no job is given its parameters as constants "
+-                       "(TU_F7_INDIRECT_CONST=1)");
++                       "(TU_F7_INDIRECT_CONST=%d)", const_asked);
+    }
+ 
+    if (cmd_pool)
+@@ -1104,6 +1233,7 @@ out:
+    dev->f7_indirect_slot = slot_keep;
+    dev->f7_indirect_slot_dwords = 64;
+    dev->f7_indirect_const = const_keep;
++   dev->f7_indirect_const_wait = const_wait_keep;
+    if (const_pipeline)
+       d->DestroyPipeline(h, const_pipeline, NULL);
+    if (const_module)
+@@ -1135,14 +1265,16 @@ out:
+       tu_f7_mem_log("wait probe: done in %.0f ms (TU_F7_WAIT_PROBE); its "
+                     "jobs and waits are in the first \"GPU waits\" line",
+                     (os_time_get_nano() - t_start) / 1e6);
+-   else
++   else {
++      char asked[64];
++      snprintf(asked, sizeof(asked), "%s%s%s%.0d",
++               slot_asked ? "TU_F7_INDIRECT_SLOT=1" : "",
++               slot_asked && const_asked ? ", " : "",
++               const_asked ? "TU_F7_INDIRECT_CONST=" : "", const_asked);
+       tu_f7_mem_log("start-up check: done in %.0f ms (%s); its jobs and "
+                     "waits are in the first \"GPU waits\" line",
+-                    (os_time_get_nano() - t_start) / 1e6,
+-                    slot_asked && const_asked ?
+-                       "TU_F7_INDIRECT_SLOT=1, TU_F7_INDIRECT_CONST=1" :
+-                    const_asked ? "TU_F7_INDIRECT_CONST=1" :
+-                                  "TU_F7_INDIRECT_SLOT=1");
++                    (os_time_get_nano() - t_start) / 1e6, asked);
++   }
+    return verdict;
+ }
+ 
+@@ -1160,8 +1292,11 @@ tu_f7_wait_probe(struct tu_device *dev)
+    const char *opt = os_get_option("TU_F7_WAIT_PROBE");
+    const char *slot_opt = os_get_option("TU_F7_INDIRECT_SLOT");
+    const bool slot_asked = slot_opt && atoi(slot_opt) == 1;
++   /* F7 patch 0032: 3 and 4 ask as 1 does. */
+    const char *const_opt = os_get_option("TU_F7_INDIRECT_CONST");
+-   const bool const_asked = const_opt && atoi(const_opt) == 1;
++   const int const_val = const_opt ? atoi(const_opt) : 0;
++   const int const_asked =
++      const_val == 1 || const_val == 3 || const_val == 4 ? const_val : 0;
+ 
+    if (!slot_asked && !const_asked && (!opt || atoi(opt) <= 0))
+       return;
+@@ -1193,12 +1328,18 @@ tu_f7_wait_probe(struct tu_device *dev)
+       if (const_asked) {
+          dev->f7_indirect_const = const_checked == 1;
+          tu_f7_mem_log("indirect compute jobs: as this process's first "
+-                       "start-up check said, %s (TU_F7_INDIRECT_CONST=1)",
++                       "start-up check said, %s%s (TU_F7_INDIRECT_CONST=%d)",
+                        const_checked == 1 ?
+                           "jobs of a program whose code never loads the "
+                           "number of work groups get their parameters as a "
+                           "direct job does" :
+-                          "no job is given its parameters as constants");
++                          "no job is given its parameters as constants",
++                       const_checked != 1 ? "" :
++                       const_asked == 3 ? ", after a full wait for idle" :
++                       const_asked == 4 ?
++                          ", after a full wait for idle, a cache "
++                          "invalidation and a second full wait" : "",
++                       const_asked);
+       }
+    }
+    simple_mtx_unlock(&lock);

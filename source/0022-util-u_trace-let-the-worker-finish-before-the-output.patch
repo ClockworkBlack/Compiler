@@ -1,0 +1,177 @@
+From b74209b895fdddca5aa9d1a34a143d52fa59beaf Mon Sep 17 00:00:00 2001
+From: F7 kit <f7kit@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 07:21:48 +0000
+Subject: [PATCH 22/23] util/u_trace: let the worker finish before the output
+ closes; default file in the session folder (F7 0022)
+
+u_trace_context_fini ended and closed a context's own output, and freed
+the placeholder for indirect data, before it waited for the queue's
+worker, which still prints the batches queued before the call. With a
+".gz" trace file, or one named with "%i", the worker then wrote into
+freed memory (valgrind: 156 invalid accesses in a run of two submits; an
+abort at exit in 1 to 3 runs of 15 at the desk) and the file lost its
+last batches; with a plain shared file it only read the freed
+placeholder. The queue is now finished first.
+
+The at-exit part is Mesa merge request !45077 (Christian Gmeiner, open
+upstream at the time of writing): a plain trace file is no longer closed
+by an atexit handler, which could run while the worker still wrote to
+it, and the shared gz stream is closed under the output lock, later
+batches being dropped.
+
+With a printed trace asked for (MESA_GPU_TRACES=print, print_csv or
+print_json) and no MESA_GPU_TRACEFILE, the trace goes to
+$F7_SESSION_DIR/turnip-timeline-%p.csv (.txt, .json), with .gz where the
+build has zlib: one file a process in the session's folder, never the
+process's stdout.
+---
+ src/util/perf/u_trace.c | 73 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 56 insertions(+), 17 deletions(-)
+
+diff --git a/src/util/perf/u_trace.c b/src/util/perf/u_trace.c
+index e51ee6af23b..2dfd657856a 100644
+--- a/src/util/perf/u_trace.c
++++ b/src/util/perf/u_trace.c
+@@ -28,6 +28,7 @@
+ #include "util/detect_os.h"
+ #include "util/list.h"
+ #include "util/log.h"
++#include "util/os_misc.h"
+ #include "util/u_call_once.h"
+ #include "util/u_debug.h"
+ #include "util/u_vector.h"
+@@ -62,6 +63,7 @@ struct u_trace_state {
+     * without "%i". Contexts drain into it under shared_out_mtx.
+     */
+    gzFile trace_file_gz;
++   bool trace_file_gz_closed;
+ #endif
+ };
+ static struct u_trace_state u_trace_state = { .once = UTIL_ONCE_FLAG_INIT };
+@@ -88,13 +90,16 @@ flush_output(struct u_trace_context *utctx)
+       u_memstream_flush(&utctx->compress_mem);
+ 
+       simple_mtx_lock(&shared_out_mtx);
+-      if (utctx->compress_buf_size > 0) {
+-         gzwrite(utctx->compress_gz, utctx->compress_buf,
+-                 utctx->compress_buf_size);
+-         rewind(utctx->out);
+-         utctx->compress_buf_size = 0;
++      if (utctx->compress_gz != u_trace_state.trace_file_gz ||
++          !u_trace_state.trace_file_gz_closed) {
++         if (utctx->compress_buf_size > 0) {
++            gzwrite(utctx->compress_gz, utctx->compress_buf,
++                    utctx->compress_buf_size);
++         }
++         gzflush(utctx->compress_gz, Z_SYNC_FLUSH);
+       }
+-      gzflush(utctx->compress_gz, Z_SYNC_FLUSH);
++      rewind(utctx->out);
++      utctx->compress_buf_size = 0;
+       simple_mtx_unlock(&shared_out_mtx);
+       return;
+    }
+@@ -414,6 +419,19 @@ static const struct debug_named_value config_control[] = {
+    DEBUG_NAMED_VALUE_END
+ };
+ 
++#if U_TRACE_HAS_COMPRESS
++static void
++trace_file_gz_exit(void)
++{
++   simple_mtx_lock(&shared_out_mtx);
++   if (u_trace_state.trace_file_gz && !u_trace_state.trace_file_gz_closed) {
++      gzclose(u_trace_state.trace_file_gz);
++      u_trace_state.trace_file_gz_closed = true;
++   }
++   simple_mtx_unlock(&shared_out_mtx);
++}
++#endif
++
+ static void
+ trace_file_fini(void)
+ {
+@@ -422,9 +440,7 @@ trace_file_fini(void)
+    u_trace_state.trace_file = NULL;
+ 
+ #if U_TRACE_HAS_COMPRESS
+-   if (u_trace_state.trace_file_gz)
+-      gzclose(u_trace_state.trace_file_gz);
+-   u_trace_state.trace_file_gz = NULL;
++   trace_file_gz_exit();
+ #endif
+ }
+ 
+@@ -475,6 +491,24 @@ u_trace_state_init_once(void)
+       debug_get_flags_option("MESA_GPU_TRACES", config_control, 0);
+    const char *tracefile_name = debug_get_option("MESA_GPU_TRACEFILE", NULL);
+    char *expanded = NULL;
++   /* F7 patch 0022: with a printed trace asked for and no file named, write
++    * it into the session's folder (the F7 app sets F7_SESSION_DIR), one file
++    * a process, compressed where the build can: never to stdout, which the
++    * app records as the game's own log.
++    */
++   char f7_name[4096];
++   if (!tracefile_name &&
++       (u_trace_state.enabled_traces & U_TRACE_TYPE_PRINT)) {
++      const char *dir = os_get_option("F7_SESSION_DIR");
++      if (dir && *dir) {
++         const char *ext =
++            (u_trace_state.enabled_traces & U_TRACE_TYPE_JSON) == U_TRACE_TYPE_JSON ? "json" :
++            (u_trace_state.enabled_traces & U_TRACE_TYPE_CSV) == U_TRACE_TYPE_CSV ? "csv" : "txt";
++         snprintf(f7_name, sizeof(f7_name), "%s/turnip-timeline-%%p.%s%s", dir,
++                  ext, U_TRACE_HAS_COMPRESS ? ".gz" : "");
++         tracefile_name = f7_name;
++      }
++   }
+    if (tracefile_name && __normal_user()) {
+       /* "%p" is substituted here, before anything else looks at the name, so
+        * it applies in every mode. It separates processes, where "%i" separates
+@@ -502,13 +536,10 @@ u_trace_state_init_once(void)
+       } else if (path_wants_compression(tracefile_name)) {
+          u_trace_state.trace_file_gz = gzopen(tracefile_name, "wb");
+          if (u_trace_state.trace_file_gz)
+-            atexit(trace_file_fini);
++            atexit(trace_file_gz_exit);
+ #endif
+       } else {
+          u_trace_state.trace_file = fopen(tracefile_name, "w");
+-         if (u_trace_state.trace_file != NULL) {
+-            atexit(trace_file_fini);
+-         }
+       }
+    }
+    free(expanded);
+@@ -766,6 +797,18 @@ u_trace_context_fini(struct u_trace_context *utctx)
+    util_dynarray_fini(&utctx->begin_tracepoints);
+    _mesa_hash_table_fini(&utctx->tracepoint_ranges, free_tracepoint_ranges_entry);
+ 
++   /* F7 patch 0022: the queue's worker still prints the batches queued
++    * before this call, into utctx->out and with dummy_indirect_data, so it
++    * has to finish before the output is ended and closed and the
++    * placeholder freed. With the stock order a context's own output (a
++    * ".gz" file, or one named with "%i") was closed first and the worker
++    * then wrote into freed memory.
++    */
++   if (util_queue_is_initialized(&utctx->queue)) {
++      util_queue_finish(&utctx->queue);
++      util_queue_destroy(&utctx->queue);
++   }
++
+    if (utctx->out) {
+       simple_mtx_lock(&shared_out_mtx);
+       if (!utctx->start_of_frame) {
+@@ -781,10 +824,6 @@ u_trace_context_fini(struct u_trace_context *utctx)
+ 
+    free (utctx->dummy_indirect_data);
+ 
+-   if (util_queue_is_initialized(&utctx->queue)) {
+-      util_queue_finish(&utctx->queue);
+-      util_queue_destroy(&utctx->queue);
+-   }
+    util_dynarray_foreach(&utctx->flushed_traces, struct u_trace_flush *, flush) {
+       u_trace_flush_destroy(*flush);
+    }
+-- 
+2.43.0
+
