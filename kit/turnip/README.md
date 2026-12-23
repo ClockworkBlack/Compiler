@@ -995,10 +995,12 @@ Later patches must be made on top of it.
 | 13 | 30 passes of step 12 in one job for the GPU |
 | 14 | 30 passes of the 768 largest meshlets in one job for the GPU |
 
+**If the test fails**, or the GPU cannot do it, the driver now leaves out the corner values of `TU_F7_BARYCENTRIC=1` as well: the game then finds the driver of a session with neither switch, falls back to its stand-in and need not make its saved programs again.
+
 **Also:** without a session folder (`F7_SESSION_DIR`) nothing is tested and mesh shaders are not offered; the other start-up tests skip the test's own device; and with mesh shaders on, `turnip-memory.log` says once a minute how many mesh draws were recorded, of how many groups, and for how many draws the indirect calls allow (each of those takes its place in the command stream whether it is drawn or not).
 
 **Checked on the desk** [doc, host]:
-- the 60 programs that failed compile now;
+- all 4,195 of the game's mesh programs compile on the repaired debug build, with none failing (60 failed before);
 - on Mesa's software driver every step it can run is right, and Vulkan's validation layer has nothing to say. Five faults put in on purpose (no depth test, no clipping, a wrong value through shared memory, a wrong output, a draw in the wrong cell) were each caught by the steps meant for them;
 - on the simulated Adreno 830 all fifteen steps record with Mesa's own checks on; with `TU_F7_MESH=1` the test fails at step 1, as it must there, and nothing is offered;
 - a mesh program that used to fail comes back whole from the shader cache;

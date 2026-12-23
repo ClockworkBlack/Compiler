@@ -30,6 +30,9 @@ patch 0036:
 Also:
 - without F7_SESSION_DIR nothing is checked and mesh shaders are not offered:
   every process would run the check, several at once;
+- when TU_F7_MESH is set and mesh shaders are not offered after all, corner
+  values (TU_F7_BARYCENTRIC) are not offered either, so that the game finds
+  the driver of a session without both;
 - the other start-up tests skip the check's own device;
 - once a minute the log says how many mesh draws were recorded, of how many
   groups, and for how many draws the indirect calls allow: each of those takes
@@ -39,7 +42,7 @@ With TU_F7_MESH unset or 0 nothing changes.
 ---
  src/freedreno/vulkan/meson.build          |   7 +-
  src/freedreno/vulkan/tu_cmd_buffer.cc     |  38 +++++
- src/freedreno/vulkan/tu_device.cc         |   3 +-
+ src/freedreno/vulkan/tu_device.cc         |  15 +-
  src/freedreno/vulkan/tu_device.h          |   6 +
  src/freedreno/vulkan/tu_f7_mesh.cc        |  44 +++++-
  src/freedreno/vulkan/tu_f7_mesh.frag      |  16 ++
@@ -48,7 +51,7 @@ With TU_F7_MESH unset or 0 nothing changes.
  src/freedreno/vulkan/tu_f7_mesh_check.h   | 176 +++++++++++++++++-----
  src/freedreno/vulkan/tu_f7_mesh_game.mesh |  91 +++++++++++
  src/freedreno/vulkan/tu_shader.cc         |  14 +-
- 11 files changed, 381 insertions(+), 52 deletions(-)
+ 11 files changed, 393 insertions(+), 52 deletions(-)
  create mode 100644 src/freedreno/vulkan/tu_f7_mesh.vert
  create mode 100644 src/freedreno/vulkan/tu_f7_mesh_game.mesh
 
@@ -151,10 +154,29 @@ index 324c4703278..fca65a10901 100644
  
     uint64_t iova = buf->vk.device_address + offset;
 diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
-index 29edba15837..8f8f44a1294 100644
+index 29edba15837..386b1516ae3 100644
 --- a/src/freedreno/vulkan/tu_device.cc
 +++ b/src/freedreno/vulkan/tu_device.cc
-@@ -3692,7 +3692,8 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+@@ -2154,6 +2154,18 @@ tu_physical_device_init(struct tu_physical_device *device,
+             device->vk.properties.requiredSubgroupSizeStages &=
+                ~(VK_SHADER_STAGE_MESH_BIT_EXT | VK_SHADER_STAGE_TASK_BIT_EXT);
+       }
++
++      /* F7 patch 0037: a game that falls back to its own way with meshlets
++       * finds the driver as it is with neither switch set, so that nothing
++       * it keeps from such sessions has to be made again.
++       */
++      if (!device->f7_mesh &&
++          device->vk.supported_extensions.KHR_fragment_shader_barycentric) {
++         tu_f7_mem_log("mesh shaders: not offered, so TU_F7_BARYCENTRIC is "
++                       "left out as well");
++         device->vk.supported_extensions.KHR_fragment_shader_barycentric = false;
++         device->vk.supported_features.fragmentShaderBarycentric = false;
++      }
+    }
+ 
+    return VK_SUCCESS;
+@@ -3692,7 +3704,8 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
                         "A8XX)", val);
     }
  
