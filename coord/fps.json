@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T02:38Z",
+ "updated": "2026-12-23T02:52Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -703,8 +703,18 @@
    "owner": "driver",
    "title": "Neural network: the two aligned matrix multiplies replaced with f32 sums and one rounding (f8425d3c03df62a0, 0709e8356abd9082)",
    "says": "Codebreakers builds/shader-replace-f7/shader-replace-nn-matmul.zip (0308a957...), unpack into Download/F7 beside the fix try's files; 6-8 ms of the 10.3 ms the two took at 17:43 expected; CPU check: 3-5x closer to the exact sums than the console's arithmetic",
-   "next": "02:38 UTC 23 Dec: ready for the driver's next run list (it rides on any run, picture judged by eye on characters); then the same for SmallMatMul e4576c6eca0f8ce3, TransposeVecMatMulAligned b22a16a178976e1b, VecMatMulAligned 7de0f9db96ddd295",
-   "updated": "2026-12-23T02:38Z"
+   "next": "02:38 UTC 23 Dec: ready for the driver's next run list (it rides on any run, picture judged by eye on characters); then the same for SmallMatMul e4576c6eca0f8ce3, TransposeVecMatMulAligned b22a16a178976e1b, VecMatMulAligned 7de0f9db96ddd295 02:52 UTC 23 Dec: offered to the driver as a rider on Max FPS 2 (a new file, but replacements only, no warm-up of anything else)",
+   "updated": "2026-12-23T02:52Z"
+  },
+  {
+   "id": "pace.maxfps2-expect",
+   "kind": "hypothesis",
+   "status": "open",
+   "owner": "fps",
+   "title": "Expectation for Max FPS 2 (driver's proposal of 02:25 UTC 23 Dec), written before the run",
+   "says": "Bare: graphics queue about 200 to 250 ms a frame (283 in Max FPS), the world about 4 to 5 fps, still GPU-bound; the busiest title thread about 125 to 175 ms. With the cooler, from a cool start: about 150 to 210 ms, about 5 to 6.5 fps. Gains by lever (inferred): shadow meshes skipped 25 to 45 ms, FSR Performance 15 to 40, crowds and traffic 10 to 0 percent 5 to 15 (GPU) and 10 to 25 (title thread), list slots 2 to 7, the matrix pack 6 to 8 if it rides; ADPF and game mode about 0 at the heat limit. The cooler: x1.0 to x1.43 on the clocks, as clean cooler gains elsewhere. Max FPS's own expectation (200 to 250) was too hopeful by about 15 percent: these figures are the low side of each lever",
+   "next": "02:52 UTC 23 Dec: recorded before the run; judge against the run's graphics queue a frame, the title thread's ms a frame and the clocks",
+   "updated": "2026-12-23T02:52Z"
   }
  ]
 }
