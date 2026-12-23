@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T05:20Z",
+  "updated": "2026-12-23T06:40Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -574,12 +574,15 @@
       },
       "evidence": [
         "MFD18",
+        "MFD45",
         "MFL8",
-        "MFO8"
+        "MFL19",
+        "MFO8",
+        "MFO20"
       ],
       "expect": "Less processor time on the refused thread, textures arrive no later. Wrong if textures load visibly later or the frame time rises",
-      "next": "Only after one run with the streamed-memory line has named the thread",
-      "updated": "2026-12-23T03:55Z"
+      "next": "The refusals-by-thread line of the first f7.75-or-later run names the thread; if one thread holds most of them, the pace goes into the next entry (the switch audit's first pick for heat)",
+      "updated": "2026-12-23T06:40Z"
     },
     {
       "id": "gpu.fg-spacing",
@@ -770,6 +773,105 @@
         "build": "f7.76"
       },
       "updated": "2026-12-23T05:20Z"
+    },
+    {
+      "id": "other.switch-audit",
+      "kind": "learn",
+      "status": "done",
+      "owner": "runner",
+      "title": "Every switch in the run entries read in the runner's code and the first Max FPS run's log: a counting probe before every upscale, a test plan that only holds two levers on, eight variables nothing reads, and render targets without shared memory since 17 Dec are leftovers of the colour hunt",
+      "evidence": [
+        "MFD41",
+        "MFD42",
+        "MFD43",
+        "MFL18",
+        "MFL19"
+      ],
+      "next": "The driver session picks which come off, one per run; the list went to the driver, mods and fps sessions on 23 Dec",
+      "updated": "2026-12-23T06:40Z"
+    },
+    {
+      "id": "memory.target-pool-share",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Sharing in the pool of the title's render targets back on: off since a speckle test of 17 Dec that changed nothing, it costs about 480 MB of card memory",
+      "switch": {
+        "name": "LARP_ALIAS_SHARE",
+        "value": "unset (shares by itself under a 10 GB budget); 0 = each member its own memory, as now"
+      },
+      "evidence": [
+        "MFD43",
+        "MRD69",
+        "MRD70",
+        "MRL44",
+        "MFO22"
+      ],
+      "expect": "About 480 MB less on the card, the same picture. Wrong if a kind of target shows another's content: then that format alone gets memory of its own",
+      "next": "A run of its own with the picture watched; every colour fix since 17 Dec was confirmed with sharing off",
+      "updated": "2026-12-23T06:40Z"
+    },
+    {
+      "id": "memory.owned-copies-grid",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "The smaller grid for the copies of memory the card owns: the log's own line says 200 MB would be saved",
+      "switch": {
+        "name": "LARP_F7_COPY_GRAIN_OWNED",
+        "value": "1"
+      },
+      "evidence": [
+        "MFD43",
+        "MFL19"
+      ],
+      "expect": "About 200 MB less committed, no change in the picture. Wrong if a program that reads past a buffer's end by a bare address shows wrong numbers",
+      "next": "After the target pool's run, or with it if the driver session agrees",
+      "updated": "2026-12-23T06:40Z"
+    },
+    {
+      "id": "gpu.coarse-depth-test",
+      "kind": "learn",
+      "status": "open",
+      "owner": "owner",
+      "title": "Turnip's coarse depth test (LRZ) has never been on with this title on the project's own drivers: the entries still carry the app's forced switch that turns it off",
+      "evidence": [
+        "MFD46",
+        "MFO21"
+      ],
+      "expect": "Not known for the picture; if clean, less card time in every depth-tested pass",
+      "next": "The driver session's call: one run with the app's switch on, the picture watched for missing or see-through geometry",
+      "updated": "2026-12-23T06:40Z"
+    },
+    {
+      "id": "other.list-helper-threads",
+      "kind": "hypothesis",
+      "status": "out",
+      "owner": "runner",
+      "title": "The helper threads for the drawing lists are not a lever while the card is the limit: half the time inside the submitting call is sleep behind the full card (54 to 59 ms a frame for 256 lists in the air), the rest stays on the title's thread",
+      "switch": {
+        "name": "LARP_DEFER_LISTS",
+        "value": "0 stays"
+      },
+      "evidence": [
+        "MFD44",
+        "MFL17",
+        "MFO3"
+      ],
+      "updated": "2026-12-23T06:40Z"
+    },
+    {
+      "id": "other.build-f7-77",
+      "kind": "build",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Runner f7.77 (patches 0001-0162), built and tested in the private repository: vodka-legacy.exe 32,729,088 bytes, SHA-256 28d0c258bf8bf308787d38c9f04acd77448915daa3719a5938466b135f56ed96; 900 tests passed, f7.76's 29 new tests among them (its own build had skipped them). It is f7.76 plus two log lines: the people skinning counted, and the timestamps a frame",
+      "evidence": [
+        "MFD39",
+        "MFD40"
+      ],
+      "expect": "With every switch unset it draws what f7.76 draws, with no shader warm-up; two more log lines. Wrong if the first start translates programs",
+      "updated": "2026-12-23T06:40Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
