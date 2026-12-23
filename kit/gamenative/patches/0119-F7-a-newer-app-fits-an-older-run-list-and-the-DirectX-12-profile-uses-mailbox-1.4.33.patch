@@ -1,0 +1,137 @@
+From 2dc8dfba35012b5e134e9711278888ae3f180aa8 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 01:59:38 +0000
+Subject: [PATCH] F7: a newer app fits an older run list, and the DirectX 12
+ profile uses mailbox (1.4.33)
+
+The run switcher (patch 0117) marked "App: wants 1.4.32" with a cross on any newer app, though each F7 build carries every patch of the one before. The app's own version now fits when it is as new or newer; the other builds a run names compare as before. JVM test: F7RunsRulesTest.aNewerAppFitsAnOlderListsVersion.
+
+The DirectX 12 profile (patch 0077) wrote the present mode fifo. In fifo GameNative's wrapper hands a picture over before the GPU has finished it, and GTA VI showed pictures from three frames back (22 Dec). It writes mailbox now, GameNative's default; a container keeps the mode it has until the profile is picked again.
+---
+ app/src/main/java/app/gamenative/f7/F7Dx12.kt | 13 ++++++------
+ .../java/app/gamenative/f7/F7RunsRules.kt     | 20 +++++++++++++++++++
+ .../ui/component/dialog/F7RunProfile.kt       |  6 +++++-
+ .../java/app/gamenative/f7/F7RunsRulesTest.kt | 12 +++++++++++
+ 4 files changed, 44 insertions(+), 7 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Dx12.kt b/app/src/main/java/app/gamenative/f7/F7Dx12.kt
+index 9f8e386..6369e27 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Dx12.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Dx12.kt
+@@ -20,8 +20,9 @@ import kotlinx.coroutines.withContext
+  * own setting (Edit container › Graphics › VKD3D Feature Level, default 12_1), which reaches the game
+  * as VKD3D_FEATURE_LEVEL. They are independent: 6_6 goes with 12_1 or 12_0 alike. One more item sets
+  * what a DirectX 12 game on this phone was asked to run with: shader model 6_6, feature level 12_1,
+- * Max Device Memory 4096 MB, present mode fifo and a 30 cap. Nothing here is for GTA V, whose level
+- * is fixed by its own defaults (F7Defaults).
++ * Max Device Memory 4096 MB, present mode mailbox and a 30 cap. Nothing here is for GTA V, whose level
++ * is fixed by its own defaults (F7Defaults). The mode was fifo until 1.4.33 (patch 0119): in fifo the wrapper
++ * hands a picture over before the GPU has finished it, and GTA VI showed pictures from three frames back.
+  */
+ object F7Dx12 {
+     private const val SM = "VKD3D_SHADER_MODEL"
+@@ -57,7 +58,7 @@ object F7Dx12 {
+             val items = arrayOf(
+                 "Shader model…",
+                 "Feature level…",
+-                "DirectX 12 profile: shader model 6_6, feature level 12_1, device memory 4096 MB, fifo, cap 30",
++                "DirectX 12 profile: shader model 6_6, feature level 12_1, device memory 4096 MB, mailbox, cap 30",
+                 "What the next Play gets",
+             )
+             AlertDialog.Builder(activity)
+@@ -131,15 +132,15 @@ object F7Dx12 {
+             put("TU_DEBUG", F7Scope.withFlag(get("TU_DEBUG"), "noconform", true))
+         }
+         val dx = KeyValueSet(data.dxwrapperConfig).apply { put(FL, "12_1") }
+-        val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("maxDeviceMemory", "4096"); put("presentMode", "fifo") }
++        val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("maxDeviceMemory", "4096"); put("presentMode", "mailbox") }
+         container.putExtra("fpsLimiterEnabled", true)
+         container.putExtra("fpsLimiterTarget", 30)
+         ContainerUtils.applyToContainer(context, container, data.copy(
+             envVars = env.toString(), dxwrapperConfig = dx.toString(), graphicsDriverConfig = driver.toString(),
+         ))
+-        F7Trace.step("F7 dx12", "profile: shader model 6_6, feature level 12_1, maxDeviceMemory 4096, presentMode fifo, cap 30")
++        F7Trace.step("F7 dx12", "profile: shader model 6_6, feature level 12_1, maxDeviceMemory 4096, presentMode mailbox, cap 30")
+         val wrapper = data.dxwrapper
+-        return "DirectX 12 profile set: shader model 6_6, feature level 12_1, device memory 4096 MB, fifo, cap 30 (Frame cap… has 40)." +
++        return "DirectX 12 profile set: shader model 6_6, feature level 12_1, device memory 4096 MB, mailbox, cap 30 (Frame cap… has 40)." +
+             (if (!wrapper.equals("vkd3d", true)) " DX Wrapper is $wrapper: a DirectX 12 game needs VKD3D (Edit container › Graphics › DX Wrapper)." else "")
+     }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7RunsRules.kt b/app/src/main/java/app/gamenative/f7/F7RunsRules.kt
+index 598916a..d9599d2 100644
+--- a/app/src/main/java/app/gamenative/f7/F7RunsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7RunsRules.kt
+@@ -202,4 +202,24 @@ object F7RunsRules {
+     /** True when [installed] carries [expected] (case ignored); null when the app cannot read that build. */
+     fun buildMatches(expected: String, installed: String?): Boolean? =
+         installed?.let { expected.isBlank() || it.contains(expected.trim(), ignoreCase = true) }
++
++    /**
++     * As [buildMatches], for this app itself (1.4.33, patch 0119): a newer version fits too, since each F7 build
++     * carries every patch of the one before. Only plain numbers with dots compare; anything else must be contained.
++     */
++    fun appMatches(expected: String, installed: String?): Boolean? {
++        val same = buildMatches(expected, installed) ?: return null
++        if (same) return true
++        val want = numbers(expected) ?: return false
++        val have = numbers(installed.orEmpty()) ?: return false
++        for (i in 0 until maxOf(want.size, have.size)) {
++            val w = want.getOrElse(i) { 0 }
++            val h = have.getOrElse(i) { 0 }
++            if (w != h) return h > w
++        }
++        return true
++    }
++
++    private fun numbers(version: String): List<Int>? =
++        version.trim().split('.').map { it.toIntOrNull() ?: return null }
+ }
+diff --git a/app/src/main/java/app/gamenative/ui/component/dialog/F7RunProfile.kt b/app/src/main/java/app/gamenative/ui/component/dialog/F7RunProfile.kt
+index d3a03ae..42e4e5e 100644
+--- a/app/src/main/java/app/gamenative/ui/component/dialog/F7RunProfile.kt
++++ b/app/src/main/java/app/gamenative/ui/component/dialog/F7RunProfile.kt
+@@ -52,6 +52,9 @@ private fun readRuns(): F7RunsRules.Parsed {
+     }
+ }
+ 
++/** Whether a build the file names is this app, which a newer version fits as well. */
++private fun isThisApp(key: String): Boolean = key.trim().lowercase() in setOf("app", "gamenative", "gamenative f7")
++
+ /** What the app can read of a build the file names; null when it cannot read that one (the runner, for one). */
+ private fun installed(key: String, config: ContainerData): String? {
+     val dx = KeyValueSet(config.dxwrapperConfig)
+@@ -170,7 +173,8 @@ fun F7RunProfileRow(state: ContainerConfigState) {
+                         Text("Builds", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
+                         run.builds.forEach { (k, want) ->
+                             val have = installed(k, config)
+-                            val mark = when (F7RunsRules.buildMatches(want, have)) {
++                            val fits = if (isThisApp(k)) F7RunsRules.appMatches(want, have) else F7RunsRules.buildMatches(want, have)
++                            val mark = when (fits) {
+                                 true -> "✓"
+                                 false -> "✗"
+                                 null -> "?"
+diff --git a/app/src/test/java/app/gamenative/f7/F7RunsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7RunsRulesTest.kt
+index f015e67..1117c4d 100644
+--- a/app/src/test/java/app/gamenative/f7/F7RunsRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7RunsRulesTest.kt
+@@ -160,4 +160,16 @@ class F7RunsRulesTest {
+         assertEquals(false, F7RunsRules.buildMatches("1.4.32", "1.4.31"))
+         assertNull(F7RunsRules.buildMatches("f7.32", null))
+     }
++
++    @Test
++    fun aNewerAppFitsAnOlderListsVersion() {
++        assertEquals(true, F7RunsRules.appMatches("1.4.32", "1.4.32"))
++        assertEquals(true, F7RunsRules.appMatches("1.4.32", "1.4.33"))
++        assertEquals(true, F7RunsRules.appMatches("1.4.9", "1.4.33"))
++        assertEquals(true, F7RunsRules.appMatches("1.4", "1.4.0"))
++        assertEquals(false, F7RunsRules.appMatches("1.4.33", "1.4.32"))
++        assertEquals(false, F7RunsRules.appMatches("1.5", "1.4.33"))
++        assertEquals(false, F7RunsRules.appMatches("next", "1.4.33"))
++        assertNull(F7RunsRules.appMatches("1.4.32", null))
++    }
+ }
+-- 
+2.43.0
+

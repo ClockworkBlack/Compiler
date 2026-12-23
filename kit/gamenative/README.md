@@ -136,6 +136,36 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Taps a 1 to 3 fps game can see, and the performance HUD back on, version 1.4.33: patches 0118 and 0119 (23 Dec 2026)
+
+**Why.** The owner (23 Dec): after a change, the on-screen pad's buttons are not accepted until the app is closed and opened again; and the performance HUD no longer shows. The fps session wrote 0118, the driver session 0119.
+
+**What changes (0118).**
+- **Taps.** Patch 0059's tap rule keeps each button change for 1.25 game frames + 10 ms, so a slow game that reads the pad once a frame still sees it. The hold topped out at 160 ms, made for GTA V at 12 to 19 fps, and fell to 60 ms under 1 fps; GTA VI's world runs at 1 to 3 fps. It now follows the frame time up to 2 s:
+
+  | Frame rate | Hold |
+  |---|---|
+  | 30 fps (menus) | 51 ms, as before |
+  | 2.25 fps | 565 ms |
+  | 1.2 fps | 1,051 ms |
+  | a fresh reading of 0 fps (a freeze) | 2 s |
+  | no fresh reading (none yet this session, or one over 10 s old) | 160 ms |
+
+  A quick second tap inside the hold joins the first. `f7Test.tapPlain` still turns the rule off.
+- **HUD.** It has one switch, for every game: Quick Menu (the ≡ button) › Performance HUD › Performance HUD, and one tap there hides it for good. 1.4.33 turns it on once, at its first start. Every session's trace gets an `F7 HUD` line saying whether it is on.
+
+**What changes (0119).**
+- The run switcher (0117) counts a newer F7 app as fitting a list that names an older one ("App: wants 1.4.32; here 1.4.33" gets a tick). The other builds a run names compare as before.
+- The DirectX 12 profile (0077) writes the present mode `mailbox`, not `fifo`: in `fifo` GameNative's wrapper hands a picture over before the GPU has finished it, and GTA VI showed pictures from three frames back (22 Dec). A container keeps the mode it has until the profile is picked again.
+
+**What the stored logs say about the cause [F7].** In all 28 stored starts of 19 to 22 Dec that hold both records, the game saw a pressed button in the menus (its own first-press line), in most within a second of the app's first one, in first starts after a change as well. So the pad's link was not dead; the presses that went missing fell in the freeze at the start or in the slow world, where each tap stayed 160 ms or less. That the game reads the pad once a frame is [inferred]. The frame-rate reading the hold uses runs with the HUD off (the same logs: 51 ms holds at 30 fps with no HUD on).
+
+**Not changed:** Select + Start (patch 0114) still reconnects the pad if a start ignores it.
+
+**Checked.** Both apply on 0117's tree (versionCode 62). The 3 tests of `F7TapHoldTest` and the 2 build-version tests of `F7RunsRulesTest` pass here against stand-ins; the build runs both classes in full from now on (the workflow had never listed `F7RunsRulesTest`). Nothing has run on the phone.
+
+**What would prove it:** in the world's first minutes the on-screen buttons act, and the 30 s `F7 input` lines read "each stays" at about 1.25 frame times (500 to 1,100 ms at 1 to 2.5 fps), not 160.
+
 ## A run switcher in Edit container › Environment, version 1.4.32: patch 0117 (19 Dec 2026)
 
 **Why.** Each test run sets 30 or more variables by hand, and a slip (a hash typed wrong, a dump variable left in) costs a run. The owner asked for a switcher inside the app; the private run page can only show the steps.
