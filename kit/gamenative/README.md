@@ -148,6 +148,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Checked.** All 121 patches apply in order on `c1dc119` (versionCode 63). The 15 tests of `F7MathTest` pass here; `F7Run.kt` itself is compiled only by the build. Nothing has run on the phone.
 
+**Built (23 Dec, run 141).** `GameNative-F7-32a804d-app-modern-release.apk` (1.4.34, versionCode 63, `app.gamenative.f7`), 169,929,679 bytes, SHA-256 `90e18a16005c4f801b2db1fb4ab8ba1f194fbd8cc6d18e0ce14ef9f220962b8f`, published as the prerelease `gamenative-f7-1.4.34-32a804d-run141`. The unit tests and the install check next to the official app passed. Checked here: the release's `SHA256SUMS`, the same signing certificate as 1.4.32 (so it updates in place), the `profileable` line, and the new log fields in the app's code. Run 140 failed on a download Maven Central refused (HTTP 429), not on our code. 1.4.33 (run 139) built too, and 1.4.34 holds all of it. Install it over the F7 app; never uninstall first.
+
 ## Taps a 1 to 3 fps game can see, and the performance HUD back on, version 1.4.33: patches 0118 and 0119 (23 Dec 2026)
 
 **Why.** The owner (23 Dec): after a change, the on-screen pad's buttons are not accepted until the app is closed and opened again; and the performance HUD no longer shows. The fps session wrote 0118, the driver session 0119.

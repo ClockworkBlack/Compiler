@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T02:40Z",
+ "updated": "2026-12-23T02:46Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2800,12 +2800,12 @@
    "status": "testing",
    "owner": "driver",
    "title": "F7 app 1.4.34: taps a slow world can see (0118), performance HUD back on (0118), newer app fits an older list (0119), profileable (0120), GPU clock and heat limit in the run log (0121)",
-   "next": "Check the APK of run 141 (run 140 failed on a download refusal of Maven Central) and hand it to the owner with the next run list",
+   "next": "Built and checked (run 141), handed to the owner 23 Dec; the next run shows whether the buttons act in the world and the HUD is back",
    "evidence": [
     "MRD406"
    ],
    "expect": "In the world the on-screen buttons act; the 30 s trace line reads GPU X of Y MHz",
-   "updated": "2026-12-23T02:40Z"
+   "updated": "2026-12-23T02:46Z"
   }
  ]
 }
