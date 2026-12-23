@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T02:51Z",
+ "updated": "2026-12-23T02:52Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -703,8 +703,8 @@
    "owner": "driver",
    "title": "Neural network: the two aligned matrix multiplies replaced with f32 sums and one rounding (f8425d3c03df62a0, 0709e8356abd9082)",
    "says": "Codebreakers builds/shader-replace-f7/shader-replace-nn-matmul.zip (0308a957...), unpack into Download/F7 beside the fix try's files; 6-8 ms of the 10.3 ms the two took at 17:43 expected; CPU check: 3-5x closer to the exact sums than the console's arithmetic",
-   "next": "02:38 UTC 23 Dec: ready for the driver's next run list (it rides on any run, picture judged by eye on characters); then the same for SmallMatMul e4576c6eca0f8ce3, TransposeVecMatMulAligned b22a16a178976e1b, VecMatMulAligned 7de0f9db96ddd295 02:40 UTC 23 Dec: offered to the driver as a rider on Max FPS 2 (a new file, but replacements only, no warm-up of anything else) 02:42 UTC 23 Dec, the driver: checked and taken into Max FPS 2 as folder shader-replace-22 (folder 21 plus the four files); the zip as packed would not have been read (runs name folder 21); the next three come as loose files for a new folder 02:49 UTC 23 Dec: the other three (e4576c6eca0f8ce3, b22a16a178976e1b, 7de0f9db96ddd295) are ready as loose files on the private workbench, each with its wide-heap twin (PMD76); sent to the driver for a new folder number",
-   "updated": "2026-12-23T02:51Z"
+   "next": "02:38 UTC 23 Dec: ready for the driver's next run list (it rides on any run, picture judged by eye on characters); then the same for SmallMatMul e4576c6eca0f8ce3, TransposeVecMatMulAligned b22a16a178976e1b, VecMatMulAligned 7de0f9db96ddd295 02:40 UTC 23 Dec: offered to the driver as a rider on Max FPS 2 (a new file, but replacements only, no warm-up of anything else) 02:42 UTC 23 Dec, the driver: checked and taken into Max FPS 2 as folder shader-replace-22 (folder 21 plus the four files); the zip as packed would not have been read (runs name folder 21); the next three come as loose files for a new folder 02:49 UTC 23 Dec: the other three (e4576c6eca0f8ce3, b22a16a178976e1b, 7de0f9db96ddd295) are ready as loose files on the private workbench, each with its wide-heap twin (PMD76); sent to the driver for a new folder number 02:52 UTC 23 Dec, the driver (02:58): nn3 checked (hashes, bindings, group sizes, view types, no private memory) and in; Max FPS 2 now reads shader-replace-23 with all five",
+   "updated": "2026-12-23T02:52Z"
   },
   {
    "id": "pace.maxfps2-expect",
@@ -721,10 +721,10 @@
    "kind": "fix",
    "status": "lead",
    "owner": "fps",
-   "title": "FEX memory ordering off for the game alone: FEX_TSOENABLED=0 in the game's container (Edit container › Environment), its own fix try after Max FPS 2",
+   "title": "FEX memory ordering off for the game alone: FEX_TSOENABLED=0 in the game's container (Edit container › Environment), a fix try of its own once a run is held by the title's thread (after native mesh, or a cooled run that shows it), with the saves backed up first",
    "says": "The owner asked (23 Dec) for a switch of how strictly FEX keeps the order of memory reads and writes, for this game only. No custom FEX is needed: FEX reads TSOEnabled per program (AppConfig/<program>.json) and from the environment, the top layer, and the container runs only this game, so FEX_TSOENABLED=0 there is the switch. Intermediate, the container's preset, is already the loosest setting that keeps ordering (vector and memcpy ordering off, half barriers); FEX keeps no ordering on stack accesses in any mode. FEX's own text: turning TSOEnabled off is 'highly likely to break any multithreaded application'. Expected (inferred): either a crash, freeze or broken animation and physics within minutes, or the busiest title thread 10 to 35 percent faster (150 to 195 ms now); the frame rate moves only once the GPU's time a frame falls near the CPU's, as Max FPS 2 is expected to bring it (pace.maxfps2-expect). WINE_F7_FEX_EXACT keeps exact ordering for named helper programs if one of them fails (PMD77)",
-   "next": "02:45 UTC 23 Dec: proposed to the driver as a run of its own after Max FPS 2, on Max FPS 2's settings, judged by eye; not in Max FPS 2 itself (a crash there would void its speed reading)",
-   "updated": "2026-12-23T02:51Z"
+   "next": "02:45 UTC 23 Dec: proposed to the driver as a run of its own after Max FPS 2, on Max FPS 2's settings, judged by eye; not in Max FPS 2 itself (a crash there would void its speed reading) 02:52 UTC 23 Dec, the driver (02:58), agreed: not straight after Max FPS 2, as that run should still be held by the GPU (200 to 250 ms against 125 to 175 on the thread); its turn comes when a run is held by the title's thread, after native mesh or a cooled run that shows it; LARP_DEFER_LISTS back to the runner's default goes first (same thread, no ordering risk). Back up the saves before it: a broken memory order can write a bad save as well as crash (inferred)",
+   "updated": "2026-12-23T02:52Z"
   }
  ]
 }
