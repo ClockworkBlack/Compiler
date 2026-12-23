@@ -2852,16 +2852,19 @@
    "owner": "owner",
    "order": 2,
    "title": "Max FPS 2 with the runner's own frame generator at 4x",
-   "next": "Handed to the owner on runner f7.73 with run list 081ba7ac (48 runs). Read: the start line, whether pictures were generated, the real world rate, and the owner's word on the picture. 23 Dec 04:08 UTC: runner f7.75 checked and handed to the owner for this run; same run list (081ba7ac).",
+   "next": "Handed to the owner on runner f7.73 with run list 081ba7ac (48 runs). Read: the start line, whether pictures were generated, the real world rate, and the owner's word on the picture. 23 Dec 04:08 UTC: runner f7.75 checked and handed to the owner for this run; same run list (081ba7ac). 04:57 UTC: the owner is asked to wait for f7.76 (MRD422, MRD423) if the run has not started; a run already done on f7.75 is read all the same.",
    "evidence": [
     "MRD416",
     "MRD417",
     "MRL175",
     "MRO100",
-    "MRD419"
+    "MRD419",
+    "MRD422",
+    "MRD423",
+    "MRL176"
    ],
    "expect": "Up to 17 shown a second, evenly spaced on f7.75 (in bursts on f7.73), buttons at the real rate, smears in fast turns; the real rate 5 to 20 % lower. Wrong if it drops under 3.5 fps or flickers",
-   "updated": "2026-12-23T04:07Z"
+   "updated": "2026-12-23T04:57Z"
   }
  ]
 }
