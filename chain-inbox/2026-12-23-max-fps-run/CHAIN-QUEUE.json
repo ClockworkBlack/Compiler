@@ -6,6 +6,6 @@
   {"file": "chain-inbox/2026-12-23-max-fps-run/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[F7]": 26, "[doc]": 17, "[inferred]": 2, "[other]": 2}, "level": 2, "line": 14, "lines_with_figures": 38, "links": [3, 17], "section": "Data", "sources": 0, "status": "ready", "words": 3564},
   {"file": "chain-inbox/2026-12-23-max-fps-run/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 5}, "level": 2, "line": 57, "lines_with_figures": 16, "links": [3, 5], "section": "Logic", "sources": 0, "status": "ready", "words": 1379},
   {"file": "chain-inbox/2026-12-23-max-fps-run/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 4}, "level": 2, "line": 78, "lines_with_figures": 19, "links": [5, 3], "section": "Open items", "sources": 0, "status": "ready", "words": 1121},
-  {"file": "chain-inbox/2026-12-23-max-fps-run/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 102, "lines_with_figures": 1, "links": [], "section": "Not checked again", "sources": 0, "status": "ready", "words": 72}
+  {"file": "chain-inbox/2026-12-23-max-fps-run/README.md", "file_labels": ["[F7]", "[other]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 102, "lines_with_figures": 1, "links": [], "section": "Not checked again", "sources": 0, "status": "ready", "words": 112}
  ]
 }
