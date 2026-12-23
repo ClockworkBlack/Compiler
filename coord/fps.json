@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T00:40Z",
+ "updated": "2026-12-23T01:42Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -635,11 +635,12 @@
    "evidence": [
     "PMD67",
     "PMD66",
-    "PMD65"
+    "PMD65",
+    "PMD70"
    ],
    "expect": "At thermal status 2 or less, about 340 to 390 ms a world frame (2.6 to 2.9 fps) from the stand-in's cut alone, nearer 320 ms with traffic at 25 %, against speed try 1's 444 ms (2.25 fps); the mesh stand-in's four stages well under 190 ms a frame (about 100 to 135), jobs from argument records about 17,000 to 3,400 a frame and the runner's counted global barriers about half; the picture as fix try 21's, with fewer cars. Wrong if the jobs fall and the stand-in's time by under 30 ms (full waits are cheap here; the programs' own work is next), if compaction rises (one group an item too serial: one-pass back off), or if streaks, missing geometry or colour faults appear (the guard back on first)",
-   "next": "23:30 UTC 22 Dec: sent to the driver session (cc gpu, runner, mods); mods updates the entry. Run from a cool start that passes the start check, never back to back, the cooler on its own ring plate in low mode on wall power, never pre-chilling. Speed try 3 asked of the driver session at the same time: F7pvt2's patches plus 0026 to 0032 with the constants switch at 1 (PMD66 (7)) 23:55 UTC 22 Dec: the driver session agreed it, adding LARP_TRAFFIC_DENSITY=25% (the owner's ask for fewer objects); fps adds LARP_SKIP_SHADOW_MESH=keep=1000000, which leaves out nothing and writes one line splitting the first 40,000 shadow-map draws of the stand-in by texture, slice and viewport (PMD67 (5)). No LARP_DRAW_SCALE (settings.ini sets its three fields); shader folders as speed try 1's. Traffic density and the shadow switch change the identity of the runner's early pipeline list, as crowd density did in speed try 1 with no slow start (PMD67 (4)). The three rebuilt lighting programs go to speed try 3, not here (PMD67 (8)) 00:10 UTC 23 Dec: the runner session (23:40 UTC) adds a condition: one-pass with the vertex guard off is safe only while LARP_MESH_SCOPED_BARRIERS is not 1; speed try 1's lines show scoped_barriers=0, and the entry must not set it 00:15 UTC 23 Dec: it went to the owner about 23:40 UTC without the shadow-split line (mods); the split line moves to speed try 3 as a rider (log line only), asked of the driver",
-   "updated": "2026-12-23T00:15Z"
+   "next": "23:30 UTC 22 Dec: sent to the driver session (cc gpu, runner, mods); mods updates the entry. Run from a cool start that passes the start check, never back to back, the cooler on its own ring plate in low mode on wall power, never pre-chilling. Speed try 3 asked of the driver session at the same time: F7pvt2's patches plus 0026 to 0032 with the constants switch at 1 (PMD66 (7)) 23:55 UTC 22 Dec: the driver session agreed it, adding LARP_TRAFFIC_DENSITY=25% (the owner's ask for fewer objects); fps adds LARP_SKIP_SHADOW_MESH=keep=1000000, which leaves out nothing and writes one line splitting the first 40,000 shadow-map draws of the stand-in by texture, slice and viewport (PMD67 (5)). No LARP_DRAW_SCALE (settings.ini sets its three fields); shader folders as speed try 1's. Traffic density and the shadow switch change the identity of the runner's early pipeline list, as crowd density did in speed try 1 with no slow start (PMD67 (4)). The three rebuilt lighting programs go to speed try 3, not here (PMD67 (8)) 00:10 UTC 23 Dec: the runner session (23:40 UTC) adds a condition: one-pass with the vertex guard off is safe only while LARP_MESH_SCOPED_BARRIERS is not 1; speed try 1's lines show scoped_barriers=0, and the entry must not set it 00:15 UTC 23 Dec: it went to the owner about 23:40 UTC without the shadow-split line (mods); the split line moves to speed try 3 as a rider (log line only), asked of the driver 01:42 UTC 23 Dec: after speed try 2, the owner chose the runner's Max FPS set in place of speed try 3 (speed try 3's base with draw distance, crowd and traffic at 10 % and 11 more settings lines); expected queue time 200 to 250 ms a frame, the world 3.0 to 3.6 fps, with two picture checks first (PMD70)",
+   "updated": "2026-12-23T01:42Z"
   },
   {
    "id": "pace.shadow-far",
@@ -652,8 +653,8 @@
     "PMD69"
    ],
    "expect": "The stand-in's items a frame fall by the far cascades' share, at about 50 µs an item before speed try 2 and about 30 after; near shadows (the first two cascades) unchanged, far ones lose the stand-in's geometry. Wrong if a light's shadow map is tiled like the cascades (its tiles from 2 up lose geometry and light shows through walls): then keep=N above its tiles, or the lever is out",
-   "next": "23:55 UTC 22 Dec: never set in any run. Speed try 2 carries keep=1000000, which leaves out nothing and writes the split; size the cut from that line, then put far (or keep=N) in a later speed try judged by eye on shadows, day and night 00:15 UTC 23 Dec: speed try 2 went out without LARP_SKIP_SHADOW_MESH=keep=1000000; asked of the driver to ride it on speed try 3 (it skips nothing and writes one line; it changes the early pipeline list's identity, a start like speed try 1's, no cold compile) 00:35 UTC 23 Dec: the driver put keep=1000000 in speed try 3 (with f7.72's distance at 15 %); its line sums the first 40,000 stand-in draws, about the first 11 world frames (PMD69 (5)) 00:40 UTC 23 Dec, the driver: speed try 3 is complete and checked (runner f7.72, driver F7spd1 with its pinned ID, so saved pipelines stay valid; every program keeps f7.71's key, no cold start) and goes to the owner now, to run after speed try 2; if try 2's picture is broken the owner stops there and sends it",
-   "updated": "2026-12-23T00:40Z"
+   "next": "23:55 UTC 22 Dec: never set in any run. Speed try 2 carries keep=1000000, which leaves out nothing and writes the split; size the cut from that line, then put far (or keep=N) in a later speed try judged by eye on shadows, day and night 00:15 UTC 23 Dec: speed try 2 went out without LARP_SKIP_SHADOW_MESH=keep=1000000; asked of the driver to ride it on speed try 3 (it skips nothing and writes one line; it changes the early pipeline list's identity, a start like speed try 1's, no cold compile) 00:35 UTC 23 Dec: the driver put keep=1000000 in speed try 3 (with f7.72's distance at 15 %); its line sums the first 40,000 stand-in draws, about the first 11 world frames (PMD69 (5)) 00:40 UTC 23 Dec, the driver: speed try 3 is complete and checked (runner f7.72, driver F7spd1 with its pinned ID, so saved pipelines stay valid; every program keeps f7.71's key, no cold start) and goes to the owner now, to run after speed try 2; if try 2's picture is broken the owner stops there and sends it 01:42 UTC 23 Dec: the shadow split rides on the owner's Max FPS set, which replaces speed try 3 (PMD70)",
+   "updated": "2026-12-23T01:42Z"
   },
   {
    "id": "pace.fsr-back",
