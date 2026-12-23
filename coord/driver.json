@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T02:46Z",
+ "updated": "2026-12-23T02:56Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2782,17 +2782,18 @@
   {
    "id": "speckle.white-ceiling",
    "kind": "hypothesis",
-   "status": "open",
+   "status": "testing",
    "owner": "driver",
-   "title": "A room's ceiling is white in the Max FPS run (the owner, 23 Dec); the other colours are clean",
-   "next": "The owner: flat white, sky, or soft light; the runner: what the 10 % draw distance and the texture scale can do to a ceiling. Then raise the one that does it in the next list",
+   "title": "A room's ceiling is gone at object distance 0.15 (Max FPS, 23 Dec): the white the owner saw is the sky",
+   "next": "Max FPS 2 takes LARP_DRAW_SCALE out, so settings.ini's 0.25 applies again; the owner looks whether the ceiling is back",
    "evidence": [
     "MRD407",
     "MRD408",
-    "MRL170"
+    "MRD409",
+    "MRL171"
    ],
-   "expect": "Light from below the probes: shaded, with detail, other undersides bright too; a missing texture or object: flat or sky, new with Max FPS",
-   "updated": "2026-12-23T02:46Z"
+   "expect": "The ceiling is back at 0.25; if not, the cause is another of Max FPS's settings",
+   "updated": "2026-12-23T02:56Z"
   },
   {
    "id": "pace.app-1434",
