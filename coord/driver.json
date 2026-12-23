@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T01:27Z",
+ "updated": "2026-12-23T01:28Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2758,11 +2758,12 @@
     "MRD401",
     "MRL167",
     "MRD403",
-    "MRD405"
+    "MRD405",
+    "MRO99"
    ],
-   "expect": "Fewer items a frame from the crowd, the cars and the distance, less time an item from the constants; the colours as fix try 21's. Wrong if the frame is no shorter than speed try 1's 366 ms at the same thermal status, if shapes are missing, or if wild colours come back (then a settings line picked an unfixed program)",
+   "expect": "Fewer items a frame from the crowd, the cars and the distance, less time an item from the constants; the colours as fix try 21's. Wrong if the frame is no shorter than speed try 1's 366 ms at the same thermal status, if shapes are missing, or if wild colours come back (then a settings line picked an unfixed program). The fps session expects 200 to 250 ms of GPU queue time and 3.0 to 3.6 fps",
    "next": "01:27 UTC 23 Dec: runner f7.73, driver F7spd1, the run list e2dd3c98 and the nine lines handed to the owner; read the run when it is uploaded, native1 after it",
-   "updated": "2026-12-23T01:27Z"
+   "updated": "2026-12-23T01:28Z"
   },
   {
    "id": "memory.cold-review",
