@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T03:16Z",
+ "updated": "2026-12-23T03:19Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -729,12 +729,12 @@
   {
    "id": "pace.locallight-cap",
    "kind": "fix",
-   "status": "open",
-   "owner": "fps",
+   "status": "ready",
+   "owner": "driver",
    "title": "Local-light fog march (7a071f906f98311b, class 20, and 9c15f00bc28065f6, class 0) with its steps capped at 8, as a replacement",
    "says": "In Max FPS 2 the class-20 march is the heaviest title program, 9.64 ms a frame (272 world frames, 03:07:15 to 03:08:16 of the 03:03 UTC run). Its step count is adaptive, 4 to about 32, unless a frame-constant byte fixes it; a cap at 8 should take about half its cost, 4 to 5 ms, with lamp glow in fog a little noisier, which TAA smooths (inferred)",
-   "next": "03:16 UTC 23 Dec: offered to the driver and runner; built and checked at the desk before it rides on a run",
-   "updated": "2026-12-23T03:16Z"
+   "next": "03:16 UTC 23 Dec: offered to the driver and runner; built and checked at the desk before it rides on a run 03:19 UTC 23 Dec: built and checked at the desk (same interface as the translation, the cap twice in each program, no added registers); loose files on the private workbench, commit 929d0fe7; sent to the driver, who checks it before a run (PMD81)",
+   "updated": "2026-12-23T03:19Z"
   }
  ]
 }
