@@ -975,7 +975,7 @@ Run on the phone (22 Dec, 10:18 UTC, 312 s, no device loss): the start line read
 
 **Saved pipelines.** Stored shaders have another layout, so this driver starts with an empty cache of its own: its first session compiles everything again.
 
-**Published (run 91, 23 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mesh1-run91` (from commit `8af1d4b4`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mesh1.zip`, 2,732,863 bytes, SHA-256 `2cd35464e23686f00ae715b770a6e215cc0978526e825972dcae3ff68ac7d76c` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). **Not for a run: F7mesh2 (patch 0037) takes its place.** It carries 0001–0036 and its own build ID, `3b04726e…`. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mesh1**. Because the ID is new, the app would remove the runner's saved pipelines at the switch to this driver and again at the switch back; `F7_KEEP_PIPELINES=1` in the run entry keeps them, and the runner files each driver's in a folder of its own.
+**Published (run 91, 23 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mesh1-run91` (from commit `8af1d4b4`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mesh1.zip`, 2,732,863 bytes, SHA-256 `2cd35464e23686f00ae715b770a6e215cc0978526e825972dcae3ff68ac7d76c` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). **Not for a run: F7mesh3 (patch 0037) takes its place.** It carries 0001–0036 and its own build ID, `3b04726e…`. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mesh1**. Because the ID is new, the app would remove the runner's saved pipelines at the switch to this driver and again at the switch back; `F7_KEEP_PIPELINES=1` in the run entry keeps them, and the runner files each driver's in a folder of its own.
 
 Later patches must be made on top of it.
 
@@ -991,7 +991,7 @@ Later patches must be made on top of it.
 |---|---|
 | 10 | 48 meshlets of the game's shape, with clip distances and a depth buffer; the last 8 clip themselves away |
 | 11 | The same through shared memory, with barriers |
-| 12 | Meshlets and ordinary draws in turn in one render pass, 72 draws, a third of them behind what is there |
+| 12 | Meshlets and ordinary draws in turn in one render pass, 72 draws, a third of them behind what is there, and two different mesh programs one after the other |
 | 13 | 30 passes of step 12 in one job for the GPU |
 | 14 | 30 passes of the 768 largest meshlets in one job for the GPU |
 
@@ -1003,6 +1003,7 @@ Later patches must be made on top of it.
 - all 4,195 of the game's mesh programs compile on the repaired debug build, with none failing (60 failed before);
 - on Mesa's software driver every step it can run is right, and Vulkan's validation layer has nothing to say. Five faults put in on purpose (no depth test, no clipping, a wrong value through shared memory, a wrong output, a draw in the wrong cell) were each caught by the steps meant for them;
 - on the simulated Adreno 830 all fifteen steps record with Mesa's own checks on; with `TU_F7_MESH=1` the test fails at step 1, as it must there, and nothing is offered;
+- the constants fit: the game's mesh programs need at most 124 of the GPU's 512, its pixel programs at most 240 (from the phone's logs and the desk), so no pair can go over;
 - a mesh program that used to fail comes back whole from the shader cache;
 - with the switch off, a sample of 40 of the game's programs compiles to the same machine code as before.
 

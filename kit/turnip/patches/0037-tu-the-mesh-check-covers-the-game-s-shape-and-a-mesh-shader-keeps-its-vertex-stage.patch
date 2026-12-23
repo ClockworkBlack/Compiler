@@ -23,7 +23,7 @@ patch 0036:
   from its first thread, with a depth buffer;
 - the same through shared memory, with barriers;
 - meshlets and ordinary draws in turn in one render pass, some of them behind
-  others;
+  others, and two different mesh programs one after the other;
 - 30 passes of that, and 30 of the 768 largest meshlets, in one submit each,
   so that other users of the GPU can come in between.
 
@@ -48,10 +48,10 @@ With TU_F7_MESH unset or 0 nothing changes.
  src/freedreno/vulkan/tu_f7_mesh.frag      |  16 ++
  src/freedreno/vulkan/tu_f7_mesh.mesh      |   9 +-
  src/freedreno/vulkan/tu_f7_mesh.vert      |  29 ++++
- src/freedreno/vulkan/tu_f7_mesh_check.h   | 176 +++++++++++++++++-----
+ src/freedreno/vulkan/tu_f7_mesh_check.h   | 178 +++++++++++++++++-----
  src/freedreno/vulkan/tu_f7_mesh_game.mesh |  91 +++++++++++
  src/freedreno/vulkan/tu_shader.cc         |  14 +-
- 11 files changed, 393 insertions(+), 52 deletions(-)
+ 11 files changed, 395 insertions(+), 52 deletions(-)
  create mode 100644 src/freedreno/vulkan/tu_f7_mesh.vert
  create mode 100644 src/freedreno/vulkan/tu_f7_mesh_game.mesh
 
@@ -424,7 +424,7 @@ index 00000000000..1c82db45c08
 +   prim = uvec4(gl_VertexIndex / 3 + 1, cell, behind ? 0x11 : 0xa5, 0);
 +}
 diff --git a/src/freedreno/vulkan/tu_f7_mesh_check.h b/src/freedreno/vulkan/tu_f7_mesh_check.h
-index 567d6aa12b8..b00061a9378 100644
+index 567d6aa12b8..bbd4022bd4d 100644
 --- a/src/freedreno/vulkan/tu_f7_mesh_check.h
 +++ b/src/freedreno/vulkan/tu_f7_mesh_check.h
 @@ -13,6 +13,7 @@
@@ -760,21 +760,23 @@ index 567d6aa12b8..b00061a9378 100644
           d->CmdPushConstants(cmd, o.layout, gfx_stages, 0, sizeof(push), push);
           if (s->kind == F7_DRAW_INDIRECT)
              d->CmdDrawMeshTasksIndirectEXT(cmd, o.buffer, F7_MESH_OFF_ARGS, 1,
-@@ -525,7 +610,23 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+@@ -525,7 +610,25 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
              d->CmdDrawMeshTasksIndirectCountEXT(cmd, o.buffer,
                                                  F7_MESH_OFF_ARGS, o.buffer,
                                                  F7_MESH_OFF_DRAWS, 3, 12);
 -         else
 +         else if (s->kind == F7_DRAW_IN_TURN) {
-+            /* Then one of each kind behind what the other drew. */
++            /* Two mesh programs one after the other, each switch between them
++             * and ordinary draws, and one of each kind behind the other's.
++             */
 +            for (unsigned c = 0; c < s->cells; c += F7_MESH_ROUND) {
 +               static const struct {
 +                  enum f7_mesh_pipe pipe;
 +                  uint32_t base;
 +               } turn[] = {
-+                  { F7_PIPE_PLAIN_DEPTH, 0 }, { F7_PIPE_VERTEX, 1 },
-+                  { F7_PIPE_GAME, 2 }, { F7_PIPE_VERTEX, 3 },
-+                  { F7_PIPE_PLAIN_DEPTH, 0x10001 }, { F7_PIPE_VERTEX, 0x10002 },
++                  { F7_PIPE_PLAIN_DEPTH, 0 }, { F7_PIPE_GAME, 2 },
++                  { F7_PIPE_VERTEX, 1 }, { F7_PIPE_PLAIN_DEPTH, 0x10001 },
++                  { F7_PIPE_VERTEX, 3 }, { F7_PIPE_VERTEX, 0x10002 },
 +               };
 +               for (unsigned t = 0; t < sizeof(turn) / sizeof(turn[0]); t++)
 +                  f7_mesh_cell(cmd, d, o.layout, o.pipes[turn[t].pipe],
@@ -785,7 +787,7 @@ index 567d6aa12b8..b00061a9378 100644
              d->CmdDrawMeshTasksEXT(cmd, s->groups, s->groups ? 1 : 0,
                                     s->groups ? 1 : 0);
           d->CmdEndRendering(cmd);
-@@ -536,6 +637,7 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+@@ -536,6 +639,7 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
  
        to.oldLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
        to.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
@@ -793,7 +795,7 @@ index 567d6aa12b8..b00061a9378 100644
        d->CmdPipelineBarrier2(cmd, &dep);
        VkBufferImageCopy copy = {};
        copy.bufferOffset = F7_MESH_OFF_IMAGE;
-@@ -544,7 +646,7 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
+@@ -544,7 +648,7 @@ f7_mesh_check(VkDevice h, VkQueue queue, uint32_t family,
        copy.imageExtent.width = F7_MESH_W;
        copy.imageExtent.height = F7_MESH_H;
        copy.imageExtent.depth = 1;
@@ -802,7 +804,7 @@ index 567d6aa12b8..b00061a9378 100644
                                o.buffer, 1, &copy);
        full.dstStageMask = VK_PIPELINE_STAGE_2_HOST_BIT;
        full.dstAccessMask = VK_ACCESS_2_HOST_READ_BIT;
-@@ -609,7 +711,7 @@ out:
+@@ -609,7 +713,7 @@ out:
  
     for (unsigned i = 0; i < F7_PIPES; i++)
        d->DestroyPipeline(h, o.pipes[i], NULL);
@@ -811,7 +813,7 @@ index 567d6aa12b8..b00061a9378 100644
        d->DestroyShaderModule(h, o.modules[i], NULL);
     d->DestroyQueryPool(h, o.queries, NULL);
     d->DestroyFence(h, o.fence, NULL);
-@@ -617,10 +719,12 @@ out:
+@@ -617,10 +721,12 @@ out:
     d->DestroyDescriptorPool(h, o.desc_pool, NULL);
     d->DestroyPipelineLayout(h, o.layout, NULL);
     d->DestroyDescriptorSetLayout(h, o.set_layout, NULL);

@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T00:16Z",
+ "updated": "2026-12-23T00:37Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1845,18 +1845,20 @@
    "kind": "build",
    "status": "testing",
    "owner": "driver",
-   "title": "Driver F7mesh1: upstream's mesh shaders (!47485) on our 35 patches, behind TU_F7_MESH, tested by the driver itself before the game sees them (patch 0036)",
+   "title": "Driver F7mesh3: upstream's mesh shaders (!47485) on our 35 patches, behind TU_F7_MESH, tested by the driver itself before the game sees them (patches 0036 and 0037)",
    "evidence": [
     "MRD224",
     "MRD236",
     "MRL129",
     "MRD400",
     "MRL167",
-    "MRO97"
+    "MRO97",
+    "MRD402",
+    "MRL168"
    ],
    "expect": "The start test passes, the runner drops its stand-in, the picture stays whole and a world frame gets a tenth to a fifth shorter. Wrong if the test fails (the log names the step), the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "00:16 UTC 23 Dec: patch 0036 pushed (8af1d4b4), F7mesh1 published and checked (run 91), the gpu session reviews it. Then the run entry on speed try 3's settings with runner f7.73 (it halves the first start) and F7_KEEP_PIPELINES=1; to the owner after speed try 3, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
-   "updated": "2026-12-23T00:16Z"
+   "next": "00:37 UTC 23 Dec: patch 0037 (19b529d2) repairs a fault of upstream's branch that 60 of the title's 4,195 mesh programs met, and gives the start test five more steps after the gpu session's review; the gpu session read it and cleared it; F7mesh3 (one more switch in the test than F7mesh2) is building and replaces both. Then the run entry on speed try 3's settings with runner f7.73; to the owner after speed try 3, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
+   "updated": "2026-12-23T00:37Z"
   },
   {
    "id": "pace.indexed-driver",
@@ -2747,16 +2749,17 @@
   {
    "id": "pace.speed-try-3-driver",
    "kind": "fix",
-   "status": "ready",
+   "status": "testing",
    "owner": "driver",
    "title": "Speed try 3: try 2 plus driver F7spd1 with the constants path and runner f7.72 with the draw distance at 15 %",
    "evidence": [
     "MRD401",
-    "MRL167"
+    "MRL167",
+    "MRD403"
    ],
    "expect": "Fewer items a frame from the distance, less time an item from the constants; the picture as try 2's with objects appearing closer. Wrong if neither number falls, or shapes are missing",
-   "next": "00:16 UTC 23 Dec: driver checked; waits for runner f7.72 (its build is running), the new run list from the run-sheet session, and try 2's result",
-   "updated": "2026-12-23T00:16Z"
+   "next": "00:37 UTC 23 Dec: runner f7.72, driver F7spd1 and the run list checked (MRD403) and handed to the owner, to run after speed try 2",
+   "updated": "2026-12-23T00:37Z"
   },
   {
    "id": "memory.cold-review",
