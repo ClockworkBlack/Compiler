@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T06:28Z",
+ "updated": "2026-12-23T06:31Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -297,7 +297,7 @@
   {
    "id": "pace.spill-form",
    "kind": "fix",
-   "status": "ready",
+   "status": "testing",
    "owner": "runner",
    "title": "Spills: a per-program switch for a one-compare zero test in the exact console multiply, and the plain product for a finite non-zero constant factor (runner draft 0150, private workbench), rebased on f7.55 with no warm-up: only the named programs translate again",
    "switch": {
@@ -309,8 +309,8 @@
     "PMD38"
    ],
    "expect": "Desk (host F7 Turnip): the 16 spilling world programs' private-memory stores 4,174 -> 3,729 (-10.7 %). On the phone: the named programs' card ms fall on a cool A/B with the switch against without, the colour census unchanged; wrong if card ms do not move (then their spills are not what limits them)",
-   "updated": "2026-12-23T06:28Z",
-   "next": "merged by the runner into f7.56 (0114-0117, no warm-up, desk-proven over its saved programs in three arms); set LARP_F7_MUL_FORM to the 11-program list in a session of its own; judge private-memory stores and card times 06:28 UTC 23 Dec: no run has set it yet (Max FPS 2 included). Proposed to the driver for the next speed run. A replacement file bypasses it, so folder 24's two marches were remade with it (locallight-cap-mf: stores 358 to 237 and 319 to 215 at the desk) (PMD84)"
+   "updated": "2026-12-23T06:31Z",
+   "next": "merged by the runner into f7.56 (0114-0117, no warm-up, desk-proven over its saved programs in three arms); set LARP_F7_MUL_FORM to the 11-program list in a session of its own; judge private-memory stores and card times 06:28 UTC 23 Dec: no run has set it yet (Max FPS 2 included). Proposed to the driver for the next speed run. A replacement file bypasses it, so folder 24's two marches were remade with it (locallight-cap-mf: stores 358 to 237 and 319 to 215 at the desk) (PMD84) 06:31 UTC: the driver puts it on native1 and Max FPS 3 for all 11; desk loop-unroll recipes help neither heavy spiller, so this is the whole program-level spill lever for now"
   },
   {
    "id": "pace.fast-maths-check",
@@ -733,8 +733,8 @@
    "owner": "driver",
    "title": "Local-light fog march (7a071f906f98311b, class 20, and 9c15f00bc28065f6, class 0) with its steps capped at 8, as a replacement",
    "says": "In Max FPS 2 the class-20 march is the heaviest title program, 9.64 ms a frame (272 world frames, 03:07:15 to 03:08:16 of the 03:03 UTC run). Its step count is adaptive, 4 to about 32, unless a frame-constant byte fixes it; a cap at 8 should take about half its cost, 4 to 5 ms, with lamp glow in fog a little noisier, which TAA smooths (inferred)",
-   "next": "03:16 UTC 23 Dec: offered to the driver and runner; built and checked at the desk before it rides on a run 03:19 UTC 23 Dec: built and checked at the desk (same interface as the translation, the cap twice in each program, no added registers); loose files on the private workbench, commit 929d0fe7; sent to the driver, who checks it before a run (PMD81) 03:21 UTC 23 Dec, the driver (03:20): rebuilt with its own translator, all four files byte for byte; packed with folder 23's seven as shader-replace-24 (9cdc5406...), riding on native1, not the 4x try; its gain is read from 7a071f906f98311b's card-time line 06:28 UTC: remade with the runner's multiply form (locallight-cap-mf, a third fewer spill stores), offered to the driver to replace folder 24's two files",
-   "updated": "2026-12-23T06:28Z"
+   "next": "03:16 UTC 23 Dec: offered to the driver and runner; built and checked at the desk before it rides on a run 03:19 UTC 23 Dec: built and checked at the desk (same interface as the translation, the cap twice in each program, no added registers); loose files on the private workbench, commit 929d0fe7; sent to the driver, who checks it before a run (PMD81) 03:21 UTC 23 Dec, the driver (03:20): rebuilt with its own translator, all four files byte for byte; packed with folder 23's seven as shader-replace-24 (9cdc5406...), riding on native1, not the 4x try; its gain is read from 7a071f906f98311b's card-time line 06:28 UTC: remade with the runner's multiply form (locallight-cap-mf, a third fewer spill stores), offered to the driver to replace folder 24's two files 06:31 UTC: the driver rebuilt locallight-cap-mf byte for byte; it is in shader-replace-25 in 24's place, with native1",
+   "updated": "2026-12-23T06:31Z"
   }
  ]
 }
