@@ -713,8 +713,8 @@
    "owner": "fps",
    "title": "Expectation for Max FPS 2 (driver's proposal of 02:25 UTC 23 Dec), written before the run",
    "says": "Bare: graphics queue about 200 to 250 ms a frame (283 in Max FPS), the world about 4 to 5 fps, still GPU-bound; the busiest title thread about 125 to 175 ms. With the cooler, from a cool start: about 150 to 210 ms, about 5 to 6.5 fps. Gains by lever (inferred): shadow meshes skipped 25 to 45 ms, FSR Performance 15 to 40, crowds and traffic 10 to 0 percent 5 to 15 (GPU) and 10 to 25 (title thread), list slots 2 to 7, the matrix pack 6 to 8 if it rides; ADPF and game mode about 0 at the heat limit. The cooler: x1.0 to x1.43 on the clocks, as clean cooler gains elsewhere. Max FPS's own expectation (200 to 250) was too hopeful by about 15 percent: these figures are the low side of each lever",
-   "next": "02:40 UTC 23 Dec: recorded before the run; judge against the run's graphics queue a frame, the title thread's ms a frame and the clocks",
-   "updated": "2026-12-23T02:40Z"
+   "next": "02:40 UTC 23 Dec: recorded before the run; judge against the run's graphics queue a frame, the title thread's ms a frame and the clocks 02:51 UTC 23 Dec, the driver (02:42): crowds and traffic at 0 % in (named to the owner at the hand-over); FSR Performance in only if the runner says it costs no slow start; shadows now skip only the far casters (far), so the 25 to 45 ms shadow figure is for all of them and must shrink once the runner gives the split by cascade; FEX_TSOENABLED=0 stays out (pace.fex-tso-off)",
+   "updated": "2026-12-23T02:51Z"
   },
   {
    "id": "pace.fex-tso-off",
