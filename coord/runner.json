@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T04:45Z",
+  "updated": "2026-12-23T04:50Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -509,8 +509,8 @@
         "MFO4"
       ],
       "expect": "The seed's key equals the phone's key line and the first native start translates nothing. Wrong if the keys differ: then the runner ignores the seed and the start warms up",
-      "next": "The driver session compares the seed's key with the key line of the first f7.75 run on the phone, then the owner runs the native entry with the seed folder set",
-      "updated": "2026-12-23T04:45Z"
+      "next": "The seed is on a private prerelease for the driver session. It compares the seed's key with the key line of the first f7.75 run on the phone, then the owner runs the native entry with the seed folder set",
+      "updated": "2026-12-23T04:50Z"
     },
     {
       "id": "gpu.native-mesh-first-run",
@@ -680,19 +680,20 @@
       "kind": "fix",
       "status": "ready",
       "owner": "owner",
-      "title": "FSR's lowest step: the runner draws 432x240 for a 1280x720 picture at one third scale (640x368 today; 544x304 at 0.42). No build needed, no shader-cache key reads it",
+      "title": "A lower FSR step: the runner draws 544x304 for a 1280x720 picture at scale 0.42 and 432x240 at one third (640x368 today). No build needed, no shader-cache key reads it",
       "switch": {
         "name": "LARP_UPSCALER_SCALE",
-        "value": "ultra performance (one third), or 0.42 for a middle step",
+        "value": "0.42 first; ultra performance (one third) only after it",
         "build": "any"
       },
       "evidence": [
         "MFD29",
+        "MFD33",
         "MFL12",
         "MFO15"
       ],
-      "expect": "Up to about 50 ms less card time a frame of 216, by an unclean comparison of the two Max FPS runs; the picture gets soft and shimmers on fine detail. Wrong if the card's time a frame does not fall",
-      "updated": "2026-12-23T04:45Z"
+      "expect": "10 to 14 ms less card time a frame of 216 at 0.42, 20 to 28 ms at one third (the fps session, from the second run's card time by program); the picture gets softer and thin things shimmer. Wrong if the card's time a frame does not fall",
+      "updated": "2026-12-23T04:50Z"
     },
     {
       "id": "other.reverb-off",
