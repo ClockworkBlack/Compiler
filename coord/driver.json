@@ -1857,11 +1857,13 @@
     "MRL168",
     "MRD404",
     "MRD405",
-    "MRD418"
+    "MRD418",
+    "MRD420",
+    "MRD421"
    ],
    "expect": "The start test passes, the runner drops its stand-in, the picture stays whole and a world frame gets a tenth to a fifth shorter. Wrong if the test fails (the log names the step), the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "shader-replace-24 (MRD418) rides along in place of 23. 01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (Max FPS plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after the Max FPS result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
-   "updated": "2026-12-23T03:20Z"
+   "next": "shader-replace-24 (MRD418) rides along in place of 23. 01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (Max FPS plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after the Max FPS result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141 Moves to runner f7.75 with the by-size shadow rule and shader-replace-24 (next list e0593bd9, checked: only native1 and fg4x's build line differ); the seed made with f7.75 is to be added when it is ready.",
+   "updated": "2026-12-23T04:07Z"
   },
   {
    "id": "pace.indexed-driver",
@@ -2850,15 +2852,16 @@
    "owner": "owner",
    "order": 2,
    "title": "Max FPS 2 with the runner's own frame generator at 4x",
-   "next": "Handed to the owner on runner f7.73 with run list 081ba7ac (48 runs). Read: the start line, whether pictures were generated, the real world rate, and the owner's word on the picture",
+   "next": "Handed to the owner on runner f7.73 with run list 081ba7ac (48 runs). Read: the start line, whether pictures were generated, the real world rate, and the owner's word on the picture. 23 Dec 04:08 UTC: runner f7.75 checked and handed to the owner for this run; same run list (081ba7ac).",
    "evidence": [
     "MRD416",
     "MRD417",
     "MRL175",
-    "MRO100"
+    "MRO100",
+    "MRD419"
    ],
-   "expect": "Up to 17 shown a second in uneven bursts, buttons at the real rate, smears in fast turns; the real rate 5 to 20 % lower. Wrong if it drops under 3.5 fps or flickers",
-   "updated": "2026-12-23T03:16Z"
+   "expect": "Up to 17 shown a second, evenly spaced on f7.75 (in bursts on f7.73), buttons at the real rate, smears in fast turns; the real rate 5 to 20 % lower. Wrong if it drops under 3.5 fps or flickers",
+   "updated": "2026-12-23T04:07Z"
   }
  ]
 }
