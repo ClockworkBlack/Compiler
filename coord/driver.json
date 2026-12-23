@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T01:28Z",
+ "updated": "2026-12-23T02:36Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2778,6 +2778,33 @@
    "expect": "Nothing in the code stands in the way of one run on the phone",
    "next": "00:16 UTC 23 Dec: the memory try goes to the owner alone, on the best entry by then",
    "updated": "2026-12-23T00:16Z"
+  },
+  {
+   "id": "speckle.white-ceiling",
+   "kind": "hypothesis",
+   "status": "open",
+   "owner": "driver",
+   "title": "A room's ceiling is white in the Max FPS run (the owner, 23 Dec); the other colours are clean",
+   "next": "The runner: does the run's upload show it, and can the 10 % draw distance or the texture scale do it; the gpu session: does its edit for light from below the probes cover it",
+   "evidence": [
+    "MRD407",
+    "MRL170"
+   ],
+   "expect": "Light from below the probes: shaded, with detail, other undersides bright too; a missing texture or object: flat or sky, new with Max FPS",
+   "updated": "2026-12-23T02:36Z"
+  },
+  {
+   "id": "pace.app-1434",
+   "kind": "build",
+   "status": "testing",
+   "owner": "driver",
+   "title": "F7 app 1.4.34: taps a slow world can see (0118), performance HUD back on (0118), newer app fits an older list (0119), profileable (0120), GPU clock and heat limit in the run log (0121)",
+   "next": "Check the APK of run 140 and hand it to the owner with the next run list",
+   "evidence": [
+    "MRD406"
+   ],
+   "expect": "In the world the on-screen buttons act; the 30 s trace line reads GPU X of Y MHz",
+   "updated": "2026-12-23T02:36Z"
   }
  ]
 }
