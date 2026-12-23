@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T02:52Z",
+ "updated": "2026-12-23T02:56Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -659,7 +659,7 @@
   {
    "id": "pace.fsr-back",
    "kind": "fix",
-   "status": "lead",
+   "status": "ready",
    "owner": "driver",
    "title": "FSR back on: take LARP_UPSCALER=off out of the entry (put in on 18 Dec for the dots test, which FSR failed to explain), so settings.ini's FSR Performance renders 640x360 in place of the title's own 853x480",
    "evidence": [
@@ -667,8 +667,8 @@
     "PMD67"
    ],
    "expect": "About 15 to 40 ms off a 320 to 390 ms world frame at the same heat, net of FSR's own passes (about 1.5 ms, 2 to 6 at worst; the gpu session's prices), a softer picture. Wrong if the GPU's frame shortens by under 15 ms (pixels then matter as little as on 17 Dec, MRL25), or if FSR's surfaces (depth by atomic maximum, lock and luma) show faults: the kind of view f7.71 changed, never yet run with FSR",
-   "next": "23:55 UTC 22 Dec: needs the runner session's word on its start cost at f7.71 (on 18 Dec's runner the variable changed the early pipeline list's identity and cost two cold starts) and the owner's on the softer picture; after speed tries 2 and 3 00:10 UTC 23 Dec: the runner session's word (23:52 UTC): the variable re-keys no program on f7.71, but changes the early pipeline list's identity; FSR makes its own pipelines at its first frame and each change of size; the guard pass is made once; FSR-path title programs not drawn since 18 Dec may be translated at first use, with stutter; try it first in a run that is not a speed measurement. Asked of the owner (22 Dec, 23:58 UTC): FSR Performance back on in a later try, accepting a softer picture and possibly one slow first start; no answer yet (PMD68 (4))",
-   "updated": "2026-12-23T00:10Z"
+   "next": "23:55 UTC 22 Dec: needs the runner session's word on its start cost at f7.71 (on 18 Dec's runner the variable changed the early pipeline list's identity and cost two cold starts) and the owner's on the softer picture; after speed tries 2 and 3 00:10 UTC 23 Dec: the runner session's word (23:52 UTC): the variable re-keys no program on f7.71, but changes the early pipeline list's identity; FSR makes its own pipelines at its first frame and each change of size; the guard pass is made once; FSR-path title programs not drawn since 18 Dec may be translated at first use, with stutter; try it first in a run that is not a speed measurement. Asked of the owner (22 Dec, 23:58 UTC): FSR Performance back on in a later try, accepting a softer picture and possibly one slow first start; no answer yet (PMD68 (4)) 02:56 UTC 23 Dec: the owner answered (02:56 UTC): \"Yes turn FSR Performance back on\", accepting the softer picture and a slower first start; sent to the driver and mods at once, for Max FPS 2. If it costs a warm-up, the run's first minutes are no speed reading",
+   "updated": "2026-12-23T02:56Z"
   },
   {
    "id": "pace.app-taps",
