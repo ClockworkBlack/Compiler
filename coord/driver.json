@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T03:14Z",
+ "updated": "2026-12-23T03:16Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2833,14 +2833,31 @@
    "status": "open",
    "owner": "runner",
    "title": "The runner's own frame generator at up to 6x, spaced evenly at 3 to 5 real fps (the owner's request of 23 Dec)",
-   "next": "Asked of the runner session: allow five generated pictures, offer 5x and 6x, follow title frames of up to 400 ms; then one entry, Max FPS 2 plus 6x, from the run-sheet session",
+   "next": "The owner settled for 4x (23 Dec): asked of the runner is now only the even spacing for title frames of up to 400 ms; 5x and 6x are dropped. ",
    "evidence": [
     "MRD417",
     "MRL175",
     "MRO100"
    ],
    "expect": "18 to 24 shown a second from about 4 real; buttons still answer at the real rate. Wrong if the real rate falls under 3.5 fps or the picture flickers",
-   "updated": "2026-12-23T03:14Z"
+   "updated": "2026-12-23T03:16Z"
+  },
+  {
+   "id": "pace.run-fg4x",
+   "kind": "run",
+   "status": "testing",
+   "owner": "owner",
+   "order": 2,
+   "title": "Max FPS 2 with the runner's own frame generator at 4x",
+   "next": "Handed to the owner on runner f7.73 with run list 081ba7ac (48 runs). Read: the start line, whether pictures were generated, the real world rate, and the owner's word on the picture",
+   "evidence": [
+    "MRD416",
+    "MRD417",
+    "MRL175",
+    "MRO100"
+   ],
+   "expect": "Up to 17 shown a second in uneven bursts, buttons at the real rate, smears in fast turns; the real rate 5 to 20 % lower. Wrong if it drops under 3.5 fps or flickers",
+   "updated": "2026-12-23T03:16Z"
   }
  ]
 }
