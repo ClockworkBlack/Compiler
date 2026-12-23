@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T02:20Z",
+ "updated": "2026-12-23T02:38Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -695,6 +695,16 @@
    "expect": "About 18 to 25 ms a frame less GPU time; characters show no hair and no hair shadows, and the coloured hair dots go with the hair. Wrong if hair stays frozen or garbage shows around heads (then the buffer's clear sits in a skipped pipeline and the list is out)",
    "updated": "2026-12-23T02:20Z",
    "next": "02:22 UTC 23 Dec: the list sent to the runner (cc driver) in answer to its ask; the owner's call whether bald characters are acceptable for speed 02:20 UTC 23 Dec, the owner: bald is not acceptable. Out. Hair stays; what is left for its cost keeps the hair visible: the strand builder skipping zero-weight bones (same picture), at most thinner hair (half the rendered strands from the same guides) by the owner's eye, never time-slicing the simulation (hair lags the head)"
+  },
+  {
+   "id": "pace.nn-matmul",
+   "kind": "fix",
+   "status": "ready",
+   "owner": "driver",
+   "title": "Neural network: the two aligned matrix multiplies replaced with f32 sums and one rounding (f8425d3c03df62a0, 0709e8356abd9082)",
+   "says": "Codebreakers builds/shader-replace-f7/shader-replace-nn-matmul.zip (0308a957...), unpack into Download/F7 beside the fix try's files; 6-8 ms of the 10.3 ms the two took at 17:43 expected; CPU check: 3-5x closer to the exact sums than the console's arithmetic",
+   "next": "02:38 UTC 23 Dec: ready for the driver's next run list (it rides on any run, picture judged by eye on characters); then the same for SmallMatMul e4576c6eca0f8ce3, TransposeVecMatMulAligned b22a16a178976e1b, VecMatMulAligned 7de0f9db96ddd295",
+   "updated": "2026-12-23T02:38Z"
   }
  ]
 }
