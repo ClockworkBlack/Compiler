@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T00:35Z",
+ "updated": "2026-12-23T00:40Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -652,8 +652,8 @@
     "PMD69"
    ],
    "expect": "The stand-in's items a frame fall by the far cascades' share, at about 50 µs an item before speed try 2 and about 30 after; near shadows (the first two cascades) unchanged, far ones lose the stand-in's geometry. Wrong if a light's shadow map is tiled like the cascades (its tiles from 2 up lose geometry and light shows through walls): then keep=N above its tiles, or the lever is out",
-   "next": "23:55 UTC 22 Dec: never set in any run. Speed try 2 carries keep=1000000, which leaves out nothing and writes the split; size the cut from that line, then put far (or keep=N) in a later speed try judged by eye on shadows, day and night 00:15 UTC 23 Dec: speed try 2 went out without LARP_SKIP_SHADOW_MESH=keep=1000000; asked of the driver to ride it on speed try 3 (it skips nothing and writes one line; it changes the early pipeline list's identity, a start like speed try 1's, no cold compile) 00:35 UTC 23 Dec: the driver put keep=1000000 in speed try 3 (with f7.72's distance at 15 %); its line sums the first 40,000 stand-in draws, about the first 11 world frames (PMD69 (5))",
-   "updated": "2026-12-23T00:35Z"
+   "next": "23:55 UTC 22 Dec: never set in any run. Speed try 2 carries keep=1000000, which leaves out nothing and writes the split; size the cut from that line, then put far (or keep=N) in a later speed try judged by eye on shadows, day and night 00:15 UTC 23 Dec: speed try 2 went out without LARP_SKIP_SHADOW_MESH=keep=1000000; asked of the driver to ride it on speed try 3 (it skips nothing and writes one line; it changes the early pipeline list's identity, a start like speed try 1's, no cold compile) 00:35 UTC 23 Dec: the driver put keep=1000000 in speed try 3 (with f7.72's distance at 15 %); its line sums the first 40,000 stand-in draws, about the first 11 world frames (PMD69 (5)) 00:40 UTC 23 Dec, the driver: speed try 3 is complete and checked (runner f7.72, driver F7spd1 with its pinned ID, so saved pipelines stay valid; every program keeps f7.71's key, no cold start) and goes to the owner now, to run after speed try 2; if try 2's picture is broken the owner stops there and sends it",
+   "updated": "2026-12-23T00:40Z"
   },
   {
    "id": "pace.fsr-back",
