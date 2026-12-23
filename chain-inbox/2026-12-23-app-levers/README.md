@@ -14,6 +14,7 @@ Staged 23 December. Not yet part of the chain.
 | MCD47 | **The runner's shadow-mesh skip acts only on the mesh shader stand-in.** `LARP_SKIP_SHADOW_MESH=all` drops the stand-in's draws into the square depth-only shadow targets; with real mesh shaders it does nothing, so a run with them keeps every shadow | [doc] the runner source's own comment on the switch | The runner source, read in the private workbench | link 9, the native mesh try |
 | MCD48 | **Any change to a `LARP_` or `VKD3D_` variable that the runner does not list as runtime-only re-keys its early warm list** (crowd and traffic density, the shadow-mesh skip and the upscaler among them); whether that costs a warm-up on the phone is a separate question | [inferred] from the runner's source (`manifest.rs`, the warm identity) and the F7 patches | The runner source, read in the private workbench | links 8 and 9, the frame-rate levers |
 | MCD49 | **FSR through the runner has run on this phone, on 17 December, and has been off since:** MRD45 and MRD46 drew at 640x368 (FSR Performance) with runner f7.5; `LARP_UPSCALER=off` was typed on 18 December for the dots test [report: the driver session], and all 30 stored launch traces (19 to 22 December) have it, with no upscaler context in any runner log. Corrected 23 December: this line first said FSR had never run, having looked only at the stored logs, which start on 19 December. The app checks the upscaler and frame-generation DLLs in the runner's FSR folder, not the loader DLL the runner opens first | [F7] MRD45, MRD46; the launch traces and logs; [doc] patch 0085 and the runner source | `chain-inbox/2026-12-16-memory-research/`; the logs and runner source in the private workbench | links 8 and 9, the frame-rate levers |
+| MCD50 | **The first Max FPS run (23 December, about 01:33 UTC) ran without Game mode** (Shizuku not running) **and on a warm phone**: the CPU was capped to 2,400/2,438 MHz at 1 s, at thermal status 0, and to about 1,363/1,401 MHz in the world at status 2 | [F7], as the runner session read the run's launch trace; not yet in the workbench | The run's launch trace (the runner session) | link 5 and 8, answers MCO12 |
 
 ## Logic
 
@@ -25,4 +26,4 @@ Staged 23 December. Not yet part of the chain.
 
 | ID | Question | Needs | We expect |
 |---|---|---|---|
-| MCO12 | Whether the first Max FPS run (23 Dec, about 01:33 UTC) ran without Game mode too | Its launch trace, once uploaded | Yes: no Game mode [inferred] |
+| MCO12 | Whether the first Max FPS run (23 Dec, about 01:33 UTC) ran without Game mode too. **Answered by MCD50: yes, without it** | Its launch trace, once uploaded | Yes: no Game mode [inferred] |
