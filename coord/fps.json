@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T02:12Z",
+ "updated": "2026-12-23T02:20Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -686,15 +686,15 @@
   {
    "id": "pace.hair-off",
    "kind": "fix",
-   "status": "ready",
+   "status": "out",
    "owner": "runner",
    "title": "Hair off: one all-or-none LARP_SKIP_PIPELINES list of the strand-hair draws, strand building and strand simulation (29 programs), keeping the hair visibility buffer's per-frame clear",
    "evidence": [
     "PMD72"
    ],
    "expect": "About 18 to 25 ms a frame less GPU time; characters show no hair and no hair shadows, and the coloured hair dots go with the hair. Wrong if hair stays frozen or garbage shows around heads (then the buffer's clear sits in a skipped pipeline and the list is out)",
-   "updated": "2026-12-23T02:22Z",
-   "next": "02:22 UTC 23 Dec: the list sent to the runner (cc driver) in answer to its ask; the owner's call whether bald characters are acceptable for speed"
+   "updated": "2026-12-23T02:20Z",
+   "next": "02:22 UTC 23 Dec: the list sent to the runner (cc driver) in answer to its ask; the owner's call whether bald characters are acceptable for speed 02:20 UTC 23 Dec, the owner: bald is not acceptable. Out. Hair stays; what is left for its cost keeps the hair visible: the strand builder skipping zero-weight bones (same picture), at most thinner hair (half the rendered strands from the same guides) by the owner's eye, never time-slicing the simulation (hair lags the head)"
   }
  ]
 }
