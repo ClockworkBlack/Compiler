@@ -8399,15 +8399,24 @@
    "notes": []
   },
   {
+   "id": "MCD48",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
    "id": "MCL17",
-   "where": "chain-inbox/2026-12-23-app-levers/README.md:20",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:21",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "MCO12",
-   "where": "chain-inbox/2026-12-23-app-levers/README.md:26",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:27",
    "ok": true,
    "problems": [],
    "notes": []
