@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T02:25Z",
+ "updated": "2026-12-23T02:31Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2782,18 +2782,17 @@
   {
    "id": "speckle.white-ceiling",
    "kind": "hypothesis",
-   "status": "testing",
+   "status": "lead",
    "owner": "driver",
-   "title": "A room's ceiling is gone at object distance 0.15 (Max FPS, 23 Dec): the white the owner saw is the sky",
-   "next": "Max FPS 2 takes LARP_DRAW_SCALE out, so settings.ini's 0.25 applies again; the owner looks whether the ceiling is back",
+   "title": "A room's ceiling was missing at first in the Max FPS run and there on a second try (the owner, 23 Dec); most likely a model not loaded yet",
+   "next": "Nothing of its own: watch for it in the next runs; the owner says which entry the second try ran",
    "evidence": [
-    "MRD407",
-    "MRD408",
     "MRD409",
-    "MRL171"
+    "MRD410",
+    "MRL172"
    ],
-   "expect": "The ceiling is back at 0.25; if not, the cause is another of Max FPS's settings",
-   "updated": "2026-12-23T02:25Z"
+   "expect": "Rare, and gone after a moment; if it comes back often, the streaming budget or the cold-memory try",
+   "updated": "2026-12-23T02:31Z"
   },
   {
    "id": "pace.app-1434",
