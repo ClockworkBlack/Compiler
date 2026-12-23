@@ -974,4 +974,6 @@ Run on the phone (22 Dec, 10:18 UTC, 312 s, no device loss): the start line read
 
 **Saved pipelines.** Stored shaders have another layout, so this driver starts with an empty cache of its own: its first session compiles everything again.
 
+**Published (run 91, 23 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mesh1-run91` (from commit `8af1d4b4`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mesh1.zip`, 2,732,863 bytes, SHA-256 `2cd35464e23686f00ae715b770a6e215cc0978526e825972dcae3ff68ac7d76c` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). It carries 0001–0036 and its own build ID, `3b04726e…`. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mesh1**. Because the ID is new, the app would remove the runner's saved pipelines at the switch to this driver and again at the switch back; `F7_KEEP_PIPELINES=1` in the run entry keeps them, and the runner files each driver's in a folder of its own.
+
 It must stay the last patch, or later ones must be made on top of it.

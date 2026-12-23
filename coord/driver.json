@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T00:25Z",
+ "updated": "2026-12-23T00:16Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1855,8 +1855,8 @@
     "MRO97"
    ],
    "expect": "The start test passes, the runner drops its stand-in, the picture stays whole and a world frame gets a tenth to a fifth shorter. Wrong if the test fails (the log names the step), the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "00:25 UTC 23 Dec: patch 0036 pushed (8af1d4b4), build run 91 going, the gpu session reviews it. Then the run entry on speed try 3's settings with runner f7.72; to the owner after speed try 3, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
-   "updated": "2026-12-23T00:25Z"
+   "next": "00:16 UTC 23 Dec: patch 0036 pushed (8af1d4b4), F7mesh1 published and checked (run 91), the gpu session reviews it. Then the run entry on speed try 3's settings with runner f7.73 (it halves the first start) and F7_KEEP_PIPELINES=1; to the owner after speed try 3, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
+   "updated": "2026-12-23T00:16Z"
   },
   {
    "id": "pace.indexed-driver",
@@ -2755,8 +2755,8 @@
     "MRL167"
    ],
    "expect": "Fewer items a frame from the distance, less time an item from the constants; the picture as try 2's with objects appearing closer. Wrong if neither number falls, or shapes are missing",
-   "next": "00:25 UTC 23 Dec: driver checked; waits for runner f7.72 (its build is running), the new run list from the run-sheet session, and try 2's result",
-   "updated": "2026-12-23T00:25Z"
+   "next": "00:16 UTC 23 Dec: driver checked; waits for runner f7.72 (its build is running), the new run list from the run-sheet session, and try 2's result",
+   "updated": "2026-12-23T00:16Z"
   },
   {
    "id": "memory.cold-review",
@@ -2769,8 +2769,8 @@
     "MRO98"
    ],
    "expect": "Nothing in the code stands in the way of one run on the phone",
-   "next": "00:25 UTC 23 Dec: the memory try goes to the owner alone, on the best entry by then",
-   "updated": "2026-12-23T00:25Z"
+   "next": "00:16 UTC 23 Dec: the memory try goes to the owner alone, on the best entry by then",
+   "updated": "2026-12-23T00:16Z"
   }
  ]
 }
