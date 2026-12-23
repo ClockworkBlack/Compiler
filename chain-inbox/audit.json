@@ -8333,6 +8333,70 @@
    ]
   },
   {
+   "id": "MCD40",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCD41",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:8",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O17.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "MCD42",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.13, L5.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "MCD43",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCD44",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time"
+   ]
+  },
+  {
+   "id": "MCD45",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.12: compare before folding in"
+   ]
+  },
+  {
+   "id": "MCL17",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCO12",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "MCD38",
    "where": "chain-inbox/2026-12-23-mesh-switches/README.md:7",
    "ok": true,
@@ -13980,6 +14044,11 @@
   },
   "chain-inbox/2026-12-22-runner-source": {
    "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-23-app-levers": {
+   "ready": 2,
    "needs a label": 0,
    "nothing to fold in": 0
   },
