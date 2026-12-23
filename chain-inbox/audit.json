@@ -8431,15 +8431,24 @@
    "notes": []
   },
   {
+   "id": "MCD52",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time"
+   ]
+  },
+  {
    "id": "MCL17",
-   "where": "chain-inbox/2026-12-23-app-levers/README.md:24",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:25",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "MCO12",
-   "where": "chain-inbox/2026-12-23-app-levers/README.md:30",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:31",
    "ok": true,
    "problems": [],
    "notes": []
