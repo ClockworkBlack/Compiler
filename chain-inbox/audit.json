@@ -8383,15 +8383,29 @@
    ]
   },
   {
+   "id": "MCD46",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MCD47",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "MCL17",
-   "where": "chain-inbox/2026-12-23-app-levers/README.md:18",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:20",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "MCO12",
-   "where": "chain-inbox/2026-12-23-app-levers/README.md:24",
+   "where": "chain-inbox/2026-12-23-app-levers/README.md:26",
    "ok": true,
    "problems": [],
    "notes": []
