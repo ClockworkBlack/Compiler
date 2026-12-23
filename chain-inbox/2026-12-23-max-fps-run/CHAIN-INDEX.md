@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 23 Dec: the Max FPS runs on runner f7.73, where a frame's time goes, and runners f7.74 and f7.75
-- **Labels used:** [F7] [other] [doc] [inferred]
+- **Labels used:** [F7] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

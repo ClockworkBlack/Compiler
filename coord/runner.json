@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T06:40Z",
+  "updated": "2026-12-23T07:18Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -578,11 +578,12 @@
         "MFL8",
         "MFL19",
         "MFO8",
-        "MFO20"
+        "MFO20",
+        "MFD54"
       ],
       "expect": "Less processor time on the refused thread, textures arrive no later. Wrong if textures load visibly later or the frame time rises",
-      "next": "The refusals-by-thread line of the first f7.75-or-later run names the thread; if one thread holds most of them, the pace goes into the next entry (the switch audit's first pick for heat)",
-      "updated": "2026-12-23T06:40Z"
+      "next": "The refusals-by-thread line of the 4x run on f7.76 names the thread; by the driver session's word the pace goes into an entry only if that thread is not one of the frame's own",
+      "updated": "2026-12-23T07:18Z"
     },
     {
       "id": "gpu.fg-spacing",
@@ -785,10 +786,13 @@
         "MFD42",
         "MFD43",
         "MFL18",
-        "MFL19"
+        "MFL19",
+        "MFD51",
+        "MFD52",
+        "MFD54"
       ],
-      "next": "The driver session picks which come off, one per run; the list went to the driver, mods and fps sessions on 23 Dec",
-      "updated": "2026-12-23T06:40Z"
+      "next": "The driver session folded the safe picks into planned runs (23 Dec): the upscaler's probe and the wait test off in Max FPS 3, sharing back on in the memory run, the pace decided from the 4x run's log",
+      "updated": "2026-12-23T07:18Z"
     },
     {
       "id": "memory.target-pool-share",
@@ -805,11 +809,14 @@
         "MRD69",
         "MRD70",
         "MRL44",
-        "MFO22"
+        "MFO22",
+        "MFD52",
+        "MFD54",
+        "MFL20"
       ],
       "expect": "About 480 MB less on the card, the same picture. Wrong if a kind of target shows another's content: then that format alone gets memory of its own",
-      "next": "A run of its own with the picture watched; every colour fix since 17 Dec was confirmed with sharing off",
-      "updated": "2026-12-23T06:40Z"
+      "next": "Planned inside the memory run (the driver session, 23 Dec): the entry leaves the switch out, so the pool shares by itself. Read the minute line's three shared-layout figures first; if a kind of target shows another's content, the discard clear is the first follow-up, memory of its own for that one format the second",
+      "updated": "2026-12-23T07:18Z"
     },
     {
       "id": "memory.owned-copies-grid",
@@ -837,11 +844,12 @@
       "title": "Turnip's coarse depth test (LRZ) has never been on with this title on the project's own drivers: the entries still carry the app's forced switch that turns it off",
       "evidence": [
         "MFD46",
-        "MFO21"
+        "MFO21",
+        "MFD54"
       ],
       "expect": "Not known for the picture; if clean, less card time in every depth-tested pass",
-      "next": "The driver session's call: one run with the app's switch on, the picture watched for missing or see-through geometry",
-      "updated": "2026-12-23T06:40Z"
+      "next": "The driver session's call, after the native-mesh run is settled: one run with the app's switch on, the picture watched for missing or see-through geometry",
+      "updated": "2026-12-23T07:18Z"
     },
     {
       "id": "other.list-helper-threads",
@@ -865,13 +873,65 @@
       "kind": "build",
       "status": "ready",
       "owner": "owner",
-      "title": "Runner f7.77 (patches 0001-0162), built and tested in the private repository: vodka-legacy.exe 32,729,088 bytes, SHA-256 28d0c258bf8bf308787d38c9f04acd77448915daa3719a5938466b135f56ed96; 900 tests passed, f7.76's 29 new tests among them (its own build had skipped them). It is f7.76 plus two log lines: the people skinning counted, and the timestamps a frame",
+      "title": "Runner f7.77 (patches 0001-0162), built and tested in the private repository: vodka-legacy.exe 32,729,088 bytes, SHA-256 28d0c258bf8bf308787d38c9f04acd77448915daa3719a5938466b135f56ed96; 900 tests passed, f7.76's 29 new tests among them (its own build had skipped them). It is f7.76 plus two log lines: the people skinning counted, and the timestamps a frame. Proved on the build machine to equal f7.76 by name and by content on all 360 sampled shader entries of both hosts",
       "evidence": [
         "MFD39",
-        "MFD40"
+        "MFD40",
+        "MFD49"
       ],
       "expect": "With every switch unset it draws what f7.76 draws, with no shader warm-up; two more log lines. Wrong if the first start translates programs",
-      "updated": "2026-12-23T06:40Z"
+      "updated": "2026-12-23T07:18Z"
+    },
+    {
+      "id": "other.key-proof",
+      "kind": "rule",
+      "status": "done",
+      "owner": "runner",
+      "title": "Every runner build proves before its release that it brings no shader warm-up: its program translates a sample of 254 saved programs with the phone's variables under both hosts, and each entry's name and content must equal the last proven build's. A moved name or a changed translation holds the release back",
+      "evidence": [
+        "MFD48",
+        "MFD49",
+        "MFD51",
+        "MFL21",
+        "MFO24"
+      ],
+      "expect": "A build that would cost the phone a warm-up, or whose change the phone's cache would hide, is stopped in the build. Wrong if the phone's own key line differs from the proof's",
+      "next": "The phone's key line and settings word in the native-mesh entry's first start; a change of a key variable in a run entry is priced with the same job before the owner runs it",
+      "updated": "2026-12-23T07:18Z"
+    },
+    {
+      "id": "other.mul-form-cost",
+      "kind": "learn",
+      "status": "confirmed",
+      "owner": "runner",
+      "title": "The multiply-form list of the native-mesh entry and Max FPS 3 re-keys its eleven compute programs and nothing else: eleven translations at first use, the same cache key, and the published seed still fits",
+      "evidence": [
+        "MFD50",
+        "MFL21"
+      ],
+      "expect": "About eleven programs translated in the entry's first start, no warm-up. Wrong if the first start translates hundreds",
+      "updated": "2026-12-23T07:18Z"
+    },
+    {
+      "id": "memory.discard-clear-doubt",
+      "kind": "hypothesis",
+      "status": "open",
+      "owner": "owner",
+      "title": "The 17 Dec verdict that the discard clear finds nothing to clear in this title was most likely reached with sharing off, where the clear cannot act on any texture",
+      "switch": {
+        "name": "LARP_F7_ALIAS_CLEAR",
+        "value": "1, with sharing on"
+      },
+      "evidence": [
+        "MFD53",
+        "MFL20",
+        "MRL63",
+        "MRD96",
+        "MRD88"
+      ],
+      "expect": "With sharing on the clear has targets to act on; whether the title takes any that way is not known. Wrong if the clear's count stays zero in a run with sharing on",
+      "next": "Only after the memory run with sharing back on, and only if a kind of target then shows another's content",
+      "updated": "2026-12-23T07:18Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
