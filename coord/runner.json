@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T03:55Z",
+  "updated": "2026-12-23T04:10Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -501,7 +501,7 @@
       "kind": "build",
       "status": "testing",
       "owner": "runner",
-      "title": "A seed for the driver's own mesh shaders: the 5,190 translations the first start would make, made on a build machine as the phone's host and copied in by the runner (f7.74 and later); the job runs in the private repository",
+      "title": "A seed for the driver's own mesh shaders: the 5,682 translations a native start would make (every saved mesh program and the pixel programs that read barycentrics), made on a build machine as the phone's host and copied in by the runner (f7.74 and later); the first job run made them in 17 minutes, a second with f7.75's program adds the quad-mask variants",
       "evidence": [
         "MFD13",
         "MFD14",
@@ -509,8 +509,8 @@
         "MFO4"
       ],
       "expect": "The seed's key equals the phone's key line and the first native start translates nothing. Wrong if the keys differ: then the runner ignores the seed and the start warms up",
-      "next": "Read the job's key line and counts; the driver session compares them with the phone's line",
-      "updated": "2026-12-23T03:55Z"
+      "next": "The driver session compares the seed's key with the key line of the first f7.75 run on the phone",
+      "updated": "2026-12-23T04:10Z"
     },
     {
       "id": "gpu.native-mesh-first-run",
@@ -661,6 +661,19 @@
         "MFL11"
       ],
       "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "other.build-f7-75",
+      "kind": "build",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Runner f7.75 (patches 0001-0154), built and tested in the private repository and handed to the driver session: vodka-legacy.exe 32,652,800 bytes, SHA-256 400ddb98cd1bebb5f242fdfcf56cd674c7f307981f3ab004d103c1e4005ed50b; 858 tests passed. It holds f7.74 (which got no release) and the six patches of 23 Dec",
+      "evidence": [
+        "MFD11",
+        "MFD23"
+      ],
+      "expect": "With every switch unset it draws what f7.73 draws, with no shader warm-up; with frame generation on, the pictures are spaced over the frame. Wrong if the first start translates programs or the colours change",
+      "updated": "2026-12-23T04:10Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
