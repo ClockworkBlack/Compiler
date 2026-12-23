@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T09:20Z",
+  "updated": "2026-12-23T09:17Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -232,7 +232,7 @@
         "MFO28"
       ],
       "next": "The driver session's call (asked 23 Dec 09:15 UTC): one speed run on runner f7.79 with the three phases; the third phase's picture against the second's",
-      "updated": "2026-12-23T09:20Z",
+      "updated": "2026-12-23T09:13Z",
       "expect": "A small to moderate fall of the stand-in's draw part (21 ms a frame in the second Max FPS run) in the phase with cull, no triangle missing. Wrong if shapes lose triangles at the picture's edges or close to the camera, or if the compaction's time rises by more than the draws' falls"
     },
     {
@@ -1024,9 +1024,9 @@
         "MFL25",
         "MFO27"
       ],
-      "expect": "The compaction's card time falls clearly in the phases with batch, by half or more if the price is the job; the picture and the mesh items a frame stay the same. Wrong if it does not fall, or if the start check fails on the phone's card (then the switch is off by itself and its line says why)",
+      "expect": "The compaction's card time falls by 3 to 5 ms a frame of 25 in the phases with batch (the jobs' fixed price, sized by the one-thread preparation jobs of the same log: at most 1.8 millionths of a second a job); a fall well beyond that means the card runs a job's groups side by side. The picture and the mesh items a frame stay the same. Wrong if it does not fall at all, or if the start check fails on the phone's card (then the switch is off by itself and its line says why)",
       "next": "Runner f7.79's build (the private repository's tenth run; Microsoft's compiler on both programs is a test in it); then the driver session's call. Moot once the driver's own mesh shaders work",
-      "updated": "2026-12-23T09:20Z"
+      "updated": "2026-12-23T09:17Z"
     },
     {
       "id": "other.hair-line",
@@ -1045,7 +1045,7 @@
       ],
       "expect": "Not known: 12 to 38 solver calls a frame fit both readings. The most calls of one program for one asset in a frame says which",
       "next": "Any run on runner f7.79 in a place with people; the fps session reads the line and decides on a time-step lever",
-      "updated": "2026-12-23T09:20Z"
+      "updated": "2026-12-23T09:13Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"

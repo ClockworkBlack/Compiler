@@ -3,6 +3,12 @@
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
 
+## Stale statements fixed on 23 December 2026 (runner f7.79's batch lever)
+
+| File | Said | Now |
+|---|---|---|
+| `chain-inbox/2026-12-23-max-fps-run/README.md`, MFL25, MFO27 and the result bullet; `coord/runner.json`, gpu.mesh-batch (commit 8ce3671b, 23 Dec); this session's first note to the other sessions | Most of a compaction job's 8 millionths of a second is the fixed price of starting a job, so eight items a job should cut the compaction's 25 ms a frame by half or more | The same log's preparation jobs (one thread each, about 2,590 a frame in 4.7 ms) put a job's fixed price at 1.8 millionths of a second at most, so the sure saving is 3 to 5 ms a frame; more only if the card runs a job's groups side by side, which nothing has measured (staged MFD60, MFL25, MFO27; corrected the same hour, the other sessions told) |
+
 ## Stale statements fixed on 21 December 2026 (runner f7.55)
 
 | File | Said | Now |
