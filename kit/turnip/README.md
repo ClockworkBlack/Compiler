@@ -1007,4 +1007,6 @@ Later patches must be made on top of it.
 - a mesh program that used to fail comes back whole from the shader cache;
 - with the switch off, a sample of 40 of the game's programs compiles to the same machine code as before.
 
+**Published (run 96, 23 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mesh3-run96` (from commit `cae3d5b7`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mesh3.zip`, 2,740,186 bytes, SHA-256 `8ab46a499c2b8e9420857c631c582c46867b199640a8051e42ec88aa03a5dc15` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). It carries 0001–0037 and its own build ID, `ac1da7d0…`. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mesh3**. F7mesh1 (run 91) has the fault above and F7mesh2 (run 95) an earlier order of step 12: neither is for a run.
+
 It must stay the last patch, or later ones must be made on top of it.
