@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T03:00Z",
+ "updated": "2026-12-23T03:14Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2800,30 +2800,47 @@
    "status": "testing",
    "owner": "driver",
    "title": "F7 app 1.4.34: taps a slow world can see (0118), performance HUD back on (0118), newer app fits an older list (0119), profileable (0120), GPU clock and heat limit in the run log (0121)",
-   "next": "Built and checked (run 141), handed to the owner 23 Dec; the next run shows whether the buttons act in the world and the HUD is back",
+   "next": "The GPU clock is in the run log (MRD416). Still open: whether the buttons acted and the display is back, the owner's to say. Built and checked (run 141), handed to the owner 23 Dec; the next run shows whether the buttons act in the world and the HUD is back",
    "evidence": [
-    "MRD406"
+    "MRD406",
+    "MRD416"
    ],
    "expect": "In the world the on-screen buttons act; the 30 s trace line reads GPU X of Y MHz",
-   "updated": "2026-12-23T02:46Z"
+   "updated": "2026-12-23T03:14Z"
   },
   {
    "id": "pace.maxfps2-run",
    "kind": "run",
-   "status": "testing",
+   "status": "done",
    "owner": "owner",
    "order": 1,
    "title": "Max FPS 2: every lever on, with FSR at Performance",
-   "next": "Handed to the owner 2026-12-23T03:00Z with the run list, shader-replace-23 and app 1.4.34, on runner f7.73 and Turnip F7spd1. Read: world fps against the expectation written before the run, the clocks, the five replaced matrix programs (jitter, frozen poses, missing people), whether FSR answered, buttons and the display on 1.4.34",
+   "next": "Read: 4.35 fps median in the world, 216 ms of GPU queue time a frame, GPU at 660 of 1,200 MHz by heat. Next to the owner: the native mesh try, and 6x once a runner carries it. Handed to the owner 2026-12-23T03:00Z with the run list, shader-replace-23 and app 1.4.34, on runner f7.73 and Turnip F7spd1. Read: world fps against the expectation written before the run, the clocks, the five replaced matrix programs (jitter, frozen poses, missing people), whether FSR answered, buttons and the display on 1.4.34",
    "evidence": [
     "MRD413",
     "MRD414",
     "MRD415",
     "MRL173",
-    "MRL174"
+    "MRL174",
+    "MRD416"
    ],
    "expect": "4 to 6.5 fps in the world by the fps session's expectation; the first minutes do not count if FSR makes its programs",
-   "updated": "2026-12-23T03:00Z"
+   "updated": "2026-12-23T03:14Z"
+  },
+  {
+   "id": "pace.framegen-6x",
+   "kind": "build",
+   "status": "open",
+   "owner": "runner",
+   "title": "The runner's own frame generator at up to 6x, spaced evenly at 3 to 5 real fps (the owner's request of 23 Dec)",
+   "next": "Asked of the runner session: allow five generated pictures, offer 5x and 6x, follow title frames of up to 400 ms; then one entry, Max FPS 2 plus 6x, from the run-sheet session",
+   "evidence": [
+    "MRD417",
+    "MRL175",
+    "MRO100"
+   ],
+   "expect": "18 to 24 shown a second from about 4 real; buttons still answer at the real rate. Wrong if the real rate falls under 3.5 fps or the picture flickers",
+   "updated": "2026-12-23T03:14Z"
   }
  ]
 }
