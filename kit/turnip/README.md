@@ -37,6 +37,7 @@
 | `patches/0034-tu-the-A830-s-doubled-private-memory-for-the-graphic.patch` | Mesa `src/freedreno/vulkan` (`tu_shader.cc`, `tu_device.h`): the Adreno 830's **doubled private memory** (a hardware bug's cure upstream gives compute only) for vertex and pixel programs too, `TU_F7_PVTMEM_X2=0` for the stock size; and a `pvtmem use` line that says how far the threads really reach into it. **Not run on the phone** (below) |
 | `patches/0035-tu-program-marks-in-the-command-stream-for-a-device-loss.patch` | Mesa `src/freedreno/vulkan`: marks in the command stream that **name the programs running when the GPU is lost** (`TU_F7_MARKS=0` leaves them out). Its section is below |
 | `patches/0036-tu-upstream-s-mesh-shaders-behind-TU_F7_MESH-with-a-start-up-check.patch` | Mesa's compiler and `src/freedreno`: upstream's **mesh shaders drawn by the GPU itself** (merge request !47485, Connor Abbott, not merged yet), behind the switch `TU_F7_MESH` (off by default) and a **test at the start** of the session. It takes the recipe's community emulation out. **Not run on the phone** (below) |
+| `patches/0037-tu-the-mesh-check-covers-the-game-s-shape-and-a-mesh-shader-keeps-its-vertex-stage.patch` | Mesa's `src/freedreno/vulkan`: **repairs a fault of upstream's mesh-shader branch** that 60 of the game's 4,195 mesh programs met (a wrong program bound as the vertex stage), and five more steps for the start-up test, in the shape of the game's own meshlets. Needs 0036; nothing changes with `TU_F7_MESH` off. **Not run on the phone** (below) |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and, when the build was started by hand, to `refs/builds/f7-turnip` (a push build writes neither). The zip is never committed |
 
@@ -974,6 +975,33 @@ Run on the phone (22 Dec, 10:18 UTC, 312 s, no device loss): the start line read
 
 **Saved pipelines.** Stored shaders have another layout, so this driver starts with an empty cache of its own: its first session compiles everything again.
 
-**Published (run 91, 23 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mesh1-run91` (from commit `8af1d4b4`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mesh1.zip`, 2,732,863 bytes, SHA-256 `2cd35464e23686f00ae715b770a6e215cc0978526e825972dcae3ff68ac7d76c` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). It carries 0001–0036 and its own build ID, `3b04726e…`. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mesh1**. Because the ID is new, the app would remove the runner's saved pipelines at the switch to this driver and again at the switch back; `F7_KEEP_PIPELINES=1` in the run entry keeps them, and the runner files each driver's in a folder of its own.
+**Published (run 91, 23 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mesh1-run91` (from commit `8af1d4b4`), zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mesh1.zip`, 2,732,863 bytes, SHA-256 `2cd35464e23686f00ae715b770a6e215cc0978526e825972dcae3ff68ac7d76c` (downloaded; `sha256sum -c` passes and GitHub's own digest agrees). **Not for a run: F7mesh2 (patch 0037) takes its place.** It carries 0001–0036 and its own build ID, `3b04726e…`. Driver Manager name **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mesh1**. Because the ID is new, the app would remove the runner's saved pipelines at the switch to this driver and again at the switch back; `F7_KEEP_PIPELINES=1` in the run entry keeps them, and the runner files each driver's in a folder of its own.
+
+Later patches must be made on top of it.
+
+## Patch 0037: the test covers the game's own shape, and a fault of upstream's branch repaired (23 Dec, not yet run on the phone)
+
+**The fault.** Mesa keeps a mesh program's small helper vertex program and, for other kinds of program, a second version with fewer constants in one and the same place. A mesh program with many constants got that second version all the same, and it overwrote the helper: the GPU would then have been told to run the mesh program as a vertex program. A debug build stops there; the release build that goes on the phone would have gone on with wrong state: missing or torn shapes, or a hung GPU. **60 of the game's 4,195 mesh programs do this** [doc, host]. Mesh programs never need the second version, so they no longer get one. The fault is in upstream's branch as well (tip `fcf6304dc90`, read 23 Dec); nobody has been told yet, which is the owner's call.
+
+**How it was found.** All of the game's mesh programs were translated for a driver with mesh shaders and compiled by a debug build for the simulated Adreno 830, each with a pixel program that reads everything it writes. The programs stay in the private workbench. They have one shape: 128 threads, up to 128 vertices and 128 triangles, nothing written per triangle, no task program.
+
+**Five more steps for the test** (the GPU session's review of 0036 asked for most of this):
+
+| Step | What it draws |
+|---|---|
+| 10 | 48 meshlets of the game's shape, with clip distances and a depth buffer; the last 8 clip themselves away |
+| 11 | The same through shared memory, with barriers |
+| 12 | Meshlets and ordinary draws in turn in one render pass, 72 draws, a third of them behind what is there |
+| 13 | 30 passes of step 12 in one job for the GPU |
+| 14 | 30 passes of the 768 largest meshlets in one job for the GPU |
+
+**Also:** without a session folder (`F7_SESSION_DIR`) nothing is tested and mesh shaders are not offered; the other start-up tests skip the test's own device; and with mesh shaders on, `turnip-memory.log` says once a minute how many mesh draws were recorded, of how many groups, and for how many draws the indirect calls allow (each of those takes its place in the command stream whether it is drawn or not).
+
+**Checked on the desk** [doc, host]:
+- the 60 programs that failed compile now;
+- on Mesa's software driver every step it can run is right, and Vulkan's validation layer has nothing to say. Five faults put in on purpose (no depth test, no clipping, a wrong value through shared memory, a wrong output, a draw in the wrong cell) were each caught by the steps meant for them;
+- on the simulated Adreno 830 all fifteen steps record with Mesa's own checks on; with `TU_F7_MESH=1` the test fails at step 1, as it must there, and nothing is offered;
+- a mesh program that used to fail comes back whole from the shader cache;
+- with the switch off, a sample of 40 of the game's programs compiles to the same machine code as before.
 
 It must stay the last patch, or later ones must be made on top of it.
