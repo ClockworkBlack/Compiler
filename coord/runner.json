@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-18T00:26Z",
+  "updated": "2026-12-23T03:55Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -79,24 +79,26 @@
     {
       "id": "speckle.spatial-filter-clear",
       "kind": "hypothesis",
-      "status": "lead",
+      "status": "out",
       "owner": "runner",
       "title": "LumeGX's clear behind the spatial filter",
       "evidence": [
         "MRD93"
       ],
-      "updated": "2026-12-17T23:10Z"
+      "updated": "2026-12-23T03:55Z",
+      "note": "The colour fault ended with fix try 21 (runner f7.71, patch 0138), confirmed by the owner on the phone on 22 Dec; this was not pursued further."
     },
     {
       "id": "speckle.reflection-nan-guard",
       "kind": "hypothesis",
-      "status": "lead",
+      "status": "out",
       "owner": "runner",
       "title": "Old Wolf's NaN-and-magenta guard on the reflections' temporal resolve output",
       "evidence": [
         "MRD93"
       ],
-      "updated": "2026-12-17T23:10Z"
+      "updated": "2026-12-23T03:55Z",
+      "note": "The colour fault ended with fix try 21 (runner f7.71, patch 0138), confirmed by the owner on the phone on 22 Dec; this was not pursued further."
     },
     {
       "id": "speckle.rt-miss-scale",
@@ -195,7 +197,7 @@
     {
       "id": "gpu.mesh-compact",
       "kind": "fix",
-      "status": "ready",
+      "status": "done",
       "owner": "owner",
       "title": "The runner's own mesh compaction: three compute passes, then ExecuteIndirect; takes the place of LARP_MESH_EMU_COMPACT=1",
       "switch": {
@@ -204,12 +206,12 @@
         "build": "f7.8+"
       },
       "evidence": [
-        "MRD91",
-        "WLD152"
+        "MFD6"
       ],
       "next": "gpu.run-compact",
-      "updated": "2026-12-17T23:12Z",
-      "expect": "mesh emulation's share of the graphics queue (50 to 95 ms a frame at 22:15) falls; wrong if it does not or draws go missing"
+      "updated": "2026-12-23T03:55Z",
+      "expect": "mesh emulation's share of the graphics queue (50 to 95 ms a frame at 22:15) falls; wrong if it does not or draws go missing",
+      "result": "In every runner since; in the Max FPS run of 23 Dec it took 34.6 ms of card time a frame in the heaviest minute, of 124.5 ms for the whole stand-in."
     },
     {
       "id": "gpu.mesh-cull",
@@ -287,13 +289,14 @@
     {
       "id": "speckle.discard-clear-uav",
       "kind": "hypothesis",
-      "status": "lead",
+      "status": "out",
       "owner": "runner",
       "title": "LumeGX's wider discard clear (value 2: UAV, typeless and UAV-only pooled textures discarded); not built: value 1 found no typed render target to clear, so the title's discards, if any, are of other kinds",
       "evidence": [
         "MRD96"
       ],
-      "updated": "2026-12-17T23:31Z"
+      "updated": "2026-12-23T03:55Z",
+      "note": "The colour fault ended with fix try 21 (runner f7.71, patch 0138), confirmed by the owner on the phone on 22 Dec; this was not pursued further."
     },
     {
       "id": "other.build-f7-14",
@@ -310,19 +313,19 @@
     {
       "id": "other.build-f7-15",
       "kind": "build",
-      "status": "ready",
+      "status": "done",
       "owner": "owner",
       "title": "Runner f7.15 (patches 0001-0042): vodka-legacy.exe 30,086,144 bytes, SHA-256 d9e07178bee74d84e6c68826c28a28c918d079b5296f52c1b390393b4180144b, prerelease f7-runner-vodka-legacy-0.8.5-f7.15-run60; 0041 a written cut for named programs and the signature on the program-info line; 0042 named programs' views read back from the card; both off unless their variable is set; sent 18 Dec about 00:28 UTC",
       "evidence": [
         "WLD155"
       ],
       "next": "speckle.vt-views",
-      "updated": "2026-12-18T00:26Z"
+      "updated": "2026-12-23T03:55Z"
     },
     {
       "id": "speckle.vt-views",
       "kind": "learn",
-      "status": "open",
+      "status": "out",
       "owner": "runner",
       "title": "The generators' counters and sizes as the card holds them, read back after their dispatches; the two virtual-table programs' signature named on their line",
       "switch": {
@@ -335,7 +338,8 @@
         "WLD155"
       ],
       "expect": "The generators' UAVs show a counter or a size that grows from frame to frame or reads bytes (2 KiB steps); the two programs' line reads signature [2: 0x0 0x0 0x0]. Wrong if every counter is small (then the generators' translation)",
-      "updated": "2026-12-18T00:26Z"
+      "updated": "2026-12-23T03:55Z",
+      "note": "The colour fault ended with fix try 21 (runner f7.71, patch 0138), confirmed by the owner on the phone on 22 Dec; this was not pursued further."
     },
     {
       "id": "speckle.vt-cut-build",
@@ -426,41 +430,43 @@
     {
       "id": "speckle.colour-census",
       "kind": "build",
-      "status": "ready",
+      "status": "done",
       "owner": "runner",
       "title": "f7.19 colour census: counts NaN, Inf, negative, over-65504 and over-1000 texels at the reflections' miss, spatial filter and temporal resolve, the local exposure grid, name-matched post effects and the composite's float inputs, and names the first point in a frame with any. Count only, warm start kept",
       "evidence": [
         "WLD160"
       ],
       "expect": "If a point before the composite shows bad texels, the dots start at the first such point and a fix goes there. All zero everywhere: the dots are finite wrong values (a value fault), or the census's barriers hide a race. Wrong if the dots show while the census is on and every row counts zero AND a run with it off looks the same (then the census cannot help and a pass bisect is next)",
-      "updated": "2026-12-18T18:10Z",
+      "updated": "2026-12-23T03:55Z",
       "switch": {
         "name": "LARP_F7_COLOUR_CENSUS",
         "value": "1 (LARP_F7_COLOUR_CENSUS_AT=<name part> for one more point)",
         "build": "f7.19"
-      }
+      },
+      "note": "The colour fault ended with fix try 21 (runner f7.71, patch 0138), confirmed by the owner on the phone on 22 Dec; this was not pursued further."
     },
     {
       "id": "speckle.view-format",
       "kind": "hypothesis",
-      "status": "ready",
+      "status": "confirmed",
       "owner": "runner",
       "title": "The translation declares typed buffer access as float while the bound view is R32_UINT: the Adreno converts instead of handing over the raw bits (allocator counts read as 0x38000000+(c<<13)). f7.20: LARP_F7_VIEW_MISMATCH=1 logs each mismatched fixed table place; LARP_F7_UINT_PLACES=ALLOC-A:1+8,ALLOC-B:1+8,ALLOC-C:1+8 declares those places uint (cold once)",
       "evidence": [
-        "WLD161"
+        "MFD9"
       ],
       "expect": "The allocator's record x reads (c+31)>>5, a small number under the 2,048 cap, and the word after the count reads c; the mismatch log names how many other places (colour passes included) declare float on an integer view. The dots may or may not clear: the allocators size mesh work, so a fix there changes the picture only if the wrong sizes cause it. Wrong if the allocator's x stays 0x1C00000+... with the places listed (the declaration is not what the driver reads)",
-      "updated": "2026-12-18T19:05Z",
+      "updated": "2026-12-23T03:55Z",
       "switch": {
         "name": "LARP_F7_UINT_PLACES",
         "value": "ALLOC-A:1+8,ALLOC-B:1+8,ALLOC-C:1+8",
         "build": "f7.20"
-      }
+      },
+      "result": "The fault was of this kind. Fix try 21 (runner f7.71, patch 0138: the same view-class marks for the runner's own single and staged slots) ended the colour blotches on the phone, the owner's word of 22 Dec. Patch 0138 stays in every later runner."
     },
     {
       "id": "gpu.bind-va",
       "kind": "build",
-      "status": "ready",
+      "status": "done",
       "owner": "runner",
       "title": "f7.21: LARP_F7_BIND_VA=1 logs the host GPU address, size, first element, count, stride and format of each buffer the named programs bind, the indirect arguments' and counts' addresses, and the last 32 at a device loss; named programs' .cdxil saved from created-shaders.bin on a warm start",
       "evidence": [
@@ -468,12 +474,193 @@
         "WLD164"
       ],
       "expect": "A fault address in Turnip F7fault1's report lies inside a logged buffer range, naming the buffer; or no fault recurs and the lines only record the allocators' count and record addresses. Wrong if the logged addresses never match a fault address in the same run (then the logged address is not the one the GPU used)",
-      "updated": "2026-12-18T21:40Z",
+      "updated": "2026-12-23T03:55Z",
       "switch": {
         "name": "LARP_F7_BIND_VA",
         "value": "1",
         "build": "f7.21"
       }
+    },
+    {
+      "id": "gpu.heat-wall",
+      "kind": "rule",
+      "status": "confirmed",
+      "owner": "owner",
+      "title": "Heat is the largest wall for the frame rate: in Max FPS 2 the card stood at 660 of 1,200 MHz, at its heat limit, with the cooler on (the driver session's reading); the processors sat near 1.4 GHz in the run before",
+      "evidence": [
+        "MFD3",
+        "MFD16",
+        "MFD17",
+        "MFL1"
+      ],
+      "expect": "Every lever that takes processor or card work away also buys clock. Wrong if a run at the top clock (a cool start that holds) is not clearly faster",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "gpu.native-mesh-seed",
+      "kind": "build",
+      "status": "testing",
+      "owner": "runner",
+      "title": "A seed for the driver's own mesh shaders: the 5,190 translations the first start would make, made on a build machine as the phone's host and copied in by the runner (f7.74 and later); the job runs in the private repository",
+      "evidence": [
+        "MFD13",
+        "MFD14",
+        "MFL3",
+        "MFO4"
+      ],
+      "expect": "The seed's key equals the phone's key line and the first native start translates nothing. Wrong if the keys differ: then the runner ignores the seed and the start warms up",
+      "next": "Read the job's key line and counts; the driver session compares them with the phone's line",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "gpu.native-mesh-first-run",
+      "kind": "learn",
+      "status": "open",
+      "owner": "owner",
+      "title": "What the first run with the driver's own mesh shaders costs in driver compiles: the seed spares the translations, not the driver's compile of each mesh pipeline at its first use",
+      "evidence": [
+        "MFD26",
+        "MFL10",
+        "MFO14"
+      ],
+      "expect": "Late objects and stalls in each area's first visit in the first run, about 8 to 23 minutes of compile time in all; none in the second run. Wrong if the first run is smooth, or the second still compiles",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "memory.texture-room",
+      "kind": "learn",
+      "status": "open",
+      "owner": "owner",
+      "title": "Who is refused the resource maps (about 78,000 a second in the Max FPS run) and what it costs, and why the decoded-texture store does not grow: two new lines a minute in f7.75",
+      "evidence": [
+        "MFD18",
+        "MFD19",
+        "MFL8",
+        "MFO8",
+        "MFO9"
+      ],
+      "expect": "One of the two busiest title threads is the refused one, with a visible share of its time; the store serves most requests already. Wrong if the refusals cost next to nothing",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "memory.nearest-band",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Sharper textures near the camera: the streaming pressure limited for the nearest distance band, so it keeps one level more while the far bands pay",
+      "switch": {
+        "name": "LARP_F7_PRESSURE_MOST",
+        "value": "2,3,3,3",
+        "build": "f7.75"
+      },
+      "evidence": [
+        "MFD18",
+        "MFL7",
+        "MFO10"
+      ],
+      "expect": "Near textures one level sharper, more refusals for far ones, no crash. Wrong if nothing changes (then the nearest band is rarely chosen: the texture-bands line says) or memory runs out",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "memory.refusal-pace",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "A brake on the refusal storm: a thread refused more than N times within 10 ms sleeps 1 ms at each further refusal",
+      "switch": {
+        "name": "LARP_F7_REFUSAL_PACE",
+        "value": "32",
+        "build": "f7.75"
+      },
+      "evidence": [
+        "MFD18",
+        "MFL8",
+        "MFO8"
+      ],
+      "expect": "Less processor time on the refused thread, textures arrive no later. Wrong if textures load visibly later or the frame time rises",
+      "next": "Only after one run with the streamed-memory line has named the thread",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "gpu.fg-spacing",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Frame generation at slow frame rates: a frame's generated pictures spaced over the title's frame time up to 400 ms (it was held to 100), with a line a minute that counts the pictures; the owner asked for 4x",
+      "switch": {
+        "name": "LARP_F7_FG_STEP_MS",
+        "value": "400 (the default; 100 is as before)",
+        "build": "f7.75"
+      },
+      "evidence": [
+        "MFD22",
+        "MFD24",
+        "MFL9",
+        "MFO11"
+      ],
+      "expect": "About four times the title's frames shown a second at 4x, evenly spaced; the controls answer about three quarters of a frame later. Wrong if the line counts mostly late or dropped pictures",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "gpu.f16-host",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "The host's own narrowing to half precision for ten named matrix programs (the list is in the private run sheet); programs a replacement covers do not use it",
+      "switch": {
+        "name": "LARP_F7_F16_HOST",
+        "value": "the ten programs",
+        "build": "f7.74"
+      },
+      "evidence": [
+        "MFD11",
+        "MFD12",
+        "MFO7"
+      ],
+      "expect": "4 to 9 ms less card time a frame, no visible change. Wrong if the picture changes",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "gpu.hair-off",
+      "kind": "fix",
+      "status": "out",
+      "owner": "owner",
+      "title": "Leaving the strand hair out (about 27 ms of card time a frame in crowds): turned down by the owner on 23 Dec; the switch stays in the build and in no entry; thinner hair is allowed",
+      "switch": {
+        "name": "LARP_F7_HAIR",
+        "value": "off",
+        "build": "f7.74"
+      },
+      "evidence": [
+        "MFD22",
+        "MFO5"
+      ],
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "other.unset-settings",
+      "kind": "learn",
+      "status": "open",
+      "owner": "owner",
+      "title": "The title's own quality options never set on the phone: lighting, time of day, the water's wave simulation, the texture limits for people, vehicles and weapons, texture streaming, upgrades a frame, the title's temporal anti-aliasing",
+      "evidence": [
+        "MFD20",
+        "MFO12"
+      ],
+      "expect": "Small savings each, more room for the surroundings' textures from the limits, no fault. Unknown: none was ever tried, and the runner marks all of them untested",
+      "updated": "2026-12-23T03:55Z"
+    },
+    {
+      "id": "gpu.shading-rate",
+      "kind": "hypothesis",
+      "status": "out",
+      "owner": "runner",
+      "title": "Variable-rate shading as a lever: the runner has no shading-rate call, and most of the card's time is compute work it would not reach; not worth building now",
+      "evidence": [
+        "MFD27",
+        "MFL11"
+      ],
+      "updated": "2026-12-23T03:55Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
