@@ -8461,6 +8461,402 @@
    "notes": []
   },
   {
+   "id": "MFD1",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD2",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD3",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.1, C5.13, D5.42: compare before folding in"
+   ]
+  },
+  {
+   "id": "MFD4",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C10.5, D10.17: compare before folding in"
+   ]
+  },
+  {
+   "id": "MFD5",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD6",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD7",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD8",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD9",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD10",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L7.16: compare before folding in"
+   ]
+  },
+  {
+   "id": "MFD11",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD12",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD13",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD14",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD16",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time"
+   ]
+  },
+  {
+   "id": "MFD17",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.1, C5.13: compare before folding in"
+   ]
+  },
+  {
+   "id": "MFD18",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD19",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD20",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD21",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD22",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD23",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "MFD24",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "MFD25",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD26",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.46: compare before folding in"
+   ]
+  },
+  {
+   "id": "MFD27",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFD15",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL1",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL2",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL3",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL4",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL5",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL7",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL8",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL9",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL10",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL11",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFL6",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO1",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:66",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO2",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:67",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO3",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:68",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO4",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:69",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO5",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:70",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO6",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:71",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO7",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:72",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO8",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:73",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO9",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:74",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO10",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:75",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO11",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:76",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO12",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:77",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO14",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:78",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MFO13",
+   "where": "chain-inbox/2026-12-23-max-fps-run/README.md:79",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -13386,6 +13782,11 @@
   "chain-inbox/2026-12-19-runner-colour-hunt": {
    "ready": 2,
    "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-23-max-fps-run": {
+   "ready": 4,
+   "needs a label": 0,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {
