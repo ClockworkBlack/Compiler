@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T03:16Z",
+ "updated": "2026-12-23T03:20Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1856,11 +1856,12 @@
     "MRD402",
     "MRL168",
     "MRD404",
-    "MRD405"
+    "MRD405",
+    "MRD418"
    ],
    "expect": "The start test passes, the runner drops its stand-in, the picture stays whole and a world frame gets a tenth to a fifth shorter. Wrong if the test fails (the log names the step), the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (Max FPS plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after the Max FPS result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
-   "updated": "2026-12-23T01:27Z"
+   "next": "shader-replace-24 (MRD418) rides along in place of 23. 01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (Max FPS plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after the Max FPS result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
+   "updated": "2026-12-23T03:20Z"
   },
   {
    "id": "pace.indexed-driver",
