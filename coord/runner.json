@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T07:18Z",
+  "updated": "2026-12-23T08:23Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -407,13 +407,13 @@
         "WLD159"
       ],
       "expect": "Together with exact barycentrics, the window-lit floors are clean, as on LumeGX's RX 5700 XT (play60). Wrong if the dots stay with both off and barycentrics exact",
-      "updated": "2026-12-18T20:35Z",
+      "updated": "2026-12-23T08:23Z",
       "switch": {
         "name": "LARP_F7_RT_RESOLVES",
         "value": "0 (and LARP_F7_SSR=0)",
         "build": "f7.18"
       },
-      "note": "Next run (driver's order 4): f7.18 + LARP_EMULATE_BARYCENTRICS=1 + LARP_F7_RT_RESOLVES=0 + LARP_F7_SSR=0. Both leave-outs are runtime-only (warm start) and need neither FSR nor a cold start.",
+      "note": "Next run (driver's order 4): f7.18 + LARP_EMULATE_BARYCENTRICS=1 + LARP_F7_RT_RESOLVES=0 + LARP_F7_SSR=0. Both leave-outs are runtime-only (warm start) and need neither FSR nor a cold start. 23 Dec: as a lever against stalls it is its own item, gpu.hit-shading-leave-out.",
       "result": "Owner, 17:43 UTC 18 Dec run (f7.18, LARP_F7_RT_RESOLVES=0, LARP_F7_SSR=0, LARP_EMULATE_BARYCENTRICS=1, F7wake1): the speckle did not go away. The run ended in a device loss at 352 s (a submit that started and never finished; flights list not yet read)."
     },
     {
@@ -649,10 +649,12 @@
       "title": "The title's own quality options never set on the phone: lighting, time of day, the water's wave simulation, the texture limits for people, vehicles and weapons, texture streaming, upgrades a frame, the title's temporal anti-aliasing",
       "evidence": [
         "MFD20",
+        "MFD58",
         "MFO12"
       ],
       "expect": "Small savings each, more room for the surroundings' textures from the limits, no fault. Unknown: none was ever tried, and the runner marks all of them untested",
-      "updated": "2026-12-23T03:55Z"
+      "updated": "2026-12-23T08:23Z",
+      "next": "Max FPS 3 adds twelve of them; what is left after it is in MFD58: nothing of size"
     },
     {
       "id": "gpu.shading-rate",
@@ -932,6 +934,74 @@
       "expect": "With sharing on the clear has targets to act on; whether the title takes any that way is not known. Wrong if the clear's count stays zero in a run with sharing on",
       "next": "Only after the memory run with sharing back on, and only if a kind of target then shows another's content",
       "updated": "2026-12-23T07:18Z"
+    },
+    {
+      "id": "other.census-unused-switches",
+      "kind": "learn",
+      "status": "done",
+      "owner": "runner",
+      "title": "Every switch the runner has and no run uses (407 names), its launch flags and the title's unset options were read for speed, heat and memory: no big one is left; the list of what is not worth a run is in the staged data",
+      "evidence": [
+        "MFD55",
+        "MFD57",
+        "MFD58",
+        "MFL22"
+      ],
+      "next": "The driver session decides whether the two small free ones (the desktop driver-cache helper off; the upscaler's sharpen pass off) go into an entry",
+      "updated": "2026-12-23T08:23Z"
+    },
+    {
+      "id": "gpu.hit-shading-leave-out",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Leave the reflections' hit-shading family out on a phone that traces no rays: it is the largest family of first-use stalls in both Max FPS runs (33 of 119 stalls, 35 of 61) and has no hit to shade",
+      "switch": {
+        "name": "LARP_F7_RT_RESOLVES",
+        "value": "0",
+        "build": "f7.18+"
+      },
+      "evidence": [
+        "MFD56",
+        "MFL24",
+        "MFO25"
+      ],
+      "expect": "About 2.3 s fewer stalls in five minutes and the same picture. Wrong if glossy floors or glass change, or the stall count does not fall",
+      "next": "The driver session put it into the next speed entry (23 Dec), after a check that the family writes only at pixels a bin lists; in that run's log: the stall lines counted against the runs of 23 Dec, and the switch's own line with the dispatches it dropped",
+      "updated": "2026-12-23T08:23Z"
+    },
+    {
+      "id": "gpu.view-width",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "A narrower third-person view puts fewer objects in view: 71 % of the view's area at 70 degrees, 59 % at 65, 49 % at 60 (the title's own is 79.3); the mesh work goes with objects, not with the picture's size",
+      "switch": {
+        "name": "LARP_F7_VIEW",
+        "value": "65 first; 100 if the mesh items rise",
+        "build": "f7.78"
+      },
+      "evidence": [
+        "MFD55",
+        "MFD59",
+        "MFL23",
+        "MFO26"
+      ],
+      "expect": "Fewer mesh items a frame at the same spot and less card time in the mesh parts; the picture is a mild zoom. Wrong if the items rise: then the title's detail distances follow the viewport and a wider view is the lever",
+      "next": "The owner's word on the look; one run after the native-mesh run is settled, mesh items compared at one spot",
+      "updated": "2026-12-23T08:23Z"
+    },
+    {
+      "id": "other.build-f7-78",
+      "kind": "build",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Runner f7.78 (patches 0001-0163), built and tested in the private repository: vodka-legacy.exe 32,732,672 bytes, SHA-256 d99ac4f221d0d2c8b91c6ac968ab481b1d4bb72821f5e97d1fc0f46c7f0a7b6c; 904 tests passed. It is f7.77 plus one switch, off unless set: the width of the two third-person views, narrower than the title's too. The no-warm-up proof ran inside the build and passed: all 360 sampled shader entries of both hosts equal f7.77's by name and by content",
+      "evidence": [
+        "MFD59"
+      ],
+      "expect": "With the switch unset it draws what f7.77 draws, with no shader warm-up. Wrong if the first start translates programs",
+      "updated": "2026-12-23T08:23Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
