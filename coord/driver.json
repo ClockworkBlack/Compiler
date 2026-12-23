@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T02:31Z",
+ "updated": "2026-12-23T02:32Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2785,14 +2785,14 @@
    "status": "lead",
    "owner": "driver",
    "title": "A room's ceiling was missing at first in the Max FPS run and there on a second try (the owner, 23 Dec); most likely a model not loaded yet",
-   "next": "Nothing of its own: watch for it in the next runs; the owner says which entry the second try ran",
+   "next": "Nothing of its own: the second try ran the same Max FPS entry with nothing changed (the owner), so the draw distance is cleared; watch for missing parts in the next runs",
    "evidence": [
     "MRD409",
     "MRD410",
     "MRL172"
    ],
    "expect": "Rare, and gone after a moment; if it comes back often, the streaming budget or the cold-memory try",
-   "updated": "2026-12-23T02:31Z"
+   "updated": "2026-12-23T02:32Z"
   },
   {
    "id": "pace.app-1434",
