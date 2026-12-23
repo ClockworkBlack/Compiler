@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T04:50Z",
+  "updated": "2026-12-23T05:20Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -726,8 +726,50 @@
         "MFO16"
       ],
       "expect": "A pool of the title's own workers that share one start routine, and some that poll; then a worker limit or a slower poll may be worth building",
-      "next": "The line of every thread's time by kind is written for runner f7.76 (the title's own threads by start routine, named ones by name); built when the driver session asks",
-      "updated": "2026-12-23T04:45Z"
+      "next": "The line of every thread's time by kind is in runner f7.76 (the title's own threads by start routine, named ones by name); read it in that build's first run",
+      "updated": "2026-12-23T05:20Z"
+    },
+    {
+      "id": "gpu.timing-marks-cost",
+      "kind": "learn",
+      "status": "open",
+      "owner": "runner",
+      "title": "What the card-time marks cost: each timestamp stops the card until all before it has run, some 1,500 to 4,000 times a world frame, and every speed reading so far had them on",
+      "evidence": [
+        "MFD36",
+        "MFD37",
+        "MFL14",
+        "MFO18"
+      ],
+      "expect": "10 to 30 ms of a world frame if a stop costs 5 to 10 microseconds; the stand-in's short stretches inflated most",
+      "next": "Runner f7.76 takes the marks in one report period of four and says the frame time with and without them; read that line in its first run with the card-time lines on",
+      "switch": {
+        "name": "LARP_F7_CARD_TIMES_EVERY",
+        "value": "4 by default (the marks in one report period of four); 1 = every period, as before",
+        "build": "f7.76"
+      },
+      "updated": "2026-12-23T05:20Z"
+    },
+    {
+      "id": "gpu.slow-frame-limit",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "Slow frames keep the upscaler's history and their in-between pictures: up to f7.75 every frame over 250 ms was a hitch, which on this phone is most of the world",
+      "evidence": [
+        "MFD35",
+        "MFD38",
+        "MFL15",
+        "MFO19"
+      ],
+      "expect": "With f7.76 the 4x run shows moving in-between pictures on frames slower than four a second, and the upscaled picture is steadier; the new line shows resets only at real hitches",
+      "next": "The 4x frame-generation entry on runner f7.76, as the driver session hands it over; then 0.42 scale is judged on f7.76 or later only",
+      "switch": {
+        "name": "LARP_F7_SLOW_FRAME_MS",
+        "value": "1000 by default; 250 = as before",
+        "build": "f7.76"
+      },
+      "updated": "2026-12-23T05:20Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
