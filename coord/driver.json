@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T02:36Z",
+ "updated": "2026-12-23T02:46Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2785,13 +2785,14 @@
    "status": "open",
    "owner": "driver",
    "title": "A room's ceiling is white in the Max FPS run (the owner, 23 Dec); the other colours are clean",
-   "next": "The runner: does the run's upload show it, and can the 10 % draw distance or the texture scale do it; the gpu session: does its edit for light from below the probes cover it",
+   "next": "The owner: flat white, sky, or soft light; the runner: what the 10 % draw distance and the texture scale can do to a ceiling. Then raise the one that does it in the next list",
    "evidence": [
     "MRD407",
+    "MRD408",
     "MRL170"
    ],
    "expect": "Light from below the probes: shaded, with detail, other undersides bright too; a missing texture or object: flat or sky, new with Max FPS",
-   "updated": "2026-12-23T02:36Z"
+   "updated": "2026-12-23T02:46Z"
   },
   {
    "id": "pace.app-1434",
