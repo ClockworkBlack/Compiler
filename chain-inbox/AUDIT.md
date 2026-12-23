@@ -64,7 +64,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 |---|---|---|---|
 | research | 9 | 127 | 21 |
 | kit/wine | 10 | 34 | 2 |
-| kit/gamenative | 0 | 9 | 0 |
+| kit/gamenative | 0 | 10 | 0 |
 | kit/manifests | 0 | 0 | 0 |
 | research/pool | 1 | 5 | 0 |
 | expert | 10 | 29 | 2 |
@@ -121,4 +121,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-17-shader-census | 3 | 0 | 0 |
 | chain-inbox/2026-12-18-pace-monitors | 2 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1731 | 1036 | 248 |
+| all | 1731 | 1037 | 248 |
