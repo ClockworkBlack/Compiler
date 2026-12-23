@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T00:40Z",
+ "updated": "2026-12-23T01:04Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1854,11 +1854,12 @@
     "MRL167",
     "MRO97",
     "MRD402",
-    "MRL168"
+    "MRL168",
+    "MRD404"
    ],
    "expect": "The start test passes, the runner drops its stand-in, the picture stays whole and a world frame gets a tenth to a fifth shorter. Wrong if the test fails (the log names the step), the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "00:37 UTC 23 Dec: patch 0037 (19b529d2) repairs a fault of upstream's branch that 60 of the title's 4,195 mesh programs met, and gives the start test five more steps after the gpu session's review; the gpu session read it and cleared it; F7mesh3 is published and checked (run 96) and replaces both. Then the run entry on speed try 3's settings with runner f7.73; to the owner after speed try 3, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
-   "updated": "2026-12-23T00:40Z"
+   "next": "01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (speed try 3 plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after speed try 3's result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
+   "updated": "2026-12-23T01:04Z"
   },
   {
    "id": "pace.indexed-driver",
