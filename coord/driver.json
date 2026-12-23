@@ -191,7 +191,7 @@
   {
    "id": "gpu.run-cull",
    "kind": "run",
-   "status": "out",
+   "status": "lead",
    "owner": "owner",
    "title": "Then LARP_F7_MESH_CULL=1 on top of COMPACT",
    "switch": {
@@ -200,11 +200,13 @@
     "build": "f7.8+"
    },
    "evidence": [
-    "MRO25"
+    "MRO25",
+    "MRD430",
+    "MRL178"
    ],
    "order": 7,
-   "updated": "2026-12-18T01:31Z",
-   "next": "Out with gpu.run-compact (cull needs compact)"
+   "updated": "2026-12-23T09:10Z",
+   "next": "Reopened 23 Dec: compaction is back as one-pass, so culling can run again. Only if the driver's own mesh shaders fail in native1: LARP_F7_MESH_CULL=1 with LARP_F7_MESH_ONEPASS_BATCH=1 (runner f7.79) goes into Max FPS 3 as plain settings (MRL178)."
   },
   {
    "id": "speckle.vt-cap",
