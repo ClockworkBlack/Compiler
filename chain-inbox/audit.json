@@ -8340,6 +8340,13 @@
    "notes": []
   },
   {
+   "id": "MCD39",
+   "where": "chain-inbox/2026-12-23-mesh-switches/README.md:8",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
