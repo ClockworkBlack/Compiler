@@ -1,6 +1,6 @@
 {
   "session": "runner",
-  "updated": "2026-12-23T08:23Z",
+  "updated": "2026-12-23T09:20Z",
   "items": [
     {
       "id": "speckle.vt-threads",
@@ -218,18 +218,22 @@
       "kind": "fix",
       "status": "ready",
       "owner": "owner",
-      "title": "Culling on top of the mesh compaction",
+      "title": "Culling on top of the mesh compaction: went out of the run queue with the compaction on 18 Dec and never came back when the compaction did; never run in the world. Runner f7.79 gives it a phase word (cull)",
       "switch": {
         "name": "LARP_F7_MESH_CULL",
-        "value": "1",
-        "build": "f7.8+"
+        "value": "1, as the third phase of LARP_F7_PHASES=compact+onepass:60;compact+onepass+batch:60;compact+onepass+batch+cull:60",
+        "build": "f7.79 for the phase word (the switch itself f7.8+)"
       },
       "evidence": [
-        "MRD91"
+        "MRD91",
+        "MFD60",
+        "MFD62",
+        "MFL26",
+        "MFO28"
       ],
-      "next": "gpu.run-cull",
-      "updated": "2026-12-17T23:12Z",
-      "expect": "a further fall in the raster half on top of gpu.mesh-compact; wrong if triangles that should show go missing"
+      "next": "The driver session's call (asked 23 Dec 09:15 UTC): one speed run on runner f7.79 with the three phases; the third phase's picture against the second's",
+      "updated": "2026-12-23T09:20Z",
+      "expect": "A small to moderate fall of the stand-in's draw part (21 ms a frame in the second Max FPS run) in the phase with cull, no triangle missing. Wrong if shapes lose triangles at the picture's edges or close to the camera, or if the compaction's time rises by more than the draws' falls"
     },
     {
       "id": "gpu.not-yet-sent",
@@ -1002,6 +1006,46 @@
       ],
       "expect": "With the switch unset it draws what f7.77 draws, with no shader warm-up. Wrong if the first start translates programs",
       "updated": "2026-12-23T08:23Z"
+    },
+    {
+      "id": "gpu.mesh-batch",
+      "kind": "fix",
+      "status": "ready",
+      "owner": "owner",
+      "title": "The stand-in's compaction up to eight items a job (about 3,060 jobs a frame become about 450; 25 ms of card time a frame today), after a check on the phone's card at start; off unless set, no warm-up",
+      "switch": {
+        "name": "LARP_F7_MESH_ONEPASS_BATCH",
+        "value": "1, with LARP_F7_PHASES=compact+onepass:60;compact+onepass+batch:60 to measure it in one run",
+        "build": "f7.79"
+      },
+      "evidence": [
+        "MFD60",
+        "MFD61",
+        "MFL25",
+        "MFO27"
+      ],
+      "expect": "The compaction's card time falls clearly in the phases with batch, by half or more if the price is the job; the picture and the mesh items a frame stay the same. Wrong if it does not fall, or if the start check fails on the phone's card (then the switch is off by itself and its line says why)",
+      "next": "Runner f7.79's build (the private repository's tenth run; Microsoft's compiler on both programs is a test in it); then the driver session's call. Moot once the driver's own mesh shaders work",
+      "updated": "2026-12-23T09:20Z"
+    },
+    {
+      "id": "other.hair-line",
+      "kind": "learn",
+      "status": "ready",
+      "owner": "runner",
+      "title": "A line once a minute with the hair simulation's calls a frame, each call's hair asset and time step (log only; the fps session asked): several steps for one head of hair, or one step each for many",
+      "switch": {
+        "name": "LARP_F7_HAIR_STEPS",
+        "value": "on unless 0",
+        "build": "f7.79"
+      },
+      "evidence": [
+        "MFD63",
+        "MFO29"
+      ],
+      "expect": "Not known: 12 to 38 solver calls a frame fit both readings. The most calls of one program for one asset in a frame says which",
+      "next": "Any run on runner f7.79 in a place with people; the fps session reads the line and decides on a time-step lever",
+      "updated": "2026-12-23T09:20Z"
     }
   ],
   "seeded_by": "driver, from the runner session's messages and README of 17 Dec; the runner session owns this file from its first edit"
