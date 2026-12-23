@@ -54,7 +54,6 @@
 - [#6183](https://github.com/FEX-Emu/FEX/pull/6183) “github: Set up new ARMv9.0 runner” · 30 Nov 2026 · matches "Snapdragon"
 - [#6058](https://github.com/FEX-Emu/FEX/pull/6058) “AVX-VNNI-INT(8/16) support” · 30 Nov 2026 · matches "AVX"
 - [#6158](https://github.com/FEX-Emu/FEX/pull/6158) “HostFeatures: Move AVX feature flag” · 24 Nov 2026 · matches "AVX"
-- [#6154](https://github.com/FEX-Emu/FEX/pull/6154) “Wow64: Implement fault-free synchronous signals” · 23 Nov 2026 · matches "arm64ec"
 
 ## Issues and pull requests that match our questions
 

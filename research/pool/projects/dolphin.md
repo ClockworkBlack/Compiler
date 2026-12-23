@@ -54,7 +54,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#15078](https://github.com/dolphin-emu/dolphin/pull/15078) “DSP: ARAM cleanups.” · open 2 Dec 2026 · matches memory
 - [#15069](https://github.com/dolphin-emu/dolphin/pull/15069) “InputCommon/GCAdapter: Majorly overhauled to separate libUSB and Android code.” · open 27 Nov 2026 · matches "Android"
 - [#15030](https://github.com/dolphin-emu/dolphin/pull/15030) “Externals: Update liblzma to 5.8.4 and make it use FetchContent” · open 27 Nov 2026 · matches "Android"
-- [#14671](https://github.com/dolphin-emu/dolphin/pull/14671) “Android: Add RetroAchievements host override receiver” · open 23 Nov 2026 · matches "Android"
 
 ## Code the research quotes
 
