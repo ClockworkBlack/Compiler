@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T02:56Z",
+ "updated": "2026-12-23T02:25Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -2793,7 +2793,7 @@
     "MRL171"
    ],
    "expect": "The ceiling is back at 0.25; if not, the cause is another of Max FPS's settings",
-   "updated": "2026-12-23T02:56Z"
+   "updated": "2026-12-23T02:25Z"
   },
   {
    "id": "pace.app-1434",
@@ -2806,7 +2806,7 @@
     "MRD406"
    ],
    "expect": "In the world the on-screen buttons act; the 30 s trace line reads GPU X of Y MHz",
-   "updated": "2026-12-23T02:36Z"
+   "updated": "2026-12-23T02:25Z"
   }
  ]
 }
