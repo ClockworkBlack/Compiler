@@ -1,6 +1,6 @@
 {
  "session": "fps",
- "updated": "2026-12-23T02:56Z",
+ "updated": "2026-12-23T03:16Z",
  "items": [
   {
    "id": "pace.shader-stack-fit",
@@ -699,22 +699,22 @@
   {
    "id": "pace.nn-matmul",
    "kind": "fix",
-   "status": "testing",
+   "status": "confirmed",
    "owner": "driver",
    "title": "Neural network: the two aligned matrix multiplies replaced with f32 sums and one rounding (f8425d3c03df62a0, 0709e8356abd9082)",
    "says": "Codebreakers builds/shader-replace-f7/shader-replace-nn-matmul.zip (0308a957...), unpack into Download/F7 beside the fix try's files; 6-8 ms of the 10.3 ms the two took at 17:43 expected; CPU check: 3-5x closer to the exact sums than the console's arithmetic",
-   "next": "02:38 UTC 23 Dec: ready for the driver's next run list (it rides on any run, picture judged by eye on characters); then the same for SmallMatMul e4576c6eca0f8ce3, TransposeVecMatMulAligned b22a16a178976e1b, VecMatMulAligned 7de0f9db96ddd295 02:40 UTC 23 Dec: offered to the driver as a rider on Max FPS 2 (a new file, but replacements only, no warm-up of anything else) 02:42 UTC 23 Dec, the driver: checked and taken into Max FPS 2 as folder shader-replace-22 (folder 21 plus the four files); the zip as packed would not have been read (runs name folder 21); the next three come as loose files for a new folder 02:49 UTC 23 Dec: the other three (e4576c6eca0f8ce3, b22a16a178976e1b, 7de0f9db96ddd295) are ready as loose files on the private workbench, each with its wide-heap twin (PMD76); sent to the driver for a new folder number 02:52 UTC 23 Dec, the driver (02:58): nn3 checked (hashes, bindings, group sizes, view types, no private memory) and in; Max FPS 2 now reads shader-replace-23 with all five",
-   "updated": "2026-12-23T02:52Z"
+   "next": "02:38 UTC 23 Dec: ready for the driver's next run list (it rides on any run, picture judged by eye on characters); then the same for SmallMatMul e4576c6eca0f8ce3, TransposeVecMatMulAligned b22a16a178976e1b, VecMatMulAligned 7de0f9db96ddd295 02:40 UTC 23 Dec: offered to the driver as a rider on Max FPS 2 (a new file, but replacements only, no warm-up of anything else) 02:42 UTC 23 Dec, the driver: checked and taken into Max FPS 2 as folder shader-replace-22 (folder 21 plus the four files); the zip as packed would not have been read (runs name folder 21); the next three come as loose files for a new folder 02:49 UTC 23 Dec: the other three (e4576c6eca0f8ce3, b22a16a178976e1b, 7de0f9db96ddd295) are ready as loose files on the private workbench, each with its wide-heap twin (PMD76); sent to the driver for a new folder number 02:52 UTC 23 Dec, the driver (02:58): nn3 checked (hashes, bindings, group sizes, view types, no private memory) and in; Max FPS 2 now reads shader-replace-23 with all five 03:16 UTC 23 Dec: Max FPS 2 (03:03 UTC run, 272 world frames 03:07:15 to 03:08:16): all five loaded; together 3.55 ms a frame against 14.7 at 17:43 (f8425d3c 1.08, 0709e835 0.62, e4576c6e 0.85, b22a16a1 0.26, 7de0f9db 0.75 at 108 calls a frame); about 11 ms saved. Picture on characters: the owner's eye decides",
+   "updated": "2026-12-23T03:16Z"
   },
   {
    "id": "pace.maxfps2-expect",
    "kind": "hypothesis",
-   "status": "open",
+   "status": "confirmed",
    "owner": "fps",
    "title": "Expectation for Max FPS 2 (driver's proposal of 02:25 UTC 23 Dec), written before the run",
    "says": "Bare: graphics queue about 200 to 250 ms a frame (283 in Max FPS), the world about 4 to 5 fps, still GPU-bound; the busiest title thread about 125 to 175 ms. With the cooler, from a cool start: about 150 to 210 ms, about 5 to 6.5 fps. Gains by lever (inferred): shadow meshes skipped 25 to 45 ms, FSR Performance 15 to 40, crowds and traffic 10 to 0 percent 5 to 15 (GPU) and 10 to 25 (title thread), list slots 2 to 7, the matrix pack 6 to 8 if it rides; ADPF and game mode about 0 at the heat limit. The cooler: x1.0 to x1.43 on the clocks, as clean cooler gains elsewhere. Max FPS's own expectation (200 to 250) was too hopeful by about 15 percent: these figures are the low side of each lever",
-   "next": "02:40 UTC 23 Dec: recorded before the run; judge against the run's graphics queue a frame, the title thread's ms a frame and the clocks 02:51 UTC 23 Dec, the driver (02:42): crowds and traffic at 0 % in (named to the owner at the hand-over); FSR Performance in only if the runner says it costs no slow start; shadows now skip only the far casters (far), so the 25 to 45 ms shadow figure is for all of them and must shrink once the runner gives the split by cascade; FEX_TSOENABLED=0 stays out (pace.fex-tso-off)",
-   "updated": "2026-12-23T02:51Z"
+   "next": "02:40 UTC 23 Dec: recorded before the run; judge against the run's graphics queue a frame, the title thread's ms a frame and the clocks 02:51 UTC 23 Dec, the driver (02:42): crowds and traffic at 0 % in (named to the owner at the hand-over); FSR Performance in only if the runner says it costs no slow start; shadows now skip only the far casters (far), so the 25 to 45 ms shadow figure is for all of them and must shrink once the runner gives the split by cascade; FEX_TSOENABLED=0 stays out (pace.fex-tso-off) 03:16 UTC 23 Dec: the run of 03:03 UTC (the driver's reading): 216 ms graphics queue, 4.35 fps median, inside the bare case (200 to 250 ms, 4 to 5 fps); the cooler case untested, as it started warm (plugged until Play, 31.9 °C, status 2 before the world) and the GPU held at 660 MHz; Game mode not applied (Shizuku not running)",
+   "updated": "2026-12-23T03:16Z"
   },
   {
    "id": "pace.fex-tso-off",
@@ -725,6 +725,16 @@
    "says": "The owner asked (23 Dec) for a switch of how strictly FEX keeps the order of memory reads and writes, for this game only. No custom FEX is needed: FEX reads TSOEnabled per program (AppConfig/<program>.json) and from the environment, the top layer, and the container runs only this game, so FEX_TSOENABLED=0 there is the switch. Intermediate, the container's preset, is already the loosest setting that keeps ordering (vector and memcpy ordering off, half barriers); FEX keeps no ordering on stack accesses in any mode. FEX's own text: turning TSOEnabled off is 'highly likely to break any multithreaded application'. Expected (inferred): either a crash, freeze or broken animation and physics within minutes, or the busiest title thread 10 to 35 percent faster (150 to 195 ms now); the frame rate moves only once the GPU's time a frame falls near the CPU's, as Max FPS 2 is expected to bring it (pace.maxfps2-expect). WINE_F7_FEX_EXACT keeps exact ordering for named helper programs if one of them fails (PMD77)",
    "next": "02:45 UTC 23 Dec: proposed to the driver as a run of its own after Max FPS 2, on Max FPS 2's settings, judged by eye; not in Max FPS 2 itself (a crash there would void its speed reading) 02:52 UTC 23 Dec, the driver (02:58), agreed: not straight after Max FPS 2, as that run should still be held by the GPU (200 to 250 ms against 125 to 175 on the thread); its turn comes when a run is held by the title's thread, after native mesh or a cooled run that shows it; LARP_DEFER_LISTS back to the runner's default goes first (same thread, no ordering risk). Back up the saves before it: a broken memory order can write a bad save as well as crash (inferred)",
    "updated": "2026-12-23T02:52Z"
+  },
+  {
+   "id": "pace.locallight-cap",
+   "kind": "fix",
+   "status": "open",
+   "owner": "fps",
+   "title": "Local-light fog march (7a071f906f98311b, class 20, and 9c15f00bc28065f6, class 0) with its steps capped at 8, as a replacement",
+   "says": "In Max FPS 2 the class-20 march is the heaviest title program, 9.64 ms a frame (272 world frames, 03:07:15 to 03:08:16 of the 03:03 UTC run). Its step count is adaptive, 4 to about 32, unless a frame-constant byte fixes it; a cap at 8 should take about half its cost, 4 to 5 ms, with lamp glow in fog a little noisier, which TAA smooths (inferred)",
+   "next": "03:16 UTC 23 Dec: offered to the driver and runner; built and checked at the desk before it rides on a run",
+   "updated": "2026-12-23T03:16Z"
   }
  ]
 }
