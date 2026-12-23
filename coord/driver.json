@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-23T01:04Z",
+ "updated": "2026-12-23T01:27Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -1855,11 +1855,12 @@
     "MRO97",
     "MRD402",
     "MRL168",
-    "MRD404"
+    "MRD404",
+    "MRD405"
    ],
    "expect": "The start test passes, the runner drops its stand-in, the picture stays whole and a world frame gets a tenth to a fifth shorter. Wrong if the test fails (the log names the step), the GPU hangs at the first mesh draw, or the frame is no faster",
-   "next": "01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (speed try 3 plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after speed try 3's result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
-   "updated": "2026-12-23T01:04Z"
+   "next": "01:04 UTC 23 Dec: complete at the desk: driver F7mesh3 (run 96), runner f7.73 and the unlisted entry native1 (Max FPS plus two variables) are checked; all 4,195 mesh and the 1,434 changed pixel programs compile. To the owner after the Max FPS result, saves backed up, a short session of its own (MRL167). Older notes: MRL126 to MRL141",
+   "updated": "2026-12-23T01:27Z"
   },
   {
    "id": "pace.indexed-driver",
@@ -2752,15 +2753,16 @@
    "kind": "fix",
    "status": "testing",
    "owner": "driver",
-   "title": "Speed try 3: try 2 plus driver F7spd1 with the constants path and runner f7.72 with the draw distance at 15 %",
+   "title": "Max FPS (in place of speed try 3, the owner's choice): driver F7spd1 with the constants path, runner f7.73, crowd, traffic and draw scale at 10 %, nine more settings.ini lines",
    "evidence": [
     "MRD401",
     "MRL167",
-    "MRD403"
+    "MRD403",
+    "MRD405"
    ],
-   "expect": "Fewer items a frame from the distance, less time an item from the constants; the picture as try 2's with objects appearing closer. Wrong if neither number falls, or shapes are missing",
-   "next": "00:37 UTC 23 Dec: runner f7.72, driver F7spd1 and the run list checked (MRD403) and handed to the owner, to run after speed try 2",
-   "updated": "2026-12-23T00:37Z"
+   "expect": "Fewer items a frame from the crowd, the cars and the distance, less time an item from the constants; the colours as fix try 21's. Wrong if the frame is no shorter than speed try 1's 366 ms at the same thermal status, if shapes are missing, or if wild colours come back (then a settings line picked an unfixed program)",
+   "next": "01:27 UTC 23 Dec: runner f7.73, driver F7spd1, the run list e2dd3c98 and the nine lines handed to the owner; read the run when it is uploaded, native1 after it",
+   "updated": "2026-12-23T01:27Z"
   },
   {
    "id": "memory.cold-review",
