@@ -1,0 +1,165 @@
+From 17f03573c0802885ea74c8175d5394d9027b723d Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 02:07:37 +0000
+Subject: [PATCH 121/121] F7: the run log records the GPU's clock and its heat
+ limit (1.4.34)
+
+Beside the CPU clocks the run log now reads, once a second, the GPU's clock (gpuclk) and the highest clock the phone allows it (max_gpuclk, which follows the heat limit) from /sys/class/kgsl/kgsl-3d0, with KGSL's newer names as fallbacks. They are in each sample, the 30 s line and summary, the end line and f7-run.md. Banana Native, an ordinary app, read both on this phone; a file the phone refuses reads as null or "?". JVM test: F7MathTest.aClockFileReadsInMhzWhateverItsUnit.
+---
+ app/src/main/java/app/gamenative/f7/F7Math.kt |  7 +++++
+ app/src/main/java/app/gamenative/f7/F7Run.kt  | 30 +++++++++++++++++--
+ .../test/java/app/gamenative/f7/F7MathTest.kt |  9 ++++++
+ 3 files changed, 44 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Math.kt b/app/src/main/java/app/gamenative/f7/F7Math.kt
+index 33103dc..c8dc8b4 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Math.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Math.kt
+@@ -208,6 +208,13 @@ object F7Math {
+         return out
+     }
+ 
++    /** A clock file's number in MHz: KGSL writes some in Hz and some in MHz. Null for no number or a negative one. */
++    fun toMhz(value: Long?): Long? = when {
++        value == null || value < 0L -> null
++        value >= 1_000_000L -> value / 1_000_000L
++        else -> value
++    }
++
+     fun median(values: List<Long>): Long? {
+         if (values.isEmpty()) return null
+         val s = values.sorted()
+diff --git a/app/src/main/java/app/gamenative/f7/F7Run.kt b/app/src/main/java/app/gamenative/f7/F7Run.kt
+index eef8ac0..23a6a42 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Run.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Run.kt
+@@ -154,6 +154,8 @@ object F7Run {
+         val hist = F7Math.Hist()
+         val cur = List(clusters) { ArrayList<Long>() }
+         val max = List(clusters) { ArrayList<Long>() }
++        val gpuCur = ArrayList<Long>()
++        val gpuCap = ArrayList<Long>()
+         var wattSum = 0.0
+         var wattN = 0
+         var headroomFirst = Float.NaN
+@@ -165,6 +167,8 @@ object F7Run {
+             hist.reset()
+             cur.forEach { it.clear() }
+             max.forEach { it.clear() }
++            gpuCur.clear()
++            gpuCap.clear()
+             wattSum = 0.0
+             wattN = 0
+             headroomFirst = Float.NaN
+@@ -181,6 +185,8 @@ object F7Run {
+             "p99_ms" to hist.p99Ms(),
+             "cur_mhz" to cur.map { F7Math.median(it)?.div(1000) },
+             "max_mhz" to max.map { F7Math.median(it)?.div(1000) },
++            "gpu_mhz" to F7Math.median(gpuCur),
++            "gpu_cap_mhz" to F7Math.median(gpuCap),
+             "watts" to if (wattN > 0) wattSum / wattN else null,
+             "headroom_first" to headroomFirst,
+             "headroom_last" to headroomLast,
+@@ -343,6 +349,8 @@ object F7Run {
+             val frames = drainFrames()
+             val cur = policyDirs.map { readLong(File(it, "scaling_cur_freq")) }
+             val max = policyDirs.map { readLong(File(it, "scaling_max_freq")) }
++            val gpuCur = readGpuMhz(GPU_CLOCK)
++            val gpuCap = readGpuMhz(GPU_CAP)
+             val status = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) runCatching { power?.currentThermalStatus }.getOrNull() else null
+             val headroom = if (sec % 2 == 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                 runCatching { power?.getThermalHeadroom(0) }.getOrNull()
+@@ -356,6 +364,8 @@ object F7Run {
+                 acc.seconds++
+                 cur.forEachIndexed { k, v -> if (v != null) acc.cur[k] += v }
+                 max.forEachIndexed { k, v -> if (v != null) acc.max[k] += v }
++                if (gpuCur != null) acc.gpuCur += gpuCur
++                if (gpuCap != null) acc.gpuCap += gpuCap
+                 if (watts != null) {
+                     acc.wattSum += watts
+                     acc.wattN++
+@@ -374,6 +384,8 @@ object F7Run {
+                     "frames" to frames,
+                     "cur_khz" to cur,
+                     "max_khz" to max,
++                    "gpu_mhz" to gpuCur,
++                    "gpu_cap_mhz" to gpuCap,
+                     "thermal_status" to status,
+                     "headroom" to headroom,
+                     "watts" to watts,
+@@ -861,12 +873,14 @@ object F7Run {
+                 "F7 run",
+                 String.format(
+                     Locale.ROOT,
+-                    "30 s: %.1f fps, 1%% low %.1f, p99 %.1f ms; clocks %s of caps %s MHz; hint session %s; %s; %s; the game's process %s major faults/s",
++                    "30 s: %.1f fps, 1%% low %.1f, p99 %.1f ms; clocks %s of caps %s MHz; GPU %s of %s MHz; hint session %s; %s; %s; the game's process %s major faults/s",
+                     window.hist.avgFps() ?: 0.0,
+                     window.hist.low1Fps() ?: 0.0,
+                     window.hist.p99Ms() ?: 0.0,
+                     window.cur.map { F7Math.median(it)?.div(1000) },
+                     window.max.map { F7Math.median(it)?.div(1000) },
++                    F7Math.median(window.gpuCur) ?: "?",
++                    F7Math.median(window.gpuCap) ?: "?",
+                     if (session != null) "on" else "off",
+                     verdict(),
+                     F7Math.waitLine(waitRows(waitWindow)),
+@@ -948,7 +962,7 @@ object F7Run {
+             val f = acc.fields()
+             return String.format(
+                 Locale.ROOT,
+-                "- %s (%d s): %s fps, 1 %% low %s, 99th-percentile frame %s ms; clocks %s MHz under caps %s MHz; %s W; thermal status up to %s\n",
++                "- %s (%d s): %s fps, 1 %% low %s, 99th-percentile frame %s ms; clocks %s MHz under caps %s MHz; GPU %s MHz under a cap of %s; %s W; thermal status up to %s\n",
+                 label,
+                 acc.seconds,
+                 num(f["fps"]),
+@@ -956,6 +970,8 @@ object F7Run {
+                 num(f["p99_ms"]),
+                 f["cur_mhz"],
+                 f["max_mhz"],
++                f["gpu_mhz"] ?: "?",
++                f["gpu_cap_mhz"] ?: "?",
+                 num(f["watts"]),
+                 f["thermal_status_max"] ?: "?",
+             )
+@@ -1009,8 +1025,18 @@ object F7Run {
+         }
+ 
+         private fun readLong(file: File): Long? = readText(file)?.trim()?.toLongOrNull()
++
++        /** The first of [names] the phone lets this app read, in MHz (the files hold Hz or MHz); null when none is. */
++        private fun readGpuMhz(names: List<String>): Long? =
++            names.firstNotNullOfOrNull { F7Math.toMhz(readLong(File(KGSL, it))) }
+     }
+ 
++    // Banana Native, an ordinary app, reads gpuclk and max_gpuclk on this phone (its 1 to 4 Dec logs); max_gpuclk follows
++    // the heat limit there. The others are the same figures under KGSL's newer names.
++    private const val KGSL = "/sys/class/kgsl/kgsl-3d0"
++    private val GPU_CLOCK = listOf("gpuclk", "clock_mhz", "devfreq/cur_freq")
++    private val GPU_CAP = listOf("max_gpuclk", "max_clock_mhz")
++
+     /** Processes of a Wine session that are never the game. */
+     private val HELPERS = listOf(
+         "wineserver", "services.exe", "winedevice", "plugplay", "svchost", "rpcss", "explorer.exe", "winhandler",
+diff --git a/app/src/test/java/app/gamenative/f7/F7MathTest.kt b/app/src/test/java/app/gamenative/f7/F7MathTest.kt
+index dee22b2..bb13307 100644
+--- a/app/src/test/java/app/gamenative/f7/F7MathTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7MathTest.kt
+@@ -25,6 +25,15 @@ class F7MathTest {
+         assertEquals(F7Math.HintMode.OFF, F7Math.chooseHintMode(F7Math.HintMode.OFF, testOn = false, testAb = false))
+     }
+ 
++    @Test
++    fun aClockFileReadsInMhzWhateverItsUnit() {
++        assertEquals(1200L, F7Math.toMhz(1_200_000_000L))
++        assertEquals(607L, F7Math.toMhz(607L))
++        assertEquals(0L, F7Math.toMhz(0L))
++        assertNull(F7Math.toMhz(-1L))
++        assertNull(F7Math.toMhz(null))
++    }
++
+     @Test
+     fun theTargetFollowsTheFrameCap() {
+         assertEquals(33_333_333L, F7Math.periodNanos(30))
+-- 
+2.43.0
+

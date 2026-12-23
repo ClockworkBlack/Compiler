@@ -1,0 +1,44 @@
+From d55a8bcd32a508147d5e61922ea0c780a28ca9b6 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 02:03:27 +0000
+Subject: [PATCH 120/121] F7: profileable from the shell, for simpleperf over
+ adb (1.4.34)
+
+The app (and the Wine, FEX and runner processes it starts, all under its user) can be sampled by simpleperf from adb shell on Android 10 and later without root or a debuggable build. Nothing changes at run time.
+---
+ app/build.gradle.kts             | 4 ++--
+ app/src/main/AndroidManifest.xml | 3 +++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 2b894ea..60d1698 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 62
+-        versionName = "1.4.33"
++        versionCode = 63
++        versionName = "1.4.34"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 4433764..92bb180 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -65,6 +65,9 @@
+         android:allowAudioPlaybackCapture="true"
+         android:appCategory="game"
+         tools:targetApi="29">
++        <!-- F7 (patch 0120): profileable from the shell, so simpleperf over adb can sample the game's threads (Wine, FEX,
++             the runner, the driver) without root or a debuggable build. It changes nothing at run time. -->
++        <profileable android:shell="true" tools:targetApi="29" />
+         <!--
+          Samsung Performance SDK, used by SamsungPerformanceDriver. An app that targets Android 12
+          or later must declare a vendor library before it can load it; without this declaration
+-- 
+2.43.0
+

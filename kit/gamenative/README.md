@@ -136,6 +136,18 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The GPU's clock in the run log, and simpleperf over adb, version 1.4.34: patches 0120 and 0121 (23 Dec 2026)
+
+**Why.** The owner (23 Dec) wants every option used for more frames. The world is held back by the GPU, and the phone cuts the GPU's clock as it warms, but the run log only ever recorded the processor's.
+
+**What changes.**
+- **0121, the run log (F7_RUNLOG).** Once a second it reads the GPU's clock and the highest clock the phone allows it (`gpuclk` and `max_gpuclk` under `/sys/class/kgsl/kgsl-3d0`; an ordinary app could read both on this phone on 1 Dec [F7]). `f7-run.jsonl` gets `gpu_mhz` and `gpu_cap_mhz` in each sample, each 30 s summary and the run's end; the trace's 30 s line ends its clocks with "GPU X of Y MHz". A file that cannot be read leaves the field empty.
+- **0120, from the fps session.** One manifest line, `<profileable android:shell="true"/>`: `simpleperf`, run from `adb shell`, can sample the app, Wine, FEX, the runner and the driver without root. Nothing changes at run time.
+
+**Not taken: asking Samsung's performance library for more clock.** GameNative carries Samsung's library, and it starts in the F7 app on this phone. In 31 stored runs of 19 to 22 Dec that lasted past minute 2, though, the processor already ran at its heat limit in 70 to 100 % of the seconds after it (most over 90 %), and that limit sat at 960 to 1,785 of 3,532 MHz for the small cores and 1,017 to 1,689 of 4,473 for the big ones [F7]. A request for a higher minimum has nothing left to raise; only a cooler phone lifts the limit. (GameNative also sends each request with a time limit of 0 and never sees the phone's answer, so its own Power Control sliders are unproven here.)
+
+**Checked.** All 121 patches apply in order on `c1dc119` (versionCode 63). The 15 tests of `F7MathTest` pass here; `F7Run.kt` itself is compiled only by the build. Nothing has run on the phone.
+
 ## Taps a 1 to 3 fps game can see, and the performance HUD back on, version 1.4.33: patches 0118 and 0119 (23 Dec 2026)
 
 **Why.** The owner (23 Dec): after a change, the on-screen pad's buttons are not accepted until the app is closed and opened again; and the performance HUD no longer shows. The fps session wrote 0118, the driver session 0119.
