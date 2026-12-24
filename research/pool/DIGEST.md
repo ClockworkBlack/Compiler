@@ -6,13 +6,234 @@ Newest first. The pool reads every source the research relies on and lists what 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-**Last change found:** 23 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1391 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
+**Last change found:** 24 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1391 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
 
 ## Sources that could not be read
 
 - **Ph42oN/dxvk-gplasync** (gitlab.com/Ph42oN/dxvk-gplasync): robots.txt asks crawlers not to read it; never read yet
 - news feed **Sammy Fans**: the site blocks automated reading; last read 20 Dec 2026
-- news feed **Android Authority**: the site blocks automated reading; last read 17 Dec 2026
+
+## 24 December 2026
+
+### Needs a look
+
+- **Banana Native** merged #1176 “Host parks exact 20 µs sleeps and recognizes repeating yield sites” (23 Dec 2026) [doc] · matches frame-cap https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1176
+  - *Why it matters:* Rule frame-cap: STATE decisions: GTA V capped at 30 from the first minute with GameNative's limiter; Ocarina's only real caps are 60, 30 and 20.
+- **GameNative** merged #2700 “Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers” (24 Dec 2026) [doc] · matches adreno-830, windows-arm, "Adreno 830", "arm64ec" https://github.com/utkarshdalal/GameNative/pull/2700
+  - *Why it matters:* Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **GameNative proton-wine** released **proton-11.0-3-20261224** “Proton Wine 11.0-3 (proton-11.0-3-20261224)” (24 Dec 2026) · newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261224
+  - *Why it matters:* F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild (STATE open item 6, the lean build). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **Wine** tagged **wine-12.0-rc3** (18 Dec 2026) [doc] https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc3
+  - *Why it matters:* Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing.
+- **Banners-Turnip** released **v27.0.0-20261222-r3** “Turnip v27.0.0-20261222-r3” (22 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261222-r3
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261222-r4** “Turnip v27.0.0-20261222-r4” (22 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261222-r4
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed.
+- **Banners-Turnip** released **v27.0.0-20261223** “Turnip v27.0.0-20261223” (23 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261223-r2** “Turnip v27.0.0-20261223-r2” (23 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223-r2
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261223-r3** “Turnip v27.0.0-20261223-r3” (23 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223-r3
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261223-r4** “Turnip v27.0.0-20261223-r4” (23 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223-r4
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261223-r5** “Turnip v27.0.0-20261223-r5” (23 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223-r5
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261224** “Turnip v27.0.0-20261224” (24 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261224
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261224-r2** “Turnip v27.0.0-20261224-r2” (24 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261224-r2
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **Banners-Turnip** released **v27.0.0-20261224-r3** “Turnip v27.0.0-20261224-r3” (24 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261224-r3
+  - *Why it matters:* A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **droiddeck-drivers** released **DD-Turnip-v1.8.0** “DD-Turnip v1.8.0” (18 Dec 2026) [doc] https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.8.0
+  - *Why it matters:* weekly DD-Turnip from Mesa main (GPL-3.0) with Android gralloc and A8xx patches; the DD-Turnip-Emu zip is the adrenotools package
+- **droiddeck-drivers** released **DD-Turnip-v1.9.0** (pre-release) “DD-Turnip v1.9.0” (24 Dec 2026) [doc] https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.9.0
+  - *Why it matters:* weekly DD-Turnip from Mesa main (GPL-3.0) with Android gralloc and A8xx patches; the DD-Turnip-Emu zip is the adrenotools package
+- **droiddeck-drivers** merged #64 “tu: keep an eighth of RAM out of the memory budget” (24 Dec 2026) [doc] · matches adreno-830, d3d12-arm https://github.com/Droid-Deck/Drivers/pull/64
+  - *Why it matters:* Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule d3d12-arm: GTA V Enhanced runs through vkd3d-proton on ARM64EC (kit/wine/ENHANCED.md).
+- **swap2-native** released **v0.2.6-beta** (pre-release) “Swap2-Native 0.2.6-beta” (17 Dec 2026) [doc] https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.6-beta
+  - *Why it matters:* read in source for report 11's fact-check (commit 7325c22)
+- **swap2-native** released **v0.2.7-beta** (pre-release) “Swap2-Native 0.2.7-beta” (18 Dec 2026) [doc] https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.7-beta
+  - *Why it matters:* read in source for report 11's fact-check (commit 7325c22)
+- **recompia** released **v0.25.7** “Recompia 0.25.7 (build C: Cetus Hotfix a7)” (18 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/v0.25.7
+- **recompia** released **v0.25.8** “Recompia 0.25.8 (build C: Chupacabra Hotfix a8)” (19 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/v0.25.8
+- **recompia** released **v0.25.9** “Recompia 0.25.9 (build C: Curupira Hotfix a9)” (20 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/v0.25.9
+- **recompia** released **v0.25.10** “Recompia 0.25.10 (build C: Cyclops Hotfix a10)” (21 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/v0.25.10
+- **recompia** released **v0.25.11** “Recompia 0.25.11 (build C: Cerberus Hotfix a11)” (22 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/v0.25.11
+  - *Why it matters:* Rule frame-generation: Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05).
+- **recompia** merged #1339 “Android: say so when a custom GPU driver does not load” (19 Dec 2026) [doc] · matches qualcomm-driver https://github.com/Dittobyte/Recompia/pull/1339
+  - *Why it matters:* Rule qualcomm-driver: The phone has Qualcomm driver 512.800.39 (0x80320027). A driver change is a separate A/B arm.
+- **recompia** merged #1410 “Android: FSR 3 as an Upscaler choice for powerful phones” (22 Dec 2026) [doc] · matches frame-generation https://github.com/Dittobyte/Recompia/pull/1410
+  - *Why it matters:* Rule frame-generation: Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05).
+- **recompia** merged #1413 “SGSR 2: sharpening in sqrt space, fewer passes, opt-in exact still-camera test” (22 Dec 2026) [doc] · matches frame-generation https://github.com/Dittobyte/Recompia/pull/1413
+  - *Why it matters:* Rule frame-generation: Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05).
+- **recompia** merged #1422 “Present timing on phones: use VK\_KHR\_present\_wait2 when VK\_KHR\_present\_wait is missing” (23 Dec 2026) [doc] · matches qualcomm-driver https://github.com/Dittobyte/Recompia/pull/1422
+  - *Why it matters:* Rule qualcomm-driver: The phone has Qualcomm driver 512.800.39 (0x80320027). A driver change is a separate A/B arm.
+- **shipwright-ports** released **v9.3.3-ports.1** “Ship of Harkinian — 9.3.3-ports.1” (20 Dec 2026) [doc] https://github.com/linkzenic/Shipwright-Ports/releases/tag/v9.3.3-ports.1
+- **roadrash64** released **v1.5.2** “Road Rash 64 Recompiled v1.5.2” (21 Dec 2026) [doc] https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.2
+- **lamborghini-recomp** merged #497 “refactor(controls): consolidate pedal bridges” (20 Dec 2026) [doc] · matches heat https://github.com/alondero/automobililamborghini-recomp/pull/497
+  - *Why it matters:* Rule heat: Heat is the limit (report 12, FPS 02). GameNative patch 0001's heat step sits at headroom 0.80 until the phone's thresholds are read (STATE open item 1).
+- **rexglue-sdk** released **nightly-20261219-98d64e9e** (pre-release) “Nightly 0.15.0-dev.g98d64e9e” (19 Dec 2026) [doc] https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261219-98d64e9e
+  - *Why it matters:* SDK update: games built on its template inherit its release matrix (Linux ARM64, no Android)
+- **Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (6 lines added, 6 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/
+  - added: With GameNative, Grand Theft Auto V Legacy is rated Unreliable on the Samsung Galaxy Z Fold7 : 183 of 264 play sessions ( 69% ) were playable , with a median of 32 FPS .
+  - added: From sessions in the 180 days up to December 24, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …
+  - added: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,746 of 5,425 sessions ( 69% ) were playable.
+  - added: - Grand Theft Auto V Legacy is rated Great or Works on 98 of 193 devices with enough data (51%); it is Unreliable on 91 and Broken on 4. Grand Theft Auto V Legacy on every device
+  - added: - On the Samsung Galaxy Z Fold7, 1,077 of 1,269 games with enough data (85%) are rated Great or Works; 150 are Unreliable and 42 are Broken. All games on the Samsung Galaxy Z Fold7
+  - added: With GameNative, Grand Theft Auto V Legacy is rated Unreliable on the Samsung Galaxy Z Fold7: 183 of 264 sessions (69%) were playable, with a median of 32 FPS. A verdict can be worse than the …
+  - removed: With GameNative, Grand Theft Auto V Legacy is rated Unreliable on the Samsung Galaxy Z Fold7 : 184 of 265 play sessions ( 69% ) were playable , with a median of 32 FPS .
+  - removed: From sessions in the 180 days up to December 23, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …
+  - removed: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,725 of 5,397 sessions ( 69% ) were playable.
+  - removed: - Grand Theft Auto V Legacy is rated Great or Works on 96 of 192 devices with enough data (50%); it is Unreliable on 92 and Broken on 4. Grand Theft Auto V Legacy on every device
+  - removed: - On the Samsung Galaxy Z Fold7, 1,072 of 1,266 games with enough data (85%) are rated Great or Works; 150 are Unreliable and 44 are Broken. All games on the Samsung Galaxy Z Fold7
+  - removed: With GameNative, Grand Theft Auto V Legacy is rated Unreliable on the Samsung Galaxy Z Fold7: 184 of 265 sessions (69%) were playable, with a median of 32 FPS. A verdict can be worse than the …
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04).
+- **Will GameNative run on the Samsung Galaxy Z Fold7? 1,269 games tested** changed (42 lines added, 42 removed) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
+  - added: On the Samsung Galaxy Z Fold7, 1,077 of 1,269 games with enough data (85%) are rated Great or Works; 150 are Unreliable and 42 are Broken.
+  - added: Based on 52,938 play sessions in the 180 days up to December 24, 2026, of which 43,289 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …
+  - added: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 192 in total.
+  - added: - Grand Theft Auto V Legacy ! Unreliable · 183 of 264 sessions playable ( 69% )
+  - added: - Project Zomboid ! Unreliable · 56 of 120 sessions playable ( 47% )
+  - added: - FINAL FANTASY TACTICS - The Ivalice Chronicles ! Unreliable · 33 of 112 sessions playable ( 29% )
+  - added: - The Elder Scrolls IV: Oblivion Game of the Year Edition (2009) ! Unreliable · 24 of 74 sessions playable ( 32% )
+  - added: - Dishonored ! Unreliable · 31 of 70 sessions playable ( 44% )
+  - removed: On the Samsung Galaxy Z Fold7, 1,072 of 1,266 games with enough data (85%) are rated Great or Works; 150 are Unreliable and 44 are Broken.
+  - removed: Based on 52,880 play sessions in the 180 days up to December 23, 2026, of which 43,252 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …
+  - removed: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 194 in total.
+  - removed: - Grand Theft Auto V Legacy ! Unreliable · 184 of 265 sessions playable ( 69% )
+  - removed: - Project Zomboid ! Unreliable · 57 of 121 sessions playable ( 47% )
+  - removed: - FINAL FANTASY TACTICS - The Ivalice Chronicles ! Unreliable · 35 of 114 sessions playable ( 31% )
+  - removed: - The Elder Scrolls IV: Oblivion Game of the Year Edition (2009) ! Unreliable · 29 of 79 sessions playable ( 37% )
+  - removed: - Dishonored ! Unreliable · 32 of 71 sessions playable ( 45% )
+  - … and 68 more lines
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs).
+- **Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices** changed (29 lines added, 30 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/
+  - added: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 58 of 168 devices with enough data (35%); it is Unreliable on 103 and Broken on 7.
+  - added: Based on 8,274 play sessions in the 180 days up to December 24, 2026, of which 4,387 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …
+  - added: ## Grand Theft Auto V Enhanced by device (168)
+  - added: \| AYN Thor · Adreno 740 \| Unreliable \| 1,069 \| 55% \| 46 \|
+  - added: \| AYN Odin3 · Adreno 830 \| Unreliable \| 428 \| 59% \| 57 \|
+  - added: \| Samsung SM-S948B · Adreno 840 \| Works \| 428 \| 68% \| 42 \|
+  - added: \| Samsung Galaxy S24 Ultra · Adreno 750 \| Unreliable \| 228 \| 48% \| 48 \|
+  - added: \| Xiaomi 25102PCBEG · Adreno 840 \| Unreliable \| 158 \| 58% \| 59 \|
+  - removed: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 58 of 169 devices with enough data (34%); it is Unreliable on 104 and Broken on 7.
+  - removed: Based on 8,251 play sessions in the 180 days up to December 23, 2026, of which 4,366 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …
+  - removed: ## Grand Theft Auto V Enhanced by device (169)
+  - removed: \| AYN Thor · Adreno 740 \| Unreliable \| 1,065 \| 55% \| 48 \|
+  - removed: \| AYN Odin3 · Adreno 830 \| Unreliable \| 429 \| 59% \| 57 \|
+  - removed: \| Samsung SM-S948B · Adreno 840 \| Works \| 412 \| 67% \| 39 \|
+  - removed: \| Samsung Galaxy S24 Ultra · Adreno 750 \| Unreliable \| 226 \| 47% \| 49 \|
+  - removed: \| Xiaomi 25102PCBEG · Adreno 840 \| Unreliable \| 159 \| 58% \| 59 \|
+  - … and 43 more lines
+  - *Why it matters:* Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md. Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3.
+- **Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 193 devices** changed (100 lines added, 90 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/
+  - added: It depends on the device. Grand Theft Auto V Legacy is rated Great or Works on 98 of 193 devices with enough data (51%); it is Unreliable on 91 and Broken on 4.
+  - added: Based on 22,603 play sessions in the 180 days up to December 24, 2026, of which 14,865 (66%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …
+  - added: ## Grand Theft Auto V Legacy by device (193)
+  - added: \| AYN Thor · Adreno 740 \| Works \| 4,801 \| 69% \| 32 \|
+  - added: \| AYN Odin3 · Adreno 830 \| Works \| 2,832 \| 73% \| 32 \|
+  - added: \| Retroid Pocket 6 · Adreno 740 \| Works \| 927 \| 65% \| 31 \|
+  - added: \| Retroid Pocket Nova · Adreno 740 \| Great \| 865 \| 72% \| 33 \|
+  - added: \| Samsung Galaxy S25 Ultra · Adreno 830 \| Works \| 729 \| 67% \| 31 \|
+  - removed: It depends on the device. Grand Theft Auto V Legacy is rated Great or Works on 91 of 184 devices with enough data (49%); it is Unreliable on 90 and Broken on 3.
+  - removed: Based on 21,278 play sessions in the 180 days up to December 17, 2026, of which 13,940 (66%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …
+  - removed: ## Grand Theft Auto V Legacy by device (184)
+  - removed: \| AYN Thor · Adreno 740 \| Works \| 4,571 \| 68% \| 32 \|
+  - removed: \| AYN Odin3 · Adreno 830 \| Works \| 2,646 \| 72% \| 32 \|
+  - removed: \| Retroid Pocket 6 · Adreno 740 \| Works \| 841 \| 63% \| 31 \|
+  - removed: \| Retroid Pocket Nova · Adreno 740 \| Great \| 793 \| 72% \| 34 \|
+  - removed: \| Samsung Galaxy S25 Ultra · Adreno 830 \| Works \| 715 \| 68% \| 31 \|
+  - … and 174 more lines
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **nxnative on Windows, Android or Switch 2? What Is Supported** changed (7 lines added, 7 removed) [report] https://nxnative.org/platforms/
+  - added: Short answer: nxnative is Apple-only. It runs on iPhone 15 Pro or newer, M1 iPads and Apple silicon Macs, and the official build runs on a Mac (see community Windows IPA builders in Easy Builder). …
+  - added: \| Windows / Linux \| Not supported by the official project; to build and sign iPhone/iPad packages on Windows or Linux without a Mac, see Easy Builder & Windows IPA builders , S2Arm (v0.8.3, Windows & …
+  - added: \| Android \| Not supported by the official project; community options: DroidPlay Core (v0.8.14, formerly droidnative, 181 stars), an Android Vulkan port running Switch and Switch 2 games natively, and …
+  - added: Apple, Windows, and Linux users can check S2Arm (v0.8.3, 5,120 stars, 197,837+ downloads), which keeps imported games in one iOS 18+ / macOS 15+ / Android (Beta) library app and supports Windows, …
+  - added: The tested list contains 682 games, checked December 19, 2026. 66 of them are Switch 2 games: Animal Crossing: New Horizons – Nintendo Switch 2 Edition, Bravely Default Flying Fairy HD Remaster, …
+  - added: Yes, on the Mac. As of December 19, 2026, 66 Switch 2 games are in the tested list: Animal Crossing: New Horizons – Nintendo Switch 2 Edition, Bravely Default Flying Fairy HD Remaster, Cyberpunk …
+  - added: From the official READMEs, checked December 19, 2026. Back to the nxnative guide.
+  - removed: Short answer: nxnative is Apple-only. It runs on iPhone 15 Pro or newer, M1 iPads and Apple silicon Macs, and the official build runs on a Mac (see community Windows IPA builders in Easy Builder). …
+  - removed: \| Windows / Linux \| Not supported by the official project; to build and sign iPhone/iPad packages on Windows without a Mac, see Easy Builder & Windows IPA builders , S2Arm (v0.6.9, bundled with …
+  - removed: \| Android \| Not supported by the official project; community options: DroidPlay Core (v0.8.13, formerly droidnative, 165 stars), an Android Vulkan port running Switch and Switch 2 games natively; see …
+  - removed: Apple and Windows users can check S2Arm (v0.6.9, 3,871 stars, 88,360+ downloads), which keeps imported games in one iOS 18+ / macOS 15+ library app and includes a Windows launcher for building …
+  - removed: The tested list contains 461 games, checked December 6, 2026. 25 of them are Switch 2 games: Cyberpunk 2077, Donkey Kong Bananza, Splatoon Raiders, Star Fox, Fast Fusion, Fire Emblem Fortune's Weave, …
+  - removed: Yes, on the Mac. As of December 6, 2026, 25 Switch 2 games are in the tested list: Cyberpunk 2077, Donkey Kong Bananza, Splatoon Raiders, Star Fox, Fast Fusion, Fire Emblem Fortune's Weave, Hyrule …
+  - removed: From the official READMEs, checked December 6, 2026. Back to the nxnative guide.
+  - *Why it matters:* Rule ocarina-picture: Ocarina's picture problems (research/objects): the flicker A/B decides whether Keep cave walls stays on (STATE open item 2).
+
+### Merged lately
+
+- **Banana Native** merged #1174 “vulkan: write the pipeline cache in paced pieces during play” (23 Dec 2026) [doc] · matches "pipeline cache" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1174
+- **Banana Native** merged #1175 “Android Prepare compares shader maps one row at a time” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1175
+- **Banana Native** merged #1177 “Tears of the Kingdom clears stale screen picks and matches inlined menu fades” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1177
+- **Banana Native** merged #1178 “Vulkan indexes synchronization records while flattening submissions” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1178
+- **Banana Native** merged #1179 “Android Prepare identifies empty compressed blocks after decoder failure” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1179
+- **Banana Native** merged #1180 “Host routes POSIX operations on live virtual descriptors” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1180
+- **Banana Native** merged #1181 “host: DM\_OPMODE takes the words handheld and docked” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1181
+- **Banana Native** merged #1182 “linux: a settings file for each console's games” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1182
+- **Banana Native** merged #1184 “Android: show the games' states sooner and keep the setup sheet's buttons in sight” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1184
+- **Banana Native** merged #1185 “linux: add AAudioStream\_getXRunCount to the AAudio shim, so the host builds again” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1185
+- **Banana Native** merged #1187 “Android: keep Home's tiles and the controller's place while its games are checked” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1187
+- **Banana Native** merged #1190 “Android: match the in-game menu to the active controller’s buttons” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1190
+- **Banana Native** merged #1191 “Android: speed up background checks of older shader libraries” (23 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1191
+- **Banana Native** merged #1192 “Android: cover the second built-in screen automatically under memory pressure” (24 Dec 2026) [doc] · matches "low memory" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1192
+- **Banana Native** merged #1194 “Reuse game checks on Home, add Rescan games and suppress duplicate add notices” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1194
+- **Banana Native** merged #1195 “Keep controller focus on enabled actions across launcher screens” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1195
+- **Banana Native** merged #1196 “Keep setup actions visible and continue Play after preparation” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1196
+- **Banana Native** merged #1197 “Reduce Fast Fusion race-entry memory on smaller devices and include missing particle shaders” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1197
+- **Banana Native** merged #1198 “Retain Vulkan backing images while placeholder views are cached” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1198
+- **Banana Native** merged #1199 “Expose second-screen controls and respond earlier to memory pressure” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1199
+- **Banana Native** merged #1200 “Use the same viewport origin rounding for XC3 layout and target binds” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1200
+- **Banana Native** merged #1202 “Organize Settings, mark per-game overrides and expand Reset to defaults” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1202
+- **Banana Native** merged #1204 “Fast Prepare: identify version-exclusive shaders in Mario Kart 8 Deluxe and Pokémon Violet” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1204
+- **Banana Native** merged #1205 “Android: dismiss loading on the first game frame and keep focus rings clear of labels” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1205
+- **GameNative** merged #2149 “Use Steam's root names for cloud keys and forget replaced entries” (23 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2149
+- **GameNative** merged #2696 “System menu: opt in to the foundation API the release build rejects” (23 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2696
+- **GameNative** merged #2697 “Steam Cloud: keep unchanged saves on a delta list, skip empty files in uploads” (23 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2697
+- **GameNative** merged #2698 “Fix container launch on Android 18: read the process id without the blocked field” (24 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2698
+- **GameNative proton-wine** merged #187 “win32u: generate an EDID for the virtual desktop monitor” (24 Dec 2026) [doc] https://github.com/GameNative/proton-wine/pull/187
+
+### Quoted code that changed
+
+- **DXVK** `src/util/config/config.cpp` (master) changed: “\[util\] Ignore default buffer lock range for Halo 2 Vista” (20 Dec 2026) [doc]. Quoted in research/adreno-830/notes/verification/translation-layers.verify.md, research/fps/04-gta-v-in-gamenative.md, research/fps/06-memory-and-platform-stability.md, research/fps/notes/verification/gtav-measurements.verify.md. https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp
+- **Dolphin** `Source/Core/VideoCommon/VideoConfig.cpp` (master) changed: “VideoCommon: Check for bad StereoMode config value and fallback to StereoMode::Off.” (15 Dec 2026) [doc]. Quoted in research/adreno-830/notes/emulator-ecosystem.md. https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/VideoConfig.cpp
+- **stevenmxz-drivers** `CREDITS.md` (A8xx) changed: “turnip: add A8xx SP hysteresis and GMEM autotune bandwidth tweak for patched builds” (21 Dec 2026) [doc]. Quoted in research/fps/notes/ocarina-adreno830-driver-mesh.md, research/turnip-adreno830/sources.md. https://github.com/StevenMXZ/Adreno-Tools-Drivers/blob/A8xx/CREDITS.md
+- **swap2-native** `dm/games/0400486024DEC000/README.md` (main) changed: “Android pools by parts: an ask across fresh parts grows one part over them” (24 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/ocarina-measurements.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/fps/notes/verification/ocarina-measurements.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md
+- **swap2-native** `docs/reference/memory.md` (main) changed: “Memory reference: part growing measured on the POCO” (24 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md
+- **swap2-native** `docs/reference/nvn-objects.md` (main) changed: “Android GPU waits: a CPU wait gives the parks up only once the GPU is idle” (24 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md
+- **heylisten** `docs/SWITCHES.md` (main) changed: “docs: switch lists regenerated (nn\_audio.c's lines moved by the saturation knee)” (18 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md
+
+### Pages that changed
+
+- **Release Notes — The Mesa 3D Graphics Library latest documentation** changed (1 lines added, 0 removed) [doc] https://docs.mesa3d.org/relnotes.html
+  - added: - 26.3.3 release notes
+
+### Issues and pull requests that match our questions
+
+- **Banana Native** #1193 “Kirby air riders” (open, 24 Dec 2026) [report] · matches qualcomm-driver https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1193
+- **GameNative** #2169 “Re-arm controller rumble from the current shared-memory value” (open, 23 Dec 2026) [report] · matches "GTA" https://github.com/utkarshdalal/GameNative/pull/2169
+- **GameNative** #2699 “Restore Wine's d3d10/d3d10\_1 when applying DXVK (stale 1.x d3d10.dll breaks DXVK 2.x)” (open, 24 Dec 2026) [report] · matches "D3D12" https://github.com/utkarshdalal/GameNative/pull/2699
+- **GameNative proton-wine** #188 “msvcrt: let a rethrow with no active exception propagate instead of dereferencing NULL” (open, 24 Dec 2026) [report] · matches windows-arm, "arm64ec" https://github.com/GameNative/proton-wine/pull/188
+- **FEX** #5328 “\[Bug\] WoW Classic (\_anniversary\_) on Winlator+FEX: NoExec instruction in entry block then C0000005 storm” (open, 18 Dec 2026) [report] · matches windows-arm, "arm64ec" https://github.com/FEX-Emu/FEX/issues/5328
+- **FEX** #6252 “\[Resident Evil Revelations 2\]: No controller input response” (closed, 23 Dec 2026) [report] · matches "Snapdragon" https://github.com/FEX-Emu/FEX/issues/6252
+- **FEX** #6260 “Ace Combat 8: DirectX 12 with Shader Model 6.6 or higher is required to run this game” (open, 24 Dec 2026) [report] · matches d3d12-arm, "Snapdragon" https://github.com/FEX-Emu/FEX/issues/6260
+- **Dolphin** #15137 “Android: Support XR glasses via external display output and full-res SBS” (open, 19 Dec 2026) [report] · matches "Android" https://github.com/dolphin-emu/dolphin/pull/15137
+- **Dolphin** #15143 “\[Android\] Remove deprecated, AndroidX-related Gradle flags” (open, 20 Dec 2026) [report] · matches "Android" https://github.com/dolphin-emu/dolphin/pull/15143
+- **Dolphin** #15150 “ArmCPUDetect: Detect FEAT\_AFP on Apple platforms” (open, 22 Dec 2026) [report] · matches "Android" https://github.com/dolphin-emu/dolphin/pull/15150
+- **swap2-native** #41 “\[DMSH\] Resident Evil Requiem (Switch 2): 164 reflection failures (\>64 bindings) and 5 mesh shader translation failures …” (open, 22 Dec 2026) [report] · matches adreno-830 https://github.com/mamcjr/Swap2-Native/issues/41
+- **droidplay-core** #573 “fix(vk): add opt-in normalized reciprocal \<=FLT\_MIN guard (DM\_VK\_DIV\_GUARD)” (open, 23 Dec 2026) [report] · matches adreno-830 https://github.com/enjoyerofslop/droidplay-core/pull/573
+- **droidplay-core** #574 “perf(vk): add opt-in 32/96 compute workgroup packer for wide-wave GPUs (DM\_SPV\_PACK\_WG)” (open, 23 Dec 2026) [report] · matches adreno-830 https://github.com/enjoyerofslop/droidplay-core/pull/574
+- **recompia** #965 “\[Android\] Allow importing and selecting custom Vulkan drivers on Mali GPUs” (closed, 19 Dec 2026) [report] · matches qualcomm-driver https://github.com/Dittobyte/Recompia/issues/965
+- **recompia** #508 “Research index: performance, graphics and compatibility findings (reference)” (closed, 21 Dec 2026) [report] · matches frame-cap https://github.com/Dittobyte/Recompia/issues/508
+- **heylisten** #177 “fix(vk): the uniform-buffer snapshot copy is made for every binding by default” (open, 18 Dec 2026) [report] · matches ocarina-picture https://github.com/Sacrappy/HeyListen/pull/177
+- **zelda64recomp-android** #4 “Unable to start the game - Snapdragon 8 elite” (closed, 23 Dec 2026) [report] · matches adreno-830 https://github.com/linkzenic/Zelda64Recomp-Android/issues/4
+- **lamborghini-recomp** #154 “Tidy-up: dedupe pedal-bridge code and shared guest constants (throttle vs brake)” (closed, 20 Dec 2026) [report] · matches heat https://github.com/alondero/automobililamborghini-recomp/issues/154
+
+### Commits that match our words
+
+- **GameNative** commit dd22b79394f9 “Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers (#2700)” (24 Dec 2026) [doc] · matches windows-arm, "arm64ec" https://github.com/utkarshdalal/GameNative/commit/dd22b79394f98fbf8a17b0f04b3985949c085d1f
 
 ## 23 December 2026
 

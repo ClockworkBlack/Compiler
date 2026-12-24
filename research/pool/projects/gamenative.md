@@ -132,7 +132,12 @@
 
 ## Merged in the last 30 days
 
+- [#2700](https://github.com/utkarshdalal/GameNative/pull/2700) “Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers” · 24 Dec 2026 · matches adreno-830, windows-arm, "Adreno 830", "arm64ec"
+- [#2698](https://github.com/utkarshdalal/GameNative/pull/2698) “Fix container launch on Android 18: read the process id without the blocked field” · 24 Dec 2026
+- [#2697](https://github.com/utkarshdalal/GameNative/pull/2697) “Steam Cloud: keep unchanged saves on a delta list, skip empty files in uploads” · 23 Dec 2026
+- [#2696](https://github.com/utkarshdalal/GameNative/pull/2696) “System menu: opt in to the foundation API the release build rejects” · 23 Dec 2026
 - [#2675](https://github.com/utkarshdalal/GameNative/pull/2675) “Fix Android 8 game launch crash from API 29 thermal listener” · 23 Dec 2026 · matches "thermal"
+- [#2149](https://github.com/utkarshdalal/GameNative/pull/2149) “Use Steam's root names for cloud keys and forget replaced entries” · 23 Dec 2026
 - [#2687](https://github.com/utkarshdalal/GameNative/pull/2687) “Fix the top crash and ANR clusters from Android vitals (1.4.2)” · 22 Dec 2026 · matches "Gamescope"
 - [#2686](https://github.com/utkarshdalal/GameNative/pull/2686) “Map GPU image pixels per CPU access on PowerVR” · 22 Dec 2026
 - [#2683](https://github.com/utkarshdalal/GameNative/pull/2683) “fix: gamescope touchscreen mode and cursor hiding” · 22 Dec 2026 · matches "Gamescope"
@@ -157,25 +162,22 @@
 - [#2661](https://github.com/utkarshdalal/GameNative/pull/2661) “First run: first game follow-ups; plan sheet shows what Optimize improved” · 21 Dec 2026
 - [#2660](https://github.com/utkarshdalal/GameNative/pull/2660) “Plan sheet: Manage subscription opens the billing page; plan strip and library tile fixes” · 21 Dec 2026
 - [#2659](https://github.com/utkarshdalal/GameNative/pull/2659) “First run: an updated install never gets the first game screen” · 21 Dec 2026
-- [#2658](https://github.com/utkarshdalal/GameNative/pull/2658) “First run: suggest a first game that works well on this device” · 21 Dec 2026
-- [#2657](https://github.com/utkarshdalal/GameNative/pull/2657) “System menu: plan strip in the profile card” · 21 Dec 2026
-- [#2627](https://github.com/utkarshdalal/GameNative/pull/2627) “Detect Ubisoft loaders in Binaries/Win32” · 21 Dec 2026
-- [#2655](https://github.com/utkarshdalal/GameNative/pull/2655) “FEX code caches: stop an image at once when the compiler cannot decode its recorded blocks” · 20 Dec 2026
-- [#2653](https://github.com/utkarshdalal/GameNative/pull/2653) “Proton 11.0-3 ARM64ec rebuild 6: manifest entry and default for new containers” · 20 Dec 2026 · matches windows-arm, "arm64ec"
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#2699](https://github.com/utkarshdalal/GameNative/pull/2699) “Restore Wine's d3d10/d3d10\_1 when applying DXVK (stale 1.x d3d10.dll breaks DXVK 2.x)” · open 24 Dec 2026 · matches "D3D12"
 - [#2691](https://github.com/utkarshdalal/GameNative/pull/2691) “feat: in-game keyboard supports other languages and lifts the input box above the keyboard” · open 23 Dec 2026 · matches "Gamescope"
+- [#2169](https://github.com/utkarshdalal/GameNative/pull/2169) “Re-arm controller rumble from the current shared-memory value” · open 23 Dec 2026 · matches "GTA"
 - [#2656](https://github.com/utkarshdalal/GameNative/pull/2656) “Improve S-Pen stylus support in old Samsung devices (OneUI 5/Android 13 and older)” · open 21 Dec 2026 · matches "Samsung"
 - [#2612](https://github.com/utkarshdalal/GameNative/pull/2612) “Emulation: run cross86 in place of FEXCore on arm64ec prefixes” · open 11 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2546](https://github.com/utkarshdalal/GameNative/pull/2546) “Add Proton 11.0-3 to the component manifest” · closed 1 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2525](https://github.com/utkarshdalal/GameNative/pull/2525) “feat: raise vm.max\_map\_count on Retroid & AYN devices to support large game” · closed 29 Nov 2026 · matches memory, d3d12-arm, "vkd3d", "D3D12"
-- [#2498](https://github.com/utkarshdalal/GameNative/pull/2498) “Gamescope: the cursor follows the show-cursor setting” · open 24 Nov 2026 · matches "Gamescope"
 
-## Commits that match our words (85 commits in the window)
+## Commits that match our words (90 commits in the window)
 
+- [dd22b79394f9](https://github.com/utkarshdalal/GameNative/commit/dd22b79394f98fbf8a17b0f04b3985949c085d1f) “Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers (#2700)” · 24 Dec 2026 · matches windows-arm, "arm64ec"
 - [995910e0be45](https://github.com/utkarshdalal/GameNative/commit/995910e0be45eaefa41ba1df8206b4c7dc5e1b48) “Fix Android 8 game launch crash from API 29 thermal listener (#2675)” · 23 Dec 2026 · matches "thermal"
 - [4a320d8da07f](https://github.com/utkarshdalal/GameNative/commit/4a320d8da07f9104d0d0cb65377f65e1c1917a44) “fix: gamescope touchscreen mode and cursor hiding (#2683)” · 22 Dec 2026 · matches "Gamescope"
 - [4d837b92e6ab](https://github.com/utkarshdalal/GameNative/commit/4d837b92e6ab2334a83cae5a6304bc60ed48cec3) “Proton 11.0-3 ARM64ec rebuild 9: manifest entry and default for new containers (#2679)” · 22 Dec 2026 · matches windows-arm, "arm64ec"

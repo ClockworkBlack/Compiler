@@ -33,7 +33,7 @@
 - [#14899](https://github.com/dolphin-emu/dolphin/pull/14899) pull request: **merged** 4 Oct 2026 · “VideoCommon: Work around Adreno TEV zero input miscompilation” · cited in research/adreno-830/notes/emulator-ecosystem.md, research/adreno-830/notes/verification/emulator-ecosystem.verify.md
 - [#14958](https://github.com/dolphin-emu/dolphin/pull/14958) pull request: **merged** 31 Oct 2026 · “Vulkan: Allow custom drivers on Mali devices” · cited in research/adreno-830/notes/emulator-ecosystem.md
 - [#15071](https://github.com/dolphin-emu/dolphin/pull/15071) pull request: **merged** 2 Dec 2026 · “Android: Allow custom drivers regardless of GPU vendor” · cited in research/adreno-830/notes/emulator-ecosystem.md, research/adreno-830/notes/verification/emulator-ecosystem.verify.md
-- [#15089](https://github.com/dolphin-emu/dolphin/pull/15089) pull request: **open** 5 Dec 2026 · “AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
+- [#15089](https://github.com/dolphin-emu/dolphin/pull/15089) pull request: **open** 21 Dec 2026 · “AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
 
 ## Merged in the last 30 days that match our words
 
@@ -44,6 +44,9 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#15150](https://github.com/dolphin-emu/dolphin/pull/15150) “ArmCPUDetect: Detect FEAT\_AFP on Apple platforms” · open 22 Dec 2026 · matches "Android"
+- [#15143](https://github.com/dolphin-emu/dolphin/pull/15143) “\[Android\] Remove deprecated, AndroidX-related Gradle flags” · open 20 Dec 2026 · matches "Android"
+- [#15137](https://github.com/dolphin-emu/dolphin/pull/15137) “Android: Support XR glasses via external display output and full-res SBS” · open 19 Dec 2026 · matches "Android"
 - [#15117](https://github.com/dolphin-emu/dolphin/pull/15117) “Increase fast forward speed limit range to 400%” · open 17 Dec 2026 · matches "Android"
 - [#15127](https://github.com/dolphin-emu/dolphin/pull/15127) “Android: Automatically assign Gaming Control Center gamepads” · closed 16 Dec 2026 · matches "Android"
 - [#15107](https://github.com/dolphin-emu/dolphin/pull/15107) “Android: Adjust custom RTC date picker end year to 2099 to match GameCube and Qt UI.” · open 13 Dec 2026 · matches "Android"
@@ -74,5 +77,5 @@ The latest commit that touched each file on its branch.
 - [`Source/Core/VideoCommon/DriverDetails.cpp` on master](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/DriverDetails.cpp): 4 Oct 2026 “VideoCommon: Work around Adreno TEV zero input miscompilation” · quoted in research/adreno-830/notes/emulator-ecosystem.md
 - [`Source/Core/VideoCommon/DriverDetails.h` on master](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/DriverDetails.h): 4 Oct 2026 “VideoCommon: Work around Adreno TEV zero input miscompilation” · quoted in research/adreno-830/notes/emulator-ecosystem.md
 - [`Source/Core/VideoCommon/VideoBackendBase.cpp` on master](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/VideoBackendBase.cpp): 31 Aug 2026 “VideoCommon: Prefer Vulkan over OpenGL on Linux” · quoted in research/adreno-830/notes/emulator-ecosystem.md
-- [`Source/Core/VideoCommon/VideoConfig.cpp` on master](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/VideoConfig.cpp): 30 Oct 2026 “Merge pull request #14866 from SuperSamus/efb-to-texture-clear-byte” · quoted in research/adreno-830/notes/emulator-ecosystem.md
+- [`Source/Core/VideoCommon/VideoConfig.cpp` on master](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/VideoConfig.cpp): 15 Dec 2026 “VideoCommon: Check for bad StereoMode config value and fallback to StereoMode::Off.” · quoted in research/adreno-830/notes/emulator-ecosystem.md
 - [`Source/Core/VideoCommon/VideoConfig.h` on master](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/VideoConfig.h): 3 Oct 2026 “VideoCommon: Option for byte to memset in RAM when \`EFBToTextureEnable = True\`” · quoted in research/adreno-830/notes/emulator-ecosystem.md

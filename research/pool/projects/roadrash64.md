@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v1.5.2**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.2) “Road Rash 64 Recompiled v1.5.2” · 21 Dec 2026 · 4 files
+  - Road Rash 64 Recompiled 1.5.2 · Fixed a crash when selecting Big Game Co-op during an active online session. Offline A and Start still open co-op normally. This addresses a reproduced path to the failure in #51. · The game now rejects invalid mode changes before leaving the current screen. If a …
 - [**v1.5.1**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.1) “Road Rash 64 Recompiled v1.5.1” · 5 Dec 2026 · 4 files
   - Road Rash 64 Recompiled 1.5.1 · Extreme Traffic: up to 64 cars with denser, spaced encounters in solo Thrash, local multiplayer and online race setup. Big Game and Big Game Co-op retain their existing traffic rules. Ordinary traffic settings remain unchanged. · Traffic flow: crowded spawn locations …
 - [**v1.5.0**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.0) “Road Rash 64 Recompiled 1.5.0” · 14 Nov 2026 · 4 files
@@ -24,8 +26,6 @@
   - What’s new in 1.4.4 · Smoother rival audio: steadier engine sounds in groups, with more gradual volume changes as bikes approach and move away. · More varied opponents: AI riders choose from the full bike pool for the selected level, independently of your bike choice. · Thrash fixes: saved race …
 - [**v1.4.3**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.3) “Road Rash 64 Recompiled 1.4.3” · 2 Oct 2026 · 6 files
   - What's new in 1.4.3 · Big Game progress: Insanity bonus-level progress and save labels now persist across restarts. The original ending plays once while completed races remain available for earning bike money. · Rival motorcycle audio: stronger nearby engines, greater audible range, improved …
-- [**v1.4.2**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.2) “Road Rash 64 Recompiled 1.4.2” · 29 Sep 2026 · 5 files
-  - What’s new in 1.4.2 · MK64 items — experimental: shells, bananas, mushrooms, Lightning, Star, Boo and more on imported tracks. A saved race option enables them; item cycling shares the weapon HUD. These items are still being tested, including the latest cycling, collision and Lightning visuals. · …
 
 ## Pull requests and issues the research follows
 

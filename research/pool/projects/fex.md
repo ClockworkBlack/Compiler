@@ -53,12 +53,14 @@
 - [#6190](https://github.com/FEX-Emu/FEX/pull/6190) “AVX-IFMA support” · 1 Dec 2026 · matches "AVX"
 - [#6183](https://github.com/FEX-Emu/FEX/pull/6183) “github: Set up new ARMv9.0 runner” · 30 Nov 2026 · matches "Snapdragon"
 - [#6058](https://github.com/FEX-Emu/FEX/pull/6058) “AVX-VNNI-INT(8/16) support” · 30 Nov 2026 · matches "AVX"
-- [#6158](https://github.com/FEX-Emu/FEX/pull/6158) “HostFeatures: Move AVX feature flag” · 24 Nov 2026 · matches "AVX"
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#6260](https://github.com/FEX-Emu/FEX/issues/6260) “Ace Combat 8: DirectX 12 with Shader Model 6.6 or higher is required to run this game” · open 24 Dec 2026 · matches d3d12-arm, "Snapdragon"
+- [#6252](https://github.com/FEX-Emu/FEX/issues/6252) “\[Resident Evil Revelations 2\]: No controller input response” · closed 23 Dec 2026 · matches "Snapdragon"
+- [#5328](https://github.com/FEX-Emu/FEX/issues/5328) “\[Bug\] WoW Classic (\_anniversary\_) on Winlator+FEX: NoExec instruction in entry block then C0000005 storm” · open 18 Dec 2026 · matches windows-arm, "arm64ec"
 - [#6238](https://github.com/FEX-Emu/FEX/pull/6238) “Implement full x86-64-v4 (AVX-512F/CD/DQ/BW/VL) support with tests” · closed 14 Dec 2026 · matches "AVX"
 - [#6237](https://github.com/FEX-Emu/FEX/pull/6237) “Implement x87 precision control for reduced precision mode” · open 14 Dec 2026 · matches "GTA"
 - [#5932](https://github.com/FEX-Emu/FEX/issues/5932) “\[Diablo II: Resurrected\]: \[fails to start\]” · open 9 Dec 2026 · matches windows-arm, "arm64ec"
@@ -68,7 +70,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#6180](https://github.com/FEX-Emu/FEX/issues/6180) “\[GTA San Andreas\]: hangs at end of intro cutscene with X87ReducedPrecision” · open 28 Nov 2026 · matches "GTA"
 - [#6014](https://github.com/FEX-Emu/FEX/issues/6014) “.NET 6 (x64) CoreCLR JIT code hits "Invalid instruction in entry block" under ARM64EC FEX (Proton Experimental ARM64)” · open 26 Nov 2026 · matches windows-arm, "arm64ec", "Snapdragon"
 - [#6164](https://github.com/FEX-Emu/FEX/issues/6164) “ARM64EC: x64 debug-register (hardware execute breakpoint) support is disabled — breaks PACE License Services (LDSvc.exe)” · open 25 Nov 2026 · matches windows-arm, "arm64ec"
-- [#6137](https://github.com/FEX-Emu/FEX/issues/6137) “FEX x86 WOW64 support and x64 ARM64EC startup on Windows 11 23H2 (Cortex-A57)” · closed 24 Nov 2026 · matches windows-arm, "arm64ec"
 - [#5901](https://github.com/FEX-Emu/FEX/issues/5901) “rt\_sigreturn leaves InSyscallInfo stale, causing later signal frames to overwrite the guest stack” · open 24 Nov 2026 · matches "Snapdragon"
 
 ## Code the research quotes

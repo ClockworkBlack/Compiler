@@ -39,8 +39,13 @@
 ## Merged in the last 30 days that match our words
 
 - [#474](https://github.com/enjoyerofslop/droidplay-core/pull/474) “Android: a pass whose colour targets are layers of one image draws into one-layer scratch images on Qualcomm's driver, so Ocarina of Time's …” · 24 Nov 2026 · matches adreno-830
-- [#473](https://github.com/enjoyerofslop/droidplay-core/pull/473) “Android: occlusion reports no longer push timestamps out of the pending render-condition list, so Ocarina of Time's water is not cleared to …” · 24 Nov 2026 · matches ocarina-picture
-- [#471](https://github.com/enjoyerofslop/droidplay-core/pull/471) “Android: a byte budget for the images (DM\_VK\_IMAGE\_BUDGET\_MB) evicts the least recently looked-up ones where memory pressure can't be read” · 24 Nov 2026 · matches memory
+
+## Issues and pull requests that match our questions
+
+Reports, not facts: what users or developers say, unchecked.
+
+- [#574](https://github.com/enjoyerofslop/droidplay-core/pull/574) “perf(vk): add opt-in 32/96 compute workgroup packer for wide-wave GPUs (DM\_SPV\_PACK\_WG)” · open 23 Dec 2026 · matches adreno-830
+- [#573](https://github.com/enjoyerofslop/droidplay-core/pull/573) “fix(vk): add opt-in normalized reciprocal \<=FLT\_MIN guard (DM\_VK\_DIV\_GUARD)” · open 23 Dec 2026 · matches adreno-830
 
 ## Code the research quotes
 

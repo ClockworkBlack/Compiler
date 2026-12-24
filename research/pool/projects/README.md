@@ -8,15 +8,15 @@ One page per project: its releases, the pull requests and issues the research ci
 
 - [Banana Native](banana-native.md) · git.eden-emu.dev/Wick3dPhant0m/BananaNative · newest r0.4.0-preview (19 Dec 2026) · 129 followed (30 open)
 - [GameNative](gamenative.md) · github.com/utkarshdalal/GameNative · newest v1.4.2 (7 Dec 2026) · 88 followed (3 open)
-- [GameNative proton-wine](proton-wine.md) · github.com/GameNative/proton-wine · newest proton-11.0-3-20261222 (22 Dec 2026) · 7 followed (2 open)
+- [GameNative proton-wine](proton-wine.md) · github.com/GameNative/proton-wine · newest proton-11.0-3-20261224 (24 Dec 2026) · 7 followed (2 open)
 
 ## Checked weekly
 
 - [AdrenoToolsDrivers (Qualcomm driver packages)](adrenotools-drivers.md) · github.com/K11MCH1/AdrenoToolsDrivers · newest v840 (14 Jan 2026)
 - [Anka Native](anka-native.md) · github.com/EddizEge/AnkaNative · newest v0.3.0 (15 Nov 2026) · 9 followed (8 open)
-- [Banners-Turnip](banners-turnip.md) · github.com/The412Banner/Banners-Turnip · newest v27.0.0-20261217-r2 (17 Dec 2026) · 1 followed (0 open)
+- [Banners-Turnip](banners-turnip.md) · github.com/The412Banner/Banners-Turnip · newest v27.0.0-20261224-r3 (24 Dec 2026) · 1 followed (0 open)
 - [Dolphin](dolphin.md) · github.com/dolphin-emu/dolphin · newest 2609b (7 Nov 2026) · 6 followed (2 open)
-- [droiddeck-drivers](droiddeck-drivers.md) · github.com/Droid-Deck/Drivers · newest DD-Turnip-v1.7.0 (16 Dec 2026)
+- [droiddeck-drivers](droiddeck-drivers.md) · github.com/Droid-Deck/Drivers · newest DD-Turnip-v1.9.0 (24 Dec 2026)
 - [droidplay-core](droidplay-core.md) · github.com/enjoyerofslop/droidplay-core · newest v0.8.14 (25 Nov 2026) · 6 followed (1 open)
 - [DXVK](dxvk.md) · github.com/doitsujin/dxvk · newest v3.2.1 (8 Dec 2026) · 1 followed (0 open)
 - [FEX](fex.md) · github.com/FEX-Emu/FEX · newest FEX-2612.1 (11 Dec 2026) · 6 followed (4 open)
@@ -31,17 +31,17 @@ One page per project: its releases, the pull requests and issues the research ci
 - [ntsync-android](ntsync-android.md) · github.com/GameNative/ntsync-android · newest v0.2.0 (24 Oct 2026)
 - [oot-native](oot-native.md) · github.com/P1R4N351/oot-android · newest v0.2.0-beta.2 (21 Nov 2026) · 4 followed (4 open)
 - [oot-recompiled](oot-recompiled.md) · github.com/JonB-Dev/oot-recompiled
-- [recompia](recompia.md) · github.com/Dittobyte/Recompia · newest v0.25.6 (16 Dec 2026) · 2 followed (1 open)
-- [rexglue-sdk](rexglue-sdk.md) · github.com/rexglue/rexglue-sdk · newest v0.15.0 (13 Dec 2026)
-- [roadrash64](roadrash64.md) · github.com/linkssy2/RoadRash64Recompiled · newest v1.5.1 (5 Dec 2026) · 1 followed (0 open)
-- [shipwright-ports](shipwright-ports.md) · github.com/linkzenic/Shipwright-Ports · newest v9.3.2-ports.3 (13 Dec 2026)
+- [recompia](recompia.md) · github.com/Dittobyte/Recompia · newest v0.25.11 (22 Dec 2026) · 2 followed (1 open)
+- [rexglue-sdk](rexglue-sdk.md) · github.com/rexglue/rexglue-sdk · newest nightly-20261219-98d64e9e (19 Dec 2026)
+- [roadrash64](roadrash64.md) · github.com/linkssy2/RoadRash64Recompiled · newest v1.5.2 (21 Dec 2026) · 1 followed (0 open)
+- [shipwright-ports](shipwright-ports.md) · github.com/linkzenic/Shipwright-Ports · newest v9.3.3-ports.1 (20 Dec 2026)
 - [stevenmxz-drivers](stevenmxz-drivers.md) · github.com/StevenMXZ/Adreno-Tools-Drivers · newest v27.0.0-R4-patch (13 Dec 2026) · 1 followed (0 open)
-- [swap2-native](swap2-native.md) · github.com/mamcjr/Swap2-Native · newest v0.2.5-beta (13 Dec 2026)
+- [swap2-native](swap2-native.md) · github.com/mamcjr/Swap2-Native · newest v0.2.7-beta (18 Dec 2026)
 - [unleashed-recomp](unleashed-recomp.md) · github.com/hedge-dev/UnleashedRecomp · newest v1.0.3 (3 Apr 2025)
 - [unleashed-recomp-android](unleashed-recomp-android.md) · github.com/SansNope/UnleashedRecomp-Android · newest v0.6.1 (10 Oct 2026) · 1 followed (0 open)
 - [vkd3d-proton](vkd3d-proton.md) · github.com/HansKristian-Work/vkd3d-proton · newest v3.2 (4 Dec 2026) · 5 followed (1 open)
 - [wcw-nwo-world-tour](wcw-nwo-world-tour.md) · github.com/jessetbh/WCWvsNWOWorldTourRecomp · newest v0.3.2 (15 Nov 2026) · 1 followed (0 open)
-- [Wine](wine.md) · github.com/wine-mirror/wine · newest wine-12.0-rc2 (11 Dec 2026)
+- [Wine](wine.md) · github.com/wine-mirror/wine · newest wine-12.0-rc3 (18 Dec 2026)
 - [zelda64recomp](zelda64recomp.md) · github.com/Zelda64Recomp/Zelda64Recomp · newest v1.2.2 (27 Aug 2025) · 1 followed (0 open)
 - [zelda64recomp-android](zelda64recomp-android.md) · github.com/linkzenic/Zelda64Recomp-Android · newest 1.0 (24 Nov 2026)
 

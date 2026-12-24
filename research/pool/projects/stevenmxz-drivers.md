@@ -47,4 +47,4 @@ Reports, not facts: what users or developers say, unchecked.
 
 The latest commit that touched each file on its branch.
 
-- [`CREDITS.md` on A8xx](https://github.com/StevenMXZ/Adreno-Tools-Drivers/blob/A8xx/CREDITS.md): 13 Dec 2026 “turnip: add A7xx gen1 MR !45752 and RE Engine A6xx/A7xx workarounds” · quoted in research/fps/notes/ocarina-adreno830-driver-mesh.md, research/turnip-adreno830/sources.md
+- [`CREDITS.md` on A8xx](https://github.com/StevenMXZ/Adreno-Tools-Drivers/blob/A8xx/CREDITS.md): 21 Dec 2026 “turnip: add A8xx SP hysteresis and GMEM autotune bandwidth tweak for patched builds” · quoted in research/fps/notes/ocarina-adreno830-driver-mesh.md, research/turnip-adreno830/sources.md

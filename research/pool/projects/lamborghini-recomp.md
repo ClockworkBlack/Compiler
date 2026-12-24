@@ -33,12 +33,14 @@
 
 ## Merged in the last 30 days that match our words
 
+- [#497](https://github.com/alondero/automobililamborghini-recomp/pull/497) “refactor(controls): consolidate pedal bridges” · 20 Dec 2026 · matches heat
 - [#481](https://github.com/alondero/automobililamborghini-recomp/pull/481) “fix(android): stop with a message when the driver rejects RT64 pipelines” · 10 Dec 2026 · matches qualcomm-driver, d3d12-arm
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#154](https://github.com/alondero/automobililamborghini-recomp/issues/154) “Tidy-up: dedupe pedal-bridge code and shared guest constants (throttle vs brake)” · closed 20 Dec 2026 · matches heat
+- [#141](https://github.com/alondero/automobililamborghini-recomp/issues/141) “Optional steering smoothing mode (slew-rate limiter on stick\_x)” · closed 20 Dec 2026 · matches heat
 - [#367](https://github.com/alondero/automobililamborghini-recomp/issues/367) “\[BUG\] Adreno 750 system driver rejects RT64 shaders then crashes binding a null pipeline” · open 11 Dec 2026 · matches qualcomm-driver
 - [#419](https://github.com/alondero/automobililamborghini-recomp/issues/419) “Android: JP weather package startup SIGSEGV on SM-T720” · open 5 Dec 2026 · matches d3d12-arm
-- [#141](https://github.com/alondero/automobililamborghini-recomp/issues/141) “Optional steering smoothing mode (slew-rate limiter on stick\_x)” · open 29 Nov 2026 · matches heat

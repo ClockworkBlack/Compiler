@@ -26,3 +26,9 @@
   - Samsung startup fix Custom driver hook fix N64 Mode compatibility
 - [**0.6.2**](https://github.com/linkzenic/Zelda64Recomp-Android/releases/tag/0.6.2) · 29 Jun 2026 · 1 file
   - N64 Mode for more devices Pixel / non-Adreno startup fixes Save time reset fixes Full modded Start Game may still require Adreno-compatible devices.
+
+## Issues and pull requests that match our questions
+
+Reports, not facts: what users or developers say, unchecked.
+
+- [#4](https://github.com/linkzenic/Zelda64Recomp-Android/issues/4) “Unable to start the game - Snapdragon 8 elite” · closed 23 Dec 2026 · matches adreno-830

@@ -15,6 +15,7 @@
 
 ## Tags (newest first)
 
+- [wine-12.0-rc3](https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc3) · 18 Dec 2026
 - [wine-12.0-rc2](https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc2) · 11 Dec 2026
 - [wine-12.0-rc1](https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc1) · 4 Dec 2026
 - [wine-11.23](https://github.com/wine-mirror/wine/releases/tag/wine-11.23) · 27 Nov 2026
@@ -24,7 +25,6 @@
 - [wine-11.19](https://github.com/wine-mirror/wine/releases/tag/wine-11.19)
 - [wine-11.18](https://github.com/wine-mirror/wine/releases/tag/wine-11.18)
 - [wine-11.17](https://github.com/wine-mirror/wine/releases/tag/wine-11.17)
-- [wine-11.16](https://github.com/wine-mirror/wine/releases/tag/wine-11.16)
 
 ## Code the research quotes
 

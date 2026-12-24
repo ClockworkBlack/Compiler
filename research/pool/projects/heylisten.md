@@ -35,8 +35,14 @@
 - [#93](https://github.com/Sacrappy/HeyListen/issues/93) issue: **closed** 10 Dec 2026 · “Flickering at night / dark scene” · cited in research/objects/sources.md
 - [#112](https://github.com/Sacrappy/HeyListen/issues/112) issue: **open** 11 Dec 2026 · “Weird black flickering while changing items” · cited in research/objects/sources.md
 
+## Issues and pull requests that match our questions
+
+Reports, not facts: what users or developers say, unchecked.
+
+- [#177](https://github.com/Sacrappy/HeyListen/pull/177) “fix(vk): the uniform-buffer snapshot copy is made for every binding by default” · open 18 Dec 2026 · matches ocarina-picture
+
 ## Code the research quotes
 
 The latest commit that touched each file on its branch.
 
-- [`docs/SWITCHES.md` on main](https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md): 14 Dec 2026 “docs: switch lists regenerated (vk\_texture.cpp's lines moved by the zero check's comment)” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md
+- [`docs/SWITCHES.md` on main](https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md): 18 Dec 2026 “docs: switch lists regenerated (nn\_audio.c's lines moved by the saturation knee)” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md

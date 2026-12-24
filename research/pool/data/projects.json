@@ -2197,7 +2197,7 @@
   },
   "banana-native": {
    "commits": {
-    "count": 164,
+    "count": 194,
     "matches": [
      {
       "date": "2026-12-23",
@@ -4830,14 +4830,25 @@
    "label": "doc",
    "matches": [
     {
-     "date": "2026-12-23",
-     "key": "#1174",
-     "kind": "pull",
+     "date": "2026-12-24",
+     "key": "#1193",
+     "kind": "issue",
      "state": "open",
-     "title": "vulkan: write the pipeline cache in paced pieces during play",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1174",
+     "title": "Kirby air riders",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1193",
      "why": [
-      "\"pipeline cache\""
+      "qualcomm-driver"
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1006",
+     "kind": "issue",
+     "state": "open",
+     "title": "Zelda ocarina of time on galaxy s21 ultra(runs)",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1006",
+     "why": [
+      "\"Samsung\""
      ]
     },
     {
@@ -4960,17 +4971,6 @@
      "why": [
       "\"RAM saver\"",
       "\"low memory\""
-     ]
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#1006",
-     "kind": "issue",
-     "state": "open",
-     "title": "Zelda ocarina of time on galaxy s21 ultra(runs)",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1006",
-     "why": [
-      "\"Samsung\""
      ]
     },
     {
@@ -5182,6 +5182,165 @@
    ],
    "merged": [
     {
+     "date": "2026-12-24",
+     "key": "#1205",
+     "title": "Android: dismiss loading on the first game frame and keep focus rings clear of labels",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1205"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1204",
+     "title": "Fast Prepare: identify version-exclusive shaders in Mario Kart 8 Deluxe and Pokémon Violet",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1204"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1202",
+     "title": "Organize Settings, mark per-game overrides and expand Reset to defaults",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1202"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1200",
+     "title": "Use the same viewport origin rounding for XC3 layout and target binds",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1200"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1199",
+     "title": "Expose second-screen controls and respond earlier to memory pressure",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1199"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1198",
+     "title": "Retain Vulkan backing images while placeholder views are cached",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1198"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1197",
+     "title": "Reduce Fast Fusion race-entry memory on smaller devices and include missing particle shaders",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1197"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1196",
+     "title": "Keep setup actions visible and continue Play after preparation",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1196"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1195",
+     "title": "Keep controller focus on enabled actions across launcher screens",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1195"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1194",
+     "title": "Reuse game checks on Home, add Rescan games and suppress duplicate add notices",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1194"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1192",
+     "title": "Android: cover the second built-in screen automatically under memory pressure",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1192",
+     "why": [
+      "\"low memory\""
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1191",
+     "title": "Android: speed up background checks of older shader libraries",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1191"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1190",
+     "title": "Android: match the in-game menu to the active controller’s buttons",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1190"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1187",
+     "title": "Android: keep Home's tiles and the controller's place while its games are checked",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1187"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1185",
+     "title": "linux: add AAudioStream_getXRunCount to the AAudio shim, so the host builds again",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1185"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1184",
+     "title": "Android: show the games' states sooner and keep the setup sheet's buttons in sight",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1184"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1182",
+     "title": "linux: a settings file for each console's games",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1182"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1181",
+     "title": "host: DM_OPMODE takes the words handheld and docked",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1181"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1180",
+     "title": "Host routes POSIX operations on live virtual descriptors",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1180"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1179",
+     "title": "Android Prepare identifies empty compressed blocks after decoder failure",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1179"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1178",
+     "title": "Vulkan indexes synchronization records while flattening submissions",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1178"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1177",
+     "title": "Tears of the Kingdom clears stale screen picks and matches inlined menu fades",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1177"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1176",
+     "title": "Host parks exact 20 µs sleeps and recognizes repeating yield sites",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1176",
+     "why": [
+      "frame-cap"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1175",
+     "title": "Android Prepare compares shader maps one row at a time",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1175"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#1174",
+     "title": "vulkan: write the pipeline cache in paced pieces during play",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1174",
+     "why": [
+      "\"pipeline cache\""
+     ]
+    },
+    {
      "date": "2026-12-23",
      "key": "#1173",
      "title": "Android: preserve game intervals without a measured step and pace 30 Hz movies",
@@ -5210,171 +5369,6 @@
      "key": "#1169",
      "title": "Launcher redesign, and a 30 fps cap and Hold 60 for games with sead's frame-rate controller",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1169"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1166",
-     "title": "Mewgenics: Change readiness status to Supported, plus README description.",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1166",
-     "why": [
-      "\"RAM saver\""
-     ]
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1165",
-     "title": "Mewgenics: RAM saver for devices with 12GB RAM or less",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1165",
-     "why": [
-      "\"RAM saver\""
-     ]
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1109",
-     "title": "hid: a cancelled touch gives the touch mouse no click",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1109"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#946",
-     "title": "shader_split: filter targeted zip members and stream Viper LZ4 chunks (#888)",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/946"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1162",
-     "title": "linux: stop the AppImage build when appimagetool fails",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1162"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1159",
-     "title": "host: hash wait buckets, batch uemalloc accounting, and fast-path bigstack init",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1159"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1158",
-     "title": "test_vk_encoder_wait: build again after the encoder spin change (#1103)",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1158"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1157",
-     "title": "Vulkan: exclude startup pipeline preparation from GPU queue wait timeouts",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1157"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1156",
-     "title": "Android: match automatic console mode and resolution to the active display",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1156"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1155",
-     "title": "Vulkan: restore Breath of the Wild shrine lighting on older Adreno drivers",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1155",
-     "why": [
-      "qualcomm-driver"
-     ]
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1154",
-     "title": "linux: linux-pack.sh lib builds a library the packer accepts",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1154"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1153",
-     "title": "Vulkan: isolate texture scan results on Adreno",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1153",
-     "why": [
-      "qualcomm-driver"
-     ]
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1152",
-     "title": "FS: route SDK-owned RAM disks to the SDK so Switch Sports Resort boots",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1152"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1151",
-     "title": "NVN: reuse larger command blocks after the pool fills with small ones",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1151"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1150",
-     "title": "Vulkan: preserve GPU-written textures when Finalize overlaps view creation",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1150"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1149",
-     "title": "linux: the AppImage waits for every saved shader at a start",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1149",
-     "why": [
-      "\"pipeline cache\""
-     ]
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1148",
-     "title": "Android: add measured Fast Prepare lists for 19 games and fix shader discovery",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1148"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1147",
-     "title": "Add 12 provisional Switch 2 profiles from nxnative",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1147"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1146",
-     "title": "Add 43 provisional Switch profiles from nxnative",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1146"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1145",
-     "title": "Feed short AAudio bursts on normal latency streams",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1145"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1144",
-     "title": "Run movie decoder entry points on the host stack",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1144"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1143",
-     "title": "Keep Tears of the Kingdom screen picks alive through consumption",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1143"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1142",
-     "title": "Preserve the written slot when Vulkan colour views repeat",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1142"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1141",
-     "title": "Report Switch 2 display tiers to guest Vulkan and OE",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1141"
-    },
-    {
-     "date": "2026-12-22",
-     "key": "#1140",
-     "title": "Read three stripped Unity Shader layouts by type hash",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1140"
     }
    ],
    "name": "Banana Native",
@@ -5542,84 +5536,84 @@
    "read": true,
    "releases": [
     {
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "files": 20,
-     "name": "Turnip v27.0.0-20261217-r2",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (cb87c77, 2026-12-17). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261217-r2",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261217-r2"
+     "name": "Turnip v27.0.0-20261224-r3",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (3782594, 2026-12-24). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261224-r3",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261224-r3"
     },
     {
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "files": 20,
-     "name": "Turnip v27.0.0-20261217",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (5cc1558, 2026-12-17). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261217",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261217"
+     "name": "Turnip v27.0.0-20261224-r2",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (bac9247, 2026-12-24). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261224-r2",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261224-r2"
     },
     {
-     "date": "2026-12-16",
+     "date": "2026-12-24",
      "files": 20,
-     "name": "Turnip v27.0.0-20261216-r3",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (d3833b6, 2026-12-16). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261216-r3",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216-r3"
+     "name": "Turnip v27.0.0-20261224",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (3060a45, 2026-12-23). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261224",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261224"
     },
     {
-     "date": "2026-12-16",
+     "date": "2026-12-23",
      "files": 20,
-     "name": "Turnip v27.0.0-20261216-r2",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (d28f5cd, 2026-12-16). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261216-r2",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216-r2"
+     "name": "Turnip v27.0.0-20261223-r5",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (f725b21, 2026-12-23). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261223-r5",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223-r5"
     },
     {
-     "date": "2026-12-16",
+     "date": "2026-12-23",
      "files": 20,
-     "name": "Turnip v27.0.0-20261216",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (31e8959, 2026-12-16). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261216",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216"
+     "name": "Turnip v27.0.0-20261223-r4",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (29e53ee, 2026-12-23). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261223-r4",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223-r4"
     },
     {
-     "date": "2026-12-15",
+     "date": "2026-12-23",
      "files": 20,
-     "name": "Turnip v27.0.0-20261215-r2",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (3ce7068, 2026-12-15). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261215-r2",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261215-r2"
+     "name": "Turnip v27.0.0-20261223-r3",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (874418e, 2026-12-23). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261223-r3",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223-r3"
     },
     {
-     "date": "2026-12-15",
+     "date": "2026-12-23",
      "files": 20,
-     "name": "Turnip v27.0.0-20261215",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (d65430a, 2026-12-14). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261215",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261215"
+     "name": "Turnip v27.0.0-20261223-r2",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (0db4b3b, 2026-12-22). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261223-r2",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223-r2"
     },
     {
-     "date": "2026-12-14",
+     "date": "2026-12-23",
      "files": 20,
-     "name": "Turnip v27.0.0-20261214",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (c7769f6, 2026-12-14). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261214",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261214"
+     "name": "Turnip v27.0.0-20261223",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (0db4b3b, 2026-12-22). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261223",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261223"
     },
     {
-     "date": "2026-12-13",
-     "files": 20,
-     "name": "Turnip v27.0.0-20261213-r3",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (dbfb907, 2026-12-13). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261213-r3",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261213-r3"
+     "date": "2026-12-22",
+     "files": 12,
+     "name": "Turnip v27.0.0-20261222-r4",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (7f2a03c, 2026-12-22). 3 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A710 / A720 / A722 and 8 Gen 2 One UI. ⚠️ Automated build from Mesa main: checked …",
+     "tag": "v27.0.0-20261222-r4",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261222-r4"
     },
     {
-     "date": "2026-12-13",
+     "date": "2026-12-22",
      "files": 20,
-     "name": "Turnip v27.0.0-20261213-r2",
-     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (cad5ef5, 2026-12-13). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
-     "tag": "v27.0.0-20261213-r2",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261213-r2"
+     "name": "Turnip v27.0.0-20261222-r3",
+     "notes": "Turnip, Mesa's open-source Vulkan driver for Adreno GPUs, built automatically from Mesa main (ec5742c, 2026-12-22). 5 drivers, each for AdrenoTools / X11, Bannerlator Wayland and Linux: Standard for Adreno 6xx / 7xx, A8xx for the Snapdragon 8 Elite series, A710 / A720 / A722, 8 Gen 2 One UI and …",
+     "tag": "v27.0.0-20261222-r3",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261222-r3"
     }
    ],
    "repo": {
@@ -8216,12 +8210,12 @@
      "cited_in": [
       "research/adreno-830/notes/emulator-ecosystem.md"
      ],
-     "commit": "2c6a598fae31",
-     "date": "2026-10-30",
+     "commit": "4371a550564f",
+     "date": "2026-12-15",
      "path": "Source/Core/VideoCommon/VideoConfig.cpp",
      "ref": "master",
      "status": "ok",
-     "title": "Merge pull request #14866 from SuperSamus/efb-to-texture-clear-byte",
+     "title": "VideoCommon: Check for bad StereoMode config value and fallback to StereoMode::Off.",
      "url": "https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/VideoConfig.cpp"
     },
     "master:Source/Core/VideoCommon/VideoConfig.h": {
@@ -8297,7 +8291,7 @@
       "chain-inbox/pool/README.md",
       "chain-inbox/pool/pool.json"
      ],
-     "date": "2026-12-05",
+     "date": "2026-12-21",
      "kind": "pull",
      "state": "open",
      "title": "AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.",
@@ -8306,6 +8300,39 @@
    },
    "label": "doc",
    "matches": [
+    {
+     "date": "2026-12-22",
+     "key": "#15150",
+     "kind": "pull",
+     "state": "open",
+     "title": "ArmCPUDetect: Detect FEAT_AFP on Apple platforms",
+     "url": "https://github.com/dolphin-emu/dolphin/pull/15150",
+     "why": [
+      "\"Android\""
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#15143",
+     "kind": "pull",
+     "state": "open",
+     "title": "[Android] Remove deprecated, AndroidX-related Gradle flags",
+     "url": "https://github.com/dolphin-emu/dolphin/pull/15143",
+     "why": [
+      "\"Android\""
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#15137",
+     "kind": "pull",
+     "state": "open",
+     "title": "Android: Support XR glasses via external display output and full-res SBS",
+     "url": "https://github.com/dolphin-emu/dolphin/pull/15137",
+     "why": [
+      "\"Android\""
+     ]
+    },
     {
      "date": "2026-12-17",
      "key": "#15117",
@@ -9049,6 +9076,17 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-18",
+     "key": "#33",
+     "kind": "pull",
+     "state": "closed",
+     "title": "patches: guard Adreno 831 fallback by GPU chip_id",
+     "url": "https://github.com/Droid-Deck/Drivers/pull/33",
+     "why": [
+      "adreno-830"
+     ]
+    },
+    {
      "date": "2026-12-04",
      "key": "#23",
      "kind": "issue",
@@ -9067,17 +9105,6 @@
      "state": "open",
      "title": "90 fps/hz lock on new dd-Turnip driver 0.9.1 and 1.0.0",
      "url": "https://github.com/Droid-Deck/Drivers/issues/37",
-     "why": [
-      "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-12-01",
-     "key": "#33",
-     "kind": "pull",
-     "state": "open",
-     "title": "patches: guard Adreno 831 fallback by GPU chip_id",
-     "url": "https://github.com/Droid-Deck/Drivers/pull/33",
      "why": [
       "adreno-830"
      ]
@@ -9109,6 +9136,16 @@
    ],
    "merged": [
     {
+     "date": "2026-12-24",
+     "key": "#64",
+     "title": "tu: keep an eighth of RAM out of the memory budget",
+     "url": "https://github.com/Droid-Deck/Drivers/pull/64",
+     "why": [
+      "adreno-830",
+      "d3d12-arm"
+     ]
+    },
+    {
      "date": "2026-12-08",
      "key": "#52",
      "title": "patches: A830 / A831 Cyberpunk 2077 hang workaround (Mesa issue #17166)",
@@ -9123,6 +9160,23 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-24",
+     "files": 5,
+     "name": "DD-Turnip v1.9.0",
+     "notes": "Mesa: 27.0.0-devel @ 378259423449d7b45f335ae4c6b4b7d10ba61549 Recipe: d513f315b0 Previous release: DD-Turnip-v1.8.0 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.9.0.zip holds both drivers: | Path | Driver | |---|---| | android/ …",
+     "prerelease": true,
+     "tag": "DD-Turnip-v1.9.0",
+     "url": "https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.9.0"
+    },
+    {
+     "date": "2026-12-18",
+     "files": 5,
+     "name": "DD-Turnip v1.8.0",
+     "notes": "Mesa: 27.0.0-devel @ 856efacd5c77bf2c2bb826714123e1075ce6b1e5 Recipe: 0b4a8bb41c Previous release: DD-Turnip-v1.7.0 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.8.0.zip holds both drivers: | Path | Driver | |---|---| | android/ …",
+     "tag": "DD-Turnip-v1.8.0",
+     "url": "https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.8.0"
+    },
     {
      "date": "2026-12-16",
      "files": 5,
@@ -9186,22 +9240,6 @@
      "notes": "Mesa: 27.0.0-devel @ 4f94f0cdd72621fbba60ff9f690ce78ddd2068b7 Recipe: 7f25d01c9f Previous release: DD-Turnip-v1.2.0 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.3.0.zip holds both drivers: | Path | Driver | |---|---| | android/ …",
      "tag": "DD-Turnip-v1.3.0",
      "url": "https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.3.0"
-    },
-    {
-     "date": "2026-12-03",
-     "files": 5,
-     "name": "DD-Turnip v1.2.0",
-     "notes": "Mesa: 27.0.0-devel @ 8f10654105b7ed5af74f2d9885f1d8b62e1d66bf Recipe: 27d6917cf4 Previous release: DD-Turnip-v1.1.0 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.2.0.zip holds both drivers: | Path | Driver | |---|---| | android/ …",
-     "tag": "DD-Turnip-v1.2.0",
-     "url": "https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.2.0"
-    },
-    {
-     "date": "2026-12-02",
-     "files": 5,
-     "name": "DD-Turnip v1.1.0",
-     "notes": "Mesa: 27.0.0-devel @ 15c6fd6181711ab13fe71fe711085287027f80df Recipe: 27d6917cf4 Previous release: DD-Turnip-v1.0.0 Turnip (Mesa freedreno Vulkan) for DroidDeck, built from the latest Mesa main with the patch set below. DD-Turnip-v1.1.0.zip holds both drivers: | Path | Driver | |---|---| | android/ …",
-     "tag": "DD-Turnip-v1.1.0",
-     "url": "https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.1.0"
     }
    ],
    "repo": {
@@ -9385,7 +9423,30 @@
     }
    },
    "label": "doc",
-   "matches": [],
+   "matches": [
+    {
+     "date": "2026-12-23",
+     "key": "#574",
+     "kind": "pull",
+     "state": "open",
+     "title": "perf(vk): add opt-in 32/96 compute workgroup packer for wide-wave GPUs (DM_SPV_PACK_WG)",
+     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/574",
+     "why": [
+      "adreno-830"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#573",
+     "kind": "pull",
+     "state": "open",
+     "title": "fix(vk): add opt-in normalized reciprocal <=FLT_MIN guard (DM_VK_DIV_GUARD)",
+     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/573",
+     "why": [
+      "adreno-830"
+     ]
+    }
+   ],
    "merged": [
     {
      "date": "2026-11-24",
@@ -9394,24 +9455,6 @@
      "url": "https://github.com/enjoyerofslop/droidplay-core/pull/474",
      "why": [
       "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-24",
-     "key": "#473",
-     "title": "Android: occlusion reports no longer push timestamps out of the pending render-condition list, so Ocarina of Time's water is not cleared to brown",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/473",
-     "why": [
-      "ocarina-picture"
-     ]
-    },
-    {
-     "date": "2026-11-24",
-     "key": "#471",
-     "title": "Android: a byte budget for the images (DM_VK_IMAGE_BUDGET_MB) evicts the least recently looked-up ones where memory pressure can't be read",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/471",
-     "why": [
-      "memory"
      ]
     }
    ],
@@ -9783,12 +9826,12 @@
       "research/fps/06-memory-and-platform-stability.md",
       "research/fps/notes/verification/gtav-measurements.verify.md"
      ],
-     "commit": "2fd91e368db8",
-     "date": "2026-12-01",
+     "commit": "104cf5c72298",
+     "date": "2026-12-20",
      "path": "src/util/config/config.cpp",
      "ref": "master",
      "status": "ok",
-     "title": "[d3d8] Drop selective draw call batching",
+     "title": "[util] Ignore default buffer lock range for Halo 2 Vista",
      "url": "https://github.com/doitsujin/dxvk/blob/master/src/util/config/config.cpp"
     }
    },
@@ -10766,6 +10809,41 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-24",
+     "key": "#6260",
+     "kind": "issue",
+     "state": "open",
+     "title": "Ace Combat 8: DirectX 12 with Shader Model 6.6 or higher is required to run this game",
+     "url": "https://github.com/FEX-Emu/FEX/issues/6260",
+     "why": [
+      "d3d12-arm",
+      "\"Snapdragon\""
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#6252",
+     "kind": "issue",
+     "state": "closed",
+     "title": "[Resident Evil Revelations 2]: No controller input response",
+     "url": "https://github.com/FEX-Emu/FEX/issues/6252",
+     "why": [
+      "\"Snapdragon\""
+     ]
+    },
+    {
+     "date": "2026-12-18",
+     "key": "#5328",
+     "kind": "issue",
+     "state": "open",
+     "title": "[Bug] WoW Classic (_anniversary_) on Winlator+FEX: NoExec instruction in entry block then C0000005 storm",
+     "url": "https://github.com/FEX-Emu/FEX/issues/5328",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
      "date": "2026-12-14",
      "key": "#6238",
      "kind": "pull",
@@ -10873,18 +10951,6 @@
     },
     {
      "date": "2026-11-24",
-     "key": "#6137",
-     "kind": "issue",
-     "state": "closed",
-     "title": "FEX x86 WOW64 support and x64 ARM64EC startup on Windows 11 23H2 (Cortex-A57)",
-     "url": "https://github.com/FEX-Emu/FEX/issues/6137",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-11-24",
      "key": "#5901",
      "kind": "issue",
      "state": "open",
@@ -10967,15 +11033,6 @@
      "key": "#6058",
      "title": "AVX-VNNI-INT(8/16) support",
      "url": "https://github.com/FEX-Emu/FEX/pull/6058",
-     "why": [
-      "\"AVX\""
-     ]
-    },
-    {
-     "date": "2026-11-24",
-     "key": "#6158",
-     "title": "HostFeatures: Move AVX feature flag",
-     "url": "https://github.com/FEX-Emu/FEX/pull/6158",
      "why": [
       "\"AVX\""
      ]
@@ -11572,8 +11629,18 @@
   },
   "gamenative": {
    "commits": {
-    "count": 85,
+    "count": 90,
     "matches": [
+     {
+      "date": "2026-12-24",
+      "sha": "dd22b79394f9",
+      "title": "Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers (#2700)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/dd22b79394f98fbf8a17b0f04b3985949c085d1f",
+      "why": [
+       "windows-arm",
+       "\"arm64ec\""
+      ]
+     },
      {
       "date": "2026-12-23",
       "sha": "995910e0be45",
@@ -13295,6 +13362,17 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-24",
+     "key": "#2699",
+     "kind": "pull",
+     "state": "open",
+     "title": "Restore Wine's d3d10/d3d10_1 when applying DXVK (stale 1.x d3d10.dll breaks DXVK 2.x)",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2699",
+     "why": [
+      "\"D3D12\""
+     ]
+    },
+    {
      "date": "2026-12-23",
      "key": "#2691",
      "kind": "pull",
@@ -13303,6 +13381,17 @@
      "url": "https://github.com/utkarshdalal/GameNative/pull/2691",
      "why": [
       "\"Gamescope\""
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#2169",
+     "kind": "pull",
+     "state": "open",
+     "title": "Re-arm controller rumble from the current shared-memory value",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2169",
+     "why": [
+      "\"GTA\""
      ]
     },
     {
@@ -13353,20 +13442,39 @@
       "\"vkd3d\"",
       "\"D3D12\""
      ]
-    },
-    {
-     "date": "2026-11-24",
-     "key": "#2498",
-     "kind": "pull",
-     "state": "open",
-     "title": "Gamescope: the cursor follows the show-cursor setting",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2498",
-     "why": [
-      "\"Gamescope\""
-     ]
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-24",
+     "key": "#2700",
+     "title": "Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2700",
+     "why": [
+      "adreno-830",
+      "windows-arm",
+      "\"Adreno 830\"",
+      "\"arm64ec\""
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#2698",
+     "title": "Fix container launch on Android 18: read the process id without the blocked field",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2698"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#2697",
+     "title": "Steam Cloud: keep unchanged saves on a delta list, skip empty files in uploads",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2697"
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#2696",
+     "title": "System menu: opt in to the foundation API the release build rejects",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2696"
+    },
     {
      "date": "2026-12-23",
      "key": "#2675",
@@ -13375,6 +13483,12 @@
      "why": [
       "\"thermal\""
      ]
+    },
+    {
+     "date": "2026-12-23",
+     "key": "#2149",
+     "title": "Use Steam's root names for cloud keys and forget replaced entries",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2149"
     },
     {
      "date": "2026-12-22",
@@ -13547,40 +13661,6 @@
      "key": "#2659",
      "title": "First run: an updated install never gets the first game screen",
      "url": "https://github.com/utkarshdalal/GameNative/pull/2659"
-    },
-    {
-     "date": "2026-12-21",
-     "key": "#2658",
-     "title": "First run: suggest a first game that works well on this device",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2658"
-    },
-    {
-     "date": "2026-12-21",
-     "key": "#2657",
-     "title": "System menu: plan strip in the profile card",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2657"
-    },
-    {
-     "date": "2026-12-21",
-     "key": "#2627",
-     "title": "Detect Ubisoft loaders in Binaries/Win32",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2627"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#2655",
-     "title": "FEX code caches: stop an image at once when the compiler cannot decode its recorded blocks",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2655"
-    },
-    {
-     "date": "2026-12-20",
-     "key": "#2653",
-     "title": "Proton 11.0-3 ARM64ec rebuild 6: manifest entry and default for new containers",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2653",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
     }
    ],
    "name": "GameNative",
@@ -15357,12 +15437,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "ebb33f6f3096",
-     "date": "2026-12-14",
+     "commit": "3b5383e8c3fd",
+     "date": "2026-12-18",
      "path": "docs/SWITCHES.md",
      "ref": "main",
      "status": "ok",
-     "title": "docs: switch lists regenerated (vk_texture.cpp's lines moved by the zero check's comment)",
+     "title": "docs: switch lists regenerated (nn_audio.c's lines moved by the saturation knee)",
      "url": "https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md"
     }
    },
@@ -15420,7 +15500,19 @@
     }
    },
    "label": "doc",
-   "matches": [],
+   "matches": [
+    {
+     "date": "2026-12-18",
+     "key": "#177",
+     "kind": "pull",
+     "state": "open",
+     "title": "fix(vk): the uniform-buffer snapshot copy is made for every binding by default",
+     "url": "https://github.com/Sacrappy/HeyListen/pull/177",
+     "why": [
+      "ocarina-picture"
+     ]
+    }
+   ],
    "merged": [],
    "name": "heylisten",
    "origin": "kit",
@@ -17325,6 +17417,28 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-20",
+     "key": "#154",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Tidy-up: dedupe pedal-bridge code and shared guest constants (throttle vs brake)",
+     "url": "https://github.com/alondero/automobililamborghini-recomp/issues/154",
+     "why": [
+      "heat"
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "key": "#141",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Optional steering smoothing mode (slew-rate limiter on stick_x)",
+     "url": "https://github.com/alondero/automobililamborghini-recomp/issues/141",
+     "why": [
+      "heat"
+     ]
+    },
+    {
      "date": "2026-12-11",
      "key": "#367",
      "kind": "issue",
@@ -17345,20 +17459,18 @@
      "why": [
       "d3d12-arm"
      ]
-    },
-    {
-     "date": "2026-11-29",
-     "key": "#141",
-     "kind": "issue",
-     "state": "open",
-     "title": "Optional steering smoothing mode (slew-rate limiter on stick_x)",
-     "url": "https://github.com/alondero/automobililamborghini-recomp/issues/141",
-     "why": [
-      "heat"
-     ]
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-20",
+     "key": "#497",
+     "title": "refactor(controls): consolidate pedal bridges",
+     "url": "https://github.com/alondero/automobililamborghini-recomp/pull/497",
+     "why": [
+      "heat"
+     ]
+    },
     {
      "date": "2026-12-10",
      "key": "#481",
@@ -22376,7 +22488,7 @@
   },
   "proton-wine": {
    "commits": {
-    "count": 18,
+    "count": 19,
     "matches": [
      {
       "date": "2026-12-18",
@@ -22527,6 +22639,18 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-24",
+     "key": "#188",
+     "kind": "pull",
+     "state": "open",
+     "title": "msvcrt: let a rethrow with no active exception propagate instead of dereferencing NULL",
+     "url": "https://github.com/GameNative/proton-wine/pull/188",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
      "date": "2026-12-21",
      "key": "#181",
      "kind": "pull",
@@ -22622,6 +22746,12 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-24",
+     "key": "#187",
+     "title": "win32u: generate an EDID for the virtual desktop monitor",
+     "url": "https://github.com/GameNative/proton-wine/pull/187"
+    },
     {
      "date": "2026-12-22",
      "key": "#185",
@@ -22764,6 +22894,14 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-24",
+     "files": 4,
+     "name": "Proton Wine 11.0-3 (proton-11.0-3-20261224)",
+     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: c5b0080dbc338cd514a53efd4f169256f80ff78c Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
+     "tag": "proton-11.0-3-20261224",
+     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261224"
+    },
+    {
      "date": "2026-12-22",
      "files": 4,
      "name": "Proton Wine 11.0-3 (proton-11.0-3-20261222)",
@@ -22834,14 +22972,6 @@
      "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: efbb3f12cc36bda3e9ba652b0f9ffafae2aff066 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
      "tag": "proton-11.0-3-20261201",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261201"
-    },
-    {
-     "date": "2026-11-30",
-     "files": 4,
-     "name": "Proton Wine 11.0-3 (proton-11.0-3-20261130)",
-     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: c1c93ec6da1b38e6a25dda2753a73f5636734ef5 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
-     "tag": "proton-11.0-3-20261130",
-     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261130"
     }
    ],
    "repo": {
@@ -22850,6 +22980,11 @@
     "status": "ok"
    },
    "tags": [
+    {
+     "date": "2026-12-24",
+     "tag": "proton-11.0-3-20261224",
+     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261224"
+    },
     {
      "date": "2026-12-22",
      "tag": "proton-11.0-3-20261222",
@@ -22893,10 +23028,6 @@
     {
      "tag": "proton-11.0-3-20261201",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261201"
-    },
-    {
-     "tag": "proton-11.0-3-20261130",
-     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261130"
     }
    ],
    "tier": "a",
@@ -23568,10 +23699,32 @@
    "label": "doc",
    "matches": [
     {
-     "date": "2026-12-15",
+     "date": "2026-12-21",
+     "key": "#508",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Research index: performance, graphics and compatibility findings (reference)",
+     "url": "https://github.com/Dittobyte/Recompia/issues/508",
+     "why": [
+      "frame-cap"
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#965",
+     "kind": "issue",
+     "state": "closed",
+     "title": "[Android] Allow importing and selecting custom Vulkan drivers on Mali GPUs",
+     "url": "https://github.com/Dittobyte/Recompia/issues/965",
+     "why": [
+      "qualcomm-driver"
+     ]
+    },
+    {
+     "date": "2026-12-18",
      "key": "#1289",
      "kind": "issue",
-     "state": "open",
+     "state": "closed",
      "title": "Android: game exits by itself about 2 s after start on 3.0.0 (no crash), OnePlus 15",
      "url": "https://github.com/Dittobyte/Recompia/issues/1289",
      "why": [
@@ -23581,6 +23734,42 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-23",
+     "key": "#1422",
+     "title": "Present timing on phones: use VK_KHR_present_wait2 when VK_KHR_present_wait is missing",
+     "url": "https://github.com/Dittobyte/Recompia/pull/1422",
+     "why": [
+      "qualcomm-driver"
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "key": "#1413",
+     "title": "SGSR 2: sharpening in sqrt space, fewer passes, opt-in exact still-camera test",
+     "url": "https://github.com/Dittobyte/Recompia/pull/1413",
+     "why": [
+      "frame-generation"
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "key": "#1410",
+     "title": "Android: FSR 3 as an Upscaler choice for powerful phones",
+     "url": "https://github.com/Dittobyte/Recompia/pull/1410",
+     "why": [
+      "frame-generation"
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "key": "#1339",
+     "title": "Android: say so when a custom GPU driver does not load",
+     "url": "https://github.com/Dittobyte/Recompia/pull/1339",
+     "why": [
+      "qualcomm-driver"
+     ]
+    },
     {
      "date": "2026-12-02",
      "key": "#1125",
@@ -23596,6 +23785,46 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-22",
+     "files": 5,
+     "name": "Recompia 0.25.11 (build C: Cerberus Hotfix a11)",
+     "notes": "Update in the desktop launcher or install the new Android APK over your current version. Your saves and translated shaders are kept. No Set up again is needed. On Adreno, the first session may stutter briefly while the driver compiles shaders for the corrected shadow scales. Android · Powerful …",
+     "tag": "v0.25.11",
+     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.11"
+    },
+    {
+     "date": "2026-12-21",
+     "files": 6,
+     "name": "Recompia 0.25.10 (build C: Cyclops Hotfix a10)",
+     "notes": "Update in the desktop launcher or install the new Android APK over your current version. Saves and translated shaders are kept. No Set up again is needed. On Adreno, you may see brief stutters during the first session while the graphics driver compiles changed shaders. Highlights · Added a Players …",
+     "tag": "v0.25.10",
+     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.10"
+    },
+    {
+     "date": "2026-12-20",
+     "files": 6,
+     "name": "Recompia 0.25.9 (build C: Curupira Hotfix a9)",
+     "notes": "Update in the desktop launcher. This launcher update keeps your saves and shaders. If a mod changes its hooks, the launcher will tell you when to use Set up again. Fixed · Community Achievements 0.4.5 tracks ten achievements on game 3.0.0 across habitats, recipes, town levels, story scenes and …",
+     "tag": "v0.25.9",
+     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.9"
+    },
+    {
+     "date": "2026-12-19",
+     "files": 6,
+     "name": "Recompia 0.25.8 (build C: Chupacabra Hotfix a8)",
+     "notes": "Update: press Update in the launcher (on Android, install the new APK). On game 3.0.0, and on game 2.0.1a on Android, also press Set up again once (new hook sites; saves and shaders are kept, no shader is translated again). On Adreno phones the first session after the update prepares some shaders …",
+     "tag": "v0.25.8",
+     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.8"
+    },
+    {
+     "date": "2026-12-18",
+     "files": 6,
+     "name": "Recompia 0.25.7 (build C: Cetus Hotfix a7)",
+     "notes": "Update: press Update in the launcher (on Android, install the new APK). On game 3.0.0, also press Set up again once (new hook sites; saves and shaders are kept, no shader is rebuilt). Highlights · Android: large-screen phones no longer quit at start on game 3.0.0, and a 2.0.1a dump can be set up …",
+     "tag": "v0.25.7",
+     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.7"
+    },
     {
      "date": "2026-12-16",
      "files": 5,
@@ -23635,49 +23864,6 @@
      "notes": "Update: press Update in the launcher. If the game stops at start with \"These game files are a different game update\", press Set up once: it builds the game again from your game files. Saves and shaders are kept; no shader is rebuilt. Fixed · After switching to 3.0.0 game files, Set up skipped the …",
      "tag": "v0.25.2",
      "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.2"
-    },
-    {
-     "date": "2026-12-11",
-     "files": 6,
-     "name": "Recompia 0.25.1 (build C: Cockatrice Hotfix a1)",
-     "notes": "Update: press Update in the launcher. If you installed 0.25.0 by hand, press Set up once more. Saves and shaders are kept; no shader is rebuilt. Fixed · Updating with a 2.0.1a dump stopped with \"The prepared game code cannot be put in place (this release changes sites)\", and after a manual install …",
-     "tag": "v0.25.1",
-     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.1"
-    },
-    {
-     "date": "2026-12-10",
-     "files": 6,
-     "name": "Recompia 0.25.0 (build C: Chimera)",
-     "notes": "Game version 3.0.0 is now the main version. Support for 2.0.1a is limited and will end. A 2.0.1a dump still works with this release, but it stays as it is: new features and fixes are made for 3.0.0 only, and a future release will stop supporting 2.0.1a. Dump update 3.0.0 when you can; after the …",
-     "tag": "v0.25.0",
-     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.0"
-    },
-    {
-     "date": "2026-12-09",
-     "files": 3,
-     "name": "World server tester build 6",
-     "notes": "World server (co-op v3) tester build 6. For the tester team only; this is not a release. Everyone updates to build 6, the host's server program too. A build 5 player can't join a build 6 server, and the other way round. New in build 6 · Talks: panels, the camera and screen fades no longer stay on …",
-     "prerelease": true,
-     "tag": "world-server-test-6",
-     "url": "https://github.com/Dittobyte/Recompia/releases/tag/world-server-test-6"
-    },
-    {
-     "date": "2026-12-09",
-     "files": 3,
-     "name": "World server tester build 5",
-     "notes": "World server (co-op v3) tester build 5. For the tester team only; this is not a release. New in build 5 · Launcher: the Servers page opens again (it showed only an error, so nobody could host or join from the launcher) · The game itself is the same as build 4: a build 4 server and build 5 players …",
-     "prerelease": true,
-     "tag": "world-server-test-5",
-     "url": "https://github.com/Dittobyte/Recompia/releases/tag/world-server-test-5"
-    },
-    {
-     "date": "2026-12-09",
-     "files": 3,
-     "name": "World server tester build 4",
-     "notes": "World server (co-op v3) tester build 4. For the tester team only; this is not a release. What this build is One world runs on a server program. Every player is a full player: there is no host and no visitor. The server keeps the world, every player's bag, money and position, and saves it all. How …",
-     "prerelease": true,
-     "tag": "world-server-test-4",
-     "url": "https://github.com/Dittobyte/Recompia/releases/tag/world-server-test-4"
     }
    ],
    "repo": {
@@ -23834,6 +24020,15 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-19",
+     "files": 3,
+     "name": "Nightly 0.15.0-dev.g98d64e9e",
+     "notes": "Changes since previous nightly (9882047b): · fix(hid): post SDL_PumpEvents to the UI thread in SDL3InputDriver::State::Pump (#772) (98d64e9e) · fix(xam): implement XUserMuteListQuery in XLiveBaseApp::DispatchMessageSync (#760) (1cce86e4) · feat(codegen): implement vrlb (#806) (61a0caf3) · fix(gpu): …",
+     "prerelease": true,
+     "tag": "nightly-20261219-98d64e9e",
+     "url": "https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261219-98d64e9e"
+    },
+    {
      "date": "2026-12-13",
      "files": 4,
      "name": "v0.15.0",
@@ -23910,14 +24105,6 @@
      "prerelease": true,
      "tag": "nightly-20261205-e912788a",
      "url": "https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261205-e912788a"
-    },
-    {
-     "date": "2026-12-04",
-     "files": 4,
-     "name": "v0.13.0",
-     "notes": "Summary This release fixes many kernel, XAM, GPU and macOS issues and adds new settings, input, and filesystem features. [!CAUTION] This release has breaking changes. Migration steps are at the bottom. Settings · A syntax error or invalid value in a setting file now logs a warning and keeps the …",
-     "tag": "v0.13.0",
-     "url": "https://github.com/rexglue/rexglue-sdk/releases/tag/v0.13.0"
     }
    ],
    "repo": {
@@ -23974,6 +24161,14 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-21",
+     "files": 4,
+     "name": "Road Rash 64 Recompiled v1.5.2",
+     "notes": "Road Rash 64 Recompiled 1.5.2 · Fixed a crash when selecting Big Game Co-op during an active online session. Offline A and Start still open co-op normally. This addresses a reproduced path to the failure in #51. · The game now rejects invalid mode changes before leaving the current screen. If a …",
+     "tag": "v1.5.2",
+     "url": "https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.2"
+    },
     {
      "date": "2026-12-05",
      "files": 4,
@@ -24045,14 +24240,6 @@
      "notes": "What's new in 1.4.3 · Big Game progress: Insanity bonus-level progress and save labels now persist across restarts. The original ending plays once while completed races remain available for earning bike money. · Rival motorcycle audio: stronger nearby engines, greater audible range, improved …",
      "tag": "v1.4.3",
      "url": "https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.3"
-    },
-    {
-     "date": "2026-09-29",
-     "files": 5,
-     "name": "Road Rash 64 Recompiled 1.4.2",
-     "notes": "What’s new in 1.4.2 · MK64 items — experimental: shells, bananas, mushrooms, Lightning, Star, Boo and more on imported tracks. A saved race option enables them; item cycling shares the weapon HUD. These items are still being tested, including the latest cycling, collision and Lightning visuals. · …",
-     "tag": "v1.4.2",
-     "url": "https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.2"
     }
    ],
    "repo": {
@@ -24863,6 +25050,14 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-20",
+     "files": 3,
+     "name": "Ship of Harkinian — 9.3.3-ports.1",
+     "notes": "Ship of Harkinian — 9.3.3-ports.1 Android, iOS, and tvOS · Updates all three ports to Ship of Harkinian 9.3.3, including a King Zora crash fix and Randomizer fixes. · Refines the Project Restoration HUD with a larger, rounded R button and better sword placement on B. · Enlarges A-button action text …",
+     "tag": "v9.3.3-ports.1",
+     "url": "https://github.com/linkzenic/Shipwright-Ports/releases/tag/v9.3.3-ports.1"
+    },
+    {
      "date": "2026-12-13",
      "files": 3,
      "name": "Ship of Harkinian — 9.3.2-ports.3",
@@ -24933,14 +25128,6 @@
      "notes": "Downloads For most players, choose Regular SOH. It most closely follows the standard Ship of Harkinian experience. The other APKs are alternative forks for players who specifically want their changes. · Regular SOH — v9.2.3-android.14: Android port of Harbour Masters' Ship of Harkinian. Unchanged …",
      "tag": "v2.0",
      "url": "https://github.com/linkzenic/Shipwright-Ports/releases/tag/v2.0"
-    },
-    {
-     "date": "2026-08-18",
-     "files": 4,
-     "name": "Ship of Harkinian Android - Touch Controls Update",
-     "notes": "Downloads For most players, choose Regular SOH. It most closely follows the standard Ship of Harkinian experience. The other APKs are alternative forks for players who specifically want their changes. · Regular SOH — recommended for most players: direct port of upstream Harbour Masters · …",
-     "tag": "v9.2.3-android.14",
-     "url": "https://github.com/linkzenic/Shipwright-Ports/releases/tag/v9.2.3-android.14"
     }
    ],
    "repo": {
@@ -25970,12 +26157,12 @@
       "research/fps/notes/ocarina-adreno830-driver-mesh.md",
       "research/turnip-adreno830/sources.md"
      ],
-     "commit": "1d4a3f29eb40",
-     "date": "2026-12-13",
+     "commit": "a38e875ca343",
+     "date": "2026-12-21",
      "path": "CREDITS.md",
      "ref": "A8xx",
      "status": "ok",
-     "title": "turnip: add A7xx gen1 MR !45752 and RE Engine A6xx/A7xx workarounds",
+     "title": "turnip: add A8xx SP hysteresis and GMEM autotune bandwidth tweak for patched builds",
      "url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/blob/A8xx/CREDITS.md"
     }
    },
@@ -26299,12 +26486,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "c458d6d1c420",
-     "date": "2026-12-13",
+     "commit": "951a6eea2fd9",
+     "date": "2026-12-24",
      "path": "dm/games/0400486024DEC000/README.md",
      "ref": "main",
      "status": "ok",
-     "title": "Swap2-Native 0.2.5-beta: Asterwake memory and mesh ideas, Banana / peanuts texture and occlusion ports, Occlusion culling option, notes",
+     "title": "Android pools by parts: an ask across fresh parts grows one part over them",
      "url": "https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md"
     },
     "main:docs/reference/memory.md": {
@@ -26313,12 +26500,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "c458d6d1c420",
-     "date": "2026-12-13",
+     "commit": "5e9b12e80072",
+     "date": "2026-12-24",
      "path": "docs/reference/memory.md",
      "ref": "main",
      "status": "ok",
-     "title": "Swap2-Native 0.2.5-beta: Asterwake memory and mesh ideas, Banana / peanuts texture and occlusion ports, Occlusion culling option, notes",
+     "title": "Memory reference: part growing measured on the POCO",
      "url": "https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md"
     },
     "main:docs/reference/nvn-objects.md": {
@@ -26327,12 +26514,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "c458d6d1c420",
-     "date": "2026-12-13",
+     "commit": "8b931d254fea",
+     "date": "2026-12-24",
      "path": "docs/reference/nvn-objects.md",
      "ref": "main",
      "status": "ok",
-     "title": "Swap2-Native 0.2.5-beta: Asterwake memory and mesh ideas, Banana / peanuts texture and occlusion ports, Occlusion culling option, notes",
+     "title": "Android GPU waits: a CPU wait gives the parks up only once the GPU is idle",
      "url": "https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md"
     }
    },
@@ -26340,6 +26527,17 @@
    "items": {},
    "label": "doc",
    "matches": [
+    {
+     "date": "2026-12-22",
+     "key": "#41",
+     "kind": "issue",
+     "state": "open",
+     "title": "[DMSH] Resident Evil Requiem (Switch 2): 164 reflection failures (>64 bindings) and 5 mesh shader translation failures (Ampere 927 0xb800)",
+     "url": "https://github.com/mamcjr/Swap2-Native/issues/41",
+     "why": [
+      "adreno-830"
+     ]
+    },
     {
      "date": "2026-11-28",
      "key": "#2",
@@ -26358,6 +26556,24 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-18",
+     "files": 3,
+     "name": "Swap2-Native 0.2.7-beta",
+     "notes": "Swap2-Native 0.2.7-beta (versionCode 35) Highlights · BC -> ASTC 4x4 / EAC transcoding on GPUs without hardware BC (ARM Mali, Samsung Xclipse): · Automatically transcodes BC1 / BC3 -> ASTC 4x4 (4x less VRAM than RGBA8) and BC4 / BC5 -> EAC R11 / RG11 (2x less VRAM than R8 / RG8) when the GPU lacks …",
+     "prerelease": true,
+     "tag": "v0.2.7-beta",
+     "url": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.7-beta"
+    },
+    {
+     "date": "2026-12-17",
+     "files": 3,
+     "name": "Swap2-Native 0.2.6-beta",
+     "notes": "﻿Pokémon Pokopia 3.0.0 support, GPU tiled mip-chain writeback for Zelda: Ocarina of Time, Unreal Engine 5 shader discovery and NVN2/Ampere shader translation improvements, and Mario Tennis Fever options. Install over 0.2.5-beta. Games, packs, mods, and saves are kept. The shader library ABI …",
+     "prerelease": true,
+     "tag": "v0.2.6-beta",
+     "url": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.6-beta"
+    },
     {
      "date": "2026-12-13",
      "files": 3,
@@ -26429,24 +26645,6 @@
      "prerelease": true,
      "tag": "v0.2.0.1-beta",
      "url": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.0.1-beta"
-    },
-    {
-     "date": "2026-11-24",
-     "files": 3,
-     "name": "Swap2-Native 0.2.0-beta",
-     "notes": "Swap2-Native 0.2.0-beta Five more Switch 2 games boot, Zelda: Ocarina of Time draws its grass and gets faster, and a new graphics menu offers four upscalers with a level, plus grass and fog options. Install over 0.1.9.3-beta. Games, packs, mods and saves are kept. The shaders change: each game …",
-     "prerelease": true,
-     "tag": "v0.2.0-beta",
-     "url": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.0-beta"
-    },
-    {
-     "date": "2026-11-17",
-     "files": 3,
-     "name": "Swap2-Native 0.1.9.3-beta",
-     "notes": "Swap2-Native 0.1.9.3-beta Swap2-Native now speaks the Switch 2's 16 languages, works with a controller from the library to the in-game panel, has a redesigned in-game panel, and offers a frame rate cap in every game. Install over 0.1.9.1-beta (or any 0.1.5-beta and later). Games, packs, mods and …",
-     "prerelease": true,
-     "tag": "v0.1.9.3-beta",
-     "url": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.1.9.3-beta"
     }
    ],
    "repo": {
@@ -29518,6 +29716,11 @@
    },
    "tags": [
     {
+     "date": "2026-12-18",
+     "tag": "wine-12.0-rc3",
+     "url": "https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc3"
+    },
+    {
      "date": "2026-12-11",
      "tag": "wine-12.0-rc2",
      "url": "https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc2"
@@ -29555,10 +29758,6 @@
     {
      "tag": "wine-11.17",
      "url": "https://github.com/wine-mirror/wine/releases/tag/wine-11.17"
-    },
-    {
-     "tag": "wine-11.16",
-     "url": "https://github.com/wine-mirror/wine/releases/tag/wine-11.16"
     }
    ],
    "tier": "b",
@@ -30456,7 +30655,19 @@
    "forge": "github",
    "items": {},
    "label": "doc",
-   "matches": [],
+   "matches": [
+    {
+     "date": "2026-12-23",
+     "key": "#4",
+     "kind": "issue",
+     "state": "closed",
+     "title": "Unable to start the game - Snapdragon 8 elite",
+     "url": "https://github.com/linkzenic/Zelda64Recomp-Android/issues/4",
+     "why": [
+      "adreno-830"
+     ]
+    }
+   ],
    "merged": [],
    "name": "zelda64recomp-android",
    "origin": "kit",

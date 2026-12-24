@@ -8,6 +8,8 @@
 
 ## Releases
 
+- [**nightly-20261219-98d64e9e**](https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261219-98d64e9e) “Nightly 0.15.0-dev.g98d64e9e” · 19 Dec 2026 · pre-release · 3 files
+  - Changes since previous nightly (9882047b): · fix(hid): post SDL\_PumpEvents to the UI thread in SDL3InputDriver::State::Pump (#772) (98d64e9e) · fix(xam): implement XUserMuteListQuery in XLiveBaseApp::DispatchMessageSync (#760) (1cce86e4) · feat(codegen): implement vrlb (#806) (61a0caf3) · fix(gpu): …
 - [**v0.15.0**](https://github.com/rexglue/rexglue-sdk/releases/tag/v0.15.0) · 13 Dec 2026 · 4 files
   - Summary This release adds variants. One project can run several releases of a title. It adds core modules that stay loaded across a reload in the same process, title events for modules, and a module declaration in the class body. It also brings some Xenos GPU improvements. \[!CAUTION\] This release …
 - [**nightly-20261212-9882047b**](https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261212-9882047b) “Nightly 0.15.0-dev.g9882047b” · 13 Dec 2026 · pre-release · 3 files
@@ -26,8 +28,6 @@
   - Summary This release fixes the macOS packages of v0.13.0, which could not start Vulkan. Fixes · Fix the macOS package containing a static MoltenVK archive as lib/libMoltenVK.dylib. CMake picked the static MoltenVK XCFramework from the Vulkan SDK, so a program could not load MoltenVK at startup. The …
 - [**nightly-20261205-e912788a**](https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261205-e912788a) “Nightly 0.13.0.2-dev.ge912788a” · 5 Dec 2026 · pre-release · 3 files
   - Changes since previous nightly (890687a8): · cicd: add workflow dispatch to all builds (e912788a) · build: update ccache to 1.2.27 (895e6dfd) · test: catch a settings reset failure in the title and console test destructors (c6a2915b) · fix(build): disable Tracy crash handler on non-Windows …
-- [**v0.13.0**](https://github.com/rexglue/rexglue-sdk/releases/tag/v0.13.0) · 4 Dec 2026 · 4 files
-  - Summary This release fixes many kernel, XAM, GPU and macOS issues and adds new settings, input, and filesystem features. \[!CAUTION\] This release has breaking changes. Migration steps are at the bottom. Settings · A syntax error or invalid value in a setting file now logs a warning and keeps the …
 
 ## Issues and pull requests that match our questions
 
