@@ -1,6 +1,364 @@
 {
  "events": [
   {
+   "date": "2026-12-25",
+   "id": "merged:banana-native:#1201",
+   "section": "look",
+   "title": "**Banana Native** merged #1201 “Android: export Vulkan pipeline lists and prewarm known draws before play” (24 Dec 2026) [doc] · matches qualcomm-driver, \"RAM saver\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1201",
+   "why": "Rule qualcomm-driver: The phone has Qualcomm driver 512.800.39 (0x80320027). A driver change is a separate A/B arm."
+  },
+  {
+   "date": "2026-12-25",
+   "id": "merged:banana-native:#1208",
+   "section": "merged",
+   "title": "**Banana Native** merged #1208 “Android: import RomFS and DLC mod packs and convert selected Mario Kart mods” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1208"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "merged:banana-native:#1209",
+   "section": "merged",
+   "title": "**Banana Native** merged #1209 “Android: support build-matched IPS, IPS32 and PCHTXT mods” (24 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1209"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "merged:banana-native:#1207",
+   "section": "merged",
+   "title": "**Banana Native** merged #1207 “Super Mario Odyssey: InitSystem finishes before the opening scene starts (crash without a save)” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1207"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "merged:banana-native:#1213",
+   "section": "merged",
+   "title": "**Banana Native** merged #1213 “Android Vulkan: preserve per-vertex ClipDistance in mesh emulation” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1213"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "merged:banana-native:#1214",
+   "section": "merged",
+   "title": "**Banana Native** merged #1214 “Prepare job ownership, and Vulkan and font fixes for Pokopia and Kirby” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1214"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "merged:banana-native:#1215",
+   "section": "merged",
+   "title": "**Banana Native** merged #1215 “Fix game volume on AYN Thor when holding the second screen” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1215"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "match:banana-native:#1212",
+   "section": "issue",
+   "title": "**Banana Native** #1212 “Audio? Got non on preview 0.4.0” (open, 25 Dec 2026) [report] · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1212"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:README.md:dc5f57a5a7cf",
+   "section": "file",
+   "title": "**Banana Native** `README.md` (android) changed: “04009B802881A000: Mewgenics is Supported, from 8 GB of RAM” (23 Dec 2026) [doc]. Quoted in research/13-banana-native/design-patterns-and-engines/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/README.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android:8c9b9f8e47f0",
+   "section": "file",
+   "title": "**Banana Native** `android` (android) changed: “Keep game volume on the main display when holding the second screen” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/13-banana-native/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/GUI.md:3766dfc9f7af",
+   "section": "file",
+   "title": "**Banana Native** `android/GUI.md` (android) changed: “Keep every Settings section in sight and list all advanced switches by area” (24 Dec 2026) [doc]. Quoted in research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/GUI.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/README.md:4c58128968c4",
+   "section": "file",
+   "title": "**Banana Native** `android/README.md` (android) changed: “Keep pipeline progress and Skip available with startup logging” (24 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-framegen-upscaling.md, research/fps/notes/verification/cross-android17-platform.verify.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/README.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/SHADERS.md:9ee0cf49c110",
+   "section": "file",
+   "title": "**Banana Native** `android/SHADERS.md` (android) changed: “Android: reject incompatible shader libraries after a small first batch” (23 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/SHADERS.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/TESTING.md:c2e9fee3adbd",
+   "section": "file",
+   "title": "**Banana Native** `android/TESTING.md` (android) changed: “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” (24 Dec 2026) [doc]. Quoted in research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/TESTING.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/app/src/main/AndroidManifest.xml:8c9b9f8e47f0",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/AndroidManifest.xml` (android) changed: “Keep game volume on the main display when holding the second screen” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/verification/cross-pacing-measurement.verify.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/AndroidManifest.xml"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/GameActivity.java:02332803dc76",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/GameActivity.java` (android) changed: “Merge pull request 'Android: export Vulkan pipeline lists and prewarm known draws before play' …” (24 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/Prefs.java:c2e9fee3adbd",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/Prefs.java` (android) changed: “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” (24 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/Prefs.java"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/Readiness.java:60bac377bf9b",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/Readiness.java` (android) changed: “Android: invite experimental game feedback and preview compatibility reports” (22 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/Readiness.java"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/SidePanel.java:6e3b4a8341d8",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/SidePanel.java` (android) changed: “Android: fit controller focus rings to controls and leave room for choice labels” (24 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/SidePanel.java"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/SkipNotice.java:3b30c740b432",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/SkipNotice.java` (android) changed: “launcher: redesign the screens, the texts and the controller navigation” (23 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/SkipNotice.java"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:android/app/src/main/res/values/strings.xml:02332803dc76",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/res/values/strings.xml` (android) changed: “Merge pull request 'Android: export Vulkan pipeline lists and prewarm known draws before play' …” (24 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/res/values/strings.xml"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/games/0400486024DEC000:271ad825533b",
+   "section": "file",
+   "title": "**Banana Native** `dm/games/0400486024DEC000` (android) changed: “Kirby, Pokopia: small block-linear targets are copied back into placed memory, and the font engine …” (25 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/games/0400486024DEC000/README.md:271ad825533b",
+   "section": "file",
+   "title": "**Banana Native** `dm/games/0400486024DEC000/README.md` (android) changed: “Kirby, Pokopia: small block-linear targets are copied back into placed memory, and the font engine …” (25 Dec 2026) [doc]. Quoted in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-framegen-upscaling.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/games/0400486024DEC000/game.tsv:dfcc464bb684",
+   "section": "file",
+   "title": "**Banana Native** `dm/games/0400486024DEC000/game.tsv` (android) changed: “Android: compensate for lower frame rates in Mario Kart World, Wonder and Sports Resort” (23 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/game.tsv"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/games/README.md:be1a6ddc0c1f",
+   "section": "file",
+   "title": "**Banana Native** `dm/games/README.md` (android) changed: “Keep pipeline timings paired across rebuilds and exclude patched launches” (24 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/README.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_draw.c:66b8900f59b6",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_draw.c` (android) changed: “Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_exec.c:809c650c9b90",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_exec.c` (android) changed: “Keep mesh output alive through replay and freeze each batch’s dispatch count” (23 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_memu.c:05b1c54862f1",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_memu.c` (android) changed: “Vulkan: preserve up to eight clip distances in compute mesh draws” (25 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_memu.c"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_memu_draw.inc:43a4b2620b1b",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_memu_draw.inc` (android) changed: “Bind mesh helpers with descriptor sets on older Qualcomm drivers” (23 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_memu_draw.inc"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_present.c:c92ab98f6a6a",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_present.c` (android) changed: “linux: the compiling-shaders screen submits only what was recorded” (22 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_present.c"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_pso.c:66b8900f59b6",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_pso.c` (android) changed: “Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)” (25 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_pso.c"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_psogate.h:d551d27673ba",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_psogate.h` (android) changed: “Android: export Vulkan pipeline lists and prewarm known draws before play” (24 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_psogate.h"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_qsched.h:51e1efebd096",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_qsched.h` (android) changed: “Vulkan: exclude startup pipeline preparation from GPU queue wait timeouts” (22 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_qsched.h"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_tex.c:271ad825533b",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_tex.c` (android) changed: “Kirby, Pokopia: small block-linear targets are copied back into placed memory, and the font engine …” (25 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_tex.c"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_worker.c:de80d63e5228",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_worker.c` (android) changed: “Vulkan indexes synchronization records while flattening submissions” (23 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_worker.c"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:dm/host/hle_fs.c:4642373d5c0d",
+   "section": "file",
+   "title": "**Banana Native** `dm/host/hle_fs.c` (android) changed: “FS: dispatch file operations on SDK-owned RAM disks to their owner” (22 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/advanced_settings.tsv:66b8900f59b6",
+   "section": "file",
+   "title": "**Banana Native** `docs/advanced_settings.tsv` (android) changed: “Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/agents/symptoms.md:8c9b9f8e47f0",
+   "section": "file",
+   "title": "**Banana Native** `docs/agents/symptoms.md` (android) changed: “Keep game volume on the main display when holding the second screen” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/env_switches.tsv:66b8900f59b6",
+   "section": "file",
+   "title": "**Banana Native** `docs/env_switches.tsv` (android) changed: “Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/06-memory-and-platform-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/frame-rate.md:42a70eb48a69",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/frame-rate.md` (android) changed: “Reserve display refreshes for movie frames in LSFG and Native FG” (23 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-pacing-measurement.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/cross-pacing-measurement.verify.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/frame-rate.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/memory.md:8c9b9f8e47f0",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/memory.md` (android) changed: “Keep game volume on the main display when holding the second screen” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/movies.md:0ef84fb79b38",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/movies.md` (android) changed: “Run movie decoder entry points on the host stack” (22 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/movies.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/nvn-objects.md:de80d63e5228",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/nvn-objects.md` (android) changed: “Vulkan indexes synchronization records while flattening submissions” (23 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/packing.md:0ec412344840",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/packing.md` (android) changed: “Prepare: a job belongs to the app that made it, and a finished one is not paused by the game it …” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/rendering.md:66b8900f59b6",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/rendering.md` (android) changed: “Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)” (25 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/08-claims-ledger.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/services.md:8e8fac517c3c",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/services.md` (android) changed: “Android: follow the active controller’s button mapping in the in-game menu” (23 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/shaders.md:9ee0cf49c110",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/shaders.md` (android) changed: “Android: reject incompatible shader libraries after a small first batch” (23 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md"
+  },
+  {
+   "date": "2026-12-25",
+   "id": "file:banana-native:android:docs/reference/threads.md:271ad825533b",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/threads.md` (android) changed: “Kirby, Pokopia: small block-linear targets are copied back into placed memory, and the font engine …” (25 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/threads.md"
+  },
+  {
+   "date": "2026-12-25",
+   "detail": [
+    "added: From sessions in the 180 days up to December 25, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "added: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,776 of 5,456 sessions ( 69% ) were playable.",
+    "added: - Grand Theft Auto V Legacy is rated Great or Works on 100 of 193 devices with enough data (52%); it is Unreliable on 89 and Broken on 4. Grand Theft Auto V Legacy on every device",
+    "added: - On the Samsung Galaxy Z Fold7, 1,080 of 1,270 games with enough data (85%) are rated Great or Works; 149 are Unreliable and 41 are Broken. All games on the Samsung Galaxy Z Fold7",
+    "removed: From sessions in the 180 days up to December 24, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "removed: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,746 of 5,425 sessions ( 69% ) were playable.",
+    "removed: - Grand Theft Auto V Legacy is rated Great or Works on 98 of 193 devices with enough data (51%); it is Unreliable on 91 and Broken on 4. Grand Theft Auto V Legacy on every device",
+    "removed: - On the Samsung Galaxy Z Fold7, 1,077 of 1,269 games with enough data (85%) are rated Great or Works; 150 are Unreliable and 42 are Broken. All games on the Samsung Galaxy Z Fold7"
+   ],
+   "id": "page:gn-gtav-legacy-fold7:3f2edb1a013ef22a",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (4 lines added, 4 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04)."
+  },
+  {
+   "date": "2026-12-25",
+   "detail": [
+    "added: On the Samsung Galaxy Z Fold7, 1,080 of 1,270 games with enough data (85%) are rated Great or Works; 149 are Unreliable and 41 are Broken.",
+    "added: Based on 53,073 play sessions in the 180 days up to December 25, 2026, of which 43,430 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …",
+    "added: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 190 in total.",
+    "added: - Grand Theft Auto IV: The Complete Edition ! Unreliable · 150 of 274 sessions playable ( 55% )",
+    "added: - FINAL FANTASY TACTICS - The Ivalice Chronicles ! Unreliable · 29 of 105 sessions playable ( 28% )",
+    "added: - Dishonored ! Unreliable · 30 of 69 sessions playable ( 43% )",
+    "added: - Blasphemous ✔ Great",
+    "added: - Undertale ✔ Great",
+    "removed: On the Samsung Galaxy Z Fold7, 1,077 of 1,269 games with enough data (85%) are rated Great or Works; 150 are Unreliable and 42 are Broken.",
+    "removed: Based on 52,938 play sessions in the 180 days up to December 24, 2026, of which 43,289 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …",
+    "removed: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 192 in total.",
+    "removed: - Grand Theft Auto IV: The Complete Edition ! Unreliable · 151 of 275 sessions playable ( 55% )",
+    "removed: - FINAL FANTASY TACTICS - The Ivalice Chronicles ! Unreliable · 33 of 112 sessions playable ( 29% )",
+    "removed: - Dishonored ! Unreliable · 31 of 70 sessions playable ( 44% )",
+    "removed: - Blasphemous ✔ Great",
+    "removed: - Undertale ✔ Great",
+    "… and 84 more lines"
+   ],
+   "id": "page:gn-fold7:26de0cf374148f53",
+   "section": "look",
+   "title": "**Will GameNative run on the Samsung Galaxy Z Fold7? 1,270 games tested** changed (50 lines added, 50 removed) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs)."
+  },
+  {
+   "date": "2026-12-25",
+   "detail": [
+    "added: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 59 of 168 devices with enough data (35%); it is Unreliable on 102 and Broken on 7.",
+    "added: Based on 8,285 play sessions in the 180 days up to December 25, 2026, of which 4,409 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "added: \\| AYN Thor · Adreno 740 \\| Unreliable \\| 1,062 \\| 55% \\| 46 \\|",
+    "added: \\| Samsung SM-S948B · Adreno 840 \\| Works \\| 440 \\| 69% \\| 43 \\|",
+    "added: \\| Xiaomi 25102PCBEG · Adreno 840 \\| Unreliable \\| 154 \\| 59% \\| 59 \\|",
+    "added: \\| Samsung Galaxy Z Fold7 · Adreno 830 \\| Works \\| 149 \\| 65% \\| 58 \\|",
+    "added: \\| Samsung SM-F971B · Adreno 840 \\| Unreliable \\| 134 \\| 48% \\| 50 \\|",
+    "added: \\| nubia NX789J · Adreno 830 \\| Works \\| 112 \\| 58% \\| 56 \\|",
+    "removed: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 58 of 168 devices with enough data (35%); it is Unreliable on 103 and Broken on 7.",
+    "removed: Based on 8,274 play sessions in the 180 days up to December 24, 2026, of which 4,387 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "removed: \\| AYN Thor · Adreno 740 \\| Unreliable \\| 1,069 \\| 55% \\| 46 \\|",
+    "removed: \\| Samsung SM-S948B · Adreno 840 \\| Works \\| 428 \\| 68% \\| 42 \\|",
+    "removed: \\| Samsung Galaxy Z Fold7 · Adreno 830 \\| Works \\| 159 \\| 64% \\| 58 \\|",
+    "removed: \\| Xiaomi 25102PCBEG · Adreno 840 \\| Unreliable \\| 158 \\| 58% \\| 59 \\|",
+    "removed: \\| Samsung SM-F971B · Adreno 840 \\| Unreliable \\| 130 \\| 46% \\| 49 \\|",
+    "removed: \\| nubia NX789J · Adreno 830 \\| Works \\| 114 \\| 59% \\| 56 \\|",
+    "… and 38 more lines"
+   ],
+   "id": "page:gn-gtav-enhanced:7ba4ee22e36779a0",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices** changed (27 lines added, 27 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md. Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3."
+  },
+  {
    "date": "2026-12-24",
    "id": "merged:banana-native:#1174",
    "section": "merged",

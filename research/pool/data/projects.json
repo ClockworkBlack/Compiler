@@ -2197,7 +2197,7 @@
   },
   "banana-native": {
    "commits": {
-    "count": 194,
+    "count": 217,
     "matches": [
      {
       "date": "2026-12-23",
@@ -2286,12 +2286,12 @@
      "cited_in": [
       "research/13-banana-native/design-patterns-and-engines/sources.md"
      ],
-     "commit": "21d578102410",
-     "date": "2026-12-21",
+     "commit": "dc5f57a5a7cf",
+     "date": "2026-12-23",
      "path": "README.md",
      "ref": "android",
      "status": "ok",
-     "title": "Add Xenoblade Chronicles 3 - Nintendo Switch 2 Edition",
+     "title": "04009B802881A000: Mewgenics is Supported, from 8 GB of RAM",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/README.md"
     },
     "android:android": {
@@ -2300,12 +2300,12 @@
       "chain-inbox/pool/pool.json",
       "research/13-banana-native/sources.md"
      ],
-     "commit": "ce73ff22dd8c",
-     "date": "2026-12-21",
+     "commit": "8c9b9f8e47f0",
+     "date": "2026-12-25",
      "path": "android",
      "ref": "android",
      "status": "ok",
-     "title": "040074F013262001: capture its geometry-shader particles",
+     "title": "Keep game volume on the main display when holding the second screen",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android"
     },
     "android:android/GUI.md": {
@@ -2313,12 +2313,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "bea54057cdd8",
-     "date": "2026-11-21",
+     "commit": "3766dfc9f7af",
+     "date": "2026-12-24",
      "path": "android/GUI.md",
      "ref": "android",
      "status": "ok",
-     "title": "Banana Native v0.3.50: weekly releases with Stable, Hotfix and Preview update channels, save backup before updates, Qualcomm render pass crash fix, this week's …",
+     "title": "Keep every Settings section in sight and list all advanced switches by area",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/GUI.md"
     },
     "android:android/PORTING.md": {
@@ -2348,12 +2348,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "0dca6da48c13",
-     "date": "2026-12-20",
+     "commit": "4c58128968c4",
+     "date": "2026-12-24",
      "path": "android/README.md",
      "ref": "android",
      "status": "ok",
-     "title": "Prepare matching nxnative compute imports before gameplay on 23 Switch 2 profiles",
+     "title": "Keep pipeline progress and Skip available with startup logging",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/README.md"
     },
     "android:android/SHADERS.md": {
@@ -2362,12 +2362,12 @@
       "research/objects/02-gold-flash.md",
       "research/objects/sources.md"
      ],
-     "commit": "5be7822a62e8",
-     "date": "2026-12-21",
+     "commit": "9ee0cf49c110",
+     "date": "2026-12-23",
      "path": "android/SHADERS.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'linux: shaders while playing (Quick Prepare, layer_watch.py beside the host)' (#561) from 1982tito/BananaNative:linux-layer into android",
+     "title": "Android: reject incompatible shader libraries after a small first batch",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/SHADERS.md"
     },
     "android:android/TESTING.md": {
@@ -2375,12 +2375,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "25c8ae2ca703",
-     "date": "2026-12-20",
+     "commit": "c2e9fee3adbd",
+     "date": "2026-12-24",
      "path": "android/TESTING.md",
      "ref": "android",
      "status": "ok",
-     "title": "Add per-game GPU diagnostics and summarize timing samples",
+     "title": "Group Settings into clear sections, tag changed game settings and make Reset cover all of them",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/TESTING.md"
     },
     "android:android/app/src/main/AndroidManifest.xml": {
@@ -2391,12 +2391,12 @@
       "research/fps/05-frame-pacing-frame-generation-upscaling.md",
       "research/fps/notes/verification/cross-pacing-measurement.verify.md"
      ],
-     "commit": "85935552066e",
-     "date": "2026-12-19",
+     "commit": "8c9b9f8e47f0",
+     "date": "2026-12-25",
      "path": "android/app/src/main/AndroidManifest.xml",
      "ref": "android",
      "status": "ok",
-     "title": "Share the Android runtime across game profiles and compact APK shader tables",
+     "title": "Keep game volume on the main display when holding the second screen",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/AndroidManifest.xml"
     },
     "android:android/app/src/main/java/dev/nxnative/android/GameActivity.java": {
@@ -2405,72 +2405,72 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "bf731ebf1898",
-     "date": "2026-12-21",
+     "commit": "02332803dc76",
+     "date": "2026-12-24",
      "path": "android/app/src/main/java/dev/nxnative/android/GameActivity.java",
      "ref": "android",
      "status": "ok",
-     "title": "launcher: the frame limits follow Android's refresh setting",
+     "title": "Merge pull request 'Android: export Vulkan pipeline lists and prewarm known draws before play' (#1201) from feature/pipeline-contributions into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/Prefs.java": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "bf731ebf1898",
-     "date": "2026-12-21",
+     "commit": "c2e9fee3adbd",
+     "date": "2026-12-24",
      "path": "android/app/src/main/java/dev/nxnative/android/Prefs.java",
      "ref": "android",
      "status": "ok",
-     "title": "launcher: the frame limits follow Android's refresh setting",
+     "title": "Group Settings into clear sections, tag changed game settings and make Reset cover all of them",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/Prefs.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/Readiness.java": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "c69a1df611e5",
-     "date": "2026-12-06",
+     "commit": "60bac377bf9b",
+     "date": "2026-12-22",
      "path": "android/app/src/main/java/dev/nxnative/android/Readiness.java",
      "ref": "android",
      "status": "ok",
-     "title": "launcher: keep player values out of the [adv], env, build and arg log lines",
+     "title": "Android: invite experimental game feedback and preview compatibility reports",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/Readiness.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/SidePanel.java": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "bf03e541a415",
-     "date": "2026-12-21",
+     "commit": "6e3b4a8341d8",
+     "date": "2026-12-24",
      "path": "android/app/src/main/java/dev/nxnative/android/SidePanel.java",
      "ref": "android",
      "status": "ok",
-     "title": "launcher: one effective frame limit for launch, Game settings and the panel",
+     "title": "Android: fit controller focus rings to controls and leave room for choice labels",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/SidePanel.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/SkipNotice.java": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "e6b6f0d07ad8",
-     "date": "2026-11-16",
+     "commit": "3b30c740b432",
+     "date": "2026-12-23",
      "path": "android/app/src/main/java/dev/nxnative/android/SkipNotice.java",
      "ref": "android",
      "status": "ok",
-     "title": "Banana Native v0.3.40: shaders are built while you play, a Switch 2 style launcher, Ocarina of Time distance sliders",
+     "title": "launcher: redesign the screens, the texts and the controller navigation",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/SkipNotice.java"
     },
     "android:android/app/src/main/res/values/strings.xml": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "7869301e60bd",
-     "date": "2026-12-21",
+     "commit": "02332803dc76",
+     "date": "2026-12-24",
      "path": "android/app/src/main/res/values/strings.xml",
      "ref": "android",
      "status": "ok",
-     "title": "launcher: a touch_mouse profile key, Touch input and Mouse settings",
+     "title": "Merge pull request 'Android: export Vulkan pipeline lists and prewarm known draws before play' (#1201) from feature/pipeline-contributions into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/res/values/strings.xml"
     },
     "android:android/tools/nxctl.sh": {
@@ -2489,12 +2489,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "b7edbda55ae1",
-     "date": "2026-12-21",
+     "commit": "271ad825533b",
+     "date": "2026-12-25",
      "path": "dm/games/0400486024DEC000",
      "ref": "android",
      "status": "ok",
-     "title": "Avoid white grid flicker on Turnip by disabling compression for sampled D16 arrays on Adreno 740",
+     "title": "Kirby, Pokopia: small block-linear targets are copied back into placed memory, and the font engine lock table reuses idle slots",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000"
     },
     "android:dm/games/0400486024DEC000/README.md": {
@@ -2516,12 +2516,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "b7edbda55ae1",
-     "date": "2026-12-21",
+     "commit": "271ad825533b",
+     "date": "2026-12-25",
      "path": "dm/games/0400486024DEC000/README.md",
      "ref": "android",
      "status": "ok",
-     "title": "Avoid white grid flicker on Turnip by disabling compression for sampled D16 arrays on Adreno 740",
+     "title": "Kirby, Pokopia: small block-linear targets are copied back into placed memory, and the font engine lock table reuses idle slots",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md"
     },
     "android:dm/games/0400486024DEC000/game.tsv": {
@@ -2530,12 +2530,12 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "fe81d7220d64",
-     "date": "2026-12-01",
+     "commit": "dfcc464bb684",
+     "date": "2026-12-23",
      "path": "dm/games/0400486024DEC000/game.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "games: record Ocarina of Time update display version",
+     "title": "Android: compensate for lower frame rates in Mario Kart World, Wonder and Sports Resort",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/game.tsv"
     },
     "android:dm/games/0400486024DEC000/patches.py": {
@@ -2566,12 +2566,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "ce73ff22dd8c",
-     "date": "2026-12-21",
+     "commit": "be1a6ddc0c1f",
+     "date": "2026-12-24",
      "path": "dm/games/README.md",
      "ref": "android",
      "status": "ok",
-     "title": "040074F013262001: capture its geometry-shader particles",
+     "title": "Keep pipeline timings paired across rebuilds and exclude patched launches",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/README.md"
     },
     "android:dm/gfx/vk_android/vka_draw.c": {
@@ -2582,48 +2582,48 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "55efcdc3d478",
-     "date": "2026-12-21",
+     "commit": "66b8900f59b6",
+     "date": "2026-12-25",
      "path": "dm/gfx/vk_android/vka_draw.c",
      "ref": "android",
      "status": "ok",
-     "title": "Vulkan: transform feedback from geometry shaders",
+     "title": "Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c"
     },
     "android:dm/gfx/vk_android/vka_exec.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "55efcdc3d478",
-     "date": "2026-12-21",
+     "commit": "809c650c9b90",
+     "date": "2026-12-23",
      "path": "dm/gfx/vk_android/vka_exec.c",
      "ref": "android",
      "status": "ok",
-     "title": "Vulkan: transform feedback from geometry shaders",
+     "title": "Keep mesh output alive through replay and freeze each batch’s dispatch count",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c"
     },
     "android:dm/gfx/vk_android/vka_memu.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "cf973b16e134",
-     "date": "2026-12-13",
+     "commit": "05b1c54862f1",
+     "date": "2026-12-25",
      "path": "dm/gfx/vk_android/vka_memu.c",
      "ref": "android",
      "status": "ok",
-     "title": "Raise submission command-buffer slot ring to 64 (DM_VK_SUB_SLOTS)",
+     "title": "Vulkan: preserve up to eight clip distances in compute mesh draws",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_memu.c"
     },
     "android:dm/gfx/vk_android/vka_memu_draw.inc": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "fe1fbaaac80a",
-     "date": "2026-12-20",
+     "commit": "43a4b2620b1b",
+     "date": "2026-12-23",
      "path": "dm/gfx/vk_android/vka_memu_draw.inc",
      "ref": "android",
      "status": "ok",
-     "title": "Reconstruct Bananza depth-copy coordinates on older Qualcomm drivers",
+     "title": "Bind mesh helpers with descriptor sets on older Qualcomm drivers",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_memu_draw.inc"
     },
     "android:dm/gfx/vk_android/vka_poolslot.h": {
@@ -2642,72 +2642,72 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "1e276301dea1",
-     "date": "2026-12-20",
+     "commit": "c92ab98f6a6a",
+     "date": "2026-12-22",
      "path": "dm/gfx/vk_android/vka_present.c",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'DLSS stand-in: write RCAS into the output, and an opt-in fit to the screen size' (#1017) from rseeley1188/gsr2-screen-fit into android",
+     "title": "linux: the compiling-shaders screen submits only what was recorded",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_present.c"
     },
     "android:dm/gfx/vk_android/vka_pso.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "106f5dc7a7d0",
-     "date": "2026-12-21",
+     "commit": "66b8900f59b6",
+     "date": "2026-12-25",
      "path": "dm/gfx/vk_android/vka_pso.c",
      "ref": "android",
      "status": "ok",
-     "title": "Add experimental NVN2 direct ray queries to Android Vulkan replay",
+     "title": "Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_pso.c"
     },
     "android:dm/gfx/vk_android/vka_psogate.h": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "32773e3150ed",
-     "date": "2026-12-20",
+     "commit": "d551d27673ba",
+     "date": "2026-12-24",
      "path": "dm/gfx/vk_android/vka_psogate.h",
      "ref": "android",
      "status": "ok",
-     "title": "Rank idle pipelines by allocation growth, rebuild time and reuse under pressure",
+     "title": "Android: export Vulkan pipeline lists and prewarm known draws before play",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_psogate.h"
     },
     "android:dm/gfx/vk_android/vka_qsched.h": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "e33b9344a306",
-     "date": "2026-11-30",
+     "commit": "51e1efebd096",
+     "date": "2026-12-22",
      "path": "dm/gfx/vk_android/vka_qsched.h",
      "ref": "android",
      "status": "ok",
-     "title": "nvn: a recording's end, links and calls in control memory, compact records (PR #1609)",
+     "title": "Vulkan: exclude startup pipeline preparation from GPU queue wait timeouts",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_qsched.h"
     },
     "android:dm/gfx/vk_android/vka_tex.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "b7edbda55ae1",
-     "date": "2026-12-21",
+     "commit": "271ad825533b",
+     "date": "2026-12-25",
      "path": "dm/gfx/vk_android/vka_tex.c",
      "ref": "android",
      "status": "ok",
-     "title": "Avoid white grid flicker on Turnip by disabling compression for sampled D16 arrays on Adreno 740",
+     "title": "Kirby, Pokopia: small block-linear targets are copied back into placed memory, and the font engine lock table reuses idle slots",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_tex.c"
     },
     "android:dm/gfx/vk_android/vka_worker.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "7d7f7e2aea97",
-     "date": "2026-12-09",
+     "commit": "de80d63e5228",
+     "date": "2026-12-23",
      "path": "dm/gfx/vk_android/vka_worker.c",
      "ref": "android",
      "status": "ok",
-     "title": "GPU breadcrumbs: print from a locked copy, and drop the verdict",
+     "title": "Vulkan indexes synchronization records while flattening submissions",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_worker.c"
     },
     "android:dm/host/hle_fs.c": {
@@ -2716,12 +2716,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/01-symptoms-causes-fixes.md"
      ],
-     "commit": "7785976c1440",
-     "date": "2026-12-20",
+     "commit": "4642373d5c0d",
+     "date": "2026-12-22",
      "path": "dm/host/hle_fs.c",
      "ref": "android",
      "status": "ok",
-     "title": "Validate mount names before mount and commit",
+     "title": "FS: dispatch file operations on SDK-owned RAM disks to their owner",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c"
     },
     "android:dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/CodeGenContext.cs": {
@@ -2811,12 +2811,12 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "21d578102410",
-     "date": "2026-12-21",
+     "commit": "66b8900f59b6",
+     "date": "2026-12-25",
      "path": "docs/advanced_settings.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Add Xenoblade Chronicles 3 - Nintendo Switch 2 Edition",
+     "title": "Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
     },
     "android:docs/agents/04-graphics.md": {
@@ -2863,12 +2863,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "5be7822a62e8",
-     "date": "2026-12-21",
+     "commit": "8c9b9f8e47f0",
+     "date": "2026-12-25",
      "path": "docs/agents/symptoms.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'linux: shaders while playing (Quick Prepare, layer_watch.py beside the host)' (#561) from 1982tito/BananaNative:linux-layer into android",
+     "title": "Keep game volume on the main display when holding the second screen",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
     },
     "android:docs/env_switches.tsv": {
@@ -2884,12 +2884,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "55efcdc3d478",
-     "date": "2026-12-21",
+     "commit": "66b8900f59b6",
+     "date": "2026-12-25",
      "path": "docs/env_switches.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Vulkan: transform feedback from geometry shaders",
+     "title": "Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
     },
     "android:docs/guides/pc-mac-packing.md": {
@@ -2956,12 +2956,12 @@
       "research/fps/notes/verification/cross-pacing-measurement.verify.md",
       "research/objects/sources.md"
      ],
-     "commit": "ac204b077cda",
-     "date": "2026-12-20",
+     "commit": "42a70eb48a69",
+     "date": "2026-12-23",
      "path": "docs/reference/frame-rate.md",
      "ref": "android",
      "status": "ok",
-     "title": "Validate GPU clock calibration against submission duration and reject stale part timestamps",
+     "title": "Reserve display refreshes for movie frames in LSFG and Native FG",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/frame-rate.md"
     },
     "android:docs/reference/memory.md": {
@@ -2981,24 +2981,24 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "e79301bf9ad7",
-     "date": "2026-12-20",
+     "commit": "8c9b9f8e47f0",
+     "date": "2026-12-25",
      "path": "docs/reference/memory.md",
      "ref": "android",
      "status": "ok",
-     "title": "Fix masked depth prepass flicker on older Qualcomm drivers and guard prewarm history",
+     "title": "Keep game volume on the main display when holding the second screen",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md"
     },
     "android:docs/reference/movies.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "240ca73235d9",
-     "date": "2026-12-19",
+     "commit": "0ef84fb79b38",
+     "date": "2026-12-22",
      "path": "docs/reference/movies.md",
      "ref": "android",
      "status": "ok",
-     "title": "Movie pictures: convert to RGBA in bands on four threads, hle_movie.c at -O3",
+     "title": "Run movie decoder entry points on the host stack",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/movies.md"
     },
     "android:docs/reference/nvn-objects.md": {
@@ -3010,12 +3010,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "547f0f940de2",
-     "date": "2026-12-21",
+     "commit": "de80d63e5228",
+     "date": "2026-12-23",
      "path": "docs/reference/nvn-objects.md",
      "ref": "android",
      "status": "ok",
-     "title": "Keep inactive meshes out of TLAS traversal during shader reloads",
+     "title": "Vulkan indexes synchronization records while flattening submissions",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md"
     },
     "android:docs/reference/packing.md": {
@@ -3025,12 +3025,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "d23e496a8f07",
-     "date": "2026-12-20",
+     "commit": "0ec412344840",
+     "date": "2026-12-25",
      "path": "docs/reference/packing.md",
      "ref": "android",
      "status": "ok",
-     "title": "Keep sequential Unreal pak reads in the compressed NUP stream",
+     "title": "Prepare: a job belongs to the app that made it, and a finished one is not paused by the game it starts",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md"
     },
     "android:docs/reference/rendering.md": {
@@ -3044,12 +3044,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "ce73ff22dd8c",
-     "date": "2026-12-21",
+     "commit": "66b8900f59b6",
+     "date": "2026-12-25",
      "path": "docs/reference/rendering.md",
      "ref": "android",
      "status": "ok",
-     "title": "040074F013262001: capture its geometry-shader particles",
+     "title": "Vulkan: bind buffer textures that start between two aligned offsets (Qualcomm's driver)",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md"
     },
     "android:docs/reference/services.md": {
@@ -3058,12 +3058,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "f4b510851e82",
-     "date": "2026-12-21",
+     "commit": "8e8fac517c3c",
+     "date": "2026-12-23",
      "path": "docs/reference/services.md",
      "ref": "android",
      "status": "ok",
-     "title": "04009B802881A000: Mewgenics on Android at 60 fps",
+     "title": "Android: follow the active controller’s button mapping in the in-game menu",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
     },
     "android:docs/reference/shaders.md": {
@@ -3075,12 +3075,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "5be7822a62e8",
-     "date": "2026-12-21",
+     "commit": "9ee0cf49c110",
+     "date": "2026-12-23",
      "path": "docs/reference/shaders.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'linux: shaders while playing (Quick Prepare, layer_watch.py beside the host)' (#561) from 1982tito/BananaNative:linux-layer into android",
+     "title": "Android: reject incompatible shader libraries after a small first batch",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md"
     },
     "android:docs/reference/threads.md": {
@@ -3089,12 +3089,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "05475a52e333",
-     "date": "2026-12-12",
+     "commit": "271ad825533b",
+     "date": "2026-12-25",
      "path": "docs/reference/threads.md",
      "ref": "android",
      "status": "ok",
-     "title": "Keep Android thread names safe for MediaTek touch boosting",
+     "title": "Kirby, Pokopia: small block-linear targets are copied back into placed memory, and the font engine lock table reuses idle slots",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/threads.md"
     },
     "android:docs/settings.md": {
@@ -3751,7 +3751,7 @@
       "chain-inbox/pool/README.md",
       "chain-inbox/pool/pool.json"
      ],
-     "date": "2026-12-22",
+     "date": "2026-12-25",
      "kind": "pull",
      "state": "open",
      "title": "vk_android: look ahead across RenderControl conditions in mesh compute emulation",
@@ -3765,7 +3765,7 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "date": "2026-12-22",
+     "date": "2026-12-25",
      "kind": "pull",
      "state": "open",
      "title": "0400486024DEC000: set low-RAM pool part and texture cache caps",
@@ -4830,6 +4830,29 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-25",
+     "key": "#1212",
+     "kind": "issue",
+     "state": "open",
+     "title": "Audio? Got non on preview 0.4.0",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1212",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\""
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1016",
+     "kind": "issue",
+     "state": "open",
+     "title": "Crash in vkResetCommandBuffer on the system Qualcomm driver (Dec 2023 build) with DM_VK_HOSTMEM_ARENA on; runs with it off",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1016",
+     "why": [
+      "qualcomm-driver"
+     ]
+    },
+    {
      "date": "2026-12-24",
      "key": "#1193",
      "kind": "issue",
@@ -5120,17 +5143,6 @@
      ]
     },
     {
-     "date": "2026-12-19",
-     "key": "#1016",
-     "kind": "issue",
-     "state": "open",
-     "title": "Crash in vkResetCommandBuffer on the system Qualcomm driver (Dec 2023 build) with DM_VK_HOSTMEM_ARENA on; runs with it off",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1016",
-     "why": [
-      "qualcomm-driver"
-     ]
-    },
-    {
      "date": "2026-12-09",
      "key": "#890",
      "kind": "issue",
@@ -5182,6 +5194,42 @@
    ],
    "merged": [
     {
+     "date": "2026-12-25",
+     "key": "#1215",
+     "title": "Fix game volume on AYN Thor when holding the second screen",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1215"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1214",
+     "title": "Prepare job ownership, and Vulkan and font fixes for Pokopia and Kirby",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1214"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1213",
+     "title": "Android Vulkan: preserve per-vertex ClipDistance in mesh emulation",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1213"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1207",
+     "title": "Super Mario Odyssey: InitSystem finishes before the opening scene starts (crash without a save)",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1207"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1209",
+     "title": "Android: support build-matched IPS, IPS32 and PCHTXT mods",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1209"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1208",
+     "title": "Android: import RomFS and DLC mod packs and convert selected Mario Kart mods",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1208"
+    },
+    {
      "date": "2026-12-24",
      "key": "#1205",
      "title": "Android: dismiss loading on the first game frame and keep focus rings clear of labels",
@@ -5198,6 +5246,16 @@
      "key": "#1202",
      "title": "Organize Settings, mark per-game overrides and expand Reset to defaults",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1202"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#1201",
+     "title": "Android: export Vulkan pipeline lists and prewarm known draws before play",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1201",
+     "why": [
+      "qualcomm-driver",
+      "\"RAM saver\""
+     ]
     },
     {
      "date": "2026-12-24",
@@ -5324,51 +5382,6 @@
      "why": [
       "frame-cap"
      ]
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1175",
-     "title": "Android Prepare compares shader maps one row at a time",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1175"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1174",
-     "title": "vulkan: write the pipeline cache in paced pieces during play",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1174",
-     "why": [
-      "\"pipeline cache\""
-     ]
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1173",
-     "title": "Android: preserve game intervals without a measured step and pace 30 Hz movies",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1173"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1172",
-     "title": "Improve Android game timing for Mario Kart World, Wonder, Sports Resort and Ocarina of Time",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1172"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1171",
-     "title": "linux: an add-on in a file beside the game is linked to that file",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1171"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1170",
-     "title": "Xenoblade Chronicles 3 - Nintendo Switch 2 Edition: normal game speed below 60 fps",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1170"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1169",
-     "title": "Launcher redesign, and a 30 fps cap and Hold 60 for games with sead's frame-rate controller",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1169"
     }
    ],
    "name": "Banana Native",
@@ -9120,18 +9133,6 @@
       "adreno-830",
       "d3d12-arm"
      ]
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#34",
-     "kind": "pull",
-     "state": "open",
-     "title": "tu/kgsl: VK_EXT_external_memory_host; ir3: lower leftover fmulz/fmadz",
-     "url": "https://github.com/Droid-Deck/Drivers/pull/34",
-     "why": [
-      "adreno-830",
-      "d3d12-arm"
-     ]
     }
    ],
    "merged": [
@@ -9447,17 +9448,7 @@
      ]
     }
    ],
-   "merged": [
-    {
-     "date": "2026-11-24",
-     "key": "#474",
-     "title": "Android: a pass whose colour targets are layers of one image draws into one-layer scratch images on Qualcomm's driver, so Ocarina of Time's reflection cube and water are right",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/474",
-     "why": [
-      "adreno-830"
-     ]
-    }
-   ],
+   "merged": [],
    "name": "droidplay-core",
    "origin": "kit",
    "problems": [],
@@ -10934,29 +10925,6 @@
      "why": [
       "windows-arm",
       "\"arm64ec\"",
-      "\"Snapdragon\""
-     ]
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#6164",
-     "kind": "issue",
-     "state": "open",
-     "title": "ARM64EC: x64 debug-register (hardware execute breakpoint) support is disabled — breaks PACE License Services (LDSvc.exe)",
-     "url": "https://github.com/FEX-Emu/FEX/issues/6164",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-11-24",
-     "key": "#5901",
-     "kind": "issue",
-     "state": "open",
-     "title": "rt_sigreturn leaves InSyscallInfo stale, causing later signal frames to overwrite the guest stack",
-     "url": "https://github.com/FEX-Emu/FEX/issues/5901",
-     "why": [
       "\"Snapdragon\""
      ]
     }
@@ -22731,17 +22699,6 @@
      "why": [
       "windows-arm",
       "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-11-24",
-     "key": "#149",
-     "kind": "pull",
-     "state": "open",
-     "title": "ntdll: log BG3 access-violation context before crash handlers",
-     "url": "https://github.com/GameNative/proton-wine/pull/149",
-     "why": [
-      "\"FEX\""
      ]
     }
    ],

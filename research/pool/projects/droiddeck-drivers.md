@@ -42,4 +42,3 @@ Reports, not facts: what users or developers say, unchecked.
 - [#23](https://github.com/Droid-Deck/Drivers/issues/23) “DD-Turnip v0.7.0: GPU fault (kgsl Fault id:2) when Forza Horizon 6 loads into the world, FHC02” · open 4 Dec 2026 · matches adreno-830, d3d12-arm
 - [#37](https://github.com/Droid-Deck/Drivers/issues/37) “90 fps/hz lock on new dd-Turnip driver 0.9.1 and 1.0.0” · open 2 Dec 2026 · matches adreno-830
 - [#25](https://github.com/Droid-Deck/Drivers/pull/25) “Fetch every A8XX command stream through the KGSL alias” · closed 26 Nov 2026 · matches adreno-830, d3d12-arm
-- [#34](https://github.com/Droid-Deck/Drivers/pull/34) “tu/kgsl: VK\_EXT\_external\_memory\_host; ir3: lower leftover fmulz/fmadz” · open 25 Nov 2026 · matches adreno-830, d3d12-arm

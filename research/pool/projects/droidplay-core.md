@@ -36,10 +36,6 @@
 - [#404](https://github.com/enjoyerofslop/droidplay-core/pull/404) pull request: **merged** 12 Nov 2026 · “Android: a Keep the GPU clock up game setting holds an Adreno at its highest clock through KGSL, off by default” · cited in research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md, research/12-fold7-heat-fix/sources.md
 - [#421](https://github.com/enjoyerofslop/droidplay-core/pull/421) pull request: **merged** 18 Nov 2026 · “Ocarina of Time: a Render scale setting from the game's own resolution levels, off by default” · cited in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/ocarina-measurements.md, research/fps/notes/verification/ocarina-banana-state.verify.md
 
-## Merged in the last 30 days that match our words
-
-- [#474](https://github.com/enjoyerofslop/droidplay-core/pull/474) “Android: a pass whose colour targets are layers of one image draws into one-layer scratch images on Qualcomm's driver, so Ocarina of Time's …” · 24 Nov 2026 · matches adreno-830
-
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.

@@ -78,7 +78,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#159](https://github.com/GameNative/proton-wine/pull/159) “ci: Proton packages are version 2” · closed 3 Dec 2026 · matches windows-arm, "arm64ec"
 - [#154](https://github.com/GameNative/proton-wine/pull/154) “mfreadwrite: use system-memory video samples for Mokoko X” · open 29 Nov 2026 · matches "arm64ec"
 - [#150](https://github.com/GameNative/proton-wine/pull/150) “winegstreamer: use copied H.264 output for ReBlade Demo” · open 26 Nov 2026 · matches windows-arm, "arm64ec"
-- [#149](https://github.com/GameNative/proton-wine/pull/149) “ntdll: log BG3 access-violation context before crash handlers” · open 24 Nov 2026 · matches "FEX"
 
 ## Commits that match our words (19 commits in the window)
 
