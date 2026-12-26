@@ -38,7 +38,6 @@
 ## Merged in the last 30 days that match our words
 
 - [#15050](https://github.com/dolphin-emu/dolphin/pull/15050) “Android: Add hotkey for opening the emulation menu” · 29 Nov 2026 · matches "Android"
-- [#15051](https://github.com/dolphin-emu/dolphin/pull/15051) “Android: Fix online system update after disc system update” · 25 Nov 2026 · matches "Android"
 
 ## Issues and pull requests that match our questions
 

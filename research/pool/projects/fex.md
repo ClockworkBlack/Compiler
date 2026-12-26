@@ -68,7 +68,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#6188](https://github.com/FEX-Emu/FEX/pull/6188) “Misc: Split RDRAND and RDSEED CPU features” · closed 30 Nov 2026 · matches adreno-830, "Oryon"
 - [#5993](https://github.com/FEX-Emu/FEX/issues/5993) “Implement AVX for Wow64 wine” · closed 30 Nov 2026 · matches windows-arm, "arm64ec", "AVX"
 - [#6180](https://github.com/FEX-Emu/FEX/issues/6180) “\[GTA San Andreas\]: hangs at end of intro cutscene with X87ReducedPrecision” · open 28 Nov 2026 · matches "GTA"
-- [#6014](https://github.com/FEX-Emu/FEX/issues/6014) “.NET 6 (x64) CoreCLR JIT code hits "Invalid instruction in entry block" under ARM64EC FEX (Proton Experimental ARM64)” · open 26 Nov 2026 · matches windows-arm, "arm64ec", "Snapdragon"
 
 ## Code the research quotes
 

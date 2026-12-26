@@ -2197,7 +2197,7 @@
   },
   "banana-native": {
    "commits": {
-    "count": 217,
+    "count": 247,
     "matches": [
      {
       "date": "2026-12-23",
@@ -3140,12 +3140,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "b44b4f10e8a4",
-     "date": "2026-12-19",
+     "commit": "3b30c740b432",
+     "date": "2026-12-23",
      "path": "wiki/First-Start-and-Prepare.md",
      "ref": "android",
      "status": "ok",
-     "title": "Prepare Banana Native 0.4.0 preview and the one-time save migration",
+     "title": "launcher: redesign the screens, the texts and the controller navigation",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/First-Start-and-Prepare.md"
     },
     "android:wiki/Game-Zelda-Ocarina-of-Time.md": {
@@ -3153,12 +3153,12 @@
       "research/fps/03-ocarina-of-time-in-banana-native.md",
       "research/objects/sources.md"
      ],
-     "commit": "b44b4f10e8a4",
-     "date": "2026-12-19",
+     "commit": "3b30c740b432",
+     "date": "2026-12-23",
      "path": "wiki/Game-Zelda-Ocarina-of-Time.md",
      "ref": "android",
      "status": "ok",
-     "title": "Prepare Banana Native 0.4.0 preview and the one-time save migration",
+     "title": "launcher: redesign the screens, the texts and the controller navigation",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Game-Zelda-Ocarina-of-Time.md"
     },
     "android:wiki/Getting-Higher-FPS.md": {
@@ -3166,12 +3166,12 @@
       "research/fps/03-ocarina-of-time-in-banana-native.md",
       "research/objects/sources.md"
      ],
-     "commit": "e6b6f0d07ad8",
-     "date": "2026-11-16",
+     "commit": "3b30c740b432",
+     "date": "2026-12-23",
      "path": "wiki/Getting-Higher-FPS.md",
      "ref": "android",
      "status": "ok",
-     "title": "Banana Native v0.3.40: shaders are built while you play, a Switch 2 style launcher, Ocarina of Time distance sliders",
+     "title": "launcher: redesign the screens, the texts and the controller navigation",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Getting-Higher-FPS.md"
     },
     "android:wiki/Heat-and-Battery.md": {
@@ -3179,12 +3179,12 @@
       "research/fps/03-ocarina-of-time-in-banana-native.md",
       "research/objects/sources.md"
      ],
-     "commit": "4b9618737f87",
-     "date": "2026-12-03",
+     "commit": "3b30c740b432",
+     "date": "2026-12-23",
      "path": "wiki/Heat-and-Battery.md",
      "ref": "android",
      "status": "ok",
-     "title": "Android: a foreground service keeps a suspended game from being the first one the low-memory killer ends",
+     "title": "launcher: redesign the screens, the texts and the controller navigation",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Heat-and-Battery.md"
     },
     "android:wiki/Live-Shader-Building.md": {
@@ -3193,12 +3193,12 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "077a6a941a89",
-     "date": "2026-11-20",
+     "commit": "c2e9fee3adbd",
+     "date": "2026-12-24",
      "path": "wiki/Live-Shader-Building.md",
      "ref": "android",
      "status": "ok",
-     "title": "Fast Fusion in the player pages: games tables, wiki page, DLSS stand-in lists",
+     "title": "Group Settings into clear sections, tag changed game settings and make Reset cover all of them",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Live-Shader-Building.md"
     },
     "android:wiki/Settings-Advanced.md": {
@@ -3206,36 +3206,36 @@
       "research/fps/03-ocarina-of-time-in-banana-native.md",
       "research/fps/06-memory-and-platform-stability.md"
      ],
-     "commit": "ebffef0cbc4d",
-     "date": "2026-12-02",
+     "commit": "3766dfc9f7af",
+     "date": "2026-12-24",
      "path": "wiki/Settings-Advanced.md",
      "ref": "android",
      "status": "ok",
-     "title": "Fire Emblem Fortune's Weave 21:9: review fixes (movie factors once, the caves' generator, docs)",
+     "title": "Keep every Settings section in sight and list all advanced switches by area",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Advanced.md"
     },
     "android:wiki/Settings-Game.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "8df14e253578",
-     "date": "2026-12-01",
+     "commit": "c2e9fee3adbd",
+     "date": "2026-12-24",
      "path": "wiki/Settings-Game.md",
      "ref": "android",
      "status": "ok",
-     "title": "Load survey host hooks from a packaged Android asset",
+     "title": "Group Settings into clear sections, tag changed game settings and make Reset cover all of them",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Game.md"
     },
     "android:wiki/Settings-Overview.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "3924e74c714f",
-     "date": "2026-12-02",
+     "commit": "c2e9fee3adbd",
+     "date": "2026-12-24",
      "path": "wiki/Settings-Overview.md",
      "ref": "android",
      "status": "ok",
-     "title": "Fix cross-platform build and test regressions",
+     "title": "Group Settings into clear sections, tag changed game settings and make Reset cover all of them",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Overview.md"
     },
     "android:wiki/Settings-Performance.md": {
@@ -3243,24 +3243,24 @@
       "research/fps/03-ocarina-of-time-in-banana-native.md",
       "research/objects/sources.md"
      ],
-     "commit": "25c8ae2ca703",
-     "date": "2026-12-20",
+     "commit": "c2e9fee3adbd",
+     "date": "2026-12-24",
      "path": "wiki/Settings-Performance.md",
      "ref": "android",
      "status": "ok",
-     "title": "Add per-game GPU diagnostics and summarize timing samples",
+     "title": "Group Settings into clear sections, tag changed game settings and make Reset cover all of them",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Performance.md"
     },
     "android:wiki/Side-Panel-In-Game.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "bea54057cdd8",
-     "date": "2026-11-21",
+     "commit": "c2e9fee3adbd",
+     "date": "2026-12-24",
      "path": "wiki/Side-Panel-In-Game.md",
      "ref": "android",
      "status": "ok",
-     "title": "Banana Native v0.3.50: weekly releases with Stable, Hotfix and Preview update channels, save backup before updates, Qualcomm render pass crash fix, this week's …",
+     "title": "Group Settings into clear sections, tag changed game settings and make Reset cover all of them",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Side-Panel-In-Game.md"
     },
     "android:wiki/Tested-Devices.md": {
@@ -3282,12 +3282,12 @@
       "research/fps/03-ocarina-of-time-in-banana-native.md",
       "research/objects/sources.md"
      ],
-     "commit": "b44b4f10e8a4",
-     "date": "2026-12-19",
+     "commit": "c2e9fee3adbd",
+     "date": "2026-12-24",
      "path": "wiki/Updates.md",
      "ref": "android",
      "status": "ok",
-     "title": "Prepare Banana Native 0.4.0 preview and the one-time save migration",
+     "title": "Group Settings into clear sections, tag changed game settings and make Reset cover all of them",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Updates.md"
     },
     "preview:docs/players/features.md": {
@@ -4830,6 +4830,17 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-26",
+     "key": "#1224",
+     "kind": "pull",
+     "state": "open",
+     "title": "android/lsfg: validate picked Lossless.dll before replacing the working copy",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1224",
+     "why": [
+      "frame-generation"
+     ]
+    },
+    {
      "date": "2026-12-25",
      "key": "#1212",
      "kind": "issue",
@@ -5178,21 +5189,90 @@
      "why": [
       "\"Samsung\""
      ]
-    },
-    {
-     "date": "2026-11-12",
-     "key": "#1",
-     "kind": "issue",
-     "state": "closed",
-     "title": "Adding Polish in the game",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1",
-     "why": [
-      "adreno-830",
-      "\"8 Elite\""
-     ]
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-26",
+     "key": "#1229",
+     "title": "Register BALL x PIT, Silksong, Outer Wilds and Pikmin 4 updates with independent shader scans",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1229"
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#1228",
+     "title": "Register eight additional Switch game builds in existing Android profiles",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1228"
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#1227",
+     "title": "Add experimental Arkham Asylum, Arkham City, Spiritfarer and Woodo profiles",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1227"
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#1226",
+     "title": "Add experimental Sifu, Moomin and DreadOut profiles and register Hades II 1.0.141667",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1226"
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#1225",
+     "title": "Mario Kart World on Android: fix slow motion, flickering haze, fog tiles and missing map layers",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1225",
+     "why": [
+      "\"flicker\""
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#1223",
+     "title": "Speed up Android shader preparation and prewarm Vulkan pipelines during loading",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1223"
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#1203",
+     "title": "host: loopback TCP sockets work offline (Star Fox crashes at start)",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1203"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1222",
+     "title": "Vulkan: expand direct NVN quad strips into triangle lists",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1222"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1221",
+     "title": "Vulkan: wait for single-invocation buffer writers during async compilation",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1221"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1220",
+     "title": "Super Mario Odyssey: verify initialization and scene stores before patching",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1220"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1219",
+     "title": "Movies: separate CPU video output indices from decoder lookahead",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1219"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1218",
+     "title": "Android input: correct persistent gyroscope clock lag after sleep",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1218"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1217",
+     "title": "Keep mounted save roots writable and preserve unreadable swap journals",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1217"
+    },
     {
      "date": "2026-12-25",
      "key": "#1215",
@@ -5210,6 +5290,12 @@
      "key": "#1213",
      "title": "Android Vulkan: preserve per-vertex ClipDistance in mesh emulation",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1213"
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#1211",
+     "title": "Add Xenoblade Chronicles 2 - Nintendo Switch 2 Edition",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1211"
     },
     {
      "date": "2026-12-25",
@@ -5292,96 +5378,6 @@
      "key": "#1195",
      "title": "Keep controller focus on enabled actions across launcher screens",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1195"
-    },
-    {
-     "date": "2026-12-24",
-     "key": "#1194",
-     "title": "Reuse game checks on Home, add Rescan games and suppress duplicate add notices",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1194"
-    },
-    {
-     "date": "2026-12-24",
-     "key": "#1192",
-     "title": "Android: cover the second built-in screen automatically under memory pressure",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1192",
-     "why": [
-      "\"low memory\""
-     ]
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1191",
-     "title": "Android: speed up background checks of older shader libraries",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1191"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1190",
-     "title": "Android: match the in-game menu to the active controller’s buttons",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1190"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1187",
-     "title": "Android: keep Home's tiles and the controller's place while its games are checked",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1187"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1185",
-     "title": "linux: add AAudioStream_getXRunCount to the AAudio shim, so the host builds again",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1185"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1184",
-     "title": "Android: show the games' states sooner and keep the setup sheet's buttons in sight",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1184"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1182",
-     "title": "linux: a settings file for each console's games",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1182"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1181",
-     "title": "host: DM_OPMODE takes the words handheld and docked",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1181"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1180",
-     "title": "Host routes POSIX operations on live virtual descriptors",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1180"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1179",
-     "title": "Android Prepare identifies empty compressed blocks after decoder failure",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1179"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1178",
-     "title": "Vulkan indexes synchronization records while flattening submissions",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1178"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1177",
-     "title": "Tears of the Kingdom clears stale screen picks and matches inlined menu fades",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1177"
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#1176",
-     "title": "Host parks exact 20 µs sleeps and recognizes repeating yield sites",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1176",
-     "why": [
-      "frame-cap"
-     ]
     }
    ],
    "name": "Banana Native",
@@ -8466,15 +8462,6 @@
      "why": [
       "\"Android\""
      ]
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#15051",
-     "title": "Android: Fix online system update after disc system update",
-     "url": "https://github.com/dolphin-emu/dolphin/pull/15051",
-     "why": [
-      "\"Android\""
-     ]
     }
    ],
    "name": "Dolphin",
@@ -9873,17 +9860,6 @@
      "why": [
       "\"Adreno\""
      ]
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#6010",
-     "kind": "issue",
-     "state": "closed",
-     "title": "D3D9][Windows] GTA IV: Repeated \"InitTexture: map failed\" errors, DxvkError exceptions and NVIDIA shader-compiler crash",
-     "url": "https://github.com/doitsujin/dxvk/issues/6010",
-     "why": [
-      "\"GTA\""
-     ]
     }
    ],
    "merged": [
@@ -10914,19 +10890,6 @@
      "why": [
       "\"GTA\""
      ]
-    },
-    {
-     "date": "2026-11-26",
-     "key": "#6014",
-     "kind": "issue",
-     "state": "open",
-     "title": ".NET 6 (x64) CoreCLR JIT code hits \"Invalid instruction in entry block\" under ARM64EC FEX (Proton Experimental ARM64)",
-     "url": "https://github.com/FEX-Emu/FEX/issues/6014",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\"",
-      "\"Snapdragon\""
-     ]
     }
    ],
    "merged": [
@@ -11597,7 +11560,7 @@
   },
   "gamenative": {
    "commits": {
-    "count": 90,
+    "count": 95,
     "matches": [
      {
       "date": "2026-12-24",
@@ -11865,12 +11828,12 @@
       "research/12-fold7-heat-fix/sources.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "5e5103b20d92",
-     "date": "2026-12-07",
+     "commit": "bc02ebd0c445",
+     "date": "2026-12-25",
      "path": "app/build.gradle.kts",
      "ref": "master",
      "status": "ok",
-     "title": "bumped version code again for google play (#2582)",
+     "title": "Bump version to 1.4.3-prerelease (#2702)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/build.gradle.kts"
     },
     "master:app/src/main/AndroidManifest.xml": {
@@ -11907,12 +11870,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "10af8c994551",
-     "date": "2026-12-21",
+     "commit": "a101e2d412bd",
+     "date": "2026-12-22",
      "path": "app/src/main/java/app/gamenative/PrefManager.kt",
      "ref": "master",
      "status": "ok",
-     "title": "First run: first game follow-ups; plan sheet shows what Optimize improved (#2661)",
+     "title": "Fix the top crash and ANR clusters from Android vitals (1.4.2) (#2687)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt"
     },
     "master:app/src/main/java/app/gamenative/display/GameNativeDrm.kt": {
@@ -11921,12 +11884,12 @@
       "research/fps/05-frame-pacing-frame-generation-upscaling.md",
       "research/fps/notes/verification/gap-gtav-enhanced.verify.md"
      ],
-     "commit": "75228468b651",
-     "date": "2026-11-17",
+     "commit": "49fde4326f2b",
+     "date": "2026-12-24",
      "path": "app/src/main/java/app/gamenative/display/GameNativeDrm.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Gamescope: count frames from the game's first frame, not the desktop's (#2453)",
+     "title": "feat: in-game keyboard supports other languages and lifts the input box above the keyboard (#2691)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/display/GameNativeDrm.kt"
     },
     "master:app/src/main/java/app/gamenative/powercontrol/AdaptiveFpsCapController.kt": {
@@ -12050,24 +12013,24 @@
       "research/fps/notes/verification/cross-pacing-measurement.verify.md",
       "research/fps/notes/verification/gap-gtav-enhanced.verify.md"
      ],
-     "commit": "923cb9894689",
-     "date": "2026-12-20",
+     "commit": "99fc2241066c",
+     "date": "2026-12-24",
      "path": "app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Controller input: cache device checks and binding lookups, skip per-event allocations (#2572)",
+     "title": "Restore Wine's d3d10/d3d10_1 before applying DXVK (#2699)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/BestConfigService.kt": {
      "cited_in": [
       "research/fps/notes/gap-gtav-enhanced.md"
      ],
-     "commit": "aecdfb8f9eb8",
-     "date": "2026-12-20",
+     "commit": "4a2596f3e6c0",
+     "date": "2026-12-22",
      "path": "app/src/main/java/app/gamenative/utils/BestConfigService.kt",
      "ref": "master",
      "status": "ok",
-     "title": "DX wrapper: one DXVK + VKD3D entry (#2630)",
+     "title": "Component updates: logic for moving containers to the newest builds (#2681)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/BestConfigService.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/ContainerUtils.kt": {
@@ -12083,12 +12046,12 @@
       "research/fps/notes/verification/gtav-gamenative-state.verify.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "1ee9f2de0bb7",
-     "date": "2026-12-21",
+     "commit": "dd22b79394f9",
+     "date": "2026-12-24",
      "path": "app/src/main/java/app/gamenative/utils/ContainerUtils.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Proton 11.0-3 ARM64ec rebuild 8: manifest entry and default for new containers (#2671)",
+     "title": "Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers (#2700)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/ContainerUtils.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/LsfgQuickMenuHelper.kt": {
@@ -12123,12 +12086,12 @@
       "research/fps/notes/gap-gtav-enhanced.md",
       "research/fps/notes/verification/gap-gtav-enhanced.verify.md"
      ],
-     "commit": "75228468b651",
-     "date": "2026-11-17",
+     "commit": "995910e0be45",
+     "date": "2026-12-23",
      "path": "app/src/main/java/app/gamenative/utils/SessionReport.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Gamescope: count frames from the game's first frame, not the desktop's (#2453)",
+     "title": "Fix Android 8 game launch crash from API 29 thermal listener (#2675)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/SessionReport.kt"
     },
     "master:app/src/main/java/com/winlator/container/Container.java": {
@@ -12142,12 +12105,12 @@
       "research/fps/notes/verification/gtav-gamenative-state.verify.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "f55390a6717d",
-     "date": "2026-12-21",
+     "commit": "a101e2d412bd",
+     "date": "2026-12-22",
      "path": "app/src/main/java/com/winlator/container/Container.java",
      "ref": "master",
      "status": "ok",
-     "title": "Stop forcing D3D12 shader model 6.0 in new containers (#2664)",
+     "title": "Fix the top crash and ANR clusters from Android vitals (1.4.2) (#2687)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/container/Container.java"
     },
     "master:app/src/main/java/com/winlator/contents/AdrenotoolsManager.java": {
@@ -12190,12 +12153,12 @@
       "research/fps/notes/gtav-translation-stack.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "ebfc85ecb85c",
-     "date": "2026-12-19",
+     "commit": "f260e88be230",
+     "date": "2026-12-22",
      "path": "app/src/main/java/com/winlator/core/DefaultVersion.java",
      "ref": "master",
      "status": "ok",
-     "title": "DXVK 3.2.1, VKD3D 3.2 and Turnip v27.0.0-R4 defaults (#2631)",
+     "title": "Default FEX: 2611-gn-14 (#2678)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/core/DefaultVersion.java"
     },
     "master:app/src/main/java/com/winlator/core/GPUHelper.java": {
@@ -12274,12 +12237,12 @@
       "research/fps/notes/gtav-translation-stack.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "16db93dd2528",
-     "date": "2026-12-20",
+     "commit": "a101e2d412bd",
+     "date": "2026-12-22",
      "path": "app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java",
      "ref": "master",
      "status": "ok",
-     "title": "FEX code caches: stop an image at once when the compiler cannot decode its recorded blocks (#2655)",
+     "title": "Fix the top crash and ANR clusters from Android vitals (1.4.2) (#2687)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java"
     },
     "master:app/src/main/java/com/winlator/xserver/extensions/PresentExtension.java": {
@@ -12317,12 +12280,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "afffbeccf463",
-     "date": "2026-12-21",
+     "commit": "4a2596f3e6c0",
+     "date": "2026-12-22",
      "path": "app/src/main/res/values/strings.xml",
      "ref": "master",
      "status": "ok",
-     "title": "System menu: profile card scrolls with the list and is shorter on a paid plan (#2666)",
+     "title": "Component updates: logic for moving containers to the newest builds (#2681)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
     },
     "master:manifest.json": {
@@ -12337,12 +12300,12 @@
       "research/fps/notes/verification/gtav-translation-stack.verify.md",
       "research/upstream-dxvk/sources.md"
      ],
-     "commit": "1ee9f2de0bb7",
-     "date": "2026-12-21",
+     "commit": "60aa6cf90025",
+     "date": "2026-12-24",
      "path": "manifest.json",
      "ref": "master",
      "status": "ok",
-     "title": "Proton 11.0-3 ARM64ec rebuild 8: manifest entry and default for new containers (#2671)",
+     "title": "Driver version list: only the drivers for the device's GPU (#2651)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/manifest.json"
     }
    },
@@ -13330,28 +13293,6 @@
    "label": "doc",
    "matches": [
     {
-     "date": "2026-12-24",
-     "key": "#2699",
-     "kind": "pull",
-     "state": "open",
-     "title": "Restore Wine's d3d10/d3d10_1 when applying DXVK (stale 1.x d3d10.dll breaks DXVK 2.x)",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2699",
-     "why": [
-      "\"D3D12\""
-     ]
-    },
-    {
-     "date": "2026-12-23",
-     "key": "#2691",
-     "kind": "pull",
-     "state": "open",
-     "title": "feat: in-game keyboard supports other languages and lifts the input box above the keyboard",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2691",
-     "why": [
-      "\"Gamescope\""
-     ]
-    },
-    {
      "date": "2026-12-23",
      "key": "#2169",
      "kind": "pull",
@@ -13414,6 +13355,12 @@
    ],
    "merged": [
     {
+     "date": "2026-12-25",
+     "key": "#2702",
+     "title": "Bump version to 1.4.3-prerelease",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2702"
+    },
+    {
      "date": "2026-12-24",
      "key": "#2700",
      "title": "Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers",
@@ -13427,9 +13374,39 @@
     },
     {
      "date": "2026-12-24",
+     "key": "#2699",
+     "title": "Restore Wine's d3d10/d3d10_1 when applying DXVK (stale 1.x d3d10.dll breaks DXVK 2.x)",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2699",
+     "why": [
+      "\"D3D12\""
+     ]
+    },
+    {
+     "date": "2026-12-24",
      "key": "#2698",
      "title": "Fix container launch on Android 18: read the process id without the blocked field",
      "url": "https://github.com/utkarshdalal/GameNative/pull/2698"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#2691",
+     "title": "feat: in-game keyboard supports other languages and lifts the input box above the keyboard",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2691",
+     "why": [
+      "\"Gamescope\""
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#2674",
+     "title": "Steam Controller: gyro conversion styles, Dots per 360 and button chords",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2674"
+    },
+    {
+     "date": "2026-12-24",
+     "key": "#2651",
+     "title": "Driver version list: only the drivers for the device's GPU",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2651"
     },
     {
      "date": "2026-12-23",
@@ -13595,40 +13572,6 @@
       "\"vkd3d\"",
       "\"D3D12\""
      ]
-    },
-    {
-     "date": "2026-12-21",
-     "key": "#2663",
-     "title": "Manifest: remove Turnip v27.0.0-GN1",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2663"
-    },
-    {
-     "date": "2026-12-21",
-     "key": "#2662",
-     "title": "Manifest: Turnip v27.0.0-GN2 as an optional driver",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2662",
-     "why": [
-      "adreno-830",
-      "\"Adreno 830\""
-     ]
-    },
-    {
-     "date": "2026-12-21",
-     "key": "#2661",
-     "title": "First run: first game follow-ups; plan sheet shows what Optimize improved",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2661"
-    },
-    {
-     "date": "2026-12-21",
-     "key": "#2660",
-     "title": "Plan sheet: Manage subscription opens the billing page; plan strip and library tile fixes",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2660"
-    },
-    {
-     "date": "2026-12-21",
-     "key": "#2659",
-     "title": "First run: an updated install never gets the first game screen",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2659"
     }
    ],
    "name": "GameNative",
@@ -13636,6 +13579,15 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-25",
+     "files": 2,
+     "name": "v1.4.3-prerelease",
+     "notes": "Downloads · gamenative-v1.4.3-prerelease.apk — Standard build. Recommended for most users. · gamenative-v1.4.3-prerelease-legacy-xr.apk — XR build for Quest headsets. What's Changed · Proton 11.0-3 is the default for new containers - fixes The Last of Us Part I, The Last of Us Part II Remastered, …",
+     "prerelease": true,
+     "tag": "v1.4.3-prerelease",
+     "url": "https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.3-prerelease"
+    },
     {
      "date": "2026-12-07",
      "files": 2,
@@ -13711,15 +13663,6 @@
      "notes": "Downloads · gamenative-v1.2.1.apk — Standard build. Recommended for most users. · gamenative-v1.2.1-legacy-xr.apk — XR build for Quest headsets. What's Changed Added after prerelease · Fix Steam Input config generation for games with an \"In Game Actions\" manifest in …",
      "tag": "v1.2.1",
      "url": "https://github.com/utkarshdalal/GameNative/releases/tag/v1.2.1"
-    },
-    {
-     "date": "2026-09-06",
-     "files": 2,
-     "name": "v1.2.1-prerelease",
-     "notes": "Downloads · gamenative-v1.2.1-prerelease.apk — Standard build. Recommended for most users. · gamenative-v1.2.1-prerelease-legacy-xr.apk — XR build for Quest headsets. What's Changed · Fixed performance regression from FPS limiter (in games like Mewgenics) in …",
-     "prerelease": true,
-     "tag": "v1.2.1-prerelease",
-     "url": "https://github.com/utkarshdalal/GameNative/releases/tag/v1.2.1-prerelease"
     }
    ],
    "repo": {
@@ -22495,26 +22438,6 @@
        "windows-arm",
        "\"arm64ec\""
       ]
-     },
-     {
-      "date": "2026-11-26",
-      "sha": "c26df91d1721",
-      "title": "ntdll: cache and retain the userspace ntsync alert handle again",
-      "url": "https://github.com/GameNative/proton-wine/commit/c26df91d17218435a328791ba8434d51c9406da1",
-      "why": [
-       "\"ntsync\""
-      ]
-     },
-     {
-      "date": "2026-11-26",
-      "sha": "2655ade5deb7",
-      "title": "android: port Proton 11.0-3 to Android (arm64ec + x86_64) with userspace ntsync",
-      "url": "https://github.com/GameNative/proton-wine/commit/2655ade5deb78800d893c1a8f7cf86e0c29c8b45",
-      "why": [
-       "windows-arm",
-       "\"arm64ec\"",
-       "\"ntsync\""
-      ]
      }
     ]
    },
@@ -22607,6 +22530,52 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-26",
+     "key": "#197",
+     "kind": "pull",
+     "state": "open",
+     "title": "mfreadwrite: Limit Silksong system-memory fallback to D3D11 shader resource video",
+     "url": "https://github.com/GameNative/proton-wine/pull/197",
+     "why": [
+      "\"arm64ec\""
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#195",
+     "kind": "pull",
+     "state": "open",
+     "title": "ntdll: Recheck contended critical section handoffs in Ambrosia’s 32-bit NW.js renderer",
+     "url": "https://github.com/GameNative/proton-wine/pull/195",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#194",
+     "kind": "pull",
+     "state": "open",
+     "title": "opengl32: stream oversized Arkanoid atlases on 8K contexts and log submission",
+     "url": "https://github.com/GameNative/proton-wine/pull/194",
+     "why": [
+      "\"arm64ec\""
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "key": "#189",
+     "kind": "pull",
+     "state": "open",
+     "title": "ntdll: report prolonged NW.js renderer waits and critical section recovery for Ambrosia",
+     "url": "https://github.com/GameNative/proton-wine/pull/189",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
      "date": "2026-12-24",
      "key": "#188",
      "kind": "pull",
@@ -22688,21 +22657,21 @@
      "why": [
       "\"arm64ec\""
      ]
-    },
-    {
-     "date": "2026-11-26",
-     "key": "#150",
-     "kind": "pull",
-     "state": "open",
-     "title": "winegstreamer: use copied H.264 output for ReBlade Demo",
-     "url": "https://github.com/GameNative/proton-wine/pull/150",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-26",
+     "key": "#193",
+     "title": "android: scope the case-insensitive lookup shortcut to the case-folding volume",
+     "url": "https://github.com/GameNative/proton-wine/pull/193"
+    },
+    {
+     "date": "2026-12-26",
+     "key": "#192",
+     "title": "android: skip the case walk for a name absent from a case-folding volume",
+     "url": "https://github.com/GameNative/proton-wine/pull/192"
+    },
     {
      "date": "2026-12-24",
      "key": "#187",
@@ -22851,6 +22820,14 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-26",
+     "files": 4,
+     "name": "Proton Wine 11.0-3 (proton-11.0-3-20261226)",
+     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: 96a587e26b936758bc3ca5b39faf8003a1883be3 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
+     "tag": "proton-11.0-3-20261226",
+     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261226"
+    },
+    {
      "date": "2026-12-24",
      "files": 4,
      "name": "Proton Wine 11.0-3 (proton-11.0-3-20261224)",
@@ -22921,14 +22898,6 @@
      "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: 4e69a3f34c9346413f864108fe83e39688c3ca04 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
      "tag": "proton-11.0-3-20261203",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203"
-    },
-    {
-     "date": "2026-12-01",
-     "files": 4,
-     "name": "Proton Wine 11.0-3 (proton-11.0-3-20261201)",
-     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: efbb3f12cc36bda3e9ba652b0f9ffafae2aff066 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
-     "tag": "proton-11.0-3-20261201",
-     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261201"
     }
    ],
    "repo": {
@@ -22937,6 +22906,11 @@
     "status": "ok"
    },
    "tags": [
+    {
+     "date": "2026-12-26",
+     "tag": "proton-11.0-3-20261226",
+     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261226"
+    },
     {
      "date": "2026-12-24",
      "tag": "proton-11.0-3-20261224",
@@ -22981,10 +22955,6 @@
      "date": "2026-12-03",
      "tag": "proton-11.0-3-20261203",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203"
-    },
-    {
-     "tag": "proton-11.0-3-20261201",
-     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261201"
     }
    ],
    "tier": "a",
@@ -26176,31 +26146,6 @@
      "url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/12",
      "why": [
       "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#9",
-     "kind": "issue",
-     "state": "open",
-     "title": "Screen freeze (GPU hang) after 30–60 mins on Turnip v40",
-     "url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/9",
-     "why": [
-      "adreno-830",
-      "d3d12-arm",
-      "windows-arm"
-     ]
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#10",
-     "kind": "issue",
-     "state": "open",
-     "title": "[Adreno 840] Distant terrain/objects blinking black in Sekiro",
-     "url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/10",
-     "why": [
-      "adreno-830",
-      "ocarina-picture"
      ]
     }
    ],

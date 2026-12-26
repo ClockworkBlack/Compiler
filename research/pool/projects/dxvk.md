@@ -46,7 +46,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#6068](https://github.com/doitsujin/dxvk/issues/6068) “Stutters when pausing the game - GTA IV” · open 9 Dec 2026 · matches "GTA"
 - [#6102](https://github.com/doitsujin/dxvk/issues/6102) “Feature request: Don't require storageBuffer8BitAccess/storageBuffer16BitAccess for SWVP to make latest DXVK run on Adreno A6XX” · closed 8 Dec 2026 · matches "Adreno"
 - [#6077](https://github.com/doitsujin/dxvk/issues/6077) “Missing terrain & buildings in AC Syndicate (Adreno 730 / 7xx)” · closed 27 Nov 2026 · matches "Adreno"
-- [#6010](https://github.com/doitsujin/dxvk/issues/6010) “D3D9\]\[Windows\] GTA IV: Repeated "InitTexture: map failed" errors, DxvkError exceptions and NVIDIA shader-compiler crash” · closed 25 Nov 2026 · matches "GTA"
 
 ## Code the research quotes
 

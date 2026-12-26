@@ -11,10 +11,12 @@
 **What the research learned:**
 - The Wine SSBS fix is already in (PR #89, re-enabled by #123 on 8 Nov 2026); no backport needed (report 11).
 
-**The research is built on:** proton-11.0-2-20261120 (20 Nov 2026). **Newer:** proton-11.0-3-20261224 (24 Dec 2026), proton-11.0-3-20261222 (22 Dec 2026), proton-11.0-3-20261221 (21 Dec 2026), proton-11.0-3-20261220 (20 Dec 2026), proton-11.0-3-20261219 (19 Dec 2026), proton-11.0-3-20261218 (18 Dec 2026), proton-11.0-3-20261213 (13 Dec 2026), proton-11.0-3-20261208 (8 Dec 2026), proton-11.0-3-20261203 (3 Dec 2026), proton-11.0-3-20261201 (1 Dec 2026)
+**The research is built on:** proton-11.0-2-20261120 (20 Nov 2026). **Newer:** proton-11.0-3-20261226 (26 Dec 2026), proton-11.0-3-20261224 (24 Dec 2026), proton-11.0-3-20261222 (22 Dec 2026), proton-11.0-3-20261221 (21 Dec 2026), proton-11.0-3-20261220 (20 Dec 2026), proton-11.0-3-20261219 (19 Dec 2026), proton-11.0-3-20261218 (18 Dec 2026), proton-11.0-3-20261213 (13 Dec 2026), proton-11.0-3-20261208 (8 Dec 2026), proton-11.0-3-20261203 (3 Dec 2026)
 
 ## Releases
 
+- [**proton-11.0-3-20261226**](https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261226) “Proton Wine 11.0-3 (proton-11.0-3-20261226)” · 26 Dec 2026 · 4 files
+  - Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: 96a587e26b936758bc3ca5b39faf8003a1883be3 Architectures · x86\_64 (Intel/AMD 64-bit) · arm64ec …
 - [**proton-11.0-3-20261224**](https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261224) “Proton Wine 11.0-3 (proton-11.0-3-20261224)” · 24 Dec 2026 · 4 files
   - Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: c5b0080dbc338cd514a53efd4f169256f80ff78c Architectures · x86\_64 (Intel/AMD 64-bit) · arm64ec …
 - [**proton-11.0-3-20261222**](https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261222) “Proton Wine 11.0-3 (proton-11.0-3-20261222)” · 22 Dec 2026 · 4 files
@@ -33,8 +35,6 @@
   - Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: a6ff158bac0451eb0b9963c3294e5c9ad13e616d Architectures · x86\_64 (Intel/AMD 64-bit) · arm64ec …
 - [**proton-11.0-3-20261203**](https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203) “Proton Wine 11.0-3 (proton-11.0-3-20261203)” · 3 Dec 2026 · 4 files
   - Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: 4e69a3f34c9346413f864108fe83e39688c3ca04 Architectures · x86\_64 (Intel/AMD 64-bit) · arm64ec …
-- [**proton-11.0-3-20261201**](https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261201) “Proton Wine 11.0-3 (proton-11.0-3-20261201)” · 1 Dec 2026 · 4 files
-  - Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: efbb3f12cc36bda3e9ba652b0f9ffafae2aff066 Architectures · x86\_64 (Intel/AMD 64-bit) · arm64ec …
 
 ## Pull requests and issues the research follows
 
@@ -48,6 +48,8 @@
 
 ## Merged in the last 30 days
 
+- [#193](https://github.com/GameNative/proton-wine/pull/193) “android: scope the case-insensitive lookup shortcut to the case-folding volume” · 26 Dec 2026
+- [#192](https://github.com/GameNative/proton-wine/pull/192) “android: skip the case walk for a name absent from a case-folding volume” · 26 Dec 2026
 - [#187](https://github.com/GameNative/proton-wine/pull/187) “win32u: generate an EDID for the virtual desktop monitor” · 24 Dec 2026
 - [#185](https://github.com/GameNative/proton-wine/pull/185) “android: use a ucrtbase.dll beside the exe in x64 processes again” · 22 Dec 2026 · matches windows-arm, "arm64ec"
 - [#183](https://github.com/GameNative/proton-wine/pull/183) “android: scale a game allocator's arena to fit a 39-bit address space” · 21 Dec 2026
@@ -70,6 +72,10 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#197](https://github.com/GameNative/proton-wine/pull/197) “mfreadwrite: Limit Silksong system-memory fallback to D3D11 shader resource video” · open 26 Dec 2026 · matches "arm64ec"
+- [#195](https://github.com/GameNative/proton-wine/pull/195) “ntdll: Recheck contended critical section handoffs in Ambrosia’s 32-bit NW.js renderer” · open 26 Dec 2026 · matches windows-arm, "arm64ec"
+- [#194](https://github.com/GameNative/proton-wine/pull/194) “opengl32: stream oversized Arkanoid atlases on 8K contexts and log submission” · open 26 Dec 2026 · matches "arm64ec"
+- [#189](https://github.com/GameNative/proton-wine/pull/189) “ntdll: report prolonged NW.js renderer waits and critical section recovery for Ambrosia” · open 25 Dec 2026 · matches windows-arm, "arm64ec"
 - [#188](https://github.com/GameNative/proton-wine/pull/188) “msvcrt: let a rethrow with no active exception propagate instead of dereferencing NULL” · open 24 Dec 2026 · matches windows-arm, "arm64ec"
 - [#181](https://github.com/GameNative/proton-wine/pull/181) “dwrite: try Tahoma for unmapped Retroma Vibes punctuation” · open 21 Dec 2026 · matches windows-arm, "arm64ec"
 - [#179](https://github.com/GameNative/proton-wine/pull/179) “Retry packaged ARM64 winebus when the prefix driver has the wrong machine” · open 20 Dec 2026 · matches windows-arm, "arm64ec"
@@ -77,7 +83,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#167](https://github.com/GameNative/proton-wine/pull/167) “ntdll: retry free-area search within the effective address bounds” · open 12 Dec 2026 · matches "arm64ec"
 - [#159](https://github.com/GameNative/proton-wine/pull/159) “ci: Proton packages are version 2” · closed 3 Dec 2026 · matches windows-arm, "arm64ec"
 - [#154](https://github.com/GameNative/proton-wine/pull/154) “mfreadwrite: use system-memory video samples for Mokoko X” · open 29 Nov 2026 · matches "arm64ec"
-- [#150](https://github.com/GameNative/proton-wine/pull/150) “winegstreamer: use copied H.264 output for ReBlade Demo” · open 26 Nov 2026 · matches windows-arm, "arm64ec"
 
 ## Commits that match our words (19 commits in the window)
 
@@ -85,5 +90,3 @@ Reports, not facts: what users or developers say, unchecked.
 - [4e69a3f34c93](https://github.com/GameNative/proton-wine/commit/4e69a3f34c9346413f864108fe83e39688c3ca04) “android: x86-64 Linux Wine uses the server's userspace ntsync region (#158)” · 3 Dec 2026 · matches "ntsync"
 - [b294643a6c34](https://github.com/GameNative/proton-wine/commit/b294643a6c34e3496d92c585fbbfe5dd3a34a6ee) “android: x86-64 Linux Wine: application dlls with ARM64EC code, system calls from views above the Windows half, NT paths in the process …” · 1 Dec 2026 · matches windows-arm, "arm64ec"
 - [8b41bf1c0847](https://github.com/GameNative/proton-wine/commit/8b41bf1c0847b9d39848815f416497474b833e36) “android: x86-64 Linux Wine processes in an ARM64EC prefix (#151)” · 27 Nov 2026 · matches windows-arm, "arm64ec"
-- [c26df91d1721](https://github.com/GameNative/proton-wine/commit/c26df91d17218435a328791ba8434d51c9406da1) “ntdll: cache and retain the userspace ntsync alert handle again” · 26 Nov 2026 · matches "ntsync"
-- [2655ade5deb7](https://github.com/GameNative/proton-wine/commit/2655ade5deb78800d893c1a8f7cf86e0c29c8b45) “android: port Proton 11.0-3 to Android (arm64ec + x86\_64) with userspace ntsync” · 26 Nov 2026 · matches windows-arm, "arm64ec", "ntsync"

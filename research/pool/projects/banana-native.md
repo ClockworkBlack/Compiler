@@ -177,9 +177,23 @@
 
 ## Merged in the last 30 days
 
+- [#1229](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1229) “Register BALL x PIT, Silksong, Outer Wilds and Pikmin 4 updates with independent shader scans” · 26 Dec 2026
+- [#1228](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1228) “Register eight additional Switch game builds in existing Android profiles” · 26 Dec 2026
+- [#1227](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1227) “Add experimental Arkham Asylum, Arkham City, Spiritfarer and Woodo profiles” · 26 Dec 2026
+- [#1226](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1226) “Add experimental Sifu, Moomin and DreadOut profiles and register Hades II 1.0.141667” · 26 Dec 2026
+- [#1225](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1225) “Mario Kart World on Android: fix slow motion, flickering haze, fog tiles and missing map layers” · 26 Dec 2026 · matches "flicker"
+- [#1223](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1223) “Speed up Android shader preparation and prewarm Vulkan pipelines during loading” · 26 Dec 2026
+- [#1203](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1203) “host: loopback TCP sockets work offline (Star Fox crashes at start)” · 26 Dec 2026
+- [#1222](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1222) “Vulkan: expand direct NVN quad strips into triangle lists” · 25 Dec 2026
+- [#1221](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1221) “Vulkan: wait for single-invocation buffer writers during async compilation” · 25 Dec 2026
+- [#1220](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1220) “Super Mario Odyssey: verify initialization and scene stores before patching” · 25 Dec 2026
+- [#1219](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1219) “Movies: separate CPU video output indices from decoder lookahead” · 25 Dec 2026
+- [#1218](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1218) “Android input: correct persistent gyroscope clock lag after sleep” · 25 Dec 2026
+- [#1217](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1217) “Keep mounted save roots writable and preserve unreadable swap journals” · 25 Dec 2026
 - [#1215](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1215) “Fix game volume on AYN Thor when holding the second screen” · 25 Dec 2026
 - [#1214](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1214) “Prepare job ownership, and Vulkan and font fixes for Pokopia and Kirby” · 25 Dec 2026
 - [#1213](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1213) “Android Vulkan: preserve per-vertex ClipDistance in mesh emulation” · 25 Dec 2026
+- [#1211](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1211) “Add Xenoblade Chronicles 2 - Nintendo Switch 2 Edition” · 25 Dec 2026
 - [#1207](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1207) “Super Mario Odyssey: InitSystem finishes before the opening scene starts (crash without a save)” · 25 Dec 2026
 - [#1209](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1209) “Android: support build-matched IPS, IPS32 and PCHTXT mods” · 24 Dec 2026
 - [#1208](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1208) “Android: import RomFS and DLC mod packs and convert selected Mario Kart mods” · 24 Dec 2026
@@ -193,25 +207,12 @@
 - [#1197](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1197) “Reduce Fast Fusion race-entry memory on smaller devices and include missing particle shaders” · 24 Dec 2026
 - [#1196](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1196) “Keep setup actions visible and continue Play after preparation” · 24 Dec 2026
 - [#1195](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1195) “Keep controller focus on enabled actions across launcher screens” · 24 Dec 2026
-- [#1194](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1194) “Reuse game checks on Home, add Rescan games and suppress duplicate add notices” · 24 Dec 2026
-- [#1192](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1192) “Android: cover the second built-in screen automatically under memory pressure” · 24 Dec 2026 · matches "low memory"
-- [#1191](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1191) “Android: speed up background checks of older shader libraries” · 23 Dec 2026
-- [#1190](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1190) “Android: match the in-game menu to the active controller’s buttons” · 23 Dec 2026
-- [#1187](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1187) “Android: keep Home's tiles and the controller's place while its games are checked” · 23 Dec 2026
-- [#1185](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1185) “linux: add AAudioStream\_getXRunCount to the AAudio shim, so the host builds again” · 23 Dec 2026
-- [#1184](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1184) “Android: show the games' states sooner and keep the setup sheet's buttons in sight” · 23 Dec 2026
-- [#1182](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1182) “linux: a settings file for each console's games” · 23 Dec 2026
-- [#1181](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1181) “host: DM\_OPMODE takes the words handheld and docked” · 23 Dec 2026
-- [#1180](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1180) “Host routes POSIX operations on live virtual descriptors” · 23 Dec 2026
-- [#1179](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1179) “Android Prepare identifies empty compressed blocks after decoder failure” · 23 Dec 2026
-- [#1178](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1178) “Vulkan indexes synchronization records while flattening submissions” · 23 Dec 2026
-- [#1177](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1177) “Tears of the Kingdom clears stale screen picks and matches inlined menu fades” · 23 Dec 2026
-- [#1176](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1176) “Host parks exact 20 µs sleeps and recognizes repeating yield sites” · 23 Dec 2026 · matches frame-cap
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#1224](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1224) “android/lsfg: validate picked Lossless.dll before replacing the working copy” · open 26 Dec 2026 · matches frame-generation
 - [#1212](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1212) “Audio? Got non on preview 0.4.0” · open 25 Dec 2026 · matches adreno-830, "8 Elite"
 - [#1016](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1016) “Crash in vkResetCommandBuffer on the system Qualcomm driver (Dec 2023 build) with DM\_VK\_HOSTMEM\_ARENA on; runs with it off” · open 25 Dec 2026 · matches qualcomm-driver
 - [#1193](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1193) “Kirby air riders” · open 24 Dec 2026 · matches qualcomm-driver
@@ -241,9 +242,8 @@ Reports, not facts: what users or developers say, unchecked.
 - [#890](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/890) “Shader translator at \`608df60c\`: median +28.4 % ir3 instructions across 20 Ocarina pixel shaders” · open 9 Dec 2026 · matches adreno-830, "Adreno 830", "Kokiri"
 - [#878](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/878) “Donkey Kong Bananza on Adreno 830: 42 -\> 58 fps with two runtime switches and a decor-distance overlay” · open 8 Dec 2026 · matches adreno-830, "Adreno 830", "8 Elite"
 - [#260](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/260) “When riding a horse, 🐎, the race is super slow.” · closed 21 Nov 2026 · matches "Samsung"
-- [#1](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1) “Adding Polish in the game” · closed 12 Nov 2026 · matches adreno-830, "8 Elite"
 
-## Commits that match our words (217 commits in the window)
+## Commits that match our words (247 commits in the window)
 
 - [fd8aca7bc7b6](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/fd8aca7bc7b6e9008c346f4ac8abdf1e5e5b33b9) “Merge pull request 'Mewgenics: RAM saver for devices with 12GB RAM or less' (#1165) from iH8Ecchi/BananaNative:mewg/ram-saver into android” · 23 Dec 2026 · matches "RAM saver"
 - [90daadb148fc](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/90daadb148fcd14eae9d567e31fed9d5979f3ff7) “Merge pull request 'vulkan: pipeline cache saves check the files at the next start instead of waiting for the storage' (#1132) from …” · 22 Dec 2026 · matches "pipeline cache"
@@ -319,16 +319,16 @@ The latest commit that touched each file on its branch.
 - [`docs/settings.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/settings.md): 31 Oct 2026 “Show pipeline prebuild only when Metal 4 pipelines are enabled (#644)” · quoted in research/objects/sources.md
 - [`wiki/Device-Reports.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Device-Reports.md): 19 Dec 2026 “Prepare Banana Native 0.4.0 preview and the one-time save migration” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/08-claims-ledger.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/sources.md
 - [`wiki/FAQ.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/FAQ.md): 19 Dec 2026 “Prepare Banana Native 0.4.0 preview and the one-time save migration” · quoted in research/objects/sources.md
-- [`wiki/First-Start-and-Prepare.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/First-Start-and-Prepare.md): 19 Dec 2026 “Prepare Banana Native 0.4.0 preview and the one-time save migration” · quoted in research/objects/sources.md
-- [`wiki/Game-Zelda-Ocarina-of-Time.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Game-Zelda-Ocarina-of-Time.md): 19 Dec 2026 “Prepare Banana Native 0.4.0 preview and the one-time save migration” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
-- [`wiki/Getting-Higher-FPS.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Getting-Higher-FPS.md): 16 Nov 2026 “Banana Native v0.3.40: shaders are built while you play, a Switch 2 style launcher, Ocarina of Time …” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
-- [`wiki/Heat-and-Battery.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Heat-and-Battery.md): 3 Dec 2026 “Android: a foreground service keeps a suspended game from being the first one the low-memory killer …” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
-- [`wiki/Live-Shader-Building.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Live-Shader-Building.md): 20 Nov 2026 “Fast Fusion in the player pages: games tables, wiki page, DLSS stand-in lists” · quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md
-- [`wiki/Settings-Advanced.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Advanced.md): 2 Dec 2026 “Fire Emblem Fortune's Weave 21:9: review fixes (movie factors once, the caves' generator, docs)” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md
-- [`wiki/Settings-Game.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Game.md): 1 Dec 2026 “Load survey host hooks from a packaged Android asset” · quoted in research/objects/sources.md
-- [`wiki/Settings-Overview.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Overview.md): 2 Dec 2026 “Fix cross-platform build and test regressions” · quoted in research/objects/sources.md
-- [`wiki/Settings-Performance.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Performance.md): 20 Dec 2026 “Add per-game GPU diagnostics and summarize timing samples” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
-- [`wiki/Side-Panel-In-Game.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Side-Panel-In-Game.md): 21 Nov 2026 “Banana Native v0.3.50: weekly releases with Stable, Hotfix and Preview update channels, save backup …” · quoted in research/objects/sources.md
+- [`wiki/First-Start-and-Prepare.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/First-Start-and-Prepare.md): 23 Dec 2026 “launcher: redesign the screens, the texts and the controller navigation” · quoted in research/objects/sources.md
+- [`wiki/Game-Zelda-Ocarina-of-Time.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Game-Zelda-Ocarina-of-Time.md): 23 Dec 2026 “launcher: redesign the screens, the texts and the controller navigation” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
+- [`wiki/Getting-Higher-FPS.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Getting-Higher-FPS.md): 23 Dec 2026 “launcher: redesign the screens, the texts and the controller navigation” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
+- [`wiki/Heat-and-Battery.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Heat-and-Battery.md): 23 Dec 2026 “launcher: redesign the screens, the texts and the controller navigation” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
+- [`wiki/Live-Shader-Building.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Live-Shader-Building.md): 24 Dec 2026 “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” · quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md
+- [`wiki/Settings-Advanced.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Advanced.md): 24 Dec 2026 “Keep every Settings section in sight and list all advanced switches by area” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md
+- [`wiki/Settings-Game.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Game.md): 24 Dec 2026 “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” · quoted in research/objects/sources.md
+- [`wiki/Settings-Overview.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Overview.md): 24 Dec 2026 “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” · quoted in research/objects/sources.md
+- [`wiki/Settings-Performance.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Performance.md): 24 Dec 2026 “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
+- [`wiki/Side-Panel-In-Game.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Side-Panel-In-Game.md): 24 Dec 2026 “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” · quoted in research/objects/sources.md
 - [`wiki/Tested-Devices.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Tested-Devices.md): 19 Dec 2026 “Prepare Banana Native 0.4.0 preview and the one-time save migration” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/08-claims-ledger.md, research/objects/sources.md
-- [`wiki/Updates.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Updates.md): 19 Dec 2026 “Prepare Banana Native 0.4.0 preview and the one-time save migration” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
+- [`wiki/Updates.md` on android](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Updates.md): 24 Dec 2026 “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” · quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md
 - [`docs/players/features.md` on preview](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/preview/docs/players/features.md): 8 Nov 2026 “Banana Native v0.2.0: two experimental games, PC and Mac packing, shader updates that keep …” · quoted in research/fps/notes/verification/cross-framegen-upscaling.verify.md

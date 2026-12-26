@@ -1,6 +1,362 @@
 {
  "events": [
   {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1211",
+   "section": "merged",
+   "title": "**Banana Native** merged #1211 “Add Xenoblade Chronicles 2 - Nintendo Switch 2 Edition” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1211"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1217",
+   "section": "merged",
+   "title": "**Banana Native** merged #1217 “Keep mounted save roots writable and preserve unreadable swap journals” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1217"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1218",
+   "section": "merged",
+   "title": "**Banana Native** merged #1218 “Android input: correct persistent gyroscope clock lag after sleep” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1218"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1219",
+   "section": "merged",
+   "title": "**Banana Native** merged #1219 “Movies: separate CPU video output indices from decoder lookahead” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1219"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1220",
+   "section": "merged",
+   "title": "**Banana Native** merged #1220 “Super Mario Odyssey: verify initialization and scene stores before patching” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1220"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1221",
+   "section": "merged",
+   "title": "**Banana Native** merged #1221 “Vulkan: wait for single-invocation buffer writers during async compilation” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1221"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1222",
+   "section": "merged",
+   "title": "**Banana Native** merged #1222 “Vulkan: expand direct NVN quad strips into triangle lists” (25 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1222"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1203",
+   "section": "merged",
+   "title": "**Banana Native** merged #1203 “host: loopback TCP sockets work offline (Star Fox crashes at start)” (26 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1203"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1223",
+   "section": "merged",
+   "title": "**Banana Native** merged #1223 “Speed up Android shader preparation and prewarm Vulkan pipelines during loading” (26 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1223"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1225",
+   "section": "merged",
+   "title": "**Banana Native** merged #1225 “Mario Kart World on Android: fix slow motion, flickering haze, fog tiles and missing map layers” (26 Dec 2026) [doc] · matches \"flicker\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1225"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1226",
+   "section": "merged",
+   "title": "**Banana Native** merged #1226 “Add experimental Sifu, Moomin and DreadOut profiles and register Hades II 1.0.141667” (26 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1226"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1227",
+   "section": "merged",
+   "title": "**Banana Native** merged #1227 “Add experimental Arkham Asylum, Arkham City, Spiritfarer and Woodo profiles” (26 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1227"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1228",
+   "section": "merged",
+   "title": "**Banana Native** merged #1228 “Register eight additional Switch game builds in existing Android profiles” (26 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1228"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:banana-native:#1229",
+   "section": "merged",
+   "title": "**Banana Native** merged #1229 “Register BALL x PIT, Silksong, Outer Wilds and Pikmin 4 updates with independent shader scans” (26 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1229"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "match:banana-native:#1224",
+   "section": "issue",
+   "title": "**Banana Native** #1224 “android/lsfg: validate picked Lossless.dll before replacing the working copy” (open, 26 Dec 2026) [report] · matches frame-generation https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1224"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/First-Start-and-Prepare.md:3b30c740b432",
+   "section": "file",
+   "title": "**Banana Native** `wiki/First-Start-and-Prepare.md` (android) changed: “launcher: redesign the screens, the texts and the controller navigation” (23 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/First-Start-and-Prepare.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Game-Zelda-Ocarina-of-Time.md:3b30c740b432",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Game-Zelda-Ocarina-of-Time.md` (android) changed: “launcher: redesign the screens, the texts and the controller navigation” (23 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Game-Zelda-Ocarina-of-Time.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Getting-Higher-FPS.md:3b30c740b432",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Getting-Higher-FPS.md` (android) changed: “launcher: redesign the screens, the texts and the controller navigation” (23 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Getting-Higher-FPS.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Heat-and-Battery.md:3b30c740b432",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Heat-and-Battery.md` (android) changed: “launcher: redesign the screens, the texts and the controller navigation” (23 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Heat-and-Battery.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Live-Shader-Building.md:c2e9fee3adbd",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Live-Shader-Building.md` (android) changed: “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” (24 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Live-Shader-Building.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Settings-Advanced.md:3766dfc9f7af",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Settings-Advanced.md` (android) changed: “Keep every Settings section in sight and list all advanced switches by area” (24 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Advanced.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Settings-Game.md:c2e9fee3adbd",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Settings-Game.md` (android) changed: “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” (24 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Game.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Settings-Overview.md:c2e9fee3adbd",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Settings-Overview.md` (android) changed: “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” (24 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Overview.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Settings-Performance.md:c2e9fee3adbd",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Settings-Performance.md` (android) changed: “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” (24 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Settings-Performance.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Side-Panel-In-Game.md:c2e9fee3adbd",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Side-Panel-In-Game.md` (android) changed: “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” (24 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Side-Panel-In-Game.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:banana-native:android:wiki/Updates.md:c2e9fee3adbd",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Updates.md` (android) changed: “Group Settings into clear sections, tag changed game settings and make Reset cover all of them” (24 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Updates.md"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "release:gamenative:v1.4.3-prerelease",
+   "section": "look",
+   "title": "**GameNative** released **v1.4.3-prerelease** (pre-release) (25 Dec 2026) · newer than the research knows (v1.4.1, 25 Nov 2026) [doc] https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.3-prerelease",
+   "why": "The kit's four GameNative patches apply to master c1dc119: rebase them and rebuild GameNative F7. Read the notes for the FPS limiter, the adaptive cap, power control, the Samsung SDK and anything about Activation Required (STATE open item 3, open item 4)."
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:gamenative:#2651",
+   "section": "merged",
+   "title": "**GameNative** merged #2651 “Driver version list: only the drivers for the device's GPU” (24 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2651"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:gamenative:#2674",
+   "section": "merged",
+   "title": "**GameNative** merged #2674 “Steam Controller: gyro conversion styles, Dots per 360 and button chords” (24 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2674"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:gamenative:#2691",
+   "section": "merged",
+   "title": "**GameNative** merged #2691 “feat: in-game keyboard supports other languages and lifts the input box above the keyboard” (24 Dec 2026) [doc] · matches \"Gamescope\" https://github.com/utkarshdalal/GameNative/pull/2691"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:gamenative:#2699",
+   "section": "merged",
+   "title": "**GameNative** merged #2699 “Restore Wine's d3d10/d3d10\\_1 when applying DXVK (stale 1.x d3d10.dll breaks DXVK 2.x)” (24 Dec 2026) [doc] · matches \"D3D12\" https://github.com/utkarshdalal/GameNative/pull/2699"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:gamenative:#2702",
+   "section": "merged",
+   "title": "**GameNative** merged #2702 “Bump version to 1.4.3-prerelease” (25 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2702"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/build.gradle.kts:bc02ebd0c445",
+   "section": "file",
+   "title": "**GameNative** `app/build.gradle.kts` (master) changed: “Bump version to 1.4.3-prerelease (#2702)” (25 Dec 2026) [doc]. Quoted in research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md, research/12-fold7-heat-fix/sources.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/build.gradle.kts"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/PrefManager.kt:a101e2d412bd",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/PrefManager.kt` (master) changed: “Fix the top crash and ANR clusters from Android vitals (1.4.2) (#2687)” (22 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/04-gta-v-in-gamenative.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/display/GameNativeDrm.kt:49fde4326f2b",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/display/GameNativeDrm.kt` (master) changed: “feat: in-game keyboard supports other languages and lifts the input box above the keyboard (#2691)” (24 Dec 2026) [doc]. Quoted in research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/display/GameNativeDrm.kt"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt:99fc2241066c",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt` (master) changed: “Restore Wine's d3d10/d3d10\\_1 before applying DXVK (#2699)” (24 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/verification/cross-pacing-measurement.verify.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/utils/BestConfigService.kt:4a2596f3e6c0",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/utils/BestConfigService.kt` (master) changed: “Component updates: logic for moving containers to the newest builds (#2681)” (22 Dec 2026) [doc]. Quoted in research/fps/notes/gap-gtav-enhanced.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/BestConfigService.kt"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/utils/ContainerUtils.kt:dd22b79394f9",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/utils/ContainerUtils.kt` (master) changed: “Proton 11.0-3 ARM64ec rebuild 11: manifest entry and default for new containers (#2700)” (24 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/translation-layers.verify.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-gamenative-state.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/ContainerUtils.kt"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/utils/SessionReport.kt:995910e0be45",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/utils/SessionReport.kt` (master) changed: “Fix Android 8 game launch crash from API 29 thermal listener (#2675)” (23 Dec 2026) [doc]. Quoted in research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/SessionReport.kt"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/com/winlator/container/Container.java:a101e2d412bd",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/com/winlator/container/Container.java` (master) changed: “Fix the top crash and ANR clusters from Android vitals (1.4.2) (#2687)” (22 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-gamenative-state.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/container/Container.java"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/com/winlator/core/DefaultVersion.java:f260e88be230",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/com/winlator/core/DefaultVersion.java` (master) changed: “Default FEX: 2611-gn-14 (#2678)” (22 Dec 2026) [doc]. Quoted in research/fps/04-gta-v-in-gamenative.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/core/DefaultVersion.java"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java:a101e2d412bd",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java` (master) changed: “Fix the top crash and ANR clusters from Android vitals (1.4.2) (#2687)” (22 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:app/src/main/res/values/strings.xml:4a2596f3e6c0",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/res/values/strings.xml` (master) changed: “Component updates: logic for moving containers to the newest builds (#2681)” (22 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/adreno-830/notes/custom-drivers.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "file:gamenative:master:manifest.json:60aa6cf90025",
+   "section": "file",
+   "title": "**GameNative** `manifest.json` (master) changed: “Driver version list: only the drivers for the device's GPU (#2651)” (24 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/translation-layers.verify.md, research/fps/04-gta-v-in-gamenative.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md, research/upstream-dxvk/sources.md. https://github.com/utkarshdalal/GameNative/blob/master/manifest.json"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "release:proton-wine:proton-11.0-3-20261226",
+   "section": "look",
+   "title": "**GameNative proton-wine** released **proton-11.0-3-20261226** “Proton Wine 11.0-3 (proton-11.0-3-20261226)” (26 Dec 2026) · newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261226",
+   "why": "F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild (STATE open item 6, the lean build). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6)."
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:proton-wine:#192",
+   "section": "merged",
+   "title": "**GameNative proton-wine** merged #192 “android: skip the case walk for a name absent from a case-folding volume” (26 Dec 2026) [doc] https://github.com/GameNative/proton-wine/pull/192"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "merged:proton-wine:#193",
+   "section": "merged",
+   "title": "**GameNative proton-wine** merged #193 “android: scope the case-insensitive lookup shortcut to the case-folding volume” (26 Dec 2026) [doc] https://github.com/GameNative/proton-wine/pull/193"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "match:proton-wine:#189",
+   "section": "issue",
+   "title": "**GameNative proton-wine** #189 “ntdll: report prolonged NW.js renderer waits and critical section recovery for Ambrosia” (open, 25 Dec 2026) [report] · matches windows-arm, \"arm64ec\" https://github.com/GameNative/proton-wine/pull/189"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "match:proton-wine:#194",
+   "section": "issue",
+   "title": "**GameNative proton-wine** #194 “opengl32: stream oversized Arkanoid atlases on 8K contexts and log submission” (open, 26 Dec 2026) [report] · matches \"arm64ec\" https://github.com/GameNative/proton-wine/pull/194"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "match:proton-wine:#195",
+   "section": "issue",
+   "title": "**GameNative proton-wine** #195 “ntdll: Recheck contended critical section handoffs in Ambrosia’s 32-bit NW.js renderer” (open, 26 Dec 2026) [report] · matches windows-arm, \"arm64ec\" https://github.com/GameNative/proton-wine/pull/195"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "match:proton-wine:#197",
+   "section": "issue",
+   "title": "**GameNative proton-wine** #197 “mfreadwrite: Limit Silksong system-memory fallback to D3D11 shader resource video” (open, 26 Dec 2026) [report] · matches \"arm64ec\" https://github.com/GameNative/proton-wine/pull/197"
+  },
+  {
+   "date": "2026-12-26",
+   "detail": [
+    "added: From sessions in the 180 days up to December 26, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "added: - On the Samsung Galaxy Z Fold7, 1,080 of 1,270 games with enough data (85%) are rated Great or Works; 148 are Unreliable and 42 are Broken. All games on the Samsung Galaxy Z Fold7",
+    "removed: From sessions in the 180 days up to December 25, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "removed: - On the Samsung Galaxy Z Fold7, 1,080 of 1,270 games with enough data (85%) are rated Great or Works; 149 are Unreliable and 41 are Broken. All games on the Samsung Galaxy Z Fold7"
+   ],
+   "id": "page:gn-gtav-legacy-fold7:93db4a4401eaa0ef",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (2 lines added, 2 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04)."
+  },
+  {
+   "date": "2026-12-26",
+   "detail": [
+    "added: On the Samsung Galaxy Z Fold7, 1,080 of 1,270 games with enough data (85%) are rated Great or Works; 148 are Unreliable and 42 are Broken.",
+    "added: Based on 53,073 play sessions in the 180 days up to December 26, 2026, of which 43,430 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …",
+    "added: - Cuphead ✔ Great",
+    "added: - Persona 5 Royal ✔ Great",
+    "added: - PUKEY GODDESS SHOT TRICK ✔ Great",
+    "added: On the Samsung Galaxy Z Fold7, 1,080 of 1,270 games with enough data (85%) are rated Great or Works; 148 are Unreliable and 42 are Broken. These are games people chose to try on the Samsung Galaxy Z …",
+    "added: Play-session data for the 180 days up to December 26, 2026 . Methodology",
+    "removed: On the Samsung Galaxy Z Fold7, 1,080 of 1,270 games with enough data (85%) are rated Great or Works; 149 are Unreliable and 41 are Broken.",
+    "removed: Based on 53,073 play sessions in the 180 days up to December 25, 2026, of which 43,430 (82%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …",
+    "removed: - Cuphead ✔ Great",
+    "removed: - Persona 5 Royal ✔ Great",
+    "removed: - PUKEY GODDESS SHOT TRICK ✔ Great",
+    "removed: On the Samsung Galaxy Z Fold7, 1,080 of 1,270 games with enough data (85%) are rated Great or Works; 149 are Unreliable and 41 are Broken. These are games people chose to try on the Samsung Galaxy Z …",
+    "removed: Play-session data for the 180 days up to December 25, 2026 . Methodology"
+   ],
+   "id": "page:gn-fold7:aad333b01cd8694b",
+   "section": "look",
+   "title": "**Will GameNative run on the Samsung Galaxy Z Fold7? 1,270 games tested** changed (7 lines added, 7 removed) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs)."
+  },
+  {
+   "date": "2026-12-26",
+   "detail": [
+    "added: Based on 8,285 play sessions in the 180 days up to December 26, 2026, of which 4,409 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "added: Play-session data for the 180 days up to December 26, 2026 . Methodology",
+    "removed: Based on 8,285 play sessions in the 180 days up to December 25, 2026, of which 4,409 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "removed: Play-session data for the 180 days up to December 25, 2026 . Methodology"
+   ],
+   "id": "page:gn-gtav-enhanced:2e8d7cdc365488e4",
+   "section": "page",
+   "title": "**Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices** changed (2 lines added, 2 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/"
+  },
+  {
    "date": "2026-12-25",
    "id": "merged:banana-native:#1201",
    "section": "look",

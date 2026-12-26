@@ -40,8 +40,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#16](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/16) “\[Bug\] Dying Light 2: Ray Traced Shadows broken on Adreno 840 (missing shadows, neon green/orange light bleed)” · open 11 Dec 2026 · matches adreno-830, d3d12-arm, ocarina-picture
 - [#15](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/15) “Crash on startup with Adreno 825 using Rutabaga v3 drivers” · open 11 Dec 2026 · matches adreno-830
 - [#12](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/12) “Request: full v891.17 driver” · closed 1 Dec 2026 · matches adreno-830
-- [#9](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/9) “Screen freeze (GPU hang) after 30–60 mins on Turnip v40” · open 25 Nov 2026 · matches adreno-830, d3d12-arm, windows-arm
-- [#10](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/10) “\[Adreno 840\] Distant terrain/objects blinking black in Sekiro” · open 25 Nov 2026 · matches adreno-830, ocarina-picture
 
 ## Code the research quotes
 
